@@ -46,6 +46,19 @@ main :: () -> s32 {
     restored: EntityState
     if !EntityDecode(saved, *restored) || restored.picture != 8 || restored.appearance_changed != 300 { return 23 }
     EntityFree(saved)
+    unused CopyCString("editing name", next.name[:])
+    incoming := next
+    incoming.picture = 12
+    incoming.appearance_changed = 400
+    unused CopyCString("remote name", incoming.name[:])
+    if !ProfileAppearanceRefresh(*next, incoming) || next.picture != 12 ||
+    TextUntilNul(next.name[:]) != "editing name" { return 24 }
+    incoming.picture = 1
+    incoming.appearance_changed = 399
+    if ProfileAppearanceRefresh(*next, incoming) || next.picture != 12 { return 25 }
+    incoming.appearance_changed = 500
+    incoming.owner_id[0] = #char "b"
+    if ProfileAppearanceRefresh(*next, incoming) || next.picture != 12 { return 26 }
     token: [65]u8
     if !TelegramLinkStart("inlumi_bot", "{\"url\":\"https://t.me/inlumi_bot?start=0123456789abcdef0123456789abcdef\"}", token[:]) { return 4 }
     if TelegramLinkStart("other_bot", "{\"url\":\"https://t.me/inlumi_bot?start=0123456789abcdef0123456789abcdef\"}", token[:]) { return 5 }

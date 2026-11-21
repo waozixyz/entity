@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory(prefix="profile-picture-", dir=output) as direc
         before = Path(directory) / "before.png"
         after = Path(directory) / "default.png"
         subprocess.run(["import", "-window", window, str(before)], check=True, env=environment)
-        click(window, 100, 188, environment)
+        click(window, 240, 110, environment)
         click(window, 62, 220, environment)
         time.sleep(.5)
         assert json.loads(profile.read_text())["picture"] == 0, "unexpected initial picture"
@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix="profile-picture-", dir=output) as direc
         with Image.open(before) as first, Image.open(after) as second:
             area = (195, 65, 285, 155)
             assert ImageChops.difference(first.convert("RGB").crop(area), second.convert("RGB").crop(area)).getbbox() is None, "initial picture differs from default"
-        click(window, 100, 188, environment)
+        click(window, 240, 110, environment)
         click(window, 150, 220, environment)
         time.sleep(1)
         assert json.loads(profile.read_text())["picture"] == 1, "picture selection was not saved"

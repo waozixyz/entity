@@ -40,6 +40,10 @@ profile_document: string;
 asset_folder: [4096]u8;
 entity_host_navigation: bool;
 entity_host_game: bool;
+entity_picture_revision: s64 = -1;
+entity_picture_sequence: s32 = -1;
+entity_picture_icon: s32 = -1;
+entity_picture_changed: s64 = -1;
 entity_profile_sections: s32 = 31;
 EntityHostProfileSections :: (sections: s32) { entity_profile_sections = sections & 31 }
 EntityHostGameContext :: (game: string) { EntityFriendsGame(game) }
@@ -228,6 +232,17 @@ EntityHostAssetAllowed :: (path: string) -> bool {
         if path == NativeJoin(full[:], TextUntilNul(asset_folder[:]), EntityProfileAssetAt(index)) { return true }
     }
     return false
+}
+
+EntityHostPictureAsset :: (path: string) -> bool {
+    if path.count <= 14 || path[:14] != "assets/entity/" { return false }
+    return EntityProfileAssetName(path) && EntityAssetPresent(portable.app.bundle, path)
+}
+EntityHostPicturePath :: (path: string) -> string {
+    if !EntityHostPictureAsset(path) { return "" }
+    out: Vec(u8)
+    BuilderPrint(*out, "%/%", TextUntilNul(asset_folder[:]), path)
+    return BuilderFinish(out)
 }
 
 // A key or connection code someone copied, read here so it never passes
@@ -430,6 +445,14 @@ EntityHostBack :: () -> bool {
 }
 
 EntityHostFrame :: (session: Session, bounds: Rectangle, key: s32, modifiers: s32, input: TextField.Input, dark: bool = false) -> bool {
+    if entity_picture_revision != records_revision || entity_picture_sequence != picture_sequence ||
+    entity_picture_icon != EntityPublicIcon(account_profile) || entity_picture_changed != account_profile.appearance_changed {
+        entity_picture_revision = records_revision
+        entity_picture_sequence = picture_sequence
+        entity_picture_icon = EntityPublicIcon(account_profile)
+        entity_picture_changed = account_profile.appearance_changed
+        unused EntityHostCommand("refresh-picture")
+    }
     portable.session = session
     portable.bounds = bounds
     portable.scale = 1.0

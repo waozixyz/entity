@@ -459,6 +459,24 @@ BackupOfferCheck :: (fixture: *Recovery) -> s32 {
     if AccountBackupOfferOwner("not an id", refused[:]) != "" || AccountBackedUpWrite(folder, "../backup", true) { return 3 }
 
     provider := OfferProvider()
+    waiting := OfferProvider()
+    waiting.client = UnreachableNode
+    ProviderBackedUpPump(*waiting)
+    waiting.backup_status_owner = current_id
+    unused CopyCString("http://127.0.0.1:1", waiting.backup_status_node[:])
+    waiting.backup_status_pending = true
+    if ProviderState(*waiting).backup_offer != BACKUP_OFFER_NONE { return 42 }
+    if ProviderBackupStatusApply(*waiting, "{\"stored\":null}") || waiting.backup_status_known ||
+    ProviderState(*waiting).backup_offer != BACKUP_OFFER_NONE { return 43 }
+    if !ProviderBackupStatusApply(*waiting, "{\"stored\":true}") ||
+    ProviderState(*waiting).backup_offer != BACKUP_OFFER_NONE || !ProviderState(*waiting).backed_up { return 44 }
+    if !ProviderBackupStatusApply(*waiting, "{\"stored\":false}") ||
+    ProviderState(*waiting).backup_offer != BACKUP_OFFER_NEW { return 45 }
+    waiting.backup_status_owner[0] = #char "!"
+    if ProviderState(*waiting).backup_offer != BACKUP_OFFER_NONE { return 46 }
+    waiting.backup_status_owner = current_id
+    waiting.backup_status_node[0] = #char "!"
+    if ProviderState(*waiting).backup_offer != BACKUP_OFFER_NONE { return 47 }
     if OfferShown(*provider) != BACKUP_OFFER_NEW || ProviderState(*provider).busy { return 4 }
     if !Finished(*provider, "backup_offer_later", "", "ok") || OfferShown(*provider) != BACKUP_OFFER_NONE { return 6 }
     if !AccountBackedUpRead(folder, later_owner) || AccountBackedUpRead(folder, TextUntilNul(owner[:])) { return 7 }

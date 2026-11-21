@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Wait for a confirmed backup status before offering a password backup, avoiding a brief prompt for accounts that already have one.
+- Edit the profile picture directly from the avatar and refresh newly synced choices without resetting the rest of the open form.
+
 - Show optional host activity items with their saved names, icons and colors below the Profile summary.
 - Add an optional, separate Telegram Stars consent action to the shared Profile authorization review.
 - Export the Telegram Mini App launch and Stars checkout client contract, including validation of catalog and invoice replies.

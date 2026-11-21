@@ -101,6 +101,7 @@ ManagementProvider :: struct {
     backup_status_node: [512]u8
     backup_status_next: s64
     backup_status_pending: bool
+    backup_status_known: bool
     backup_status_stored: bool
     // The answer to the backup offer for backed_up_owner: "Not now" or done.
     offer_answered: bool
@@ -167,7 +168,8 @@ ProviderState :: (provider: *ManagementProvider) -> Management {
     client.server_url == TextUntilNul(provider.backup_status_node[:])
     state.backed_up = state.account && ((provider.backed_up && TextUntilNul(state.public_id[:]) == TextUntilNul(provider.backed_up_owner[:])) ||
         (status_current && provider.backup_status_stored))
-    known := TextUntilNul(state.public_id[:]) == TextUntilNul(provider.backed_up_owner[:])
+    known := TextUntilNul(state.public_id[:]) == TextUntilNul(provider.backed_up_owner[:]) &&
+    (provider.client == null || (status_current && provider.backup_status_known))
     state.backup_offer = ManagementBackupOffer(state.account && known, (state.capabilities & (ACCOUNT_BACKUP | ACCOUNT_DRIVE)) != 0,
         state.backed_up, provider.offer_answered, TextUntilNul(state.public_id[:]) == TextUntilNul(provider.older_owner[:]))
     if provider.shared_name[0] != cast(u8)0 {
@@ -646,6 +648,7 @@ ProviderSignOutClear :: (provider: *ManagementProvider, owner: string, share: bo
     CancelRequest(*provider.backup_status_request)
     HttpTransferCancel(*provider.backup_status_transfer)
     provider.backup_status_pending = false
+    provider.backup_status_known = false
     provider.backup_status_stored = false
     provider.backup_status_owner = .{}
     provider.backup_status_node = .{}
@@ -836,6 +839,7 @@ ProviderBackupOnlineFinished :: (provider: *ManagementProvider) {
         provider.backup_status_owner = state.public_id
         unused CopyCString(TextUntilNul(provider.request_node[:]), provider.backup_status_node[:])
         provider.backup_status_stored = provider.network_operation == 5
+        provider.backup_status_known = true
         provider.backup_status_next = UnixNow() + 60
         message := ifx provider.network_operation == 5 then "Backup saved online. Sign in with your username or public ID and this password." else "Online backup removed"
         ProviderOnlineFinish(provider, "ok", message)
@@ -1194,8 +1198,8 @@ ProviderBackupStatusApply :: (provider: *ManagementProvider, reply: string) -> b
     end := Json.ValueEnd(reply, 0, 0)
     if end < 0 || Json.Space(reply, end) != reply.count { return false }
     field := Json.FieldAt(reply, 0, "stored")
-    if Json.MatchLiteral(reply, field, "true") { provider.backup_status_stored = true; return true }
-    if Json.MatchLiteral(reply, field, "false") { provider.backup_status_stored = false; return true }
+    if Json.MatchLiteral(reply, field, "true") { provider.backup_status_stored = true; provider.backup_status_known = true; return true }
+    if Json.MatchLiteral(reply, field, "false") { provider.backup_status_stored = false; provider.backup_status_known = true; return true }
     return false
 }
 
@@ -1210,6 +1214,7 @@ ProviderBackupStatusPump :: (provider: *ManagementProvider) {
     client.server_url != TextUntilNul(provider.backup_status_node[:]) {
         if provider.backup_status_pending { CancelRequest(*provider.backup_status_request) }
         provider.backup_status_pending = false
+        provider.backup_status_known = false
         provider.backup_status_stored = false
         provider.backup_status_session = .{}
         provider.backup_status_next = 0

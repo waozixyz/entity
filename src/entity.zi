@@ -2,6 +2,7 @@
 // interface; extension replies name only routes supplied by that host.
 #import "model"
 #import "picture_image"
+#import "profile_appearance"
 #import "achievement_view"
 #import "telegram_view"
 #import "leaderboard_view"
@@ -1278,7 +1279,6 @@ Draw :: () {
             .radius = 44.0 * scale, .fill = ThemeOr("surface", 0x2a4540ff, 0xeaf1eaff)})
     ProfilePicture(9, Rectangle.{center_x - 40.0 * scale, y + 4.0 * scale, 80.0 * scale, 80.0 * scale})
     y += 96.0 * scale
-    if ListRow(10, Label("entity.change_picture", "Change picture"), "", x, *y, width) { OpenPicturePicker() }
     if management.available {
         AccountSummary(x, *y, width)
         BackupOffer(x, *y, width)
@@ -1407,6 +1407,13 @@ Main :: () -> s64 {
     if mode == APP_COMMAND && TelegramViewCommand(AppCommand()) { return 0 }
     if mode == APP_COMMAND && ProfileLeaderboardCommand(AppCommand()) { return 0 }
     if mode == APP_COMMAND && AchievementCommand(AppCommand()) { return 0 }
+    if mode == APP_COMMAND && AppCommand() == "refresh-picture" && loaded {
+        bytes: [16385]u8
+        incoming: EntityState
+        if ReadStore("entity.json", bytes[:]) > 0 && EntityDecode(TextUntilNul(bytes[:]), *incoming) {
+            unused ProfileAppearanceRefresh(*state, incoming)
+        }
+    }
     if mode == APP_FRAME { Draw() }
     if mode == APP_COMMAND && AppCommand() == "reload" {
         loaded = false
