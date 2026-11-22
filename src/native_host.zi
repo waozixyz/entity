@@ -47,6 +47,54 @@ entity_picture_changed: s64 = -1;
 entity_profile_sections: s32 = 31;
 EntityHostProfileSections :: (sections: s32) { entity_profile_sections = sections & 31 }
 EntityHostGameContext :: (game: string) { EntityFriendsGame(game) }
+
+// Only public profile data crosses from the account provider to a game host.
+EntityHostIdentity :: struct {
+    owner: [65]u8
+    name: [64]u8
+    alias: [64]u8
+    icon: s32
+}
+
+EntityHostPublicIdentity :: () -> EntityHostIdentity {
+    if !account_standalone_ready { return .{} }
+    identity := EntityHostIdentity.{.owner = account_recovery.keys.public_id, .name = account_profile.name,
+        .icon = EntityPublicIcon(account_profile)}
+    unused CopyCString(TextUntilNul(account_alias[:]), identity.alias[:])
+    return identity
+}
+
+EntityHostActivityRead :: #type () -> string;
+EntityHostLocaleRead :: #type (key: string) -> string;
+EntityHostContent :: struct {
+    activity: EntityHostActivityRead
+    locale: EntityHostLocaleRead
+}
+entity_host_content: EntityHostContent;
+entity_host_extensions: [ENTITY_EXTENSION_LIMIT]EntityExtension;
+entity_host_extension_count: s32;
+
+// Call before Open, or before Reload when the host language changes. Activity
+// and locale replies are borrowed for the duration of the service call.
+EntityHostProfileContent :: (extensions: []EntityExtension, activity: EntityHostActivityRead, locale: EntityHostLocaleRead) {
+    entity_host_content = .{activity, locale}
+    entity_host_extensions = .{}
+    entity_host_extension_count = cast(s32)extensions.count
+    if entity_host_extension_count > ENTITY_EXTENSION_LIMIT { entity_host_extension_count = ENTITY_EXTENSION_LIMIT }
+    for index: cast(s32)0..entity_host_extension_count - 1 { entity_host_extensions[index] = extensions[index] }
+}
+
+// Read immediately after Frame. Only registered routes can leave the bundle.
+EntityHostExtensionRoute :: () -> string {
+    if portable.reply == "" { return "" }
+    for index: cast(s32)0..entity_host_extension_count - 1 {
+        route := TextUntilNul(entity_host_extensions[index].id[:])
+        if route == portable.reply { return route }
+    }
+    return ""
+}
+
+EntityHostKeyboardRequested :: () -> bool { return portable.keyboard }
 EntityAppearance :: struct { theme: s32; accent: s32; material: bool }
 EntityHostAppearance :: () -> EntityAppearance {
     return EntityAppearance.{account_profile.theme, account_profile.accent, account_profile.material}
@@ -114,6 +162,7 @@ EntityHostSaveProfile :: (state: EntityState) -> bool {
     return true
 }
 EntityHostAllows :: (context: *void, name: string) -> bool {
+    if name == "entity.activity" { return entity_host_content.activity != null }
     return name == "ReadStoreHost" || name == "WriteStoreHost" || name == "ClipboardCopyHost" ||
     name == REFERRAL_SERVICE || name == "AppLocaleHost" || name == "entity.management" || name == "entity.assets" || name == "entity.asset" || name == "entity.dew" || name == "entity.friends" || name == LEADERBOARD_SERVICE ||
     name == PUBLICATIONS_SERVICE
@@ -122,6 +171,10 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
     name := TextFromCString(function)
     if name == "AppServiceHost" && count == 2 {
         service := AppArgumentText(arguments[0])
+        if service == "entity.activity" && entity_host_content.activity != null && AppArgumentText(arguments[1]) == "" {
+            result.* = EntityHostText(entity_host_content.activity())
+            return 1
+        }
         if service == REFERRAL_SERVICE {
             EntityReferralsConnect(AccountStoreClient)
             result.* = EntityHostText(EntityReferralsAnswer(AppArgumentText(arguments[1])))
@@ -165,6 +218,10 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
     }
     if name == "AppLocaleHost" && count == 1 {
         key := AppArgumentText(arguments[0])
+        if entity_host_content.locale != null {
+            localized := entity_host_content.locale(key)
+            if localized != "" && localized != key { result.* = EntityHostText(localized); return 1 }
+        }
         value := ReferralLabel(TextUntilNul(entity_referral_locale[:]), key)
         result.* = EntityHostText(ifx value == "" then key else value)
         return 1
@@ -203,8 +260,8 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
         state.profile_sections = entity_profile_sections
         state.show_storage = !entity_host_game
         if entity_host_game { state.controls = ENTITY_NODES }
-        state.extensions = .{}
-        state.extension_count = 0
+        state.extensions = entity_host_extensions
+        state.extension_count = entity_host_extension_count
         profile_document = EntityEncode(state)
         output := arguments[1]
         if output.kind != cast(s32)HostValueKind.HostSlice || output.elements == null || output.length <= cast(usize)profile_document.count { return 0 }
@@ -325,8 +382,9 @@ EntityHostOpen :: (bytes: string, root: string, client_id: string, host_navigati
 EntityHostReload :: () { unused EntityHostCommand("reload") }
 
 EntityHostAccount :: () -> bool {
-    portable.command = "account"
-    return AppContextRun(*portable, APP_COMMAND)
+    entity_host_page = "account"
+    entity_host_may_restart = true
+    return EntityHostCommand(entity_host_page)
 }
 
 // Public navigation requests shared by native game hosts and the browser.
@@ -511,6 +569,9 @@ EntityHostDispose :: () {
     EntityFree(entity_referral_command)
     entity_referral_command = ""
     portable = .{}
+    entity_host_content = .{}
+    entity_host_extensions = .{}
+    entity_host_extension_count = 0
     AccountStoreStop()
 }
 

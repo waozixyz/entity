@@ -239,6 +239,18 @@ VM frames, save before closing the profile, and keep the page open if saving
 fails. Hosts that draw navigation pass `host_navigation = true` to
 `EntityHostOpen`.
 
+An account-required host opens `EntityHostAccount` and admits players only
+when `EntityHostPublicIdentity` returns a nonempty verified `owner`. The same
+snapshot provides the name, alias and public icon for host chrome. Resolve
+that icon with `entity/picture_image` and `EntityHostPicturePath`. The
+identity becomes empty when the provider signs out. Hosts with an on-screen
+keyboard can read `EntityHostKeyboardRequested` after drawing Entity.
+
+`EntityHostProfileContent` configures extension rows and optional activity and
+locale callbacks. Reconfigure the rows and reload after a host language
+change. Read `EntityHostExtensionRoute` immediately after `EntityHostFrame`
+to dispatch a configured route.
+
 Native hosts expose the shared intention field and can use
 `EntityHostDewAvailable` and `EntityHostDew` for a direct Dew entry. Dew uses
 the host's existing Back control when the host supplies navigation.
