@@ -5,7 +5,7 @@ module_roots = ["src", "tests"]
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "3432c0ca263e855cd6d1627d1e42e70749f5aa0b"
+ref = "94dc864260f86a1a56ce83646ea4a37de11e14bd"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
@@ -60,20 +60,20 @@ pairing_client = "src/pairing_client.zi"
 account_handoff = "src/account_handoff.zi"
 
 [dependencies.qrcode]
-git = "https://github.com/ziranlang/qrcode.git"
-ref = "master"
+git = "https://git.waozi.xyz/ziranlang/qrcode.git"
+ref = "2944b2e668e735438d8ce24e47a39be3f5c36af5"
 
 [dependencies.mesh_client]
 git = "https://git.waozi.xyz/ziranlang/mesh-client.git"
 ref = "d99d9e9802061f726773a0f89d15ec4ed3366957"
 
 [dependencies.oqs]
-git = "https://github.com/ziranlang/oqs.git"
-ref = "master"
+git = "https://git.waozi.xyz/ziranlang/oqs.git"
+ref = "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3"
 
 [dependencies.monocypher]
 git = "https://github.com/LoupVaillant/Monocypher.git"
-ref = "master"
+ref = "e65d27722a43e9ed88da1987f3ad5675503c8cad"
 source = true
 
 [tool]

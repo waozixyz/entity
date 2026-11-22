@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Pin the web-target ZX toolchain and lock all 46 Entity exports for registry publishing.
 - Wait for a confirmed backup status before offering a password backup, avoiding a brief prompt for accounts that already have one.
 - Edit the profile picture directly from the avatar and refresh newly synced choices without resetting the rest of the open form.
 

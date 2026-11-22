@@ -45,21 +45,21 @@ shutil.copyfile(root / 'tests/canvas_profile_app.zi', consumer / 'src/canvas_pro
 main :: () -> s32 { return Runner.CanvasAppMainLoop() }
 ''')
 locked = json.loads((root / 'ziran.lock').read_text())
-tool_ref = locked['toolchain']['commit']
+toolchain = locked['toolchain']
 packages = {package['id']: package for package in locked['packages']}
-kryon_ref = packages[locked['root']['dependencies']['kryon']]['commit']
+kryon = packages[locked['root']['dependencies']['kryon']]
 (consumer / 'ziran.toml').write_text(f'''[package]
 name = "canvas_profile_consumer"
 module_roots = ["src"]
 [toolchain]
-git = "https://github.com/ziranlang/ziran.git"
-ref = "{tool_ref}"
+git = "{toolchain['url']}"
+ref = "{toolchain['commit']}"
 [dependencies.entity]
-git = "https://github.com/waozixyz/entity.git"
+git = "https://git.waozi.xyz/waozi/entity.git"
 ref = "master"
 [dependencies.kryon]
-git = "https://github.com/kryonlabs/kryon.git"
-ref = "{kryon_ref}"
+git = "{kryon['url']}"
+ref = "{kryon['commit']}"
 ''')
 overrides = (root / 'ziran.local.toml').read_text() if (root / 'ziran.local.toml').exists() else '[overrides]\n'
 (consumer / 'ziran.local.toml').write_text(overrides + f'entity = "{root}"\n')
