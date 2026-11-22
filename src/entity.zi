@@ -265,7 +265,9 @@ Manage :: (operation: string, value: string = "", target: string = "", choice: s
         management.sequence = request.sequence
         management_tick = 0
         notice = ""
-        if operation == "create" { management_creating = true }
+        // A host can leave the auth dialog as soon as the provider is ready.
+        // Reserve the full profile's backup redirect for creation initiated there.
+        if operation == "create" { management_creating = !auth_open }
         PasswordClear()
     } else {
         notice = Label("entity.action_error", "Could not start this action")
