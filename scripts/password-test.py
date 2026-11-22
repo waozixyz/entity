@@ -14,7 +14,7 @@ env = dict(os.environ)
 for key in ('DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS',
             'SESSION_MANAGER', 'GDK_DISPLAY'):
     env.pop(key, None)
-env.update(YUE_DESKTOP_RECOVERY='0', ENTITY_LEADERBOARD_TEST_DATA=str(output / 'profile'))
+env.update(YUE_DESKTOP_RECOVERY='0', HARMONY_DESKTOP_RECOVERY='0')
 ziran = str(root / 'scripts/ziran.sh')
 subprocess.run(['make', 'build/liboqs/lib/liboqs.a'], cwd=root, env=env, check=True)
 
@@ -48,5 +48,8 @@ def build(entry, directory, ui=False):
 
 
 binary = build('password_ui_fixture', output, ui=True)
-subprocess.run(['xvfb-run', '-a', str(binary)], cwd=root, env=env, check=True)
-subprocess.run(['xvfb-run', '-a', sys.executable, 'scripts/password-keys.py', str(binary)], cwd=root, env=env, check=True)
+test_env = dict(env, ENTITY_LEADERBOARD_TEST_DATA=str(output / 'profile'),
+                XDG_DATA_HOME=str(output / 'data'), XDG_CONFIG_HOME=str(output / 'config'),
+                XDG_CACHE_HOME=str(output / 'cache'))
+subprocess.run(['xvfb-run', '-a', str(binary)], cwd=root, env=test_env, check=True)
+subprocess.run(['xvfb-run', '-a', sys.executable, 'scripts/password-keys.py', str(binary)], cwd=root, env=test_env, check=True)

@@ -381,6 +381,12 @@ EntityHostOpen :: (bytes: string, root: string, client_id: string, host_navigati
 
 EntityHostReload :: () { unused EntityHostCommand("reload") }
 
+EntityHostAuth :: () -> bool {
+    entity_host_page = "root:auth"
+    entity_host_may_restart = true
+    return EntityHostCommand(entity_host_page) && portable.reply == "auth"
+}
+
 EntityHostAccount :: () -> bool {
     entity_host_page = "account"
     entity_host_may_restart = true

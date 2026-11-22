@@ -43,6 +43,7 @@ Box :: #import "kryon/box";
 Toggle :: #import "kryon/toggle";
 SvgIcon :: #import "kryon/svg_icon";
 Modal :: #import "kryon/modal";
+#load "auth_view.zi";
 
 Field :: struct { cursor: s32; anchor: s32; scroll_x: s32; focused: bool }
 state: EntityState;
@@ -207,7 +208,9 @@ PollManagement :: () {
             management_waiting = 0
             created := management_creating && TextUntilNul(management.result[:]) == "ok"
             if TextUntilNul(management.result[:]) != "switch" { management_creating = false }
-            if TextUntilNul(management.result[:]) == "switch" { OpenManagement(PAGE_SWITCH) }
+            if auth_open {
+                if owner_changed { PasswordClear() }
+            } else if TextUntilNul(management.result[:]) == "switch" { OpenManagement(PAGE_SWITCH) }
             else if TextUntilNul(management.result[:]) == "ok" {
                 loaded = false
                 // A finished key, link or alias step returns to the account.
@@ -907,12 +910,7 @@ SignInPage :: (x: float32, y: *float32, width: float32) {
         Note(843, Label("entity.sign_in_password_help", "Enter the password you chose for this backup."), x, y, width)
         unused EditField(4, account_passphrase[:], Label("entity.password", "Password"), Rectangle.{x, y.*, width, 48.0 * scale}, 160, true)
         y.* += 64.0 * scale
-        if WideButton(844, Label("entity.sign_in", "Sign in"), x, y, width, true) {
-            password: [512]u8
-            for index: 0..password.count - 1 { password[index] = account_passphrase[index] }
-            Manage("import_password", TextUntilNul(password[:]))
-            for index: 0..password.count - 1 { password[index] = cast(u8)0 }
-        }
+        if WideButton(844, Label("entity.sign_in", "Sign in"), x, y, width, true) { SubmitBackupPassword() }
         if WideButton(845, Label("entity.different_backup", "Use a different backup"), x, y, width, false, true) { Manage("import_cancel") }
         return
     }
@@ -945,17 +943,7 @@ SignInPage :: (x: float32, y: *float32, width: float32) {
     y.* += 64.0 * scale
     unused EditField(4, account_passphrase[:], Label("entity.password", "Password"), Rectangle.{x, y.*, width, 48.0 * scale}, 160, true)
     y.* += 64.0 * scale
-    if WideButton(8805, Label("entity.sign_in", "Sign in"), x, y, width) {
-        password: [512]u8
-        for index: 0..password.count - 1 { password[index] = account_passphrase[index] }
-        account: [80]u8
-        account = sign_in_account
-        {
-            Manage("sign_in_online", TextUntilNul(password[:]), TextUntilNul(account[:]))
-        }
-        for index: 0..password.count - 1 { password[index] = cast(u8)0 }
-        for index: 0..account.count - 1 { account[index] = cast(u8)0 }
-    }
+    if WideButton(8805, Label("entity.sign_in", "Sign in"), x, y, width) { SubmitOnlinePassword() }
     Note(8806, Label("entity.sign_in_online_help", "This works if you saved a backup online. Otherwise use your backup file or link a device."), x, y, width)
     if CanManage(ACCOUNT_DRIVE) && WideButton(849, "Google Drive", x, y, width, false) { Manage("drive_import") }
 }
@@ -1240,6 +1228,7 @@ Draw :: () {
         loaded = true
         dew_refresh = true
     }
+    if auth_open { DrawAuth(); return }
     if TelegramViewFrame(!state.host_navigation) { return }
     if ProfileLeaderboardFrame(!state.host_navigation) { return }
     if AchievementViewFrame(!state.host_navigation) { return }
@@ -1316,6 +1305,7 @@ Draw :: () {
 
 // Match Draw's page precedence when a host owns the title bar.
 CurrentPageTitle :: () -> string {
+    if auth_open { return Label("entity.sign_in", "Sign in") }
     if telegram_open { return "Telegram" }
     if profile_leaderboard_open { return Label("leaderboard_title", "Leaderboard") }
     if achievement_open { return Label("achievements_title", "Achievements") }
@@ -1328,6 +1318,12 @@ CurrentPageTitle :: () -> string {
 #program_export
 Main :: () -> s64 {
     mode := AppMode()
+    if mode == APP_COMMAND && AppCommand() == "root:auth" { AuthOpen(); AppReply("auth"); return 0 }
+    if mode == APP_COMMAND && auth_open && AppCommand() == "back" {
+        AuthBack()
+        AppReply("handled")
+        return 0
+    }
     if mode == APP_COMMAND && (AppCommand() == "referrals" || (AppCommand().count >= 10 && AppCommand()[:10] == "referrals:")) {
         ReferralViewReset()
         referral_code = .{}
@@ -1372,6 +1368,9 @@ Main :: () -> s64 {
         // Each root page replaces the last one, so a Dew or leaderboard page
         // left open never covers the page asked for next.
         if command == "root:profile" || command == "root:leaderboard" || command == "root:dew" || command == "root:appearance" {
+            auth_open = false
+            scroll_offset = 0
+            management_tick = 0
             referrals_open = false
             referrals_resume = false
             dew_page = false
@@ -1421,7 +1420,7 @@ Main :: () -> s64 {
         choosing_picture = false
         fields = .{}
     }
-    if mode == APP_COMMAND && AppCommand() == "account" { ManagementHome(PAGE_ACCOUNT) }
+    if mode == APP_COMMAND && AppCommand() == "account" { auth_open = false; ManagementHome(PAGE_ACCOUNT) }
     if mode == APP_COMMAND && AppCommand() == "dew" && AppSupports("entity.dew") {
         dew_page = true
         dew_refresh = true

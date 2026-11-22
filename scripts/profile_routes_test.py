@@ -21,14 +21,22 @@ entity_host_may_restart: bool;
 command: string;
 calls: s32;
 accept: bool = true;
-EntityHostCommand :: (page: string) -> bool { command = page; calls += 1; return accept }
+HostReply :: struct { reply: string }
+portable: HostReply;
+EntityHostCommand :: (page: string) -> bool {
+    command = page
+    calls += 1
+    portable.reply = ifx page == "root:auth" && accept then "auth" else ""
+    return accept
+}
 '''
-for name in ('EntityHostProfileRequest', 'EntityHostLeaderboard', 'EntityHostPage'):
+for name in ('EntityHostAuth', 'EntityHostAccount', 'EntityHostProfileRequest', 'EntityHostLeaderboard', 'EntityHostPage'):
     source += function(native, name) + '\n'
 source += '\n' + function(ROOT / 'src/browser_host.zi', 'BrowserServices') + '\n'
 source += function(ROOT / 'src/entity.zi', 'CurrentPageTitle').replace('#program_export\n', '') + '\n'
 source += '''
 telegram_open: bool;
+auth_open: bool;
 profile_leaderboard_open: bool;
 achievement_open: bool;
 dew_page: bool;
@@ -98,6 +106,10 @@ Check :: () -> s32 {
     if CurrentPageTitle() != "friends-title" { return 21 }
     management_page = 0
     if CurrentPageTitle() != "entity.title" { return 22 }
+    if !EntityHostAuth() || command != "root:auth" || !entity_host_may_restart { return 23 }
+    auth_open = true
+    if CurrentPageTitle() != "entity.sign_in" { return 24 }
+    if !EntityHostPage("profile") || command != "root:profile" { return 25 }
     return 42
 }
 '''
@@ -112,4 +124,4 @@ assert 'AppArgumentText(arguments[0]) == "entity.profile" && !browser_mini' in b
 assert 'opened := EntityHostProfileRequest(AppArgumentText(arguments[1]))' in browser
 assert 'if opened { browser_profile = true }' in browser
 assert 'ifx opened then "queued" else "unavailable"' in browser
-print('Entity profile route local tests: profile, leaderboard, Dew, rejected actions, command failure and mini guard passed')
+print('Entity profile route local tests: auth, profile, leaderboard, Dew, rejected actions, command failure and mini guard passed')

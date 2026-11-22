@@ -239,8 +239,11 @@ VM frames, save before closing the profile, and keep the page open if saving
 fails. Hosts that draw navigation pass `host_navigation = true` to
 `EntityHostOpen`.
 
-An account-required host opens `EntityHostAccount` and admits players only
-when `EntityHostPublicIdentity` returns a nonempty verified `owner`. The same
+An account-required host opens `EntityHostAuth` and draws `EntityHostFrame`
+inside its startup gate. The bundle command `root:auth` opens the same small
+sign-in and account creation dialog in other ZX hosts. Close the dialog and
+admit players only when `EntityHostPublicIdentity` returns a verified `owner`.
+Use `EntityHostPage("profile")` for an explicit settings action. The same
 snapshot provides the name, alias and public icon for host chrome. Resolve
 that icon with `entity/picture_image` and `EntityHostPicturePath`. The
 identity becomes empty when the provider signs out. Hosts with an on-screen

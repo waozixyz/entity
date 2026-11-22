@@ -1,0 +1,133 @@
+// Only sign-in and account creation are available at an account-required gate.
+auth_open: bool;
+auth_sign_in: bool;
+auth_scroll: s32;
+
+AuthOpen :: () {
+    ManagementHome(0)
+    auth_open = true
+    auth_sign_in = false
+    auth_scroll = 0
+    management_tick = 0
+    notice = ""
+}
+
+AuthBack :: () {
+    if management_waiting > management.completed { return }
+    if management.password_needed { Manage("import_cancel") }
+    auth_sign_in = false
+    auth_scroll = 0
+    PasswordClear()
+    notice = ""
+}
+
+SubmitBackupPassword :: () {
+    password: [512]u8
+    for index: 0..password.count - 1 { password[index] = account_passphrase[index] }
+    Manage("import_password", TextUntilNul(password[:]))
+    for index: 0..password.count - 1 { password[index] = cast(u8)0 }
+}
+
+SubmitOnlinePassword :: () {
+    password: [512]u8
+    for index: 0..password.count - 1 { password[index] = account_passphrase[index] }
+    account: [80]u8
+    account = sign_in_account
+    {
+        Manage("sign_in_online", TextUntilNul(password[:]), TextUntilNul(account[:]))
+    }
+    for index: 0..password.count - 1 { password[index] = cast(u8)0 }
+    for index: 0..account.count - 1 { account[index] = cast(u8)0 }
+}
+
+DrawAuth :: () {
+    session = AppSession()
+    scale = AppScale()
+    if scale <= 0.0 { scale = 1.0 }
+    area := AppBounds()
+    width := area.width - 24.0 * scale
+    if width > 460.0 * scale { width = 460.0 * scale }
+    height: float32 = 194.0 * scale
+    if auth_sign_in {
+        height = 134.0 * scale
+        if management.password_needed {
+            height += 176.0 * scale
+        } else {
+            if CanManage(ManagementOperation("sign_in_online")) { height += 172.0 * scale }
+            if CanManage(ACCOUNT_IMPORT | ACCOUNT_PASTE | ACCOUNT_DRIVE) { height += 60.0 * scale }
+            if CanManage(ACCOUNT_PASSKEY) { height += 60.0 * scale }
+        }
+    }
+    busy := management_waiting > management.completed
+    if busy || notice != "" { height += 48.0 * scale }
+    panel_height := height
+    if panel_height > area.height - 16.0 * scale { panel_height = area.height - 16.0 * scale }
+    if panel_height <= 0.0 || width <= 48.0 * scale { AppKeyboard(false); return }
+    panel := Rectangle.{area.x + (area.width - width) * 0.5, area.y + (area.height - panel_height) * 0.5, width, panel_height}
+    Box.Draw(session, Box.Props.{.key = 20480, .bounds = panel, .radius = 16.0 * scale,
+        .fill = ThemeOr("surface", 0x1c3330ff, 0xffffffff), .border = ThemeOr("border", 0x34514aff, 0xdde7e3ff)})
+    scroll := Scroll.Draw(session, Scroll.Props.{.key = 20481, .bounds = panel,
+        .content_height = cast(s32)height, .scroll_offset = auth_scroll, .scale = scale})
+    auth_scroll = scroll.scroll_offset
+    if !scroll.opened { AppKeyboard(false); return }
+    x := scroll.content.x + 20.0 * scale
+    y := scroll.content.y + 14.0 * scale
+    inner := width - 40.0 * scale
+    title := ifx auth_sign_in then Label("entity.sign_in", "Sign in") else Label("entity.account", "Account")
+    TextLine(20482, title, x, y, inner, 24)
+    y += 44.0 * scale
+    if management.available && !management.account {
+        if auth_sign_in { DrawAuthSignIn(x, *y, inner) }
+        else {
+            can_sign_in := CanManage(ManagementOperation("import_cancel") | ACCOUNT_PASSKEY)
+            if can_sign_in && WideButton(821, Label("entity.sign_in", "Sign in"), x, *y, inner, true) {
+                auth_sign_in = true
+                auth_scroll = 0
+                notice = ""
+            }
+            if CanManage(ACCOUNT_CREATE) && WideButton(820, Label("entity.create_account", "Create account"), x, *y, inner) { Manage("create") }
+        }
+    } else if !management.available {
+        Paragraph(20483, Label("entity.action_error", "Could not start this action"), x, y, inner, 42.0)
+    }
+    if busy { Muted(20484, Label("entity.working", "Working…"), x, y, inner) }
+    else if notice != "" && !management.account {
+        message := Label("entity.action_error", "Could not start this action")
+        if auth_sign_in { message = Label("entity.auth_error", "Could not sign in") }
+        if management.password_needed { message = Label("entity.auth_password_error", "Wrong password, or the backup file is damaged") }
+        Paragraph(20484, message, x, y, inner, 42.0)
+    }
+    unused End(session)
+    AppKeyboard(auth_sign_in && (fields[4].focused || fields[7].focused))
+}
+
+DrawAuthSignIn :: (x: float32, y: *float32, width: float32) {
+    backup := management.password_needed
+    online := CanManage(ManagementOperation("sign_in_online"))
+    if !backup && online {
+        unused EditField(7, sign_in_account[:], Label("entity.sign_in_account", "Username or public ID"), Rectangle.{x, y.*, width, 48.0 * scale}, 70)
+        y.* += 56.0 * scale
+    }
+    if backup || online {
+        submitted := EditField(4, account_passphrase[:], Label("entity.password", "Password"), Rectangle.{x, y.*, width, 48.0 * scale}, 160, true)
+        y.* += 56.0 * scale
+        if WideButton(ifx backup then 844 else 8805, Label("entity.sign_in", "Sign in"), x, y, width, true) ||
+            (submitted && AppFieldInput().commit) {
+            if backup { SubmitBackupPassword() }
+            else { SubmitOnlinePassword() }
+        }
+    }
+    if backup {
+        if WideButton(845, Label("entity.different_backup", "Use a different backup"), x, y, width) { Manage("import_cancel") }
+    } else {
+        if CanManage(ACCOUNT_IMPORT) {
+            if WideButton(805, Label("entity.choose_backup", "Choose backup file"), x, y, width) { Manage("import") }
+        } else if CanManage(ACCOUNT_PASTE) {
+            if WideButton(804, Label("entity.paste_backup", "Paste backup"), x, y, width) { Manage("import_paste") }
+        } else if CanManage(ACCOUNT_DRIVE) {
+            if WideButton(849, "Google Drive", x, y, width) { Manage("drive_import") }
+        }
+        if CanManage(ACCOUNT_PASSKEY) && WideButton(8830, Label("entity.passkey_sign_in", "Sign in with a passkey"), x, y, width) { Manage("passkey_sign_in") }
+    }
+    if WideButton(800, Label("entity.back", "Back"), x, y, width) { AuthBack() }
+}
