@@ -271,6 +271,11 @@ ProviderTrim :: (text: string) -> string {
 
 ProviderImportText :: (provider: *ManagementProvider, text: string, passphrase: string) {
     protected := RecoveryNeedsPassword(text)
+    if RecoveryIsSealed(text) && !RecoverySealedParse(text).valid {
+        ProviderForgetBackup(provider)
+        ProviderFinish(provider, "error", "That is not an account backup")
+        return
+    }
     if protected && passphrase == "" {
         if !CopyCString(text, provider.held_backup[:]) { ProviderFinish(provider, "error", "That is not an account backup"); return }
         ProviderFinish(provider, "password", "")

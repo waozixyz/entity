@@ -88,8 +88,12 @@ AccountStoreChooseFile :: (context: *void, save: bool, output: []u8) -> s32 {
     name: [128]u8
     suggested := ifx save then ProviderBackupFileName(*account_provider, name[:]) else ""
     #if #defined(PLATFORM_WEB) || #defined(_WIN32) {
-        return PickFile(FilePickerProps.{.title = ifx save then "Back up account" else "Sign in with your backup",
+        picked := PickFile(FilePickerProps.{.title = ifx save then "Back up account" else "Choose key file",
                 .filter = "Account backups | *.key *.json", .suggested_name = suggested, .save = save}, output)
+        #if #defined(PLATFORM_WEB) {
+            if picked == 1 && !save { unused CopyCString(TextUntilNul(output), account_picker_copy[:]) }
+        }
+        return picked
     } else #if #defined(ANDROID_BUILD) {
         if account_picker_result != 0 {
             result := account_picker_result
@@ -110,7 +114,7 @@ AccountStoreChooseFile :: (context: *void, save: bool, output: []u8) -> s32 {
         return 2
     } else {
         patterns: [2]string = .["*.key", "*.json"]
-        props := Dialog.FileDialogProps.{.title = ifx save then "Back up account" else "Sign in with your backup",
+        props := Dialog.FileDialogProps.{.title = ifx save then "Back up account" else "Choose key file",
             .filename = suggested, .save = save,
             .filter_name = "Account backups", .patterns = patterns[:]}
         selected := Dialog.FileDialog(props, output)
@@ -576,7 +580,7 @@ AccountStorePump :: () {
         }
     }
     ProviderPump(*account_provider)
-    #if #defined(ANDROID_BUILD) {
+    #if #defined(ANDROID_BUILD) || #defined(PLATFORM_WEB) {
         if account_picker_copy[0] != cast(u8)0 && !account_provider.delegated {
             unused RemoveFile(TextUntilNul(account_picker_copy[:]))
             account_picker_copy = .{}

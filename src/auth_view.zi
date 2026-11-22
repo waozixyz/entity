@@ -2,12 +2,14 @@
 auth_open: bool;
 auth_sign_in: bool;
 auth_scroll: s32;
+auth_operation: string;
 
 AuthOpen :: () {
     ManagementHome(0)
     auth_open = true
     auth_sign_in = false
     auth_scroll = 0
+    auth_operation = ""
     management_tick = 0
     notice = ""
 }
@@ -22,10 +24,43 @@ AuthBack :: () {
 }
 
 SubmitBackupPassword :: () {
+    if account_passphrase[0] == cast(u8)0 {
+        notice = "Enter your password"
+        return
+    }
     password: [512]u8
     for index: 0..password.count - 1 { password[index] = account_passphrase[index] }
     Manage("import_password", TextUntilNul(password[:]))
     for index: 0..password.count - 1 { password[index] = cast(u8)0 }
+}
+
+AuthProgress :: () -> string {
+    if auth_operation == "create" { return Label("entity.auth_creating", "Creating account…") }
+    if auth_operation == "import" { return Label("entity.auth_choosing", "Waiting for a key file…") }
+    if auth_operation == "import_password" { return Label("entity.auth_unlocking", "Unlocking key file…") }
+    return Label("entity.auth_signing_in", "Signing in…")
+}
+
+AuthError :: () -> string {
+    if notice == "Enter your password" { return Label("entity.auth_enter_password", "Enter your password") }
+    if notice == "Enter your username or public ID" { return Label("entity.auth_enter_account", "Enter your username or public ID") }
+    if management.password_needed {
+        return Label("entity.auth_password_retry", "Check the password and try again, or choose another key file.")
+    }
+    if notice == "Could not open the file chooser" {
+        return Label("entity.auth_picker_error", "Could not open the file picker. Try again.")
+    }
+    if notice == "Could not read the backup file" {
+        return Label("entity.auth_read_error", "Could not read the key file. Choose it again or try another file.")
+    }
+    if notice == "That is not an account backup" {
+        return Label("entity.auth_invalid_key", "Invalid or damaged key file. Choose another file.")
+    }
+    if !auth_sign_in { return Label("entity.auth_create_error", "Could not create the account. Try again.") }
+    if auth_operation == "sign_in_online" {
+        return Label("entity.auth_online_error", "Could not sign in. Check your account, password, and connection.")
+    }
+    return Label("entity.auth_sign_in_error", "Could not sign in. Try again or choose a key file.")
 }
 
 SubmitOnlinePassword :: () {
@@ -59,7 +94,8 @@ DrawAuth :: () {
         }
     }
     busy := management_waiting > management.completed
-    if busy || notice != "" { height += 48.0 * scale }
+    height += 52.0 * scale
+    if busy { height = 132.0 * scale }
     panel_height := height
     if panel_height > area.height - 16.0 * scale { panel_height = area.height - 16.0 * scale }
     if panel_height <= 0.0 || width <= 48.0 * scale { AppKeyboard(false); return }
@@ -74,9 +110,14 @@ DrawAuth :: () {
     y := scroll.content.y + 14.0 * scale
     inner := width - 40.0 * scale
     title := ifx auth_sign_in then Label("entity.sign_in", "Sign in") else Label("entity.account", "Account")
-    TextLine(20482, title, x, y, inner, 24)
+    if auth_sign_in && !busy {
+        if Button.Draw(session, Button.Props.{.key = 800, .id = 800, .label = Label("entity.back", "Back"),
+            .bounds = Rectangle.{x, y - 5.0 * scale, 44.0 * scale, 42.0 * scale}, .icon_only = true,
+            .icon_shape = "S1.8rr:M19 12H5M11 6L5 12L11 18", .emphasis = ButtonEmphasis.ButtonEmphasisGhost}) != 0 { AuthBack() }
+        TextLine(20482, title, x + 52.0 * scale, y, inner - 52.0 * scale, 24)
+    } else { TextLine(20482, title, x, y, inner, 24) }
     y += 44.0 * scale
-    if management.available && !management.account {
+    if !busy && management.available && !management.account {
         if auth_sign_in { DrawAuthSignIn(x, *y, inner) }
         else {
             can_sign_in := CanManage(ManagementOperation("import_cancel") | ACCOUNT_PASSKEY)
@@ -90,15 +131,13 @@ DrawAuth :: () {
     } else if !management.available {
         Paragraph(20483, Label("entity.action_error", "Could not start this action"), x, y, inner, 42.0)
     }
-    if busy { Muted(20484, Label("entity.working", "Working…"), x, y, inner) }
+    busy = management_waiting > management.completed
+    if busy { Muted(20484, AuthProgress(), x, y, inner) }
     else if notice != "" && !management.account {
-        message := Label("entity.action_error", "Could not start this action")
-        if auth_sign_in { message = Label("entity.auth_error", "Could not sign in") }
-        if management.password_needed { message = Label("entity.auth_password_error", "Wrong password, or the backup file is damaged") }
-        Paragraph(20484, message, x, y, inner, 42.0)
+        Paragraph(20484, AuthError(), x, y, inner, 52.0)
     }
     unused End(session)
-    AppKeyboard(auth_sign_in && (fields[4].focused || fields[7].focused))
+    AppKeyboard(!busy && auth_sign_in && (fields[4].focused || fields[7].focused))
 }
 
 DrawAuthSignIn :: (x: float32, y: *float32, width: float32) {
@@ -118,10 +157,10 @@ DrawAuthSignIn :: (x: float32, y: *float32, width: float32) {
         }
     }
     if backup {
-        if WideButton(845, Label("entity.different_backup", "Use a different backup"), x, y, width) { Manage("import_cancel") }
+        if WideButton(845, Label("entity.different_key_file", "Use another key file"), x, y, width) { Manage("import_cancel") }
     } else {
         if CanManage(ACCOUNT_IMPORT) {
-            if WideButton(805, Label("entity.choose_backup", "Choose backup file"), x, y, width) { Manage("import") }
+            if WideButton(805, Label("entity.choose_key_file", "Choose key file"), x, y, width) { Manage("import") }
         } else if CanManage(ACCOUNT_PASTE) {
             if WideButton(804, Label("entity.paste_backup", "Paste backup"), x, y, width) { Manage("import_paste") }
         } else if CanManage(ACCOUNT_DRIVE) {
@@ -129,5 +168,4 @@ DrawAuthSignIn :: (x: float32, y: *float32, width: float32) {
         }
         if CanManage(ACCOUNT_PASSKEY) && WideButton(8830, Label("entity.passkey_sign_in", "Sign in with a passkey"), x, y, width) { Manage("passkey_sign_in") }
     }
-    if WideButton(800, Label("entity.back", "Back"), x, y, width) { AuthBack() }
 }

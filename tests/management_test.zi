@@ -128,6 +128,8 @@ CheckBackupAndSignIn :: () -> s32 {
     if !Finished(provider, "import", "", "switch") || ProviderState(provider).password_needed || !Finished(provider, "switch_cancel", "", "cancelled") { return 126 }
     if !NativeWrite(TextUntilNul(backup_path[:]), "not a backup") || !Finished(provider, "import", "", "error") ||
     ProviderState(provider).password_needed { return 127 }
+    if !NativeWrite(TextUntilNul(backup_path[:]), RECOVERY_SEALED_HEADER) || !Finished(provider, "import", "", "error") ||
+    ProviderState(provider).password_needed { return 129 }
     unused RemoveFile(TextUntilNul(backup_path[:]))
 
     // The status reaches the profile bundle.

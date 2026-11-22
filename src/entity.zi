@@ -204,6 +204,7 @@ PollManagement :: () {
         message: Vec(u8)
         BuilderPrint(*message, "%", TextUntilNul(management.message[:]))
         notice = BuilderFinish(message)
+        if auth_open && TextUntilNul(management.result[:]) == "cancelled" { notice = "" }
         if management_waiting <= management.completed {
             management_waiting = 0
             created := management_creating && TextUntilNul(management.result[:]) == "ok"
@@ -265,6 +266,7 @@ Manage :: (operation: string, value: string = "", target: string = "", choice: s
         management.sequence = request.sequence
         management_tick = 0
         notice = ""
+        if auth_open { auth_operation = operation }
         // A host can leave the auth dialog as soon as the provider is ready.
         // Reserve the full profile's backup redirect for creation initiated there.
         if operation == "create" { management_creating = !auth_open }
@@ -922,7 +924,7 @@ SignInPage :: (x: float32, y: *float32, width: float32) {
     if CanManage(ACCOUNT_IMPORT) || CanManage(ACCOUNT_PASTE) {
         Note(8875, Label("entity.key_owns_identity", "Your .key file is your identity, and you own it. It signs you in on this device without any server."), x, y, width)
     }
-    if CanManage(ACCOUNT_IMPORT) && WideButton(805, Label("entity.choose_backup", "Choose backup file"), x, y, width, true) { Manage("import") }
+    if CanManage(ACCOUNT_IMPORT) && WideButton(805, Label("entity.choose_key_file", "Choose key file"), x, y, width, true) { Manage("import") }
     if CanManage(ACCOUNT_PASTE) && WideButton(804, Label("entity.paste_backup", "Paste backup"), x, y, width, !CanManage(ACCOUNT_IMPORT)) { Manage("import_paste") }
     if CanManage(ACCOUNT_IMPORT) || CanManage(ACCOUNT_PASTE) {
         Note(8876, Label("entity.easier_ways", "A passkey, password or Google are only easier ways in."), x, y, width)
