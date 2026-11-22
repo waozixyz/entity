@@ -44,6 +44,12 @@ entity_canvas_saved: float64;
 profile_document: string;
 entity_referral_command: string;
 found: bool = true;
+// Teardown also clears the host's content readers and extensions.
+EntityHostContent :: struct { activity: s32; locale: s32 }
+EntityHostExtensionsFixture :: struct { first: s32 }
+entity_host_content: EntityHostContent;
+entity_host_extensions: EntityHostExtensionsFixture;
+entity_host_extension_count: s32;
 open_ok: bool;
 save_ok: bool;
 allocated: bool;

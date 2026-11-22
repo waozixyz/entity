@@ -27,6 +27,10 @@ env.update(EM_NODE_JS=bun, JS_RUNTIME=bun, YUE_DESKTOP_RECOVERY='0',
 # enters Entity's root, so the cwd-aware front end runs them, including build-web.
 ziran = 'ziran'
 env['ZIRAN'] = ziran
+# Kryon's Gitea dependencies publish checked libraries only for Kryon's own
+# Ziran. A consumer on Entity's newer Ziran resolves them from source through
+# a profile nobody publishes (Ziran docs/PACKAGES.md, checked packages).
+env.setdefault('ZIRAN_ZX_PROFILE', 'source')
 consumer = work / 'consumer'
 consumer.mkdir(exist_ok=True)
 (consumer / 'src').mkdir(exist_ok=True)

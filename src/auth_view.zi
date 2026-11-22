@@ -101,9 +101,9 @@ DrawAuth :: () {
     if panel_height <= 0.0 || width <= 48.0 * scale { AppKeyboard(false); return }
     panel := Rectangle.{area.x + (area.width - width) * 0.5, area.y + (area.height - panel_height) * 0.5, width, panel_height}
     Box.Draw(session, Box.Props.{.key = 20480, .bounds = panel, .radius = 16.0 * scale,
-        .fill = ThemeOr("surface", 0x1c3330ff, 0xffffffff), .border = ThemeOr("border", 0x34514aff, 0xdde7e3ff)})
+            .fill = ThemeOr("surface", 0x1c3330ff, 0xffffffff), .border = ThemeOr("border", 0x34514aff, 0xdde7e3ff)})
     scroll := Scroll.Draw(session, Scroll.Props.{.key = 20481, .bounds = panel,
-        .content_height = cast(s32)height, .scroll_offset = auth_scroll, .scale = scale})
+            .content_height = cast(s32)height, .scroll_offset = auth_scroll, .scale = scale})
     auth_scroll = scroll.scroll_offset
     if !scroll.opened { AppKeyboard(false); return }
     x := scroll.content.x + 20.0 * scale
@@ -112,8 +112,8 @@ DrawAuth :: () {
     title := ifx auth_sign_in then Label("entity.sign_in", "Sign in") else Label("entity.account", "Account")
     if auth_sign_in && !busy {
         if Button.Draw(session, Button.Props.{.key = 800, .id = 800, .label = Label("entity.back", "Back"),
-            .bounds = Rectangle.{x, y - 5.0 * scale, 44.0 * scale, 42.0 * scale}, .icon_only = true,
-            .icon_shape = "S1.8rr:M19 12H5M11 6L5 12L11 18", .emphasis = ButtonEmphasis.ButtonEmphasisGhost}) != 0 { AuthBack() }
+                .bounds = Rectangle.{x, y - 5.0 * scale, 44.0 * scale, 42.0 * scale}, .icon_only = true,
+                .icon_shape = "S1.8rr:M19 12H5M11 6L5 12L11 18", .emphasis = ButtonEmphasis.ButtonEmphasisGhost}) != 0 { AuthBack() }
         TextLine(20482, title, x + 52.0 * scale, y, inner - 52.0 * scale, 24)
     } else { TextLine(20482, title, x, y, inner, 24) }
     y += 44.0 * scale
@@ -151,7 +151,7 @@ DrawAuthSignIn :: (x: float32, y: *float32, width: float32) {
         submitted := EditField(4, account_passphrase[:], Label("entity.password", "Password"), Rectangle.{x, y.*, width, 48.0 * scale}, 160, true)
         y.* += 56.0 * scale
         if WideButton(ifx backup then 844 else 8805, Label("entity.sign_in", "Sign in"), x, y, width, true) ||
-            (submitted && AppFieldInput().commit) {
+        (submitted && AppFieldInput().commit) {
             if backup { SubmitBackupPassword() }
             else { SubmitOnlinePassword() }
         }
