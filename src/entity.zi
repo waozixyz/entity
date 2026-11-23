@@ -2202,8 +2202,6 @@ PictureSetUnlocked :: (set: s32) -> bool {
 // Sets are unlocked by owning the app that ships them, so the host also
 // answers whether that app is installed. No catalog means a standalone
 // install, which offers every set whose images it carries.
-PictureSetInstalled :: #type (app: string) -> bool;
-picture_set_owned: PictureSetInstalled;
 PictureSetOwned :: (app: string) -> bool {
     if app == "" { return true }
     if picture_set_owned == null { return true }

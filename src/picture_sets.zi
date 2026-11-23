@@ -6,6 +6,12 @@
 //
 // Asset spec: PNG or WebP, 128x128, square, RGBA, bundle-relative path under
 // assets/entity/. See "Profile picture sets" in README.md.
+//
+// The host answers whether a set's owning app is installed. No catalog means
+// a standalone install, so a null hook offers every set.
+PictureSetInstalled :: #type (app: string) -> bool;
+picture_set_owned: PictureSetInstalled;
+
 PFP_SET_COUNT :: 1
 
 PfpSetName :: (set: s32) -> string {
