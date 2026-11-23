@@ -37,15 +37,6 @@
       "url": "https://git.waozi.xyz/ziranlang/mesh-client.git"
     },
     {
-      "commit": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3",
-      "dependencies": {"liboqs": "pd3dd4e68102d4642"},
-      "dependency_refs": {"liboqs": "main"},
-      "id": "p2960593a40472039",
-      "name": "Oqs",
-      "ref": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3",
-      "url": "https://git.waozi.xyz/ziranlang/oqs.git"
-    },
-    {
       "commit": "1844042d1ca751e62e61df7617dba19c98588339",
       "dependencies": {},
       "id": "p3b3c785a0e17e605",
@@ -88,6 +79,15 @@
       "name": "avif",
       "ref": "786871ec1d54fde303611a428ef31735bbdcc71d",
       "url": "https://git.waozi.xyz/ziranlang/avif.git"
+    },
+    {
+      "commit": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3",
+      "dependencies": {"liboqs": "pd3dd4e68102d4642"},
+      "dependency_refs": {"liboqs": "main"},
+      "id": "p7098ac9cd92f7e5f",
+      "name": "Oqs",
+      "ref": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3",
+      "url": "https://github.com/ziranlang/oqs.git"
     },
     {
       "commit": "b141d9c45db236335351c8a4b2a14b3ade27c937",
@@ -198,7 +198,7 @@
     }
   ],
   "root": {
-    "dependencies": {"curl": "p8da229d15597ab5c", "kryon": "p9549de24bad4d167", "mesh_client": "p26a11bcd81564528", "monocypher": "p966a7198f42a3ddc", "oqs": "p2960593a40472039", "qrcode": "p45124827e484331e", "zlib": "p82dbc05081cd4d96"},
+    "dependencies": {"curl": "p8da229d15597ab5c", "kryon": "p9549de24bad4d167", "mesh_client": "p26a11bcd81564528", "monocypher": "p966a7198f42a3ddc", "oqs": "p7098ac9cd92f7e5f", "qrcode": "p45124827e484331e", "zlib": "p82dbc05081cd4d96"},
     "dependency_refs": {"curl": "19b299005fbe2d895f4ad525cfdae62a2220c3ea", "kryon": "d97c19e86d0570b111ce0cd5548d1041ebdd08e9", "mesh_client": "d99d9e9802061f726773a0f89d15ec4ed3366957", "monocypher": "e65d27722a43e9ed88da1987f3ad5675503c8cad", "oqs": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3", "qrcode": "2944b2e668e735438d8ce24e47a39be3f5c36af5", "zlib": "51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf"},
     "name": "Entity"
   },
