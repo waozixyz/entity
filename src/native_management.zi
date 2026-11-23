@@ -584,6 +584,10 @@ ProviderBackedUpAction :: (provider: *ManagementProvider, owner: string, operati
 
 ProviderBackedUpPump :: (provider: *ManagementProvider) {
     state := ProviderState(provider)
+    ProviderBackedUpPumpFor(provider, *state)
+}
+
+ProviderBackedUpPumpFor :: (provider: *ManagementProvider, state: *Management) {
     // Another app can save or remove a backup while this account stays open.
     // Re-read the account-scoped receipt rather than caching it for the session.
     same_owner := TextUntilNul(state.public_id[:]) == TextUntilNul(provider.backed_up_owner[:])
@@ -693,6 +697,10 @@ ProviderOnlineFinish :: (provider: *ManagementProvider, result: string, message:
 // The node to ask before any account is signed in here.
 ProviderOnlineNode :: (provider: *ManagementProvider, output: []u8) -> bool {
     state := ProviderState(provider)
+    return ProviderStateOnlineNode(*state, output)
+}
+
+ProviderStateOnlineNode :: (state: *Management, output: []u8) -> bool {
     for index: 0..state.node_count - 1 {
         if state.nodes[index].active { return CopyCString(TextUntilNul(state.nodes[index].address[:]), output) }
     }
@@ -876,17 +884,22 @@ ProviderBridgeState :: (provider: *ManagementProvider, state: *Management) {
 // nothing waits for this, and a node without the route means no Google button.
 // Only Waozi's own node is ever offered Google: see SignInGoogleNodeAllowed.
 ProviderMethodsPump :: (provider: *ManagementProvider) {
+    state := ProviderState(provider)
+    ProviderMethodsPumpFor(provider, *state)
+}
+
+ProviderMethodsPumpFor :: (provider: *ManagementProvider, state: *Management) {
     active: [512]u8
-    allowed := ProviderOnlineNode(provider, active[:]) && SignInGoogleNodeAllowed(TextUntilNul(active[:]))
+    allowed := ProviderStateOnlineNode(state, active[:]) && SignInGoogleNodeAllowed(TextUntilNul(active[:]))
     if !allowed { provider.google_client[0] = cast(u8)0 }
     if !provider.bridge_known || !provider.bridge_google || provider.google_client[0] != cast(u8)0 { return }
     if provider.methods_asked {
         status: s32 = 0
-        state := HttpTransferPoll(*provider.methods_transfer, *status)
-        if state < 0 { return }
+        transfer := HttpTransferPoll(*provider.methods_transfer, *status)
+        if transfer < 0 { return }
         provider.methods_asked = false
         provider.methods_next = UnixNow() + 60
-        if state != 0 && status == 200 && allowed {
+        if transfer != 0 && status == 200 && allowed {
             unused SignInGoogleClient(TextUntilNul(provider.methods_reply[:]), provider.google_client[:])
         }
         return
@@ -894,7 +907,7 @@ ProviderMethodsPump :: (provider: *ManagementProvider) {
     if !allowed || UnixNow() < provider.methods_next { return }
     provider.methods_next = UnixNow() + 60
     node: [512]u8
-    if !ProviderOnlineNode(provider, node[:]) { return }
+    if !ProviderStateOnlineNode(state, node[:]) { return }
     address: [640]u8
     at: s64 = 0
     if !AccountBackupAppend(address[:], *at, TextUntilNul(node[:])) || !AccountBackupAppend(address[:], *at, SIGN_IN_METHODS_PATH) { return }
@@ -1212,6 +1225,10 @@ ProviderBackupStatusApply :: (provider: *ManagementProvider, reply: string) -> b
 // Network failures never create or remove either kind of evidence.
 ProviderBackupStatusPump :: (provider: *ManagementProvider) {
     state := ProviderState(provider)
+    ProviderBackupStatusPumpFor(provider, *state)
+}
+
+ProviderBackupStatusPumpFor :: (provider: *ManagementProvider, state: *Management) {
     client: Client
     available := state.account && provider.client != null && provider.client(provider.context, *client) &&
     client.identity.account_id == TextUntilNul(state.public_id[:])
@@ -1541,10 +1558,13 @@ ProviderStartNetwork :: (provider: *ManagementProvider, deleting: bool) {
 }
 
 ProviderPump :: (provider: *ManagementProvider) {
-    ProviderBackedUpPump(provider)
-    ProviderBackupStatusPump(provider)
+    // Building the state asks the host for its settings, sync status and
+    // nodes, a large share of a phone's frame, so a pump builds it once.
+    state := ProviderState(provider)
+    ProviderBackedUpPumpFor(provider, *state)
+    ProviderBackupStatusPumpFor(provider, *state)
     ProviderSharedPump(provider)
-    ProviderMethodsPump(provider)
+    ProviderMethodsPumpFor(provider, *state)
     if !provider.queue.pending { return }
     if !ProviderOwnerMatches(provider, *provider.queue.request) {
         if provider.drive_pending { DriveBackupCancel(); provider.drive_pending = false }
