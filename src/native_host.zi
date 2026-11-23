@@ -17,6 +17,7 @@
 #import "leaderboard_model"
 #import "friends_native"
 #import "model"
+#import "picture_sets"
 #import "profile_appearance"
 #import "native_files"
 #import "native_management"
@@ -165,7 +166,7 @@ EntityHostAllows :: (context: *void, name: string) -> bool {
     if name == "entity.activity" { return entity_host_content.activity != null }
     return name == "ReadStoreHost" || name == "WriteStoreHost" || name == "ClipboardCopyHost" ||
     name == REFERRAL_SERVICE || name == "AppLocaleHost" || name == "entity.management" || name == "entity.assets" || name == "entity.asset" || name == "entity.dew" || name == "entity.friends" || name == LEADERBOARD_SERVICE ||
-    name == PUBLICATIONS_SERVICE
+    name == "entity.profile" || name == PUBLICATIONS_SERVICE
 }
 EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *HostValue, count: s32, result: *HostValue) -> s32 {
     name := TextFromCString(function)
@@ -207,6 +208,19 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
             present := EntityAssetPresent(portable.app.bundle, AppArgumentText(arguments[1]))
             result.* = EntityHostText(ifx present then "available" else "missing")
             return 1
+        }
+        // One picture record for every game's HUD: the icon in current
+        // numbers, or an app-set image path when the choice is a set picture.
+        if service == "entity.profile" {
+            request := AppArgumentText(arguments[1])
+            if request == "picture" {
+                result.* = EntityHostText(EntityHostPictureAnswer())
+                return 1
+            }
+            if request == "" || request == "open" || request == "leaderboard" || request == "dew" {
+                result.* = EntityHostText(ifx EntityHostProfileRequest(request) then "queued" else "unavailable")
+                return 1
+            }
         }
         if service == "entity.assets" { result.* = EntityHostText(TextUntilNul(asset_folder[:])); return 1 }
         if service == "entity.management" {
@@ -299,6 +313,20 @@ EntityHostPicturePath :: (path: string) -> string {
     if !EntityHostPictureAsset(path) { return "" }
     out: Vec(u8)
     BuilderPrint(*out, "%/%", TextUntilNul(asset_folder[:]), path)
+    return BuilderFinish(out)
+}
+
+// The one picture record every game's HUD asks for. A set picture answers its
+// bundle-relative image path so the game draws it whole; every other picture
+// answers the account's icon in current numbers.
+EntityHostPictureAnswer :: () -> string {
+    state := EntityHostReadProfile()
+    if state.picture_kind == 3 {
+        image := PfpSetImageAt(state.set_picture)
+        if image != "" && EntityHostPictureAsset(image) { return image }
+    }
+    out: Vec(u8)
+    BuilderPrint(*out, "%", EntityPublicIcon(state))
     return BuilderFinish(out)
 }
 

@@ -2,21 +2,23 @@
 // Never infer availability from old extracted files in an account folder.
 #import "std/bundle_host"
 #import "std/byte_text_linux"
+#import "picture_sets"
 
 // Native extraction and hosted image access must agree on this exact set.
-// Game thumbnails are optional, but may be used when the bundle contains them.
-ENTITY_PROFILE_ASSET_COUNT :: 17
+// The fixed pictures come first; every app picture set is appended after
+// them, declared only in picture_sets.zi. Adding a set is therefore a data
+// change there, and this list, the picker and every host follow it.
+ENTITY_PROFILE_FIXED_COUNT :: 9
+ENTITY_PROFILE_ASSET_COUNT :: ENTITY_PROFILE_FIXED_COUNT + PFP_SET_IMAGE_COUNT
 EntityProfileAssetAt :: (index: s32) -> string {
-    names: [17]string = .[
+    names: [ENTITY_PROFILE_FIXED_COUNT]string = .[
     "assets/entity/pfp.webp", "assets/entity/flowers.webp",
     "assets/entity/abstract-jade.webp", "assets/entity/abstract-amber.webp", "assets/entity/abstract-violet.webp",
     "assets/entity/wurm-special-skins.webp", "assets/entity/wurm-skins.webp",
-    "assets/entity/wurm-reward-skins.webp", "assets/entity/wurm-base.webp",
-    "assets/entity/shovey-0.png", "assets/entity/shovey-1.png", "assets/entity/shovey-2.png",
-    "assets/entity/shovey-3.png", "assets/entity/shovey-4.png", "assets/entity/shovey-5.png",
-    "assets/entity/shovey-6.png", "assets/entity/shovey-7.png"]
-    if index < 0 || index >= names.count { return "" }
-    return names[index]
+    "assets/entity/wurm-reward-skins.webp", "assets/entity/wurm-base.webp"]
+    if index < 0 || index >= ENTITY_PROFILE_ASSET_COUNT { return "" }
+    if index < ENTITY_PROFILE_FIXED_COUNT { return names[index] }
+    return PfpSetImageAt(index - ENTITY_PROFILE_FIXED_COUNT)
 }
 
 EntityProfileAssetName :: (path: string) -> bool {

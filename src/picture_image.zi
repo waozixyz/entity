@@ -2,6 +2,7 @@
 // that bundle those assets under assets/entity (Breeze, Werkzeug, the games)
 // show people's pictures the same way, abstract pictures included.
 #import "model"
+#import "picture_sets"
 #import "kryon/geometry"
 Image :: #import "kryon/image";
 
@@ -22,5 +23,15 @@ EntityIconImage :: (icon: s32, bounds: Rectangle, alt: string) -> Image.Props {
     }
     image.asset_path = "assets/entity/pfp.webp"
     image.source = Rectangle.{cast(float32)(picture % 5) * 64.0, cast(float32)(picture / 5) * 64.0, 64.0, 64.0}
+    return image
+}
+
+// One profile picture as every host draws it, set pictures included. The
+// image is a whole file, so hosts must stage the declared set assets.
+EntityStateImage :: (state: EntityState, bounds: Rectangle, alt: string) -> Image.Props {
+    if state.picture_kind != 3 { return EntityIconImage(EntityPublicIcon(state), bounds, alt) }
+    image := Image.Props.{.bounds = bounds, .alt_text = alt,
+        .fit = Image.ImageFit.ImageFitContain, .radius = bounds.width * 0.5}
+    image.asset_path = PfpSetImageAt(state.set_picture)
     return image
 }

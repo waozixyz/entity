@@ -7,6 +7,7 @@
 #import "std/vec"
 Json :: #import "std/json_scan";
 #import "node_url"
+#import "picture_sets"
 
 ENTITY_IDENTITY :: 1
 ENTITY_INTENTION :: 2
@@ -55,9 +56,12 @@ EntityState :: struct {
     name: [64]u8
     intention: [128]u8
     picture: s32
-    // Classic icon or abstract artwork.
+    // Classic icon, abstract artwork, or a picture from an app's set.
+    // Kind 3 keeps the set picture in `set_picture`.
     picture_kind: s32
     abstract_picture: s32
+    // Flattened index into the app picture sets; kind 3 only.
+    set_picture: s32
     // Millisecond time of the last explicit appearance choice.
     appearance_changed: s64
     pictures: s32
@@ -120,6 +124,7 @@ EntityEncode :: (state: EntityState) -> string {
     BuilderPrint(*out, ",\"intention\":")
     EntityQuote(*out, TextUntilNul(state.intention[:]))
     BuilderPrint(*out, ",\"picture_kind\":%,\"abstract_picture\":%", state.picture_kind, state.abstract_picture)
+    if state.picture_kind == 3 { BuilderPrint(*out, ",\"set_picture\":%", state.set_picture) }
     BuilderPrint(*out, ",\"appearance_changed\":%", state.appearance_changed)
     BuilderPrint(*out, ",\"host_navigation\":%", ifx state.host_navigation then 1 else 0)
     BuilderPrint(*out, ",\"profile_sections\":%", state.profile_sections)
@@ -194,8 +199,11 @@ EntityDecode :: (text: string, output: *EntityState) -> bool {
     if state.picture < 0 { return false }
     kind_at := Json.FieldAt(text, 0, "picture_kind")
     abstract_at := Json.FieldAt(text, 0, "abstract_picture")
-    state.picture_kind = ifx kind_at < 0 then 0 else EntityNumber(text, kind_at, 0, 2)
+    state.picture_kind = ifx kind_at < 0 then 0 else EntityNumber(text, kind_at, 0, 3)
     state.abstract_picture = ifx abstract_at < 0 then 0 else EntityNumber(text, abstract_at, 0, 2)
+    set_at := Json.FieldAt(text, 0, "set_picture")
+    state.set_picture = ifx set_at < 0 then 0 else EntityNumber(text, set_at, 0, PFP_SET_IMAGE_COUNT - 1)
+    if state.set_picture < 0 { return false }
     changed_at := Json.FieldAt(text, 0, "appearance_changed")
     if changed_at >= 0 {
         changed := Json.ReadNumber(text, changed_at)
@@ -206,6 +214,9 @@ EntityDecode :: (text: string, output: *EntityState) -> bool {
     if state.picture_kind < 0 || state.abstract_picture < 0 { return false }
     // Kind 2 was the removed Avatar; those profiles show their Classic icon.
     if state.picture_kind == 2 { state.picture_kind = 0 }
+    // A set picture whose image is no longer declared falls back, keeping
+    // every other saved choice exactly as it was.
+    if state.picture_kind == 3 && !EntitySetPictureValid(state) { state.picture_kind = 0 }
     picture_keys: [1]string = .["pictures"]
     picture_at: [1]s32
     unused Json.ObjectPositions(text, 0, picture_keys[:], picture_at[:])
@@ -292,9 +303,11 @@ EntityAbstractPictureAsset :: (index: s32) -> string {
 }
 
 // Kryon pictures keep their Kryon icon numbers (41-65, 124-126); the three
-// abstract pictures are 127-129.
+// abstract pictures are 127-129. An app-set picture has no node number: it
+// travels in the shared appearance record, so it publishes nothing.
 EntityPictureIcon :: (kind: s32, picture: s32, abstract: s32) -> s32 {
     if kind == 1 { return 127 + abstract }
+    if kind == 3 { return 0 }
     return ifx picture < 25 then picture + 41 else picture - 25 + 124
 }
 
@@ -338,6 +351,22 @@ EntityWithPublicIcon :: (state: EntityState, icon: s32) -> EntityState {
         result.picture = picture
     }
     return result
+}
+
+// The profile showing one picture of an app set, addressed by its flattened
+// index. A set must be unlocked; an unknown picture keeps the current one.
+EntityWithSetPicture :: (state: EntityState, picture: s32) -> EntityState {
+    result := state
+    if PfpSetImageAt(picture) == "" { return result }
+    result.picture_kind = 3
+    result.set_picture = picture
+    return result
+}
+
+// A saved set picture stays only while its image is still declared, so a
+// removed set falls back to the person's Classic icon instead of nothing.
+EntitySetPictureValid :: (state: EntityState) -> bool {
+    return state.set_picture >= 0 && state.set_picture < PFP_SET_IMAGE_COUNT && PfpSetImageAt(state.set_picture) != ""
 }
 
 // How a person's node icon is shown, in current numbers. Someone without a

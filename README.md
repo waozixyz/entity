@@ -65,6 +65,53 @@ through the build queue to exercise those images with synthetic rows on private
 Xvfb; it never pumps an account or connects to a provider. `--project DIR` can
 exercise a consumer's pinned Entity host before adopting a fix.
 
+## Profile picture sets
+
+One picture record is shared by every app. `EntityState` keeps the picture in
+`picture_kind` (0 Classic, 1 abstract, 3 an app set), and the account's
+`entity.profile-appearance.v1` record carries the choice to every other app
+through the node's ordinary sync, so a picture picked anywhere shows
+everywhere. A saved choice stays valid across releases: a set picture whose
+image is no longer declared falls back to the owner's Classic icon, and every
+other saved choice is untouched.
+
+Apps unlock picture sets. Installing an app unlocks that app's set, and only
+unlocked sets appear in the picker. `src/picture_sets.zi` is the whole
+declaration:
+
+| Function | Meaning |
+|---|---|
+| `PFP_SET_COUNT` | number of declared sets |
+| `PfpSetName(set)` | stable set name, also its identity in the record |
+| `PfpSetApp(set)` | app that unlocks the set; `""` means always offered |
+| `PfpSetFirst(set)` | offset of the set's first image in the flattened list |
+| `PfpSetCount(set)` | images in the set |
+| `PfpSetImageAt(index)` | bundle-relative path of one flattened image |
+| `PfpSetImage(set, index)` | path of one picture inside a set |
+
+Adding a set is a data change, not a code change: append its name, app and
+images in `src/picture_sets.zi`, drop the images in `assets/entity/`, then add
+them to `asset-groups.json` (`profile` group) and to the `native-profile`
+artifact inputs in `ziran.toml`. The picker, native extraction, `entity.asset`
+and every host read the same list.
+
+### Asset spec for generated pictures
+
+- Path: `assets/entity/<set>-<index>.png` or `.webp`, bundle-relative, one
+  picture per file. No sprite atlases: a set picture is drawn whole.
+- Size: 128x128 pixels, square, 1:1.
+- Format: PNG or lossless WebP, RGBA with transparency outside the circle.
+- Framing: one centred character portrait filling the square; the UI crops it
+  with a circular mask, so nothing meaningful may touch a corner.
+- Naming: lowercase `[a-z0-9-]`, `<set>-<index>` with a zero-based index.
+
+A set picture carries no node icon number. The node accepts only its own icon
+selectors, so set pictures travel in the appearance record and the account's
+`profile_icon` keeps the person's last icon for other clients.
+
+`entity.profile` answers `picture` for game HUDs: the account's icon in current
+numbers, or the bundle-relative image path when the choice is a set picture.
+
 ## Visual reference and checks
 
 The generated [design reference](design/entity-reference.png) informed the native

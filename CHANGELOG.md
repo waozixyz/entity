@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Share one profile picture record across every app: the `entity.profile-appearance.v1` record now carries an app-set picture too, so a choice made anywhere shows everywhere and saved choices stay valid.
+- Add app-unlocked profile picture sets declared in `src/picture_sets.zi`; installing an app unlocks its set, and the picker, native extraction and `entity.asset` read that one list, so adding a set is a data change.
+- `entity.profile` answers `picture` for game HUDs: the account's icon in current numbers, or a set picture's bundle-relative image path.
 - Build with Ziran 8133bd41 and Kryon d97c19e8, the Kryon source Breeze, Apps, Entity, Plot, Game2D and CSS share.
 - Add a reusable sign-in and registration dialog for account-required hosts.
 - Clarify key-file sign-in, show progress, and keep a protected file selected for password retries.

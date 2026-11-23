@@ -1,5 +1,6 @@
 #import, file "../src/model.zi";
 #import, file "../src/node_url.zi";
+#import, file "../src/picture_sets.zi";
 #import "std/c_string"
 #import "std/text_buffer"
 
@@ -39,6 +40,25 @@ main :: () -> s32 {
         current := icon >= 41 && icon <= 65 || icon >= 124 && icon <= 129
         if EntityPublicIconChosen(icon) != current { return 92 }
     }
+    // An app-set picture has no node number and keeps every other choice.
+    set_shown := EntityWithSetPicture(EntityDefault(), 3)
+    if set_shown.picture_kind != 3 || set_shown.set_picture != 3 { return 97 }
+    if EntityPublicIcon(set_shown) != 0 || EntityPublicIconChosen(EntityPublicIcon(set_shown)) { return 98 }
+    if EntityWithSetPicture(set_shown, PFP_SET_IMAGE_COUNT).set_picture != 3 { return 99 }
+    set_round := EntityDefault()
+    if !EntityDecode(EntityEncode(set_shown), *set_round) { return 100 }
+    if set_round.picture_kind != 3 || set_round.set_picture != 3 { return 101 }
+    // A saved set picture stays valid exactly while its image is declared, so
+    // removing a set falls back instead of leaving a picture that draws nothing.
+    declared: EntityState
+    if !EntitySetPictureValid(declared) { return 102 }
+    declared.set_picture = PFP_SET_IMAGE_COUNT
+    if EntitySetPictureValid(declared) { return 103 }
+    declared.set_picture = -1
+    if EntitySetPictureValid(declared) { return 104 }
+    // An out-of-range set picture is refused whole, never clamped into another
+    // person's choice.
+    if EntityDecode("{\"version\":1,\"name\":\"\",\"intention\":\"\",\"picture\":4,\"picture_kind\":3,\"set_picture\":99,\"theme\":0,\"accent\":0,\"material\":1,\"controls\":0,\"preferred\":0,\"nodes\":[\"https://example.com\"],\"extensions\":[]}", *set_round) { return 105 }
     // Friends show their own picture in current numbers, older numbers mapped.
     if EntityFriendIcon(55, "a") != 55 || EntityFriendIcon(125, "a") != 125 || EntityFriendIcon(128, "a") != 128 { return 93 }
     if EntityFriendIcon(1, "a") != 42 || EntityFriendIcon(11, "a") != 65 { return 94 }

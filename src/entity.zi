@@ -1,6 +1,7 @@
 // One profile UI. Hosts supply entity.json through the ordinary scoped store
 // interface; extension replies name only routes supplied by that host.
 #import "model"
+#import "picture_sets"
 #import "picture_image"
 #import "profile_appearance"
 #import "achievement_view"
@@ -2068,7 +2069,8 @@ DrawDew :: () {
 }
 
 OpenPicturePicker :: () {
-    picture_tab = ifx state.picture_kind == 1 then 0 else 1
+    picture_tab = ifx state.picture_kind == 3 then 2 else ifx state.picture_kind == 1 then 0 else 1
+    if picture_tab == 2 && PictureSetsAvailable() == 0 { picture_tab = 1 }
     choosing_picture = true
     picture_scroll = 0
     fields = .{}
@@ -2085,7 +2087,16 @@ AbstractPicture :: (index: s32, bounds: Rectangle) -> Image.Props {
 }
 
 ProfilePicture :: (id: s32, bounds: Rectangle) {
-    if state.picture_kind == 1 { Image.Draw(session, AbstractPicture(state.abstract_picture, bounds)) }
+    if state.picture_kind == 3 {
+        image := EntityStateImage(state, bounds, Label("entity.picture", "Profile picture"))
+        if asset_root[0] != 0 {
+            path: Vec(u8)
+            BuilderPrint(*path, "%/%", TextUntilNul(asset_root[:]), image.asset_path)
+            image.asset_path = BuilderFinish(path)
+        }
+        Image.Draw(session, image)
+    }
+    else if state.picture_kind == 1 { Image.Draw(session, AbstractPicture(state.abstract_picture, bounds)) }
     else { Image.Draw(session, Picture(state.picture, bounds)) }
     if Button.Draw(session, Button.Props.{.key = cast(u64)id, .id = id, .bounds = bounds,
             .label = Label("entity.change_picture", "Change picture"), .invisible = true}) != 0 {
@@ -2116,14 +2127,24 @@ PictureModal :: () {
     if modal.dismissed || modal.right_clicked { choosing_picture = false }
     if !modal.opened { return }
     content := modal.layout.content
-    labels: [2]string = .[Label("entity.abstract", "Abstract"), Label("entity.classic", "Classic")]
-    half := (content.width - 8.0 * scale) / 2.0
-    for index: cast(s32)0..1 {
+    // Sets appear only for apps this install unlocks, through entity.asset.
+    unlocked := PictureSetsAvailable()
+    tabs: s32 = ifx unlocked > 0 then 3 else 2
+    labels: [3]string = .[Label("entity.abstract", "Abstract"), Label("entity.classic", "Classic"),
+    Label("entity.sets", "Sets")]
+    half := (content.width - 8.0 * scale * cast(float32)(tabs - 1)) / cast(float32)tabs
+    for index: cast(s32)0..tabs - 1 {
         if Action(76100 + index, labels[index], Rectangle.{content.x + cast(float32)index * (half + 8.0 * scale),
                 content.y, half, 44.0 * scale}, picture_tab == index) { picture_tab = index; picture_scroll = 0 }
     }
     content.y += 56.0 * scale
     content.height -= 56.0 * scale
+    if picture_tab == 2 {
+        SetPictures(content, labels[2])
+        unused End(session)
+        AppKeyboard(false)
+        return
+    }
     {
         columns := cast(s32)((content.width + 12.0 * scale) / (76.0 * scale))
         if columns < 3 { columns = 3 }
@@ -2153,6 +2174,84 @@ PictureModal :: () {
     }
     unused End(session)
     AppKeyboard(false)
+}
+
+// Which app sets this install may offer: a set counts when its app is known
+// and every image it declares is present in the current bundle.
+PictureSetsAvailable :: () -> s32 {
+    count: s32 = 0
+    for set: cast(s32)0..PFP_SET_COUNT - 1 {
+        if PictureSetUnlocked(set) { count += 1 }
+    }
+    return count
+}
+
+// Whether this install carries a set's images, asked of the host through the
+// same bundle-relative entity.asset service the leaderboard uses.
+PictureSetUnlocked :: (set: s32) -> bool {
+    if PfpSetName(set) == "" { return false }
+    if !PictureSetOwned(PfpSetApp(set)) { return false }
+    for picture: cast(s32)0..PfpSetCount(set) - 1 {
+        image := PfpSetImage(set, picture)
+        if image == "" { return false }
+        if AppSupports("entity.asset") && AppService("entity.asset", image) != "available" { return false }
+    }
+    return true
+}
+
+// Sets are unlocked by owning the app that ships them, so the host also
+// answers whether that app is installed. No catalog means a standalone
+// install, which offers every set whose images it carries.
+PictureSetInstalled :: #type (app: string) -> bool;
+picture_set_owned: PictureSetInstalled;
+PictureSetOwned :: (app: string) -> bool {
+    if app == "" { return true }
+    if picture_set_owned == null { return true }
+    return picture_set_owned(app)
+}
+
+// Every unlocked set's pictures, in set order, as one grid.
+SetPictures :: (content: Rectangle, label: string) {
+    columns := cast(s32)((content.width + 12.0 * scale) / (76.0 * scale))
+    if columns < 3 { columns = 3 }
+    if columns > 7 { columns = 7 }
+    row_count: s32 = 0
+    for set: cast(s32)0..PFP_SET_COUNT - 1 {
+        if PictureSetUnlocked(set) { row_count += PfpSetCount(set) }
+    }
+    scroll := Scroll.Draw(session, Scroll.Props.{.key = cast(u64)76310, .bounds = content,
+            .content_height = ((row_count + columns - 1) / columns) * cast(s32)(84.0 * scale), .scroll_offset = picture_scroll, .scale = scale})
+    picture_scroll = scroll.scroll_offset
+    if !scroll.opened { return }
+    size := 64.0 * scale
+    gap := (content.width - cast(float32)columns * size) / cast(float32)(columns - 1)
+    position: s32 = 0
+    for set: cast(s32)0..PFP_SET_COUNT - 1 {
+        if !PictureSetUnlocked(set) { continue }
+        for index: cast(s32)0..PfpSetCount(set) - 1 {
+            picture := PfpSetFirst(set) + index
+            image := Image.Props.{.bounds = Rectangle.{}, .alt_text = label,
+                .fit = Image.ImageFit.ImageFitContain, .radius = size * 0.5}
+            image.asset_path = PfpSetImage(set, index)
+            image.key = cast(u64)(76600 + picture)
+            selected := state.picture_kind == 3 && state.set_picture == picture
+            if Button.Draw(session, Button.Props.{.key = cast(u64)(76400 + picture), .id = 76400 + picture,
+                    .label = label, .icon_only = true, .image = image, .selected = selected,
+                    .bounds = Rectangle.{content.x + cast(float32)(position % columns) * (size + gap),
+                        scroll.content.y + cast(float32)(position / columns) * 84.0 * scale, size, size}}) != 0 {
+                SelectSetPicture(picture)
+            }
+            position += 1
+        }
+    }
+    unused End(session)
+}
+
+SelectSetPicture :: (picture: s32) {
+    previous := state
+    state = EntityWithSetPicture(state, picture)
+    if Save() { choosing_picture = false }
+    else { state = previous }
 }
 
 ExtensionButton :: (id: s32, route: string, label: string, left: float32, top: *float32, width: float32) {

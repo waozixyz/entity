@@ -1,5 +1,6 @@
 // One versioned appearance record for the Mesh account, independent of app.
 #import "model"
+#import "picture_sets"
 #import "std/json_scan"
 #import "std/text_buffer"
 #import "std/c_string"
@@ -14,11 +15,13 @@ ProfileAppearanceRefresh :: (state: *EntityState, incoming: EntityState) -> bool
     incoming.appearance_changed < state.appearance_changed { return false }
     if incoming.appearance_changed == state.appearance_changed && state.appearance_changed > 0 { return false }
     changed := state.picture_kind != incoming.picture_kind || state.picture != incoming.picture ||
-    state.abstract_picture != incoming.abstract_picture || state.appearance_changed != incoming.appearance_changed
+    state.abstract_picture != incoming.abstract_picture || state.set_picture != incoming.set_picture ||
+    state.appearance_changed != incoming.appearance_changed
     if !changed { return false }
     state.picture_kind = incoming.picture_kind
     state.picture = incoming.picture
     state.abstract_picture = incoming.abstract_picture
+    state.set_picture = incoming.set_picture
     state.appearance_changed = incoming.appearance_changed
     return true
 }
@@ -26,10 +29,12 @@ ProfileAppearanceRefresh :: (state: *EntityState, incoming: EntityState) -> bool
 ProfileAppearanceRead :: (document: string, state: *EntityState) -> bool {
     if document.count < 2 || document.count > 2048 || Space(document, ValueEnd(document, 0, 0)) != document.count { return false }
     version := EntityNumber(document, FieldAt(document, 0, "version"), 1, 1)
-    kind := EntityNumber(document, FieldAt(document, 0, "picture_kind"), 0, 2)
+    kind := EntityNumber(document, FieldAt(document, 0, "picture_kind"), 0, 3)
     picture := EntityNumber(document, FieldAt(document, 0, "picture"), 0, 27)
     abstract := EntityNumber(document, FieldAt(document, 0, "abstract_picture"), 0, 2)
-    if version != 1 || kind < 0 || picture < 0 || abstract < 0 { return false }
+    set_at := FieldAt(document, 0, "set_picture")
+    set := ifx set_at < 0 then 0 else EntityNumber(document, set_at, 0, PFP_SET_IMAGE_COUNT - 1)
+    if version != 1 || kind < 0 || picture < 0 || abstract < 0 || set < 0 { return false }
     changed_at := FieldAt(document, 0, "appearance_changed")
     changed: s64
     if changed_at >= 0 {
@@ -40,13 +45,15 @@ ProfileAppearanceRead :: (document: string, state: *EntityState) -> bool {
     }
     state.picture_kind = ifx kind == 2 then 0 else kind
     state.abstract_picture = abstract
+    state.set_picture = set
     state.appearance_changed = changed
     if (state.pictures & (1 << picture)) != 0 { state.picture = picture }
+    if state.picture_kind == 3 && !EntitySetPictureValid(state.*) { state.picture_kind = 0 }
     return true
 }
 ProfileAppearanceWrite :: (state: EntityState) -> string {
     out: Vec(u8)
-    BuilderPrint(*out, "{\"version\":1,\"picture_kind\":%,\"picture\":%,\"abstract_picture\":%,\"appearance_changed\":%}", state.picture_kind, state.picture, state.abstract_picture, state.appearance_changed)
+    BuilderPrint(*out, "{\"version\":1,\"picture_kind\":%,\"picture\":%,\"abstract_picture\":%,\"set_picture\":%,\"appearance_changed\":%}", state.picture_kind, state.picture, state.abstract_picture, state.set_picture, state.appearance_changed)
     return BuilderFinish(out)
 }
 ProfileAppearancePut :: (state: EntityState) -> string {
