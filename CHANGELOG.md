@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Build with Ziran 8133bd41 and Kryon a04a3ba1, the Kryon source Breeze, Apps, Entity, Plot, Game2D and CSS share.
+- Build with Ziran 8133bd41 and Kryon d97c19e8, the Kryon source Breeze, Apps, Entity, Plot, Game2D and CSS share.
 - Add a reusable sign-in and registration dialog for account-required hosts.
 - Clarify key-file sign-in, show progress, and keep a protected file selected for password retries.
 - Pin the web-target ZX toolchain and lock all 46 Entity exports for registry publishing.
