@@ -1,48 +1,49 @@
 // App-unlocked profile picture sets, shared by every host through the one
 // appearance record. Adding a set is a data change: append its name, owning
 // app and image paths below and drop the images into assets/entity/.
-// The owning app gates the set through the entity.asset availability service,
-// so a set is offered only when the app that ships it is installed.
+// Hosts gate the set through account ownership and asset availability. Jungle
+// saves its first-launch unlock in the signed-in account's synced records.
 //
 // Asset spec: PNG or WebP, 128x128, square, RGBA, bundle-relative path under
 // assets/entity/. See "Profile picture sets" in README.md.
 //
 // The host answers whether a set's owning app is installed. No catalog means
-// a standalone install, so a null hook offers every set.
+// a standalone install; Jungle still requires its account unlock.
 PictureSetInstalled :: #type (app: string) -> bool;
 picture_set_owned: PictureSetInstalled;
 
-PFP_SET_COUNT :: 1
+PFP_SET_COUNT :: 2
 
 PfpSetName :: (set: s32) -> string {
-    names: [PFP_SET_COUNT]string = .["shovey"]
+    names: [PFP_SET_COUNT]string = .["shovey", "jungle"]
     return ifx set >= 0 && set < PFP_SET_COUNT then names[set] else ""
 }
 
-// The app whose installation unlocks the set; "" means always offered.
+// The app that owns the set; "" means always offered.
 PfpSetApp :: (set: s32) -> string {
-    apps: [PFP_SET_COUNT]string = .["shovey"]
+    apps: [PFP_SET_COUNT]string = .["shovey", "jungle"]
     return ifx set >= 0 && set < PFP_SET_COUNT then apps[set] else ""
 }
 
 PfpSetFirst :: (set: s32) -> s32 {
-    firsts: [PFP_SET_COUNT]s32 = .[0]
+    firsts: [PFP_SET_COUNT]s32 = .[0, 8]
     return ifx set >= 0 && set < PFP_SET_COUNT then firsts[set] else -1
 }
 
 PfpSetCount :: (set: s32) -> s32 {
-    counts: [PFP_SET_COUNT]s32 = .[8]
+    counts: [PFP_SET_COUNT]s32 = .[8, 2]
     return ifx set >= 0 && set < PFP_SET_COUNT then counts[set] else 0
 }
 
-PFP_SET_IMAGE_COUNT :: 8
+PFP_SET_IMAGE_COUNT :: 10
 
 // Every set image in set order, flattened by PfpSetFirst.
 PfpSetImageAt :: (index: s32) -> string {
     images: [PFP_SET_IMAGE_COUNT]string = .[
     "assets/entity/shovey-0.png", "assets/entity/shovey-1.png", "assets/entity/shovey-2.png",
     "assets/entity/shovey-3.png", "assets/entity/shovey-4.png", "assets/entity/shovey-5.png",
-    "assets/entity/shovey-6.png", "assets/entity/shovey-7.png"]
+    "assets/entity/shovey-6.png", "assets/entity/shovey-7.png",
+    "assets/entity/jungle-tiger.png", "assets/entity/jungle-toucan.png"]
     return ifx index >= 0 && index < PFP_SET_IMAGE_COUNT then images[index] else ""
 }
 

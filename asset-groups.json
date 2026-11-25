@@ -4,7 +4,9 @@
     "assets/entity/abstract-jade.webp",
     "assets/entity/abstract-violet.webp",
     "assets/entity/flowers.webp",
-    "assets/entity/pfp.webp"
+    "assets/entity/pfp.webp",
+    "assets/entity/jungle-tiger.png",
+    "assets/entity/jungle-toucan.png"
   ],
   "leaderboard": [
     "assets/entity/wurm-base.webp",

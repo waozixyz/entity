@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Keep the entered username after a failed password sign-in.
+- Pin Ziran afc90dd3 for host records shared across dependency aliases.
+- Add Jungle animal portraits, unlocked for the account on its first Jungle launch.
+
 - Pin Ziran ba28d7c0 and Kryon 6a41ba74 so applications share the fixed GPU skinning, native entry, web scene compilation and hosted package naming paths.
 
 - Share one profile picture record across every app: the `entity.profile-appearance.v1` record now carries an app-set picture too, so a choice made anywhere shows everywhere and saved choices stay valid.

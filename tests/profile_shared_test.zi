@@ -34,6 +34,10 @@ main :: () -> s32 {
     if !ProfileAppearanceRead("{\"version\":1,\"picture_kind\":2,\"picture\":0,\"abstract_picture\":0}", *next) || next.picture_kind != 0 { return 20 }
     if ProfileAppearanceRead("{\"version\":1,\"picture_kind\":3,\"picture\":0,\"abstract_picture\":0}", *next) { return 2 }
     if ProfileAppearanceRead("{}", *next) { return 3 }
+    jungle := EntityWithSetPicture(EntityDefault(), 8)
+    portrait := ProfileAppearanceWrite(jungle)
+    if !ProfileAppearanceRead(portrait, *next) || next.picture_kind != 3 || next.set_picture != 8 { return 27 }
+    EntityFree(portrait)
     // An older app-local record must not replace a newer shared selection.
     next.picture = 7
     next.appearance_changed = 200

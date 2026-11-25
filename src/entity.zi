@@ -187,6 +187,7 @@ PollManagement :: () {
         TextUntilNul(refreshed.owner_id[:]) == TextUntilNul(management.public_id[:]) {
             state.picture = refreshed.picture
             state.picture_kind = refreshed.picture_kind
+            state.set_picture = refreshed.set_picture
             state.abstract_picture = refreshed.abstract_picture
         }
     }
@@ -237,15 +238,17 @@ CanManage :: (capability: s32) -> bool {
     return management.available && (management.capabilities & capability) != 0
 }
 
-PasswordClear :: () {
+PasswordClear :: (keep_account: bool = false) {
     for index: 0..account_passphrase.count - 1 {
         account_passphrase[index] = cast(u8)0
         account_passphrase_repeat[index] = cast(u8)0
     }
     fields[1] = Field.{}
     fields[4] = Field.{}
-    for index: 0..sign_in_account.count - 1 { sign_in_account[index] = cast(u8)0 }
-    fields[7] = Field.{}
+    if !keep_account {
+        for index: 0..sign_in_account.count - 1 { sign_in_account[index] = cast(u8)0 }
+        fields[7] = Field.{}
+    }
 }
 
 Manage :: (operation: string, value: string = "", target: string = "", choice: s32 = 0) {
@@ -271,7 +274,7 @@ Manage :: (operation: string, value: string = "", target: string = "", choice: s
         // A host can leave the auth dialog as soon as the provider is ready.
         // Reserve the full profile's backup redirect for creation initiated there.
         if operation == "create" { management_creating = !auth_open }
-        PasswordClear()
+        PasswordClear(operation == "sign_in_online")
     } else {
         notice = Label("entity.action_error", "Could not start this action")
     }
@@ -2204,6 +2207,8 @@ PictureSetUnlocked :: (set: s32) -> bool {
 // install, which offers every set whose images it carries.
 PictureSetOwned :: (app: string) -> bool {
     if app == "" { return true }
+    if AppSupports("entity.picture-sets") { return AppService("entity.picture-sets", app) == "unlocked" }
+    if app == "jungle" { return false }
     if picture_set_owned == null { return true }
     return picture_set_owned(app)
 }

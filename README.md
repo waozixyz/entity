@@ -499,6 +499,8 @@ generated bitmap pictures. The chosen picture family follows the verified Mesh a
 `entity.profile-appearance.v1`, through the existing encrypted Entity record
 service. Old profile documents keep their classic picture.
 
+Jungle adds tiger and toucan portraits (128×128 RGBA PNG). Its first signed-in launch saves an account unlock separately from the selected portrait; the unlock syncs to other apps.
+
 `entity/telegram_connection` owns bot URI validation, account-change cancellation,
 link/disconnect/poll/ack ordering and retry policy. An app configures its bot name
 and relay path and supplies authenticated transport and its message handler.

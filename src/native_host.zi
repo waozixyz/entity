@@ -21,6 +21,7 @@
 #import "profile_appearance"
 #import "native_files"
 #import "native_management"
+#import "std/json_scan"
 #import "std/c_string"
 #import "std/bundle_host"
 #import "std/byte_text_linux"
@@ -59,6 +60,7 @@ EntityHostIdentity :: struct {
 
 EntityHostPublicIdentity :: () -> EntityHostIdentity {
     if !account_standalone_ready { return .{} }
+    if TextUntilNul(account_application_id[:]) == "jungle" { unused EntityHostPictureSetOwned("jungle") }
     identity := EntityHostIdentity.{.owner = account_recovery.keys.public_id, .name = account_profile.name,
         .icon = EntityPublicIcon(account_profile)}
     unused CopyCString(TextUntilNul(account_alias[:]), identity.alias[:])
@@ -143,13 +145,14 @@ EntityHostReadProfile :: () -> EntityState {
     }
     account_profile.picture_kind = state.picture_kind
     account_profile.picture = state.picture
+    account_profile.set_picture = state.set_picture
     account_profile.abstract_picture = state.abstract_picture
     account_profile.appearance_changed = state.appearance_changed
     return state
 }
 
 EntityHostSaveProfile :: (state: EntityState) -> bool {
-    changed := state.picture_kind != account_profile.picture_kind || state.picture != account_profile.picture || state.abstract_picture != account_profile.abstract_picture
+    changed := state.picture_kind != account_profile.picture_kind || state.picture != account_profile.picture || state.abstract_picture != account_profile.abstract_picture || state.set_picture != account_profile.set_picture
     if changed {
         state.appearance_changed = RecordsNow()
         if state.appearance_changed <= account_profile.appearance_changed { state.appearance_changed = account_profile.appearance_changed + 1 }
@@ -162,11 +165,44 @@ EntityHostSaveProfile :: (state: EntityState) -> bool {
     }
     return true
 }
+// A separate monotonic record keeps the first-launch unlock independent of
+// later portrait choices. Other apps read it through the same account sync.
+JUNGLE_PICTURES_GET :: "{\"operation\":\"get\",\"kind\":\"profile\",\"id\":\"00000000000000000000000000000002\"}"
+JUNGLE_PICTURES_PUT :: "{\"operation\":\"put\",\"kind\":\"profile\",\"id\":\"00000000000000000000000000000002\",\"schema\":\"entity.picture-unlock.v1\",\"document\":{\"version\":1,\"app\":\"jungle\"}}"
+jungle_pictures_owner: [65]u8;
+jungle_pictures_revision: s64 = -1;
+jungle_pictures_retry: s64;
+jungle_pictures_owned: bool;
+EntityHostPictureSetOwned :: (app: string) -> bool {
+    if app != "jungle" { return true }
+    if !account_standalone_ready { return false }
+    owner := TextUntilNul(account_recovery.keys.public_id[:])
+    same_owner := TextUntilNul(jungle_pictures_owner[:]) == owner
+    now := RecordsNow()
+    if same_owner && jungle_pictures_revision == records_revision &&
+    (jungle_pictures_owned || now < jungle_pictures_retry) { return jungle_pictures_owned }
+    jungle_pictures_owner = account_recovery.keys.public_id
+    jungle_pictures_revision = records_revision
+    jungle_pictures_retry = now + 2000
+    jungle_pictures_owned = false
+    reply := EntityRecordsAnswer(JUNGLE_PICTURES_GET)
+    if MatchLiteral(reply, FieldAt(reply, 0, "status"), "\"done\"") {
+        document := FieldAt(reply, 0, "document")
+        jungle_pictures_owned = MatchLiteral(reply, FieldAt(reply, 0, "schema"), "\"entity.picture-unlock.v1\"") &&
+            document >= 0 && MatchLiteral(reply, FieldAt(reply, document, "app"), "\"jungle\"")
+        return jungle_pictures_owned
+    }
+    if TextUntilNul(account_application_id[:]) != "jungle" ||
+    !MatchLiteral(reply, FieldAt(reply, 0, "status"), "\"missing\"") { return false }
+    reply = EntityRecordsAnswer(JUNGLE_PICTURES_PUT)
+    jungle_pictures_owned = MatchLiteral(reply, FieldAt(reply, 0, "status"), "\"done\"")
+    return jungle_pictures_owned
+}
 EntityHostAllows :: (context: *void, name: string) -> bool {
     if name == "entity.activity" { return entity_host_content.activity != null }
     return name == "ReadStoreHost" || name == "WriteStoreHost" || name == "ClipboardCopyHost" ||
     name == REFERRAL_SERVICE || name == "AppLocaleHost" || name == "entity.management" || name == "entity.assets" || name == "entity.asset" || name == "entity.dew" || name == "entity.friends" || name == LEADERBOARD_SERVICE ||
-    name == "entity.profile" || name == PUBLICATIONS_SERVICE
+    name == "entity.profile" || name == "entity.picture-sets" || name == PUBLICATIONS_SERVICE
 }
 EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *HostValue, count: s32, result: *HostValue) -> s32 {
     name := TextFromCString(function)
@@ -179,6 +215,11 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
         if service == REFERRAL_SERVICE {
             EntityReferralsConnect(AccountStoreClient)
             result.* = EntityHostText(EntityReferralsAnswer(AppArgumentText(arguments[1])))
+            return 1
+        }
+        if service == "entity.picture-sets" {
+            owned := EntityHostPictureSetOwned(AppArgumentText(arguments[1]))
+            result.* = EntityHostText(ifx owned then "unlocked" else "locked")
             return 1
         }
         if service == "entity.friends" { result.* = EntityHostText(EntityFriendsAnswer(AppArgumentText(arguments[1]))); return 1 }

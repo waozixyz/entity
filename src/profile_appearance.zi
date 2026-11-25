@@ -33,6 +33,7 @@ ProfileAppearanceRead :: (document: string, state: *EntityState) -> bool {
     picture := EntityNumber(document, FieldAt(document, 0, "picture"), 0, 27)
     abstract := EntityNumber(document, FieldAt(document, 0, "abstract_picture"), 0, 2)
     set_at := FieldAt(document, 0, "set_picture")
+    if kind == 3 && set_at < 0 { return false }
     set := ifx set_at < 0 then 0 else EntityNumber(document, set_at, 0, PFP_SET_IMAGE_COUNT - 1)
     if version != 1 || kind < 0 || picture < 0 || abstract < 0 || set < 0 { return false }
     changed_at := FieldAt(document, 0, "appearance_changed")
