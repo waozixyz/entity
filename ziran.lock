@@ -118,12 +118,12 @@
       "url": "https://github.com/xiph/opus.git"
     },
     {
-      "commit": "6a41ba7459d556340b5e0895169bf9a1bba23fa2",
+      "commit": "bc55eddce6adbe6826dd7c0a5106dec4771dfe95",
       "dependencies": {"audio": "waozi_xyz_ziranlang_audio_b5c6b56b7117", "avif": "waozi_xyz_ziranlang_avif_6ff696d436b6", "image_codec": "waozi_xyz_ziranlang_image_codec_3017f0d1cc56", "libaom": "src_aomedia_googlesource_com_aom_b141d9c45db2", "libavif": "src_github_com_AOMediaCodec_libavif_1aadfad932c9", "libwebp": "src_github_com_webmproject_libwebp_1844042d1ca7", "sdl3": "src_github_com_libsdl_org_SDL_829a65d769d9", "webp": "waozi_xyz_ziranlang_webp_4b9a61d32460"},
       "dependency_refs": {"audio": "b5c6b56b71172c4361ae01e3afdd2118bdac0975", "avif": "6ff696d436b6b4f142eb1e3ecf210de7adfa048f", "image_codec": "3017f0d1cc56975aa29c600a1f55a62e1193cf7b", "libaom": "b141d9c45db236335351c8a4b2a14b3ade27c937", "libavif": "1aadfad932c98c069a1204261b1856f81f3bc199", "libwebp": "1844042d1ca751e62e61df7617dba19c98588339", "sdl3": "829a65d769d935c4852f8159e964312c0957260a", "webp": "4b9a61d32460d481624fe0f83996a7de50327dfe"},
-      "id": "waozi_xyz_kryonlabs_kryon_6a41ba7459d5",
+      "id": "waozi_xyz_kryonlabs_kryon_bc55eddce6ad",
       "name": "kryon",
-      "ref": "6a41ba7459d556340b5e0895169bf9a1bba23fa2",
+      "ref": "bc55eddce6adbe6826dd7c0a5106dec4771dfe95",
       "url": "https://git.waozi.xyz/kryonlabs/kryon.git"
     },
     {
@@ -189,8 +189,8 @@
     }
   ],
   "root": {
-    "dependencies": {"curl": "src_github_com_curl_curl_19b299005fbe", "kryon": "waozi_xyz_kryonlabs_kryon_6a41ba7459d5", "mesh_client": "waozi_xyz_ziranlang_mesh_client_d99d9e980206", "monocypher": "src_github_com_LoupVaillant_Monocypher_e65d27722a43", "oqs": "github_com_ziranlang_oqs_79aff5fc96c5", "qrcode": "waozi_xyz_ziranlang_qrcode_2944b2e668e7", "zlib": "src_github_com_madler_zlib_51b7f2abdade"},
-    "dependency_refs": {"curl": "19b299005fbe2d895f4ad525cfdae62a2220c3ea", "kryon": "6a41ba7459d556340b5e0895169bf9a1bba23fa2", "mesh_client": "d99d9e9802061f726773a0f89d15ec4ed3366957", "monocypher": "e65d27722a43e9ed88da1987f3ad5675503c8cad", "oqs": "79aff5fc96c548df98f39fa15cb8378468c48705", "qrcode": "2944b2e668e735438d8ce24e47a39be3f5c36af5", "zlib": "51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf"},
+    "dependencies": {"curl": "src_github_com_curl_curl_19b299005fbe", "kryon": "waozi_xyz_kryonlabs_kryon_bc55eddce6ad", "mesh_client": "waozi_xyz_ziranlang_mesh_client_d99d9e980206", "monocypher": "src_github_com_LoupVaillant_Monocypher_e65d27722a43", "oqs": "github_com_ziranlang_oqs_79aff5fc96c5", "qrcode": "waozi_xyz_ziranlang_qrcode_2944b2e668e7", "zlib": "src_github_com_madler_zlib_51b7f2abdade"},
+    "dependency_refs": {"curl": "19b299005fbe2d895f4ad525cfdae62a2220c3ea", "kryon": "bc55eddce6adbe6826dd7c0a5106dec4771dfe95", "mesh_client": "d99d9e9802061f726773a0f89d15ec4ed3366957", "monocypher": "e65d27722a43e9ed88da1987f3ad5675503c8cad", "oqs": "79aff5fc96c548df98f39fa15cb8378468c48705", "qrcode": "2944b2e668e735438d8ce24e47a39be3f5c36af5", "zlib": "51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf"},
     "name": "Entity"
   },
   "toolchain": {
