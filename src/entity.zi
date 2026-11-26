@@ -53,7 +53,7 @@ fields: [8]Field;
 node_text: [256]u8;
 scroll_offset: s32;
 choosing_picture: bool;
-picture_tab: s32;
+picture_groups: [PFP_SET_COUNT + 1]bool;
 picture_scroll: s32;
 notice: string;
 session: Session;
@@ -2072,15 +2072,21 @@ DrawDew :: () {
 }
 
 OpenPicturePicker :: () {
-    picture_tab = ifx state.picture_kind == 3 then 2 else ifx state.picture_kind == 1 then 0 else 1
-    if picture_tab == 2 && PictureSetsAvailable() == 0 { picture_tab = 1 }
+    picture_groups = .{}
+    group: s32 = 0
+    if state.picture_kind == 3 {
+        for set: cast(s32)0..PFP_SET_COUNT - 1 {
+            if state.set_picture >= PfpSetFirst(set) && state.set_picture < PfpSetFirst(set) + PfpSetCount(set) { group = set + 1 }
+        }
+    }
+    picture_groups[group] = true
     choosing_picture = true
     picture_scroll = 0
     fields = .{}
 }
 
 AbstractPicture :: (index: s32, bounds: Rectangle) -> Image.Props {
-    image := EntityIconImage(EntityPictureIcon(1, 0, index), bounds, Label("entity.abstract", "Abstract"))
+    image := EntityIconImage(EntityPictureIcon(1, 0, index), bounds, Label("entity.picture", "Profile picture"))
     if asset_root[0] != 0 {
         out: Vec(u8)
         BuilderPrint(*out, "%/%", TextUntilNul(asset_root[:]), image.asset_path)
@@ -2130,63 +2136,91 @@ PictureModal :: () {
     if modal.dismissed || modal.right_clicked { choosing_picture = false }
     if !modal.opened { return }
     content := modal.layout.content
-    // Sets appear only for apps this install unlocks, through entity.asset.
-    unlocked := PictureSetsAvailable()
-    tabs: s32 = ifx unlocked > 0 then 3 else 2
-    labels: [3]string = .[Label("entity.abstract", "Abstract"), Label("entity.classic", "Classic"),
-    Label("entity.sets", "Sets")]
-    half := (content.width - 8.0 * scale * cast(float32)(tabs - 1)) / cast(float32)tabs
-    for index: cast(s32)0..tabs - 1 {
-        if Action(76100 + index, labels[index], Rectangle.{content.x + cast(float32)index * (half + 8.0 * scale),
-                content.y, half, 44.0 * scale}, picture_tab == index) { picture_tab = index; picture_scroll = 0 }
+    // Headers and thumbnails share one scroll surface. Locked collections
+    // stay discoverable and can expand, but their pictures cannot be selected.
+    content.width -= 12.0 * scale
+    columns := cast(s32)((content.width + 12.0 * scale) / (76.0 * scale))
+    if columns < 3 { columns = 3 }
+    if columns > 7 { columns = 7 }
+    unlocked: [PFP_SET_COUNT]bool
+    extent := 8.0 * scale
+    for group: cast(s32)0..PFP_SET_COUNT {
+        if group > 0 { unlocked[group - 1] = PictureSetUnlocked(group - 1) }
+        extent += 64.0 * scale
+        if picture_groups[group] {
+            extent += cast(float32)((PictureGroupCount(group) + columns - 1) / columns) * 84.0 * scale
+        }
     }
-    content.y += 56.0 * scale
-    content.height -= 56.0 * scale
-    if picture_tab == 2 {
-        SetPictures(content, labels[2])
-        unused End(session)
-        AppKeyboard(false)
-        return
-    }
-    {
-        columns := cast(s32)((content.width + 12.0 * scale) / (76.0 * scale))
-        if columns < 3 { columns = 3 }
-        if columns > 7 { columns = 7 }
-        count: s32 = ifx picture_tab == 0 then 3 else 28
-        scroll := Scroll.Draw(session, Scroll.Props.{.key = cast(u64)76300, .bounds = content,
-                .content_height = ((count + columns - 1) / columns) * cast(s32)(84.0 * scale), .scroll_offset = picture_scroll, .scale = scale})
-        picture_scroll = scroll.scroll_offset
-        if scroll.opened {
-            size := 64.0 * scale
-            gap := (content.width - cast(float32)columns * size) / cast(float32)(columns - 1)
+    scroll := Scroll.Draw(session, Scroll.Props.{.key = cast(u64)76300, .bounds = modal.layout.content,
+            .content_height = cast(s32)extent, .scroll_offset = picture_scroll, .scale = scale})
+    picture_scroll = scroll.scroll_offset
+    if scroll.opened {
+        y := scroll.content.y
+        size := 64.0 * scale
+        gap := (content.width - cast(float32)columns * size) / cast(float32)(columns - 1)
+        for group: cast(s32)0..PFP_SET_COUNT {
+            title := ifx group == 0 then Label("entity.profile", "Profile") else PfpSetTitle(group - 1)
+            owned := group == 0 || unlocked[group - 1]
+            if Button.Draw(session, Button.Props.{.key = cast(u64)(76100 + group), .id = 76100 + group,
+                    .label = title, .detail = ifx owned then "" else Label("entity.locked", "Locked"),
+                    .icon_shape = ifx picture_groups[group] then "S2rr:M6 9L12 15L18 9" else "S2rr:M9 6L15 12L9 18",
+                    .content_alignment = ContentAlignment.ContentAlignmentStart,
+                    .emphasis = ButtonEmphasis.ButtonEmphasisGhost,
+                    .bounds = Rectangle.{content.x, y, content.width, 56.0 * scale}}) != 0 {
+                picture_groups[group] = !picture_groups[group]
+            }
+            y += 64.0 * scale
+            if !picture_groups[group] { continue }
             position: s32 = 0
-            for index: cast(s32)0..count - 1 {
-                if picture_tab == 1 && (state.pictures & (1 << index)) == 0 { continue }
-                image := ifx picture_tab == 0 then AbstractPicture(index, Rectangle.{}) else Picture(index, Rectangle.{})
-                if Button.Draw(session, Button.Props.{.key = cast(u64)(76400 + index), .id = 76400 + index,
-                        .label = labels[picture_tab], .icon_only = true, .image = image,
-                        .selected = ifx picture_tab == 0 then state.picture_kind == 1 && state.abstract_picture == index else state.picture_kind == 0 && state.picture == index,
-                        .bounds = Rectangle.{content.x + cast(float32)(position % columns) * (size + gap),
-                            scroll.content.y + cast(float32)(position / columns) * 84.0 * scale, size, size}}) != 0 {
-                    SelectPicture(ifx picture_tab == 0 then 1 else 0, index)
+            limit := ifx group == 0 then 31 else PfpSetCount(group - 1)
+            for index: cast(s32)0..limit - 1 {
+                if group == 0 && !DefaultPictureAllowed(index) { continue }
+                bounds := Rectangle.{content.x + cast(float32)(position % columns) * (size + gap),
+                    y + cast(float32)(position / columns) * 84.0 * scale, size, size}
+                picture := ifx group == 0 then index else PfpSetFirst(group - 1) + index
+                kind: s32 = ifx group > 0 then 3 else ifx index < 28 then 0 else 1
+                choice := ifx kind == 1 then index - 28 else picture
+                image := ifx kind == 0 then Picture(choice, bounds) else ifx kind == 1 then AbstractPicture(choice, bounds) else SetPicture(choice, bounds)
+                selected := state.picture_kind == kind && (ifx kind == 0 then state.picture == choice else ifx kind == 1 then state.abstract_picture == choice else state.set_picture == choice)
+                id := ifx group == 0 then 76400 + index else 76800 + picture
+                if Button.Draw(session, Button.Props.{.key = cast(u64)id, .id = id,
+                        .label = title, .icon_only = true, .image = image, .selected = selected,
+                        .disabled = !owned, .bounds = bounds}) != 0 && owned {
+                    if group == 0 { SelectPicture(kind, choice) }
+                    else { SelectSetPicture(choice) }
                 }
                 position += 1
             }
-            unused End(session)
+            y += cast(float32)((position + columns - 1) / columns) * 84.0 * scale
         }
+        unused End(session)
     }
     unused End(session)
     AppKeyboard(false)
 }
 
-// Which app sets this install may offer: a set counts when its app is known
-// and every image it declares is present in the current bundle.
-PictureSetsAvailable :: () -> s32 {
+DefaultPictureAllowed :: (index: s32) -> bool {
+    if index >= 28 { return true }
+    // The flower portrait belongs to Inner Breeze. Existing saved choices
+    // still render, while new choices come from its collection.
+    return index != 9 && (state.pictures & (1 << index)) != 0
+}
+
+PictureGroupCount :: (group: s32) -> s32 {
+    if group > 0 { return PfpSetCount(group - 1) }
     count: s32 = 0
-    for set: cast(s32)0..PFP_SET_COUNT - 1 {
-        if PictureSetUnlocked(set) { count += 1 }
-    }
+    for index: cast(s32)0..30 { if DefaultPictureAllowed(index) { count += 1 } }
     return count
+}
+
+SetPicture :: (picture: s32, bounds: Rectangle) -> Image.Props {
+    image := EntityStateImage(EntityWithSetPicture(state, picture), bounds, Label("entity.picture", "Profile picture"))
+    if asset_root[0] != 0 {
+        path: Vec(u8)
+        BuilderPrint(*path, "%/%", TextUntilNul(asset_root[:]), image.asset_path)
+        image.asset_path = BuilderFinish(path)
+    }
+    return image
 }
 
 // Whether this install carries a set's images, asked of the host through the
@@ -2202,55 +2236,20 @@ PictureSetUnlocked :: (set: s32) -> bool {
     return true
 }
 
-// Sets are unlocked by owning the app that ships them, so the host also
-// answers whether that app is installed. No catalog means a standalone
-// install, which offers every set whose images it carries.
+// Bundled art alone never grants an app's unlock.
 PictureSetOwned :: (app: string) -> bool {
     if app == "" { return true }
     if AppSupports("entity.picture-sets") { return AppService("entity.picture-sets", app) == "unlocked" }
-    if app == "jungle" { return false }
-    if picture_set_owned == null { return true }
+    if picture_set_owned == null { return false }
     return picture_set_owned(app)
 }
 
-// Every unlocked set's pictures, in set order, as one grid.
-SetPictures :: (content: Rectangle, label: string) {
-    columns := cast(s32)((content.width + 12.0 * scale) / (76.0 * scale))
-    if columns < 3 { columns = 3 }
-    if columns > 7 { columns = 7 }
-    row_count: s32 = 0
-    for set: cast(s32)0..PFP_SET_COUNT - 1 {
-        if PictureSetUnlocked(set) { row_count += PfpSetCount(set) }
-    }
-    scroll := Scroll.Draw(session, Scroll.Props.{.key = cast(u64)76310, .bounds = content,
-            .content_height = ((row_count + columns - 1) / columns) * cast(s32)(84.0 * scale), .scroll_offset = picture_scroll, .scale = scale})
-    picture_scroll = scroll.scroll_offset
-    if !scroll.opened { return }
-    size := 64.0 * scale
-    gap := (content.width - cast(float32)columns * size) / cast(float32)(columns - 1)
-    position: s32 = 0
-    for set: cast(s32)0..PFP_SET_COUNT - 1 {
-        if !PictureSetUnlocked(set) { continue }
-        for index: cast(s32)0..PfpSetCount(set) - 1 {
-            picture := PfpSetFirst(set) + index
-            image := Image.Props.{.bounds = Rectangle.{}, .alt_text = label,
-                .fit = Image.ImageFit.ImageFitContain, .radius = size * 0.5}
-            image.asset_path = PfpSetImage(set, index)
-            image.key = cast(u64)(76600 + picture)
-            selected := state.picture_kind == 3 && state.set_picture == picture
-            if Button.Draw(session, Button.Props.{.key = cast(u64)(76400 + picture), .id = 76400 + picture,
-                    .label = label, .icon_only = true, .image = image, .selected = selected,
-                    .bounds = Rectangle.{content.x + cast(float32)(position % columns) * (size + gap),
-                        scroll.content.y + cast(float32)(position / columns) * 84.0 * scale, size, size}}) != 0 {
-                SelectSetPicture(picture)
-            }
-            position += 1
-        }
-    }
-    unused End(session)
-}
-
 SelectSetPicture :: (picture: s32) {
+    set: s32 = -1
+    for index: cast(s32)0..PFP_SET_COUNT - 1 {
+        if picture >= PfpSetFirst(index) && picture < PfpSetFirst(index) + PfpSetCount(index) { set = index }
+    }
+    if set < 0 || !PictureSetUnlocked(set) { return }
     previous := state
     state = EntityWithSetPicture(state, picture)
     if Save() { choosing_picture = false }

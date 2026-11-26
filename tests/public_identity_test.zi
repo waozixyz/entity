@@ -1,5 +1,6 @@
 // The production profile bundle with a private account and retained UI host.
 #import "model"
+#import "picture_sets"
 #import "management"
 #import "kryon/app_context_host"
 #import "kryon/app_protocol"
@@ -30,6 +31,10 @@ friends_enabled: bool;
 friends_snapshot: string;
 friend_identity :: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 dew_snapshot: string;
+picture_sets_enabled: [PFP_SET_COUNT]bool;
+picture_assets_available: bool = true;
+picture_writes: s32;
+saved_picture: EntityState;
 #if #defined(ENTITY_DEW_CAPTURE) {
     // Optional screenshots contain only the synthetic identity below.
     capture_pixels: [960000]u32;
@@ -51,7 +56,8 @@ dew_snapshot: string;
 
 Allows :: (context: *void, name: string) -> bool {
     return (friends_enabled && name == "entity.friends") || (dew_enabled && name == "entity.dew") || name == "ReadStoreHost" || name == "WriteStoreHost" ||
-    name == "AppServiceHost" || name == "AppLocaleHost" || name == "ClipboardCopyHost" || name == "entity.management";
+    name == "AppServiceHost" || name == "AppLocaleHost" || name == "ClipboardCopyHost" || name == "entity.management" ||
+    name == "entity.picture-sets" || name == "entity.asset";
 }
 Answer :: (text: string) -> HostValue {
     return HostValue.{.kind = cast(s32)HostValueKind.HostString,
@@ -62,6 +68,15 @@ Services :: (context: *void, module: *u8, function: *u8,
     name := TextFromCString(function)
     if name == "AppServiceHost" && count == 2 {
         service := AppArgumentText(arguments[0])
+        if service == "entity.picture-sets" {
+            set := PfpSetForApp(AppArgumentText(arguments[1]))
+            result.* = Answer(ifx set >= 0 && picture_sets_enabled[set] then "unlocked" else "locked")
+            return 1
+        }
+        if service == "entity.asset" {
+            result.* = Answer(ifx picture_assets_available then "available" else "missing")
+            return 1
+        }
         result.* = Answer(ifx service == "entity.management" then snapshot else ifx service == "entity.dew" then dew_snapshot else ifx service == "entity.friends" then friends_snapshot else "")
         return 1
     }
@@ -70,7 +85,14 @@ Services :: (context: *void, module: *u8, function: *u8,
         result.* = HostScalar("bool", ifx CopyCString(AppArgumentText(arguments[0]), clipboard[:]) then 1 else 0)
         return 1
     }
-    if name == "WriteStoreHost" && count == 2 { result.* = HostScalar("bool", 1); return 1 }
+    if name == "WriteStoreHost" && count == 2 {
+        if AppArgumentText(arguments[0]) == "entity.json" {
+            picture_writes += 1
+            unused EntityDecode(AppArgumentText(arguments[1]), *saved_picture)
+        }
+        result.* = HostScalar("bool", 1)
+        return 1
+    }
     if name == "ReadStoreHost" && count == 2 && AppArgumentText(arguments[0]) == "entity.json" {
         output := arguments[1]
         if output.elements == null || output.length <= cast(usize)document.count { return 0 }
@@ -157,8 +179,45 @@ main :: () -> s32 {
     Frame()
     ClickKey(9)
     Expect(FindKey(76000) >= 0, "clicking the profile picture opens the picker modal")
-    Expect(Find("Abstract") >= 0 && Find("Classic") >= 0 && Find("Avatar") < 0, "picker offers only Abstract and Classic")
-    Expect(FindKey(76102) < 0 && FindKey(76200) < 0 && FindKey(70000) < 0, "Avatar controls are absent")
+    Expect(FindKey(76300) >= 0, "picture collections share a scroll container")
+    for group: cast(u64)0..cast(u64)PFP_SET_COUNT {
+        Expect(FindKey(76100 + group) >= 0, "every collection has a dropdown, including locked ones")
+    }
+    Expect(FindKey(76400) >= 0 && FindKey(76808) < 0, "only the current collection starts expanded")
+    ClickKey(76100)
+    Expect(FindKey(76400) < 0, "dropdown collapses its pictures")
+    ClickKey(76102)
+    Expect(FindKey(76808) >= 0, "locked collection expands to show its pictures")
+    writes := picture_writes
+    ClickKey(76808)
+    Expect(picture_writes == writes && FindKey(76000) >= 0, "locked pictures cannot save or close the picker")
+    picture_sets_enabled[1] = true
+    picture_assets_available = false
+    Frame()
+    ClickKey(76808)
+    Expect(picture_writes == writes, "missing bundled pictures remain unavailable even with an account unlock")
+    picture_assets_available = true
+    Frame()
+    ClickKey(76808)
+    Expect(picture_writes == writes + 1 && saved_picture.picture_kind == 3 && saved_picture.set_picture == 8,
+        "unlocked app picture saves through the shared appearance model")
+    Expect(FindKey(76000) < 0, "successful selection closes the picker")
+    ClickKey(9)
+    Expect(FindKey(76808) >= 0 && FindKey(76400) < 0, "reopening expands the selected app collection")
+    for width: cast(s32)0..2 {
+        widths: [3]float32 = .[320.0, 480.0, 960.0]
+        app.bounds.width = widths[width]
+        Frame()
+        viewport := TreeNodeAt(app.session, FindKey(76300)).bounds
+        for group: cast(u64)0..cast(u64)PFP_SET_COUNT {
+            header := TreeNodeAt(app.session, FindKey(76100 + group)).bounds
+            Expect(header.x >= viewport.x && header.x + header.width <= viewport.x + viewport.width,
+                "collection dropdowns fit narrow and wide viewports")
+        }
+        portrait := TreeNodeAt(app.session, FindKey(76808)).bounds
+        Expect(portrait.x >= viewport.x && portrait.x + portrait.width <= viewport.x + viewport.width,
+            "portrait grid fits narrow and wide viewports")
+    }
     Command("back")
     Expect(FindKey(76000) < 0, "Back dismisses the picture modal")
     Expect(Find("0123…cdef") >= 0 && Find(identity) < 0, "Profile keeps the public ID compact even on a wide screen")

@@ -127,6 +127,7 @@ SharedProfileLoad :: (id: string, state: *EntityState) -> bool {
     state.intention = shared.intention
     if (state.pictures & (1 << shared.picture)) != 0 { state.picture = shared.picture }
     state.picture_kind = shared.picture_kind
+    state.set_picture = shared.set_picture
     state.abstract_picture = shared.abstract_picture
     state.appearance_changed = shared.appearance_changed
     state.nodes = shared.nodes

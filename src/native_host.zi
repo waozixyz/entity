@@ -23,6 +23,7 @@
 #import "native_management"
 #import "std/json_scan"
 #import "std/c_string"
+#import "std/file"
 #import "std/bundle_host"
 #import "std/byte_text_linux"
 #import "std/vec"
@@ -48,7 +49,11 @@ entity_picture_icon: s32 = -1;
 entity_picture_changed: s64 = -1;
 entity_profile_sections: s32 = 31;
 EntityHostProfileSections :: (sections: s32) { entity_profile_sections = sections & 31 }
-EntityHostGameContext :: (game: string) { EntityFriendsGame(game) }
+entity_picture_app: [64]u8;
+EntityHostGameContext :: (game: string) {
+    EntityFriendsGame(game)
+    unused CopyCString(game, entity_picture_app[:])
+}
 
 // Only public profile data crosses from the account provider to a game host.
 EntityHostIdentity :: struct {
@@ -60,7 +65,7 @@ EntityHostIdentity :: struct {
 
 EntityHostPublicIdentity :: () -> EntityHostIdentity {
     if !account_standalone_ready { return .{} }
-    if TextUntilNul(account_application_id[:]) == "jungle" { unused EntityHostPictureSetOwned("jungle") }
+    unused EntityHostPictureSetOwned(EntityHostPictureApp())
     identity := EntityHostIdentity.{.owner = account_recovery.keys.public_id, .name = account_profile.name,
         .icon = EntityPublicIcon(account_profile)}
     unused CopyCString(TextUntilNul(account_alias[:]), identity.alias[:])
@@ -167,36 +172,101 @@ EntityHostSaveProfile :: (state: EntityState) -> bool {
 }
 // A separate monotonic record keeps the first-launch unlock independent of
 // later portrait choices. Other apps read it through the same account sync.
-JUNGLE_PICTURES_GET :: "{\"operation\":\"get\",\"kind\":\"profile\",\"id\":\"00000000000000000000000000000002\"}"
-JUNGLE_PICTURES_PUT :: "{\"operation\":\"put\",\"kind\":\"profile\",\"id\":\"00000000000000000000000000000002\",\"schema\":\"entity.picture-unlock.v1\",\"document\":{\"version\":1,\"app\":\"jungle\"}}"
-jungle_pictures_owner: [65]u8;
-jungle_pictures_revision: s64 = -1;
-jungle_pictures_retry: s64;
-jungle_pictures_owned: bool;
-EntityHostPictureSetOwned :: (app: string) -> bool {
-    if app != "jungle" { return true }
-    if !account_standalone_ready { return false }
-    owner := TextUntilNul(account_recovery.keys.public_id[:])
-    same_owner := TextUntilNul(jungle_pictures_owner[:]) == owner
+PictureUnlockCache :: struct {
+    owner: [65]u8
+    revision: s64
+    retry: s64
+    owned: bool
+}
+picture_unlocks: [PFP_SET_COUNT]PictureUnlockCache;
+picture_local_unlocks: [PFP_SET_COUNT]bool;
+picture_local_retry: [PFP_SET_COUNT]s64;
+
+EntityHostPictureApp :: () -> string {
+    game := TextUntilNul(entity_picture_app[:])
+    if game != "" { return game }
+    app := TextUntilNul(account_application_id[:])
+    return ifx app == "arcade" then "shovey" else ifx app == "inbe" then "breeze" else app
+}
+
+EntityHostPictureUnlockPath :: (app: string, output: []u8) -> string {
+    if PfpSetForApp(app) < 0 { return "" }
+    root: [4096]u8
+    folder: [4096]u8
+    base := NativeRoot(root[:])
+    if base == "" { base = TextUntilNul(account_root[:]) }
+    directory := NativeJoin(folder[:], base, "picture-unlocks")
+    if !NativeDirectory(directory) { return "" }
+    return NativeJoin(output, directory, app)
+}
+
+EntityHostLocalPictureSet :: (set: s32) -> bool {
+    if picture_local_unlocks[set] { return true }
     now := RecordsNow()
-    if same_owner && jungle_pictures_revision == records_revision &&
-    (jungle_pictures_owned || now < jungle_pictures_retry) { return jungle_pictures_owned }
-    jungle_pictures_owner = account_recovery.keys.public_id
-    jungle_pictures_revision = records_revision
-    jungle_pictures_retry = now + 2000
-    jungle_pictures_owned = false
-    reply := EntityRecordsAnswer(JUNGLE_PICTURES_GET)
+    if now < picture_local_retry[set] { return false }
+    picture_local_retry[set] = now + 2000
+    app := PfpSetApp(set)
+    path: [4096]u8
+    address := EntityHostPictureUnlockPath(app, path[:])
+    if app == EntityHostPictureApp() || EntityHostPictureAppInstalled(set) {
+        picture_local_unlocks[set] = true
+        if address != "" { unused NativeWrite(address, app); unused AccountStorePersist() }
+    } else {
+        marker: [64]u8
+        picture_local_unlocks[set] = address != "" && NativeRead(address, marker[:]) > 0 && TextUntilNul(marker[:]) == app
+    }
+    return picture_local_unlocks[set]
+}
+
+EntityHostPictureAppInstalled :: (set: s32) -> bool {
+    #if #defined(ANDROID_BUILD) || #defined(PLATFORM_WEB) || #defined(PLAN9_BUILD) || #defined(_WIN32) {
+        unused set
+        return false
+    }
+    root: [4096]u8
+    folder: [4096]u8
+    path: [4096]u8
+    base := NativeEnvironment("XDG_DATA_HOME")
+    if base == "" { base = NativeJoin(root[:], NativeEnvironment("HOME"), ".local/share") }
+    if base != "" && PathExists(NativeJoin(path[:], NativeJoin(folder[:], base, "applications"), PfpSetDesktopId(set))) { return true }
+    return PathExists(NativeJoin(path[:], "/usr/share/applications", PfpSetDesktopId(set)))
+}
+
+EntityHostPictureSetOwned :: (app: string) -> bool {
+    set := PfpSetForApp(app)
+    if set < 0 { return false }
+    local := EntityHostLocalPictureSet(set)
+    if !account_standalone_ready { return local }
+    cache := *picture_unlocks[set]
+    owner := TextUntilNul(account_recovery.keys.public_id[:])
+    same_owner := TextUntilNul(cache.owner[:]) == owner
+    now := RecordsNow()
+    if same_owner && cache.revision == records_revision &&
+    (cache.owned || now < cache.retry) { return local || cache.owned }
+    cache.owner = account_recovery.keys.public_id
+    cache.revision = records_revision
+    cache.retry = now + 2000
+    cache.owned = false
+    request: Vec(u8)
+    BuilderPrint(*request, "{\"operation\":\"get\",\"kind\":\"profile\",\"id\":\"%\"}", PfpSetUnlockId(set))
+    get := BuilderFinish(request)
+    defer { EntityFree(get) }
+    reply := EntityRecordsAnswer(get)
     if MatchLiteral(reply, FieldAt(reply, 0, "status"), "\"done\"") {
         document := FieldAt(reply, 0, "document")
-        jungle_pictures_owned = MatchLiteral(reply, FieldAt(reply, 0, "schema"), "\"entity.picture-unlock.v1\"") &&
-            document >= 0 && MatchLiteral(reply, FieldAt(reply, document, "app"), "\"jungle\"")
-        return jungle_pictures_owned
+        value: [64]u8
+        cache.owned = MatchLiteral(reply, FieldAt(reply, 0, "schema"), "\"entity.picture-unlock.v1\"") &&
+        document >= 0 && ReadStringText(reply, FieldAt(reply, document, "app"), value[:]) >= 0 && TextUntilNul(value[:]) == app
+        return local || cache.owned
     }
-    if TextUntilNul(account_application_id[:]) != "jungle" ||
-    !MatchLiteral(reply, FieldAt(reply, 0, "status"), "\"missing\"") { return false }
-    reply = EntityRecordsAnswer(JUNGLE_PICTURES_PUT)
-    jungle_pictures_owned = MatchLiteral(reply, FieldAt(reply, 0, "status"), "\"done\"")
-    return jungle_pictures_owned
+    if !local || !MatchLiteral(reply, FieldAt(reply, 0, "status"), "\"missing\"") { return local }
+    put: Vec(u8)
+    BuilderPrint(*put, "{\"operation\":\"put\",\"kind\":\"profile\",\"id\":\"%\",\"schema\":\"entity.picture-unlock.v1\",\"document\":{\"version\":1,\"app\":\"%\"}}", PfpSetUnlockId(set), app)
+    operation := BuilderFinish(put)
+    defer { EntityFree(operation) }
+    reply = EntityRecordsAnswer(operation)
+    cache.owned = MatchLiteral(reply, FieldAt(reply, 0, "status"), "\"done\"")
+    return local || cache.owned
 }
 EntityHostAllows :: (context: *void, name: string) -> bool {
     if name == "entity.activity" { return entity_host_content.activity != null }
@@ -276,6 +346,10 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
         if entity_host_content.locale != null {
             localized := entity_host_content.locale(key)
             if localized != "" && localized != key { result.* = EntityHostText(localized); return 1 }
+        }
+        if key == "entity.locked" {
+            result.* = EntityHostText(PfpLockedLabel(TextUntilNul(entity_referral_locale[:])))
+            return 1
         }
         value := ReferralLabel(TextUntilNul(entity_referral_locale[:]), key)
         result.* = EntityHostText(ifx value == "" then key else value)
@@ -426,6 +500,9 @@ EntityHostOpen :: (bytes: string, root: string, client_id: string, host_navigati
         entity_host_problem = "This browser or device does not let the profile save its data here."
         return false
     }
+    picture_local_unlocks = .{}
+    picture_local_retry = .{}
+    for set: cast(s32)0..PFP_SET_COUNT - 1 { unused EntityHostPictureSetOwned(PfpSetApp(set)) }
     account_provider.paste = EntityHostPaste
     portable = AppContext.{.expected_id = "entity", .allows = EntityHostAllows,
         .services = EntityHostServices, .widgets = WidgetHostCall}
@@ -614,6 +691,7 @@ EntityHostPump :: () {
     EntityReferralsConnect(AccountStoreClient)
     EntityReferralsPump()
     EntityRecordsPump()
+    for set: cast(s32)0..PFP_SET_COUNT - 1 { unused EntityHostPictureSetOwned(PfpSetApp(set)) }
     PublicationsConnect(AccountStoreClient)
     PublicationsPump()
     EntityLeaderboardPump()

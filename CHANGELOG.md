@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Replace profile picture tabs with expandable Profile, Shovey, Jungle, Wurm and Inner Breeze collections in one scroll area. Keep locked collections visible, remember app unlocks locally and sync them with the account.
+- Restore the selected app picture when loading the shared local profile.
 - Keep the entered username after a failed password sign-in.
 - Pin Ziran afc90dd3 for host records shared across dependency aliases.
 - Add Jungle animal portraits, unlocked for the account on its first Jungle launch.

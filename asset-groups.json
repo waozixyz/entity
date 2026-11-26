@@ -6,13 +6,7 @@
     "assets/entity/flowers.webp",
     "assets/entity/pfp.webp",
     "assets/entity/jungle-tiger.png",
-    "assets/entity/jungle-toucan.png"
-  ],
-  "leaderboard": [
-    "assets/entity/wurm-base.webp",
-    "assets/entity/wurm-reward-skins.webp",
-    "assets/entity/wurm-skins.webp",
-    "assets/entity/wurm-special-skins.webp",
+    "assets/entity/jungle-toucan.png",
     "assets/entity/shovey-0.png",
     "assets/entity/shovey-1.png",
     "assets/entity/shovey-2.png",
@@ -20,6 +14,13 @@
     "assets/entity/shovey-4.png",
     "assets/entity/shovey-5.png",
     "assets/entity/shovey-6.png",
-    "assets/entity/shovey-7.png"
+    "assets/entity/shovey-7.png",
+    "assets/entity/wurm.png"
+  ],
+  "leaderboard": [
+    "assets/entity/wurm-base.webp",
+    "assets/entity/wurm-reward-skins.webp",
+    "assets/entity/wurm-skins.webp",
+    "assets/entity/wurm-special-skins.webp"
   ]
 }

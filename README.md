@@ -53,7 +53,7 @@ the previous nine PNG payloads are no longer packaged.
 
 Embedding hosts may stage `asset-groups.json` through
 `scripts/stage-assets.py --group profile --output HOST_STAGING`. The `profile`
-group keeps ordinary picture choices; `leaderboard` adds optional game imagery.
+group keeps the default and app portrait collections; `leaderboard` adds optional game imagery.
 Full builds retain both. The native `entity.asset` service answers `available`
 only for a safe bundle-relative asset present in the current verified bundle,
 and `missing` otherwise. Leaderboards use the ordinary profile picture when
@@ -75,8 +75,10 @@ everywhere. A saved choice stays valid across releases: a set picture whose
 image is no longer declared falls back to the owner's Classic icon, and every
 other saved choice is untouched.
 
-Apps unlock picture sets. Installing an app unlocks that app's set, and only
-unlocked sets appear in the picker. `src/picture_sets.zi` is the whole
+Apps unlock picture sets. Opening an installed app unlocks its collection locally and records it for the
+signed-in account. The picker has expandable Profile, Shovey, Jungle, Wurm and
+Inner Breeze groups in one scroll area. Locked collections remain visible,
+including their disabled pictures; bundled artwork alone never grants access. `src/picture_sets.zi` is the whole
 declaration:
 
 | Function | Meaning |
@@ -84,13 +86,16 @@ declaration:
 | `PFP_SET_COUNT` | number of declared sets |
 | `PfpSetName(set)` | stable set name, also its identity in the record |
 | `PfpSetApp(set)` | app that unlocks the set; `""` means always offered |
+| `PfpSetTitle(set)` | collection title shown by the dropdown |
+| `PfpSetUnlockId(set)` | stable account record ID for its first-use unlock |
+| `PfpSetDesktopId(set)` | desktop launcher used to recognize an installed app |
 | `PfpSetFirst(set)` | offset of the set's first image in the flattened list |
 | `PfpSetCount(set)` | images in the set |
 | `PfpSetImageAt(index)` | bundle-relative path of one flattened image |
 | `PfpSetImage(set, index)` | path of one picture inside a set |
 
-Adding a set is a data change, not a code change: append its name, app and
-images in `src/picture_sets.zi`, drop the images in `assets/entity/`, then add
+Adding a set is a data change: append its name, app, title, desktop ID, unique
+unlock record ID and images in `src/picture_sets.zi`, drop the images in `assets/entity/`, then add
 them to `asset-groups.json` (`profile` group) and to the `native-profile`
 artifact inputs in `ziran.toml`. The picker, native extraction, `entity.asset`
 and every host read the same list.
@@ -378,7 +383,7 @@ Quotes through the provider require sign-in; the node's public
 The node configures the actual launch and offer window; UI uses only 40% off,
 without a duration or countdown. Dew acquisition paths are unchanged.
 
-The Profile shows Inbe's shared `DewBalance` card inline. Native game hosts hide storage usage, storage plans and node media-storage controls; Inbe retains its storage indicator and actions. The picture modal offers Abstract and Classic choices with large thumbnails. Both picture families publish the chosen picture for Friends and Leaderboard through the authenticated public profile metadata. Game hosts hide the
+The Profile shows Inbe's shared `DewBalance` card inline. Native game hosts hide storage usage, storage plans and node media-storage controls; Inbe retains its storage indicator and actions. The picture modal groups the default portraits and app collections under expandable headers inside one scroll area. Both picture families publish the chosen picture for Friends and Leaderboard through the authenticated public profile metadata. Game hosts hide the
 Name and Intention fields and identify players by their alias or public ID.
 The browser host uses Kryon's existing `BundleApp` lifecycle, IndexedDB-backed
 files and the same native Entity account provider; game bundles receive only
@@ -492,14 +497,21 @@ verify Profile/Back navigation.
 
 ## Profile pictures
 
-Click the picture in Profile or Account to open one modal with Abstract and
-Classic tabs. Classic retains the existing icon set; Abstract contains three
-generated bitmap pictures. The chosen picture family follows the verified Mesh account in
+Click the picture in Profile or Account to open the scrollable collection picker.
+Profile retains the default icons and three generated abstract pictures. Each
+app has its own dropdown, including locked collections. Shovey supplies eight
+portraits, Jungle supplies tiger and toucan portraits, Wurm reuses its existing
+worm artwork and Inner Breeze supplies the flower portrait. The chosen picture follows the verified Mesh account in
 `private.entity.v1.profile`, record `00000000000000000000000000000001`, schema
 `entity.profile-appearance.v1`, through the existing encrypted Entity record
 service. Old profile documents keep their classic picture.
 
-Jungle adds tiger and toucan portraits (128×128 RGBA PNG). Its first signed-in launch saves an account unlock separately from the selected portrait; the unlock syncs to other apps.
+Installed desktop apps and the current host grant their own collection. First
+use is remembered under Entity's shared `picture-unlocks` directory, and each
+signed-in unlock is saved separately from the selected portrait in an
+`entity.picture-unlock.v1` account record. Other devices read that record through
+ordinary sync. Missing bundle assets keep a collection disabled even when its
+account unlock is present. Existing saved choices remain valid.
 
 `entity/telegram_connection` owns bot URI validation, account-change cancellation,
 link/disconnect/poll/ack ordering and retry policy. An app configures its bot name

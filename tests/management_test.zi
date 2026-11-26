@@ -868,12 +868,14 @@ Check :: () -> s32 {
 
     // Shared preferences only meet at the same verified identity.
     state := EntityDefault()
+    state = EntityWithSetPicture(state, 8)
     unused CopyCString("Fixture profile", state.name[:])
     if !SharedProfileSave(TextUntilNul(current_id[:]), state) { return 26 }
     loaded := EntityDefault()
     loaded.theme = 2
     EntityAddExtension(*loaded, "inbe", "Inner Breeze")
-    if !SharedProfileLoad(TextUntilNul(current_id[:]), *loaded) || TextUntilNul(loaded.name[:]) != "Fixture profile" || loaded.theme != 2 || loaded.extension_count != 1 { return 27 }
+    if !SharedProfileLoad(TextUntilNul(current_id[:]), *loaded) || TextUntilNul(loaded.name[:]) != "Fixture profile" ||
+    loaded.picture_kind != 3 || loaded.set_picture != 8 || loaded.theme != 2 || loaded.extension_count != 1 { return 27 }
     if SharedProfileLoad("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", *loaded) { return 28 }
     path: [4096]u8
     folder: [4096]u8
