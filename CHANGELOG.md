@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share the Kryon revision that fixes GPU seams in rounded fills.
+
 - Replace profile picture tabs with expandable Profile, Shovey, Jungle, Wurm and Inner Breeze collections in one scroll area. Keep locked collections visible, remember app unlocks locally and sync them with the account.
 - Restore the selected app picture when loading the shared local profile.
 - Keep the entered username after a failed password sign-in.
