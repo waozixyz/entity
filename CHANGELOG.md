@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Build with published Ziran edd7f35a and share Kryon 7fc37d68 with native app hosts.
+
 - Build browser bundles with the current Ziran WebAssembly execution tier and verify their Wasm lowering before publication.
 
 - Share the Kryon revision that fixes GPU seams in rounded fills.
