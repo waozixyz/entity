@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Build browser bundles with the current Ziran WebAssembly execution tier and verify their Wasm lowering before publication.
+
 - Share the Kryon revision that fixes GPU seams in rounded fills.
 
 - Replace profile picture tabs with expandable Profile, Shovey, Jungle, Wurm and Inner Breeze collections in one scroll area. Keep locked collections visible, remember app unlocks locally and sync them with the account.
