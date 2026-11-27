@@ -5,7 +5,7 @@ module_roots = ["src", "tests"]
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "23dece1339d51cf51730be438325605e6ec29c87"
+ref = "d48d602bc4bd8d8a1d4f58ab4726969d0cc0686a"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"

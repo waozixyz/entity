@@ -194,8 +194,8 @@
     "name": "Entity"
   },
   "toolchain": {
-    "commit": "23dece1339d51cf51730be438325605e6ec29c87",
-    "ref": "23dece1339d51cf51730be438325605e6ec29c87",
+    "commit": "d48d602bc4bd8d8a1d4f58ab4726969d0cc0686a",
+    "ref": "d48d602bc4bd8d8a1d4f58ab4726969d0cc0686a",
     "url": "https://git.waozi.xyz/ziranlang/ziran.git"
   }
 }
