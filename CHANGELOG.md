@@ -14,7 +14,11 @@
 - Use the ordinary `ziran` command for toolchain selection and shared builds;
   remove the local compiler wrapper that could reuse an older pinned compiler.
 
-- Build with published Ziran 77420d64 and Kryon 9dea5956; align the shared Mesh Client, crypto and OQS package graph. Derive reward migration proofs with the public HChaCha20 primitive while preserving the existing proof format and key wiping.
+- Build with published Ziran 84c42c76 and Kryon 628b8846 for checked TSX,
+  saved-IR module identities and native guest capability dispatch. Align the
+  shared Mesh Client, crypto and OQS package graph. Derive reward migration
+  proofs with the public HChaCha20 primitive while preserving the existing
+  proof format and key wiping.
 
 - Build browser bundles with the current Ziran WebAssembly execution tier and verify their Wasm lowering before publication.
 
