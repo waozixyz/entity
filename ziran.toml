@@ -5,11 +5,11 @@ module_roots = ["src", "tests"]
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "84c42c76a63b022fa9355148c4213d9032b7eeff"
+ref = "fe57aa00fe91541afd347d3be0aad7fcf8d3044f"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "fd99109de8bf65f24eb9e64123c8c62d243c8d59"
+ref = "0724d828113af5fba018c66103e6566ed733750e"
 
 [exports]
 canvas_profile_host = "src/canvas_profile_host.zi"
@@ -68,7 +68,7 @@ ref = "2944b2e668e735438d8ce24e47a39be3f5c36af5"
 
 [dependencies.mesh_client]
 git = "https://git.waozi.xyz/ziranlang/mesh-client.git"
-ref = "05eed82a77bfe728dea3132943574c8cfd5d92c4"
+ref = "84ce51938ece21e1cf531beecd3b10f48c890bf9"
 
 # The same Oqs package mesh_client uses, so its C symbols link once.
 [dependencies.oqs]
@@ -77,7 +77,7 @@ ref = "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3"
 
 [dependencies.crypto]
 git = "https://git.waozi.xyz/ziranlang/crypto.git"
-ref = "cd4a75b3383e49dd5eb10a18b2181fe74b161880"
+ref = "b650c1444b99a672d78b5c1a54f7026b345c1dfe"
 
 [dependencies.monocypher]
 git = "https://github.com/LoupVaillant/Monocypher.git"
