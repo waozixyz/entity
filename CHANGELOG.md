@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Use published Kryon acde8bab for GPU triangle coverage and the aligned TSX
+  component graph used by native and web hosts.
+
 - Request host text input for the repeat-password and sign-in account fields.
 
 - Move application composition and event wiring to typed TSX, including the
