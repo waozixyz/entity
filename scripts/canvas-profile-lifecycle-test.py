@@ -111,7 +111,7 @@ main :: () -> s32 {
 fixture = work / 'lifecycle.zi'
 fixture.write_text(source)
 ziran = os.environ.get('ZIRAN', 'ziran')
-subprocess.run([ziran, 'build', '--project', '--target=c', '--exe', '--root', str(work), '--entry', 'lifecycle:main',
+subprocess.run([ziran, 'build', '--target=c', '--exe', '--root', str(work), '--entry', 'lifecycle:main',
                 '-o', str(work / 'native'), str(fixture)], cwd=root, check=True)
 subprocess.run([str(work / 'native/lifecycle')], cwd=root, check=True)
 print('Canvas lifecycle failure local tests passed: partial open, save refusal, terminal cleanup, repeated stop and mini')
@@ -176,7 +176,7 @@ main :: () -> s32 {
 '''
 provider_fixture = work / 'provider_close.zi'
 provider_fixture.write_text(provider_source)
-subprocess.run([ziran, 'build', '--project', '--target=c', '--exe', '--root', str(work), '--entry', 'provider_close:main',
+subprocess.run([ziran, 'build', '--target=c', '--exe', '--root', str(work), '--entry', 'provider_close:main',
                 '-o', str(work / 'provider-native'), str(provider_fixture)], cwd=root, check=True)
 subprocess.run([str(work / 'provider-native/provider_close')], cwd=root, check=True)
 print('ProviderClose local tests passed: independent request/methods/backup-status transfers, repeated close/reopen, no retained jobs')

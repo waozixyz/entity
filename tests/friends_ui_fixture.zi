@@ -75,7 +75,7 @@ Widgets :: (context: *void, module: *u8, function: *u8,
             profile_mixed = profile_mixed || !button.invisible
         }
         if activate != 0 && button.id == activate {
-            result.* = HostScalar("s32", cast(s64)activate)
+            result.* = HostScalar("s32", 1)
             activate = 0
         }
     }

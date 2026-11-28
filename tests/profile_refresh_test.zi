@@ -1,6 +1,7 @@
 // A completed profile read must not undo a picture selected after it began.
 #import "account_store"
 #import "picture_publish"
+#import "picture_sets"
 #import "model"
 #import "native_files"
 #import "native_host"
@@ -126,20 +127,30 @@ main :: () -> s32 {
     reopened_remote := EntityDefault()
     if !SharedProfileLoad(account_identity, *reopened_remote) || reopened_remote.picture != 15 { return 17 }
     // Jungle grants a separate first-launch record. Choosing another picture
-    // and reopening from a different app must keep it, without sharing owners.
+    // and reopening from a different app must keep it. The device marks its
+    // own first launch, while the synced record stays private to each owner.
     unused CopyCString("entity", account_application_id[:])
     if EntityHostPictureSetOwned("jungle") { return 19 }
     unused CopyCString("jungle", account_application_id[:])
-    jungle_pictures_retry = 0
+    picture_local_unlocks[PfpSetForApp("jungle")] = false
+    picture_local_retry[PfpSetForApp("jungle")] = 0
+    picture_unlocks[PfpSetForApp("jungle")].retry = 0
     if !EntityHostPictureSetOwned("jungle") { return 20 }
     chosen = EntityWithSetPicture(account_profile, 8)
     if !EntityHostSaveProfile(chosen) { return 21 }
     loaded = EntityHostReadProfile()
     if loaded.picture_kind != 3 || loaded.set_picture != 8 { return 22 }
     unused CopyCString("entity", account_application_id[:])
-    jungle_pictures_revision = -1
+    picture_unlocks[PfpSetForApp("jungle")].revision = -1
     if !EntityHostPictureSetOwned("jungle") { return 23 }
     account_recovery.keys.public_id[0] = #char "b"
+    // Another owner on a device that never ran jungle must not inherit the
+    // unlock: drop the local marker and cache as a fresh host would see it.
+    fresh: [4096]u8
+    address := EntityHostPictureUnlockPath("jungle", fresh[:])
+    if address != "" { unused NativeWrite(address, "shovey") }
+    picture_local_unlocks[PfpSetForApp("jungle")] = false
+    picture_local_retry[PfpSetForApp("jungle")] = 0
     if EntityHostPictureSetOwned("jungle") { return 24 }
     unused CopyCString(account_identity, account_recovery.keys.public_id[:])
     print("Profile picture local tests: stale reads, pending uploads, fresh restore and owner change passed.\n")

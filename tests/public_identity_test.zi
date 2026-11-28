@@ -67,17 +67,20 @@ Services :: (context: *void, module: *u8, function: *u8,
     arguments: *HostValue, count: s32, result: *HostValue) -> s32 {
     name := TextFromCString(function)
     if name == "AppServiceHost" && count == 2 {
-        service := AppArgumentText(arguments[0])
-        if service == "entity.picture-sets" {
+        if AppArgumentText(arguments[0]) == "entity.picture-sets" {
             set := PfpSetForApp(AppArgumentText(arguments[1]))
             result.* = Answer(ifx set >= 0 && picture_sets_enabled[set] then "unlocked" else "locked")
             return 1
         }
-        if service == "entity.asset" {
+        if AppArgumentText(arguments[0]) == "entity.asset" {
             result.* = Answer(ifx picture_assets_available then "available" else "missing")
             return 1
         }
-        result.* = Answer(ifx service == "entity.management" then snapshot else ifx service == "entity.dew" then dew_snapshot else ifx service == "entity.friends" then friends_snapshot else "")
+        answer := ""
+        if AppArgumentText(arguments[0]) == "entity.management" { answer = snapshot }
+        if AppArgumentText(arguments[0]) == "entity.dew" { answer = dew_snapshot }
+        if AppArgumentText(arguments[0]) == "entity.friends" { answer = friends_snapshot }
+        result.* = Answer(answer)
         return 1
     }
     if name == "AppLocaleHost" && count == 1 { result.* = Answer(AppArgumentText(arguments[0])); return 1 }

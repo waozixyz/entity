@@ -2,8 +2,16 @@
 
 ## [Unreleased]
 
-- Use published Kryon 82e9a956 for GPU triangle coverage, aligned TSX
-  components, portable theme frames and black Android system insets.
+- Use published Kryon fd99109 for GPU triangle coverage, aligned TSX
+  components, portable theme frames, black Android system insets and
+  tiled-atlas filtering within the existing memory budgets.
+
+- Author the compiled canvas host fixture's screen in TSX with native
+  document state; the game-shaped fixture keeps its public app-context
+  behavior for bare runners, mini mode and unavailable services.
+
+- Send each Telegram Stars approval with the owner and request captured
+  before the consent review clears.
 
 - Request host text input for the repeat-password and sign-in account fields.
 

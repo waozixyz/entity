@@ -32,25 +32,38 @@ fixture_frame: u64;
 FixtureServices :: (context: *void, module: *u8, function: *u8,
     arguments: *HostValue, count: s32, result: *HostValue) -> s32 {
     if TextFromCString(function) != "AppServiceHost" || count != 2 { return EntityHostServices(context, module, function, arguments, count, result) }
-    service := AppArgumentText(arguments[0])
-    request := AppArgumentText(arguments[1])
-    if service != "entity.management" && service != REFERRAL_SERVICE { return EntityHostServices(context, module, function, arguments, count, result) }
+    if AppArgumentText(arguments[0]) != "entity.management" && AppArgumentText(arguments[0]) != REFERRAL_SERVICE {
+        return EntityHostServices(context, module, function, arguments, count, result)
+    }
+    // Copy both arguments out so no argument view stays live across the
+    // result writes below.
+    service: [64]u8
+    request: [512]u8
+    {
+        text := AppArgumentText(arguments[0])
+        unused CopyCString(text, service[:])
+    }
+    {
+        text := AppArgumentText(arguments[1])
+        unused CopyCString(text, request[:])
+    }
+    request_text := TextUntilNul(request[:])
     EntityFree(fixture_answer)
     fixture_answer = ""
-    if service == "entity.management" {
+    if TextUntilNul(service[:]) == "entity.management" {
         m: Management
         m.available = true
         m.account = fixture_owner != ""
         m.capabilities = ACCOUNT_CREATE
         unused CopyCString(fixture_owner, m.public_id[:])
         fixture_answer = ManagementEncode(m)
-    } else if request != "" {
+    } else if request_text != "" {
         operation: [16]u8
-        unused ReadStringText(request, FieldAt(request, 0, "operation"), operation[:])
+        unused ReadStringText(request_text, FieldAt(request_text, 0, "operation"), operation[:])
         if TextUntilNul(operation[:]) == "claim" { fixture_claims += 1 }
-        if TextUntilNul(operation[:]) == "accepted" && FieldAt(request, 0, "cursor") >= 0 {
+        if TextUntilNul(operation[:]) == "accepted" && FieldAt(request_text, 0, "cursor") >= 0 {
             cursor: [24]u8
-            unused ReadStringText(request, FieldAt(request, 0, "cursor"), cursor[:])
+            unused ReadStringText(request_text, FieldAt(request_text, 0, "cursor"), cursor[:])
             fixture_next = cursor[0] != 0
         }
         result.* = EntityHostText("queued")

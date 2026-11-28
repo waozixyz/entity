@@ -1,0 +1,12 @@
+// Native state for the TSX canvas fixture: marker building stays in Ziran.
+#import "kryon/app_context"
+#import "std/vec"
+#import "std/text_buffer"
+
+SaveMarker :: (now: float64) {
+    value: Vec(u8)
+    BuilderPrint(*value, "marker-%", now)
+    unused DocumentWrite("continuity", TextView(VecSlice(value, 0, value.count)))
+    VecFree(value)
+    unused DocumentFlush()
+}

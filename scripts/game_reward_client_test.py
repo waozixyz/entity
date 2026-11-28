@@ -39,12 +39,13 @@ mesh = Path(subprocess.check_output([compiler, 'pkg', 'path', 'mesh_client'], en
 run(compiler, 'build', '--root', mesh, '--module-path', tool_root / 'std',
     '--module-path', f'mesh_client={mesh}',
     '--target=c', '--no-main', '-o', work / 'wire', mesh / 'rewards.zi')
-# Qualified self-imports use package-prefixed C header names.
+# Qualified self-imports use package-prefixed C header names, either
+# hash-qualified or named after the package itself.
 headers = []
 for source in mesh.glob('*.zi'):
     module = source.stem
     matches = [path for path in [work / 'wire' / (module + '.h'),
-               *(work / 'wire').glob('p*_' + module + '.h')] if path.is_file()]
+               *(work / 'wire').glob('*_' + module + '.h')] if path.is_file()]
     if matches:
         selected = min(matches, key=lambda path: len(path.name))
         headers.append(f'#define MESH_{module.upper()}_HEADER "{selected.name}"\n')

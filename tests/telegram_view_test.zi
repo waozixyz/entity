@@ -32,6 +32,7 @@ app: AppContext;
 profile: string;
 page: string;
 event: [256]u8;
+locale: [64]u8;
 event_count: s32;
 failures: s32;
 
@@ -49,15 +50,29 @@ Services :: (context: *void, module: *u8, function: *u8,
     args: *HostValue, count: s32, result: *HostValue) -> s32 {
     name := TextFromCString(function)
     if name == "AppServiceHost" && count == 2 {
+        telegram := false
+        wants_page := false
+        {
+            telegram = AppArgumentText(args[0]) == "entity.telegram"
+            if telegram {
+                request := AppArgumentText(args[1])
+                if request == "" { wants_page = true }
+                else { unused CopyCString(request, event[:]); event_count += 1 }
+            }
+        }
+        if !telegram { result.* = HostText(""); return 1 }
+        if wants_page { result.* = HostText(page); return 1 }
         result.* = HostText("")
-        if AppArgumentText(args[0]) != "entity.telegram" { return 1 }
-        request := AppArgumentText(args[1])
-        if request == "" { result.* = HostText(page); return 1 }
-        unused CopyCString(request, event[:])
-        event_count += 1
         return 1
     }
-    if name == "AppLocaleHost" && count == 1 { result.* = HostText(AppArgumentText(args[0])); return 1 }
+    if name == "AppLocaleHost" && count == 1 {
+        {
+            asked := AppArgumentText(args[0])
+            unused CopyCString(asked, locale[:])
+        }
+        result.* = HostText(TextUntilNul(locale[:]))
+        return 1
+    }
     if name == "WriteStoreHost" && count == 2 { result.* = HostScalar("bool", 1); return 1 }
     if name == "ReadStoreHost" && count == 2 && AppArgumentText(args[0]) == "entity.json" {
         output := args[1]

@@ -125,8 +125,12 @@ TelegramPrepare :: () -> bool {
 
 // The Stars approval always pairs clearing the review with its scoped event.
 TelegramStarsCommit :: () {
+    owner: [65]u8
+    request_id: [33]u8
+    unused CopyCString(TextUntilNul(telegram_stars.owner[:]), owner[:])
+    unused CopyCString(TextUntilNul(telegram_stars.request_id[:]), request_id[:])
     TelegramClearStarsReview()
-    TelegramSendAction("approve_stars", TextUntilNul(telegram_stars.owner[:]), TextUntilNul(telegram_stars.request_id[:]))
+    TelegramSendAction("approve_stars", TextUntilNul(owner[:]), TextUntilNul(request_id[:]))
 }
 
 TelegramClearStarsReview :: () {

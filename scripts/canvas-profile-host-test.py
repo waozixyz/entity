@@ -35,7 +35,11 @@ consumer.mkdir(exist_ok=True)
 (consumer / 'src').mkdir(exist_ok=True)
 # Only the explicit test fixture is staged; all product code is imported
 # from the canonical package overrides.
-shutil.copyfile(root / 'tests/canvas_profile_app.zi', consumer / 'src/canvas_profile_app.zi')
+shutil.copyfile(root / 'tests/canvas_profile_app.tsx', consumer / 'src/canvas_profile_app.tsx')
+shutil.copyfile(root / 'tests/canvas_profile_state.zi', consumer / 'src/canvas_profile_state.zi')
+# Work folders persist between runs; the pre-TSX fixture must not linger as a
+# second definition of the same module name.
+(consumer / 'src/canvas_profile_app.zi').unlink(missing_ok=True)
 # Deliberately shares a name with mesh_client's private rewards module.
 # The app calls this implementation while the real provider uses its own.
 (consumer / 'src/rewards.zi').write_text('''CanvasRewardsFixture :: () -> string {
@@ -70,7 +74,7 @@ subprocess.run([ziran, 'lock'], cwd=consumer, env=env, check=True)
 def build_and_run(entry=None, mode=None):
     command = ['python3', str(root / 'scripts/build-web.py'), '--profile', str(root / 'build/entity.zx'),
                '--output', str(work / 'index.html'), '--canvas-app', 'canvas_profile_app:Main',
-               '--source', 'src/canvas_bare_entry.zi' if mode == 'bare' else 'src/canvas_profile_app.zi']
+               '--source', 'src/canvas_bare_entry.zi' if mode == 'bare' else 'src/canvas_profile_app.tsx']
     if entry:
         command += ['--entry', entry]
     # The test drives this page through Kryon's test driver, so the build asks for it.
@@ -84,7 +88,9 @@ def build_and_run(entry=None, mode=None):
     generated = consumer / 'build/profile-web/generated'
     assert (generated / 'rewards.c').is_file(), 'Consumer rewards implementation was not compiled'
     if mode != 'bare':
-        assert list(generated.glob('p*_rewards.c')), 'Provider rewards implementation was not compiled'
+        # Provider modules compile under package-prefixed names; the consumer's
+        # own rewards has no prefix.
+        assert list(generated.glob('*_rewards.c')), 'Provider rewards implementation was not compiled'
     html = work / 'index.html'
     shell, count = re.subn(r'var Module\s*=\s*\{', '''var Module = {
           preRun: [function() { ENV.KRYON_TEST_DRIVER = '/driver'; Module.FS.mkdir('/driver'); }],''', html.read_text(), count=1)
