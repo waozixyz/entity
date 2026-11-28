@@ -2,7 +2,9 @@
 
 ## [Unreleased]
 
-- Align published Ziran ef3f600d and Kryon 6dd57498 with maintained TSX consumers; use the public Frame API in native fixtures.
+- Share the published Mesh Client signed-protocol implementation with Apps while preserving the default account API.
+
+- Align published Ziran ef3f600d and Kryon 04a6d240 with maintained TSX consumers; use the public Frame API in native fixtures.
 
 - Align the checked TSX and native host graph with Ziran f1521147 and
   Kryon 973c7d47, including deterministic hosted-component close handling.
