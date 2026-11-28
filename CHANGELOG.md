@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align published Ziran ef3f600d and Kryon 6dd57498 with maintained TSX consumers; use the public Frame API in native fixtures.
+
 - Align the checked TSX and native host graph with Ziran f1521147 and
   Kryon 973c7d47, including deterministic hosted-component close handling.
   Mesh Client and Crypto retain their published pins.
