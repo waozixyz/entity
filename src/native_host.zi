@@ -275,142 +275,149 @@ EntityHostAllows :: (context: *void, name: string) -> bool {
     name == "entity.profile" || name == "entity.picture-sets" || name == PUBLICATIONS_SERVICE
 }
 EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *HostValue, count: s32, result: *HostValue) -> s32 {
-    name := TextFromCString(function)
-    if name == "AppServiceHost" && count == 2 {
-        service := AppArgumentText(arguments[0])
-        if service == "entity.activity" && entity_host_content.activity != null && AppArgumentText(arguments[1]) == "" {
-            result.* = EntityHostText(entity_host_content.activity())
-            return 1
-        }
-        if service == REFERRAL_SERVICE {
-            EntityReferralsConnect(AccountStoreClient)
-            result.* = EntityHostText(EntityReferralsAnswer(AppArgumentText(arguments[1])))
-            return 1
-        }
-        if service == "entity.picture-sets" {
-            owned := EntityHostPictureSetOwned(AppArgumentText(arguments[1]))
-            result.* = EntityHostText(ifx owned then "unlocked" else "locked")
-            return 1
-        }
-        if service == "entity.friends" { result.* = EntityHostText(EntityFriendsAnswer(AppArgumentText(arguments[1]))); return 1 }
-        if service == PUBLICATIONS_SERVICE {
-            // Publications sign as this device's Entity account.
-            PublicationsConnect(AccountStoreClient)
-            result.* = EntityHostText(PublicationsAnswer(AppArgumentText(arguments[1])))
-            return 1
-        }
-        if service == LEADERBOARD_SERVICE {
-            result.* = EntityHostText(EntityLeaderboardAnswer(AppArgumentText(arguments[1])))
-            return 1
-        }
-        if service == "entity.dew" {
-            request := AppArgumentText(arguments[1])
-            if request == "open-topup" || (request.count > 11 && request[:11] == "open-topup:") {
-                // "open-topup:500" names the Dew the shop chose.
-                dew := ifx request.count > 11 then DewPackTyped(request[11:]) else cast(s64)0
-                opened := (request.count == 10 || dew > 0) && EntityHostOpenTopUp(dew)
-                result.* = EntityHostText(ifx opened then "opened" else "rejected")
-                return 1
+    // Finish request views before publishing through the ABI output pointer.
+    reply: HostValue
+    while true {
+        name := TextFromCString(function)
+        if name == "AppServiceHost" && count == 2 {
+            service := AppArgumentText(arguments[0])
+            if service == "entity.activity" && entity_host_content.activity != null && AppArgumentText(arguments[1]) == "" {
+                reply = EntityHostText(entity_host_content.activity())
+                break
             }
-            result.* = EntityHostText(ifx request == "" then DewSnapshot() else ifx DewEnqueue(request) then "queued" else "rejected")
-            return 1
-        }
-        if service == "entity.asset" {
-            present := EntityAssetPresent(portable.app.bundle, AppArgumentText(arguments[1]))
-            result.* = EntityHostText(ifx present then "available" else "missing")
-            return 1
-        }
-        // One picture record for every game's HUD: the icon in current
-        // numbers, or an app-set image path when the choice is a set picture.
-        if service == "entity.profile" {
-            request := AppArgumentText(arguments[1])
-            if request == "picture" {
-                result.* = EntityHostText(EntityHostPictureAnswer())
-                return 1
+            if service == REFERRAL_SERVICE {
+                EntityReferralsConnect(AccountStoreClient)
+                reply = EntityHostText(EntityReferralsAnswer(AppArgumentText(arguments[1])))
+                break
             }
-            if request == "" || request == "open" || request == "leaderboard" || request == "dew" {
-                result.* = EntityHostText(ifx EntityHostProfileRequest(request) then "queued" else "unavailable")
-                return 1
+            if service == "entity.picture-sets" {
+                owned := EntityHostPictureSetOwned(AppArgumentText(arguments[1]))
+                reply = EntityHostText(ifx owned then "unlocked" else "locked")
+                break
+            }
+            if service == "entity.friends" { reply = EntityHostText(EntityFriendsAnswer(AppArgumentText(arguments[1]))); break }
+            if service == PUBLICATIONS_SERVICE {
+                // Publications sign as this device's Entity account.
+                PublicationsConnect(AccountStoreClient)
+                reply = EntityHostText(PublicationsAnswer(AppArgumentText(arguments[1])))
+                break
+            }
+            if service == LEADERBOARD_SERVICE {
+                reply = EntityHostText(EntityLeaderboardAnswer(AppArgumentText(arguments[1])))
+                break
+            }
+            if service == "entity.dew" {
+                request := AppArgumentText(arguments[1])
+                if request == "open-topup" || (request.count > 11 && request[:11] == "open-topup:") {
+                    // "open-topup:500" names the Dew the shop chose.
+                    dew := ifx request.count > 11 then DewPackTyped(request[11:]) else cast(s64)0
+                    opened := (request.count == 10 || dew > 0) && EntityHostOpenTopUp(dew)
+                    reply = EntityHostText(ifx opened then "opened" else "rejected")
+                    break
+                }
+                reply = EntityHostText(ifx request == "" then DewSnapshot() else ifx DewEnqueue(request) then "queued" else "rejected")
+                break
+            }
+            if service == "entity.asset" {
+                present := EntityAssetPresent(portable.app.bundle, AppArgumentText(arguments[1]))
+                reply = EntityHostText(ifx present then "available" else "missing")
+                break
+            }
+            // One picture record for every game's HUD: the icon in current
+            // numbers, or an app-set image path when the choice is a set picture.
+            if service == "entity.profile" {
+                request := AppArgumentText(arguments[1])
+                if request == "picture" {
+                    reply = EntityHostText(EntityHostPictureAnswer())
+                    break
+                }
+                if request == "" || request == "open" || request == "leaderboard" || request == "dew" {
+                    reply = EntityHostText(ifx EntityHostProfileRequest(request) then "queued" else "unavailable")
+                    break
+                }
+            }
+            if service == "entity.assets" { reply = EntityHostText(TextUntilNul(asset_folder[:])); break }
+            if service == "entity.management" {
+                request := AppArgumentText(arguments[1])
+                if request == "" { ProviderRefresh(*account_provider); reply = EntityHostText(account_provider.document) }
+                else { reply = EntityHostText(ifx ProviderEnqueue(*account_provider, request) then "queued" else "rejected") }
+                break
             }
         }
-        if service == "entity.assets" { result.* = EntityHostText(TextUntilNul(asset_folder[:])); return 1 }
-        if service == "entity.management" {
-            request := AppArgumentText(arguments[1])
-            if request == "" { ProviderRefresh(*account_provider); result.* = EntityHostText(account_provider.document) }
-            else { result.* = EntityHostText(ifx ProviderEnqueue(*account_provider, request) then "queued" else "rejected") }
-            return 1
+        if name == "AppLocaleHost" && count == 1 {
+            key := AppArgumentText(arguments[0])
+            if entity_host_content.locale != null {
+                localized := entity_host_content.locale(key)
+                if localized != "" && localized != key { reply = EntityHostText(localized); break }
+            }
+            if key == "entity.locked" {
+                reply = EntityHostText(PfpLockedLabel(TextUntilNul(entity_referral_locale[:])))
+                break
+            }
+            value := ReferralLabel(TextUntilNul(entity_referral_locale[:]), key)
+            reply = EntityHostText(ifx value == "" then key else value)
+            break
         }
-    }
-    if name == "AppLocaleHost" && count == 1 {
-        key := AppArgumentText(arguments[0])
-        if entity_host_content.locale != null {
-            localized := entity_host_content.locale(key)
-            if localized != "" && localized != key { result.* = EntityHostText(localized); return 1 }
+        if name == "ClipboardCopyHost" && count == 2 {
+            reply = HostScalar("bool", ifx SystemClipboardSet(AppArgumentText(arguments[0])) then 1 else 0)
+            break
         }
-        if key == "entity.locked" {
-            result.* = EntityHostText(PfpLockedLabel(TextUntilNul(entity_referral_locale[:])))
-            return 1
+        if (name == "ReadStoreHost" || name == "WriteStoreHost") && count == 2 &&
+        (AppArgumentText(arguments[0]) == "referral-pending.txt" || AppArgumentText(arguments[0]) == "referral-suggestion.txt") {
+            path: [4096]u8
+            file := AccountStorePath(AppArgumentText(arguments[0]), path[:])
+            if name == "WriteStoreHost" {
+                value := AppArgumentText(arguments[1])
+                saved := (value == "-" || ReferralToken(value)) && NativeWrite(file, value) && AccountStorePersist()
+                reply = HostScalar("bool", ifx saved then 1 else 0)
+            } else {
+                bytes: [129]u8
+                read := NativeRead(file, bytes[:])
+                output := arguments[1]
+                if read < 0 { read = 0 }
+                if output.kind != cast(s32)HostValueKind.HostSlice || output.elements == null || output.length <= cast(usize)read { return 0 }
+                for index: 0..read {
+                    byte := ifx index < read then bytes[index] else cast(u8)0
+                    output.elements[index].bits = cast(u64)byte
+                    output.elements[index].integer = cast(s64)byte
+                }
+                reply = HostScalar("s32", read)
+            }
+            break
         }
-        value := ReferralLabel(TextUntilNul(entity_referral_locale[:]), key)
-        result.* = EntityHostText(ifx value == "" then key else value)
-        return 1
-    }
-    if name == "ClipboardCopyHost" && count == 2 {
-        result.* = HostScalar("bool", ifx SystemClipboardSet(AppArgumentText(arguments[0])) then 1 else 0)
-        return 1
-    }
-    if (name == "ReadStoreHost" || name == "WriteStoreHost") && count == 2 &&
-    (AppArgumentText(arguments[0]) == "referral-pending.txt" || AppArgumentText(arguments[0]) == "referral-suggestion.txt") {
-        path: [4096]u8
-        file := AccountStorePath(AppArgumentText(arguments[0]), path[:])
-        if name == "WriteStoreHost" {
-            value := AppArgumentText(arguments[1])
-            saved := (value == "-" || ReferralToken(value)) && NativeWrite(file, value) && AccountStorePersist()
-            result.* = HostScalar("bool", ifx saved then 1 else 0)
-        } else {
-            bytes: [129]u8
-            read := NativeRead(file, bytes[:])
+        if name == "ReadStoreHost" && count == 2 && AppArgumentText(arguments[0]) == "entity.json" {
+            EntityFree(profile_document)
+            state := EntityHostReadProfile()
+            state.host_navigation = entity_host_navigation
+            state.profile_sections = entity_profile_sections
+            state.show_storage = !entity_host_game
+            if entity_host_game { state.controls = ENTITY_NODES }
+            state.extensions = entity_host_extensions
+            state.extension_count = entity_host_extension_count
+            profile_document = EntityEncode(state)
             output := arguments[1]
-            if read < 0 { read = 0 }
-            if output.kind != cast(s32)HostValueKind.HostSlice || output.elements == null || output.length <= cast(usize)read { return 0 }
-            for index: 0..read {
-                byte := ifx index < read then bytes[index] else cast(u8)0
+            if output.kind != cast(s32)HostValueKind.HostSlice || output.elements == null || output.length <= cast(usize)profile_document.count { return 0 }
+            for index: 0..profile_document.count {
+                byte := ifx index < profile_document.count then profile_document[index] else cast(u8)0
                 output.elements[index].bits = cast(u64)byte
                 output.elements[index].integer = cast(s64)byte
             }
-            result.* = HostScalar("s32", read)
+            reply = HostScalar("s32", profile_document.count)
+            break
         }
-        return 1
-    }
-    if name == "ReadStoreHost" && count == 2 && AppArgumentText(arguments[0]) == "entity.json" {
-        EntityFree(profile_document)
-        state := EntityHostReadProfile()
-        state.host_navigation = entity_host_navigation
-        state.profile_sections = entity_profile_sections
-        state.show_storage = !entity_host_game
-        if entity_host_game { state.controls = ENTITY_NODES }
-        state.extensions = entity_host_extensions
-        state.extension_count = entity_host_extension_count
-        profile_document = EntityEncode(state)
-        output := arguments[1]
-        if output.kind != cast(s32)HostValueKind.HostSlice || output.elements == null || output.length <= cast(usize)profile_document.count { return 0 }
-        for index: 0..profile_document.count {
-            byte := ifx index < profile_document.count then profile_document[index] else cast(u8)0
-            output.elements[index].bits = cast(u64)byte
-            output.elements[index].integer = cast(s64)byte
+        if name == "WriteStoreHost" && count == 2 && AppArgumentText(arguments[0]) == "entity.json" {
+            state: EntityState
+            decoded := EntityDecode(AppArgumentText(arguments[1]), *state)
+            saved := decoded && EntityHostSaveProfile(state)
+            reply = HostScalar("bool", ifx saved then 1 else 0)
+            break
         }
-        result.* = HostScalar("s32", profile_document.count)
-        return 1
+        return 0
     }
-    if name == "WriteStoreHost" && count == 2 && AppArgumentText(arguments[0]) == "entity.json" {
-        state: EntityState
-        decoded := EntityDecode(AppArgumentText(arguments[1]), *state)
-        saved := decoded && EntityHostSaveProfile(state)
-        result.* = HostScalar("bool", ifx saved then 1 else 0)
-        return 1
-    }
-    return 0
+    result.* = reply
+    return 1
 }
+
 EntityHostAssetAllowed :: (path: string) -> bool {
     if path == "" { return true }
     full: [4096]u8

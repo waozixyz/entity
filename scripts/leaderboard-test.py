@@ -15,7 +15,7 @@ for key in ('DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRES
             'SESSION_MANAGER', 'GDK_DISPLAY'):
     env.pop(key, None)
 env.update(YUE_DESKTOP_RECOVERY='0', ENTITY_LEADERBOARD_TEST_DATA=str(output / 'profile'))
-ziran = str(root / 'scripts/ziran.sh')
+ziran = env.get('ZIRAN_BIN', 'ziran')
 subprocess.run(['make', 'build/liboqs/lib/liboqs.a'], cwd=root, env=env, check=True)
 
 

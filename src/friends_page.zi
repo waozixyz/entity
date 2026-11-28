@@ -62,8 +62,14 @@ FriendPublicIdPresent :: (identity: string) -> bool {
     return false
 }
 
-FriendsPage :: (x: float32, y: *float32, width: float32) {
-    if !management.account { SignInChoices(x, y, width); return }
+// Each row owns its copied text. Service storage stays native and no view of
+// the response survives an action or another frame.
+FriendsFrame :: struct { valid: bool; busy: bool; error: bool; count: s32; incoming: s32; outgoing: s32 }
+FriendEntry :: struct { id: [65]u8; name: [80]u8; picture: s32; abstract: s32; wurm: bool; skin: s32; confirming: bool }
+FriendRequest :: struct { pending: bool; incoming: bool; id: [129]u8; name: [80]u8 }
+
+FriendsPrepare :: () -> FriendsFrame {
+    frame: FriendsFrame
     if TextUntilNul(friends_page_owner[:]) != TextUntilNul(management.public_id[:]) {
         friends_page_owner = management.public_id
         friends_target = .{}
@@ -73,108 +79,84 @@ FriendsPage :: (x: float32, y: *float32, width: float32) {
     request := ifx friends_refresh then "refresh" else ""
     friends_refresh = false
     response := AppService("entity.friends", request)
-    if response.count >= friends_page.count || !CopyCString(response, friends_page[:]) { return }
+    if response.count >= friends_page.count || !CopyCString(response, friends_page[:]) { return frame }
     document := TextUntilNul(friends_page[:])
     owner: [65]u8
     if ReadStringText(document, FieldAt(document, 0, "owner"), owner[:]) != 64 ||
-    TextUntilNul(owner[:]) != TextUntilNul(management.public_id[:]) { return }
-    busy := MatchLiteral(document, FieldAt(document, 0, "busy"), "true")
-    if !busy && notice == Label("entity.working", "Working…") { notice = "" }
-    unused EditField(2, friends_target[:], Label("profile_friend_target", "Username or public ID"), Rectangle.{x, y.*, width, 48.0 * scale}, 128)
-    y.* += 60.0 * scale
-    typed_target := friends_target
-    if !busy && WideButton(60000, Label("profile_add_friend", "Add friend"), x, y, width, true) { FriendAction("add", TextUntilNul(typed_target[:])) }
-    if WideButton(60001, Label("entity.refresh", "Refresh"), x, y, width) { friends_refresh = true }
-    if busy { Muted(60002, Label("entity.working", "Working…"), x, y.*, width); y.* += 32.0 * scale }
-    if MatchLiteral(document, FieldAt(document, 0, "error"), "true") {
-        Paragraph(60003, Label("profile_friends_error", "Could not update friends. Check the connection and try again."), x, y.*, width, 56.0)
-        y.* += 64.0 * scale
-    }
+    TextUntilNul(owner[:]) != TextUntilNul(management.public_id[:]) { return frame }
+    frame.valid = true
+    frame.busy = MatchLiteral(document, FieldAt(document, 0, "busy"), "true")
+    frame.error = MatchLiteral(document, FieldAt(document, 0, "error"), "true")
+    frame.count = ArrayCount(document, FieldAt(document, FieldAt(document, 0, "list"), "friends"))
+    requests := FieldAt(document, 0, "requests")
+    frame.incoming = ArrayCount(document, FieldAt(document, requests, "incoming"))
+    frame.outgoing = ArrayCount(document, FieldAt(document, requests, "outgoing"))
+    if !frame.busy && notice == Label("entity.working", "Working…") { notice = "" }
+    return frame
+}
+
+FriendEntryAt :: (index: s32) -> FriendEntry {
+    entry: FriendEntry
+    entry.picture = -1
+    entry.abstract = -1
+    document := TextUntilNul(friends_page[:])
     at := FieldAt(document, FieldAt(document, 0, "list"), "friends")
-    count := ArrayCount(document, at)
-    if count == 0 && !busy { Muted(60004, Label("profile_no_friends", "No friends yet."), x, y.*, width); y.* += 36.0 * scale }
-    for index: cast(s32)0..count - 1 {
-        if index >= 128 { break }
-        item := ElementAt(document, at, index)
-        name: [80]u8
-        id: [65]u8
-        unused ReadStringText(document, FieldAt(document, item, "user_id_hash"), id[:])
-        icon := ReadNumber(document, FieldAt(document, item, "profile_icon"))
-        picture: s32 = -1
-        if icon.valid { picture = EntityPictureFromPublicIcon(cast(s32)icon.value) }
-        abstract := ifx icon.valid then EntityAbstractFromPublicIcon(cast(s32)icon.value) else -1
-        image_bounds := Rectangle.{x, y.*, 44.0 * scale, 44.0 * scale}
-        if abstract >= 0 { Image.Draw(session, AbstractPicture(abstract, image_bounds)) }
-        else if picture >= 0 { Image.Draw(session, Picture(picture, image_bounds)) }
-        game: [65]u8
-        unused ReadStringText(document, FieldAt(document, 0, "game"), game[:])
-        wurm := TextUntilNul(game[:]) == "wurm" || TextUntilNul(game[:]) == "xyz.waozi.wurm"
-        if wurm {
-            if abstract >= 0 || picture >= 0 {
-                image_bounds = Rectangle.{x + 24.0 * scale, y.* + 24.0 * scale, 24.0 * scale, 24.0 * scale}
-            }
-            unused ProfileLeaderboardWurm(session, cast(u64)(63000 + index * 10), FriendWurmSkin(document, TextUntilNul(id[:])), image_bounds)
-        } else if abstract < 0 && picture < 0 {
-            fallback := EntityAbstractFromPublicIcon(EntityFriendIcon(0, TextUntilNul(id[:])))
-            Image.Draw(session, AbstractPicture(fallback, image_bounds))
-        }
-        if Action(60100 + index * 4, FriendName(document, item, "alias", "user_id_hash", name[:]),
-            Rectangle.{x + 52.0 * scale, y.*, width - 152.0 * scale, 44.0 * scale}) &&
-        FriendPublicIdPresent(TextUntilNul(id[:])) {
-            public_id_owner = management.public_id
-            public_id_target = id
-            public_id_scroll = 0
-            public_id_copied = false
-            public_id_open = true
-        }
-        confirming := TextUntilNul(friends_remove[:]) == TextUntilNul(id[:])
-        if !busy && Action(60101 + index * 4, Label(ifx confirming then "entity.confirm" else "profile_remove_friend", ifx confirming then "Confirm" else "Remove"),
-            Rectangle.{x + width - 96.0 * scale, y.*, 96.0 * scale, 44.0 * scale}) {
-            if confirming { FriendAction("remove", TextUntilNul(id[:])) } else { friends_remove = id }
-        }
-        y.* += 56.0 * scale
+    item := ElementAt(document, at, index)
+    unused ReadStringText(document, FieldAt(document, item, "user_id_hash"), entry.id[:])
+    unused FriendName(document, item, "alias", "user_id_hash", entry.name[:])
+    icon := ReadNumber(document, FieldAt(document, item, "profile_icon"))
+    if icon.valid {
+        entry.picture = EntityPictureFromPublicIcon(cast(s32)icon.value)
+        entry.abstract = EntityAbstractFromPublicIcon(cast(s32)icon.value)
     }
-    request_root := FieldAt(document, 0, "requests")
-    for direction: cast(s32)0..1 {
-        at = FieldAt(document, request_root, ifx direction == 0 then "incoming" else "outgoing")
-        count = ArrayCount(document, at)
-        for index: cast(s32)0..count - 1 {
-            if index >= 128 { break }
-            item := ElementAt(document, at, index)
-            if !MatchLiteral(document, FieldAt(document, item, "status"), "\"pending\"") { continue }
-            target: [65]u8
-            id: [129]u8
-            name: [80]u8
-            unused ReadStringText(document, FieldAt(document, item, "target_user_id_hash"), target[:])
-            unused ReadStringText(document, FieldAt(document, item, "id"), id[:])
-            incoming := direction == 0 && TextUntilNul(target[:]) == TextUntilNul(management.public_id[:])
-            row_key := 61000 + direction * 1000 + index * 4
-            name_text := FriendName(document, item,
-                ifx incoming then "requester_alias" else "target_alias", ifx incoming then "requester_user_id_hash" else "target_user_id_hash", name[:])
-            if incoming {
-                TextLine(cast(u64)row_key, name_text, x, y.*, width, 16)
-                y.* += 36.0 * scale
-                if !busy {
-                    half := (width - 8.0 * scale) * 0.5
-                    if Action(row_key + 1, Label("profile_accept_friend", "Accept"), Rectangle.{x, y.*, half, 44.0 * scale}) { FriendAction("accept", TextUntilNul(id[:])) }
-                    if Action(row_key + 2, Label("profile_decline_friend", "Decline"), Rectangle.{x + half + 8.0 * scale, y.*, half, 44.0 * scale}) { FriendAction("decline", TextUntilNul(id[:])) }
-                    y.* += 56.0 * scale
-                }
-            } else {
-                // Keep the sent state beside the name and leave a separate touch target.
-                cancel_width := 72.0 * scale
-                content_width := width - cancel_width - 16.0 * scale
-                status_width := content_width * 0.5
-                TextLine(cast(u64)row_key, name_text, x, y.* + 8.0 * scale, content_width - status_width - 8.0 * scale, 16)
-                Muted(cast(u64)(row_key + 3), Label("profile_request_sent", "Request sent"),
-                    x + content_width - status_width, y.* + 8.0 * scale, status_width)
-                // Mesh lets the sender withdraw a pending request through decline.
-                if !busy && Action(row_key + 2, Label("entity.cancel", "Cancel"),
-                    Rectangle.{x + width - cancel_width, y.*, cancel_width, 44.0 * scale}) {
-                    FriendAction("decline", TextUntilNul(id[:]))
-                }
-                y.* += 56.0 * scale
-            }
-        }
+    game: [65]u8
+    unused ReadStringText(document, FieldAt(document, 0, "game"), game[:])
+    entry.wurm = TextUntilNul(game[:]) == "wurm" || TextUntilNul(game[:]) == "xyz.waozi.wurm"
+    entry.skin = FriendWurmSkin(document, TextUntilNul(entry.id[:]))
+    entry.confirming = TextUntilNul(friends_remove[:]) == TextUntilNul(entry.id[:])
+    if !entry.wurm && entry.abstract < 0 && entry.picture < 0 {
+        entry.abstract = EntityAbstractFromPublicIcon(EntityFriendIcon(0, TextUntilNul(entry.id[:])))
     }
+    return entry
+}
+
+FriendRequestAt :: (direction: s32, index: s32) -> FriendRequest {
+    request: FriendRequest
+    document := TextUntilNul(friends_page[:])
+    at := FieldAt(document, FieldAt(document, 0, "requests"), ifx direction == 0 then "incoming" else "outgoing")
+    item := ElementAt(document, at, index)
+    request.pending = MatchLiteral(document, FieldAt(document, item, "status"), "\"pending\"")
+    if !request.pending { return request }
+    target: [65]u8
+    unused ReadStringText(document, FieldAt(document, item, "target_user_id_hash"), target[:])
+    unused ReadStringText(document, FieldAt(document, item, "id"), request.id[:])
+    request.incoming = direction == 0 && TextUntilNul(target[:]) == TextUntilNul(management.public_id[:])
+    unused FriendName(document, item, ifx request.incoming then "requester_alias" else "target_alias",
+        ifx request.incoming then "requester_user_id_hash" else "target_user_id_hash", request.name[:])
+    return request
+}
+
+FriendAdd :: () {
+    target := friends_target
+    FriendAction("add", TextUntilNul(target[:]))
+}
+
+FriendsRefresh :: () { friends_refresh = true }
+
+FriendOpenPublicId :: (identity: string) {
+    if !FriendPublicIdPresent(identity) { return }
+    public_id_owner = management.public_id
+    unused CopyCString(identity, public_id_target[:])
+    public_id_scroll = 0
+    public_id_copied = false
+    public_id_open = true
+}
+
+FriendRemove :: (identity: string) {
+    if TextUntilNul(friends_remove[:]) == identity { FriendAction("remove", identity) }
+    else { unused CopyCString(identity, friends_remove[:]) }
+}
+
+FriendPictureRelease :: (path: string) {
+    if asset_root[0] != cast(u8)0 { AchievementRelease(path) }
 }

@@ -2,7 +2,19 @@
 
 ## [Unreleased]
 
-- Build with published Ziran edd7f35a and share Kryon 7fc37d68 with native app hosts.
+- Request host text input for the repeat-password and sign-in account fields.
+
+- Move application composition and event wiring to typed TSX, including the
+  profile, account, Dew shop, pictures, modals, social views and shared cards.
+  The supported UI entry is `src/entity_ui.tsx`; account state and host actions
+  remain native Ziran. Removed native composition entry points require callers
+  to use the ordinary TSX exports.
+- Emit existing test entry points without compiling them twice; preserve their
+  native assertions and interaction checks.
+- Use the ordinary `ziran` command for toolchain selection and shared builds;
+  remove the local compiler wrapper that could reuse an older pinned compiler.
+
+- Build with published Ziran 77420d64 and Kryon 9dea5956; align the shared Mesh Client, crypto and OQS package graph. Derive reward migration proofs with the public HChaCha20 primitive while preserving the existing proof format and key wiping.
 
 - Build browser bundles with the current Ziran WebAssembly execution tier and verify their Wasm lowering before publication.
 

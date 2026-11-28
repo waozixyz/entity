@@ -1,4 +1,4 @@
-ZIRAN ?= ./scripts/ziran.sh
+ZIRAN ?= ziran
 LOCK_FLAGS := $(if $(wildcard ziran.local.toml),,--locked)
 KRYON_DIR = $(shell $(ZIRAN) pkg path kryon $(LOCK_FLAGS))
 ZIRAN_ROOT = $(shell $(ZIRAN) pkg path ziran $(LOCK_FLAGS))
@@ -29,10 +29,10 @@ ACHIEVEMENT_TEST_BINDS = --bind kryon/font_metrics:MeasureGlyphWidth=achievement
 	--bind kryon/paint_queue:RasterImage=achievement_shape_host:RasterImage \
 	--bind kryon/paint_queue:RasterImageMesh=achievement_shape_host:RasterImageMesh \
 	--bind kryon/raster_triangles:RasterTriangles=achievement_shape_host:RasterTriangles
-SOURCES := $(wildcard src/*.zi)
+SOURCES := $(wildcard src/*.zi src/*.ts src/*.tsx)
 ASSETS := $(shell rg --files assets)
 RUNTIME_SOURCES = $(wildcard $(ZIRAN_ROOT)/cmd/zir/*.[ch] $(ZIRAN_ROOT)/include/*.h $(ZIRAN_ROOT)/build/bin/ziran)
-UI_SOURCES = $(shell rg --files $(KRYON_DIR)/src/ui $(KRYON_DIR)/src/backend -g '*.zi') $(wildcard $(ZIRAN_ROOT)/std/*.zi)
+UI_SOURCES = $(shell rg --files $(KRYON_DIR)/src -g '*.zi' -g '*.ts' -g '*.tsx') $(wildcard $(ZIRAN_ROOT)/std/*.zi)
 .PHONY: all test run native native-test model-test publication
 all: build/entity.zx native
 # A bundle is only valid for the toolchain that wrote it: another toolchain's
@@ -47,12 +47,12 @@ build/toolchain.id: FORCE
 build/entity.zx: $(SOURCES) $(UI_SOURCES) $(RUNTIME_SOURCES) $(ASSETS) ziran.lock Makefile build/toolchain.id
 	mkdir -p build
 	$(ZIRAN) bundle --project $(LOCK_FLAGS) \
-		--define KRYON_HOSTED_UI --asset-dir assets=assets --entry entity:Main -o $@ src/entity.zi
+		--define KRYON_HOSTED_UI --asset-dir assets=assets --entry entity_ui:main -o $@ src/entity_ui.tsx
 test: build/entity.zx native-test records-test alias-test model-test picture-publish-test dew-play-test dew-packs-test achievement-view-test
 	$(ZIRAN) fmt --check src/*.zi tests/*.zi
 model-test:
 	rm -rf build/model-test
-	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --entry model_test:main -o build/model-test tests/model_test.zi
+	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --emit-main --entry model_test:main -o build/model-test tests/model_test.zi
 	$(CC) -std=c99 -O2 -I$(ZIRAN_ROOT)/include -Ibuild/model-test $$(rg --files build/model-test -g '*.c') -o build/model-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY build/model-test/test
 
@@ -60,14 +60,14 @@ model-test:
 .PHONY: picture-publish-test
 picture-publish-test:
 	rm -rf build/picture-publish-test
-	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --entry picture_publish_test:main -o build/picture-publish-test tests/picture_publish_test.zi
+	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --emit-main --entry picture_publish_test:main -o build/picture-publish-test tests/picture_publish_test.zi
 	$(CC) -std=c99 -O2 -I$(ZIRAN_ROOT)/include -Ibuild/picture-publish-test $$(rg --files build/picture-publish-test -g '*.c') -o build/picture-publish-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY build/picture-publish-test/test
 
 .PHONY: premium-alias-test
 premium-alias-test:
 	mkdir -p build/premium-alias-test
-	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --entry premium_alias_test:main -o build/premium-alias-test tests/premium_alias_test.zi
+	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --emit-main --entry premium_alias_test:main -o build/premium-alias-test tests/premium_alias_test.zi
 	$(CC) -std=c99 -O2 -I$(ZIRAN_ROOT)/include -Ibuild/premium-alias-test $$(rg --files build/premium-alias-test -g '*.c') -o build/premium-alias-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS -u SESSION_MANAGER build/premium-alias-test/test
 
@@ -75,7 +75,7 @@ premium-alias-test:
 .PHONY: dew-play-test
 dew-play-test: dew-play-savings-test
 	rm -rf build/dew-play-test
-	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --entry dew_play_test:main -o build/dew-play-test tests/dew_play_test.zi
+	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --emit-main --entry dew_play_test:main -o build/dew-play-test tests/dew_play_test.zi
 	$(CC) -std=c99 -O2 -I$(ZIRAN_ROOT)/include -Ibuild/dew-play-test $$(rg --files build/dew-play-test -g '*.c') -o build/dew-play-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY build/dew-play-test/test
 
@@ -83,14 +83,14 @@ dew-play-test: dew-play-savings-test
 .PHONY: dew-packs-test
 dew-packs-test:
 	rm -rf build/dew-packs-test
-	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --entry dew_packs_test:main -o build/dew-packs-test tests/dew_packs_test.zi
+	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --emit-main --entry dew_packs_test:main -o build/dew-packs-test tests/dew_packs_test.zi
 	$(CC) -std=c99 -O2 -I$(ZIRAN_ROOT)/include -Ibuild/dew-packs-test $$(rg --files build/dew-packs-test -g '*.c') -o build/dew-packs-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY build/dew-packs-test/test
 
 .PHONY: dew-play-savings-test
 dew-play-savings-test:
 	rm -rf build/dew-play-savings-test
-	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --entry dew_play_savings_test:main -o build/dew-play-savings-test tests/dew_play_savings_test.zi
+	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --emit-main --entry dew_play_savings_test:main -o build/dew-play-savings-test tests/dew_play_savings_test.zi
 	$(CC) -std=c99 -O2 -I$(ZIRAN_ROOT)/include -Ibuild/dew-play-savings-test $$(rg --files build/dew-play-savings-test -g '*.c') -o build/dew-play-savings-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY build/dew-play-savings-test/test
 	$(ZIRAN) bundle --root . $(MODULE_PATHS) --entry dew_play_savings_test:main -o build/dew-play-savings-test/test.zx tests/dew_play_savings_test.zi
@@ -99,7 +99,7 @@ dew-play-savings-test:
 .PHONY: achievement-view-test
 achievement-view-test:
 	mkdir -p build/achievement-view-test
-	$(ZIRAN) build --project $(LOCK_FLAGS) $(ACHIEVEMENT_TEST_BINDS) --target=c --entry achievement_view_test:main -o build/achievement-view-test tests/achievement_view_test.zi
+	$(ZIRAN) build --project $(LOCK_FLAGS) $(ACHIEVEMENT_TEST_BINDS) --target=c --emit-main --entry achievement_view_test:main -o build/achievement-view-test tests/achievement_view_test.zi
 	$(CC) -std=c11 -O1 -ffunction-sections -fdata-sections -Wl,--gc-sections -I$(ZIRAN_ROOT)/include -Ibuild/achievement-view-test $$(rg --files build/achievement-view-test -g '*.c') -lm -o build/achievement-view-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS build/achievement-view-test/test
 build/liboqs/lib/liboqs.a: ziran.lock Makefile
@@ -157,7 +157,7 @@ run: all
 game-progress-test:
 	$(ZIRAN) check --root src src/game_progress_laws.zi
 	mkdir -p build/game-progress-test
-	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --entry game_progress_test:main -o build/game-progress-test tests/game_progress_test.zi
+	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --emit-main --entry game_progress_test:main -o build/game-progress-test tests/game_progress_test.zi
 	$(CC) -std=c11 -O1 -ffunction-sections -fdata-sections -Wl,--gc-sections -I$(ZIRAN_ROOT)/include -Ibuild/game-progress-test $$(rg --files build/game-progress-test -g '*.c') -lm -o build/game-progress-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY build/game-progress-test/test
 
@@ -172,7 +172,7 @@ test: public-identity-test
 
 .PHONY: profile-refresh-test
 profile-refresh-test:
-	python3 scripts/profile-refresh-test.py
+	ZIRAN_BIN=$(ZIRAN) python3 scripts/profile-refresh-test.py
 
 test: profile-refresh-test
 
@@ -193,7 +193,7 @@ test: profile-activity-test
 .PHONY: profile-activity-view-test
 profile-activity-view-test:
 	mkdir -p build/profile-activity-view-test
-	$(ZIRAN) build --project $(LOCK_FLAGS) $(ACHIEVEMENT_TEST_BINDS) --target=c --entry profile_activity_view_test:main -o build/profile-activity-view-test tests/profile_activity_view_test.zi
+	$(ZIRAN) build --project $(LOCK_FLAGS) $(ACHIEVEMENT_TEST_BINDS) --target=c --emit-main --entry profile_activity_view_test:main -o build/profile-activity-view-test tests/profile_activity_view_test.zi
 	$(CC) -std=c11 -O1 -ffunction-sections -fdata-sections -Wl,--gc-sections -I$(ZIRAN_ROOT)/include -Ibuild/profile-activity-view-test $$(rg --files build/profile-activity-view-test -g '*.c') -lm -o build/profile-activity-view-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS build/profile-activity-view-test/test
 
@@ -203,10 +203,10 @@ test: profile-activity-view-test
 .PHONY: collection-client-test
 collection-client-test:
 	mkdir -p build/collection-client-test build/level-collections-test
-	$(ZIRAN) build --root . --module-path src --target=c --entry collection_client_test:main -o build/collection-client-test tests/collection_client_test.zi
+	$(ZIRAN) build --root . --module-path src --target=c --emit-main --entry collection_client_test:main -o build/collection-client-test tests/collection_client_test.zi
 	$(CC) -std=c99 -O2 -I$(ZIRAN_ROOT)/include -Ibuild/collection-client-test $$(rg --files build/collection-client-test -g '*.c') -o build/collection-client-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY build/collection-client-test/test
-	$(ZIRAN) build --root . --module-path src --target=c --entry level_collections_test:main -o build/level-collections-test tests/level_collections_test.zi
+	$(ZIRAN) build --root . --module-path src --target=c --emit-main --entry level_collections_test:main -o build/level-collections-test tests/level_collections_test.zi
 	$(CC) -std=c99 -O2 -I$(ZIRAN_ROOT)/include -Ibuild/level-collections-test $$(rg --files build/level-collections-test -g '*.c') -o build/level-collections-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY build/level-collections-test/test
 	$(ZIRAN) bundle --root . --module-path src --entry collection_client_portable_test:main -o build/collection-client-test/test.zx tests/collection_client_portable_test.zi
@@ -217,7 +217,7 @@ test: collection-client-test
 .PHONY: game-progress-client-test
 game-progress-client-test:
 	mkdir -p build/game-progress-client-test
-	$(ZIRAN) build --root . --module-path src --target=c --entry game_progress_client_test:main -o build/game-progress-client-test tests/game_progress_client_test.zi
+	$(ZIRAN) build --root . --module-path src --target=c --emit-main --entry game_progress_client_test:main -o build/game-progress-client-test tests/game_progress_client_test.zi
 	$(CC) -std=c99 -O2 -I$(ZIRAN_ROOT)/include -Ibuild/game-progress-client-test $$(rg --files build/game-progress-client-test -g '*.c') -o build/game-progress-client-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY build/game-progress-client-test/test
 	$(ZIRAN) bundle --root . --module-path src --entry game_progress_client_test:main -o build/game-progress-client-test/test.zx tests/game_progress_client_test.zi
@@ -252,7 +252,7 @@ test: profile-routes-test
 drive-backup-test:
 	python3 android/tests/test_adapter.py
 	mkdir -p build/drive-native-test
-	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --entry drive_backup_test:main -o build/drive-native-test tests/drive_backup_test.zi
+	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --emit-main --entry drive_backup_test:main -o build/drive-native-test tests/drive_backup_test.zi
 	$(CC) -std=c11 -O1 -ffunction-sections -fdata-sections -Wl,--gc-sections -I$(ZIRAN_ROOT)/include -Ibuild/drive-native-test $$(rg --files build/drive-native-test -g '*.c') -o build/drive-native-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS build/drive-native-test/test
 
@@ -262,7 +262,7 @@ test: drive-backup-test
 .PHONY: passkey-test
 passkey-test: $(LIBOQS_LIBRARY)
 	mkdir -p build/passkey-test
-	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --entry passkey_test:main -o build/passkey-test tests/passkey_test.zi
+	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --emit-main --entry passkey_test:main -o build/passkey-test tests/passkey_test.zi
 	$(CC) -std=c11 -O1 -ffunction-sections -fdata-sections -Wl,--gc-sections -I$(ZIRAN_ROOT)/include -Ibuild/passkey-test -I$(MONOCYPHER_DIR)/src $$(rg --files build/passkey-test -g '*.c') $(MONOCYPHER_SOURCES) $(LIBOQS_LIBRARY) -lpthread -lm -o build/passkey-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS build/passkey-test/test
 
@@ -272,7 +272,7 @@ test: passkey-test
 .PHONY: account-handoff-test
 account-handoff-test: $(LIBOQS_LIBRARY)
 	mkdir -p build/account-handoff-test
-	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --entry account_handoff_test:main -o build/account-handoff-test tests/account_handoff_test.zi
+	$(ZIRAN) build --root . $(MODULE_PATHS) --target=c --emit-main --entry account_handoff_test:main -o build/account-handoff-test tests/account_handoff_test.zi
 	$(CC) -std=c11 -O1 -ffunction-sections -fdata-sections -Wl,--gc-sections -I$(ZIRAN_ROOT)/include -Ibuild/account-handoff-test -I$(MONOCYPHER_DIR)/src $$(rg --files build/account-handoff-test -g '*.c') $(MONOCYPHER_SOURCES) $(LIBOQS_LIBRARY) -lpthread -lm -o build/account-handoff-test/test
 	env -u DISPLAY -u WAYLAND_DISPLAY -u XAUTHORITY -u DBUS_SESSION_BUS_ADDRESS ACCOUNT_HANDOFF_TEST_ROOT=$(abspath build/account-handoff-test/store) build/account-handoff-test/test
 
@@ -331,7 +331,7 @@ password-test: build/entity.zx build/ziran/libziran.a $(LIBOQS_LIBRARY)
 .PHONY: telegram-mini-app-test
 telegram-mini-app-test:
 	mkdir -p build/telegram-mini-app-test
-	$(ZIRAN) build --project $(LOCK_FLAGS) --target=c --entry telegram_mini_app_test:main -o build/telegram-mini-app-test tests/telegram_mini_app_test.zi
+	$(ZIRAN) build --project $(LOCK_FLAGS) --target=c --emit-main --entry telegram_mini_app_test:main -o build/telegram-mini-app-test tests/telegram_mini_app_test.zi
 	$(CC) -std=c99 -O2 -I$(ZIRAN_ROOT)/include -Ibuild/telegram-mini-app-test $$(rg --files build/telegram-mini-app-test -g '*.c') -lm -o build/telegram-mini-app-test/test
 	build/telegram-mini-app-test/test
 	$(ZIRAN) bundle --project $(LOCK_FLAGS) --entry telegram_mini_app_test:main -o build/telegram-mini-app-test/test.zx tests/telegram_mini_app_test.zi

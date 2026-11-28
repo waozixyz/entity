@@ -26,14 +26,10 @@ Session :: struct { id: s32 }
 Rectangle :: struct { x: float32; y: float32; width: float32; height: float32 }
 ''')
 (work / 'text_field.zi').write_text('Input :: struct { text: string }\n')
-(work / 'button.zi').write_text('''#import "fixture_types"
-Props :: struct { key: u64; id: s32; label: string; bounds: Rectangle }
-Draw :: (session: Session, props: Props) -> s32 { return 1 }
-''')
 source = '''
 #import "fixture_types"
 TextField :: #import "text_field";
-Button :: #import "button";
+EntityCanvasBack :: (session: Session, bounds: Rectangle) -> bool { return true }
 Hosted :: struct { alive: bool }
 Portable :: struct { app: Hosted }
 portable: Portable;
@@ -114,8 +110,8 @@ main :: () -> s32 {
 '''
 fixture = work / 'lifecycle.zi'
 fixture.write_text(source)
-ziran = os.environ.get('ZIRAN', str(root / 'scripts/ziran.sh'))
-subprocess.run([ziran, 'build', '--target=c', '--exe', '--root', str(work), '--entry', 'lifecycle:main',
+ziran = os.environ.get('ZIRAN', 'ziran')
+subprocess.run([ziran, 'build', '--project', '--target=c', '--exe', '--root', str(work), '--entry', 'lifecycle:main',
                 '-o', str(work / 'native'), str(fixture)], cwd=root, check=True)
 subprocess.run([str(work / 'native/lifecycle')], cwd=root, check=True)
 print('Canvas lifecycle failure local tests passed: partial open, save refusal, terminal cleanup, repeated stop and mini')
@@ -180,7 +176,7 @@ main :: () -> s32 {
 '''
 provider_fixture = work / 'provider_close.zi'
 provider_fixture.write_text(provider_source)
-subprocess.run([ziran, 'build', '--target=c', '--exe', '--root', str(work), '--entry', 'provider_close:main',
+subprocess.run([ziran, 'build', '--project', '--target=c', '--exe', '--root', str(work), '--entry', 'provider_close:main',
                 '-o', str(work / 'provider-native'), str(provider_fixture)], cwd=root, check=True)
 subprocess.run([str(work / 'provider-native/provider_close')], cwd=root, check=True)
 print('ProviderClose local tests passed: independent request/methods/backup-status transfers, repeated close/reopen, no retained jobs')

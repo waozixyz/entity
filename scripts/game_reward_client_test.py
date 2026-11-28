@@ -10,7 +10,7 @@ os.chdir(root)
 env = os.environ.copy()
 for key in ('DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS'):
     env.pop(key, None)
-compiler = env.get('ZIRAN_BIN', './scripts/ziran.sh')
+compiler = env.get('ZIRAN_BIN', 'ziran')
 work = Path('work/reward-client')
 subprocess.run(['git', 'check-ignore', '-q', str(work / 'test')], check=True)
 work.mkdir(parents=True, exist_ok=True)

@@ -229,7 +229,7 @@ Profile :: () -> bool {
     args: Vec(string)
     initial: [5]string = .["env", Flag("ZIRAN_PACKAGE_MAP=", module_map), JoinPath(PkgGetenv("ZIRAN_TOOLCHAIN_ROOT"), "build/bin/zi2zx"), "--root", root]
     for initial { VecPush(args, it) }
-    rest: [11]string = .["--define", "KRYON_HOSTED_UI", "--asset-dir", Flag("assets=", JoinPath(assets, "assets")), "--entry", "entity:Main", "-o", Out("entity.zx"), JoinPath(root, "src/entity.zi"), "", ""]
+    rest: [11]string = .["--define", "KRYON_HOSTED_UI", "--asset-dir", Flag("assets=", JoinPath(assets, "assets")), "--entry", "entity_ui:main", "-o", Out("entity.zx"), JoinPath(root, "src/entity_ui.tsx"), "", ""]
     for rest { if it.count > 0 { VecPush(args, it) } }
     return PkgRunToStderr(VecSlice(args, 0, args.count), project) == 0 && PkgWrite(Out("link.txt"), LinkText(true))
 }

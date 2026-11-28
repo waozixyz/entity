@@ -7,7 +7,7 @@
 #import "kryon/session"
 #import "kryon/geometry"
 TextField :: #import "kryon/text_field";
-Button :: #import "kryon/button";
+#import "host_navigation_ui"
 #import "kryon/page_core"
 // A page built for a test connects Kryon's test driver to this host's input;
 // ordinary pages carry none of it.
@@ -106,8 +106,7 @@ EntityCanvasFrame :: (session: Session, bounds: Rectangle, key: s32,
     // and account actions never pass through the game's AppFieldInput.
     area := Rectangle.{bounds.x, bounds.y + 56.0, bounds.width, bounds.height - 56.0}
     if !EntityHostFrame(session, area, key, modifiers, input) { return -1 }
-    if Button.Draw(session, Button.Props.{.key = cast(u64)49001, .id = 49001, .label = "‹",
-            .bounds = Rectangle.{bounds.x + 8.0, bounds.y + 6.0, 76.0, 44.0}}) != 0 || key == 256 || key == 4 {
+    if EntityCanvasBack(session, bounds) || key == 256 || key == 4 {
         if !EntityHostBack() && EntityHostSave() { entity_canvas_visible = false }
     }
     return 1

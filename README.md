@@ -1,5 +1,17 @@
 # Entity
 
+Application screens are authored in `src/*_ui.tsx`, with the supported UI entry
+in `src/entity_ui.tsx`. Native `.zi` modules own account state, services,
+persistence, resources and platform hosts. Build both the portable screen and
+its standalone native host with `make all`; no transpiler step is required.
+The browser and compiled-canvas host navigation is authored in
+`src/host_navigation_ui.tsx` against the same typed native widgets.
+
+For shared notifications import `Toast` from `entity/achievement_toast_ui` and
+apply its close result through the native toast action. Shared Dew cards use
+`DewBalance` from `entity/dew_view_ui`; native props and model types remain
+available through their ordinary exports.
+
 Entity is one portable profile app shared by Inner Breeze, Werkzeug and standalone Shovey/Arcade. It also
 runs independently with its own native account provider. The portable profile
 preferences also run in Kryon's generic ZX player, without account capabilities.
@@ -10,7 +22,7 @@ make run
 ```
 
 Dependencies use `ziran.toml` and `ziran.lock`. Local development overrides belong
-in the ignored `ziran.local.toml`. The locked compiler uses Ziran IR55.
+in the ignored `ziran.local.toml`. The lock records the exact compiler and package revisions.
 
 ## Hosting
 

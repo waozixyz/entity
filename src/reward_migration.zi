@@ -4,6 +4,7 @@
 #import "mesh_client/entity"
 #import "mesh_client/crypto"
 #import "mesh_client/keys"
+ChaCha :: #import "crypto/chacha20";
 Wire :: #import "mesh_client/wire";
 #import "game_progress"
 #import "std/json_scan"
@@ -69,7 +70,6 @@ RewardMigrationProof :: (private_key: []u8, account: string, response: string,
     TextUntilNul(progress.game[:]) != "shovey.classic" { return false }
     key: [32]u8
     subkey: [32]u8
-    short_nonce: [12]u8
     proof: [65]u8
     defer {
         SecureWipe(*key[0], key.count)
@@ -77,7 +77,7 @@ RewardMigrationProof :: (private_key: []u8, account: string, response: string,
         SecureWipe(*proof[0], proof.count)
     }
     if !EntityRecordKey(private_key, GAME_PROGRESS_KIND, key[:]) { return false }
-    XChaChaSubkey(*key[0], *nonce[0], *subkey[0], *short_nonce[0])
+    ChaCha.HChaCha20(*key[0], *nonce[0], *subkey[0])
     BytesToHex(*subkey[0], subkey.count, *proof[0], proof.count)
     writer := Wire.Writer.{output, 0, true}
     writer = Wire.WriteText(writer, "{\"snapshot\":\"")

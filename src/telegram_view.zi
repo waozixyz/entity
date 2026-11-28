@@ -1,10 +1,5 @@
 // Bot connection and authorization review live inside the shared Profile.
 #import "kryon/app_context"
-Button :: #import "kryon/button";
-#import "kryon/control_props"
-Scroll :: #import "kryon/scroll";
-#import "kryon/tree"
-#import "kryon/geometry"
 #import "achievement_view"
 #import "model"
 #import "std/json_document"
@@ -12,12 +7,42 @@ Scroll :: #import "kryon/scroll";
 #import "std/text_buffer"
 #import "std/c_string"
 #import "std/vec"
+
 telegram_open: bool;
 telegram_scroll: s32;
 telegram_page: [16385]u8;
 telegram_stars: TelegramStarsReview;
 telegram_stars_key: u64 = 77014;
 telegram_stars_rendered: bool;
+
+// Everything the TSX composition lays out for one frame. Native fills it
+// before the frame and applies every state change the composition reports.
+TelegramModel :: struct {
+    width: float32
+    font: s32
+    scale: float32
+    status: [4097]u8
+    primary: [256]u8
+    review: [8193]u8
+    authorization: [2049]u8
+    approve: [256]u8
+    cancel: [256]u8
+    disconnect: [256]u8
+    busy: bool
+    enabled: bool
+    stars_label: [256]u8
+    stars_disclosure: [2049]u8
+    stars_owner: [65]u8
+    stars_request_id: [33]u8
+    stars_busy: bool
+    stars_current: bool
+    status_height: float32
+    review_height: float32
+    authorization_height: float32
+    stars_height: float32
+}
+telegram_model: TelegramModel;
+telegram_stars_pressed: bool;
 
 TelegramViewRoute :: (route: string) -> bool {
     if route != "telegram" || !AppSupports("entity.telegram") { return false }
@@ -40,32 +65,29 @@ TelegramViewAction :: (operation: string) {
     TelegramClearStarsReview()
     TelegramSendAction(operation, TextUntilNul(owner[:]), TextUntilNul(request_id[:]))
 }
-TelegramViewFrame :: (navigation: bool) -> bool {
-    if !telegram_open { return false }
+
+// Reads the service page, derives every height and adopts a changed Stars
+// review before the composition draws, so one frame shows one model. False
+// keeps the route open with nothing drawn, exactly like the native frame.
+TelegramPrepare :: () -> bool {
+    telegram_stars_pressed = false
     response := AppService("entity.telegram", "")
     if response.count < 2 || response.count >= telegram_page.count {
         TelegramClearStarsReview()
-        return true
+        return false
     }
     unused CopyCString(response, telegram_page[:])
     document := TextUntilNul(telegram_page[:])
-    status: [4097]u8
-    primary: [256]u8
-    review: [8193]u8
-    authorization: [2049]u8
-    approve: [256]u8
-    cancel: [256]u8
-    disconnect: [256]u8
-    unused ReadStringText(document, FieldAt(document, 0, "status"), status[:])
-    unused ReadStringText(document, FieldAt(document, 0, "primary"), primary[:])
-    unused ReadStringText(document, FieldAt(document, 0, "review"), review[:])
-    unused ReadStringText(document, FieldAt(document, 0, "authorization"), authorization[:])
-    unused ReadStringText(document, FieldAt(document, 0, "approve"), approve[:])
-    unused ReadStringText(document, FieldAt(document, 0, "cancel"), cancel[:])
-    unused ReadStringText(document, FieldAt(document, 0, "disconnect"), disconnect[:])
-    busy := MatchLiteral(document, FieldAt(document, 0, "busy"), "true")
-    enabled := MatchLiteral(document, FieldAt(document, 0, "enabled"), "true")
-    session := AppSession()
+    next: TelegramModel
+    unused ReadStringText(document, FieldAt(document, 0, "status"), next.status[:])
+    unused ReadStringText(document, FieldAt(document, 0, "primary"), next.primary[:])
+    unused ReadStringText(document, FieldAt(document, 0, "review"), next.review[:])
+    unused ReadStringText(document, FieldAt(document, 0, "authorization"), next.authorization[:])
+    unused ReadStringText(document, FieldAt(document, 0, "approve"), next.approve[:])
+    unused ReadStringText(document, FieldAt(document, 0, "cancel"), next.cancel[:])
+    unused ReadStringText(document, FieldAt(document, 0, "disconnect"), next.disconnect[:])
+    next.busy = MatchLiteral(document, FieldAt(document, 0, "busy"), "true")
+    next.enabled = MatchLiteral(document, FieldAt(document, 0, "enabled"), "true")
     scale := AppScale()
     if scale <= 0.0 { scale = 1.0 }
     area := AppBounds()
@@ -74,80 +96,42 @@ TelegramViewFrame :: (navigation: bool) -> bool {
     font := cast(s32)(16.0 * scale)
     stars: TelegramStarsReview
     stars_valid := width > 0.0 && area.height > 0.0 && font > 0 && document.count == response.count &&
-    FieldAt(document, 0, "approve_stars") >= 0 && TelegramReadStarsReview(document, TextUntilNul(approve[:]), *stars)
+    FieldAt(document, 0, "approve_stars") >= 0 && TelegramReadStarsReview(document, TextUntilNul(next.approve[:]), *stars)
     if !stars_valid { TelegramClearStarsReview() }
-    review_text := ifx stars_valid then TextUntilNul(stars.review[:]) else TextUntilNul(review[:])
-    disclosure := TextUntilNul(stars.disclosure[:])
-    status_height := AchievementWrappedHeight(TextUntilNul(status[:]), width, font, scale) + 16.0 * scale
-    review_height: float32 = 0.0
+    review_text := ifx stars_valid then TextUntilNul(stars.review[:]) else TextUntilNul(next.review[:])
+    next.scale = scale
+    next.width = width
+    next.font = font
+    next.status_height = AchievementWrappedHeight(TextUntilNul(next.status[:]), width, font, scale) + 16.0 * scale
     if review_text != "" {
-        review_height = ifx stars_valid then TelegramReviewHeight(review_text, width, font, scale) else AchievementWrappedHeight(review_text, width, font, scale) + 16.0 * scale
+        next.review_height = ifx stars_valid then TelegramReviewHeight(review_text, width, font, scale) else AchievementWrappedHeight(review_text, width, font, scale) + 16.0 * scale
     }
-    authorization_height: float32 = ifx authorization[0] == 0 then 0.0 else AchievementWrappedHeight(TextUntilNul(authorization[:]), width, font, scale) + 16.0 * scale
-    stars_height: float32 = ifx stars_valid then TelegramReviewHeight(disclosure, width, font, scale) else 0.0
-    stars_extent: float32 = ifx stars_valid then stars_height + 60.0 * scale else 0.0
-    scroll := Scroll.Draw(session, Scroll.Props.{.key = cast(u64)77000, .bounds = area,
-            .content_height = cast(s32)(status_height + review_height + authorization_height + stars_extent + 380.0 * scale), .scroll_offset = telegram_scroll, .scale = scale})
-    telegram_scroll = scroll.scroll_offset
-    if !scroll.opened { TelegramClearStarsReview(); return true }
+    next.authorization_height = ifx next.authorization[0] == 0 then 0.0 else AchievementWrappedHeight(TextUntilNul(next.authorization[:]), width, font, scale) + 16.0 * scale
+    next.stars_height = ifx stars_valid then TelegramReviewHeight(TextUntilNul(stars.disclosure[:]), width, font, scale) else 0.0
     if stars_valid && !TelegramSameStarsReview(*stars, *telegram_stars) {
         telegram_stars = stars
         telegram_stars_key += 1
         telegram_stars_rendered = false
     }
-    x := scroll.content.x + (scroll.content.width - width) * 0.5
-    y := scroll.content.y + 16.0 * scale
-    if navigation {
-        back := AppLocale("entity.back")
-        if back == "" || back == "entity.back" { back = "Back" }
-        if Button.Draw(session, Button.Props.{.id = 77001, .label = back, .bounds = Rectangle.{x, y, width, 44.0 * scale}}) != 0 {
-            telegram_open = false
-            TelegramClearStarsReview()
-        }
-        y += 56.0 * scale
-    }
-    AchievementText(session, 77002, "Telegram", Rectangle.{x, y, width, 40.0 * scale}, cast(s32)(26.0 * scale))
-    y += 52.0 * scale
-    AchievementText(session, 77003, TextUntilNul(status[:]), Rectangle.{x, y, width, status_height}, font)
-    y += status_height
-    if Button.Draw(session, Button.Props.{.id = 77004, .label = TextUntilNul(primary[:]),
-            .bounds = Rectangle.{x, y, width, 48.0 * scale}, .disabled = busy || !enabled, .loading = busy}) != 0 { TelegramViewAction("connect") }
-    y += 64.0 * scale
-    if authorization_height > 0.0 {
-        AchievementText(session, 77005, TextUntilNul(authorization[:]), Rectangle.{x, y, width, authorization_height}, font)
-        y += authorization_height
-    }
-    if review_height > 0.0 {
-        AchievementText(session, 77006, review_text, Rectangle.{x, y, width, review_height}, font)
-        y += review_height
-    }
-    labels: [3]string = .[TextUntilNul(approve[:]), TextUntilNul(cancel[:]), TextUntilNul(disconnect[:])]
-    operations: [3]string = .["approve", "cancel", "disconnect"]
-    for index: cast(s32)0..2 {
-        if labels[index] == "" { continue }
-        if Button.Draw(session, Button.Props.{.id = 77010 + index, .label = labels[index],
-                .bounds = Rectangle.{x, y, width, 48.0 * scale}, .disabled = busy || (index == 0 && review_height <= 0.0)}) != 0 { TelegramViewAction(operations[index]) }
-        y += 60.0 * scale
-    }
-    stars_pressed := false
-    // A retained activation belongs to the key used by the previous frame.
-    // Changing the review or leaving it invalidates that key before dispatch.
-    stars_current := stars_valid && telegram_open && telegram_stars.owner[0] != 0
-    if stars_current {
-        AchievementText(session, 77013, disclosure, Rectangle.{x, y, width, stars_height}, font)
-        y += stars_height
-        ready := telegram_stars_rendered && !stars.busy
-        stars_pressed = Button.Draw(session, Button.Props.{.id = 77014, .key = telegram_stars_key,
-                .label = TextUntilNul(stars.label[:]), .bounds = Rectangle.{x, y, width, 48.0 * scale}, .disabled = !ready}) != 0 && ready
-    }
-    if End(session) && stars_current {
-        telegram_stars_rendered = true
-        if stars_pressed {
-            TelegramClearStarsReview()
-            TelegramSendAction("approve_stars", TextUntilNul(stars.owner[:]), TextUntilNul(stars.request_id[:]))
-        }
-    } else { TelegramClearStarsReview() }
+    next.stars_label = telegram_stars.label
+    next.stars_disclosure = telegram_stars.disclosure
+    next.stars_owner = telegram_stars.owner
+    next.stars_request_id = telegram_stars.request_id
+    next.stars_busy = telegram_stars.busy
+    next.stars_current = stars_valid && telegram_open && telegram_stars.owner[0] != 0
+    telegram_model = next
     return true
+}
+
+// The Stars approval always pairs clearing the review with its scoped event.
+TelegramStarsCommit :: () {
+    TelegramClearStarsReview()
+    TelegramSendAction("approve_stars", TextUntilNul(telegram_stars.owner[:]), TextUntilNul(telegram_stars.request_id[:]))
+}
+
+TelegramClearStarsReview :: () {
+    telegram_stars.owner[0] = 0
+    telegram_stars_rendered = false
 }
 
 #scope_file
@@ -159,11 +143,6 @@ TelegramStarsReview :: struct {
     disclosure: [2049]u8;
     label: [256]u8;
     busy: bool;
-}
-
-TelegramClearStarsReview :: () {
-    telegram_stars.owner[0] = 0
-    telegram_stars_rendered = false
 }
 
 TelegramSameStarsReview :: (a: *TelegramStarsReview, b: *TelegramStarsReview) -> bool {

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 output = ROOT / 'build/entity-site'
 work = ROOT / 'build/profile-site'
 work.mkdir(parents=True, exist_ok=True)
-ziran = str(ROOT / 'scripts/ziran.sh')
+ziran = os.environ.get('ZIRAN_BIN', 'ziran')
 toolchain = Path(subprocess.check_output([ziran, 'pkg', 'path', 'ziran'], cwd=ROOT, text=True).strip())
 subprocess.run(['make', '-j2', 'build/entity.zx'], cwd=ROOT, check=True)
 subprocess.run([sys.executable, str(ROOT / 'scripts/build-web.py'), '--profile', str(ROOT / 'build/entity.zx'),

@@ -2,23 +2,6 @@
   "format": 1,
   "packages": [
     {
-      "commit": "b650c1444b99a672d78b5c1a54f7026b345c1dfe",
-      "dependencies": {},
-      "id": "github_com_ziranlang_crypto_b650c1444b99",
-      "name": "crypto",
-      "ref": "master",
-      "url": "https://github.com/ziranlang/crypto.git"
-    },
-    {
-      "commit": "19b736af4942b46f07167ae80dbd04cb30bf2995",
-      "dependencies": {"liboqs": "src_github_com_open_quantum_safe_liboqs_3ad27a398f00"},
-      "dependency_refs": {"liboqs": "main"},
-      "id": "github_com_ziranlang_oqs_19b736af4942",
-      "name": "Oqs",
-      "ref": "master",
-      "url": "https://github.com/ziranlang/oqs.git"
-    },
-    {
       "commit": "b141d9c45db236335351c8a4b2a14b3ade27c937",
       "dependencies": {},
       "id": "src_aomedia_googlesource_com_aom_b141d9c45db2",
@@ -118,12 +101,12 @@
       "url": "https://github.com/xiph/opus.git"
     },
     {
-      "commit": "7fc37d6861e42ffb2d075c460fd31080b9c3234a",
+      "commit": "9dea5956f67acb2eae8c891b6a97b2500fd04bbd",
       "dependencies": {"audio": "waozi_xyz_ziranlang_audio_b5c6b56b7117", "avif": "waozi_xyz_ziranlang_avif_6ff696d436b6", "image_codec": "waozi_xyz_ziranlang_image_codec_3017f0d1cc56", "libaom": "src_aomedia_googlesource_com_aom_b141d9c45db2", "libavif": "src_github_com_AOMediaCodec_libavif_1aadfad932c9", "libwebp": "src_github_com_webmproject_libwebp_1844042d1ca7", "sdl3": "src_github_com_libsdl_org_SDL_829a65d769d9", "webp": "waozi_xyz_ziranlang_webp_4b9a61d32460"},
       "dependency_refs": {"audio": "b5c6b56b71172c4361ae01e3afdd2118bdac0975", "avif": "6ff696d436b6b4f142eb1e3ecf210de7adfa048f", "image_codec": "3017f0d1cc56975aa29c600a1f55a62e1193cf7b", "libaom": "b141d9c45db236335351c8a4b2a14b3ade27c937", "libavif": "1aadfad932c98c069a1204261b1856f81f3bc199", "libwebp": "1844042d1ca751e62e61df7617dba19c98588339", "sdl3": "829a65d769d935c4852f8159e964312c0957260a", "webp": "4b9a61d32460d481624fe0f83996a7de50327dfe"},
-      "id": "waozi_xyz_kryonlabs_kryon_7fc37d6861e4",
+      "id": "waozi_xyz_kryonlabs_kryon_9dea5956f67a",
       "name": "kryon",
-      "ref": "7fc37d6861e42ffb2d075c460fd31080b9c3234a",
+      "ref": "9dea5956f67acb2eae8c891b6a97b2500fd04bbd",
       "url": "https://git.waozi.xyz/kryonlabs/kryon.git"
     },
     {
@@ -154,6 +137,14 @@
       "url": "https://git.waozi.xyz/ziranlang/avif.git"
     },
     {
+      "commit": "cd4a75b3383e49dd5eb10a18b2181fe74b161880",
+      "dependencies": {},
+      "id": "waozi_xyz_ziranlang_crypto_cd4a75b3383e",
+      "name": "crypto",
+      "ref": "cd4a75b3383e49dd5eb10a18b2181fe74b161880",
+      "url": "https://git.waozi.xyz/ziranlang/crypto.git"
+    },
+    {
       "commit": "3017f0d1cc56975aa29c600a1f55a62e1193cf7b",
       "dependencies": {},
       "id": "waozi_xyz_ziranlang_image_codec_3017f0d1cc56",
@@ -162,13 +153,22 @@
       "url": "https://git.waozi.xyz/ziranlang/image-codec.git"
     },
     {
-      "commit": "d99d9e9802061f726773a0f89d15ec4ed3366957",
-      "dependencies": {"crypto": "github_com_ziranlang_crypto_b650c1444b99", "oqs": "github_com_ziranlang_oqs_19b736af4942"},
-      "dependency_refs": {"crypto": "master", "oqs": "master"},
-      "id": "waozi_xyz_ziranlang_mesh_client_d99d9e980206",
+      "commit": "05eed82a77bfe728dea3132943574c8cfd5d92c4",
+      "dependencies": {"crypto": "waozi_xyz_ziranlang_crypto_cd4a75b3383e", "oqs": "waozi_xyz_ziranlang_oqs_22d2ddbdc236"},
+      "dependency_refs": {"crypto": "cd4a75b3383e49dd5eb10a18b2181fe74b161880", "oqs": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3"},
+      "id": "waozi_xyz_ziranlang_mesh_client_05eed82a77bf",
       "name": "mesh_client",
-      "ref": "d99d9e9802061f726773a0f89d15ec4ed3366957",
+      "ref": "05eed82a77bfe728dea3132943574c8cfd5d92c4",
       "url": "https://git.waozi.xyz/ziranlang/mesh-client.git"
+    },
+    {
+      "commit": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3",
+      "dependencies": {"liboqs": "src_github_com_open_quantum_safe_liboqs_3ad27a398f00"},
+      "dependency_refs": {"liboqs": "main"},
+      "id": "waozi_xyz_ziranlang_oqs_22d2ddbdc236",
+      "name": "Oqs",
+      "ref": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3",
+      "url": "https://git.waozi.xyz/ziranlang/oqs.git"
     },
     {
       "commit": "2944b2e668e735438d8ce24e47a39be3f5c36af5",
@@ -189,13 +189,13 @@
     }
   ],
   "root": {
-    "dependencies": {"curl": "src_github_com_curl_curl_19b299005fbe", "kryon": "waozi_xyz_kryonlabs_kryon_7fc37d6861e4", "mesh_client": "waozi_xyz_ziranlang_mesh_client_d99d9e980206", "monocypher": "src_github_com_LoupVaillant_Monocypher_e65d27722a43", "oqs": "github_com_ziranlang_oqs_19b736af4942", "qrcode": "waozi_xyz_ziranlang_qrcode_2944b2e668e7", "zlib": "src_github_com_madler_zlib_51b7f2abdade"},
-    "dependency_refs": {"curl": "19b299005fbe2d895f4ad525cfdae62a2220c3ea", "kryon": "7fc37d6861e42ffb2d075c460fd31080b9c3234a", "mesh_client": "d99d9e9802061f726773a0f89d15ec4ed3366957", "monocypher": "e65d27722a43e9ed88da1987f3ad5675503c8cad", "oqs": "19b736af4942b46f07167ae80dbd04cb30bf2995", "qrcode": "2944b2e668e735438d8ce24e47a39be3f5c36af5", "zlib": "51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf"},
+    "dependencies": {"crypto": "waozi_xyz_ziranlang_crypto_cd4a75b3383e", "curl": "src_github_com_curl_curl_19b299005fbe", "kryon": "waozi_xyz_kryonlabs_kryon_9dea5956f67a", "mesh_client": "waozi_xyz_ziranlang_mesh_client_05eed82a77bf", "monocypher": "src_github_com_LoupVaillant_Monocypher_e65d27722a43", "oqs": "waozi_xyz_ziranlang_oqs_22d2ddbdc236", "qrcode": "waozi_xyz_ziranlang_qrcode_2944b2e668e7", "zlib": "src_github_com_madler_zlib_51b7f2abdade"},
+    "dependency_refs": {"crypto": "cd4a75b3383e49dd5eb10a18b2181fe74b161880", "curl": "19b299005fbe2d895f4ad525cfdae62a2220c3ea", "kryon": "9dea5956f67acb2eae8c891b6a97b2500fd04bbd", "mesh_client": "05eed82a77bfe728dea3132943574c8cfd5d92c4", "monocypher": "e65d27722a43e9ed88da1987f3ad5675503c8cad", "oqs": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3", "qrcode": "2944b2e668e735438d8ce24e47a39be3f5c36af5", "zlib": "51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf"},
     "name": "Entity"
   },
   "toolchain": {
-    "commit": "edd7f35a93d2d7e9824c27c8bab34fb0a0302fc3",
-    "ref": "edd7f35a93d2d7e9824c27c8bab34fb0a0302fc3",
+    "commit": "77420d645a111f781fb38b7fe6520b586fb55cf2",
+    "ref": "77420d645a111f781fb38b7fe6520b586fb55cf2",
     "url": "https://git.waozi.xyz/ziranlang/ziran.git"
   }
 }

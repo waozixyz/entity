@@ -1,5 +1,6 @@
 #import "achievement_view"
 #import "achievement_toast"
+ToastView :: #import "achievement_toast_ui";
 #import "achievement_shape_host"
 #import "kryon/geometry"
 #import "kryon/session"
@@ -55,9 +56,10 @@ AchievementToastAnswer :: () -> s32 {
         pointer: PointerFrame) -> bool {
         unused TreePointerUpdate(session, pointer)
         unused BeginFrame(session, 1, props.viewport)
-        showing := AchievementToastDraw(session, toast, props)
+        result := ToastView.Toast(session, toast, props)
+        if result.close { AchievementToastClose(toast) }
         unused EndFrame(session)
-        return showing
+        return toast.active
     }
     FindKey :: (session: Session, key: u64) -> s32 {
         for index: cast(s32)0..TreeCount(session) - 1 {

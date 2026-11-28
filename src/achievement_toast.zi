@@ -1,15 +1,8 @@
 // One earned achievement at a time, shown briefly in the top-right corner
 // with its badge and name. A click anywhere on it closes it at once.
-#import "kryon/session"
 #import "kryon/geometry"
 #import "kryon/drawing_props"
-Box :: #import "kryon/box";
-Text :: #import "kryon/text";
-Button :: #import "kryon/button";
-#import "kryon/control_props"
-SvgIcon :: #import "kryon/svg_icon";
 #import "std/c_string"
-#import "std/text_buffer"
 
 AchievementToastSeconds :: 3.5
 
@@ -48,49 +41,5 @@ AchievementToastShow :: (toast: *AchievementToast, label: string, title: string,
 
 AchievementToastClose :: (toast: *AchievementToast) { toast.active = false }
 
-// Draws the toast while it lasts; true while it is still showing.
-AchievementToastDraw :: (session: Session, toast: *AchievementToast, props: AchievementToastProps) -> bool {
-    if !toast.active { return false }
-    seconds := ifx props.seconds > 0.0 then props.seconds else AchievementToastSeconds
-    if props.now < toast.shown_at || props.now - toast.shown_at >= seconds {
-        toast.active = false
-        return false
-    }
-    scale := ifx props.scale > 0.0 then props.scale else 1.0
-    key := ifx props.key != 0 then props.key else cast(u64)47000
-    margin := 12.0 * scale
-    width := 300.0 * scale
-    if width > props.viewport.width - margin * 2.0 { width = props.viewport.width - margin * 2.0 }
-    if width < 160.0 * scale { return true }
-    height := 64.0 * scale
-    bounds := Rectangle.{props.viewport.x + props.viewport.width - width - margin,
-        props.viewport.y + props.top + margin, width, height}
-    Box.Draw(session, Box.Props.{.key = key, .bounds = bounds, .fill = props.fill, .border = props.border, .radius = 14.0 * scale})
-    text_x := bounds.x + 12.0 * scale
-    if !props.plain {
-        badge := 40.0 * scale
-        badge_x := bounds.x + 12.0 * scale
-        badge_y := bounds.y + (height - badge) * 0.5
-        Box.Draw(session, Box.Props.{.key = key + 1, .bounds = Rectangle.{badge_x, badge_y, badge, badge},
-                .fill = props.accent, .radius = badge * 0.5})
-        shape := TextUntilNul(toast.icon[:])
-        if shape != "" {
-            icon := 24.0 * scale
-            SvgIcon.Draw(session, SvgIcon.Props.{.shape = shape, .color = Color.{255, 255, 255, 255},
-                    .bounds = Rectangle.{badge_x + (badge - icon) * 0.5, badge_y + (badge - icon) * 0.5, icon, icon}})
-        }
-        text_x = badge_x + badge + 12.0 * scale
-    }
-    text_width := bounds.x + width - 12.0 * scale - text_x
-    Text.Draw(session, Text.Props.{.key = key + 2, .text = TextUntilNul(toast.label[:]), .disabled = true,
-            .bounds = Rectangle.{text_x, bounds.y + 10.0 * scale, text_width, 18.0 * scale},
-            .size = cast(s32)(12.0 * scale), .wrap = Text.Wrap.TextWrapEllipsis})
-    Text.Draw(session, Text.Props.{.key = key + 3, .text = TextUntilNul(toast.title[:]),
-            .bounds = Rectangle.{text_x, bounds.y + 30.0 * scale, text_width, 24.0 * scale},
-            .size = cast(s32)(16.0 * scale), .wrap = Text.Wrap.TextWrapEllipsis})
-    if Button.Draw(session, Button.Props.{.key = key + 4, .id = cast(s32)(key + 4), .bounds = bounds,
-            .label = TextUntilNul(toast.title[:]), .invisible = true}) != 0 {
-        toast.active = false
-    }
-    return toast.active
-}
+// TSX composition reports an action; the native owner applies it after drawing.
+AchievementToastResult :: struct { showing: bool; close: bool }

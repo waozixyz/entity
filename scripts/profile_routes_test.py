@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Execute the production route functions against a command-only fake host."""
 from pathlib import Path
+import os
 import re
 import subprocess
 
@@ -115,7 +116,7 @@ Check :: () -> s32 {
 '''
 fixture = WORK / 'routes.zi'
 fixture.write_text(source)
-subprocess.run([str(ROOT / 'scripts/ziran.sh'), 'build', '--target=c', '--exe', '--root', str(WORK),
+subprocess.run([os.environ.get('ZIRAN_BIN', 'ziran'), 'build', '--project', '--target=c', '--exe', '--root', str(WORK),
                 '--entry', 'routes:Check', '-o', str(WORK / 'native'), str(fixture)], cwd=ROOT, check=True)
 result = subprocess.run([str(WORK / 'native/routes')], cwd=ROOT)
 assert result.returncode == 42, result.returncode

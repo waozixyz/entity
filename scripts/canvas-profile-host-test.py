@@ -23,8 +23,7 @@ for key in ('DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRES
 bun = env.get('BUN') or shutil.which('bun') or str(Path.home() / '.bun/bin/bun')
 env.update(EM_NODE_JS=bun, JS_RUNTIME=bun, YUE_DESKTOP_RECOVERY='0',
            ZIRAN_JOBS='1', EMCC_CORES='1', CMAKE_BUILD_PARALLEL_LEVEL='1')
-# Consumer commands resolve the consumer manifest; scripts/ziran.sh always
-# enters Entity's root, so the cwd-aware front end runs them, including build-web.
+# Consumer commands resolve their own manifest and selected toolchain.
 ziran = 'ziran'
 env['ZIRAN'] = ziran
 # Kryon's Gitea dependencies publish checked libraries only for Kryon's own

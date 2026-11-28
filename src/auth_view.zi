@@ -14,6 +14,16 @@ AuthOpen :: () {
     notice = ""
 }
 
+// Opens the sign-in choices without touching the rest of the auth gate.
+AuthSignInOpen :: () {
+    auth_sign_in = true
+    auth_scroll = 0
+    notice = ""
+}
+
+// The current notice, read by the TSX composition.
+NoticeText :: () -> string { return notice }
+
 AuthBack :: () {
     if management_waiting > management.completed { return }
     if management.password_needed { Manage("import_cancel") }
@@ -75,97 +85,50 @@ SubmitOnlinePassword :: () {
     for index: 0..account.count - 1 { account[index] = cast(u8)0 }
 }
 
-DrawAuth :: () {
-    session = AppSession()
-    scale = AppScale()
-    if scale <= 0.0 { scale = 1.0 }
-    area := AppBounds()
-    width := area.width - 24.0 * scale
-    if width > 460.0 * scale { width = 460.0 * scale }
-    height: float32 = 194.0 * scale
-    if auth_sign_in {
-        height = 134.0 * scale
-        if management.password_needed {
-            height += 176.0 * scale
-        } else {
-            if CanManage(ManagementOperation("sign_in_online")) { height += 172.0 * scale }
-            if CanManage(ACCOUNT_IMPORT | ACCOUNT_PASTE | ACCOUNT_DRIVE) { height += 60.0 * scale }
-            if CanManage(ACCOUNT_PASSKEY) { height += 60.0 * scale }
-        }
-    }
-    busy := management_waiting > management.completed
-    height += 52.0 * scale
-    if busy { height = 132.0 * scale }
-    panel_height := height
-    if panel_height > area.height - 16.0 * scale { panel_height = area.height - 16.0 * scale }
-    if panel_height <= 0.0 || width <= 48.0 * scale { AppKeyboard(false); return }
-    panel := Rectangle.{area.x + (area.width - width) * 0.5, area.y + (area.height - panel_height) * 0.5, width, panel_height}
-    Box.Draw(session, Box.Props.{.key = 20480, .bounds = panel, .radius = 16.0 * scale,
-            .fill = ThemeOr("surface", 0x1c3330ff, 0xffffffff), .border = ThemeOr("border", 0x34514aff, 0xdde7e3ff)})
-    scroll := Scroll.Draw(session, Scroll.Props.{.key = 20481, .bounds = panel,
-            .content_height = cast(s32)height, .scroll_offset = auth_scroll, .scale = scale})
-    auth_scroll = scroll.scroll_offset
-    if !scroll.opened { AppKeyboard(false); return }
-    x := scroll.content.x + 20.0 * scale
-    y := scroll.content.y + 14.0 * scale
-    inner := width - 40.0 * scale
-    title := ifx auth_sign_in then Label("entity.sign_in", "Sign in") else Label("entity.account", "Account")
-    if auth_sign_in && !busy {
-        if Button.Draw(session, Button.Props.{.key = 800, .id = 800, .label = Label("entity.back", "Back"),
-                .bounds = Rectangle.{x, y - 5.0 * scale, 44.0 * scale, 42.0 * scale}, .icon_only = true,
-                .icon_shape = "S1.8rr:M19 12H5M11 6L5 12L11 18", .emphasis = ButtonEmphasis.ButtonEmphasisGhost}) != 0 { AuthBack() }
-        TextLine(20482, title, x + 52.0 * scale, y, inner - 52.0 * scale, 24)
-    } else { TextLine(20482, title, x, y, inner, 24) }
-    y += 44.0 * scale
-    if !busy && management.available && !management.account {
-        if auth_sign_in { DrawAuthSignIn(x, *y, inner) }
-        else {
-            can_sign_in := CanManage(ManagementOperation("import_cancel") | ACCOUNT_PASSKEY)
-            if can_sign_in && WideButton(821, Label("entity.sign_in", "Sign in"), x, *y, inner, true) {
-                auth_sign_in = true
-                auth_scroll = 0
-                notice = ""
-            }
-            if CanManage(ACCOUNT_CREATE) && WideButton(820, Label("entity.create_account", "Create account"), x, *y, inner) { Manage("create") }
-        }
-    } else if !management.available {
-        Paragraph(20483, Label("entity.action_error", "Could not start this action"), x, y, inner, 42.0)
-    }
-    busy = management_waiting > management.completed
-    if busy { Muted(20484, AuthProgress(), x, y, inner) }
-    else if notice != "" && !management.account {
-        Paragraph(20484, AuthError(), x, y, inner, 52.0)
-    }
-    unused End(session)
-    AppKeyboard(!busy && auth_sign_in && (fields[4].focused || fields[7].focused))
+
+// Field plumbing shared by the TSX composition: each field index maps to
+// its owning native buffer, so edit bytes and caret state never cross into
+// TSX. Buffer choice for indexes 2 and 7 follows the page that owns them.
+FieldOf :: (index: s32) -> Field { return fields[index] }
+
+FieldBufferOf :: (index: s32) -> []u8 {
+    if index == 0 { return state.name[:] }
+    if index == 1 { return account_passphrase_repeat[:] }
+    if index == 2 { return ifx management_page == PAGE_FRIENDS then friends_target[:] else node_text[:] }
+    if index == 3 { return account_alias[:] }
+    if index == 4 { return account_passphrase[:] }
+    if index == 5 { return account_code[:] }
+    if index == 6 { return dew_custom[:] }
+    return ifx referrals_open && management_page == 0 then referral_code[:] else sign_in_account[:]
 }
 
-DrawAuthSignIn :: (x: float32, y: *float32, width: float32) {
-    backup := management.password_needed
-    online := CanManage(ManagementOperation("sign_in_online"))
-    if !backup && online {
-        unused EditField(7, sign_in_account[:], Label("entity.sign_in_account", "Username or public ID"), Rectangle.{x, y.*, width, 48.0 * scale}, 70)
-        y.* += 56.0 * scale
-    }
-    if backup || online {
-        submitted := EditField(4, account_passphrase[:], Label("entity.password", "Password"), Rectangle.{x, y.*, width, 48.0 * scale}, 160, true)
-        y.* += 56.0 * scale
-        if WideButton(ifx backup then 844 else 8805, Label("entity.sign_in", "Sign in"), x, y, width, true) ||
-        (submitted && AppFieldInput().commit) {
-            if backup { SubmitBackupPassword() }
-            else { SubmitOnlinePassword() }
+FieldMaxBytes :: (index: s32) -> s32 { return cast(s32)FieldBufferOf(index).count - 1 }
+
+FieldText :: (index: s32) -> string { return TextUntilNul(FieldBufferOf(index)) }
+
+FieldMasked :: (index: s32) -> string {
+    return PasswordMask(TextUntilNul(FieldBufferOf(index)), password_mask[:])
+}
+
+FieldEditApply :: (index: s32, start: s32, end: s32, replacement: string) -> bool {
+    buffer := FieldBufferOf(index)
+    length: s64 = 0
+    while length < buffer.count && buffer[length] != cast(u8)0 { length += 1 }
+    new_length := length - (end - start) + replacement.count
+    if start >= 0 && end >= start && end <= length && new_length < buffer.count {
+        tail := length - end
+        if new_length > length {
+            for offset: 0..tail { buffer[new_length - offset] = buffer[length - offset] }
+        } else {
+            for offset: 0..tail { buffer[start + replacement.count + offset] = buffer[end + offset] }
         }
+        for offset: 0..replacement.count - 1 { buffer[start + offset] = replacement[offset] }
+        buffer[new_length] = cast(u8)0
+        return true
     }
-    if backup {
-        if WideButton(845, Label("entity.different_key_file", "Use another key file"), x, y, width) { Manage("import_cancel") }
-    } else {
-        if CanManage(ACCOUNT_IMPORT) {
-            if WideButton(805, Label("entity.choose_key_file", "Choose key file"), x, y, width) { Manage("import") }
-        } else if CanManage(ACCOUNT_PASTE) {
-            if WideButton(804, Label("entity.paste_backup", "Paste backup"), x, y, width) { Manage("import_paste") }
-        } else if CanManage(ACCOUNT_DRIVE) {
-            if WideButton(849, "Google Drive", x, y, width) { Manage("drive_import") }
-        }
-        if CanManage(ACCOUNT_PASSKEY) && WideButton(8830, Label("entity.passkey_sign_in", "Sign in with a passkey"), x, y, width) { Manage("passkey_sign_in") }
-    }
+    return false
+}
+
+FieldEnd :: (index: s32, cursor: s32, anchor: s32, scroll_x: s32, focused: bool) {
+    fields[index] = Field.{cursor, anchor, scroll_x, focused}
 }
