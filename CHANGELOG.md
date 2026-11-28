@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share the published GPU image lifecycle with native and WebGL2 hosts.
+
 - Align the profile screens and native hosts with the published TSX compiler
   and Kryon GPU-resident image lifecycle through one locked widget graph.
 
