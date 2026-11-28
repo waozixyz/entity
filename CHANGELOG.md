@@ -2,8 +2,8 @@
 
 ## [Unreleased]
 
-- Use published Kryon acde8bab for GPU triangle coverage and the aligned TSX
-  component graph used by native and web hosts.
+- Use published Kryon 82e9a956 for GPU triangle coverage, aligned TSX
+  components, portable theme frames and black Android system insets.
 
 - Request host text input for the repeat-password and sign-in account fields.
 
