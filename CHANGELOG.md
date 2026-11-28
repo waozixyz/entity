@@ -2,8 +2,9 @@
 
 ## [Unreleased]
 
-- Track the published application dependency graph: Ziran fe57aa00, Kryon
-  289f3daba, Mesh Client 84ce5190 and Crypto b650c144.
+- Align the checked TSX and native host graph with Ziran f1521147 and
+  Kryon 973c7d47, including deterministic hosted-component close handling.
+  Mesh Client and Crypto retain their published pins.
 
 - Use published Kryon fd99109 for GPU triangle coverage, aligned TSX
   components, portable theme frames, black Android system insets and
