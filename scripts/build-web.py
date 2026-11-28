@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--entry', default='runtime:main', help='project MODULE:FUNCTION entry')
     parser.add_argument('--source', default='src/web/runtime.zi')
+    parser.add_argument('--emit-main', action='store_true', help='emit the C process entry point for --entry')
     parser.add_argument('--linked', type=Path, action='append', default=[],
                         help='a bundle whose WebAssembly lowering the build must verify')
     parser.add_argument('--canvas-app', help='compile --source as an AppContext canvas app (MODULE:Main)')
@@ -78,9 +79,10 @@ def main():
     # Kryon's test driver is test code. A page that a test drives is built with
     # KRYON_TEST_DRIVER set; every other page leaves the driver out.
     driver = ['--define', 'KRYON_TEST_DRIVER'] if os.environ.get('KRYON_TEST_DRIVER') else []
+    process_entry = ['--emit-main'] if args.emit_main else []
     subprocess.run([ziran, 'build', *imports, '--target=c', '--target-os', 'web', '--target-cpu', 'wasm32',
                     '--define', 'PLATFORM_WEB', *driver,
-                    '--define', 'BUNDLE_NATIVE_RENDERER', '--entry', entry, *bindings,
+                    '--define', 'BUNDLE_NATIVE_RENDERER', '--entry', entry, *process_entry, *bindings,
                     '-o', str(generated), args.source, *canvas], check=True, env=env)
     if args.canvas_app:
         # The complete provider is already generated above. Consume only its

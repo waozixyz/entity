@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add `--emit-main` to the web builder for applications with a TSX process entry.
+
 - Share the published GPU image lifecycle with native and WebGL2 hosts.
 
 - Align the profile screens and native hosts with the published TSX compiler
