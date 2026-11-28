@@ -2,8 +2,8 @@
 
 ## [Unreleased]
 
-- Track the published apps dependency graph: Ziran fe57aa00, Kryon
-  0724d828, Mesh Client 84ce5190 and Crypto b650c144.
+- Track the published application dependency graph: Ziran fe57aa00, Kryon
+  289f3daba, Mesh Client 84ce5190 and Crypto b650c144.
 
 - Use published Kryon fd99109 for GPU triangle coverage, aligned TSX
   components, portable theme frames, black Android system insets and
