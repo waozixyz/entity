@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Align the profile screens and native hosts with the published TSX compiler
+  and Kryon GPU-resident image lifecycle through one locked widget graph.
+
 - Share the published Mesh Client signed-protocol implementation with Apps while preserving the default account API.
 
 - Align published Ziran ef3f600d and Kryon 04a6d240 with maintained TSX consumers; use the public Frame API in native fixtures.
