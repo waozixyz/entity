@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Rework the profile picture picker: Werkzeug's set comes first, Abstract and Classic stay as separate always-unlocked dropdowns, and locked collections are hidden completely.
+
 - Pin Kryon de391af5 with Ziran bbaac5e4 so Profile and native hosts share the final TSX widget graph.
 
 - Add `--emit-main` to the web builder for applications with a TSX process entry.
