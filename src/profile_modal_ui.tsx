@@ -133,41 +133,68 @@ export function ProfilePicture(session: Session, id: s32, bounds: Rectangle): vo
         label: S.Label("entity.change_picture", "Change picture"), invisible: true}})) { S.OpenPicturePicker(); }
 }
 
-function PictureGroups(session: Session, scale: float32, content: Rectangle, y: float32, columns: s32): void {
+// Groups 0 and 1 are the classic and abstract pictures; group 2 + set is an
+// app's collection. Locked collections are never drawn at all.
+function PictureGroupVisible(group: s32): boolean {
+    return group < s32(2) || S.PictureGroupUnlocked(group);
+}
+
+function PictureGroupHeight(scale: float32, columns: s32, group: s32): float32 {
+    if (!PictureGroupVisible(group)) { return float32(0); }
+    let height = float32(64) * scale;
+    if (S.PictureGroupExpanded(group)) {
+        height += float32((S.PictureGroupCount(group) + columns - s32(1)) / columns) * float32(84) * scale;
+    }
+    return height;
+}
+
+function DrawPictureGroup(session: Session, scale: float32, content: Rectangle, y: float32, columns: s32, group: s32): float32 {
+    if (!PictureGroupVisible(group)) { return y; }
     const size = float32(64) * scale;
     const gap = (content.width - float32(columns) * size) / float32(columns - s32(1));
-    for (let group = s32(0); group <= Sets.PFP_SET_COUNT; group += s32(1)) {
-        const title = group === s32(0) ? S.Label("entity.profile", "Profile") : Sets.PfpSetTitle(group - s32(1));
-        const owned = S.PictureGroupUnlocked(group);
-        if (Button({session: session, props: {key: u64(s32(76100) + group), id: s32(76100) + group,
-            label: title, detail: owned ? "" : S.Label("entity.locked", "Locked"),
-            icon_shape: S.PictureGroupExpanded(group) ? "S2rr:M6 9L12 15L18 9" : "S2rr:M9 6L15 12L9 18",
-            content_alignment: ContentAlignment.ContentAlignmentStart, emphasis: ButtonEmphasis.ButtonEmphasisGhost,
-            bounds: {x: content.x, y: y, width: content.width, height: float32(56) * scale}}})) { S.TogglePictureGroup(group); }
-        y += float32(64) * scale;
-        if (!S.PictureGroupExpanded(group)) { continue; }
-        let position = s32(0);
-        const limit = group === s32(0) ? s32(31) : Sets.PfpSetCount(group - s32(1));
-        for (let index = s32(0); index < limit; index += s32(1)) {
-            if (group === s32(0) && !S.DefaultPictureAllowed(index)) { continue; }
-            const bounds: Rectangle = {x: content.x + float32(position % columns) * (size + gap),
-                y: y + float32(position / columns) * float32(84) * scale, width: size, height: size};
-            const picture = group === s32(0) ? index : Sets.PfpSetFirst(group - s32(1)) + index;
-            const kind = group > s32(0) ? s32(3) : index < s32(28) ? s32(0) : s32(1);
-            const choice = kind === s32(1) ? index - s32(28) : picture;
-            const image = kind === s32(0) ? S.Picture(choice, bounds)
-                : kind === s32(1) ? S.AbstractPicture(choice, bounds) : S.SetPicture(choice, bounds);
-            const id = group === s32(0) ? s32(76400) + index : s32(76800) + picture;
-            const selected = Button({session: session, props: {key: u64(id), id: id, label: title, icon_only: true,
-                image: image, selected: S.PictureSelected(kind, choice), disabled: !owned, bounds: bounds}});
-            S.ReleaseProfilePicturePath(image.asset_path);
-            if (selected && owned) {
-                if (group === s32(0)) { S.SelectPicture(kind, choice); }
-                else { S.SelectSetPicture(choice); }
-            }
-            position += s32(1);
+    const title = group === s32(0) ? S.Label("entity.picture_classic", "Classic")
+        : group === s32(1) ? S.Label("entity.picture_abstract", "Abstract") : Sets.PfpSetTitle(group - s32(2));
+    const owned = S.PictureGroupUnlocked(group);
+    if (Button({session: session, props: {key: u64(s32(76100) + group), id: s32(76100) + group,
+        label: title, detail: owned ? "" : S.Label("entity.locked", "Locked"),
+        icon_shape: S.PictureGroupExpanded(group) ? "S2rr:M6 9L12 15L18 9" : "S2rr:M9 6L15 12L9 18",
+        content_alignment: ContentAlignment.ContentAlignmentStart, emphasis: ButtonEmphasis.ButtonEmphasisGhost,
+        bounds: {x: content.x, y: y, width: content.width, height: float32(56) * scale}}})) { S.TogglePictureGroup(group); }
+    y += float32(64) * scale;
+    if (!S.PictureGroupExpanded(group)) { return y; }
+    let position = s32(0);
+    const limit = group === s32(0) ? s32(28) : group === s32(1) ? s32(3) : Sets.PfpSetCount(group - s32(2));
+    for (let index = s32(0); index < limit; index += s32(1)) {
+        if (group === s32(0) && !S.DefaultPictureAllowed(index)) { continue; }
+        const bounds: Rectangle = {x: content.x + float32(position % columns) * (size + gap),
+            y: y + float32(position / columns) * float32(84) * scale, width: size, height: size};
+        const kind = group === s32(0) ? s32(0) : group === s32(1) ? s32(1) : s32(3);
+        const choice = kind === s32(3) ? Sets.PfpSetFirst(group - s32(2)) + index : index;
+        const image = kind === s32(0) ? S.Picture(choice, bounds)
+            : kind === s32(1) ? S.AbstractPicture(choice, bounds) : S.SetPicture(choice, bounds);
+        const id = kind === s32(3) ? s32(76800) + choice : s32(76400) + group * s32(100) + index;
+        const selected = Button({session: session, props: {key: u64(id), id: id, label: title, icon_only: true,
+            image: image, selected: S.PictureSelected(kind, choice), disabled: !owned, bounds: bounds}});
+        S.ReleaseProfilePicturePath(image.asset_path);
+        if (selected && owned) {
+            if (kind === s32(3)) { S.SelectSetPicture(choice); }
+            else { S.SelectPicture(kind, choice); }
         }
-        y += float32((position + columns - s32(1)) / columns) * float32(84) * scale;
+        position += s32(1);
+    }
+    return y + float32((position + columns - s32(1)) / columns) * float32(84) * scale;
+}
+
+// Order: the host's Werkzeug collection, then abstract and classic, then the
+// remaining unlocked app collections. Keep in step with the extent loop in
+// PictureModal below.
+function PictureGroups(session: Session, scale: float32, content: Rectangle, y: float32, columns: s32): void {
+    let next = y;
+    next = DrawPictureGroup(session, scale, content, next, columns, s32(2));
+    next = DrawPictureGroup(session, scale, content, next, columns, s32(1));
+    next = DrawPictureGroup(session, scale, content, next, columns, s32(0));
+    for (let set = s32(1); set < Sets.PFP_SET_COUNT; set += s32(1)) {
+        next = DrawPictureGroup(session, scale, content, next, columns, s32(2) + set);
     }
 }
 
@@ -183,11 +210,11 @@ export function PictureModal(session: Session, scale: float32): void {
             if (columns > s32(7)) { columns = s32(7); }
             S.ReadPictureGroups();
             let extent = float32(8) * scale;
-            for (let group = s32(0); group <= Sets.PFP_SET_COUNT; group += s32(1)) {
-                extent += float32(64) * scale;
-                if (S.PictureGroupExpanded(group)) {
-                    extent += float32((S.PictureGroupCount(group) + columns - s32(1)) / columns) * float32(84) * scale;
-                }
+            extent += PictureGroupHeight(scale, columns, s32(2));
+            extent += PictureGroupHeight(scale, columns, s32(1));
+            extent += PictureGroupHeight(scale, columns, s32(0));
+            for (let set = s32(1); set < Sets.PFP_SET_COUNT; set += s32(1)) {
+                extent += PictureGroupHeight(scale, columns, s32(2) + set);
             }
             const scroll = Scroll({session: session, props: {key: u64(76300), bounds: content,
                 content_height: s32(extent), scroll_offset: S.picture_scroll, scale: scale},

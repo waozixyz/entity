@@ -88,9 +88,10 @@ image is no longer declared falls back to the owner's Classic icon, and every
 other saved choice is untouched.
 
 Apps unlock picture sets. Opening an installed app unlocks its collection locally and records it for the
-signed-in account. The picker has expandable Profile, Shovey, Jungle, Wurm and
-Inner Breeze groups in one scroll area. Locked collections remain visible,
-including their disabled pictures; bundled artwork alone never grants access. `src/picture_sets.zi` is the whole
+signed-in account. The picker has expandable Werkzeug, Abstract, Classic and
+unlocked app-collection groups in one scroll area, with the Werkzeug collection
+first. Locked collections are hidden completely, so bundled artwork alone never
+grants access. `src/picture_sets.zi` is the whole
 declaration:
 
 | Function | Meaning |
@@ -510,10 +511,11 @@ verify Profile/Back navigation.
 ## Profile pictures
 
 Click the picture in Profile or Account to open the scrollable collection picker.
-Profile retains the default icons and three generated abstract pictures. Each
-app has its own dropdown, including locked collections. Shovey supplies eight
-portraits, Jungle supplies tiger and toucan portraits, Wurm reuses its existing
-worm artwork and Inner Breeze supplies the flower portrait. The chosen picture follows the verified Mesh account in
+The Werkzeug collection comes first with its 28 portraits, and the classic
+icons and three generated abstract pictures keep their own unlocked dropdowns.
+Each app has its own dropdown; locked collections are hidden entirely. Shovey
+supplies eight portraits, Jungle supplies tiger and toucan portraits, Wurm
+reuses its existing worm artwork and Inner Breeze supplies the flower portrait. The chosen picture follows the verified Mesh account in
 `private.entity.v1.profile`, record `00000000000000000000000000000001`, schema
 `entity.profile-appearance.v1`, through the existing encrypted Entity record
 service. Old profile documents keep their classic picture.

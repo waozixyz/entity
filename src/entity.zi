@@ -43,7 +43,7 @@ fields: [8]Field;
 node_text: [256]u8;
 scroll_offset: s32;
 choosing_picture: bool;
-picture_groups: [PFP_SET_COUNT + 1]bool;
+picture_groups: [PFP_SET_COUNT + 2]bool;
 picture_scroll: s32;
 notice: string;
 asset_root: [4096]u8;
@@ -919,9 +919,10 @@ OpenPicturePicker :: () {
     group: s32 = 0
     if state.picture_kind == 3 {
         for set: cast(s32)0..PFP_SET_COUNT - 1 {
-            if state.set_picture >= PfpSetFirst(set) && state.set_picture < PfpSetFirst(set) + PfpSetCount(set) { group = set + 1 }
+            if state.set_picture >= PfpSetFirst(set) && state.set_picture < PfpSetFirst(set) + PfpSetCount(set) { group = set + 2 }
         }
     }
+    if state.picture_kind == 1 { group = 1 }
     picture_groups[group] = true
     choosing_picture = true
     picture_scroll = 0
@@ -968,17 +969,20 @@ SelectPicture :: (kind: s32, picture: s32) {
     else { state = previous }
 }
 
+// The three abstract pictures (jade, amber, violet) keep their own group.
+ABSTRACT_PICTURES :: 3
+
 DefaultPictureAllowed :: (index: s32) -> bool {
-    if index >= 28 { return true }
     // The flower portrait belongs to Inner Breeze. Existing saved choices
     // still render, while new choices come from its collection.
     return index != 9 && (state.pictures & (1 << index)) != 0
 }
 
 PictureGroupCount :: (group: s32) -> s32 {
-    if group > 0 { return PfpSetCount(group - 1) }
+    if group == 1 { return ABSTRACT_PICTURES }
+    if group > 1 { return PfpSetCount(group - 2) }
     count: s32 = 0
-    for index: cast(s32)0..30 { if DefaultPictureAllowed(index) { count += 1 } }
+    for index: cast(s32)0..27 { if DefaultPictureAllowed(index) { count += 1 } }
     return count
 }
 
@@ -1114,7 +1118,7 @@ ReadPictureGroups :: () {
     for set: cast(s32)0..PFP_SET_COUNT - 1 { picture_groups_unlocked[set] = PictureSetUnlocked(set) }
 }
 
-PictureGroupUnlocked :: (group: s32) -> bool { return group == 0 || picture_groups_unlocked[group - 1] }
+PictureGroupUnlocked :: (group: s32) -> bool { return group < 2 || picture_groups_unlocked[group - 2] }
 PictureGroupExpanded :: (group: s32) -> bool { return picture_groups[group] }
 TogglePictureGroup :: (group: s32) { picture_groups[group] = !picture_groups[group] }
 
