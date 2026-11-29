@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share the published Ziran stream and Kryon tray fixes for native C and Go applications.
+
 - Share the Mesh Client pin that lets Harmony preserve its released signed profile sync protocol.
 - Preserve existing profile picture IDs when adding the Werkzeug collection.
 
