@@ -183,37 +183,50 @@ main :: () -> s32 {
     ClickKey(9)
     Expect(FindKey(76000) >= 0, "clicking the profile picture opens the picker modal")
     Expect(FindKey(76300) >= 0, "picture collections share a scroll container")
-    for group: cast(u64)0..cast(u64)PFP_SET_COUNT {
-        Expect(FindKey(76100 + group) >= 0, "every collection has a dropdown, including locked ones")
+    classic: u64 = 76100
+    abstract: u64 = 76101
+    werk := PfpSetForApp("werk")
+    jungle := PfpSetForApp("jungle")
+    werk_group := cast(u64)(76102 + werk)
+    jungle_group := cast(u64)(76102 + jungle)
+    Expect(FindKey(classic) >= 0 && FindKey(abstract) >= 0, "Classic and Abstract always have separate dropdowns")
+    for set: cast(s32)0..PFP_SET_COUNT - 1 {
+        Expect(FindKey(cast(u64)(76102 + set)) < 0, "locked collections are hidden")
     }
     Expect(FindKey(76400) >= 0 && FindKey(76808) < 0, "only the current collection starts expanded")
-    ClickKey(76100)
+    ClickKey(classic)
     Expect(FindKey(76400) < 0, "dropdown collapses its pictures")
-    ClickKey(76102)
-    Expect(FindKey(76808) >= 0, "locked collection expands to show its pictures")
     writes := picture_writes
-    ClickKey(76808)
-    Expect(picture_writes == writes && FindKey(76000) >= 0, "locked pictures cannot save or close the picker")
-    picture_sets_enabled[1] = true
+    picture_sets_enabled[werk] = true
+    picture_sets_enabled[jungle] = true
     picture_assets_available = false
     Frame()
-    ClickKey(76808)
-    Expect(picture_writes == writes, "missing bundled pictures remain unavailable even with an account unlock")
+    Expect(FindKey(werk_group) < 0 && FindKey(jungle_group) < 0 && picture_writes == writes,
+        "missing bundled pictures keep unlocked collections hidden")
     picture_assets_available = true
     Frame()
+    Expect(FindKey(jungle_group) >= 0 && FindKey(werk_group) >= 0, "only available and unlocked app collections appear")
+    werk_header := TreeNodeAt(app.session, FindKey(werk_group)).bounds
+    abstract_header := TreeNodeAt(app.session, FindKey(abstract)).bounds
+    classic_header := TreeNodeAt(app.session, FindKey(classic)).bounds
+    jungle_header := TreeNodeAt(app.session, FindKey(jungle_group)).bounds
+    Expect(werk_header.y < abstract_header.y && abstract_header.y < classic_header.y && classic_header.y < jungle_header.y,
+        "Werkzeug precedes Abstract, Classic and other app collections")
+    ClickKey(jungle_group)
     ClickKey(76808)
     Expect(picture_writes == writes + 1 && saved_picture.picture_kind == 3 && saved_picture.set_picture == 8,
-        "unlocked app picture saves through the shared appearance model")
+        "selecting the Jungle tiger preserves its original stored picture ID")
     Expect(FindKey(76000) < 0, "successful selection closes the picker")
     ClickKey(9)
     Expect(FindKey(76808) >= 0 && FindKey(76400) < 0, "reopening expands the selected app collection")
+    visible_headers: [4]u64 = .[werk_group, abstract, classic, jungle_group]
     for width: cast(s32)0..2 {
         widths: [3]float32 = .[320.0, 480.0, 960.0]
         app.bounds.width = widths[width]
         Frame()
         viewport := TreeNodeAt(app.session, FindKey(76300)).bounds
-        for group: cast(u64)0..cast(u64)PFP_SET_COUNT {
-            header := TreeNodeAt(app.session, FindKey(76100 + group)).bounds
+        for group: visible_headers {
+            header := TreeNodeAt(app.session, FindKey(group)).bounds
             Expect(header.x >= viewport.x && header.x + header.width <= viewport.x + viewport.width,
                 "collection dropdowns fit narrow and wide viewports")
         }

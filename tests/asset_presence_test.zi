@@ -13,14 +13,13 @@ Check :: (bundle: *void, optional: bool) -> s32 {
     }
     if EntityAssetPresent(null, "assets/entity/pfp.webp") { return 4 }
     // Every declared fixed or set image survives staging and bundling.
-    // The profile group keeps the ordinary pictures; the rest are optional.
+    // Only the four leaderboard skin sheets are absent from the profile group.
     for index: cast(s32)0..ENTITY_PROFILE_ASSET_COUNT - 1 {
         path := EntityProfileAssetAt(index)
-        expected := index < 5 || optional
+        expected := index < 5 || index >= ENTITY_PROFILE_FIXED_COUNT || optional
         if !EntityProfileAssetName(path) || EntityAssetPresent(bundle, path) != expected { return 7 }
     }
-    // App picture sets follow the fixed images in set order, so the picker,
-    // the host's extraction and entity.asset all name the same paths.
+    // The picker, host extraction and entity.asset share the persistent image IDs.
     for set: cast(s32)0..PFP_SET_COUNT - 1 {
         if PfpSetName(set) == "" || PfpSetCount(set) == 0 { return 9 }
         for picture: cast(s32)0..PfpSetCount(set) - 1 {
@@ -30,6 +29,17 @@ Check :: (bundle: *void, optional: bool) -> s32 {
             if EntityProfileAssetAt(ENTITY_PROFILE_FIXED_COUNT + PfpSetFirst(set) + picture) != image { return 11 }
         }
     }
+    // Account and appearance records store these IDs as integers.
+    legacy: [12]string = .[
+    "assets/entity/shovey-0.png", "assets/entity/shovey-1.png", "assets/entity/shovey-2.png",
+    "assets/entity/shovey-3.png", "assets/entity/shovey-4.png", "assets/entity/shovey-5.png",
+    "assets/entity/shovey-6.png", "assets/entity/shovey-7.png", "assets/entity/jungle-tiger.png",
+    "assets/entity/jungle-toucan.png", "assets/entity/wurm.png", "assets/entity/flowers.webp",
+    ]
+    for path, index: legacy {
+        if PfpSetImageAt(cast(s32)index) != path { return 12 }
+    }
+    if PfpSetImageAt(12) != "assets/entity/werk-0.png" || PfpSetImageAt(39) != "assets/entity/werk-27.png" { return 13 }
     // Removed PNG payloads must not linger in either staged bundle.
     old: [9]string = .["assets/entity/pfp.png", "assets/entity/flowers.png",
     "assets/entity/abstract-jade.png", "assets/entity/abstract-amber.png", "assets/entity/abstract-violet.png",

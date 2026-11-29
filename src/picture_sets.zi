@@ -27,7 +27,7 @@ PfpSetApp :: (set: s32) -> string {
 }
 
 PfpSetFirst :: (set: s32) -> s32 {
-    firsts: [PFP_SET_COUNT]s32 = .[0, 28, 36, 38, 39]
+    firsts: [PFP_SET_COUNT]s32 = .[12, 0, 8, 10, 11]
     return ifx set >= 0 && set < PFP_SET_COUNT then firsts[set] else -1
 }
 
@@ -79,9 +79,14 @@ PfpSetUnlockId :: (set: s32) -> string {
 
 PFP_SET_IMAGE_COUNT :: 40
 
-// Every set image in set order, flattened by PfpSetFirst.
+// These indices are stored in profile data. Append new images independently of picker order.
 PfpSetImageAt :: (index: s32) -> string {
     images: [PFP_SET_IMAGE_COUNT]string = .[
+    "assets/entity/shovey-0.png", "assets/entity/shovey-1.png", "assets/entity/shovey-2.png",
+    "assets/entity/shovey-3.png", "assets/entity/shovey-4.png", "assets/entity/shovey-5.png",
+    "assets/entity/shovey-6.png", "assets/entity/shovey-7.png",
+    "assets/entity/jungle-tiger.png", "assets/entity/jungle-toucan.png",
+    "assets/entity/wurm.png", "assets/entity/flowers.webp",
     "assets/entity/werk-0.png", "assets/entity/werk-1.png", "assets/entity/werk-2.png",
     "assets/entity/werk-3.png", "assets/entity/werk-4.png", "assets/entity/werk-5.png",
     "assets/entity/werk-6.png", "assets/entity/werk-7.png", "assets/entity/werk-8.png",
@@ -91,12 +96,7 @@ PfpSetImageAt :: (index: s32) -> string {
     "assets/entity/werk-18.png", "assets/entity/werk-19.png", "assets/entity/werk-20.png",
     "assets/entity/werk-21.png", "assets/entity/werk-22.png", "assets/entity/werk-23.png",
     "assets/entity/werk-24.png", "assets/entity/werk-25.png", "assets/entity/werk-26.png",
-    "assets/entity/werk-27.png",
-    "assets/entity/shovey-0.png", "assets/entity/shovey-1.png", "assets/entity/shovey-2.png",
-    "assets/entity/shovey-3.png", "assets/entity/shovey-4.png", "assets/entity/shovey-5.png",
-    "assets/entity/shovey-6.png", "assets/entity/shovey-7.png",
-    "assets/entity/jungle-tiger.png", "assets/entity/jungle-toucan.png",
-    "assets/entity/wurm.png", "assets/entity/flowers.webp"]
+    "assets/entity/werk-27.png"]
     return ifx index >= 0 && index < PFP_SET_IMAGE_COUNT then images[index] else ""
 }
 

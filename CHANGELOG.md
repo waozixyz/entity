@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Share the Mesh Client pin that lets Harmony preserve its released signed profile sync protocol.
+- Preserve existing profile picture IDs when adding the Werkzeug collection.
+
 - Rework the profile picture picker: Werkzeug's set comes first, Abstract and Classic stay as separate always-unlocked dropdowns, and locked collections are hidden completely.
 
 - Pin Kryon de391af5 with Ziran bbaac5e4 so Profile and native hosts share the final TSX widget graph.
