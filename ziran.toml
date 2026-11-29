@@ -5,11 +5,11 @@ module_roots = ["src", "tests"]
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "3da112833c755fec4cf6cee816cf88cf89925a54"
+ref = "f065682d0dd8def8cb411d1362694d7378f7c172"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "1365967d5062478102bd2826910d82081af6d9e2"
+ref = "55a24a22b03aec8afd4ab6d47d4114e2bc7b8a57"
 
 [exports]
 canvas_profile_host = "src/canvas_profile_host.zi"

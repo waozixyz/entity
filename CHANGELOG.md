@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pin Ziran f065682d and Kryon 55a24a22 so Profile and native hosts share the final TSX widget graph.
+
 - Use the published Kryon shader pinning fix for native Go rendering.
 
 - Share the published Ziran stream and Kryon tray fixes for native C and Go applications.
