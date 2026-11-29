@@ -68,7 +68,7 @@ ref = "2944b2e668e735438d8ce24e47a39be3f5c36af5"
 
 [dependencies.mesh_client]
 git = "https://git.waozi.xyz/ziranlang/mesh-client.git"
-ref = "6e236ff98e636e88032af3af24259d7810f0d345"
+ref = "90bc9108e4f73d39c4af25f3e8ec681d06a56163"
 
 # The same Oqs package mesh_client uses, so its C symbols link once.
 [dependencies.oqs]
