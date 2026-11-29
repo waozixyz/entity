@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Use the published Kryon shader pinning fix for native Go rendering.
+
 - Share the published Ziran stream and Kryon tray fixes for native C and Go applications.
 
 - Share the Mesh Client pin that lets Harmony preserve its released signed profile sync protocol.
