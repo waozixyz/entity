@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pin Kryon 71a62c5a with Ziran bbaac5e4 so Profile and native hosts share the final TSX widget graph.
+
 - Add `--emit-main` to the web builder for applications with a TSX process entry.
 
 - Share the published GPU image lifecycle with native and WebGL2 hosts.
