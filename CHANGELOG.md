@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Share Ziran 52aa4063 and Kryon 7f9c3c48 with TSX application consumers
+- Share Ziran 52aa4063 and Kryon 5a08a314 with TSX application consumers
   and native hosts through the ordinary locked package graph.
 - Pass declared native dependencies to the SDK when packaging Profile bundles
   for Linux and Android.
