@@ -786,8 +786,12 @@ Embed the normal Entity bundle at `/entity.zx` and the renderer font at
 `/kryon-font.ttf`. Link the generated whole graph with the ordinary
 `entity:native-crypto` support descriptor and Kryon's renderer descriptor;
 never add `libentity.a` to a graph that already imports the provider. Services
-are `entity.profile` (`open`, `leaderboard`, `dew`), `entity.records`,
-`entity.dew`, `entity.game-shop` and the existing public publications reader.
+are `entity.profile` (`open`, `leaderboard`, `dew`, `picture`), `entity.records`,
+`entity.dew`, `entity.game-shop`, `entity.asset`, `entity.assets` and the public
+publications reader. The `picture` request returns the signed-in account's
+icon number or bundle-relative set image path. It returns `unavailable` when
+there is no account picture. Use `entity.asset` to check the declared asset
+path and `entity.assets` to get its extracted root in the browser file system.
 The adapter owns navigation only: account, referral and funding policies stay
 in Entity's existing provider. Opening Profile replaces the whole game frame,
 so the game receives neither account keystrokes nor password text.

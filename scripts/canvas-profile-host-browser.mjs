@@ -8,12 +8,19 @@ import {setTimeout as delay} from 'node:timers/promises';
 const html=resolve(process.argv[2]), root=dirname(html), profile=join(root,'browser');
 const bare=process.argv[3]==='bare';
 await rm(profile,{recursive:true,force:true}); await mkdir(profile,{recursive:true});
+let sharedSignIn;
 const server=createServer(async(req,res)=>{
   try {
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     if(path.includes('..'))throw Error('invalid path');
     const data=await readFile(join(root,path));
     res.setHeader('Content-Type',extname(path)==='.wasm'?'application/wasm':extname(path)==='.js'?'text/javascript':'text/html');
+    if(sharedSignIn&&req.headers.host===`localhost:${server.address().port}`&&path===`/${basename(html)}`){
+      // The private fixture supplies the same startup fields as share.js.
+      const handoff=JSON.stringify(sharedSignIn).replaceAll('<','\\u003c');
+      res.end(data.toString('utf8').replace('</script>',`;Object.assign(Module,${handoff})</script>`));
+      return;
+    }
     res.end(data);
   }catch{res.writeHead(404).end();}
 });
@@ -22,6 +29,7 @@ const url='http://127.0.0.1:'+server.address().port+'/'+basename(html);
 const env={...process.env};
 for(const key of ['DISPLAY','WAYLAND_DISPLAY','XAUTHORITY','DBUS_SESSION_BUS_ADDRESS','SESSION_MANAGER','GDK_DISPLAY','DESKTOP_SESSION','XDG_SESSION_ID','XDG_SESSION_TYPE'])delete env[key];
 env.YUE_DESKTOP_RECOVERY='0';
+env.HARMONY_DESKTOP_RECOVERY='0';
 const browser=spawn(process.env.CHROMIUM||'chromium',['--headless=new','--no-sandbox','--disable-gpu','--disable-webgl','--disable-software-rasterizer','--disable-gpu-compositing','--use-gl=disabled','--disable-extensions','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{env,stdio:['ignore','ignore','pipe']});
 let errors='',socket,diagnostics='';browser.stderr.on('data',v=>errors=(errors+v).slice(-2000));
 try{
@@ -56,6 +64,12 @@ try{
   async function nodes(){return (await command('tree')).nodes;}
   async function find(key){return (await nodes()).find(n=>Number(n.key)===key);}
   async function press(key){await command('press\tkey='+key);}
+  async function readDocument(name){
+    return evaluate(`Module.FS.readFile('/kryon-apps/entity.canvas.test/${name}',{encoding:'utf8'})`);
+  }
+  async function readProfile(){
+    return JSON.parse(await evaluate("Module.FS.readFile('/kryon-apps/profile/entity.json',{encoding:'utf8'})"));
+  }
   async function ready(){await until(()=>evaluate("!!(typeof Module!=='undefined'&&"+(bare?'true':'Module.profileReady')+"&&Module.FS&&Module.FS.analyzePath('/kryon-apps/entity.canvas.test').exists)"),'Compiled app not ready');}
   await call('Page.navigate',{url});await ready();
   if(bare){
@@ -68,6 +82,15 @@ try{
     console.log('Bare compiled canvas local test passed: null hooks render game and preserve unavailable services');
   }else{
   assert(await find(20400),'Profile key 20400 absent');
+  await press(20406);
+  assert.equal(await readDocument('picture'),'unavailable','Signed-out picture state');
+  assert.equal(await evaluate('Module.profileVisible'),false,'Reading picture opened Profile');
+  assert.equal(await readDocument('asset-present'),'available');
+  assert.equal(await readDocument('asset-missing'),'missing');
+  const assetRoot=await readDocument('asset-root');
+  assert(assetRoot.startsWith('/'),'Canvas avatar asset root is not absolute');
+  const atlas=await evaluate(`Array.from(Module.FS.readFile(${JSON.stringify(assetRoot+'/assets/entity/pfp.webp')}).slice(0,12))`);
+  assert.match(String.fromCharCode(...atlas),/^RIFF....WEBP$/s,'Declared avatar atlas is unreadable');
   await press(20405);
   const marker=await evaluate("Module.FS.readFile('/kryon-apps/entity.canvas.test/continuity',{encoding:'utf8'})");
   assert(marker.startsWith('marker-'),'Unique marker was not written');
@@ -90,6 +113,12 @@ try{
   await command('tree');
   for(let at=0;at<8&&!await find(20400);at++)await press(49001);
   assert(await find(20400),'Profile did not close');
+  const profileState=await readProfile();
+  assert.match(profileState.owner_id,/^[0-9a-f]{64}$/,'Local account did not sign in');
+  const icon=profileState.picture<25?41+profileState.picture:124+profileState.picture-25;
+  await press(20406);
+  assert.equal(await readDocument('picture'),String(icon),'Signed-in picture differs from the native icon');
+  assert.equal(await evaluate('Module.profileVisible'),false,'Picture request opened Profile');
   await command('tree');
   assert.equal(await evaluate("Module.FS.analyzePath('/kryon-apps/entity.canvas.test/received-input').exists"),false,'Game received delayed password input after resuming');
   assert.equal(await evaluate("Module.FS.readFile('/kryon-apps/entity.canvas.test/continuity',{encoding:'utf8'})"),marker,'Profile changed private game document');
@@ -97,11 +126,25 @@ try{
   await call('Page.reload');await ready();assert(await find(20400),'Profile missing after reload');
   assert.equal(await evaluate("Module.FS.analyzePath('/kryon-apps/profile/account.key').exists"),true,'Created account missing after reload');
   assert.equal(await evaluate("Module.FS.readFile('/kryon-apps/entity.canvas.test/continuity',{encoding:'utf8'})"),marker,'Unique document lost on reload');
+  await press(20406);
+  assert.equal(await readDocument('picture'),String(icon),'Restored account returned a different picture');
+  // A second origin has fresh account storage and uses the web sign-in handoff.
+  sharedSignIn={
+    sharedAccountKey:await evaluate("Module.FS.readFile('/kryon-apps/profile/account.key',{encoding:'utf8'})"),
+    sharedAccountOwner:profileState.owner_id,
+    sharedAccountReady:true,
+    sharedAccountInitialized:true,
+  };
+  await call('Page.navigate',{url:url.replace('127.0.0.1','localhost')});await ready();
+  sharedSignIn=undefined;
+  assert.equal(await evaluate("Module.FS.readFile('/kryon-apps/profile/account.key',{encoding:'utf8'})===Module.sharedAccountKey"),true,'Shared web sign-in did not persist the account');
+  await press(20406);
+  assert.equal(await readDocument('picture'),'41','Shared web sign-in did not return the new profile picture');
   await call('Page.navigate',{url:url+'?mini'});await ready();
   assert.equal(await find(20400),undefined,'Mini mode exposed Profile');
   await command('tree');
   assert.equal(await evaluate("Module.FS.analyzePath('/kryon-apps/entity.canvas.test/mini-service-leak').exists"),false,'Mini direct service bypass');
-  console.log('Generated canvas Profile local tests passed: Profile key 20400, shared referrals/sign-in, real account creation/reload, input isolation, IDB documents and mini mode');
+  console.log('Generated canvas Profile local tests passed: shared referrals/sign-in, signed-in picture, declared avatar assets, input isolation, IDB documents and mini mode');
   }
 }finally{
   socket?.close();

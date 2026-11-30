@@ -318,9 +318,8 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
                 reply = EntityHostText(ifx request == "" then DewSnapshot() else ifx DewEnqueue(request) then "queued" else "rejected")
                 break
             }
-            if service == "entity.asset" {
-                present := EntityAssetPresent(portable.app.bundle, AppArgumentText(arguments[1]))
-                reply = EntityHostText(ifx present then "available" else "missing")
+            if service == "entity.asset" || service == "entity.assets" {
+                reply = EntityHostText(EntityHostAssetService(service, AppArgumentText(arguments[1])))
                 break
             }
             // One picture record for every game's HUD: the icon in current
@@ -336,7 +335,6 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
                     break
                 }
             }
-            if service == "entity.assets" { reply = EntityHostText(TextUntilNul(asset_folder[:])); break }
             if service == "entity.management" {
                 request := AppArgumentText(arguments[1])
                 if request == "" { ProviderRefresh(*account_provider); reply = EntityHostText(account_provider.document) }
@@ -418,6 +416,17 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
     return 1
 }
 
+// The two declared-asset contracts every host answers from this provider:
+// "entity.asset" reports bundle presence and "entity.assets" reports the
+// folder EntityHostOpen extracted the declared bytes into.
+EntityHostAssetService :: (service: string, request: string) -> string {
+    if service == "entity.asset" {
+        return ifx EntityAssetPresent(portable.app.bundle, request) then "available" else "missing"
+    }
+    if service == "entity.assets" { return TextUntilNul(asset_folder[:]) }
+    return ""
+}
+
 EntityHostAssetAllowed :: (path: string) -> bool {
     if path == "" { return true }
     full: [4096]u8
@@ -438,18 +447,28 @@ EntityHostPicturePath :: (path: string) -> string {
     return BuilderFinish(out)
 }
 
-// The one picture record every game's HUD asks for. A set picture answers its
-// bundle-relative image path so the game draws it whole; every other picture
-// answers the account's icon in current numbers.
+// Canvas callers can retain service replies. Keep one string per public icon
+// number (through 129) for the lifetime of the process.
+entity_host_picture_icons: [130]string;
+
+// A set picture answers its bundle-relative image path. All other pictures
+// answer the account's current public icon number.
 EntityHostPictureAnswer :: () -> string {
+    if !account_standalone_ready { return "unavailable" }
     state := EntityHostReadProfile()
     if state.picture_kind == 3 {
         image := PfpSetImageAt(state.set_picture)
         if image != "" && EntityHostPictureAsset(image) { return image }
+        return "unavailable"
     }
-    out: Vec(u8)
-    BuilderPrint(*out, "%", EntityPublicIcon(state))
-    return BuilderFinish(out)
+    icon := EntityPublicIcon(state)
+    if !EntityPublicIconChosen(icon) { return "unavailable" }
+    if entity_host_picture_icons[icon] == "" {
+        out: Vec(u8)
+        BuilderPrint(*out, "%", icon)
+        entity_host_picture_icons[icon] = BuilderFinish(out)
+    }
+    return entity_host_picture_icons[icon]
 }
 
 // A key or connection code someone copied, read here so it never passes

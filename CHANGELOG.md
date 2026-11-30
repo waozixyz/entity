@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Return the signed-in profile picture and expose declared avatar assets to
+  canvas apps through Entity's shared native provider.
+
 - Share Ziran 52aa4063 and Kryon 5a08a314 with TSX application consumers
   and native hosts through the ordinary locked package graph.
 - Pass declared native dependencies to the SDK when packaging Profile bundles

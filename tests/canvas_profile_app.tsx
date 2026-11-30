@@ -21,6 +21,15 @@ export function Main(): s64 {
                     bounds: {x: 20, y: 20, width: 160, height: 48}, label: "Profile"}})) {
                 App.AppService("entity.profile", "open");
             }
+            if (Button({session: session, props: {key: u64(20406), id: s32(20406),
+                    bounds: {x: 20, y: 210, width: 160, height: 48}, label: "Read picture"}})) {
+                App.DocumentWrite("picture", App.AppService("entity.profile", "picture"));
+                if (App.AppSupports("entity.asset") && App.AppSupports("entity.assets")) {
+                    App.DocumentWrite("asset-root", App.AppService("entity.assets", ""));
+                    App.DocumentWrite("asset-present", App.AppService("entity.asset", "assets/entity/pfp.webp"));
+                    App.DocumentWrite("asset-missing", App.AppService("entity.asset", "assets/entity/../pfp.webp"));
+                }
+            }
         }
         <Text session={session} props={{key: u64(20401), bounds: {x: 20, y: 90, width: 300, height: 40},
             text: "Compiled canvas app"}}/>;
@@ -42,6 +51,11 @@ export function Main(): s64 {
         }
         if (!App.AppSupports("entity.game-shop") && App.AppService("entity.game-shop", "status") !== "{\"status\":\"unavailable\"}") {
             App.DocumentWrite("mini-service-leak", "shop");
+        }
+        if (!App.AppSupports("entity.profile") && (App.AppSupports("entity.asset") || App.AppSupports("entity.assets") ||
+            App.AppService("entity.asset", "assets/entity/pfp.webp") !== "{\"status\":\"unavailable\"}" ||
+            App.AppService("entity.assets", "") !== "{\"status\":\"unavailable\"}")) {
+            App.DocumentWrite("mini-service-leak", "assets");
         }
     }
     return s64(0);

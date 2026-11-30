@@ -80,14 +80,17 @@ EntityCanvasPump :: () {
 EntityCanvasSupports :: (capability: string) -> bool {
     if capability == PUBLICATIONS_READ_SERVICE { return true }
     return entity_canvas_ready && (capability == "entity.profile" || capability == "entity.game-shop" ||
-        capability == ENTITY_RECORDS_SERVICE || capability == ENTITY_DEW_SERVICE)
+        capability == ENTITY_RECORDS_SERVICE || capability == ENTITY_DEW_SERVICE ||
+        capability == "entity.asset" || capability == "entity.assets")
 }
 EntityCanvasService :: (name: string, request: string) -> string {
     scope := WebScope()
     defer { WebEnd(scope) }
     if name == PUBLICATIONS_READ_SERVICE { return PublicationsReadAnswer(request) }
     if !entity_canvas_ready { return "{\"status\":\"unavailable\"}" }
+    if name == "entity.asset" || name == "entity.assets" { return EntityHostAssetService(name, request) }
     if name == "entity.profile" {
+        if request == "picture" { return EntityHostPictureAnswer() }
         opened := EntityHostProfileRequest(request)
         if opened { entity_canvas_visible = true }
         return ifx opened then "queued" else "unavailable"
