@@ -9,7 +9,7 @@ ref = "52aa406339da1e6d3c064d785f266dc87bdfd57d"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "5a08a3141c72cc419c0a4ff87c878ffac077071e"
+ref = "7dc876a6ca5b1d4872f6f3aaee3fc374f9cf821f"
 
 [exports]
 canvas_profile_host = "src/canvas_profile_host.zi"
