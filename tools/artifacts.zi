@@ -196,10 +196,31 @@ ProfileMap :: () -> string {
     }
     return PkgWriteMap(root, dependencies, *graph.packages[provider].manifest)
 }
-Profile :: () -> bool {
-    // The generic driver has already built and verified this requirement.
+// The package driver writes one request and its verified descriptor per row.
+NativeDependencies :: (arguments: *Vec(string)) -> bool {
     deps := PkgRead(PkgGetenv("ZIRAN_ARTIFACT_DEPENDENCIES"))
-    if !deps.valid || !TextHasPrefix(deps.text, "self:native-crypto\t") { return false }
+    if !deps.valid {
+        PkgFail("cannot read Entity native-profile dependencies")
+        return false
+    }
+    crypto := false
+    lines := TextLines(deps.text)
+    for lines {
+        at := TextFind(it, "\t")
+        if at <= 0 || at >= it.count - 1 || !TextHasPrefix(it[at + 1:], "/") || TextFind(it, "\t", at + 1) >= 0 {
+            PkgFail("invalid Entity native-profile dependency row")
+            return false
+        }
+        if it[0:at] == "self:native-crypto" { crypto = true }
+        VecPush(arguments.*, "--native-artifact")
+        VecPush(arguments.*, PkgJoin(it[at + 1:], ""))
+    }
+    if !crypto { PkgFail("Entity native-profile requires self:native-crypto") }
+    return crypto
+}
+Profile :: () -> bool {
+    native_flags: Vec(string)
+    if !NativeDependencies(*native_flags) { return false }
     generated := Out("generated")
     define := ifx edition == "play" then "GOOGLE_PLAY" else ifx edition == "fdroid" then "FDROID" else "ENTITY_DIRECT"
     // Generate Entity as the root module so the public native header/symbol names
@@ -229,6 +250,13 @@ Profile :: () -> bool {
     args: Vec(string)
     initial: [5]string = .["env", Flag("ZIRAN_PACKAGE_MAP=", module_map), JoinPath(PkgGetenv("ZIRAN_TOOLCHAIN_ROOT"), "build/bin/zi2zx"), "--root", root]
     for initial { VecPush(args, it) }
+    // The SDK packages native artifacts for Linux and Android hosts; web and
+    // Windows profiles link their declared descriptors through link.txt.
+    if !web && !windows {
+        for native_flags { VecPush(args, it) }
+        VecPush(args, "--native-platform")
+        VecPush(args, platform)
+    }
     rest: [11]string = .["--define", "KRYON_HOSTED_UI", "--asset-dir", Flag("assets=", JoinPath(assets, "assets")), "--entry", "entity_ui:main", "-o", Out("entity.zx"), JoinPath(root, "src/entity_ui.tsx"), "", ""]
     for rest { if it.count > 0 { VecPush(args, it) } }
     return PkgRunToStderr(VecSlice(args, 0, args.count), project) == 0 && PkgWrite(Out("link.txt"), LinkText(true))

@@ -20,7 +20,10 @@ env = dict(os.environ)
 for key in ('DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS', 'SESSION_MANAGER',
             'GDK_DISPLAY', 'DESKTOP_SESSION', 'XDG_SESSION_ID', 'XDG_SESSION_TYPE', 'XDG_CURRENT_DESKTOP'):
     env.pop(key, None)
-bun = env.get('BUN') or shutil.which('bun') or str(Path.home() / '.bun/bin/bun')
+bun_command = env.get('BUN') or shutil.which('bun') or str(Path.home() / '.bun/bin/bun')
+bun = shutil.which(bun_command)
+if bun is None:
+    raise SystemExit(f'Canvas Profile tests require Bun. Set BUN to an executable (tried {bun_command}).')
 env.update(EM_NODE_JS=bun, JS_RUNTIME=bun, YUE_DESKTOP_RECOVERY='0',
            ZIRAN_JOBS='1', EMCC_CORES='1', CMAKE_BUILD_PARALLEL_LEVEL='1')
 # Consumer commands resolve their own manifest and selected toolchain.

@@ -13,7 +13,6 @@ os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / 'work/recipe-provider'
-ZIRAN = str(ROOT / 'scripts/ziran.sh')
 ENV = {k: v for k, v in os.environ.items() if k not in
        ('DISPLAY', 'WAYLAND_DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS', 'SESSION_MANAGER')}
 ENV.update(MAKEFLAGS='-j1', CMAKE_BUILD_PARALLEL_LEVEL='1', ZIRAN_BUILD_JOBS='1',
@@ -67,19 +66,51 @@ def consume(app, profile, crypto):
     headers.mkdir(exist_ok=True)
     run(['tar', '-xf', profile / 'headers.tar', '-C', headers])
     # Call real native host policy and real Monocypher without keys/accounts.
-    (app / 'consumer.c').write_text('#include "src/native_host.h"\n#include <stddef.h>\n'
-        'extern void crypto_wipe(void *, size_t);\n'
-        'extern void *OQS_SIG_new(const char *); extern void OQS_SIG_free(void *);\n'
-        'int main(int argc, char **argv) { unsigned char b[8]={1,2,3}; '
-        'native_host_EntityHostProfileSections(7); native_host_EntityHostEdition(0); '
-        'crypto_wipe(b, sizeof b); void *sig=OQS_SIG_new("ML-DSA-44"); '
-        'if (!sig) return 1; OQS_SIG_free(sig); '
-        'if (argc > 1) { void *bundle=OpenBundle((uint8_t *)argv[1]); if (!bundle) return 2; '
-        'uint64_t count=BundleAssets(bundle); CloseBundle(bundle); if (!count) return 3; } '
-        'return b[0] != 0; }\n')
+    (app / 'consumer.c').write_text('''\
+#include "src/native_host.h"
+#include <stddef.h>
+
+extern void crypto_wipe(void *, size_t);
+extern void *OQS_SIG_new(const char *);
+extern void OQS_SIG_free(void *);
+int check_bundle(const char *path);
+
+int main(int argc, char **argv) {
+    unsigned char data[8] = {1, 2, 3};
+    native_host_EntityHostProfileSections(7);
+    native_host_EntityHostEdition(0);
+    crypto_wipe(data, sizeof data);
+    void *sig = OQS_SIG_new("ML-DSA-44");
+    if (!sig || data[0]) return 1;
+    OQS_SIG_free(sig);
+    if (argc != 2) return 2;
+    return check_bundle(argv[1]);
+}
+''')
+    # The generated native header includes its own Ziran bundle types.
+    (app / 'bundle.c').write_text('''\
+#include "ziran_host.h"
+#include <string.h>
+
+int check_bundle(const char *path) {
+    Bundle *bundle = BundleOpen(path);
+    if (!bundle) return 3;
+    int picture = 0, backdrop = 0;
+    for (size_t i = 0; i < BundleAssetCount(bundle); ++i) {
+        const char *name = BundleAssetName(bundle, i);
+        if (!name || BundleAssetSize(bundle, i) < 12) continue;
+        const unsigned char *data = BundleAssetData(bundle, i);
+        if (!data || memcmp(data, "RIFF", 4) || memcmp(data + 8, "WEBP", 4)) continue;
+        picture |= strcmp(name, "assets/entity/pfp.webp") == 0;
+        backdrop |= strcmp(name, "assets/entity/abstract-jade.webp") == 0;
+    }
+    BundleClose(bundle);
+    return picture && backdrop ? 0 : 4;
+}
+''')
     flags = link_flags(profile / 'link.txt', crypto / 'link.txt')
     run(['cc', '-std=c11', '-O2', '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections', '-I', headers, '-I', headers / 'ziran',
-         app / 'consumer.c', *flags,
+         app / 'consumer.c', app / 'bundle.c', *flags,
          '-o', app / 'consumer'])
     run([app / 'consumer', profile / 'entity.zx'])
 
@@ -95,6 +126,7 @@ def main():
     dirty.add_argument('--toolchain', default='', help='exact published consumer toolchain commit')
     args = dirty.parse_args()
     allow_dirty = args.dirty
+    flags = ['--locked'] if args.published else []
     for commit in (args.published, args.toolchain):
         assert not commit or (len(commit) == 40 and all(c in '0123456789abcdef' for c in commit))
     tool_ref = args.toolchain or json.loads((ROOT / 'ziran.lock').read_text())['toolchain']['commit']
@@ -108,8 +140,8 @@ def main():
         app.mkdir(exist_ok=True)
         (app / 'src').mkdir(exist_ok=True)
         (app / 'ziran.toml').write_text('[package]\nname="' + name + '"\n'
-            '[toolchain]\ngit="https://github.com/ziranlang/ziran.git"\nref="' + tool_ref + '"\n'
-            '[dependencies.entity]\ngit="https://github.com/waozixyz/entity.git"\nref="' + (args.published or 'master') + '"\n')
+            '[toolchain]\ngit="https://git.waozi.xyz/ziranlang/ziran.git"\nref="' + tool_ref + '"\n'
+            '[dependencies.entity]\ngit="https://git.waozi.xyz/waozi/entity.git"\nref="' + (args.published or 'master') + '"\n')
         if args.published:
             (app / 'ziran.local.toml').unlink(missing_ok=True)
         else:
@@ -118,21 +150,26 @@ def main():
                 f'{json.dumps(name)}={json.dumps(str((ROOT / path).resolve()))}' + '\n'
                 for name, path in overrides.items()))
         run(['ziran', 'lock'], app)
-        selected = Path(run(['ziran', 'pkg', 'path', 'ziran'], app))
+        selected = Path(run(['ziran', 'pkg', 'path', 'ziran', *flags], app))
+        if args.published:
+            provider = Path(run(['ziran', 'pkg', 'path', 'entity', '--locked'], app))
+            assert run(['git', 'rev-parse', 'HEAD'], selected) == tool_ref
+            assert run(['git', 'rev-parse', 'HEAD'], provider) == args.published
         assert compiler is None or compiler == selected
         compiler = selected
         apps.append(app)
     def build(app, recipe='native-profile', target='linux-x86_64-gnu', ok=True):
         return run([compiler / 'build/bin/ziran', 'pkg', 'artifact', 'entity:' + recipe,
-                    '--platform', target], app, ok)
+                    '--platform', target, *flags], app, ok)
     first = descriptor(build(apps[0]))
     second = descriptor(build(apps[1]))
     (WORK / "attempt.json").write_text(json.dumps({"one": str(first), "two": str(second)}))
     dependencies = dict(line.split('\t', 1) for line in (first.parent / 'dependencies.tsv').read_text().splitlines())
     crypto = descriptor(dependencies['self:native-crypto'])
     assert (first.parent / 'entity.zx').stat().st_size > 1000
-    for app in apps:
-        consume(app, first.parent, crypto.parent)
+    for app, profile in zip(apps, (first, second)):
+        edge = dict(line.split('\t', 1) for line in (profile.parent / 'dependencies.tsv').read_text().splitlines())
+        consume(app, profile.parent, descriptor(edge['self:native-crypto']).parent)
     print('Linked both external native consumers successfully', flush=True)
     if allow_dirty:
         assert first != second, 'dirty graph artifacts must remain isolated'
@@ -145,7 +182,9 @@ def main():
     assert descriptor(first) == first
     (apps[1] / 'ziran.toml').write_text((apps[1] / 'ziran.toml').read_text().replace('fdroid', 'invalid'))
     build(apps[1], ok=False)
-    print(('DIRTY isolation mode: ' if allow_dirty else 'CLEAN reuse mode: ') + 'PASS: linked two external native profile/crypto consumers; shared artifact; edition separation; unsupported target/options rejected')
+    artifact_behavior = 'isolated dirty artifacts' if allow_dirty else 'shared immutable artifact'
+    print(f'PASS: two external native profile/crypto consumers, {artifact_behavior}, '
+          'edition separation, and unsupported target/options rejected')
     (WORK / 'adoption.txt').write_text(f'native-profile\t{first}\nnative-crypto\t{crypto}\nfdroid\t{different}\n')
 
 
