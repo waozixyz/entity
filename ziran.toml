@@ -9,7 +9,7 @@ ref = "101b3d2f4e40278cbde18821a097765488bd32d8"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "81ade4bb49db8cc2b02a48b437b7db1db09b895e"
+ref = "dfdcaa7fb0583f26b0503aed9f54277dfced7172"
 
 [exports]
 canvas_profile_host = "src/canvas_profile_host.zi"
@@ -68,7 +68,7 @@ ref = "2944b2e668e735438d8ce24e47a39be3f5c36af5"
 
 [dependencies.mesh_client]
 git = "https://git.waozi.xyz/ziranlang/mesh-client.git"
-ref = "90bc9108e4f73d39c4af25f3e8ec681d06a56163"
+ref = "2168c1265527f35ccd388d816d217eecf5d4d74a"
 
 # The same Oqs package mesh_client uses, so its C symbols link once.
 [dependencies.oqs]
