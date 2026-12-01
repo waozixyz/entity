@@ -54,8 +54,8 @@ HabitsExchange :: struct {
 
 HabitsExchangeCollection :: (name: string) -> bool {
     return name == "private.inbe.v1.habits" || name == "private.inbe.v1.habit-days" ||
-        name == "private.inbe.v1.habit-entries" || name == "private.inbe.v1.habit-changes" ||
-        name == "private.inbe.v1.habit-rewards" || name == "private.inbe.v1.habit-coins"
+    name == "private.inbe.v1.habit-entries" || name == "private.inbe.v1.habit-changes" ||
+    name == "private.inbe.v1.habit-rewards" || name == "private.inbe.v1.habit-coins"
 }
 
 HabitsExchangeID :: (id: string) -> bool {
@@ -81,7 +81,7 @@ HabitsExchangeCursor :: (cursor: string, since: s64) -> bool {
     collection := ReadString(cursor, FieldAt(cursor, 0, "collection"))
     id := ReadString(cursor, FieldAt(cursor, 0, "id"))
     return version > 0 && version >= since && collection.valid && collection.end - collection.start <= 64 &&
-        HabitsExchangeID(cursor[collection.start:collection.end]) && id.valid && HabitsExchangeID(cursor[id.start:id.end])
+    HabitsExchangeID(cursor[collection.start:collection.end]) && id.valid && HabitsExchangeID(cursor[id.start:id.end])
 }
 
 HabitsExchangeKey :: (secret: []u8, out: []u8) -> bool {
@@ -105,8 +105,8 @@ HabitsExchangeAAD :: (collection: string, id: string, output: *Vec(u8)) {
 
 HabitsExchangeSeal :: (record: HabitsExchangeRecord, key: []u8, nonce: []u8, out: *Vec(u8)) -> bool {
     if !HabitsExchangeCollection(record.collection) || !HabitsExchangeID(record.id) ||
-        record.updated_at <= 0 || record.updated_at > 253402300799999 || record.deleted_at < 0 ||
-        key.count != 32 || nonce.count != 12 { return false }
+    record.updated_at <= 0 || record.updated_at > 253402300799999 || record.deleted_at < 0 ||
+    key.count != 32 || nonce.count != 12 { return false }
     time_bytes: [32]u8
     time := RecordsUtc(record.updated_at, time_bytes[:])
     BuilderPrint(out, "{\"collection\":\"%\",\"id\":\"%\",\"key_id\":\"%\",\"updated_at\":\"%\",\"schema_version\":1",
@@ -118,7 +118,7 @@ HabitsExchangeSeal :: (record: HabitsExchangeRecord, key: []u8, nonce: []u8, out
     }
     document := record.document
     if document.count < 2 || document.count > 131056 || document[0] != #char "{" ||
-        Space(document, ValueEnd(document, 0, 0)) != document.count { return false }
+    Space(document, ValueEnd(document, 0, 0)) != document.count { return false }
     aad: Vec(u8)
     HabitsExchangeAAD(record.collection, record.id, *aad)
     sealed: Vec(u8)
@@ -131,7 +131,7 @@ HabitsExchangeSeal :: (record: HabitsExchangeRecord, key: []u8, nonce: []u8, out
     hash: [65]u8
     Crypto.Sha256Hex(bytes.data, document.count, *hash[0])
     if Crypto.BytesToHex(*nonce[0], nonce.count, *nonce_hex[0], nonce_hex.count) == 0 ||
-        Crypto.BytesToHex(*sealed[0], sealed.count, *hex[0], hex.count) == 0 { return false }
+    Crypto.BytesToHex(*sealed[0], sealed.count, *hex[0], hex.count) == 0 { return false }
     BuilderPrint(out, ",\"nonce\":\"%\",\"ciphertext\":\"%\",\"content_hash\":\"%\"",
         TextUntilNul(nonce_hex[:]), TextView(VecSlice(hex, 0, hex.count - 1)), TextUntilNul(hash[:]))
     if record.collection == "private.inbe.v1.habit-entries" {
@@ -151,7 +151,7 @@ HabitsExchangeOpen :: (key: []u8, text: string, at: s32, row: *HabitsExchangeRec
     id := ReadString(text, FieldAt(text, at, "id"))
     stamp := ReadString(text, FieldAt(text, at, "updated_at"))
     if !id.valid || !HabitsExchangeID(text[id.start:id.end]) || !stamp.valid || key.count != 32 ||
-        !MatchLiteral(text, FieldAt(text, at, "key_id"), "\"breathing-main-1\"") { return false }
+    !MatchLiteral(text, FieldAt(text, at, "key_id"), "\"breathing-main-1\"") { return false }
     timestamp := RecordsTime(text[stamp.start:stamp.end])
     if timestamp <= 0 { return false }
     deletion := FieldAt(text, at, "deleted_at")
@@ -170,8 +170,8 @@ HabitsExchangeOpen :: (key: []u8, text: string, at: s32, row: *HabitsExchangeRec
     nonce_bytes: [12]u8
     sealed: Vec(u8)
     if !VecResize(sealed, cast(s64)cipher_size / 2) || !VecResize(plain.bytes, sealed.count - 16) ||
-        Crypto.HexToBytes(text[nonce.start:nonce.end], *nonce_bytes[0], nonce_bytes.count) == 0 ||
-        Crypto.HexToBytes(text[cipher.start:cipher.end], *sealed[0], sealed.count) == 0 { return false }
+    Crypto.HexToBytes(text[nonce.start:nonce.end], *nonce_bytes[0], nonce_bytes.count) == 0 ||
+    Crypto.HexToBytes(text[cipher.start:cipher.end], *sealed[0], sealed.count) == 0 { return false }
     aad: Vec(u8)
     HabitsExchangeAAD(name, row.id, *aad)
     data := VecSlice(plain.bytes, 0, plain.bytes.count)
@@ -190,7 +190,7 @@ HabitsExchangeOpen :: (key: []u8, text: string, at: s32, row: *HabitsExchangeRec
 HabitsExchangeReadPage :: (reply: string, page: *HabitsExchangePage) -> bool {
     page.* = .{}
     if reply.count < 2 || reply[0] != #char "{" || Space(reply, ValueEnd(reply, 0, 0)) != reply.count ||
-        !MatchLiteral(reply, FieldAt(reply, 0, "status"), "\"ok\"") { return false }
+    !MatchLiteral(reply, FieldAt(reply, 0, "status"), "\"ok\"") { return false }
     page.version = HabitsExchangeInteger(reply, FieldAt(reply, 0, "server_version"))
     if page.version < 0 { return false }
     cursor := FieldAt(reply, 0, "record_cursor")
@@ -234,21 +234,21 @@ HabitsExchangeStop :: (exchange: *HabitsExchange) {
 HabitsExchangeCurrent :: (exchange: *HabitsExchange) -> bool {
     client: Client
     return AccountStoreClient(null, *client) && client.identity.account_id == TextUntilNul(exchange.owner[:]) &&
-        client.server_url == TextUntilNul(exchange.server[:])
+    client.server_url == TextUntilNul(exchange.server[:])
 }
 
 HabitsExchangeIdentity :: (owner: []u8, server: []u8) -> bool {
     client: Client
     return AccountStoreClient(null, *client) && NativeAccountId(client.identity.account_id) &&
-        CopyCString(client.identity.account_id, owner) && CopyCString(client.server_url, server)
+    CopyCString(client.identity.account_id, owner) && CopyCString(client.server_url, server)
 }
 
 HabitsExchangeBegin :: (exchange: *HabitsExchange, owner: string, since: s64, cursor: string,
     uploads: []HabitsExchangeRecord) -> bool {
     client: Client
     if exchange.running || !NativeAccountId(owner) || !AccountStoreClient(null, *client) ||
-        client.identity.account_id != owner || since < 0 || !HabitsExchangeCursor(cursor, since) ||
-        uploads.count > HABITS_EXCHANGE_PAGE_LIMIT || (cursor != "" && uploads.count != 0) { return false }
+    client.identity.account_id != owner || since < 0 || !HabitsExchangeCursor(cursor, since) ||
+    uploads.count > HABITS_EXCHANGE_PAGE_LIMIT || (cursor != "" && uploads.count != 0) { return false }
     if !HabitsExchangeCurrent(exchange) {
         if cursor != "" { return false }
         HabitsExchangeStop(exchange)
@@ -269,7 +269,7 @@ HabitsExchangeBegin :: (exchange: *HabitsExchange, owner: string, since: s64, cu
         nonce: [12]u8
         if index > 0 { BuilderPrint(*out, ",") }
         if SecureRandom(*nonce[0], nonce.count) == 0 || !HabitsExchangeSeal(upload, key[:], nonce[:], *out) ||
-            out.count > RECORDS_BODY_MAX - 2 { return false }
+        out.count > RECORDS_BODY_MAX - 2 { return false }
     }
     BuilderPrint(*out, "]}")
     exchange.page = .{}
@@ -291,7 +291,7 @@ HabitsExchangePoll :: (exchange: *HabitsExchange, page: *HabitsExchangePage) -> 
     if !PollSync(*exchange.pending) { return .Waiting }
     exchange.running = false
     if exchange.pending.result != cast(Auth.AuthResult)Auth.AuthResult.AUTH_OK ||
-        !HabitsExchangeReadPage(TextUntilNul(VecSlice(exchange.response, 0, exchange.response.count)), *exchange.page) { return .Failed }
+    !HabitsExchangeReadPage(TextUntilNul(VecSlice(exchange.response, 0, exchange.response.count)), *exchange.page) { return .Failed }
     page.* = exchange.page
     return .Ready
 }

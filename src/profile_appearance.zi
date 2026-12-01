@@ -12,7 +12,7 @@ PROFILE_APPEARANCE_GET :: "{\"operation\":\"get\",\"kind\":\"profile\",\"id\":\"
 
 ProfileAppearanceDiffers :: (previous: EntityState, next: EntityState) -> bool {
     return previous.picture_kind != next.picture_kind || previous.picture != next.picture ||
-        previous.abstract_picture != next.abstract_picture || previous.set_picture != next.set_picture
+    previous.abstract_picture != next.abstract_picture || previous.set_picture != next.set_picture
 }
 
 ProfileAppearanceStamp :: (previous: EntityState, next: *EntityState, now: s64) -> bool {
