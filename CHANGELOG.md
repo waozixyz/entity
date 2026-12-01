@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Advance the appearance timestamp when choosing a portrait in the shared picker.
+- Expose the account's six encrypted Habits collections through its Mesh session.
 
 - Align Entity with Kryon b0636e491's deterministic AVIF pin.
 

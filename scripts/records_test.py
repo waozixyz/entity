@@ -20,7 +20,7 @@ MESH = Path(os.environ.get('MESH_BIN', ROOT.parents[2] / 'ziranlang/mesh/mesh'))
 
 def package(name):
     return Path(os.environ.get(name.upper() + '_DIR') or subprocess.check_output(
-        [ZIRAN, 'pkg', 'path', name], cwd=ROOT, text=True).strip())
+        [ZIRAN, 'pkg', 'path', name, '--locked'], cwd=ROOT, text=True).strip())
 
 
 std_root = Path(os.environ.get('ZIRAN_ROOT') or package('ziran'))
@@ -35,6 +35,7 @@ shutil.rmtree(output, ignore_errors=True)
 output.mkdir(parents=True)
 ENV['XDG_DATA_HOME'] = str(output / 'shared')
 ENV['YUE_DESKTOP_RECOVERY'] = '0'
+ENV['HARMONY_DESKTOP_RECOVERY'] = '0'
 paths = ['--module-path', str(ROOT / 'src'), '--module-path', str(std_root / 'std'),
          '--module-path', f'kryon={kryon / "src/backend"}', '--module-path', str(kryon / 'src/backend'),
          '--module-path', str(kryon / 'src/ui'), '--module-path', f'mesh_client={mesh}', '--module-path', str(mesh),
@@ -118,6 +119,8 @@ with (node_folder / 'node.log').open('w') as log:
             assert len(variants) == 1 and variants[0][1] < variants[0][0] / 10, variants
             print('Packed level record ciphertext bytes:', variants[0][0], '->', variants[0][1])
         step('second', 'second')
+        step('first', 'habits-first')
+        step('second', 'habits-second')
         for name in ('account.key', 'entity.json'):
             shutil.copy2(devices['first'] / name, devices['third'] / name)
         # Returning to an account may already have its cached campaign while

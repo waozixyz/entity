@@ -3,6 +3,7 @@
 // step (scripts/records_sync_test.py starts a private node and the steps).
 #import "account_store"
 #import "entity_records"
+#import "habits_exchange"
 #import "recovery"
 #import "model"
 #import "native_files"
@@ -110,6 +111,9 @@ Check :: () -> s32 {
         return ifx SyncField(EntityRecordsAnswer("{\"operation\":\"status\"}"), "sync", "local") then 0 else 7
     }
     if !account_standalone_ready { return 8 }
+    if step == "habits-first" || step == "habits-second" {
+        return HabitsCheck(step == "habits-first")
+    }
     if step == "backup" {
         backup_observer = ManagementProvider.{.snapshot = AccountStoreSnapshot, .action = AccountStoreAction, .client = AccountStoreClient}
         ProviderBackedUpPump(*backup_observer)
@@ -200,4 +204,62 @@ SyncProgress :: () -> bool {
     unlocked := ReadNumber(document, FieldAt(document, 0, "unlocked"))
     return unlocked.valid && unlocked.value == 40.0 && SyncField(document, "completed", "111") &&
     FieldAt(document, 0, "state") < 0
+}
+
+HabitsSettle :: (exchange: *HabitsExchange, page: *HabitsExchangePage) -> bool {
+    for 0..1200 {
+        status := HabitsExchangePoll(exchange, page)
+        if status != .Waiting { return status == .Ready }
+        unused SleepMilliseconds(25)
+    }
+    return false
+}
+
+HabitsCheck :: (write: bool) -> s32 {
+    exchange: HabitsExchange
+    defer { HabitsExchangeStop(*exchange) }
+    owner := TextUntilNul(account_recovery.keys.public_id[:])
+    habit := HabitsExchangeRecord.{.collection = "private.inbe.v1.habits", .id = "habit:123",
+        .updated_at = 1795434831431, .document = "{\"id\":\"habit:123\",\"name\":\"Read\"}"}
+    tombstone := HabitsExchangeRecord.{.collection = "private.inbe.v1.habit-entries", .id = "old-entry",
+        .updated_at = 1795434831500, .deleted_at = 1795434831}
+    page: HabitsExchangePage
+    empty: []HabitsExchangeRecord
+    if write {
+        forbidden := habit
+        forbidden.collection = "private.inbe.v1.sessions"
+        denied := HabitsExchangeRecord.[forbidden]
+        if HabitsExchangeBegin(*exchange, owner, 0, "", denied[:]) { return 42 }
+        uploads := HabitsExchangeRecord.[habit, tombstone]
+        if !HabitsExchangeBegin(*exchange, owner, 0, "", uploads[:]) || !HabitsSettle(*exchange, *page) { return 43 }
+    }
+    if !HabitsExchangeBegin(*exchange, owner, 0, "", empty) { return 44 }
+    found_habit := false
+    found_tombstone := false
+    pages: s32 = 0
+    while true {
+        if !HabitsSettle(*exchange, *page) { return 45 }
+        pages += 1
+        for index: cast(s32)0..page.count - 1 {
+            row: HabitsExchangeRecord
+            plain: Text
+            if !HabitsExchangeRead(*exchange, index, *row, *plain) { return 46 }
+            if row.id == habit.id {
+                if row.document != habit.document || row.updated_at != habit.updated_at || row.deleted_at != 0 { return 47 }
+                found_habit = true
+            } else if row.id == tombstone.id {
+                if row.document != "" || row.deleted_at != tombstone.deleted_at { return 48 }
+                found_tombstone = true
+            } else if row.collection != "" { return 49 }
+        }
+        if page.cursor == "" { break }
+        if pages == 10 || !HabitsExchangeBegin(*exchange, owner, 0, page.cursor, empty) { return 50 }
+    }
+    if !found_habit || !found_tombstone { return 51 }
+    if !HabitsExchangeBegin(*exchange, owner, page.version, "", empty) { return 52 }
+    saved_owner := account_recovery.keys.public_id
+    account_recovery.keys.public_id[0] = ifx saved_owner[0] == #char "a" then #char "b" else #char "a"
+    status := HabitsExchangePoll(*exchange, *page)
+    account_recovery.keys.public_id = saved_owner
+    return ifx status == .Failed then 0 else 53
 }
