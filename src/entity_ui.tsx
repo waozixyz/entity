@@ -74,9 +74,9 @@ function Account(session: Session, scale: float32): void {
     if (width > float32(680) * scale) { width = float32(680) * scale; }
     if (width < float32(160) * scale) { return; }
     <Box session={session} props={{key: u64(2), bounds: area, fill: ThemeOr("canvas", u32(0x142724ff), u32(0xeef4f2ff))}}/>;
-    const scroll = Scroll({session: session, props: {key: u64(1), bounds: area,
-        content_height: s32(S.account_height), scroll_offset: S.management_scroll, scale: scale},
-        children: (view: NativeScroll.ScrollResult): void => { AccountBody(session, scale, view, width); }});
+    const scroll = <Scroll session={session} props={{key: u64(1), bounds: area,
+        content_height: s32(S.account_height), scroll_offset: S.management_scroll, scale: scale}}
+        children={(view: NativeScroll.ScrollResult): void => { AccountBody(session, scale, view, width); }}/>;
     if (!scroll.opened) { nativeSet(nativeRef(S.management_scroll), scroll.scroll_offset); return; }
     App.AppKeyboard(S.FieldOf(s32(1)).focused || S.FieldOf(s32(2)).focused
         || S.FieldOf(s32(3)).focused || S.FieldOf(s32(4)).focused

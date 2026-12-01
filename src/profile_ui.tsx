@@ -46,10 +46,10 @@ export function AppearanceControls(session: Session, scale: float32, x: float32,
         const colors = nativeSlice(palette);
         for (let index = s32(0); index < s32(16); index += s32(1)) {
             const id = s32(300) + index;
-            if (Button({session: session, props: {key: u64(id), id: id,
+            if (<Button session={session} props={{key: u64(id), id: id,
                 bounds: {x: x + float32(index % s32(8)) * step, y: y + float32(index / s32(8)) * step, width: size, height: size},
                 label: S.Label("entity.accent", "Accent"), icon_only: true, swatch: true, swatch_color: ColorFromPacked(colors[index]),
-                selected: nativeRef(S.state).accent === index}})) { S.SetProfileAccent(index); }
+                selected: nativeRef(S.state).accent === index}}/>) { S.SetProfileAccent(index); }
         }
         y += float32(2) * step + float32(16) * scale;
     }
@@ -192,9 +192,9 @@ export function Profile(session: Session, scale: float32): void {
     const inlineActivity = App.AppSupports("entity.activity");
     if (inlineActivity) { S.ProfileActivityRead(); }
     <Box session={session} props={{key: u64(2), bounds: area, fill: ThemeOr("canvas", u32(0x142724ff), u32(0xeef4f2ff))}}/>;
-    const scroll = Scroll({session: session, props: {key: u64(1), bounds: area,
-        content_height: s32(S.profile_height), scroll_offset: S.scroll_offset, scale: scale},
-        children: (view: NativeScroll.ScrollResult): void => { ProfileBody(session, scale, view, width, inlineDew, inlineActivity); }});
+    const scroll = <Scroll session={session} props={{key: u64(1), bounds: area,
+        content_height: s32(S.profile_height), scroll_offset: S.scroll_offset, scale: scale}}
+        children={(view: NativeScroll.ScrollResult): void => { ProfileBody(session, scale, view, width, inlineDew, inlineActivity); }}/>;
     if (!scroll.opened) { nativeSet(nativeRef(S.scroll_offset), scroll.scroll_offset); return; }
     App.AppKeyboard(S.FieldOf(s32(0)).focused || S.FieldOf(s32(1)).focused);
     PublicIdModal(session, scale);

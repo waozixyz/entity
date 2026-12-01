@@ -43,9 +43,9 @@ export function NodePage(session: Session, scale: float32, x: float32, y: float3
         if (nativeRef(S.state).show_storage && node.media_supported) {
             const label = S.Label("entity.node_media", "Upload photos and videos");
             TextLine(session, scale, u64(864), label, x, y + float32(10) * scale, width - float32(80) * scale, s32(15));
-            const result = Toggle({session: session, props: {key: u64(865), id: s32(865),
+            const result = <Toggle session={session} props={{key: u64(865), id: s32(865),
                 bounds: {x: x + width - float32(64) * scale, y: y, width: float32(64) * scale, height: float32(40) * scale},
-                label: label, value: node.media, disabled: nativeRef(S.management).busy || S.ManagementWaiting()}});
+                label: label, value: node.media, disabled: nativeRef(S.management).busy || S.ManagementWaiting()}}/>;
             if (result.changed) { S.Manage("media", "", address, result.value ? s32(1) : s32(0)); }
             y += float32(56) * scale;
         }

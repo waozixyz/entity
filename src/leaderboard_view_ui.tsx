@@ -7,11 +7,12 @@ import * as App from "kryon/app_context";
 import { TextUntilNul } from "std/text_buffer";
 import { FormatInteger } from "std/number_text";
 import { Session } from "kryon/session";
-import { Rectangle } from "kryon/geometry";
+import { Rectangle, Vector2 } from "kryon/geometry";
 import * as NativeText from "kryon/text";
 import * as NativeImage from "kryon/image";
 import * as NativeScroll from "kryon/scroll";
 import { TextAlign } from "kryon/text_align";
+import * as NativeDropdown from "kryon/dropdown";
 import { Text } from "kryon/tsx/text";
 import { Button } from "kryon/tsx/button";
 import { Box } from "kryon/tsx/box";
@@ -90,10 +91,10 @@ function Content(session: Session, view: NativeScroll.ScrollResult, scale: float
     for (let index = s32(0); index < choiceCount; index += s32(1)) {
         const chosen = nativeAt(choices, index);
         const board = nativeAt(page.boards, chosen);
-        if (Button({session: session, props: {id: s32(55100) + index,
+        if (<Button session={session} props={{id: s32(55100) + index,
             bounds: {x: x + float32(index % columns) * (choiceWidth + float32(8) * scale),
                 y: y + float32(index / columns) * float32(48) * scale, width: choiceWidth, height: float32(40) * scale},
-            label: TextUntilNul(nativeSlice(board.title)), selected: chosen === page.selected, fit_content: true}}) && chosen !== page.selected) {
+            label: TextUntilNul(nativeSlice(board.title)), selected: chosen === page.selected, fit_content: true}}/> && chosen !== page.selected) {
             S.ProfileLeaderboardSelect(chosen, s32(0));
         }
     }
@@ -108,8 +109,8 @@ function Content(session: Session, view: NativeScroll.ScrollResult, scale: float
     for (let metric = s32(0); metric < metrics; metric += s32(1)) {
         const left = x + nameWidth + float32(metric) * valueWidth;
         const label = TextUntilNul(metric === s32(0) ? nativeSlice(current.primary) : nativeSlice(current.average));
-        if (Button({session: session, props: {id: s32(55201) + metric, bounds: {x: left, y: y, width: valueWidth, height: float32(44) * scale},
-            label: label, invisible: true}}) && metric !== page.metric) { S.ProfileLeaderboardSelect(page.selected, metric); }
+        if (<Button session={session} props={{id: s32(55201) + metric, bounds: {x: left, y: y, width: valueWidth, height: float32(44) * scale},
+            label: label, invisible: true}}/> && metric !== page.metric) { S.ProfileLeaderboardSelect(page.selected, metric); }
         <Text session={session} props={{key: u64(s32(55210) + metric), text: label,
             bounds: {x: left + float32(8) * scale, y: y, width: valueWidth - float32(16) * scale, height: float32(44) * scale},
             size: font, align: TextAlign.TextAlignEnd, vertical_align: TextAlign.TextAlignCenter, wrap: NativeText.Wrap.TextWrapEllipsis}}/>;
@@ -127,7 +128,13 @@ function Content(session: Session, view: NativeScroll.ScrollResult, scale: float
             <Box session={session} props={{key: key, bounds: {x: x, y: rowY, width: width, height: float32(rowHeight)},
                 fill: row.own ? {r: u8(156), g: u8(188), b: u8(143), a: u8(64)} : {r: u8(156), g: u8(156), b: u8(156), a: u8(24)}, radius: float32(8) * scale}}/>;
         }
-        const rank: S.ProfileLeaderboardRankText = {};
+        const bytes: [
+            u8, u8, u8, u8,
+            u8, u8, u8, u8,
+            u8, u8, u8, u8,
+            u8, u8, u8, u8
+        ] = [u8(0), u8(0), u8(0), u8(0), u8(0), u8(0), u8(0), u8(0), u8(0), u8(0), u8(0), u8(0), u8(0), u8(0), u8(0), u8(0)];
+        const rank: S.ProfileLeaderboardRankText = {bytes: bytes};
         const rankText = FormatInteger(s64(index + s32(1)), nativeSlice(rank.bytes));
         <Text session={session} props={{key: key + u64(1), text: rankText,
             bounds: {x: x + float32(8) * scale, y: rowY, width: float32(24) * scale, height: float32(rowHeight)},
@@ -165,7 +172,7 @@ export function Leaderboard(navigation: boolean): boolean {
     let y = area.y + float32(12) * scale;
     const font = s32(float32(14) * scale);
     if (navigation) {
-        if (Button({session: session, props: {id: s32(55000), bounds: {x: x, y: y, width: width, height: float32(44) * scale}, label: Label("entity.back", "Back")}})) { nativeSet(nativeRef(S.profile_leaderboard_open), false); }
+        if (<Button session={session} props={{id: s32(55000), bounds: {x: x, y: y, width: width, height: float32(44) * scale}, label: Label("entity.back", "Back")}}/>) { nativeSet(nativeRef(S.profile_leaderboard_open), false); }
         y += float32(56) * scale;
         Line(session, u64(55001), Label("leaderboard_title", "Leaderboard"), {x: x, y: y, width: width, height: float32(36) * scale}, s32(float32(24) * scale));
         y += float32(44) * scale;
@@ -173,12 +180,70 @@ export function Leaderboard(navigation: boolean): boolean {
     if (page.error) {
         Line(session, u64(55004), Label("leaderboard_refresh_failed", "Could not refresh the leaderboard."), {x: x, y: y, width: width, height: float32(64) * scale}, font);
         y += float32(48) * scale;
-        if (Button({session: session, props: {id: s32(55005), bounds: {x: x, y: y, width: width, height: float32(44) * scale}, label: Label("profile_dew_retry", "Try again")}})) { S.ProfileLeaderboardRefresh(); }
+        if (<Button session={session} props={{id: s32(55005), bounds: {x: x, y: y, width: width, height: float32(44) * scale}, label: Label("profile_dew_retry", "Try again")}}/>) { S.ProfileLeaderboardRefresh(); }
         y += float32(56) * scale;
     }
     if (!S.profile_leaderboard_ready || page.board_count === s32(0)) { return true; }
     const current = nativeAt(page.boards, page.selected);
-    const lists: S.ProfileLeaderboardChoices = {};
+    const points: [Vector2] = [{x: float32(0), y: float32(0)}];
+    const emptyImage: NativeImage.Props = {asset_path: "", alt_text: "",
+        bounds: {x: float32(0), y: float32(0), width: float32(0), height: float32(0)},
+        source: {x: float32(0), y: float32(0), width: float32(0), height: float32(0)},
+        origin: {x: float32(0), y: float32(0)},
+        rotation: float32(0), fit: NativeImage.ImageFit.ImageFitStretch, class_name: s32(0), id: s32(0), radius: float32(0),
+        texture: {id: u32(0), width: s32(0), height: s32(0), mipmaps: s32(0), format: s32(0)},
+        tint: u32(0), key: u64(0), smooth: false,
+        mesh: {columns: s32(0), rows: s32(0), points: nativeSlice(points, s32(0), s32(0))},
+        clip_polygon: nativeSlice(points, s32(0), s32(0)),
+        preview_path: "", full_size: {x: float32(0), y: float32(0)}};
+    const emptyOption: NativeDropdown.Option = {key: u64(0), label: "", image: emptyImage,
+        disabled: false, separator_before: false, action_shape: "", action_label: ""};
+    const apps: [
+        NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option,
+        NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option,
+        NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option,
+        NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option,
+        NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option,
+        NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option,
+        NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option,
+        NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option, NativeDropdown.Option
+    ] = [
+        emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption,
+        emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption,
+        emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption,
+        emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption, emptyOption
+    ];
+    const first: [
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32
+    ] = [
+        s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0),
+        s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0),
+        s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0),
+        s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0)
+    ];
+    const choices: [
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32,
+        s32, s32, s32, s32
+    ] = [
+        s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0),
+        s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0),
+        s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0),
+        s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0), s32(0)
+    ];
+    const lists: S.ProfileLeaderboardChoices = {apps: apps, first: first, choices: choices};
     let appCount = s32(0);
     let selectedApp = s32(0);
     for (let index = s32(0); index < page.board_count; index += s32(1)) {
@@ -192,11 +257,12 @@ export function Leaderboard(navigation: boolean): boolean {
         if (seen) { continue; }
         if (app === TextUntilNul(nativeSlice(current.app))) { selectedApp = appCount; }
         nativeSet(lists.first, appCount, index);
-        nativeSet(lists.apps, appCount, {label: TextUntilNul(nativeSlice(nativeAt(page.boards, index).app_title))});
+        nativeSet(lists.apps, appCount, {label: TextUntilNul(nativeSlice(nativeAt(page.boards, index).app_title)), key: u64(0), image: emptyImage,
+        disabled: false, separator_before: false, action_shape: "", action_label: ""});
         appCount += s32(1);
     }
     if (appCount > s32(1)) {
-        const menu = Dropdown({session: session, props: {id: s32(55003), bounds: {x: x, y: y, width: width, height: float32(44) * scale}, selected_index: selectedApp, scale: scale}, options: nativeSlice(lists.apps, s32(0), appCount)});
+        const menu = <Dropdown session={session} props={{id: s32(55003), bounds: {x: x, y: y, width: width, height: float32(44) * scale}, selected_index: selectedApp, scale: scale}} options={nativeSlice(lists.apps, s32(0), appCount)}/>;
         if (menu.changed && menu.selected_index >= s32(0) && menu.selected_index < appCount) { S.ProfileLeaderboardSelect(nativeAt(lists.first, menu.selected_index), s32(0)); }
         y += float32(56) * scale;
     }
@@ -211,10 +277,10 @@ export function Leaderboard(navigation: boolean): boolean {
     if (count > s32(1)) { rows = (count + columns - s32(1)) / columns; columns = (count + rows - s32(1)) / rows; }
     const rowHeight = s32(float32(44) * scale);
     const contentHeight = s32(float32(rows) * float32(48) * scale + float32(116) * scale) + page.row_count * rowHeight;
-    const scroll = Scroll({session: session, props: {key: u64(55300), bounds: {x: x, y: y, width: width, height: area.y + area.height - y - float32(8) * scale},
-        content_height: contentHeight, scroll_offset: S.profile_leaderboard_scroll}, children: (view: NativeScroll.ScrollResult): void => {
+    const scroll = <Scroll session={session} props={{key: u64(55300), bounds: {x: x, y: y, width: width, height: area.y + area.height - y - float32(8) * scale},
+        content_height: contentHeight, scroll_offset: S.profile_leaderboard_scroll}} children={(view: NativeScroll.ScrollResult): void => {
         Content(session, view, scale, font, page, nativeSlice(lists.choices), count, columns, rows, rowHeight);
-    }});
+    }}/>;
     nativeSet(nativeRef(S.profile_leaderboard_scroll), scroll.scroll_offset);
     if (scroll.opened && page.row_count > s32(0)) { App.AppKeyboard(false); }
     return true;

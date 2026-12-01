@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Pin Ziran 0.10.2, Kryon and the shared Mesh and Oqs dependencies.
+- Migrate the TSX sources to Ziran 0.10.2's complete native record rules.
+
 - Hide picture sets whose owning app has not been used on the device and drop the picker's Locked display.
 - Add the Habits picture set: eight icons unlocked by the Habits app's first use.
 - Advance the appearance timestamp when choosing a portrait in the shared picker.

@@ -80,10 +80,10 @@ function AuthBody(session: Session, scale: float32, view: NativeScroll.ScrollRes
     const inner = width - float32(40) * scale;
     const title = S.auth_sign_in ? S.Label("entity.sign_in", "Sign in") : S.Label("entity.account", "Account");
     if (S.auth_sign_in && !busy) {
-        if (Button({session: session, props: {key: u64(800), id: s32(800), label: S.Label("entity.back", "Back"),
+        if (<Button session={session} props={{key: u64(800), id: s32(800), label: S.Label("entity.back", "Back"),
             bounds: {x: x, y: y - float32(5) * scale, width: float32(44) * scale, height: float32(42) * scale},
             icon_only: true, icon_shape: "S1.8rr:M19 12H5M11 6L5 12L11 18",
-            emphasis: ButtonEmphasis.ButtonEmphasisGhost}})) { S.AuthBack(); }
+            emphasis: ButtonEmphasis.ButtonEmphasisGhost}}/>) { S.AuthBack(); }
         TextLine(session, scale, u64(20482), title, x + float32(52) * scale, y, inner - float32(52) * scale, s32(24));
     } else {
         TextLine(session, scale, u64(20482), title, x, y, inner, s32(24));
@@ -144,11 +144,11 @@ export function Auth(session: Session, scale: float32): void {
     <Box session={session} props={{key: u64(20480), bounds: panel, radius: float32(16) * scale,
         fill: Theme.ThemeOr("surface", u32(0x1c3330ff), u32(0xffffffff)),
         border: Theme.ThemeOr("border", u32(0x34514aff), u32(0xdde7e3ff))}}/>;
-    const scroll = Scroll({session: session, props: {key: u64(20481), bounds: panel,
-        content_height: s32(height), scroll_offset: S.auth_scroll, scale: scale},
-        children: (view: NativeScroll.ScrollResult): void => {
+    const scroll = <Scroll session={session} props={{key: u64(20481), bounds: panel,
+        content_height: s32(height), scroll_offset: S.auth_scroll, scale: scale}}
+        children={(view: NativeScroll.ScrollResult): void => {
             AuthBody(session, scale, view, width);
-        }});
+        }}/>;
     nativeSet(nativeRef(S.auth_scroll), scroll.scroll_offset);
     if (!scroll.opened) { App.AppKeyboard(false); return; }
     busy = S.management_waiting > nativeRef(S.management).completed;

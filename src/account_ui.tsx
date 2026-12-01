@@ -1,6 +1,8 @@
 import * as S from "entity";
 import * as M from "management";
 import * as NativeText from "kryon/text";
+import { TextAlign } from "kryon/text_align";
+import { SemanticKind } from "kryon/semantic";
 import { TextHeight } from "kryon/text_measure";
 import { Session } from "kryon/session";
 import { ThemeOr } from "profile_theme";
@@ -51,9 +53,9 @@ export function AccountActions(session: Session, scale: float32, x: float32, y: 
         <SvgIcon session={session} props={{shape: S.SYNC_SHAPE, color: ThemeOr("text", u32(0xe5eef3ff), u32(0x203b4bff)),
             bounds: {x: x + float32(4) * scale, y: y + float32(16) * scale, width: float32(24) * scale, height: float32(24) * scale}}}/>;
         TextLine(session, scale, u64(815), label, x + float32(44) * scale, y + float32(16) * scale, width - float32(120) * scale);
-        const result = Toggle({session: session, props: {key: u64(816), id: s32(816),
+        const result = <Toggle session={session} props={{key: u64(816), id: s32(816),
             bounds: {x: x + width - float32(64) * scale, y: y + float32(10) * scale, width: float32(64) * scale, height: float32(40) * scale},
-            label: label, value: nativeRef(S.management).enabled, disabled: S.ManagementWaiting()}});
+            label: label, value: nativeRef(S.management).enabled, disabled: S.ManagementWaiting()}}/>;
         if (result.changed) { S.Manage("set_sync", "", "", result.value ? s32(1) : s32(0)); }
         <Box session={session} props={{key: u64(36815), bounds: {x: x + float32(44) * scale, y: y + float32(60) * scale,
             width: width - float32(44) * scale, height: float32(1)}, fill: ThemeOr("border", u32(0x34514aff), u32(0xdde7e3ff))}}/>;
@@ -110,8 +112,15 @@ export function AccountActions(session: Session, scale: float32, x: float32, y: 
 function CanBackUp(): boolean { return S.CanManage(M.ACCOUNT_BACKUP) || S.CanManage(M.ACCOUNT_DRIVE); }
 
 function Note(session: Session, scale: float32, key: u64, text: string, x: float32, y: float32, width: float32): float32 {
+    const ranges: [NativeText.Range] = [{start: s32(0), end: s32(0)}];
     const props: NativeText.Props = {key: key, text: text, bounds: {x: x, y: y, width: width, height: float32(0)},
-        size: s32(float32(14) * scale), wrap: NativeText.Wrap.TextWrapAuto};
+        size: s32(float32(14) * scale), wrap: NativeText.Wrap.TextWrapAuto, align: TextAlign.TextAlignStart,
+        vertical_align: TextAlign.TextAlignStart, fallback_font: s32(0), style_kind: s32(0), id: s32(0),
+        semantic_kind: SemanticKind.SemanticNone, heading_level: s32(0), class_name: s32(0),
+        disabled: false, selectable: false, strikethrough: false,
+        strong: nativeSlice(ranges, s32(0), s32(0)), typing: false, typed: s32(0),
+        links: nativeSlice(ranges, s32(0), s32(0)), typeface: "", line_gap: s32(0),
+        rotation: float32(0), origin: {x: float32(0), y: float32(0)}};
     const height = float32(TextHeight(session, props));
     props.bounds.height = height;
     <Text session={session} props={props}/>;
@@ -297,9 +306,9 @@ export function LinkPage(session: Session, scale: float32, x: float32, y: float3
         y += float32(8) * scale;
         EditField(session, scale, s32(5), S.Label("entity.enter_code", "Or type a code"),
             {x: x, y: y, width: width - float32(112) * scale, height: float32(48) * scale}, s32(1023));
-        if (Button({session: session, props: {key: u64(836), id: s32(836), label: S.Label("entity.connect", "Connect"),
+        if (<Button session={session} props={{key: u64(836), id: s32(836), label: S.Label("entity.connect", "Connect"),
             bounds: {x: x + width - float32(104) * scale, y: y, width: float32(104) * scale, height: float32(48) * scale},
-            disabled: S.FieldText(s32(5)) === "", tone: ButtonTone.ButtonToneNeutral, emphasis: ButtonEmphasis.ButtonEmphasisSoft}})) {
+            disabled: S.FieldText(s32(5)) === "", tone: ButtonTone.ButtonToneNeutral, emphasis: ButtonEmphasis.ButtonEmphasisSoft}}/>) {
             S.JoinLink();
         }
         return y + float32(64) * scale;

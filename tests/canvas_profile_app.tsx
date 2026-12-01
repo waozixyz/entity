@@ -17,12 +17,12 @@ export function Main(): s64 {
     if (mode === APP_FRAME) {
         const session = App.AppSession();
         if (App.AppSupports("entity.profile")) {
-            if (Button({session: session, props: {key: u64(20400), id: s32(20400),
-                    bounds: {x: 20, y: 20, width: 160, height: 48}, label: "Profile"}})) {
+            if (<Button session={session} props={{key: u64(20400), id: s32(20400),
+                    bounds: {x: 20, y: 20, width: 160, height: 48}, label: "Profile"}}/>) {
                 App.AppService("entity.profile", "open");
             }
-            if (Button({session: session, props: {key: u64(20406), id: s32(20406),
-                    bounds: {x: 20, y: 210, width: 160, height: 48}, label: "Read picture"}})) {
+            if (<Button session={session} props={{key: u64(20406), id: s32(20406),
+                    bounds: {x: 20, y: 210, width: 160, height: 48}, label: "Read picture"}}/>) {
                 App.DocumentWrite("picture", App.AppService("entity.profile", "picture"));
                 if (App.AppSupports("entity.asset") && App.AppSupports("entity.assets")) {
                     App.DocumentWrite("asset-root", App.AppService("entity.assets", ""));
@@ -33,8 +33,8 @@ export function Main(): s64 {
         }
         <Text session={session} props={{key: u64(20401), bounds: {x: 20, y: 90, width: 300, height: 40},
             text: "Compiled canvas app"}}/>;
-        if (Button({session: session, props: {key: u64(20405), id: s32(20405),
-                bounds: {x: 20, y: 150, width: 160, height: 48}, label: "Save marker"}})) {
+        if (<Button session={session} props={{key: u64(20405), id: s32(20405),
+                bounds: {x: 20, y: 150, width: 160, height: 48}, label: "Save marker"}}/>) {
             State.SaveMarker(App.AppNow());
         }
         const input = App.AppFieldInput();

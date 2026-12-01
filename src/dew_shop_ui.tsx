@@ -8,6 +8,7 @@ import * as NativeText from "kryon/text";
 import { Session } from "kryon/session";
 import { Rectangle } from "kryon/geometry";
 import { TextAlign } from "kryon/text_align";
+import { SemanticKind } from "kryon/semantic";
 import { TextWidth, TextHeight } from "kryon/text_measure";
 import { ColorFromPacked } from "kryon/drawing_props";
 import { ButtonTone, ButtonEmphasis } from "kryon/control_props";
@@ -32,9 +33,15 @@ function FundingCode(session: Session, scale: float32, address: string, uri: str
     const side = ConnectionCode(session, scale, uri, x, y, width);
     if (side > float32(0)) { y += side + float32(16) * scale; }
     const font = s32(float32(14) * scale);
+    const ranges: [NativeText.Range] = [{start: s32(0), end: s32(0)}];
     const props: NativeText.Props = {key: u64(45009), text: S.WrappedCode(session, address, width - float32(16) * scale, font),
         bounds: {x: x + float32(8) * scale, y: y, width: width - float32(16) * scale, height: float32(0)},
-        size: font, align: TextAlign.TextAlignCenter, wrap: NativeText.Wrap.TextWrapAuto};
+        size: font, align: TextAlign.TextAlignCenter, vertical_align: TextAlign.TextAlignStart, wrap: NativeText.Wrap.TextWrapAuto,
+        fallback_font: s32(0), style_kind: s32(0), id: s32(0), semantic_kind: SemanticKind.SemanticNone,
+        heading_level: s32(0), class_name: s32(0), disabled: false, selectable: false, strikethrough: false,
+        strong: nativeSlice(ranges, s32(0), s32(0)), typing: false, typed: s32(0),
+        links: nativeSlice(ranges, s32(0), s32(0)), typeface: "", line_gap: s32(0),
+        rotation: float32(0), origin: {x: float32(0), y: float32(0)}};
     props.bounds.height = float32(TextHeight(session, props)) + float32(8) * scale;
     <Text session={session} props={props}/>;
     y += props.bounds.height + float32(12) * scale;
@@ -86,11 +93,11 @@ function PackCard(session: Session, scale: float32, key: s32, title: string, sub
             bounds: {x: badgeX, y: bounds.y - float32(7) * scale, width: badgeWidth, height: float32(18) * scale},
             size: s32(float32(12) * scale), align: TextAlign.TextAlignCenter, wrap: NativeText.Wrap.TextWrapEllipsis}}/>;
     }
-    return Button({session: session, props: {key: u64(key + s32(6)), id: key + s32(6), label: price,
+    return <Button session={session} props={{key: u64(key + s32(6)), id: key + s32(6), label: price,
         bounds: {x: bounds.x + float32(10) * scale, y: bounds.y + bounds.height - float32(56) * scale,
             width: bounds.width - float32(20) * scale, height: float32(44) * scale},
         disabled: !enabled, selected: chosen, tone: ButtonTone.ButtonToneAccent,
-        emphasis: chosen ? ButtonEmphasis.ButtonEmphasisFilled : ButtonEmphasis.ButtonEmphasisSoft}});
+        emphasis: chosen ? ButtonEmphasis.ButtonEmphasisFilled : ButtonEmphasis.ButtonEmphasisSoft}}/>;
 }
 
 function CardBounds(scale: float32, index: s32, x: float32, y: float32, width: float32): Rectangle {
@@ -147,9 +154,9 @@ function Payment(session: Session, scale: float32, frame: S.DewShopFrame, chosen
     const least = Packs.DewOtherCoinMinimum(frame.funding.atomic, frame.funding.units);
     if (least > s64(0) && chosen >= least) {
         const label = S.DewFill(S.Label("entity.dew_other_coin", "Buy %1 Dew with another coin"), S.DewCountLabel(chosen));
-        if (Button({session: session, props: {key: u64(45075), id: s32(45075), label: label,
+        if (<Button session={session} props={{key: u64(45075), id: s32(45075), label: label,
             bounds: {x: x, y: y, width: width, height: float32(44) * scale}, tone: ButtonTone.ButtonToneAccent,
-            emphasis: ButtonEmphasis.ButtonEmphasisSoft}})) { S.DewOpenOtherCoin(chosen); }
+            emphasis: ButtonEmphasis.ButtonEmphasisSoft}}/>) { S.DewOpenOtherCoin(chosen); }
         y += float32(56) * scale;
     } else if (least > s64(0)) {
         Paragraph(session, scale, u64(45076), S.DewOtherCoinLabel(least), x, y, width, float32(40));
@@ -262,9 +269,9 @@ function ShopBody(session: Session, scale: float32, frame: S.DewShopFrame, view:
         bounds: {x: x + float32(16) * scale, y: y + float32(15) * scale, width: float32(20) * scale, height: float32(22) * scale}}}/>;
     const balance = frame.known ? S.DewDecimal(frame.account.balance, s64(Dew.DewUnits), "Dew") : frame.busy ? S.Label("entity.working", "Working…") : "… Dew";
     TextLine(session, scale, u64(45006), balance, x + float32(54) * scale, y + float32(8) * scale, pillWidth - float32(62) * scale, s32(22));
-    if (!frame.busy && Button({session: session, props: {key: u64(45007), id: s32(45007), label: S.Label("entity.refresh", "Refresh"),
+    if (!frame.busy && <Button session={session} props={{key: u64(45007), id: s32(45007), label: S.Label("entity.refresh", "Refresh"),
         bounds: {x: x + width - refreshWidth, y: y + float32(4) * scale, width: refreshWidth, height: float32(44) * scale},
-        tone: ButtonTone.ButtonToneNeutral, emphasis: ButtonEmphasis.ButtonEmphasisSoft}})) { S.DewShopRefresh(frame.sequence); }
+        tone: ButtonTone.ButtonToneNeutral, emphasis: ButtonEmphasis.ButtonEmphasisSoft}}/>) { S.DewShopRefresh(frame.sequence); }
     y += float32(68) * scale;
     if (frame.play_edition || frame.funding_allowed) {
         TextLine(session, scale, u64(45050), S.Label("entity.dew_buy", "Buy Dew"), x, y, width, s32(22));
@@ -286,7 +293,7 @@ export function DewShop(session: Session, scale: float32): void {
     const area = App.AppBounds();
     <Box session={session} props={{key: u64(45000), bounds: area, fill: ThemeOr("canvas", u32(0x142724ff), u32(0xeef4f2ff))}}/>;
     const content = S.dew_height > float32(0) ? S.dew_height : float32(1180) * scale;
-    const scroll = Scroll({session: session, props: {key: u64(45001), bounds: area, content_height: s32(content), scroll_offset: S.management_scroll},
-        children: (view: NativeScroll.ScrollResult): void => { ShopBody(session, scale, frame, view); }});
+    const scroll = <Scroll session={session} props={{key: u64(45001), bounds: area, content_height: s32(content), scroll_offset: S.management_scroll}}
+        children={(view: NativeScroll.ScrollResult): void => { ShopBody(session, scale, frame, view); }}/>;
     if (!scroll.opened) { nativeSet(nativeRef(S.management_scroll), scroll.scroll_offset); }
 }

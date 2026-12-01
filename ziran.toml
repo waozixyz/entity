@@ -5,11 +5,11 @@ module_roots = ["src", "tests"]
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "101b3d2f4e40278cbde18821a097765488bd32d8"
+ref = "433c086c7d70b6199e8506eb055bd11ed703015e"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "b0636e49198b23c693e8d7ed3ed3a8c4c14d49a9"
+ref = "e29b5dcbc1e28a215e6168189546242413228300"
 
 [exports]
 canvas_profile_host = "src/canvas_profile_host.zi"
@@ -69,12 +69,12 @@ ref = "2944b2e668e735438d8ce24e47a39be3f5c36af5"
 
 [dependencies.mesh_client]
 git = "https://git.waozi.xyz/ziranlang/mesh-client.git"
-ref = "2168c1265527f35ccd388d816d217eecf5d4d74a"
+ref = "490dd3045692711d9cf9dbcd469078f470f4c6d6"
 
 # The same Oqs package mesh_client uses, so its C symbols link once.
 [dependencies.oqs]
 git = "https://git.waozi.xyz/ziranlang/oqs.git"
-ref = "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3"
+ref = "1b46c469a469ad0f4f331e0de11c4524f44526ef"
 
 [dependencies.crypto]
 git = "https://git.waozi.xyz/ziranlang/crypto.git"

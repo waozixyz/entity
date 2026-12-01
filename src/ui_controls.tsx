@@ -8,6 +8,7 @@ import { Session } from "kryon/session";
 import { Rectangle } from "kryon/geometry";
 import * as NativeText from "kryon/text";
 import * as NativeTextField from "kryon/text_field";
+import { CompositionPhase } from "kryon/text_input";
 import { TextAlign } from "kryon/text_align";
 import { ButtonTone, ButtonEmphasis } from "kryon/control_props";
 import { Text } from "kryon/tsx/text";
@@ -44,11 +45,11 @@ export function Paragraph(session: Session, scale: float32, key: u64, text: stri
 // plain text for quiet and dangerous actions.
 export function WideButton(session: Session, scale: float32, id: s32, label: string, x: float32, y: float32,
     width: float32, filled: boolean = false, quiet: boolean = false, danger: boolean = false): Row {
-    const pressed = Button({session: session, props: {key: u64(id), id: id,
+    const pressed = <Button session={session} props={{key: u64(id), id: id,
         bounds: {x: x, y: y, width: width, height: float32(48) * scale}, label: label, selected: filled,
         tone: danger ? ButtonTone.ButtonToneDanger : filled ? ButtonTone.ButtonToneAccent : ButtonTone.ButtonToneNeutral,
         emphasis: filled ? ButtonEmphasis.ButtonEmphasisFilled
-            : quiet || danger ? ButtonEmphasis.ButtonEmphasisGhost : ButtonEmphasis.ButtonEmphasisSoft}});
+            : quiet || danger ? ButtonEmphasis.ButtonEmphasisGhost : ButtonEmphasis.ButtonEmphasisSoft}}/>;
     return {pressed: pressed, y: y + float32(60) * scale};
 }
 
@@ -63,10 +64,19 @@ export function EditField(session: Session, scale: float32, index: s32, label: s
         placeholder: index === s32(0) ? S.Label("entity.name_placeholder", "Your name") : label,
         value: S.FieldText(index), cursor: field.cursor,
         anchor: field.anchor, scroll_x: field.scroll_x, focused: field.focused,
-        max_bytes: S.FieldMaxBytes(index), max_codepoints: maximum, secure: secure};
+        max_bytes: S.FieldMaxBytes(index), max_codepoints: maximum, secure: secure,
+        display_value: "", clear_label: "",
+        composition: {active: false, text: "", cursor: s32(0), selection_length: s32(0)},
+        id: s32(0), class_name: s32(0), numeric: false, read_only: false, disabled: false,
+        input: {text: "", paste_text: "",
+            composition_event: {phase: CompositionPhase.CompositionNone, text: "", cursor: s32(0), selection_length: s32(0)},
+            left: false, right: false, home: false, end: false, shift: false, backspace: false,
+            delete_forward: false, select_all: false, copy: false, cut: false, paste: false,
+            commit: false, escape: false, focus: false, blur: false},
+        capture_tab: false};
     if (secure) { props.display_value = S.FieldMasked(index); }
     if (field.focused) { props.input = App.AppFieldInput(); }
-    const result = ControlledTextField({session: session, props: props});
+    const result = <ControlledTextField session={session} props={props}/>;
     let changed = false;
     if (result.edit.changed) {
         changed = S.FieldEditApply(index, result.edit.start, result.edit.end, result.edit.replacement);
@@ -79,19 +89,19 @@ export function EditField(session: Session, scale: float32, index: s32, label: s
 
 export function Action(session: Session, id: s32, label: string, bounds: Rectangle,
     selected: boolean = false, danger: boolean = false): boolean {
-    return Button({session: session, props: {key: u64(id), id: id, bounds: bounds,
+    return <Button session={session} props={{key: u64(id), id: id, bounds: bounds,
         label: label, selected: selected, fit_content: true,
         tone: danger ? ButtonTone.ButtonToneDanger : selected ? ButtonTone.ButtonToneAccent : ButtonTone.ButtonToneNeutral,
-        emphasis: selected ? ButtonEmphasis.ButtonEmphasisFilled : ButtonEmphasis.ButtonEmphasisSoft}});
+        emphasis: selected ? ButtonEmphasis.ButtonEmphasisFilled : ButtonEmphasis.ButtonEmphasisSoft}}/>;
 }
 
 export function ListRow(session: Session, scale: float32, id: s32, label: string, value: string,
     x: float32, y: float32, width: float32, dot: s32 = s32(0), icon: string = "",
     subtitle: string = "", danger: boolean = false): Row {
     const height = (subtitle === "" ? float32(60) : float32(76)) * scale;
-    const pressed = Button({session: session, props: {key: u64(id), id: id,
+    const pressed = <Button session={session} props={{key: u64(id), id: id,
         bounds: {x: x, y: y, width: width, height: height}, label: label, invisible: true,
-        tone: danger ? ButtonTone.ButtonToneDanger : ButtonTone.ButtonToneNeutral}});
+        tone: danger ? ButtonTone.ButtonToneDanger : ButtonTone.ButtonToneNeutral}}/>;
     const color = danger ? ThemeOr("danger", u32(0xe78a86ff), u32(0xb53e38ff))
         : ThemeOr("text", u32(0xe5eef3ff), u32(0x203b4bff));
     <SvgIcon session={session} props={{shape: icon === "" ? S.ProfileRowShape(id) : icon, color: color,

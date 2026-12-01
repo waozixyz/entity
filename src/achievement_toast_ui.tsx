@@ -50,8 +50,8 @@ export function Toast(session: Session, toast: NativeRef<S.AchievementToast>, pr
     <Text session={session} props={{key: key + u64(3), text: TextUntilNul(nativeSlice(toast.title)),
         bounds: {x: textX, y: bounds.y + float32(30) * scale, width: textWidth, height: float32(24) * scale},
         size: s32(float32(16) * scale), wrap: NativeText.Wrap.TextWrapEllipsis}}/>;
-    if (Button({session: session, props: {key: key + u64(4), id: s32(key + u64(4)), bounds: bounds,
-        label: TextUntilNul(nativeSlice(toast.title)), invisible: true}})) { result.close = true; }
+    if (<Button session={session} props={{key: key + u64(4), id: s32(key + u64(4)), bounds: bounds,
+        label: TextUntilNul(nativeSlice(toast.title)), invisible: true}}/>) { result.close = true; }
     result.showing = true;
     return result;
 }

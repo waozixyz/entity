@@ -114,16 +114,16 @@ export function AliasPurchaseModal(session: Session, scale: float32): void {
     if (width > float32(520) * scale) { width = float32(520) * scale; }
     let height = area.height - float32(24) * scale;
     if (height > float32(420) * scale) { height = float32(420) * scale; }
-    const frame = ResolvedModal({session: session, props: {key: u64(19600), id: s32(19600),
+    const frame = <ResolvedModal session={session} props={{key: u64(19600), id: s32(19600),
         title: S.Label("entity.alias_premium", "Premium username"),
         bounds: {x: area.x + (area.width - width) * float32(0.5),
             y: area.y + (area.height - height) * float32(0.5), width: width, height: height},
-        scale: scale, has_right_action: true, right_label: S.Label("entity.cancel", "Cancel")},
-        children: (m: NativeModal.ModalFrameResult): void => {
-            const scroll = Scroll({session: session, props: {key: u64(19601),
+        scale: scale, has_right_action: true, right_label: S.Label("entity.cancel", "Cancel")}}
+        children={(m: NativeModal.ModalFrameResult): void => {
+            const scroll = <Scroll session={session} props={{key: u64(19601),
                 bounds: m.layout.content, content_height: s32(float32(320) * scale),
-                scroll_offset: S.alias_modal_scroll, scale: scale},
-                children: (view: NativeScroll.ScrollResult): void => {
+                scroll_offset: S.alias_modal_scroll, scale: scale}}
+                children={(view: NativeScroll.ScrollResult): void => {
                     let yy = view.content.y + float32(8) * scale;
                     const xx = view.content.x + float32(8) * scale;
                     const inner = view.content.width - float32(16) * scale;
@@ -176,9 +176,9 @@ export function AliasPurchaseModal(session: Session, scale: float32): void {
                         Muted(session, scale, u64(19607), S.Label("entity.working", "Working\u2026"),
                             xx, yy, inner, s32(14), TextAlign.TextAlignStart);
                     }
-                }});
+                }}/>;
             nativeSet(nativeRef(S.alias_modal_scroll), scroll.scroll_offset);
-        }});
+        }}/>;
     if (frame.dismissed || frame.right_clicked) { S.AliasModalClose(); }
     App.AppKeyboard(false);
 }

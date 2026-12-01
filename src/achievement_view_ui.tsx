@@ -1,3 +1,4 @@
+import * as NativeTabBar from "kryon/tab_bar";
 import * as S from "achievement_view";
 import * as App from "kryon/app_context";
 import * as Theme from "profile_theme";
@@ -71,8 +72,8 @@ function Body(session: Session, view: NativeScroll.ScrollResult, scale: float32,
     const x = view.content.x + (view.content.width - width) * float32(0.5);
     let y = view.content.y + float32(16) * scale;
     if (showNavigation) {
-        if (Button({session: session, props: {key: u64(50001), id: s32(50001),
-            label: App.AppLocale("achievement_back"), bounds: {x: x, y: y, width: width, height: float32(44) * scale}}})) {
+        if (<Button session={session} props={{key: u64(50001), id: s32(50001),
+            label: App.AppLocale("achievement_back"), bounds: {x: x, y: y, width: width, height: float32(44) * scale}}}/>) {
             nativeSet(nativeRef(S.achievement_open), false);
         }
         y += float32(56) * scale;
@@ -88,20 +89,37 @@ function Body(session: Session, view: NativeScroll.ScrollResult, scale: float32,
     }
     y += float32(36) * scale;
     if (page.app_count > s32(0)) {
-        const tabs: S.AchievementTabs = {};
-        nativeSet(tabs.tabs, s32(0), {key: u64(53000), label: App.AppLocale("achievement_all_apps")});
+        const tabStorage: [NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab, NativeTabBar.Tab] = [{key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}, {key: u64(0), label: "", disabled: false, closeable: false},
+            {key: u64(0), label: "", disabled: false, closeable: false}];
+        const tabs: S.AchievementTabs = {tabs: tabStorage};
+        nativeSet(tabs.tabs, s32(0), {key: u64(53000), label: App.AppLocale("achievement_all_apps"), disabled: false, closeable: false});
         let selected = s32(0);
         {
             const filter = S.AchievementFilter();
             for (let index = s32(0); index < page.app_count; index += s32(1)) {
-                nativeSet(tabs.tabs, index + s32(1), {key: u64(53001) + u64(index), label: TextUntilNul(nativeSlice(nativeAt(page.apps, index).title))});
+                nativeSet(tabs.tabs, index + s32(1), {key: u64(53001) + u64(index), label: TextUntilNul(nativeSlice(nativeAt(page.apps, index).title)), disabled: false, closeable: false});
                 if (TextUntilNul(nativeSlice(nativeAt(page.apps, index).id)) === filter) { selected = index + s32(1); }
             }
         }
-        const bar = TabBar({session: session, props: {key: u64(53040), bounds: {x: x, y: y, width: width, height: float32(44) * scale},
+        const bar = <TabBar session={session} props={{key: u64(53040), bounds: {x: x, y: y, width: width, height: float32(44) * scale},
             selected_index: selected, min_tab_width: s32(float32(88) * scale), max_tab_width: s32(float32(200) * scale),
-            content_sized: true, focus_selected: true, scroll_offset: S.achievement_tab_scroll, scale: scale},
-            tabs: nativeSlice(tabs.tabs, s32(0), page.app_count + s32(1))});
+            content_sized: true, focus_selected: true, scroll_offset: S.achievement_tab_scroll, scale: scale}}
+            tabs={nativeSlice(tabs.tabs, s32(0), page.app_count + s32(1))}/>;
         nativeSet(nativeRef(S.achievement_tab_scroll), bar.scroll_offset);
         if (bar.selected_index >= s32(0) && bar.selected_index <= page.app_count && bar.selected_index !== selected) {
             if (bar.selected_index === s32(0)) { S.AchievementFilterReset(); }
@@ -115,9 +133,9 @@ function Body(session: Session, view: NativeScroll.ScrollResult, scale: float32,
     const toggleLabel = App.AppLocale("achievement_alerts_label");
     Line(session, u64(50004), toggleLabel,
         {x: x, y: y + float32(8) * scale, width: labelWidth, height: float32(36) * scale}, font);
-    const toggle = Toggle({session: session, props: {key: u64(50005), id: s32(50005),
+    const toggle = <Toggle session={session} props={{key: u64(50005), id: s32(50005),
         bounds: {x: x + width - float32(56) * scale, y: y, width: float32(56) * scale, height: float32(44) * scale},
-        label: toggleLabel, value: page.alerts, disabled: !S.achievement_ready}});
+        label: toggleLabel, value: page.alerts, disabled: !S.achievement_ready}}/>;
     if (toggle.changed) { S.AchievementSetAlerts(toggle.value); }
     y += float32(52) * scale;
     Line(session, u64(50006), help, {x: x, y: y, width: width, height: helpHeight}, font);
@@ -133,9 +151,9 @@ function Body(session: Session, view: NativeScroll.ScrollResult, scale: float32,
     if (page.pages > s32(1)) {
         for (let direction = s32(0); direction < s32(2); direction += s32(1)) {
             const disabled = direction === s32(0) ? page.page === s32(0) : page.page + s32(1) >= page.pages;
-            if (Button({session: session, props: {key: u64(52000) + u64(direction), id: s32(52000) + direction,
+            if (<Button session={session} props={{key: u64(52000) + u64(direction), id: s32(52000) + direction,
                 bounds: {x: x + float32(direction) * (half + float32(12) * scale), y: y, width: half, height: float32(44) * scale},
-                label: App.AppLocale(direction === s32(0) ? "achievement_previous" : "achievement_next"), disabled: disabled}})) {
+                label: App.AppLocale(direction === s32(0) ? "achievement_previous" : "achievement_next"), disabled: disabled}}/>) {
                 nativeSet(nativeRef(S.achievement_requested), page.page + (direction === s32(0) ? s32(-1) : s32(1)));
                 nativeSet(nativeRef(S.achievement_ready), false);
                 nativeSet(nativeRef(S.achievement_scroll), s32(0));
@@ -159,7 +177,8 @@ export function Achievements(showNavigation: boolean): boolean {
     const labelWidth = width - float32(80) * scale;
     const help = App.AppLocale("achievement_alerts_help");
     const helpHeight = S.AchievementWrappedHeight(help, width, font, scale);
-    const metrics: S.AchievementRowMetrics = {};
+    const metricZeros: [float32, float32, float32, float32, float32, float32, float32, float32, float32, float32, float32, float32, float32, float32, float32, float32, float32, float32, float32, float32] = [float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0), float32(0)];
+    const metrics: S.AchievementRowMetrics = {heights: metricZeros, titles: metricZeros, descriptions: metricZeros};
     let height = (showNavigation ? float32(240) : float32(184)) * scale + helpHeight;
     if (page.app_count > s32(0)) { height += float32(60) * scale; }
     for (let index = s32(0); index < page.count; index += s32(1)) {
@@ -172,11 +191,11 @@ export function Achievements(showNavigation: boolean): boolean {
         nativeSet(metrics.heights, index, nativeAt(metrics.titles, index) + nativeAt(metrics.descriptions, index) + float32(92) * scale);
         height += nativeAt(metrics.heights, index);
     }
-    const scroll = Scroll({session: session, props: {key: u64(50000), bounds: area,
-        content_height: s32(height), scroll_offset: S.achievement_scroll, scale: scale},
-        children: (view: NativeScroll.ScrollResult): void => {
+    const scroll = <Scroll session={session} props={{key: u64(50000), bounds: area,
+        content_height: s32(height), scroll_offset: S.achievement_scroll, scale: scale}}
+        children={(view: NativeScroll.ScrollResult): void => {
             Body(session, view, scale, area, width, font, titleFont, labelWidth, showNavigation, page, metrics, help, helpHeight);
-        }});
+        }}/>;
     nativeSet(nativeRef(S.achievement_scroll), scroll.scroll_offset);
     App.AppKeyboard(false);
     return true;

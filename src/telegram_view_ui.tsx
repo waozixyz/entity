@@ -25,8 +25,8 @@ function Body(session: Session, view: NativeScroll.ScrollResult, model: NativeRe
     if (navigation) {
         let back = App.AppLocale("entity.back");
         if (back === "" || back === "entity.back") { back = "Back"; }
-        if (Button({session: session, props: {key: u64(77001), id: s32(77001), label: back,
-            bounds: {x: x, y: y, width: width, height: float32(44) * scale}}})) {
+        if (<Button session={session} props={{key: u64(77001), id: s32(77001), label: back,
+            bounds: {x: x, y: y, width: width, height: float32(44) * scale}}}/>) {
             nativeSet(nativeRef(S.telegram_open), false);
             S.TelegramClearStarsReview();
         }
@@ -36,9 +36,9 @@ function Body(session: Session, view: NativeScroll.ScrollResult, model: NativeRe
     y += float32(52) * scale;
     Line(session, u64(77003), TextUntilNul(nativeSlice(model.status)), {x: x, y: y, width: width, height: model.status_height}, font);
     y += model.status_height;
-    if (Button({session: session, props: {key: u64(77004), id: s32(77004), label: TextUntilNul(nativeSlice(model.primary)),
+    if (<Button session={session} props={{key: u64(77004), id: s32(77004), label: TextUntilNul(nativeSlice(model.primary)),
         bounds: {x: x, y: y, width: width, height: float32(48) * scale}, disabled: model.busy || !model.enabled,
-        loading: model.busy}})) { S.TelegramViewAction("connect"); }
+        loading: model.busy}}/>) { S.TelegramViewAction("connect"); }
     y += float32(64) * scale;
     if (model.authorization_height > float32(0)) {
         Line(session, u64(77005), TextUntilNul(nativeSlice(model.authorization)), {x: x, y: y, width: width, height: model.authorization_height}, font);
@@ -52,9 +52,9 @@ function Body(session: Session, view: NativeScroll.ScrollResult, model: NativeRe
         const label = index === s32(0) ? TextUntilNul(nativeSlice(model.approve))
         : index === s32(1) ? TextUntilNul(nativeSlice(model.cancel)) : TextUntilNul(nativeSlice(model.disconnect));
         if (label === "") { continue; }
-        if (Button({session: session, props: {key: u64(77010) + u64(index), id: s32(77010) + index, label: label,
+        if (<Button session={session} props={{key: u64(77010) + u64(index), id: s32(77010) + index, label: label,
             bounds: {x: x, y: y, width: width, height: float32(48) * scale},
-            disabled: model.busy || (index === s32(0) && model.review_height <= float32(0))}})) {
+            disabled: model.busy || (index === s32(0) && model.review_height <= float32(0))}}/>) {
             S.TelegramViewAction(index === s32(0) ? "approve" : index === s32(1) ? "cancel" : "disconnect");
         }
         y += float32(60) * scale;
@@ -65,9 +65,9 @@ function Body(session: Session, view: NativeScroll.ScrollResult, model: NativeRe
         // A retained activation belongs to the key used by the previous frame.
         // Adopting a changed review moves that key before this button draws.
         const ready = S.telegram_stars_rendered && !model.stars_busy;
-        if (Button({session: session, props: {key: S.telegram_stars_key, id: s32(77014),
+        if (<Button session={session} props={{key: S.telegram_stars_key, id: s32(77014),
             label: TextUntilNul(nativeSlice(model.stars_label)), bounds: {x: x, y: y, width: width, height: float32(48) * scale},
-            disabled: !ready}}) && ready) {
+            disabled: !ready}}/> && ready) {
             nativeSet(nativeRef(S.telegram_stars_pressed), true);
         }
     }
@@ -80,13 +80,13 @@ export function Telegram(navigation: boolean): boolean {
     const model = nativeRef(S.telegram_model);
     const scale = model.scale;
     const starsExtent = model.stars_current ? model.stars_height + float32(60) * scale : float32(0);
-    const scroll = Scroll({session: session, props: {key: u64(77000), bounds: App.AppBounds(),
+    const scroll = <Scroll session={session} props={{key: u64(77000), bounds: App.AppBounds(),
         content_height: s32(model.status_height + model.review_height + model.authorization_height +
             starsExtent + float32(380) * scale),
-        scroll_offset: S.telegram_scroll, scale: scale},
-        children: (view: NativeScroll.ScrollResult): void => {
+        scroll_offset: S.telegram_scroll, scale: scale}}
+        children={(view: NativeScroll.ScrollResult): void => {
             Body(session, view, model, navigation);
-        }});
+        }}/>;
     nativeSet(nativeRef(S.telegram_scroll), scroll.scroll_offset);
     if (scroll.opened && model.stars_current) {
         nativeSet(nativeRef(S.telegram_stars_rendered), true);

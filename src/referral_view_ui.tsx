@@ -157,12 +157,12 @@ export function Referrals(): void {
     const area = App.AppBounds();
     <Box session={session} props={{key: u64(78000), bounds: area,
         fill: ThemeOr("canvas", u32(0x142724ff), u32(0xeef4f2ff))}}/>;
-    const scroll = Scroll({session: session, props: {key: u64(78001), bounds: area,
+    const scroll = <Scroll session={session} props={{key: u64(78001), bounds: area,
         content_height: s32(S.referral_ui_height > float32(0) ? S.referral_ui_height : float32(1200) * scale),
-        scroll_offset: S.referral_ui_scroll},
-        children: (view: NativeScroll.ScrollResult): void => {
+        scroll_offset: S.referral_ui_scroll}}
+        children={(view: NativeScroll.ScrollResult): void => {
             nativeSet(nativeRef(S.referral_ui_scroll), view.scroll_offset);
             Body(session, scale, view, busy);
-        }});
+        }}/>;
     nativeSet(nativeRef(S.referral_ui_scroll), scroll.scroll_offset);
 }

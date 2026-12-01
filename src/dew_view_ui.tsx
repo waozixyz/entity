@@ -19,8 +19,8 @@ function Line(session: Session, key: u64, text: string, x: float32, y: float32,
     return y + height + float32(8) * scale;
 }
 function Action(session: Session, key: u64, label: string, bounds: Rectangle, draw: boolean): boolean {
-    return draw && Button({session: session, props: {key: key, id: s32(key), label: label, bounds: bounds,
-        tone: ButtonTone.ButtonToneAccent, emphasis: ButtonEmphasis.ButtonEmphasisSoft}});
+    return draw && <Button session={session} props={{key: key, id: s32(key), label: label, bounds: bounds,
+        tone: ButtonTone.ButtonToneAccent, emphasis: ButtonEmphasis.ButtonEmphasisSoft}}/>;
 }
 
 // Measurement and rendering run the same layout; measurement submits no nodes.
@@ -32,7 +32,7 @@ export function DewBalance(session: Session, props: Native.DewBalanceProps, draw
     const x = props.bounds.x + float32(14) * scale;
     let y = props.bounds.y + float32(14) * scale;
     const width = props.bounds.width - float32(28) * scale;
-    const result: Native.DewBalanceResult = {};
+    const result: Native.DewBalanceResult = {height: float32(0), action: s32(0)};
     if (width <= float32(0)) { return result; }
     if (draw) {
         const measured = DewBalance(session, props, false);
@@ -59,10 +59,10 @@ export function DewBalance(session: Session, props: Native.DewBalanceProps, draw
             const worthY = textY + valueHeight + float32(2) * scale;
             Line(session, key + u64(3), props.worth, x, worthY, textWidth, small, scale, draw);
         }
-        if (draw && props.top_up !== "" && Button({session: session, props: {key: key + u64(4), id: s32(key + u64(4)),
+        if (draw && props.top_up !== "" && <Button session={session} props={{key: key + u64(4), id: s32(key + u64(4)),
             label: props.top_up, bounds: {x: x + width - buttonWidth, y: y + (rowHeight - float32(44) * scale) * float32(0.5),
                 width: buttonWidth, height: float32(44) * scale}, disabled: props.busy, tone: ButtonTone.ButtonToneAccent,
-            emphasis: ButtonEmphasis.ButtonEmphasisSoft}})) { result.action = Native.DewBalanceTopUp; }
+            emphasis: ButtonEmphasis.ButtonEmphasisSoft}}/>) { result.action = Native.DewBalanceTopUp; }
         y += rowHeight + float32(8) * scale;
         y = Line(session, key + u64(5), props.plan, x, y, width, font, scale, draw);
         if (props.has_usage) {
