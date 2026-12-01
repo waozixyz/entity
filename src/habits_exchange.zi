@@ -237,6 +237,12 @@ HabitsExchangeCurrent :: (exchange: *HabitsExchange) -> bool {
         client.server_url == TextUntilNul(exchange.server[:])
 }
 
+HabitsExchangeIdentity :: (owner: []u8, server: []u8) -> bool {
+    client: Client
+    return AccountStoreClient(null, *client) && NativeAccountId(client.identity.account_id) &&
+        CopyCString(client.identity.account_id, owner) && CopyCString(client.server_url, server)
+}
+
 HabitsExchangeBegin :: (exchange: *HabitsExchange, owner: string, since: s64, cursor: string,
     uploads: []HabitsExchangeRecord) -> bool {
     client: Client

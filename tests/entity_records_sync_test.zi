@@ -219,6 +219,10 @@ HabitsCheck :: (write: bool) -> s32 {
     exchange: HabitsExchange
     defer { HabitsExchangeStop(*exchange) }
     owner := TextUntilNul(account_recovery.keys.public_id[:])
+    current: [65]u8
+    node: [256]u8
+    if !HabitsExchangeIdentity(current[:], node[:]) || TextUntilNul(current[:]) != owner ||
+        TextUntilNul(node[:]) == "" { return 54 }
     habit := HabitsExchangeRecord.{.collection = "private.inbe.v1.habits", .id = "habit:123",
         .updated_at = 1795434831431, .document = "{\"id\":\"habit:123\",\"name\":\"Read\"}"}
     tombstone := HabitsExchangeRecord.{.collection = "private.inbe.v1.habit-entries", .id = "old-entry",
