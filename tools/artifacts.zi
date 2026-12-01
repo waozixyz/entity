@@ -248,7 +248,7 @@ Profile :: () -> bool {
     assets := Out("profile-assets")
     if !Step("python3", JoinPath(root, "scripts/stage-assets.py"), "--group", "profile", "--output", assets) { return false }
     args: Vec(string)
-    initial: [5]string = .["env", Flag("ZIRAN_PACKAGE_MAP=", module_map), JoinPath(PkgGetenv("ZIRAN_TOOLCHAIN_ROOT"), "build/bin/zi2zx"), "--root", root]
+    initial: [6]string = .[compiler, "bundle", "--package-map", module_map, "--root", root]
     for initial { VecPush(args, it) }
     // The SDK packages native artifacts for Linux and Android hosts; web and
     // Windows profiles link their declared descriptors through link.txt.

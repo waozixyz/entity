@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Use Ziran 0.10.5 and check Entity profile TSX in the locked native artifact graph.
 - Pin Ziran 0.10.2, Kryon and the shared Mesh and Oqs dependencies.
 - Migrate the TSX sources to Ziran 0.10.2's complete native record rules.
 
