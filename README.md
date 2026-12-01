@@ -91,7 +91,10 @@ Apps unlock picture sets. Opening an installed app unlocks its collection locall
 signed-in account. The picker has expandable Werkzeug, Abstract, Classic and
 unlocked app-collection groups in one scroll area, with the Werkzeug collection
 first. Locked collections are hidden completely, so bundled artwork alone never
-grants access. `src/picture_sets.zi` is the whole
+grants access, and a saved picture from a set that is no longer unlocked on the
+device keeps rendering. The Habits collection ships eight icons generated from
+the masters in `design/habits-pfp/`; only their derived 128x128 RGBA copies in
+`assets/entity/` are bundled. `src/picture_sets.zi` is the whole
 declaration:
 
 | Function | Meaning |

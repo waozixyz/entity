@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Hide picture sets whose owning app has not been used on the device and drop the picker's Locked display.
+- Add the Habits picture set: eight icons unlocked by the Habits app's first use.
 - Advance the appearance timestamp when choosing a portrait in the shared picker.
 - Expose the account's six encrypted Habits collections through its Mesh session.
 
