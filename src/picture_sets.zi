@@ -41,21 +41,6 @@ PfpSetTitle :: (set: s32) -> string {
     return ifx set >= 0 && set < PFP_SET_COUNT then titles[set] else ""
 }
 
-PfpLockedLabel :: (locale: string) -> string {
-    if locale == "cs" { return "Zamčeno" }
-    if locale == "de" { return "Gesperrt" }
-    if locale == "es" { return "Bloqueado" }
-    if locale == "fr" { return "Verrouillé" }
-    if locale == "id" { return "Terkunci" }
-    if locale == "it" { return "Bloccato" }
-    if locale == "ja" { return "ロック中" }
-    if locale == "ko" { return "잠김" }
-    if locale == "pt" { return "Bloqueado" }
-    if locale == "ru" { return "Заблокировано" }
-    if locale == "zh" { return "未解锁" }
-    return "Locked"
-}
-
 PfpSetForApp :: (app: string) -> s32 {
     for set: cast(s32)0..PFP_SET_COUNT - 1 {
         if PfpSetApp(set) == app { return set }

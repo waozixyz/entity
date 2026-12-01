@@ -154,9 +154,8 @@ function DrawPictureGroup(session: Session, scale: float32, content: Rectangle, 
     const gap = (content.width - float32(columns) * size) / float32(columns - s32(1));
     const title = group === s32(0) ? S.Label("entity.picture_classic", "Classic")
         : group === s32(1) ? S.Label("entity.picture_abstract", "Abstract") : Sets.PfpSetTitle(group - s32(2));
-    const owned = S.PictureGroupUnlocked(group);
     if (Button({session: session, props: {key: u64(s32(76100) + group), id: s32(76100) + group,
-        label: title, detail: owned ? "" : S.Label("entity.locked", "Locked"),
+        label: title,
         icon_shape: S.PictureGroupExpanded(group) ? "S2rr:M6 9L12 15L18 9" : "S2rr:M9 6L15 12L9 18",
         content_alignment: ContentAlignment.ContentAlignmentStart, emphasis: ButtonEmphasis.ButtonEmphasisGhost,
         bounds: {x: content.x, y: y, width: content.width, height: float32(56) * scale}}})) { S.TogglePictureGroup(group); }
@@ -174,9 +173,9 @@ function DrawPictureGroup(session: Session, scale: float32, content: Rectangle, 
             : kind === s32(1) ? S.AbstractPicture(choice, bounds) : S.SetPicture(choice, bounds);
         const id = kind === s32(3) ? s32(76800) + choice : s32(76400) + group * s32(100) + index;
         const selected = Button({session: session, props: {key: u64(id), id: id, label: title, icon_only: true,
-            image: image, selected: S.PictureSelected(kind, choice), disabled: !owned, bounds: bounds}});
+            image: image, selected: S.PictureSelected(kind, choice), bounds: bounds}});
         S.ReleaseProfilePicturePath(image.asset_path);
-        if (selected && owned) {
+        if (selected) {
             if (kind === s32(3)) { S.SelectSetPicture(choice); }
             else { S.SelectPicture(kind, choice); }
         }

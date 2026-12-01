@@ -38,7 +38,7 @@ failures: s32;
 
 Allows :: (context: *void, name: string) -> bool {
     return name == "entity.telegram" || name == "AppServiceHost" || name == "AppLocaleHost" ||
-    name == "ReadStoreHost" || name == "WriteStoreHost" || name == "ClipboardCopyHost"
+    name == "ReadStoreHost" || name == "WriteStoreHost" || name == "ClipboardCopyHost" || name == "AppNowHost"
 }
 
 HostText :: (value: string) -> HostValue {
@@ -49,6 +49,10 @@ HostText :: (value: string) -> HostValue {
 Services :: (context: *void, module: *u8, function: *u8,
     args: *HostValue, count: s32, result: *HostValue) -> s32 {
     name := TextFromCString(function)
+    if name == "AppNowHost" && count == 0 {
+        result.* = HostValue.{.kind = cast(s32)HostValueKind.HostReal, .type_name = HostTextData("float64"), .real = 1000.0}
+        return 1
+    }
     if name == "AppServiceHost" && count == 2 {
         telegram := false
         wants_page := false

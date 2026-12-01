@@ -56,7 +56,7 @@ saved_picture: EntityState;
 
 Allows :: (context: *void, name: string) -> bool {
     return (friends_enabled && name == "entity.friends") || (dew_enabled && name == "entity.dew") || name == "ReadStoreHost" || name == "WriteStoreHost" ||
-    name == "AppServiceHost" || name == "AppLocaleHost" || name == "ClipboardCopyHost" || name == "entity.management" ||
+    name == "AppNowHost" || name == "AppServiceHost" || name == "AppLocaleHost" || name == "ClipboardCopyHost" || name == "entity.management" ||
     name == "entity.picture-sets" || name == "entity.asset";
 }
 Answer :: (text: string) -> HostValue {
@@ -66,6 +66,10 @@ Answer :: (text: string) -> HostValue {
 Services :: (context: *void, module: *u8, function: *u8,
     arguments: *HostValue, count: s32, result: *HostValue) -> s32 {
     name := TextFromCString(function)
+    if name == "AppNowHost" && count == 0 {
+        result.* = HostValue.{.kind = cast(s32)HostValueKind.HostReal, .type_name = HostTextData("float64"), .real = 1000.0}
+        return 1
+    }
     if name == "AppServiceHost" && count == 2 {
         if AppArgumentText(arguments[0]) == "entity.picture-sets" {
             set := PfpSetForApp(AppArgumentText(arguments[1]))
@@ -131,6 +135,12 @@ Find :: (label: string) -> s32 {
 FindKey :: (key: u64) -> s32 {
     for index: cast(s32)0..TreeCount(app.session) - 1 {
         if TreeNodeAt(app.session, index).key == key { return index }
+    }
+    return -1
+}
+FindDetail :: (detail: string) -> s32 {
+    for index: cast(s32)0..TreeCount(app.session) - 1 {
+        if TreeNodeAt(app.session, index).semantic_detail == detail { return index }
     }
     return -1
 }
@@ -236,6 +246,15 @@ main :: () -> s32 {
     }
     Command("back")
     Expect(FindKey(76000) < 0, "Back dismisses the picture modal")
+    picture_sets_enabled[jungle] = false
+    Frame()
+    Expect(FindDetail("assets/entity/jungle-tiger.png") >= 0, "a saved picture keeps rendering while its set is locked")
+    Expect(picture_writes == writes + 1 && saved_picture.picture_kind == 3 && saved_picture.set_picture == 8,
+        "a locked set never rewrites the saved choice")
+    ClickKey(9)
+    Expect(FindKey(jungle_group) < 0, "the locked collection hides again")
+    Command("back")
+    Expect(FindKey(76000) < 0, "Back dismisses the picture modal again")
     Expect(Find("0123…cdef") >= 0 && Find(identity) < 0, "Profile keeps the public ID compact even on a wide screen")
     ClickKey(705)
     Expect(Find(identity) >= 0 && FindKey(19500) >= 0, "ID opens its full modal")

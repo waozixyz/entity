@@ -352,10 +352,6 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
                 localized := entity_host_content.locale(key)
                 if localized != "" && localized != key { reply = EntityHostText(localized); break }
             }
-            if key == "entity.locked" {
-                reply = EntityHostText(PfpLockedLabel(TextUntilNul(entity_referral_locale[:])))
-                break
-            }
             value := ReferralLabel(TextUntilNul(entity_referral_locale[:]), key)
             reply = EntityHostText(ifx value == "" then key else value)
             break
