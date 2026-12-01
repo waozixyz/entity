@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align Entity with Kryon b0636e491's deterministic AVIF pin.
+
 - Return the signed-in profile picture and expose declared avatar assets to
   canvas apps through Entity's shared native provider.
 
