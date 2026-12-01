@@ -92,9 +92,8 @@ signed-in account. The picker has expandable Werkzeug, Abstract, Classic and
 unlocked app-collection groups in one scroll area, with the Werkzeug collection
 first. Locked collections are hidden completely, so bundled artwork alone never
 grants access, and a saved picture from a set that is no longer unlocked on the
-device keeps rendering. The Habits collection ships eight icons generated from
-the masters in `design/habits-pfp/`; only their derived 128x128 RGBA copies in
-`assets/entity/` are bundled. `src/picture_sets.zi` is the whole
+device keeps rendering. The Habits collection ships eight icons as 128x128 RGBA
+images in `assets/entity/`. `src/picture_sets.zi` is the whole
 declaration:
 
 | Function | Meaning |
@@ -133,11 +132,7 @@ selectors, so set pictures travel in the appearance record and the account's
 `entity.profile` answers `picture` for game HUDs: the account's icon in current
 numbers, or the bundle-relative image path when the choice is a set picture.
 
-## Visual reference and checks
-
-The generated [design reference](design/entity-reference.png) informed the native
-widget implementation; it is not a screenshot of the running app. The generation
-mode and prompt are recorded in [design/prompt.txt](design/prompt.txt).
+## Visual checks
 
 `scripts/ui_test.py PLAYER BUNDLE [--narrow]` exercises editing, the picture
 picker, node validation, adding, selecting, removing, and persistence after a
