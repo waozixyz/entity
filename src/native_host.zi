@@ -157,10 +157,9 @@ EntityHostReadProfile :: () -> EntityState {
 }
 
 EntityHostSaveProfile :: (state: EntityState) -> bool {
-    changed := state.picture_kind != account_profile.picture_kind || state.picture != account_profile.picture || state.abstract_picture != account_profile.abstract_picture || state.set_picture != account_profile.set_picture
-    if changed {
-        state.appearance_changed = RecordsNow()
-        if state.appearance_changed <= account_profile.appearance_changed { state.appearance_changed = account_profile.appearance_changed + 1 }
+    changed := ProfileAppearanceDiffers(account_profile, state)
+    if !changed || state.appearance_changed <= account_profile.appearance_changed {
+        unused ProfileAppearanceStamp(account_profile, *state, RecordsNow())
     }
     if !AccountStoreSaveProfile(state) { return false }
     if changed {
@@ -270,7 +269,7 @@ EntityHostPictureSetOwned :: (app: string) -> bool {
 }
 EntityHostAllows :: (context: *void, name: string) -> bool {
     if name == "entity.activity" { return entity_host_content.activity != null }
-    return name == "ReadStoreHost" || name == "WriteStoreHost" || name == "ClipboardCopyHost" ||
+    return name == "ReadStoreHost" || name == "WriteStoreHost" || name == "ClipboardCopyHost" || name == "AppNowHost" ||
     name == REFERRAL_SERVICE || name == "AppLocaleHost" || name == "entity.management" || name == "entity.assets" || name == "entity.asset" || name == "entity.dew" || name == "entity.friends" || name == LEADERBOARD_SERVICE ||
     name == "entity.profile" || name == "entity.picture-sets" || name == PUBLICATIONS_SERVICE
 }
@@ -279,6 +278,11 @@ EntityHostServices :: (context: *void, module: *u8, function: *u8, arguments: *H
     reply: HostValue
     while true {
         name := TextFromCString(function)
+        if name == "AppNowHost" && count == 0 {
+            reply = HostValue.{.kind = cast(s32)HostValueKind.HostReal, .type_name = HostTextData("float64"),
+                .real = cast(float64)RecordsNow() / 1000.0}
+            break
+        }
         if name == "AppServiceHost" && count == 2 {
             service := AppArgumentText(arguments[0])
             if service == "entity.activity" && entity_host_content.activity != null && AppArgumentText(arguments[1]) == "" {

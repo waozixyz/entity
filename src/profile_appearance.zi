@@ -10,13 +10,25 @@ PROFILE_APPEARANCE_ID :: "00000000000000000000000000000001"
 PROFILE_APPEARANCE_SCHEMA :: "entity.profile-appearance.v1"
 PROFILE_APPEARANCE_GET :: "{\"operation\":\"get\",\"kind\":\"profile\",\"id\":\"00000000000000000000000000000001\"}"
 
+ProfileAppearanceDiffers :: (previous: EntityState, next: EntityState) -> bool {
+    return previous.picture_kind != next.picture_kind || previous.picture != next.picture ||
+        previous.abstract_picture != next.abstract_picture || previous.set_picture != next.set_picture
+}
+
+ProfileAppearanceStamp :: (previous: EntityState, next: *EntityState, now: s64) -> bool {
+    if !ProfileAppearanceDiffers(previous, next.*) {
+        next.appearance_changed = previous.appearance_changed
+        return false
+    }
+    next.appearance_changed = ifx now > previous.appearance_changed then now else previous.appearance_changed + 1
+    return true
+}
+
 ProfileAppearanceRefresh :: (state: *EntityState, incoming: EntityState) -> bool {
     if TextUntilNul(state.owner_id[:]) != TextUntilNul(incoming.owner_id[:]) ||
     incoming.appearance_changed < state.appearance_changed { return false }
     if incoming.appearance_changed == state.appearance_changed && state.appearance_changed > 0 { return false }
-    changed := state.picture_kind != incoming.picture_kind || state.picture != incoming.picture ||
-    state.abstract_picture != incoming.abstract_picture || state.set_picture != incoming.set_picture ||
-    state.appearance_changed != incoming.appearance_changed
+    changed := ProfileAppearanceDiffers(state.*, incoming) || state.appearance_changed != incoming.appearance_changed
     if !changed { return false }
     state.picture_kind = incoming.picture_kind
     state.picture = incoming.picture

@@ -63,6 +63,16 @@ main :: () -> s32 {
     incoming.appearance_changed = 500
     incoming.owner_id[0] = #char "b"
     if ProfileAppearanceRefresh(*next, incoming) || next.picture != 12 { return 26 }
+    previous := next
+    previous.picture = 27
+    previous.appearance_changed = 1795434831431
+    sun := EntityWithSetPicture(previous, 34)
+    if !ProfileAppearanceStamp(previous, *sun, previous.appearance_changed) || sun.appearance_changed != 1795434831432 { return 28 }
+    classic := previous
+    if !ProfileAppearanceStamp(sun, *classic, 1795434831500) || classic.appearance_changed != 1795434831500 { return 29 }
+    unchanged := classic
+    unchanged.appearance_changed = previous.appearance_changed
+    if ProfileAppearanceStamp(classic, *unchanged, 1795434831550) || unchanged.appearance_changed != classic.appearance_changed { return 30 }
     token: [65]u8
     if !TelegramLinkStart("inlumi_bot", "{\"url\":\"https://t.me/inlumi_bot?start=0123456789abcdef0123456789abcdef\"}", token[:]) { return 4 }
     if TelegramLinkStart("other_bot", "{\"url\":\"https://t.me/inlumi_bot?start=0123456789abcdef0123456789abcdef\"}", token[:]) { return 5 }

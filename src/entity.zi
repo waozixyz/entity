@@ -120,6 +120,7 @@ PollManagement :: () {
             state.picture_kind = refreshed.picture_kind
             state.set_picture = refreshed.set_picture
             state.abstract_picture = refreshed.abstract_picture
+            state.appearance_changed = refreshed.appearance_changed
         }
     }
     if owner_changed && loaded {
@@ -965,6 +966,7 @@ SelectPicture :: (kind: s32, picture: s32) {
     state.picture_kind = kind
     if kind == 0 { state.picture = picture }
     if kind == 1 { state.abstract_picture = picture }
+    unused ProfileAppearanceStamp(previous, *state, cast(s64)(AppNow() * 1000.0))
     if Save() { choosing_picture = false }
     else { state = previous }
 }
@@ -1025,6 +1027,7 @@ SelectSetPicture :: (picture: s32) {
     if set < 0 || !PictureSetUnlocked(set) { return }
     previous := state
     state = EntityWithSetPicture(state, picture)
+    unused ProfileAppearanceStamp(previous, *state, cast(s64)(AppNow() * 1000.0))
     if Save() { choosing_picture = false }
     else { state = previous }
 }
