@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align Kryon with TypeScript profile-host support for application consumers.
+
 - Align the checked toolchain with Kryon’s clipboard lifetime fix.
 
 - Use the corrected Kryon Android exports in the locked profile build.
