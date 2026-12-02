@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align the checked toolchain with Kryon’s clipboard lifetime fix.
+
 - Use the corrected Kryon Android exports in the locked profile build.
 
 - Use Ziran 0.10.5 and check Entity profile TSX in the locked native artifact graph.
