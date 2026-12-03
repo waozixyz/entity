@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Share Kryon's hosted browser Escape navigation fix with application consumers.
 - Align Kryon with TypeScript profile-host support for application consumers.
 
 - Align the checked toolchain with Kryon’s clipboard lifetime fix.
