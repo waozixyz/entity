@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align Kryon with the public AVIF static bridge export.
+
 - Share Kryon's hosted browser Escape navigation fix with application consumers.
 - Align Kryon with TypeScript profile-host support for application consumers.
 
