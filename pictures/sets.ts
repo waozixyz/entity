@@ -1,3 +1,5 @@
+export const abstractCount=8;
+
 export interface PictureSet {name:string;app:string;title:string;first:number;count:number;desktopId:string;unlockId:string}
 
 // Persisted offsets and unlock identities match Entity; append new sets and images.
@@ -10,70 +12,52 @@ export const pictureSets:PictureSet[] = [
   {"name":"habits","app":"habits","title":"Habits","first":40,"count":8,"desktopId":"xyz.waozi.habits.desktop","unlockId":"00000000000000000000000000000007"},
 ];
 export const setImages:string[] = [
-  "assets/entity/shovey-0.png",
-  "assets/entity/shovey-1.png",
-  "assets/entity/shovey-2.png",
-  "assets/entity/shovey-3.png",
-  "assets/entity/shovey-4.png",
-  "assets/entity/shovey-5.png",
-  "assets/entity/shovey-6.png",
-  "assets/entity/shovey-7.png",
-  "assets/entity/jungle-tiger.png",
-  "assets/entity/jungle-toucan.png",
-  "assets/entity/wurm.png",
-  "assets/entity/flowers.webp",
-  "assets/entity/werk-0.png",
-  "assets/entity/werk-1.png",
-  "assets/entity/werk-2.png",
-  "assets/entity/werk-3.png",
-  "assets/entity/werk-4.png",
-  "assets/entity/werk-5.png",
-  "assets/entity/werk-6.png",
-  "assets/entity/werk-7.png",
-  "assets/entity/werk-8.png",
-  "assets/entity/werk-9.png",
-  "assets/entity/werk-10.png",
-  "assets/entity/werk-11.png",
-  "assets/entity/werk-12.png",
-  "assets/entity/werk-13.png",
-  "assets/entity/werk-14.png",
-  "assets/entity/werk-15.png",
-  "assets/entity/werk-16.png",
-  "assets/entity/werk-17.png",
-  "assets/entity/werk-18.png",
-  "assets/entity/werk-19.png",
-  "assets/entity/werk-20.png",
-  "assets/entity/werk-21.png",
-  "assets/entity/werk-22.png",
-  "assets/entity/werk-23.png",
-  "assets/entity/werk-24.png",
-  "assets/entity/werk-25.png",
-  "assets/entity/werk-26.png",
-  "assets/entity/werk-27.png",
-  "assets/entity/habits-0.png",
-  "assets/entity/habits-1.png",
-  "assets/entity/habits-2.png",
-  "assets/entity/habits-3.png",
-  "assets/entity/habits-4.png",
-  "assets/entity/habits-5.png",
-  "assets/entity/habits-6.png",
-  "assets/entity/habits-7.png",
+  "shovey/0",
+  "shovey/1",
+  "shovey/2",
+  "shovey/3",
+  "shovey/4",
+  "shovey/5",
+  "shovey/6",
+  "shovey/7",
+  "jungle/tiger",
+  "jungle/toucan",
+  "wurm",
+  "breeze/flowers",
+  "werk/0",
+  "werk/1",
+  "werk/2",
+  "werk/3",
+  "werk/4",
+  "werk/5",
+  "werk/6",
+  "werk/7",
+  "werk/8",
+  "werk/9",
+  "werk/10",
+  "werk/11",
+  "werk/12",
+  "werk/13",
+  "werk/14",
+  "werk/15",
+  "werk/16",
+  "werk/17",
+  "werk/18",
+  "werk/19",
+  "werk/20",
+  "werk/21",
+  "werk/22",
+  "werk/23",
+  "werk/24",
+  "werk/25",
+  "werk/26",
+  "werk/27",
+  "habits/0",
+  "habits/1",
+  "habits/2",
+  "habits/3",
+  "habits/4",
+  "habits/5",
+  "habits/6",
+  "habits/7"
 ];
-
-export function setForApp(app:string):number {
-  for (let i=0;i<pictureSets.length;i++) if (pictureSets[i].app===app) return i;
-  return -1;
-}
-export function setImage(set:number,index:number):string | undefined {
-  if (Math.floor(set)!==set || set<0 || set>=pictureSets.length) return undefined;
-  const choice=pictureSets[set];
-  if (Math.floor(index)!==index || index<0 || index>=choice.count) return undefined;
-  return setImages[choice.first+index];
-}
-export function findSetImage(path:string):{set:number;index:number} | undefined {
-  for (let set=0;set<pictureSets.length;set++) {
-    const choice=pictureSets[set];
-    for (let i=0;i<choice.count;i++) if (setImages[choice.first+i]===path) return {set,index:i};
-  }
-  return undefined;
-}

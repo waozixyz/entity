@@ -1,57 +1,37 @@
 import type {Resource} from "ziran";
 import atlas from "./assets/pfp.webp";
-import jade from "./assets/abstract-jade.webp";
-import amber from "./assets/abstract-amber.webp";
-import violet from "./assets/abstract-violet.webp";
-import image0 from "./assets/shovey-0.png";
-import image1 from "./assets/shovey-1.png";
-import image2 from "./assets/shovey-2.png";
-import image3 from "./assets/shovey-3.png";
-import image4 from "./assets/shovey-4.png";
-import image5 from "./assets/shovey-5.png";
-import image6 from "./assets/shovey-6.png";
-import image7 from "./assets/shovey-7.png";
-import image8 from "./assets/jungle-tiger.png";
-import image9 from "./assets/jungle-toucan.png";
-import image10 from "./assets/wurm.png";
-import image11 from "./assets/flowers.webp";
-import image12 from "./assets/werk-0.png";
-import image13 from "./assets/werk-1.png";
-import image14 from "./assets/werk-2.png";
-import image15 from "./assets/werk-3.png";
-import image16 from "./assets/werk-4.png";
-import image17 from "./assets/werk-5.png";
-import image18 from "./assets/werk-6.png";
-import image19 from "./assets/werk-7.png";
-import image20 from "./assets/werk-8.png";
-import image21 from "./assets/werk-9.png";
-import image22 from "./assets/werk-10.png";
-import image23 from "./assets/werk-11.png";
-import image24 from "./assets/werk-12.png";
-import image25 from "./assets/werk-13.png";
-import image26 from "./assets/werk-14.png";
-import image27 from "./assets/werk-15.png";
-import image28 from "./assets/werk-16.png";
-import image29 from "./assets/werk-17.png";
-import image30 from "./assets/werk-18.png";
-import image31 from "./assets/werk-19.png";
-import image32 from "./assets/werk-20.png";
-import image33 from "./assets/werk-21.png";
-import image34 from "./assets/werk-22.png";
-import image35 from "./assets/werk-23.png";
-import image36 from "./assets/werk-24.png";
-import image37 from "./assets/werk-25.png";
-import image38 from "./assets/werk-26.png";
-import image39 from "./assets/werk-27.png";
-import image40 from "./assets/habits-0.png";
-import image41 from "./assets/habits-1.png";
-import image42 from "./assets/habits-2.png";
-import image43 from "./assets/habits-3.png";
-import image44 from "./assets/habits-4.png";
-import image45 from "./assets/habits-5.png";
-import image46 from "./assets/habits-6.png";
-import image47 from "./assets/habits-7.png";
+import abstractImage from "./assets/abstract.png";
+import shoveyImage from "./assets/shovey.png";
+import jungleImage from "./assets/jungle.png";
+import wurmImage from "./assets/wurm.png";
+import breezeImage from "./assets/breeze.png";
+import werkImage from "./assets/werk.png";
+import habitsImage from "./assets/habits.png";
+import {pictureSets} from "./sets";
 
 export const classicAtlas=atlas;
-export const abstracts:Resource[]=[jade,amber,violet];
-export const collectionImages:Resource[]=[image0,image1,image2,image3,image4,image5,image6,image7,image8,image9,image10,image11,image12,image13,image14,image15,image16,image17,image18,image19,image20,image21,image22,image23,image24,image25,image26,image27,image28,image29,image30,image31,image32,image33,image34,image35,image36,image37,image38,image39,image40,image41,image42,image43,image44,image45,image46,image47];
+export interface SheetPicture {image:Resource;x:number;y:number;width:number;height:number}
+export const pictureCell=128;
+
+export function abstractPicture(index:number):SheetPicture {
+  return {image:abstractImage,x:pictureCell*index,y:0,width:pictureCell,height:pictureCell};
+}
+interface SetSheet {name:string;image:Resource}
+const setSheets:SetSheet[]=[
+  {name:"werk",image:werkImage},{name:"shovey",image:shoveyImage},{name:"jungle",image:jungleImage},
+  {name:"wurm",image:wurmImage},{name:"breeze",image:breezeImage},{name:"habits",image:habitsImage}];
+
+export function setSheetPicture(globalIndex:number):SheetPicture | undefined {
+  if (Math.floor(globalIndex)!==globalIndex || globalIndex<0) return undefined;
+  for (let s=0;s<pictureSets.length;s++) {
+    const set=pictureSets[s];
+    if (globalIndex<set.first || globalIndex>=set.first+set.count) continue;
+    for (let i=0;i<setSheets.length;i++) if (setSheets[i].name===set.name) {
+      const index=globalIndex-set.first, columns=Math.min(set.count,8);
+      return {image:setSheets[i].image,x:(index%columns)*pictureCell,
+        y:Math.floor(index/columns)*pictureCell,width:pictureCell,height:pictureCell};
+    }
+    return undefined;
+  }
+  return undefined;
+}

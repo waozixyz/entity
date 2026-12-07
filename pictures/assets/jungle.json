@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "sheet": "jungle",
+  "image": "jungle.png",
+  "icon_count": 2,
+  "cell_size": 128,
+  "content_size": 128,
+  "columns": 2,
+  "rows": 1,
+  "width": 256,
+  "height": 128,
+  "icons": [
+    {
+      "index": 0,
+      "name": "jungle/tiger",
+      "x": 0,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 1,
+      "name": "jungle/toucan",
+      "x": 128,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    }
+  ]
+}

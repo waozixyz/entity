@@ -1,5 +1,5 @@
 import {encodeUtf8} from "../../../modules/text/utf8";
-import {setImages} from "./sets";
+import {setImages,abstractCount} from "./sets";
 
 export interface PictureChoice {
   picture_kind:number;
@@ -19,7 +19,7 @@ function integer(value:number,min:number,max:number):boolean {
 }
 export function validPicture(choice:PictureChoice):boolean {
   return (choice.picture_kind===0 || choice.picture_kind===1 || choice.picture_kind===3) &&
-    integer(choice.picture,0,27) && integer(choice.abstract_picture,0,2) &&
+    integer(choice.picture,0,27) && integer(choice.abstract_picture,0,abstractCount-1) &&
     integer(choice.set_picture,0,setImages.length-1);
 }
 export function classicFromPublicIcon(icon:number):number {
@@ -30,7 +30,7 @@ export function classicFromPublicIcon(icon:number):number {
   return icon>=0 && icon<legacy.length ? legacy[icon] : -1;
 }
 export function abstractFromPublicIcon(icon:number):number {
-  return integer(icon,127,129) ? icon-127 : -1;
+  return integer(icon,127,127+abstractCount-1) ? icon-127 : -1;
 }
 export function publicIcon(choice:PictureChoice):number {
   if (!validPicture(choice) || choice.picture_kind===3) return 0;
@@ -38,7 +38,7 @@ export function publicIcon(choice:PictureChoice):number {
   return choice.picture<25 ? 41+choice.picture : 124+choice.picture-25;
 }
 export function publicIconChosen(icon:number):boolean {
-  return integer(icon,41,65) || integer(icon,124,129);
+  return integer(icon,41,65) || integer(icon,124,127+abstractCount-1);
 }
 export function withPublicIcon(choice:PictureChoice,icon:number):PictureChoice {
   const abstract=abstractFromPublicIcon(icon),classic=classicFromPublicIcon(icon);
@@ -67,7 +67,7 @@ export function friendIcon(icon:number,id:string):number {
   if (current!==0) return current;
   const bytes=encodeUtf8(id);
   let abstract=0;
-  for (let i=0;i<bytes.length;i++) abstract=(abstract+bytes[i])%3;
+  for (let i=0;i<bytes.length;i++) abstract=(abstract+bytes[i])%abstractCount;
   return 127+abstract;
 }
 export function initialPicture(owner:string,allowed:number):number {

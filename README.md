@@ -40,10 +40,12 @@ image indices, desktop identities and account unlock record IDs. Rendering a
 saved choice does not require the collection to remain unlocked.
 
 `pictures/image.tsx` exports `ProfilePicture`, including the original detailed
-flower image, 28 Classic choices, three abstract pictures, and 48 collection
-pictures. The original PNG/WebP bytes are embedded only by UI imports. Rounded
-portraits use the optional image host; they do not require Cairo. The Classic
-sheet and its crop manifest belong here, separately from UI icons.
+flower image, 28 Classic choices, eight abstract pictures, and 48 collection
+pictures. Every collection and the abstract selection are bundled as a single
+cell-128 PNG sprite sheet with a crop manifest (`<sheet>.json`) in the same
+format as the Classic atlas. Rounded portraits use the optional image host;
+they do not require Cairo. The Classic sheet and its crop manifest belong
+here, separately from UI icons.
 
 `pictures/picker.tsx` exports a controlled `PicturePicker`. Callers provide its
 current choice, change action, translated Classic/Abstract labels, column count

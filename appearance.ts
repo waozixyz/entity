@@ -3,7 +3,7 @@ import {byteLength} from "../../modules/text/utf8";
 import {objectMembers,memberText} from "../../modules/json/members";
 import {defaultPicture,validPicture} from "./pictures/choice";
 import type {PictureChoice} from "./pictures/choice";
-import {setImages} from "./pictures/sets";
+import {setImages,abstractCount} from "./pictures/sets";
 
 export interface Appearance extends PictureChoice {appearance_changed:number}
 export const appearanceKind="profile";
@@ -48,7 +48,7 @@ export function readAppearance(document:string,current:Appearance,pictures=26843
   const field=(name:string):unknown=>{const raw=memberText(members,name);return raw===undefined ? undefined : parseJson(raw).value;};
   const v={version:field("version"),picture_kind:field("picture_kind"),picture:field("picture"),
     abstract_picture:field("abstract_picture"),set_picture:field("set_picture"),appearance_changed:field("appearance_changed")};
-  if (v.version!==1 || !integer(v.picture_kind,0,3) || !integer(v.picture,0,27) || !integer(v.abstract_picture,0,2)) return undefined;
+  if (v.version!==1 || !integer(v.picture_kind,0,3) || !integer(v.picture,0,27) || !integer(v.abstract_picture,0,abstractCount-1)) return undefined;
   if (v.picture_kind===3 && v.set_picture===undefined) return undefined;
   const set=v.set_picture===undefined ? 0 : v.set_picture;
   const changed=v.appearance_changed===undefined ? 0 : v.appearance_changed;

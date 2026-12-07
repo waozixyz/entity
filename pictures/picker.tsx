@@ -1,6 +1,6 @@
 import {signal} from "ziran/ui";
 import {gridRows} from "../../../modules/ui/grid";
-import {pictureSets} from "./sets";
+import {pictureSets,abstractCount} from "./sets";
 import {withPublicIcon,withSetPicture} from "./choice";
 import type {PictureChoice} from "./choice";
 import {ProfilePicture} from "./image";
@@ -13,7 +13,7 @@ interface PickerProps {
   unlocked:(app:string)=>boolean;
 }
 function slots(group:number,allowed:number):number[] {
-  const count=group===-1 ? 3 : group===-2 ? 28 : pictureSets[group].count;
+  const count=group===-1 ? abstractCount : group===-2 ? 28 : pictureSets[group].count;
   const result:number[]=[];
   for (let i=0;i<count;i++) if (group!==-2 || (allowed & (1<<i))!==0) result.push(i);
   return result;
