@@ -3,16 +3,16 @@ import {t} from "../locale";
 import {ProfilePicture} from "../pictures/image";
 import {PicturePicker} from "../pictures/picker";
 import {profile,profileStatus,draftName,draftIntention,choosePicture,saveIdentity} from "../profile/state";
-import "../../../modules/material/theme.css";
+import "../../../modules/mui";
 import "../profile/profile.css";
 
 // Entity owns the screen. A host supplies navigation, language and verified
 // unlocks, without importing Habits or owning profile business rules here.
 export function ProfileScreen(props:{active:()=>boolean;locale:()=>number;onBack?:()=>void;unlocked:(app:string)=>boolean}) {
-  return <section id="entity-profile" className="entity-profile material" width={Math.max(0,Math.min(640,viewport().width-32))} when={props.active()} lang={languageCodesFor(props.locale())}>
+  return <section id="entity-profile" className="entity-profile mui" width={Math.max(0,Math.min(640,viewport().width-32))} when={props.active()} lang={languageCodesFor(props.locale())}>
     <div className="entity-profile-heading">
       <button when={props.onBack!==undefined} onClick={()=>{if(props.onBack) props.onBack();}}>{t(props.locale(),"back")}</button>
-      <h1>{t(props.locale(),"profile")}</h1>
+      <h1 className="mui-h6">{t(props.locale(),"profile")}</h1>
     </div>
     <p role="alert" when={profileStatus.value==="read-error"}>{t(props.locale(),"read_error")}</p>
     <p role="alert" when={profileStatus.value==="write-error"}>{t(props.locale(),"save_error")}</p>
@@ -25,8 +25,8 @@ export function ProfileScreen(props:{active:()=>boolean;locale:()=>number;onBack
       <input id="entity-name" type="text" autocomplete="nickname" value={draftName.value} onInput={value=>{draftName.value=value;}}/>
       <label htmlFor="entity-intention">{t(props.locale(),"intention")}</label>
       <textarea id="entity-intention" rows={3} value={draftIntention.value} onInput={value=>{draftIntention.value=value;}}/>
-      <button className="material-filled" id="entity-save" onClick={saveIdentity}>{t(props.locale(),"save")}</button>
-      <h2>{t(props.locale(),"picture")}</h2>
+      <button className="mui-filled" id="entity-save" onClick={saveIdentity}>{t(props.locale(),"save")}</button>
+      <h2 className="mui-h6">{t(props.locale(),"picture")}</h2>
       <PicturePicker id="entity-picture" value={()=>profile.value} onChange={choosePicture}
         allowed={()=>profile.value.pictures}
         classicLabel={()=>t(props.locale(),"classic")} abstractLabel={()=>t(props.locale(),"abstract")}

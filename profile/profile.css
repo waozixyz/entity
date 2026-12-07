@@ -1,6 +1,6 @@
-.entity-profile { padding:16px; color:#202a24; }
+.entity-profile { padding:16px; color:var(--mui-text); }
 .entity-profile-heading { display:flex; gap:16px; align-items:center; }
 .entity-profile label { margin-top:12px; }
-.entity-profile input { height:42px; padding:8px; border:1px solid #b9c9be; border-radius:6px; }
-.entity-profile textarea { height:84px; padding:8px; border:1px solid #b9c9be; border-radius:6px; }
-.entity-profile button { background:#edf5ef; color:#194b2a; padding:10px; border-radius:6px; }
+.entity-profile input { height:42px; padding:8px; border-radius:6px; }
+.entity-profile textarea { height:84px; padding:8px; border-radius:6px; }
+.entity-profile button { padding:10px; border-radius:6px; }
