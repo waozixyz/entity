@@ -1,0 +1,13 @@
+profile|Profil
+back|Zurück
+picture|Profilbild
+classic|Klassisch
+abstract|Abstrakt
+name|Name
+intention|Absicht
+save|Speichern
+local_profile|Lokales Profil
+read_error|Das Profil konnte nicht gelesen werden.
+save_error|Änderungen konnten nicht gespeichert werden.
+invalid|Verwende höchstens 63 Bytes für den Namen und 127 Bytes für die Absicht.
+language|Sprache

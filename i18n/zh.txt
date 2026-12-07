@@ -1,0 +1,13 @@
+profile|个人资料
+back|返回
+picture|头像
+classic|经典
+abstract|抽象
+name|姓名
+intention|意图
+save|保存
+local_profile|本地个人资料
+read_error|无法读取个人资料。
+save_error|无法保存更改。
+invalid|姓名最多为63字节，意图最多为127字节。
+language|语言

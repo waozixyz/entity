@@ -1,0 +1,13 @@
+profile|Profil
+back|Zpět
+picture|Profilový obrázek
+classic|Klasické
+abstract|Abstraktní
+name|Jméno
+intention|Záměr
+save|Uložit
+local_profile|Místní profil
+read_error|Profil se nepodařilo načíst.
+save_error|Změny se nepodařilo uložit.
+invalid|Použij nejvýše 63 bajtů pro jméno a 127 bajtů pro záměr.
+language|Jazyk

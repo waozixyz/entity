@@ -1,0 +1,13 @@
+profile|プロフィール
+back|戻る
+picture|プロフィール画像
+classic|クラシック
+abstract|抽象
+name|名前
+intention|意図
+save|保存
+local_profile|ローカルプロフィール
+read_error|プロフィールを読み込めませんでした。
+save_error|変更を保存できませんでした。
+invalid|名前は63バイト以内、意図は127バイト以内にしてください。
+language|言語

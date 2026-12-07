@@ -1,0 +1,13 @@
+profile|Profil
+back|Retour
+picture|Photo de profil
+classic|Classique
+abstract|Abstrait
+name|Nom
+intention|Intention
+save|Enregistrer
+local_profile|Profil local
+read_error|Impossible de lire le profil.
+save_error|Impossible d’enregistrer les modifications.
+invalid|Utilisez au maximum 63 octets pour le nom et 127 octets pour l’intention.
+language|Langue
