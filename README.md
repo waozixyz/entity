@@ -20,6 +20,9 @@ and profile screen. `screens/profile.tsx` is the same screen Habits uses. Its
 host supplies navigation, language and verified app unlocks. All ten Habits
 languages are available. The UI currently edits the local profile's name,
 intention and picture; it does not sign into an account.
+The controlled screen imports Ziran's optional Material CSS module so its form
+controls and primary Save action share the same theme when embedded in Habits
+or run independently.
 
 `profile/model.ts` reads and writes the original version-1 public profile format,
 including node origins, extension declarations, host capabilities and appearance

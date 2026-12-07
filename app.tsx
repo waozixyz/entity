@@ -9,7 +9,7 @@ function setLocale(value:string) {
   }
 }
 export function App() {
-  return <main>
+  return <main className="material">
     <label htmlFor="entity-language">{t(locale.value,"language")}</label>
     <select id="entity-language" value={String(locale.value)} onChange={setLocale}>
       {languageNames.map((name,index)=><option key={languageCodes[index]} value={String(index)}>{name}</option>)}
