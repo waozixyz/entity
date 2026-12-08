@@ -1,7 +1,7 @@
 import {parseJson} from "ziran";
 import {objectMembers,memberText} from "../../../modules/json/members";
 import {byteLength} from "../../../modules/text/utf8";
-import {nodeOrigin} from "../nodes/origin";
+import {nodeOrigin} from "../../../modules/mesh/origin";
 import {defaultAppearance} from "../appearance";
 import {abstractCount} from "../pictures/sets";
 import type {Appearance} from "../appearance";

@@ -32,6 +32,9 @@ updates UI state only after a successful write. Corrupt documents are reported
 and are not overwritten. The default native document is
 `$XDG_DATA_HOME/ziran/entity/entity.json`; this does not migrate an original Entity
 store or provide account isolation or cross-process compare-and-swap.
+Node-origin validation lives in Ziran's optional `modules/mesh/origin.ts` so
+profile editing and account transport use the same origin contract. Moving that
+validator does not enable sign-in or network activity in the profile screen.
 
 `pictures/choice.ts` keeps the original public profile numbers, older node
 numbers, deterministic initial choices, and pending-choice adoption rules.
