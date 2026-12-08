@@ -23,3 +23,16 @@ account_changed|An piniling account nagbago. Buksan giraray an screen na ini bag
 account_read_error|Dai nabasa o na-validate an na-save na account. An mga file kaini itinago.
 account_write_error|Dai na-save an pagbabago kan account.
 cancel|Kanselaron
+backup_title|I-back up an account
+restore_title|Ibalik an account
+backup_password|Password
+backup_repeat|Utrohon an sekretong panlaog
+backup_policy|Maggamit nin dai mababa sa 8 karakter, sarong sadit na letra asin sarong numero.
+backup_prepare|Mag-andam nin backup
+backup_open|Buksan an backup file
+backup_unlock|I-unlock an backup
+backup_confirm|Ibalik an account na ini?
+backup_ready|Handa nang magtipid
+backup_saved|Na-save an backup
+backup_working|Nagtatrabaho...
+backup_error|Dai natapos an operasyon. Hilingon an sagunson asin sekretong panlaog, dangan probaran giraray.

@@ -23,3 +23,16 @@ account_changed|Dh'atharraich an cunntas taghte. Fosgail an sgrìn seo a-rithist
 account_read_error|Cha b' urrainn dhuinn an cunntas a chaidh a shàbhaladh a leughadh no a dhearbhadh. Chaidh na faidhlichean aige a chumail.
 account_write_error|Cha b' urrainn dhuinn atharrachadh a' chunntais a shàbhaladh.
 cancel|Sguir dheth
+backup_title|Cùl suas cunntas
+restore_title|Thoir air ais cunntas
+backup_password|Facal-faire
+backup_repeat|Cuir a-rithist am facal-faire
+backup_policy|Cleachd co-dhiù 8 caractaran, litir bheag agus àireamh.
+backup_prepare|Ullaich cùl-taic
+backup_open|Fosgail am faidhle cùl-taic
+backup_unlock|Fuasgail cùl-taic
+backup_confirm|Thoir air ais an cunntas seo?
+backup_ready|Deiseil airson a shàbhaladh
+backup_saved|Cùl-taic air a shàbhaladh
+backup_working|Ag obair…
+backup_error|Cha b’ urrainn dhuinn an obair a chrìochnachadh. Thoir sùil air an fhaidhle agus am facal-faire, agus feuch ris a-rithist.

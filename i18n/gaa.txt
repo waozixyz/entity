@@ -23,3 +23,16 @@ account_changed|Akɔntaabuu ni ahala lɛ tsake. Gbelemɔ skrin nɛɛ ekoŋŋ dan
 account_read_error|Enyɛɛɛ ekane loo ekwɛ akɛ akɔntaabuu ni akɛto lɛ ja. Akɛ efaili lɛ eto.
 account_write_error|Anyɛɛɛ akɛ akɔntaabuu tsakemɔ lɛ ato.
 cancel|Kpata
+backup_title|Baa akaunt lɛ sɛɛ
+restore_title|Ku sɛɛ okɛ akaunti lɛ aba
+backup_password|Paswɛd
+backup_repeat|Tsɔɔmɔ paswɛd lɛ ekoŋŋ
+backup_policy|Kɛ hoo lɛ, okɛ niŋmaa okadii 8, niŋmaa okadii bibii kɛ yibɔ atsu nii.
+backup_prepare|Saamɔ sɛɛkuu
+backup_open|Gbelemɔ faili ni akɛtoɔ sɛɛ lɛ
+backup_unlock|Gbelemɔ sɛɛkuu lɛ
+backup_confirm|Okɛ akɔntaabuu nɛɛ aku sɛɛ aba?
+backup_ready|Efee klalo akɛ ebaahere
+backup_saved|Akɛ sɛɛkuu lɛ eto
+backup_working|Nitsumɔ...
+backup_error|Enyɛɛɛ egbe opireshɛn lɛ naa. Kwɛmɔ faili lɛ kɛ paswɛd lɛ, ni oka ekoŋŋ.

@@ -23,3 +23,16 @@ account_changed|Kont selekte in sanze. reouver sa lekran avan kontinyen.
 account_read_error|Pa'n kapab lir oubyen valid sa kont ki'n ganny prezerve. Son bann dosye in ganny garde.
 account_write_error|Pa'n kapab prezerv sanzman kont.
 cancel|kennsel
+backup_title|back up kont
+restore_title|restor kont
+backup_password|Modpas
+backup_repeat|repete password
+backup_policy|Servi omwen 8 karakter, en let miner ek en nimero.
+backup_prepare|Prepar backup
+backup_open|ouver dosye backup
+backup_unlock|deblok backup
+backup_confirm|restor sa kont?
+backup_ready|pare pou prezerve
+backup_saved|Backup in ganny prezerve
+backup_working|Travay…
+backup_error|pa ti kapab konplet sa loperasyon. tyek sa dosye ek mo pas, apre esey ankor.

@@ -23,3 +23,16 @@ account_changed|A kiválasztott fiók megváltozott. A folytatás előtt nyissa 
 account_read_error|Nem sikerült beolvasni vagy ellenőrizni a mentett fiókot. Az aktáit megőrizték.
 account_write_error|Nem sikerült menteni a fiókmódosítást.
 cancel|Mégsem
+backup_title|A fiók biztonsági mentése
+restore_title|Fiók visszaállítása
+backup_password|Jelszó
+backup_repeat|Ismételje meg a jelszót
+backup_policy|Használjon legalább 8 karaktert, egy kisbetűt és egy számot.
+backup_prepare|Készítsen biztonsági másolatot
+backup_open|Nyissa meg a biztonsági másolat fájlját
+backup_unlock|Oldja fel a biztonsági mentést
+backup_confirm|Visszaállítja ezt a fiókot?
+backup_ready|Mentésre kész
+backup_saved|Biztonsági másolat mentve
+backup_working|Működik…
+backup_error|Nem sikerült befejezni a műveletet. Ellenőrizze a fájlt és a jelszót, majd próbálja újra.

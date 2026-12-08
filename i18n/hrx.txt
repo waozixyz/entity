@@ -23,3 +23,16 @@ account_changed|Te auskesuuchte kontripuytsioon is keënert kep. Tuu tiise xpiic
 account_read_error|Khont net tas kexpaartne kontripuytsioon leese ore valitiire. Sayn fiile sin kehal këp.
 account_write_error|Konnt net ti kontripuytsioon ënere.
 cancel|Annuleere
+backup_title|Sicherheits kontripuytsioon .
+restore_title|Konto tsurik lose .
+backup_password|Passwort
+backup_repeat|Tas pasëyert noch mool .
+backup_policy|Tuu 8 xrifte penutse, een kleen xrift un een numer.
+backup_prepare|Tuu ti sicherheet foer perayte .
+backup_open|Tuu ti sicherheets file uf mache .
+backup_unlock|Entfërnt te sicherheet .
+backup_confirm|Tuu tiise kontripuytsioon tsurik lose?
+backup_ready|Klaych fer se rëte .
+backup_saved|Sicherheet is kexpaart .
+backup_working|Arbeit...
+backup_error|Kont net ti operatsioon fërtich mache. Tuu ti file un tas pasëyert noo kuke, tan tuu noch mool proope.

@@ -23,3 +23,16 @@ account_changed|تم تغيير الحساب المحدد. أعد فتح هذه 
 account_read_error|لا يمكن قراءة الحساب المحفوظ أو التحقق من صحته. وتم حفظ ملفاته.
 account_write_error|لا يمكن حفظ تغيير الحساب.
 cancel|إلغاء
+backup_title|حساب احتياطي
+restore_title|استعادة الحساب
+backup_password|كلمة المرور
+backup_repeat|كرر كلمة المرور
+backup_policy|استخدم 8 أحرف على الأقل، وحرفًا صغيرًا ورقمًا.
+backup_prepare|إعداد النسخ الاحتياطي
+backup_open|فتح ملف النسخ الاحتياطي
+backup_unlock|فتح النسخة الاحتياطية
+backup_confirm|استعادة هذا الحساب؟
+backup_ready|جاهز للحفظ
+backup_saved|تم حفظ النسخة الاحتياطية
+backup_working|العمل…
+backup_error|لا يمكن إكمال العملية. تحقق من الملف وكلمة المرور، ثم حاول مرة أخرى.

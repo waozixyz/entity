@@ -23,3 +23,16 @@ account_changed|El cunt seleziunà l’è cambià. Apri ancamò chestu schermo p
 account_read_error|Pudeva minga legg o validar el cunt salvà. I sò file sun stà cunservà.
 account_write_error|Pudeva minga salvà la modifica del cunt.
 cancel|Annulla
+backup_title|Backup del cunt
+restore_title|Ripristina el cunt
+backup_password|Password
+backup_repeat|Ripeter la password
+backup_policy|Dupera almen 8 carater, una letra minuscula e un numer.
+backup_prepare|Prepara el backup
+backup_open|Apri el file di backup
+backup_unlock|Sblocca el backup
+backup_confirm|Restaurà chestu cunt?
+backup_ready|Pront per salvà
+backup_saved|Salvà el backup
+backup_working|Lavurand...
+backup_error|Pudeva minga cumpletar l’operaziun. Cuntrula el file e la password, e dopu pruva ancamò.

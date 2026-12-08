@@ -23,3 +23,16 @@ account_changed|Das ausgewählte Konto wurde geändert. Öffne diese Ansicht ern
 account_read_error|Das gespeicherte Konto konnte nicht gelesen oder geprüft werden. Seine Dateien wurden beibehalten.
 account_write_error|Die Kontoänderung konnte nicht gespeichert werden.
 cancel|Abbrechen
+backup_title|Konto sichern
+restore_title|Konto wiederherstellen
+backup_password|Passwort
+backup_repeat|Passwort wiederholen
+backup_policy|Verwenden Sie mindestens 8 Zeichen, einen Kleinbuchstaben und eine Zahl.
+backup_prepare|Backup vorbereiten
+backup_open|Sicherungsdatei öffnen
+backup_unlock|Backup entsperren
+backup_confirm|Dieses Konto wiederherstellen?
+backup_ready|Bereit zum Speichern
+backup_saved|Sicherung gespeichert
+backup_working|Wird verarbeitet…
+backup_error|Der Vorgang konnte nicht abgeschlossen werden. Überprüfen Sie die Datei und das Passwort und versuchen Sie es dann erneut.

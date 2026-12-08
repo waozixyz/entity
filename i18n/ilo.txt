@@ -23,3 +23,16 @@ account_changed|Nagbaliw ti napili nga account. Luktan manen daytoy nga iskrin s
 account_read_error|Saan a mabasa wenno mapasingkedan ti naidulin nga account. Naidulin dagiti file-na.
 account_write_error|Saan a mai-save ti panagbalbaliw ti account.
 cancel|Kanselaen
+backup_title|I-back up nga account
+restore_title|Isubli ti account
+backup_password|Kontrasenias
+backup_repeat|Uliten ti password
+backup_policy|Usaren ti saan a basbassit ngem 8 a karakter, maysa a babassit a letra ken maysa a numero.
+backup_prepare|Isagana ti backup
+backup_open|Luktan ti backup file
+backup_unlock|Ilukat ti backup
+backup_confirm|Isubli daytoy a salaysay?
+backup_ready|Nakasagana nga ag-save
+backup_saved|Naidulin ti backup
+backup_working|Agtartrabaho...
+backup_error|Saan a nakompleto ti operasion. Kitaen ti file ken password, sa padasen manen.

@@ -23,3 +23,16 @@ account_changed|নিৰ্বাচিত একাউণ্ট সলনি �
 account_read_error|সংৰক্ষিত একাউণ্টটো পঢ়িব বা বৈধ কৰিব পৰা নাই। ইয়াৰ ফাইলবোৰ ৰখা হৈছে।
 account_write_error|একাউণ্ট পৰিবৰ্তন সংৰক্ষণ কৰিব পৰা নগ'ল।
 cancel|বাতিল কৰা
+backup_title|বেক আপ একাউণ্ট
+restore_title|একাউণ্ট পুনৰুদ্ধাৰ কৰক
+backup_password|পাছৱৰ্ড
+backup_repeat|পাছৱৰ্ড পুনৰাবৃত্তি কৰক
+backup_policy|অন্ততঃ ৮টা আখৰ, এটা সৰু আখৰ আৰু এটা সংখ্যা ব্যৱহাৰ কৰক।
+backup_prepare|বেকআপ প্ৰস্তুত কৰক
+backup_open|বেকআপ ফাইল খোলক
+backup_unlock|বেকআপ আনলক কৰক
+backup_confirm|এই একাউণ্টটো পুনৰুদ্ধাৰ কৰক?
+backup_ready|সংৰক্ষণ কৰিবলৈ সাজু
+backup_saved|বেকআপ সংৰক্ষণ কৰা হৈছে
+backup_working|কাম কৰি থকা...
+backup_error|অপাৰেচন সম্পূৰ্ণ কৰিব পৰা নগ'ল। ফাইল আৰু গুপ্তশব্দ পৰীক্ষা কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক।

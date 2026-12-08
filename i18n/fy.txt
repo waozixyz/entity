@@ -23,3 +23,16 @@ account_changed|It selektearre akkount feroare. Iepenje dit skerm opnij foardat 
 account_read_error|Koe it bewarre akkount net lêze of falidearje. Syn bestannen binne bewarre.
 account_write_error|Koe de accountwiziging net bewarje.
 cancel|Ofbrekke
+backup_title|Reservekopy akkount
+restore_title|Account weromsette
+backup_password|Wachtwurd
+backup_repeat|Wachtwurd werhelje
+backup_policy|Brûk op syn minst 8 karakters, in lytse letter en in nûmer.
+backup_prepare|Tariede reservekopy
+backup_open|Iepenje reservekopy triem
+backup_unlock|Untskoattelje reservekopy
+backup_confirm|Dit akkount weromsette?
+backup_ready|Klear om te bewarjen
+backup_saved|Reservekopy bewarre
+backup_working|Wurkje ...
+backup_error|Koe de operaasje net foltôgje. Kontrolearje it bestân en wachtwurd, en besykje it dan nochris.

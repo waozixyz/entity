@@ -23,3 +23,16 @@ account_changed|Akontaabu a wɔapaw no sesae. San bue saa screen yi ansa na woat
 account_read_error|Antumi ankenkan anaa annye akontaabu a wɔakora so no antom. Wɔde ne fael ahorow no asie.
 account_write_error|Entumi nkora akontaabu nsakrae no so.
 cancel|Twa mu
+backup_title|Back up akontaabu
+restore_title|San fa akontaabu no ba
+backup_password|Asɛmfua a wɔde hyɛ mu
+backup_repeat|Tia password no mu bio
+backup_policy|Anyɛ yiye koraa no, fa nkyerɛwde 8, nkyerɛwde nketewa ne nɔma di dwuma.
+backup_prepare|Siesie backup
+backup_open|Bue fael a wode bɛbɔ wo ho ban
+backup_unlock|Bue backup no mu
+backup_confirm|San de saa akontaabu yi ba?
+backup_ready|Wɔasiesie ne ho sɛ wɔbɛkora so
+backup_saved|Wɔakora backup so
+backup_working|Adwumayɛ...
+backup_error|Antumi anwie oprehyɛn no. Hwɛ fael no ne password no, afei sɔ hwɛ bio.

@@ -23,3 +23,16 @@ account_changed|Jatebɔ sugandilen jiginna. Aw bɛ nin ekran in da wuli kokura s
 account_read_error|A ma se ka jatebɔsɛbɛn maralen kalan walima k’a sɛmɛntiya. A ka dosiyew maralen don.
 account_write_error|A ma se ka jatebɔsɛbɛn caman cili mara.
 cancel|A ka kan ka ban
+backup_title|Konte min bɛ kɔpi kɛ
+restore_title|Ka jatebɔ segin
+backup_password|Daɲɛ dogolen
+backup_repeat|Segin daɲɛ dogolen kan
+backup_policy|Aw bɛ baara kɛ ni sɛbɛnnibolo 8 ye a dɔgɔyalenba la, sɛbɛnnibolo fitinin ani nimɔrɔ.
+backup_prepare|Aw ye kɔkannakow labɛn
+backup_open|Aw ye backup file da wuli
+backup_unlock|Baarakɛminɛnw da wuli
+backup_confirm|Aw bɛ nin jatebɔ in segin a cogo kɔrɔ la wa?
+backup_ready|Labɛn ka kisi
+backup_saved|Backup maralen don
+backup_working|Baarakɛlaw...
+backup_error|A ma se ka opereli dafa. Aw ye dosiye ni tɔgɔlasɛbɛn lajɛ, o kɔ aw bɛ segin k’a lajɛ.

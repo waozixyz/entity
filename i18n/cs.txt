@@ -23,3 +23,16 @@ account_changed|Vybraný účet se změnil. Než budeš pokračovat, otevři tut
 account_read_error|Uložený účet se nepodařilo přečíst nebo ověřit. Jeho soubory zůstaly zachovány.
 account_write_error|Změnu účtu se nepodařilo uložit.
 cancel|Zrušit
+backup_title|Zálohovat účet
+restore_title|Obnovit účet
+backup_password|Heslo
+backup_repeat|Opakujte heslo
+backup_policy|Použijte alespoň 8 znaků, malé písmeno a číslo.
+backup_prepare|Připravte zálohu
+backup_open|Otevřete záložní soubor
+backup_unlock|Odemknout zálohu
+backup_confirm|Obnovit tento účet?
+backup_ready|Připraveno k uložení
+backup_saved|Záloha byla uložena
+backup_working|Zpracovávání…
+backup_error|Operaci nelze dokončit. Zkontrolujte soubor a heslo a zkuste to znovu.

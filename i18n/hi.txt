@@ -23,3 +23,16 @@ account_changed|चयनित खाता बदल गया. जारी �
 account_read_error|सहेजे गए खाते को पढ़ा या सत्यापित नहीं किया जा सका। इसकी फाइलें रखी हुई हैं।
 account_write_error|खाता परिवर्तन सहेजा नहीं जा सका.
 cancel|रद्द करें
+backup_title|खाते का बैकअप लें
+restore_title|खाता पुनर्स्थापित करें
+backup_password|पासवर्ड
+backup_repeat|पासवर्ड दोहराएं
+backup_policy|कम से कम 8 अक्षर, एक छोटा अक्षर और एक संख्या का प्रयोग करें।
+backup_prepare|बैकअप तैयार करें
+backup_open|बैकअप फ़ाइल खोलें
+backup_unlock|बैकअप अनलॉक करें
+backup_confirm|इस खाते को पुनर्स्थापित करें?
+backup_ready|बचाने के लिए तैयार
+backup_saved|बैकअप सहेजा गया
+backup_working|काम करना...
+backup_error|ऑपरेशन पूरा नहीं हो सका। फ़ाइल और पासवर्ड जांचें, फिर पुनः प्रयास करें।

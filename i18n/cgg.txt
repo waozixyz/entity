@@ -23,3 +23,16 @@ account_changed|Akawunti eyatoorainwe ekahinduka. Garuka oigureho ekishushani ek
 account_read_error|Tibarikubaasa kushoma nari kuhamya akawunti ebiikire. Fayiro zaayo zibiikwa.
 account_write_error|Tibarikubaasa kubiika empindahinduka ya akawunti.
 cancel|Okusazamu
+backup_title|Garuka akawunti
+restore_title|Garuraho akawunti
+backup_password|Ekigambo ky'okukingaho
+backup_repeat|Garuka ogambe ekishumuruzo
+backup_policy|Koresa enyuguta 8, enyuguta nkye n’enamba.
+backup_prepare|Tebeekanisa okugaruzaho .
+backup_open|Iguraho fairo y’okugaruzaho
+backup_unlock|Iguraho okugaruzaho .
+backup_confirm|Okugaruraho akawunti egi?
+backup_ready|Oyeteekateekire kujuna .
+backup_saved|Okugaruzaho kubiikirwe .
+backup_working|Okukora...
+backup_error|Tibarikubaasa kuheza okushemezibwa. Kyebera fairo na password, reero ogarukye ogyezeho.

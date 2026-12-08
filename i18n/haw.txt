@@ -23,3 +23,16 @@ account_changed|Ua hoololiia ka mooolelo i kohoia. E wehe hou i kēia pale ma mu
 account_read_error|ʻAʻole hiki ke heluhelu a hōʻoia i ka moʻokāki i mālama ʻia. Ua mālama ʻia kāna mau faila.
 account_write_error|ʻAʻole hiki ke mālama i ka hoʻololi moʻokāki.
 cancel|Hoopau
+backup_title|Hoʻihoʻi i ka moʻokāki
+restore_title|Hoʻihoʻi i ka moʻokāki
+backup_password|ʻŌlelo huna
+backup_repeat|E hana hou i ka ʻōlelo huna
+backup_policy|E hoʻohana ma ka liʻiliʻi he 8 mau huaʻōlelo, kahi leka liʻiliʻi a me kahi helu.
+backup_prepare|E hoʻomākaukau i ke kākoʻo
+backup_open|E wehe i ka waihona waihona
+backup_unlock|Wehe i ka waihona
+backup_confirm|Hoʻihoʻi hou i kēia moʻolelo?
+backup_ready|Mākaukau e mālama
+backup_saved|Mālama ʻia ka waihona
+backup_working|Ke hana nei…
+backup_error|ʻAʻole hiki ke hoʻopau i ka hana. E nānā i ka faila a me ka ʻōlelo huna, a laila e hoʻāʻo hou.

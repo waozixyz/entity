@@ -23,3 +23,16 @@ account_changed|選択中のアカウントが変更されました。この画�
 account_read_error|保存されたアカウントの読み込みまたは検証に失敗しました。ファイルは保持されています。
 account_write_error|アカウントの変更を保存できませんでした。
 cancel|キャンセル
+backup_title|アカウントをバックアップ
+restore_title|アカウントを復元する
+backup_password|パスワード
+backup_repeat|パスワードの再入力
+backup_policy|8文字以上で、小文字のアルファベットと数字をそれぞれ1文字以上含めてください。
+backup_prepare|バックアップの準備
+backup_open|バックアップファイルを開く
+backup_unlock|バックアップのロックを解除する
+backup_confirm|このアカウントを復元しますか?
+backup_ready|保存する準備ができました
+backup_saved|バックアップが保存されました
+backup_working|処理中…
+backup_error|操作を完了できませんでした。ファイルとパスワードを確認して、再試行してください。

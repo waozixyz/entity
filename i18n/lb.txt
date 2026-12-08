@@ -23,3 +23,16 @@ account_changed|De gewielte Kont geännert. Reouverture dësem Écran ier Dir we
 account_read_error|Konnt de gespäicherte Kont net liesen oder validéieren. Seng Dossieren sinn gespäichert.
 account_write_error|Konnt d'Kontännerung net späicheren.
 cancel|Ofbriechen
+backup_title|Backup Kont
+restore_title|Restauréieren Kont
+backup_password|Passwuert
+backup_repeat|Widderhuelen Passwuert
+backup_policy|Benotzt op d'mannst 8 Zeechen, e klenge Buschtaf an eng Zuel.
+backup_prepare|Preparéieren Backupsatellit
+backup_open|Open Backupsatellit Fichier
+backup_unlock|Spär Backupsatellit
+backup_confirm|Dëse Kont restauréieren?
+backup_ready|Bereet fir ze späicheren
+backup_saved|Backupsatellit gespäichert
+backup_working|Schafft ...
+backup_error|Konnt d'Operatioun net fäerdeg maachen. Kontrolléiert d'Datei a Passwuert, probéiert dann nach eng Kéier.

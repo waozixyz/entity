@@ -23,3 +23,16 @@ account_changed|Cheñchet eo bet ar gont diuzet. Digeriñ ar skramm-mañ en-dro 
 account_read_error|N'haller ket lenn pe kadarnaat ar gont enrollet. Miret eo bet e restroù.
 account_write_error|N'haller ket enrollañ ar c'hemm kont.
 cancel|Nullañ
+backup_title|Gont gwareziñ
+restore_title|Adderaouekaat ar gont
+backup_password|Ger-tremen
+backup_repeat|Adlavaret ar ger-tremen
+backup_policy|Implijout 8 arouezenn da nebeutañ, ul lizherenn vihan hag un niver.
+backup_prepare|Prientiñ an enrolladenn
+backup_open|Digeriñ ar restr gwareziñ
+backup_unlock|Dibrennañ ar gwareziñ
+backup_confirm|Adderaouekaat ar gont-mañ ?
+backup_ready|Prest da enrollañ
+backup_saved|Enrollet eo bet an enrolladenn
+backup_working|O labourat…
+backup_error|N'eo ket bet gallet echuiñ an oberiadenn. Gwiriit ar restr hag ar ger-tremen, ha klaskit en-dro.

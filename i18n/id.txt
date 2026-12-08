@@ -23,3 +23,16 @@ account_changed|Akun yang dipilih berubah. Buka kembali layar ini sebelum melanj
 account_read_error|Tidak dapat membaca atau memvalidasi akun yang disimpan. File-filenya telah disimpan.
 account_write_error|Tidak dapat menyimpan perubahan akun.
 cancel|Batal
+backup_title|Cadangkan akun
+restore_title|Pulihkan akun
+backup_password|Kata sandi
+backup_repeat|Ulangi kata sandi
+backup_policy|Gunakan minimal 8 karakter, huruf kecil dan angka.
+backup_prepare|Siapkan cadangan
+backup_open|Buka file cadangan
+backup_unlock|Buka kunci cadangan
+backup_confirm|Pulihkan akun ini?
+backup_ready|Siap menyimpan
+backup_saved|Cadangan disimpan
+backup_working|Bekerja…
+backup_error|Tidak dapat menyelesaikan operasi. Periksa file dan kata sandinya, lalu coba lagi.

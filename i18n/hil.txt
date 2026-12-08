@@ -23,3 +23,16 @@ account_changed|Ang napili nga account nagbag-o. Buksi liwat ini nga screen ante
 account_read_error|Indi mabasa ukon ma-validate ang na-save nga account. Ang mga file sini gintipigan.
 account_write_error|Indi ma-save ang pagbag-o sang account.
 cancel|Kanselahon
+backup_title|I-back up ang account
+restore_title|Ibalik ang account
+backup_password|Password
+backup_repeat|Balika ang password
+backup_policy|Maggamit sang indi magnubo sa 8 ka karakter, isa ka gamay nga letra kag isa ka numero.
+backup_prepare|Maghanda sang backup
+backup_open|Buksi ang backup file
+backup_unlock|I-unlock ang backup
+backup_confirm|Ibalik ini nga account?
+backup_ready|Handa na nga magluwas
+backup_saved|Na-save ang backup
+backup_working|Nagatrabaho...
+backup_error|Indi matapos ang operasyon. Tan-awa ang file kag password, dayon tilawi liwat.

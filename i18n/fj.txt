@@ -23,3 +23,16 @@ account_changed|Na akaude digitaki e veisau. Dolava tale na sikirini oqo ni bera
 account_read_error|E sega ni rawa ni wiliki se vakadeitaka na akaude maroroi. Sa maroroi tu na kena faile.
 account_write_error|E sega ni rawa ni vakabulai na veisau ni akaude.
 cancel|Vakasuka
+backup_title|Vakasuka na akaude
+restore_title|Vakalesuya mai na akaude .
+backup_password|Vosanicuru
+backup_repeat|Tokaruataka na vosanicuru
+backup_policy|Vakayagataka e lailai mai na 8 na matanivola, dua na matanivola lailai kei na dua na naba.
+backup_prepare|Vakarautaka na veivakadeitaki .
+backup_open|Dolava na faile ni veivakadeitaki .
+backup_unlock|Dolava na veivakadeitaki .
+backup_confirm|Vakalesui mai na itukutuku oqo?
+backup_ready|Vakarau me vakabulai .
+backup_saved|Vakabulai na itukutuku
+backup_working|Cakacaka...
+backup_error|E sega ni rawa ni vakacavari na veisele. Raica na faile kei na vosanicuru, qai tovolea tale.

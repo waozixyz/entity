@@ -23,3 +23,16 @@ account_changed|Pe cuenta ojeporavóva oñemoambue. Eipe’a jey ko pantalla eñ
 account_read_error|Ndaikatúi omoñe’ẽ térã ovalida pe cuenta oñeñongatúva. Oñeñongatuma umi archivo orekóva.
 account_write_error|Ndaikatúi oñongatu pe cuenta ñemoambue.
 cancel|Oñembogue haguã
+backup_title|Cuenta de copia de seguridad rehegua
+restore_title|Emoĩjey cuenta
+backup_password|Ñe’ẽñemi
+backup_repeat|Ejapo jey ñe’ẽñemi
+backup_policy|Eipuru 8 tai jepe, peteĩ tai michĩ ha peteĩ papapy.
+backup_prepare|Ombosako’i copia de seguridad
+backup_open|Eipe’a archivo jekopytyjoja rehegua
+backup_unlock|Ojepe’a pe jekopytyjoja
+backup_confirm|¿Remoĩjey ko mombe’upy?
+backup_ready|Oĩma osalva haguã
+backup_saved|Ojeñongatu jekopytyjoja
+backup_working|Omba’apóva...
+backup_error|Ndaikatúi omohu’ã pe operación. Ejesareko vore ha ñe’ẽñemi rehe, upéi eñeha’ã jey.

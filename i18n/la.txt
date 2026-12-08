@@ -23,3 +23,16 @@ account_changed|Ratio delectorum mutata est. Recludere hoc screen jugis.
 account_read_error|Rationem servatam legere vel convalidare non potuerunt. Eius fasciculi servati sunt.
 account_write_error|Rationem mutare non potuit;
 cancel|Cancel
+backup_title|Retro up account
+restore_title|Redde rationem
+backup_password|Password
+backup_repeat|Repetere tesseram
+backup_policy|Utere saltem 8 characteribus, litteris minusculae et numero.
+backup_prepare|Para tergum
+backup_open|Patefacio tergum lima
+backup_unlock|Basem tergum
+backup_confirm|Reddite hanc rationem?
+backup_ready|Paratus servare
+backup_saved|Tergum servavit
+backup_working|Operari...
+backup_error|Non poterat perficere operationem. Reprehendo tabella et tesseram, deinde iterum tenta.

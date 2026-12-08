@@ -23,3 +23,16 @@ account_changed|Compte oyo eponami ebongwanaki. Fungola lisusu écran oyo liboso
 account_read_error|Ekokaki te kotanga to ko valider compte oyo ebombami. Ba dossiers na yango ebombami.
 account_write_error|Ekokaki te kobomba mbongwana ya compte.
 cancel|Kolongolama
+backup_title|Compte ya sauvegarde
+restore_title|Zongisa kɔnti
+backup_password|Mot ya nzela
+backup_repeat|Zongela mot de passe
+backup_policy|Salelá ata bilembo 8, lɛtrɛ moko ya mike mpe nimero.
+backup_prepare|Bongisa ba sauvegarde
+backup_open|Fungola fichier ya sauvegarde
+backup_unlock|Kofungola sauvegarde
+backup_confirm|Kozongisa lisolo oyo?
+backup_ready|Prêt ya kobikisa
+backup_saved|Backup ebombami
+backup_working|Kosala...
+backup_error|Akoki kosilisa lipaso yango te. Talá fisyé mpe mot de passe, na nsima meká lisusu.

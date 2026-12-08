@@ -23,3 +23,16 @@ account_changed|Athraíodh an cuntas roghnaithe. Athoscail an scáileán seo sul
 account_read_error|Níorbh fhéidir an cuntas sábháilte a léamh ná a bhailíochtú. Coinníodh a comhaid.
 account_write_error|Níorbh fhéidir an t-athrú cuntais a shábháil.
 cancel|Cealaigh
+backup_title|Cuntas cúltaca
+restore_title|Athchóirigh an cuntas
+backup_password|Pasfhocal
+backup_repeat|Déan pasfhocal arís
+backup_policy|Bain úsáid as 8 gcarachtar ar a laghad, as litir bheag agus as uimhir.
+backup_prepare|Ullmhaigh cúltaca
+backup_open|Oscail comhad cúltaca
+backup_unlock|Díghlasáil cúltaca
+backup_confirm|Athchóirigh an cuntas seo?
+backup_ready|Réidh le sábháil
+backup_saved|Cúltaca sábháilte
+backup_working|Ag obair…
+backup_error|Níorbh fhéidir an oibríocht a chríochnú. Seiceáil an comhad agus an pasfhocal, ansin bain triail eile as.

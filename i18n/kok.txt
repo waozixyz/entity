@@ -23,3 +23,16 @@ account_changed|निवडिल्लें खातें बदलला�
 account_read_error|जतनाय केल्लें खातें वाचूंक वा प्रमाणीत करूंक शकलें ना. ताच्यो फायली दवरल्यात.
 account_write_error|खातें बदल जतनाय घेवंक शकलो ना.
 cancel|रद्द करप
+backup_title|बॅकअप खातें
+restore_title|खातें परतून मेळोवप
+backup_password|पासवर्ड
+backup_repeat|पासवर्ड परत करप
+backup_policy|उण्यांत उणे 8 अक्षरां, एक ल्हान अक्षर आनी एक आंकडो वापरात.
+backup_prepare|बॅकअप तयार करप
+backup_open|बॅकअप फायल उगडात
+backup_unlock|बॅकअप अनलॉक करचें
+backup_confirm|हें खातें परतून मेळोवप?
+backup_ready|वाचवपाक तयार
+backup_saved|बॅकअप जतनाय घेतलो
+backup_working|काम करपी...
+backup_error|ऑपरेशन पुराय करूंक शकलें ना. फायल आनी पासवर्ड तपासात, मागीर परतून यत्न करात.

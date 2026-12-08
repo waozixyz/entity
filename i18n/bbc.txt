@@ -23,3 +23,16 @@ account_changed|Muba ma rekening na pinillit i. Buka ma muse layar on andorang s
 account_read_error|Ndang boi manjaha manang mangsahhon rekening na disimpan. Nunga disimpan berkasna.
 account_write_error|Ndang boi disimpan perubahan rekening.
 cancel|Batalhon .
+backup_title|Cadangan akun .
+restore_title|Paulakhon akun .
+backup_password|Sandiwara .
+backup_repeat|Ulang ma sandiwara .
+backup_policy|Pake saotikna 8 huruf, sada huruf na menek dohot sada angka.
+backup_prepare|Paradehon cadangan .
+backup_open|Buka ma file cadangan .
+backup_unlock|Buka kunci cadangan .
+backup_confirm|Paulakhon akun on?
+backup_ready|Rade paluahon .
+backup_saved|Cadangan disimpan .
+backup_working|Mangula...
+backup_error|Inda bisa manyudahi operasi i. Parrohahon ma file dohot sandi, dung i coba ma muse.

@@ -23,3 +23,16 @@ account_changed|Kont chwazi a chanje. Relouvri ekran sa a anvan ou kontinye.
 account_read_error|Pa t 'kapab li oswa valide kont ki te sove a. Dosye li yo te kenbe.
 account_write_error|Pa t 'kapab sove chanjman nan kont.
 cancel|Anile
+backup_title|Fè bak kont
+restore_title|Renmèt kont
+backup_password|Modpas
+backup_repeat|Repete modpas
+backup_policy|Sèvi ak omwen 8 karaktè, yon lèt miniskil ak yon nimewo.
+backup_prepare|Prepare backup
+backup_open|Louvri dosye backup
+backup_unlock|Debloke backup
+backup_confirm|Retabli kont sa a?
+backup_ready|Pare pou sove
+backup_saved|Sovgad sove
+backup_working|Travay...
+backup_error|Pa t 'kapab fini operasyon an. Tcheke fichye a ak modpas, epi eseye ankò.

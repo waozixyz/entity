@@ -23,3 +23,16 @@ account_changed|चयनित खाता बदली गेआ। जार
 account_read_error|बचाए गेदे खाते गी पढ़ने जां मान्य नेईं करी सकेआ। इसदी फाइलें गी रक्खेआ गेदा ऐ।
 account_write_error|खाता बदलाव गी बचाई नेईं सकेआ।
 cancel|रद्द करना
+backup_title|बैकअप खाता
+restore_title|खाता बहाल करना
+backup_password|पासवर्ड दा
+backup_repeat|पासवर्ड दोहराओ
+backup_policy|घट्टोघट्ट 8 अक्षर, इक छोटे अक्षर ते इक नंबर दा इस्तेमाल करो।
+backup_prepare|बैकअप तैयार करो
+backup_open|बैकअप फाइल खोलो
+backup_unlock|बैकअप दा ताला खोलो
+backup_confirm|इस खाते गी बहाल करो?
+backup_ready|बचाने लेई तैयार
+backup_saved|बैकअप सेव कीता गेआ
+backup_working|काम करदे...
+backup_error|ऑपरेशन पूरा नेईं करी सकेआ। फाइल ते पासवर्ड दी जांच करो, फिर दुबारा कोशश करो.

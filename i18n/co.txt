@@ -23,3 +23,16 @@ account_changed|U contu sceltu cambiatu. Riapre sta schermu prima di cuntinuà.
 account_read_error|Ùn pudia leghje o cunvalidà u contu salvatu. I so schedari sò stati guardati.
 account_write_error|Ùn pudia salvà u cambiamentu contu.
 cancel|Cancella
+backup_title|Salvà u contu
+restore_title|Risturà u contu
+backup_password|Password
+backup_repeat|Repetite a password
+backup_policy|Aduprate almenu 8 caratteri, una lettera minuscula è un numeru.
+backup_prepare|Preparate una copia di salvezza
+backup_open|Aprite u schedariu di salvezza
+backup_unlock|Sblocca a copia di salvezza
+backup_confirm|Risturà stu contu ?
+backup_ready|Pronta à salvà
+backup_saved|Backup salvatu
+backup_working|U travagliu ...
+backup_error|Ùn puderia micca cumpletà l'operazione. Verificate u schedariu è a password, dopu pruvate di novu.

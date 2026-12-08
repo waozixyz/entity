@@ -1,3 +1,7 @@
 .entity-account { padding-bottom:16px; }
 .entity-account-id { overflow-wrap:anywhere; font-size:12px; }
 .entity-account-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+
+.entity-recovery-form { display:flex; flex-direction:column; }
+.entity-recovery-form label { display:block; margin-top:12px; }
+.entity-recovery-form input { width:100%; }

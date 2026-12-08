@@ -23,3 +23,16 @@ account_changed|Akun nyang ka geupiléh nyan meu-ubah. Buka lom layar nyoe sigoh
 account_read_error|Hana jeuet tabaca atawa ta validasi akun nyang ka teusimpan. Berkas-berkas jih ka jikeubah.
 account_write_error|Hana jeuet tapeutheun perubahan akun.
 cancel|Peubatal
+backup_title|Cadangan akun .
+restore_title|Peugisa akun .
+backup_password|Kata sandi .
+backup_repeat|Neu ulang kata sandi .
+backup_policy|Pakèk paleng kureuëng 8 boh huruf, saboh huruf ubit ngon saboh angka.
+backup_prepare|Peusiap cadangan .
+backup_open|Buka file cadangan .
+backup_unlock|Buka kunci cadangan .
+backup_confirm|Peugot lom akun nyoe?
+backup_ready|Siap keu simpan .
+backup_saved|Cadangan nyang ka teusimpan .
+backup_working|Meukeurija...
+backup_error|Hana jeuët geupeuseuleusoë operasi. Cek file ngon kata sandi, lheuh nyan neucuba lom.

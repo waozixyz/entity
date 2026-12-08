@@ -23,3 +23,16 @@ account_changed|Ang pinili nga asoy nausab. Ablihi kini nga screen sa dili pa ma
 account_read_error|Dili mabasa o ma-validate ang gitipigan nga account. Ang mga file niini gitipigan.
 account_write_error|Dili ma-save ang pagbag-o sa account.
 cancel|Pagkansela
+backup_title|I-back up ang account
+restore_title|Ibalik ang account
+backup_password|Password
+backup_repeat|Usba ang password
+backup_policy|Gamit ug labing menos 8 ka karakter, gamay nga letra ug numero.
+backup_prepare|Pag-andam og backup
+backup_open|Ablihi ang backup file
+backup_unlock|I-unlock ang backup
+backup_confirm|Ibalik kini nga account?
+backup_ready|Andam sa pagluwas
+backup_saved|Gitipigan ang backup
+backup_working|Nagtrabaho…
+backup_error|Dili makompleto ang operasyon. Susiha ang file ug password, unya sulayi pag-usab.

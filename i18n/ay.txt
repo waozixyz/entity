@@ -23,3 +23,16 @@ account_changed|Ajllit cuentax mayjt’ayatawa. Aka pantallaxa mayampi jist’ar
 account_read_error|Janiw qhispiyat cuenta liyt’añjamäkiti jan ukax chiqapar uñjañjamäkiti. Ukan archivonakapajj imatäjjewa.
 account_write_error|Janiw cuenta mayjt’ayañax qhispiyañjamäkiti.
 cancel|Cancelar sañ muni
+backup_title|Cuenta de respaldo ukax mä juk’a pachanakanwa
+restore_title|Cuenta ukar kutt’ayaña
+backup_password|Contraseña ukat juk’ampinaka
+backup_repeat|Ukhamaraki, contraseña
+backup_policy|8 chimpunak apnaqaña, mä jisk’a qillqa ukat mä jakhüwi.
+backup_prepare|Mä copia de seguridad wakicht’aña
+backup_open|Jisk’a qillqatanaka jist’araña
+backup_unlock|Jisk’a lurawinak jist’araña
+backup_confirm|¿Aka cuenta kutt’ayaña?
+backup_ready|Qhispiyañataki wakicht’ata
+backup_saved|Backup ukax qhispiyatawa
+backup_working|Irnaqaña...
+backup_error|Janiw operación tukuyañjamäkiti. Archivo ukat contraseña uñakipt’aña, ukatx mayamp yant’aña.

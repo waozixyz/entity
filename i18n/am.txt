@@ -23,3 +23,16 @@ account_changed|የተመረጠው መለያ ተቀይሯል። ከመቀጠል�
 account_read_error|የተቀመጠውን መለያ ማንበብ ወይም ማረጋገጥ አልተቻለም። ፋይሎቹ ተጠብቀዋል።
 account_write_error|የመለያ ለውጡን ማስቀመጥ አልተቻለም።
 cancel|ሰርዝ
+backup_title|መለያ ምትኬ ያስቀምጡ
+restore_title|መለያ ወደነበረበት ይመልሱ
+backup_password|የይለፍ ቃል
+backup_repeat|የይለፍ ቃል ይድገሙ
+backup_policy|ቢያንስ 8 ቁምፊዎችን፣ ትንሽ ሆሄያትን እና ቁጥርን ተጠቀም።
+backup_prepare|ምትኬን ያዘጋጁ
+backup_open|የመጠባበቂያ ፋይልን ክፈት
+backup_unlock|ምትኬን ይክፈቱ
+backup_confirm|ይህ መለያ ወደነበረበት ይመለስ?
+backup_ready|ለማስቀመጥ ዝግጁ
+backup_saved|ምትኬ ተቀምጧል
+backup_working|በመስራት ላይ…
+backup_error|ቀዶ ጥገናውን ማጠናቀቅ አልተቻለም። ፋይሉን እና የይለፍ ቃሉን ያረጋግጡ እና እንደገና ይሞክሩ።

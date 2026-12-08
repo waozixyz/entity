@@ -23,3 +23,16 @@ account_changed|Seçilmiş hesab dəyişdi. Davam etməzdən əvvəl bu ekranı 
 account_read_error|Saxlanmış hesabı oxumaq və ya təsdiqləmək mümkün olmadı. Onun sənədləri saxlanılıb.
 account_write_error|Hesab dəyişikliyini saxlamaq mümkün olmadı.
 cancel|Ləğv et
+backup_title|Hesabın ehtiyat nüsxəsini çıxarın
+restore_title|Hesabı bərpa edin
+backup_password|Şifrə
+backup_repeat|Şifrəni təkrarlayın
+backup_policy|Ən azı 8 simvol, kiçik hərf və rəqəmdən istifadə edin.
+backup_prepare|Yedək nüsxəsini hazırlayın
+backup_open|Yedək faylını açın
+backup_unlock|Yedəkləməni kiliddən çıxarın
+backup_confirm|Bu hesab bərpa edilsin?
+backup_ready|Saxlamağa hazırdır
+backup_saved|Yedək saxlandı
+backup_working|İşləyir...
+backup_error|Əməliyyatı tamamlamaq mümkün olmadı. Faylı və parolu yoxlayın, sonra yenidən cəhd edin.

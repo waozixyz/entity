@@ -23,3 +23,16 @@ account_changed|El compte seleccionat ha canviat. Torneu a obrir aquesta pantall
 account_read_error|No s'ha pogut llegir ni validar el compte desat. Els seus fitxers s'han conservat.
 account_write_error|No s'ha pogut desar el canvi de compte.
 cancel|Cancel·lar
+backup_title|Còpia de seguretat del compte
+restore_title|Restaura el compte
+backup_password|Contrasenya
+backup_repeat|Repetiu la contrasenya
+backup_policy|Utilitzeu almenys 8 caràcters, una lletra minúscula i un número.
+backup_prepare|Prepara la còpia de seguretat
+backup_open|Obre el fitxer de còpia de seguretat
+backup_unlock|Desbloqueja la còpia de seguretat
+backup_confirm|Voleu restaurar aquest compte?
+backup_ready|A punt per desar
+backup_saved|S'ha desat la còpia de seguretat
+backup_working|Treballant...
+backup_error|No s'ha pogut completar l'operació. Comproveu el fitxer i la contrasenya i torneu-ho a provar.

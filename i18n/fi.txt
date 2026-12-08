@@ -23,3 +23,16 @@ account_changed|The selected account changed. Avaa tämä näyttö uudelleen enn
 account_read_error|Tallennettua tiliä ei voitu lukea tai vahvistaa. Its files have been kept.
 account_write_error|Could not save the account change.
 cancel|Peruuta
+backup_title|Varmuuskopioi tili
+restore_title|Palauta tili
+backup_password|Salasana
+backup_repeat|Toista salasana
+backup_policy|Käytä vähintään 8 merkkiä, pientä kirjainta ja numeroa.
+backup_prepare|Valmistele varmuuskopio
+backup_open|Avaa varmuuskopiotiedosto
+backup_unlock|Avaa varmuuskopio
+backup_confirm|Palauta tämä tili?
+backup_ready|Valmis tallentamaan
+backup_saved|Varmuuskopio tallennettu
+backup_working|Työskentelee…
+backup_error|Toimintoa ei voitu suorittaa loppuun. Tarkista tiedosto ja salasana ja yritä sitten uudelleen.

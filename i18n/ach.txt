@@ -23,3 +23,16 @@ account_changed|Akaunti ma ki yero ni oloko. Yab gin ma ki neno ni ma peya i med
 account_read_error|Pe kitwero kwano onyo moko akaunti ma ki gwoko ni. Ki gwoko karatac ne.
 account_write_error|Pe kitwero gwoko alokaloka me akaunti ni.
 cancel|Juko
+backup_title|Gwok akaunti ni
+restore_title|Dwok akaunti ni
+backup_password|Nying me donyo
+backup_repeat|Dok cen lok me donyo
+backup_policy|Tii ki coc ma romo 8, coc matidi ki namba.
+backup_prepare|Yub gin ma ki gwoko
+backup_open|Yab gin ma ki gwoko ni
+backup_unlock|Yabo gin ma ki gwoko
+backup_confirm|dwoko akaunti ni cen?
+backup_ready|Tye atera me gwoko
+backup_saved|Gwok ma ki gwoko
+backup_working|Tic...
+backup_error|Pe twero tyeko tic ni. Nen karatac ki lok ma ki keto me donyo iye, ki dong tem doki.

@@ -23,3 +23,16 @@ account_changed|Die gekose rekening het verander. Maak hierdie skerm weer oop vo
 account_read_error|Kon nie die gestoorde rekening lees of valideer nie. Sy lêers is bewaar.
 account_write_error|Kon nie die rekeningverandering stoor nie.
 cancel|Kanselleer
+backup_title|Rugsteun rekening
+restore_title|Herstel rekening
+backup_password|Wagwoord
+backup_repeat|Herhaal wagwoord
+backup_policy|Gebruik ten minste 8 karakters, 'n kleinletter en 'n syfer.
+backup_prepare|Berei rugsteun voor
+backup_open|Maak rugsteunlêer oop
+backup_unlock|Ontsluit rugsteun
+backup_confirm|Herstel hierdie rekening?
+backup_ready|Gereed om te stoor
+backup_saved|Rugsteun gestoor
+backup_working|Werk …
+backup_error|Kon nie die bewerking voltooi nie. Gaan die lêer en wagwoord na en probeer dan weer.

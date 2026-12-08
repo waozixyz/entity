@@ -23,3 +23,16 @@ account_changed|Akaụntụ ahọpụtara gbanwere. Mepee ihuenyo a tupu ịga n
 account_read_error|Enweghị ike ịgụ ma ọ bụ kwado akaụntụ echekwara. Edokwala faịlụ ya.
 account_write_error|Enweghị ike ịchekwa mgbanwe akaụntụ ahụ.
 cancel|Kagbuo
+backup_title|Kwado akaụntụ
+restore_title|Weghachite akaụntụ
+backup_password|Okwuntughe
+backup_repeat|Tinyegharịa okwuntughe
+backup_policy|Jiri opekata mpe mkpụrụedemede 8, obere mkpụrụedemede na nọmba.
+backup_prepare|Kwadebe ndabere
+backup_open|Mepee faịlụ ndabere
+backup_unlock|Mepee ndabere
+backup_confirm|Weghachite akaụntụ a?
+backup_ready|Dị njikere ịchekwa
+backup_saved|echekwara ndabere
+backup_working|Na-arụ ọrụ…
+backup_error|Enweghị ike imecha ọrụ ahụ. Lelee faịlụ na paswọọdụ, wee gbalịa ọzọ.

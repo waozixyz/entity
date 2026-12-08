@@ -23,3 +23,16 @@ account_changed|Den valgte konto er ændret. Åbn denne skærm igen, før du for
 account_read_error|Kunne ikke læse eller validere den gemte konto. Dens filer er blevet opbevaret.
 account_write_error|Kontoændringen kunne ikke gemmes.
 cancel|Annuller
+backup_title|Sikkerhedskopier konto
+restore_title|Gendan konto
+backup_password|Adgangskode
+backup_repeat|Gentag adgangskoden
+backup_policy|Brug mindst 8 tegn, et lille bogstav og et tal.
+backup_prepare|Forbered sikkerhedskopiering
+backup_open|Åbn backup-fil
+backup_unlock|Lås backup op
+backup_confirm|Vil du gendanne denne konto?
+backup_ready|Klar til at gemme
+backup_saved|Backup gemt
+backup_working|Arbejder...
+backup_error|Kunne ikke fuldføre handlingen. Tjek filen og adgangskoden, og prøv derefter igen.

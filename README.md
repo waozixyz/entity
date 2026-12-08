@@ -60,8 +60,16 @@ explicit commit after decryption. Failed writes retain the prepared restoration
 for retry; completed commits are idempotent. Callers invalidate the guard on any
 account/store lifecycle change, including switching away and back to the same
 owner. Export preparation and file saving are separate actions so the browser's
-save picker can run from a fresh user gesture. Encrypted backup and recovery UI
-remain unfinished.
+save picker can run from a fresh user gesture. `account/recovery-state.ts` and
+`account/recovery-view.tsx` provide the cancellable password, file selection,
+backup saving and confirmed restoration dialogs. Password fields clear when
+preparation starts or the dialog closes. Switching account/store scope cancels
+in-flight work; leaving the profile screen also cancels its dialog. New backups
+require the original password policy; existing backups accept their original
+password. File and account write failures stay visible and support retry.
+Opening these controls preserves unsaved profile edits. Embedded hosts opt in
+with `connectRecovery`; the standalone composition supplies the optional
+Argon2id, signing and text-file providers.
 `account/standalone.ts` composes the optional storage and
 signing providers, separately from account state and screen controls.
 
@@ -96,6 +104,6 @@ transport. Reading original appearance documents retains their persisted fields;
 unknown or malformed selections are rejected without changing the caller's state.
 
 Still required for the complete port: the remaining profile/account screens and preferences,
-encrypted backup/recovery and switching UI, authenticated Mesh
+account switching and preferences UI, authenticated Mesh
 transport, picture-unlock storage/sync, records and the original extension flows.
 The picture and appearance modules alone do not establish account or app parity.

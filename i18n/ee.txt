@@ -23,3 +23,16 @@ account_changed|Akɔntabubu si wotia la trɔ. Gbugbɔ ʋu screen sia hafi nàyi 
 account_read_error|Mete ŋu xlẽ alo da asi ɖe akɔntabubu si wodzra ɖo la dzi o. Wodzra eƒe faɛlwo ɖo.
 account_write_error|Mete ŋu dzra akɔnta ƒe tɔtrɔa ɖo o.
 cancel|Te fli ɖe eme
+backup_title|Akɔntabubu ƒe kɔpi
+restore_title|Gbugbɔ akɔnta ɖo
+backup_password|Nyagbe ɣaɣla
+backup_repeat|Gbugbɔ gblɔ nyagbe ɣaɣla
+backup_policy|Zã ŋɔŋlɔdzesi 8 ya teti, ŋɔŋlɔdzesi sue kple xexlẽdzesi.
+backup_prepare|Dzra backup ɖo
+backup_open|Ʋu backup file
+backup_unlock|Ʋu backup ƒe ʋuʋu
+backup_confirm|Gbugbɔ nuŋlɔɖi sia ɖo anyia?
+backup_ready|Wole klalo be yewoaɖe ga
+backup_saved|Wodzra backup ɖo
+backup_working|Dɔwɔwɔ...
+backup_error|Mete ŋu wu dɔwɔwɔa nu o. Kpɔ faɛl la kple nyagbea ɖa, emegbe nàgadze agbagba ake.

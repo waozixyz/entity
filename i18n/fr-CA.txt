@@ -23,3 +23,16 @@ account_changed|Le compte sélectionné a changé. Rouvrez cet écran avant de c
 account_read_error|Impossible de lire ou de valider le compte enregistré. Ses dossiers ont été conservés.
 account_write_error|Impossible d'enregistrer le changement de compte.
 cancel|Annuler
+backup_title|Sauvegarder le compte
+restore_title|Restaurer le compte
+backup_password|Mot de passe
+backup_repeat|Répéter le mot de passe
+backup_policy|Utilisez au moins 8 caractères, une lettre minuscule et un chiffre.
+backup_prepare|Préparer la sauvegarde
+backup_open|Ouvrir le fichier de sauvegarde
+backup_unlock|Déverrouiller la sauvegarde
+backup_confirm|Restaurer ce compte ?
+backup_ready|Prêt à enregistrer
+backup_saved|Sauvegarde enregistrée
+backup_working|Traitement en cours…
+backup_error|Impossible de terminer l'opération. Vérifiez le fichier et le mot de passe, puis réessayez.

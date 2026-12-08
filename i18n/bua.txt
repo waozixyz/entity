@@ -23,3 +23,16 @@ account_changed|Шэлэгдэhэн данса хубилба. Үргэлжэл�
 account_read_error|Хадагалагдаһан данса уншажа гү, али баталжа шадаагүй. Тэрэнэй файлнууд хадагалагдаһан байна.
 account_write_error|Дансын хубилалта хадагалжа шадаагүй.
 cancel|Болюулха
+backup_title|Нөөсэ данса
+restore_title|Данса һэргээхэ
+backup_password|Нуурай үгэ
+backup_repeat|Нуурай үгэ дабтаха
+backup_policy|8-һаа багагүй үзэг, бага үзэг, тоо хэрэглэхэ.
+backup_prepare|Нөөсэ бэлдэхэ
+backup_open|Нөөсэ файл нээхэ
+backup_unlock|Нөөсэ түлхюур нээхэ
+backup_confirm|Энэ данса һэргээхэ гү?
+backup_ready|Хадагалхада бэлэн
+backup_saved|Нөөсэ хадагалагдаа
+backup_working|Ажаллажа байна...
+backup_error|Үйлэдбэри дүүргэжэ шадаагүй. Файл ба нууц үгэ шалгаад, дахин туршагты.

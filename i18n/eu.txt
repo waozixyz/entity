@@ -23,3 +23,16 @@ account_changed|Hautatutako kontua aldatu da. Ireki berriro pantaila hau jarrait
 account_read_error|Ezin izan da gordetako kontua irakurri edo balioztatu. Bere fitxategiak gorde dira.
 account_write_error|Ezin izan da kontu aldaketa gorde.
 cancel|Utzi
+backup_title|Egin kontuaren babeskopia
+restore_title|Berrezarri kontua
+backup_password|Pasahitza
+backup_repeat|Errepikatu pasahitza
+backup_policy|Erabili gutxienez 8 karaktere, letra xehe bat eta zenbaki bat.
+backup_prepare|Prestatu babeskopia
+backup_open|Ireki babeskopia fitxategia
+backup_unlock|Desblokeatu babeskopia
+backup_confirm|Kontu hau leheneratu?
+backup_ready|Gordetzeko prest
+backup_saved|Babeskopia gorde da
+backup_working|Lan egiten…
+backup_error|Ezin izan da eragiketa burutu. Egiaztatu fitxategia eta pasahitza, eta saiatu berriro.

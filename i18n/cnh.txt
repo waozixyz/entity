@@ -23,3 +23,16 @@ account_changed|Thimmi account cu aa thleng. Pehzulh hlanah hi screen hi on ttha
 account_read_error|A chiahmi account kha rel khawh le fehter khawh a si lo. A file pawl cu chiah an si cang.
 account_write_error|Account thlennak kha chiah khawh a si lo.
 cancel|Cancel
+backup_title|Account chiah
+restore_title|Account remh ṭhan
+backup_password|Password
+backup_repeat|Password kha chim tthan
+backup_policy|A tlawmbik cafang 8, cafang hmete le nambar hmang.
+backup_prepare|Backup timhtuah
+backup_open|Backup file kha on
+backup_unlock|Backup kha on
+backup_confirm|Hi account hi remh ṭhan?
+backup_ready|Khamh awkah timhcia a si cang
+backup_saved|Backup cu chiah a si cang
+backup_working|Riantuan...
+backup_error|Operation cu a dih kho lo. File le password kha zoh, cun i zuam tthan.

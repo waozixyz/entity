@@ -23,3 +23,16 @@ account_changed|La cuenta seleccionada ha cambiado. Vuelve a abrir esta pantalla
 account_read_error|No se pudo leer o validar la cuenta guardada. Se han conservado sus archivos.
 account_write_error|No se pudo guardar el cambio de cuenta.
 cancel|Cancelar
+backup_title|Crear copia de seguridad de la cuenta
+restore_title|Restaurar cuenta
+backup_password|Contraseña
+backup_repeat|Repetir contraseña
+backup_policy|Utilice al menos 8 caracteres, una letra minúscula y un número.
+backup_prepare|Preparar copia de seguridad
+backup_open|Abrir archivo de copia de seguridad
+backup_unlock|Desbloquear copia de seguridad
+backup_confirm|¿Restaurar esta cuenta?
+backup_ready|Listo para guardar
+backup_saved|Copia de seguridad guardada
+backup_working|Procesando…
+backup_error|No se pudo completar la operación. Verifique el archivo y la contraseña y vuelva a intentarlo.

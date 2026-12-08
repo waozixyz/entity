@@ -23,3 +23,16 @@ account_changed|Akawunti erongooseddwa yakyuka. Ddamu ggulawo screen eno nga ton
 account_read_error|Teyasobodde kusoma oba kukakasa akawunti eterekeddwa. Fayiro zaayo zikuumiddwa.
 account_write_error|Teyasobodde kutereka nkyukakyuka ya akawunti.
 cancel|Okusazaamu
+backup_title|Akawunti ya Back up
+restore_title|Okuzzaawo akawunti
+backup_password|Ekigambo ky’okuyita
+backup_repeat|Ddamu ekigambo ky’okuyingira
+backup_policy|Kozesa ennukuta ezitakka wansi wa 8, ennukuta entono n’ennamba.
+backup_prepare|Tegeka backup
+backup_open|Ggulawo fayiro ya backup
+backup_unlock|Sumulula backup
+backup_confirm|Okuzzaawo akawunti eno?
+backup_ready|Mwetegefu okutereka
+backup_saved|Backup eterekeddwa
+backup_working|Okukola...
+backup_error|Teyasobodde kumaliriza kulongoosa. Kebera fayiro ne password, olwo ogezeeko nate.

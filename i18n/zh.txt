@@ -23,3 +23,16 @@ account_changed|所选账户已更改。请重新打开此页面后再继续。
 account_read_error|无法读取或验证已保存的账户。其文件已保留。
 account_write_error|无法保存账户更改。
 cancel|取消
+backup_title|备份账号
+restore_title|恢复账号
+backup_password|密码
+backup_repeat|重复密码
+backup_policy|至少使用 8 个字符、一个小写字母和一个数字。
+backup_prepare|准备备份
+backup_open|打开备份文件
+backup_unlock|解锁备份
+backup_confirm|恢复此账号？
+backup_ready|准备保存
+backup_saved|备份已保存
+backup_working|正在处理…
+backup_error|无法完成操作。检查文件和密码，然后重试。

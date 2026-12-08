@@ -23,3 +23,16 @@ account_changed|O conto seleçionou o l'é cangiou. Arvî torna sto schermo avan
 account_read_error|No l'é stæto poscibile leze ò validâ o conto sarvou. I seu file son stæti conservæ.
 account_write_error|No l'é stæto poscibile sarvâ o cangiamento do conto.
 cancel|Annulla
+backup_title|Conto de backup
+restore_title|Restaurâ o conto .
+backup_password|Password .
+backup_repeat|Repetî a password .
+backup_policy|Utilizzâ a-o manco 8 caratteri, unna lettia minuscola e un numero.
+backup_prepare|Preparâ o backup .
+backup_open|Arvî o file de backup .
+backup_unlock|Sbloccâ o backup .
+backup_confirm|Restaurâ sto conto?
+backup_ready|Pronti pe sarvâ .
+backup_saved|O backup sarvou
+backup_working|Travaggiâ...
+backup_error|No l'é stæto poscibile completâ l'operaçion. Controllâ o file e a password, e dapeu provâ torna.

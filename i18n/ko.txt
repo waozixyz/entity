@@ -23,3 +23,16 @@ account_changed|선택한 계정이 변경되었습니다. 이 화면을 다시 
 account_read_error|저장된 계정을 읽거나 확인하지 못했습니다. 파일은 보존되었습니다.
 account_write_error|계정 변경 사항을 저장하지 못했습니다.
 cancel|취소
+backup_title|계정 백업
+restore_title|계정 복원
+backup_password|비밀번호
+backup_repeat|비밀번호 반복
+backup_policy|8자 이상, 소문자, 숫자를 사용하세요.
+backup_prepare|백업 준비
+backup_open|백업 파일 열기
+backup_unlock|백업 잠금 해제
+backup_confirm|이 계정을 복원하시겠습니까?
+backup_ready|저장 준비 완료
+backup_saved|백업이 저장되었습니다
+backup_working|처리 중…
+backup_error|작업을 완료할 수 없습니다. 파일과 비밀번호를 확인한 후 다시 시도하세요.

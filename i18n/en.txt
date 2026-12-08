@@ -23,3 +23,16 @@ account_changed|The selected account changed. Reopen this screen before continui
 account_read_error|Could not read or validate the saved account. Its files have been kept.
 account_write_error|Could not save the account change.
 cancel|Cancel
+backup_title|Back up account
+restore_title|Restore account
+backup_password|Password
+backup_repeat|Repeat password
+backup_policy|Use at least 8 characters, a lowercase letter and a number.
+backup_prepare|Prepare backup
+backup_open|Open backup file
+backup_unlock|Unlock backup
+backup_confirm|Restore this account?
+backup_ready|Ready to save
+backup_saved|Backup saved
+backup_working|Working…
+backup_error|Could not complete the operation. Check the file and password, then try again.

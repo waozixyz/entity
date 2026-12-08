@@ -23,3 +23,16 @@ account_changed|‘t Geselecteerde account is veranderd. Maak dit scherm weer op
 account_read_error|Kon ‘t opgesjlage rekening neet leze of validere. De bestande zien bewaord.
 account_write_error|Kon de accountverandering neet opsjlaon.
 cancel|Annulere
+backup_title|Reservekopie
+restore_title|Rekeun hersjtèlle
+backup_password|Wachtwoord
+backup_repeat|Herhaol wachtwoord
+backup_policy|Gebruik op z’n mins 8 teikens, ‘n kleine letter en ‘n getal.
+backup_prepare|Maak reservekopie veur
+backup_open|Open backupbestand
+backup_unlock|Reservekopie ontgrendele
+backup_confirm|Dit account hersjtèlle?
+backup_ready|Klaar um op te slaon
+backup_saved|Reservekopie opgeslage
+backup_working|Werkende…
+backup_error|Kon de bewerking neet voltooie. Controleer ut bestand en ut wachtwoord, en probeer dan nog ummer.

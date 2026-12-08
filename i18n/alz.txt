@@ -23,3 +23,16 @@ account_changed|Akaunti ma juyero ulokore. Yab screen eni kendu mapodi imediri.
 account_read_error|Ecopu ngo kwanu nyo yiko akaunti ma jugwoku. Fail pare jugwoko.
 account_write_error|Ecopu ngo gwoko aloka loka mi akaunti.
 cancel|Wek
+backup_title|Gwoko akaunti
+restore_title|Dwok akaunti
+backup_password|Lanyuth
+backup_repeat|Dwok wang dhugola
+backup_policy|Ti ku coc 8, coc ma nok man namba.
+backup_prepare|Yub backup
+backup_open|Yab waraga mi gwoko piny
+backup_unlock|Yab backup
+backup_confirm|Dwok akaunti eni?
+backup_ready|Atera mi gwoko
+backup_saved|Gwok ma jugwoko
+backup_working|Tic...
+backup_error|Ecopu ngo daru tic ne. Nen file man password, man tem kendu.

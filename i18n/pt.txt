@@ -23,3 +23,16 @@ account_changed|A conta selecionada mudou. Abra esta tela novamente antes de con
 account_read_error|Não foi possível ler ou validar a conta salva. Seus arquivos foram preservados.
 account_write_error|Não foi possível salvar a mudança de conta.
 cancel|Cancelar
+backup_title|Fazer backup da conta
+restore_title|Restaurar conta
+backup_password|Senha
+backup_repeat|Repita a senha
+backup_policy|Use pelo menos 8 caracteres, uma letra minúscula e um número.
+backup_prepare|Preparar backup
+backup_open|Abra o arquivo de backup
+backup_unlock|Desbloquear backup
+backup_confirm|Restaurar esta conta?
+backup_ready|Pronto para salvar
+backup_saved|Backup salvo
+backup_working|Processando…
+backup_error|Não foi possível concluir a operação. Verifique o arquivo e a senha e tente novamente.

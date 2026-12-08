@@ -23,3 +23,16 @@ account_changed|Akun yang dipilih berubah. Buka lagi layar ini sebelum lanjut.
 account_read_error|Gak bisa baca atau validasi akun yang disimpan. Berkas-berkasnya udah disimpan.
 account_write_error|Gak bisa nyimpen perubahan akun.
 cancel|Batal
+backup_title|Cadangan akun
+restore_title|Pulihin akun
+backup_password|Kata sandi
+backup_repeat|Ulang kata sandi
+backup_policy|Pake minimal 8 karakter, huruf kecil dan angka.
+backup_prepare|Siapin cadangan
+backup_open|Buka file cadangan
+backup_unlock|Buka kunci cadangan
+backup_confirm|Ngembaliin akun ini?
+backup_ready|Siap buat nyimpen
+backup_saved|Cadangan disimpan
+backup_working|Kerja...
+backup_error|Gak bisa nyelesain operasi. Cek file dan kata sandinya, trus coba lagi.

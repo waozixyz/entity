@@ -23,3 +23,16 @@ account_changed|Akun na ipilih domma mubah. Buka use layar on paima manoruskon.
 account_read_error|Lang boi mambasa atap pe mangsahkon akun na dob isimpan. Berkas-berkasni domma isimpan.
 account_write_error|Lang boi isimpan perubahan akun.
 cancel|Batalhon
+backup_title|Cadangan akun
+restore_title|Paulakkon akun
+backup_password|Sandi
+backup_repeat|Ulang ma sandi
+backup_policy|Pakei ma saotikni 8 karakter, sada huruf na etek pakon sada nomor.
+backup_prepare|Pasirsirhon cadangan
+backup_open|Buka file cadangan
+backup_unlock|Buka kunci cadangan
+backup_confirm|Paulakhon akun on?
+backup_ready|Siap laho menyimpan
+backup_saved|Cadangan domma isimpan
+backup_working|Marhorja...
+backup_error|Lang boi salosei operasi ai. Pareksa ma file pakon sandi, dob ai coba ma use.

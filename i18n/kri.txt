@@ -23,3 +23,16 @@ account_changed|Di akɔn we dɛn pik chenj. Opin dis skrin bak bifo yu kɔntinyu
 account_read_error|Nɔ ebul fɔ rid ɔ validet di akɔn we dɛn dɔn sev. Dɛn dɔn kip in fayl dɛn.
 account_write_error|Nɔ bin ebul fɔ sev di chenj na di akɔn.
 cancel|Kansel fɔ di wok
+backup_title|Bak-ap akɔn
+restore_title|Ristɔr di akɔn
+backup_password|Paswɔd
+backup_repeat|Ripit paswɔd
+backup_policy|Yuz at le 8 aks, wan smɔl lɛta ɛn wan nɔmba.
+backup_prepare|Pripia bak-ap
+backup_open|Opin bak-ap fayl
+backup_unlock|Ɔnlɔk bak-ap
+backup_confirm|Fɔ mek dis akɔn kam bak?
+backup_ready|Rɛdi fɔ sev
+backup_saved|Dɛn dɔn sev bak-ap
+backup_working|We dɛn de wok...
+backup_error|I nɔ bin ebul fɔ dɔn di ɔpreshɔn. Chek di fayl ɛn paswɔd, dɔn tray bak.

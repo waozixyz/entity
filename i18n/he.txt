@@ -23,3 +23,16 @@ account_changed|החשבון שנבחר השתנה. פתח מחדש את המס�
 account_read_error|לא ניתן היה לקרוא או לאמת את החשבון השמור. התיקים שלה נשמרו.
 account_write_error|לא ניתן לשמור את שינוי החשבון.
 cancel|בטל
+backup_title|גיבוי חשבון
+restore_title|שחזר חשבון
+backup_password|סיסמה
+backup_repeat|חזור על הסיסמה
+backup_policy|השתמש ב-8 תווים לפחות, באות קטנה ומספר.
+backup_prepare|הכן גיבוי
+backup_open|פתח את קובץ הגיבוי
+backup_unlock|בטל נעילת גיבוי
+backup_confirm|לשחזר את החשבון הזה?
+backup_ready|מוכן לשמור
+backup_saved|הגיבוי נשמר
+backup_working|עובד...
+backup_error|לא ניתן להשלים את הפעולה. בדוק את הקובץ והסיסמה ולאחר מכן נסה שוב.

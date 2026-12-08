@@ -23,3 +23,16 @@ account_changed|Akun sane kapilih punika kauwah. Bukak malih layar puniki saduru
 account_read_error|Tan prasida ngwacen utawi ngevalidasi akun sane kasimpen. Berkas-berkasnyané sampun kasimpen.
 account_write_error|Tan prasida nyimpen pauwahan akun.
 cancel|Ngingsirang
+backup_title|Cadangan akun
+restore_title|Waliang akun
+backup_password|Sandi
+backup_repeat|Wawanin sandi
+backup_policy|Anggen paling kidik 8 aksara, aksara alit miwah angka.
+backup_prepare|Nyayagayang cadangan .
+backup_open|Bukak berkas cadangan
+backup_unlock|Bukak kunci cadangan
+backup_confirm|Ngawaliang akun puniki?
+backup_ready|Siaga pacang nyimpen .
+backup_saved|Cadangan sampun kasimpen
+backup_working|Makarya...
+backup_error|Tan prasida muputang operasi. Priksa berkas lan sandi, raris indayang malih.

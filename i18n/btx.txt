@@ -23,3 +23,16 @@ account_changed|Rekening si ipilih e berubah. Buka mulihi layar enda ope denga i
 account_read_error|La banci ibaca ntah pe isahken akun si isimpan. Berkas-berkasna enggo isimpan.
 account_write_error|La banci isimpan perubahen rekening.
 cancel|Batalken .
+backup_title|Cadangan akun .
+restore_title|Mulihken akun .
+backup_password|Kata sandi .
+backup_repeat|Ulangi kata sandi .
+backup_policy|Gunaken sitikna 8 huruf, sada huruf kitik ras sada angka.
+backup_prepare|Sikapken cadangan .
+backup_open|Buka file cadangan .
+backup_unlock|Buka kunci cadangan .
+backup_confirm|Mulihken nge akun enda?
+backup_ready|Siap guna nelamatken .
+backup_saved|Cadangan si isimpan .
+backup_working|Erdahin...
+backup_error|La banci dung operasi e. Perdiateken file ras kata sandi, kenca si e cubaken mulihi.

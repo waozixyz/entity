@@ -23,3 +23,16 @@ account_changed|Odabrani račun je promijenjen. Ponovno otvorite ovaj zaslon pri
 account_read_error|Nije moguće pročitati ili potvrditi spremljeni račun. Njegovi dosjei su sačuvani.
 account_write_error|Nije moguće spremiti promjenu računa.
 cancel|Poništiti
+backup_title|Sigurnosna kopija računa
+restore_title|Vrati račun
+backup_password|Lozinka
+backup_repeat|Ponovi lozinku
+backup_policy|Koristite najmanje 8 znakova, malo slovo i broj.
+backup_prepare|Pripremite sigurnosnu kopiju
+backup_open|Otvori datoteku sigurnosne kopije
+backup_unlock|Otključajte sigurnosnu kopiju
+backup_confirm|Vratiti ovaj račun?
+backup_ready|Spremni za spremanje
+backup_saved|Sigurnosna kopija spremljena
+backup_working|Radi...
+backup_error|Nije moguće dovršiti operaciju. Provjerite datoteku i lozinku, a zatim pokušajte ponovno.

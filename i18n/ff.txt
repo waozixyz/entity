@@ -23,3 +23,16 @@ account_changed|Konte cuɓaaɗe ɗee mbayliima. Uddit ndee ekran hade maa jokkud
 account_read_error|Waawaa janngude walla tabitinde konte hisnaaɗe ɗee. Dosiyeeji mayre keɓaama.
 account_write_error|Waawaa hisnude waylo konte.
 cancel|Ɓooygol
+backup_title|Konte backup
+restore_title|Wartirde konte
+backup_password|Konngol
+backup_repeat|Fuɗɗito konngol
+backup_policy|Huutoro ko famɗi fof alkule 8, alkulal tokosal e limoore.
+backup_prepare|Pewjanɗe backup
+backup_open|Uddit fiilngo backup
+backup_unlock|Uddit backup
+backup_confirm|Wartirde ndee hiisa?
+backup_ready|Heɓde hisnude
+backup_saved|Backup hisnaama
+backup_working|Golle...
+backup_error|Waawaa timminde golle ɗee. Ƴeewto fiilngo ngoo e konngol ngol, caggal ɗuum ƴeewto.

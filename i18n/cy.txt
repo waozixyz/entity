@@ -23,3 +23,16 @@ account_changed|Newidiwyd y cyfrif dewisedig. Ailagor y sgrin hon cyn parhau.
 account_read_error|Methu darllen na dilysu'r cyfrif a gadwyd. Mae ei ffeiliau wedi'u cadw.
 account_write_error|Methu cadw'r newid cyfrif.
 cancel|Diddymu
+backup_title|Cyfrif wrth gefn
+restore_title|Adfer cyfrif
+backup_password|Cyfrinair
+backup_repeat|Ailadrodd cyfrinair
+backup_policy|Defnyddiwch o leiaf 8 nod, llythyren fach a rhif.
+backup_prepare|Paratoi copi wrth gefn
+backup_open|Agor ffeil wrth gefn
+backup_unlock|Datgloi copi wrth gefn
+backup_confirm|Adfer y cyfrif hwn?
+backup_ready|Yn barod i arbed
+backup_saved|Copi wrth gefn wedi'i gadw
+backup_working|Yn gweithio…
+backup_error|Methu â chwblhau'r llawdriniaeth. Gwiriwch y ffeil a'r cyfrinair, yna ceisiwch eto.

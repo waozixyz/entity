@@ -23,3 +23,16 @@ account_changed|Hesabê hilbijartî guherî. Berî ku dom bike vê ekranê ji n�
 account_read_error|Nikaribû hesabê tomarkirî bixwîne an rast bike. Dosyayên wê hatine parastin.
 account_write_error|Guherîna hesabê nehat tomarkirin.
 cancel|Betal bike
+backup_title|Hesabê paşvekişandinê
+restore_title|Hesabê nûve bike
+backup_password|Şîfre
+backup_repeat|Şîfreya dubare bike
+backup_policy|Bi kêmanî 8 tîp, tîpek piçûk û hejmarek bikar bînin.
+backup_prepare|Piştgiriyê amade bikin
+backup_open|Pelê hilanînê veke
+backup_unlock|Vekirina hilanînê
+backup_confirm|Vî hesabî vegere?
+backup_ready|Ji bo xilaskirinê amade ye
+backup_saved|Piştgir hate tomarkirin
+backup_working|Xebat…
+backup_error|Nekarî operasyonê temam bike. Pelê û şîfreyê kontrol bikin, paşê dîsa biceribînin.

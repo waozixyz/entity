@@ -23,3 +23,16 @@ account_changed|Izabrani nalog je promenjen. Ponovo otvorite ovaj ekran prije ne
 account_read_error|Nije moguće pročitati ili potvrditi sačuvani nalog. Njegovi dosijei su sačuvani.
 account_write_error|Nije moguće sačuvati promjenu računa.
 cancel|Otkaži
+backup_title|Napravite rezervnu kopiju računa
+restore_title|Vrati nalog
+backup_password|Lozinka
+backup_repeat|Ponovite lozinku
+backup_policy|Koristite najmanje 8 znakova, malo slovo i broj.
+backup_prepare|Pripremite rezervnu kopiju
+backup_open|Otvorite datoteku sigurnosne kopije
+backup_unlock|Otključaj rezervnu kopiju
+backup_confirm|Vratiti ovaj račun?
+backup_ready|Spreman za spremanje
+backup_saved|Sigurnosna kopija je sačuvana
+backup_working|Radni…
+backup_error|Nije moguće završiti operaciju. Provjerite datoteku i lozinku, a zatim pokušajte ponovo.

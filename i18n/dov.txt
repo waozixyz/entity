@@ -23,3 +23,16 @@ account_changed|Akaunti yakasalwa yakasanduka. Jula alimwi chipekupeku eechi kat
 account_read_error|Tachikonzyi kubala naa kusinizya akaunti yakabamba. Mafayela aayo akabambwa.
 account_write_error|Tachikonzeka kubamba kusanduka kwaakkawunti.
 cancel|Kuleka
+backup_title|Kubamba akaunti
+restore_title|Bweedezya akaunti
+backup_password|Pasiwedi
+backup_repeat|Kwiinduluka ipasiwedi
+backup_policy|Belesya mabala aatasiki kuli cisambomwe, bbala lisyoonto anamba.
+backup_prepare|Libambila zyakuyobola
+backup_open|Jula fayela lyakuyobola
+backup_unlock|Jula chikwabilizyo
+backup_confirm|Kubweedezya akaunti eeyi?
+backup_ready|Kulibambila kuvwuna
+backup_saved|Kubamba kwakakwabililwa
+backup_working|Kubeleka...
+backup_error|Taakwe naakakonzya kumanizya mulimo. Langa fayela a pasiwedi, mpawo usole alimwi.

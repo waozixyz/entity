@@ -23,3 +23,16 @@ account_changed|An canza asusun da aka zaɓa. Sake buɗe wannan allon kafin a ci
 account_read_error|Ba a iya karantawa ko inganta asusun da aka ajiye ba. An adana fayilolinsa.
 account_write_error|Ba a iya ajiye canjin asusun ba.
 cancel|Soke
+backup_title|Ajiye asusu
+restore_title|Maida asusu
+backup_password|Kalmar sirri
+backup_repeat|Maimaita kalmar sirri
+backup_policy|Yi amfani da aƙalla haruffa 8, ƙaramin harafi da lamba.
+backup_prepare|Shirya madadin
+backup_open|Buɗe fayil ɗin madadin
+backup_unlock|Buɗe madadin
+backup_confirm|Maida wannan asusun?
+backup_ready|Shirye don ajiyewa
+backup_saved|Ajiyayyen Ajiyayyen
+backup_working|Yana aiki…
+backup_error|An kasa kammala aikin. Duba fayil ɗin da kalmar wucewa, sannan a sake gwadawa.

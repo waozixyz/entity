@@ -23,3 +23,16 @@ account_changed|Valinn reikningur breyttist. Opnaðu þennan skjá aftur áður 
 account_read_error|Gat ekki lesið eða staðfest vistaða reikninginn. Skrár þess hafa verið geymdar.
 account_write_error|Gat ekki vistað reikningsbreytinguna.
 cancel|Hætta við
+backup_title|Taktu öryggisafrit af reikningi
+restore_title|Endurheimta reikning
+backup_password|Lykilorð
+backup_repeat|Endurtaktu lykilorð
+backup_policy|Notaðu að minnsta kosti 8 stafi, lítinn staf og tölu.
+backup_prepare|Undirbúa öryggisafrit
+backup_open|Opnaðu öryggisafrit
+backup_unlock|Opnaðu öryggisafrit
+backup_confirm|Endurheimta þennan reikning?
+backup_ready|Tilbúið til vistunar
+backup_saved|Afrit vistað
+backup_working|Vinnur…
+backup_error|Ekki tókst að ljúka aðgerðinni. Athugaðu skrána og lykilorðið og reyndu svo aftur.

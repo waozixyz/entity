@@ -23,3 +23,16 @@ account_changed|Akun sing dipilih diganti. Bukak maneh layar iki sadurunge nerus
 account_read_error|Ora bisa maca utawa ngesyahke akun sing disimpen. File-file kasebut disimpen.
 account_write_error|Ora bisa nyimpen owah-owahan akun.
 cancel|Batal
+backup_title|Gawe serep akun
+restore_title|Mulihake akun
+backup_password|Tembung sandhi
+backup_repeat|Baleni tembung sandhi
+backup_policy|Gunakake paling ora 8 karakter, huruf cilik lan nomer.
+backup_prepare|Siapke serep
+backup_open|Bukak file serep
+backup_unlock|Mbukak kunci serep
+backup_confirm|Mulihake akun iki?
+backup_ready|Siap nyimpen
+backup_saved|Gawe serep disimpen
+backup_working|Kerja…
+backup_error|Ora bisa ngrampungake operasi. Priksa file lan sandhi, banjur coba maneh.

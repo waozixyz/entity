@@ -23,3 +23,16 @@ account_changed|Pasirinkta paskyra pasikeitė. Prieš tęsdami iš naujo atidary
 account_read_error|Nepavyko perskaityti arba patvirtinti išsaugotos paskyros. Jos bylos buvo saugomos.
 account_write_error|Nepavyko išsaugoti paskyros pakeitimo.
 cancel|Atšaukti
+backup_title|Atsarginė paskyros kopija
+restore_title|Atkurti paskyrą
+backup_password|Slaptažodis
+backup_repeat|Pakartokite slaptažodį
+backup_policy|Naudokite bent 8 simbolius, mažąją raidę ir skaičių.
+backup_prepare|Paruoškite atsarginę kopiją
+backup_open|Atidarykite atsarginės kopijos failą
+backup_unlock|Atrakinti atsarginę kopiją
+backup_confirm|Atkurti šią paskyrą?
+backup_ready|Paruošta išsaugoti
+backup_saved|Atsarginė kopija išsaugota
+backup_working|Dirba…
+backup_error|Nepavyko užbaigti operacijos. Patikrinkite failą ir slaptažodį, tada bandykite dar kartą.

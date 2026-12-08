@@ -23,3 +23,16 @@ account_changed|Valitud konto muutus. Enne jätkamist avage see ekraan uuesti.
 account_read_error|Salvestatud kontot ei õnnestunud lugeda ega kinnitada. Selle toimikud on säilinud.
 account_write_error|Konto muudatust ei õnnestunud salvestada.
 cancel|Tühista
+backup_title|Varunda konto
+restore_title|Taasta konto
+backup_password|Parool
+backup_repeat|Korda parooli
+backup_policy|Kasutage vähemalt 8 tähemärki, väiketähti ja numbrit.
+backup_prepare|Valmistage ette varukoopia
+backup_open|Ava varukoopiafail
+backup_unlock|Avage varukoopia
+backup_confirm|Kas taastada see konto?
+backup_ready|Salvestamiseks valmis
+backup_saved|Varukoopia salvestatud
+backup_working|Töötab…
+backup_error|Toimingut ei saanud lõpule viia. Kontrollige faili ja parooli ning proovige uuesti.

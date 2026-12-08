@@ -23,3 +23,16 @@ account_changed|चयनित खाता बदल गा है। जा�
 account_read_error|सहेजे गए खाता का पढ़ या सत्यापित नाहीं कीन जा सकत रहा। यहिके फाइल रखी गै बाय।
 account_write_error|खाता परिवर्तन का सहेजे नाहीं जा सकत रहा।
 cancel|रद्द करा
+backup_title|खाता का बैक अप लें
+restore_title|खाता बहाल करा
+backup_password|पासवर्ड
+backup_repeat|पासवर्ड दोहरावा
+backup_policy|कम से कम 8 अक्षर, एक छोट अक्षर अऊर एक संख्या का उपयोग करा।
+backup_prepare|बैकअप तैयार करा
+backup_open|बैकअप फ़ाइल खोलौ
+backup_unlock|बैकअप अनलॉक करा
+backup_confirm|ई खाता का बहाल करा जाय?
+backup_ready|बचावै के ताईं तैयार
+backup_saved|बैकअप सहेजा गा है
+backup_working|काम करत...
+backup_error|ऑपरेशन पूरा नाहीं कइ पावा। फ़ाइल अऊर पासवर्ड चेक करा, फिर फिर से कोशिश करा।
