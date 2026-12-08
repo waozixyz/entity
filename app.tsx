@@ -1,3 +1,5 @@
+import {systemTheme} from "../../modules/mui/system";
+const appearance=systemTheme();
 import {signal} from "ziran/ui";
 import {readData,writeData} from "ziran";
 import {t} from "./locale";
@@ -12,7 +14,7 @@ function setLocale(value:string) {
   }
 }
 export function App() {
-  return <main className="mui" lang={languageCodes[locale.value]} dir={languageDirections[locale.value]}>
+  return <main className={appearance.className()} style={appearance.style()} onFrame={appearance.frame} lang={languageCodes[locale.value]} dir={languageDirections[locale.value]}>
     <label htmlFor="entity-language">{t(locale.value,"language")}</label>
     <select id="entity-language" value={String(locale.value)} onChange={setLocale}>
       {languageNames.map((name,index)=><option key={languageCodes[index]} value={String(index)} lang={languageCodes[index]} dir={languageDirections[index]}>{name}</option>)}
@@ -20,4 +22,4 @@ export function App() {
     <ProfileScreen active={()=>true} locale={()=>locale.value} unlocked={()=>false}/>
   </main>;
 }
-export default <window title="Entity" w={700} h={800} bg="#ffffff"><App/></window>;
+export default <window title="Entity" w={700} h={800} bg={appearance.result.value.state==="ready"?appearance.result.value.theme.colors.window:undefined}><App/></window>;
