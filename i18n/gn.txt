@@ -1,0 +1,25 @@
+profile|Perfil rehegua
+back|Ojevy
+picture|Ta’anga perfil rehegua
+classic|Clásico rehegua
+abstract|Ñe’ẽ mbykymi
+name|Téra
+intention|Intención rehegua
+save|Oñongatu
+local_profile|Perfil local rehegua
+read_error|Ndaikatúi omoñe’ẽ pe perfil.
+save_error|Ndaikatúi oñongatu umi ñemoambue.
+invalid|Eipuru 63 byte hetave térape g̃uarã ha 127 byte intención-pe g̃uarã.
+language|Ñe’ẽ
+account|Cuenta rehegua
+account_guest|Ndaipóri cuenta ko tembipuru’ípe
+account_local|Cuenta oñeñongatúva ko tembipuru’ípe
+account_create|Ojapo cuenta
+account_sign_out|Osẽvo
+account_create_message|¿Ojapo peteĩ cuenta pyahu? Umi nde jepokuaa ko’áĝagua opyta ikuenta tee reheve.
+account_sign_out_message|Eñongatu raẽ nde llave. Peteĩ jekopytyjoja térã ambue tembipuru’i reike’ỹre ndaikatúi reike jey.
+account_keep_profile|Eñongatu che perfil réra ha che intención
+account_changed|Pe cuenta ojeporavóva oñemoambue. Eipe’a jey ko pantalla eñepyrũ mboyve.
+account_read_error|Ndaikatúi omoñe’ẽ térã ovalida pe cuenta oñeñongatúva. Oñeñongatuma umi archivo orekóva.
+account_write_error|Ndaikatúi oñongatu pe cuenta ñemoambue.
+cancel|Oñembogue haguã

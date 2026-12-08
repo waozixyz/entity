@@ -1,0 +1,25 @@
+profile|Profaịlụ
+back|Azụ
+picture|Foto profaịlụ
+classic|Omuma
+abstract|Abstract
+name|Aha
+intention|Ebumnuche
+save|Chekwa
+local_profile|Profaịlụ mpaghara
+read_error|Enweghị ike ịgụ profaịlụ.
+save_error|Enweghị ike ịchekwa mgbanwe.
+invalid|Jiri kacha 63 bytes maka aha na 127 bytes maka ebumnuche.
+language|Asụsụ
+account|Akaụntụ
+account_guest|Enweghị akaụntụ na ngwaọrụ a
+account_local|echekwara akaụntụ na ngwaọrụ a
+account_create|Mepụta akaụntụ
+account_sign_out|Wepụ
+account_create_message|Mepụta akaụntụ ọhụrụ? Omume gị ugbu a na-anọ na akaụntụ nke ha.
+account_sign_out_message|Buru ụzọ kwado igodo gị. Enweghị nkwado ndabere na mpaghara ma ọ bụ ngwaọrụ abanyela, ị nweghị ike ịbanye.
+account_keep_profile|Debe aha profaịlụ m na ebumnuche m
+account_changed|Akaụntụ ahọpụtara gbanwere. Mepee ihuenyo a tupu ịga n'ihu.
+account_read_error|Enweghị ike ịgụ ma ọ bụ kwado akaụntụ echekwara. Edokwala faịlụ ya.
+account_write_error|Enweghị ike ịchekwa mgbanwe akaụntụ ahụ.
+cancel|Kagbuo

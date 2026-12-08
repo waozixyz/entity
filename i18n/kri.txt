@@ -1,0 +1,25 @@
+profile|Prɔfayl
+back|Bak bak
+picture|Prɔfayl pikchɔ
+classic|Klasik we dɛn kɔl
+abstract|Abstrakt
+name|Nem fɔ di pɔsin
+intention|Di tin we yu want fɔ du
+save|Sev
+local_profile|Lokal prɔfayl
+read_error|Nɔ bin ebul fɔ rid di prɔfayl.
+save_error|Nɔ bin ebul fɔ sev chenj dɛn.
+invalid|Yuz at mɔst 63 bayt fɔ di nem ɛn 127 bayt fɔ di intenshɔn.
+language|Langwej we yu de tɔk
+account|Akɔn
+account_guest|Nɔ akɔn de na dis divays
+account_local|Akɔn we dɛn dɔn kip na dis divays
+account_create|Krio akɔn
+account_sign_out|Sayn aut
+account_create_message|Krio nyu akɔn? Di abit dɛn we yu gɛt naw de wit dɛn yon akɔn.
+account_sign_out_message|Bak yu ki fɔs. If yu nɔ gɛt bak-ap ɔ ɔda sayn-in divays yu nɔ go ebul fɔ sayn bak.
+account_keep_profile|Kip mi profayl nem ɛn wetin a want fɔ du
+account_changed|Di akɔn we dɛn pik chenj. Opin dis skrin bak bifo yu kɔntinyu.
+account_read_error|Nɔ ebul fɔ rid ɔ validet di akɔn we dɛn dɔn sev. Dɛn dɔn kip in fayl dɛn.
+account_write_error|Nɔ bin ebul fɔ sev di chenj na di akɔn.
+cancel|Kansel fɔ di wok

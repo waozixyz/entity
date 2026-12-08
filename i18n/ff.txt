@@ -1,0 +1,25 @@
+profile|Profaayiil
+back|Ko caggal
+picture|Natal mbaydi
+classic|Ko kalaas
+abstract|Ko limtaa
+name|Innde
+intention|Anniya
+save|Hisnude
+local_profile|Profaayiil nokku
+read_error|Waawaa janngude nate ɗee.
+save_error|Waawaa hisnude waylooji.
+invalid|Huutoro ko ɓuri heewde 63 bayt ngam innde e 127 bayt ngam anniya.
+language|Ɗemngal
+account|Hiisa
+account_guest|Alaa konte e nder ooɗoo kaɓirgal
+account_local|Konte keɓtinaaɗe e ooɗoo kaɓirgal
+account_create|Sosde konte
+account_sign_out|Siynude yaltude
+account_create_message|Sosde konte kese? Aadaaji maa jooni ɗii ina keddii e konte mum en.
+account_sign_out_message|Backup key maa ko adii. So a alaa backup walla kaɓirgal goɗɗal naatngal a waawaa naatde.
+account_keep_profile|Resndu innde am e anniya am
+account_changed|Konte cuɓaaɗe ɗee mbayliima. Uddit ndee ekran hade maa jokkude.
+account_read_error|Waawaa janngude walla tabitinde konte hisnaaɗe ɗee. Dosiyeeji mayre keɓaama.
+account_write_error|Waawaa hisnude waylo konte.
+cancel|Ɓooygol

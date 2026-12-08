@@ -1,0 +1,25 @@
+profile|Profil
+back|Mbalik
+picture|Gambar profil
+classic|Klasik
+abstract|Abstrak
+name|Asma
+intention|niyat
+save|Nyimpen
+local_profile|Profil lokal
+read_error|Ora bisa maca profil.
+save_error|Ora bisa nyimpen owah-owahan.
+invalid|Gunakake paling 63 bita kanggo jeneng lan 127 bita kanggo maksud.
+language|Basa
+account|Akun
+account_guest|Ora ana akun ing piranti iki
+account_local|Akun sing disimpen ing piranti iki
+account_create|Nggawe akun
+account_sign_out|Mlebu metu
+account_create_message|Nggawe akun anyar? Kebiasaan sampeyan saiki tetep nganggo akun dhewe.
+account_sign_out_message|Gawe serep kuncimu dhisik. Tanpa serep utawa piranti mlebu liyane sampeyan ora bisa mlebu maneh.
+account_keep_profile|Tansah jeneng profil lan niat
+account_changed|Akun sing dipilih diganti. Bukak maneh layar iki sadurunge nerusake.
+account_read_error|Ora bisa maca utawa ngesyahke akun sing disimpen. File-file kasebut disimpen.
+account_write_error|Ora bisa nyimpen owah-owahan akun.
+cancel|Batal

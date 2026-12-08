@@ -1,0 +1,25 @@
+profile|Pilikia
+back|Ka hope
+picture|Kii kii
+classic|Kahiko
+abstract|Puka
+name|Inoa
+intention|Manao
+save|Hoola
+local_profile|Pilikia kūloko
+read_error|ʻAʻole hiki ke heluhelu i ka ʻaoʻao.
+save_error|ʻAʻole hiki ke mālama i nā loli.
+invalid|E hoʻohana i ka 63 bytes no ka inoa a me 127 bytes no ka manaʻo.
+language|Olelo
+account|Helu
+account_guest|ʻAʻohe moʻokāki ma kēia mea hana
+account_local|Mālama ʻia ka moʻokāki ma kēia hāmeʻa
+account_create|Hana i ka mooolelo
+account_sign_out|Haʻalele
+account_create_message|Hana i mooolelo hou? ʻO kāu mau hana i kēia manawa e noho me kā lākou moʻokāki ponoʻī.
+account_sign_out_message|E hoʻihoʻi mua i kāu kī. Me ka ʻole o kahi hoʻihoʻi a i ʻole kahi mea i hoʻopaʻa inoa ʻia ʻaʻole hiki iā ʻoe ke hoʻopaʻa inoa hou.
+account_keep_profile|E mālama i koʻu inoa a me koʻu manaʻo
+account_changed|Ua hoololiia ka mooolelo i kohoia. E wehe hou i kēia pale ma mua o ka hoʻomau.
+account_read_error|ʻAʻole hiki ke heluhelu a hōʻoia i ka moʻokāki i mālama ʻia. Ua mālama ʻia kāna mau faila.
+account_write_error|ʻAʻole hiki ke mālama i ka hoʻololi moʻokāki.
+cancel|Hoopau

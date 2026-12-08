@@ -1,0 +1,25 @@
+profile|Profile ti profile
+back|Agsubli
+picture|Ladawan ti profile
+classic|Klasiko nga
+abstract|Abstrakto nga
+name|Nagan
+intention|Panggep
+save|Isalakan
+local_profile|Lokal a profile
+read_error|Saan a mabasa ti profile.
+save_error|Saan a maisalakan dagiti panagbalbaliw.
+invalid|Usaren ti kaaduan a 63 a byte para iti nagan ken 127 a byte para iti panggep.
+language|Pagsasao
+account|Kuenta
+account_guest|Awan ti account iti daytoy nga alikamen
+account_local|Naidulin ti account iti daytoy nga alikamen
+account_create|Mangaramid ti account
+account_sign_out|Agpirma
+account_create_message|Mangaramid ti baro nga account? Agtalinaed dagiti agdama nga ugali iti bukodda nga account.
+account_sign_out_message|I-back up nga umuna ti tulbekmo. No awan ti backup wenno sabali pay a signed-in device saanmo a mabalin ti ag-sign back.
+account_keep_profile|Idulin ti nagan ken panggep ti profile-ko
+account_changed|Nagbaliw ti napili nga account. Luktan manen daytoy nga iskrin sakbay nga ituloy.
+account_read_error|Saan a mabasa wenno mapasingkedan ti naidulin nga account. Naidulin dagiti file-na.
+account_write_error|Saan a mai-save ti panagbalbaliw ti account.
+cancel|Kanselaen

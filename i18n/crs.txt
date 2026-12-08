@@ -1,0 +1,25 @@
+profile|Profil
+back|Retourn
+picture|Portre profil
+classic|Klasik
+abstract|Rezime
+name|Non
+intention|lentansyon
+save|prezerv
+local_profile|Profil lokal
+read_error|Pa ti kapab lir sa profil.
+save_error|Pa'n kapab prezerv bann sanzman.
+invalid|servi o maksimonm 63 bytes pou non e 127 bytes pou lentansyon.
+language|Langaz
+account|Kont
+account_guest|napa kont lo sa laparey
+account_local|Kont in ganny prezerve lo sa laparey
+account_create|kree en kont
+account_sign_out|sorti
+account_create_message|kree en nouvo kont? ou bann labitid aktyel i reste avek zot prop kont.
+account_sign_out_message|fer en backup ou lakle avan. san en backup ou en lot laparey ki'n sinyen ou pa kapab sinyen ankor.
+account_keep_profile|gard mon non profil ek lentansyon
+account_changed|Kont selekte in sanze. reouver sa lekran avan kontinyen.
+account_read_error|Pa'n kapab lir oubyen valid sa kont ki'n ganny prezerve. Son bann dosye in ganny garde.
+account_write_error|Pa'n kapab prezerv sanzman kont.
+cancel|kennsel

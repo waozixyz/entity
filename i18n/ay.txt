@@ -1,0 +1,25 @@
+profile|Perfil ukax mä juk’a pachanakanwa
+back|Qhipa tuqiru
+picture|Perfil ukan uñacht’ayata
+classic|Clásico ukat juk’ampinaka
+abstract|Resumen ukax mä juk’a pachanakanwa
+name|Suti
+intention|Amtäwi
+save|Qhispiyaña
+local_profile|Perfil local ukaxa
+read_error|Janiw perfil uñakipt’añjamäkiti.
+save_error|Janiw mayjt’awinak qhispiyañjamäkiti.
+invalid|Jilapacha 63 bytes sutimpi apnaqaña ukhamaraki 127 bytes amtawimpi.
+language|Arunaka
+account|Cuenta ukax mä juk’a pachanakanwa
+account_guest|Aka dispositivonx janiw kuna cuentas utjkiti
+account_local|Cuenta ukax aka dispositivo ukan imatäxiwa
+account_create|Cuenta luraña
+account_sign_out|Uñt’ayasiñataki
+account_create_message|¿Machaq cuenta luraña? Jichha costumbrenakamax jupanakan cuentapampiw qhiparapxi.
+account_sign_out_message|Nayraqatax llave ukarux copia de seguridad lurañamawa. Jan mä copia de seguridad jan ukax yaqha dispositivo ukar mantañax utjkchi ukhax janiw wasitat mantañjamäkiti.
+account_keep_profile|Perfil suti ukat amtäwix imatäñapawa
+account_changed|Ajllit cuentax mayjt’ayatawa. Aka pantallaxa mayampi jist’arañawa janïra sarantkasaxa.
+account_read_error|Janiw qhispiyat cuenta liyt’añjamäkiti jan ukax chiqapar uñjañjamäkiti. Ukan archivonakapajj imatäjjewa.
+account_write_error|Janiw cuenta mayjt’ayañax qhispiyañjamäkiti.
+cancel|Cancelar sañ muni

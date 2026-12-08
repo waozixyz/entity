@@ -1,0 +1,25 @@
+profile|Profilo
+back|Reen
+picture|Profila bildo
+classic|Klasika
+abstract|Abstraktaĵo
+name|Nomo
+intention|Intenco
+save|Konservi
+local_profile|Loka profilo
+read_error|Ne eblis legi la profilon.
+save_error|Ne eblis konservi ŝanĝojn.
+invalid|Uzu maksimume 63 bajtojn por la nomo kaj 127 bajtojn por la intenco.
+language|Lingvo
+account|Konto
+account_guest|Neniu konto sur ĉi tiu aparato
+account_local|Konto konservita sur ĉi tiu aparato
+account_create|Krei konton
+account_sign_out|Eliru
+account_create_message|Ĉu krei novan konton? Viaj nunaj kutimoj restas kun sia propra konto.
+account_sign_out_message|Unue konservu vian ŝlosilon. Sen rezerva aŭ alia ensalutinta aparato vi ne povas reensaluti.
+account_keep_profile|Konservu mian profilnomon kaj intencon
+account_changed|La elektita konto ŝanĝiĝis. Remalfermu ĉi tiun ekranon antaŭ ol daŭrigi.
+account_read_error|Ne eblis legi aŭ validigi la konservitan konton. Ĝiaj dosieroj estis konservitaj.
+account_write_error|Ne eblis konservi la kontan ŝanĝon.
+cancel|Nuligi

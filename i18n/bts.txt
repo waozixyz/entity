@@ -1,0 +1,25 @@
+profile|Profil
+back|Mulak
+picture|Gambar profil
+classic|Klasik
+abstract|Abstrak
+name|Goran
+intention|Niat
+save|Simpan
+local_profile|Profil lokal
+read_error|Lang boi mambasa profil ai.
+save_error|Lang boi isimpan parubahan.
+invalid|Manggunahon paling bahat 63 byte bani goran pakon 127 byte bani maksud.
+language|Sahap
+account|Rekening
+account_guest|Lang dong akun bani perangkat on
+account_local|Akun na isimpan bani perangkat on
+account_create|Mambahen akun
+account_sign_out|Kaluar
+account_create_message|Mambahen akun na baru? Hasomalanmu sonari totap do bani akun ni sidea sandiri.
+account_sign_out_message|Bahen ma lobei kunci nasiam. Anggo lang dong cadangan atap alat na legan na dob masuk, lang boi nasiam masuk use.
+account_keep_profile|Simpan ma goran profilku pakon sura-surangku
+account_changed|Akun na ipilih domma mubah. Buka use layar on paima manoruskon.
+account_read_error|Lang boi mambasa atap pe mangsahkon akun na dob isimpan. Berkas-berkasni domma isimpan.
+account_write_error|Lang boi isimpan perubahan akun.
+cancel|Batalhon

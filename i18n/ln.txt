@@ -1,0 +1,25 @@
+profile|Profil ya makambo
+back|Kozonga sima
+picture|Elilingi ya profil
+classic|Ya kala
+abstract|Likambo ya mokuse
+name|Nkombo
+intention|Mokano
+save|Bomba
+local_profile|Profil ya esika
+read_error|Akokaki kotanga profil te.
+save_error|Ekokaki kobomba mbongwana te.
+invalid|Salelá ata 63 octets mpo na nkombo mpe 127 octets mpo na mokano.
+language|Monoko ya koloba
+account|Konte ya makambo
+account_guest|Compte moko te na dispositif oyo
+account_local|Compte oyo ebombami na aparɛyi oyo
+account_create|Kosala compte
+account_sign_out|Kobima na maboko
+account_create_message|Kosala compte ya sika? Mimeseno na yo ya lelo etikalaka na compte na bango moko.
+account_sign_out_message|Salá liboso sauvegarde ya fungola na yo. Soki ozali na sauvegarde to dispositif mosusu oyo okɔti te okoki kokɔta lisusu te.
+account_keep_profile|Bomba kombo ya profil na ngai mpe mokano na ngai
+account_changed|Compte oyo eponami ebongwanaki. Fungola lisusu écran oyo liboso ya kokoba.
+account_read_error|Ekokaki te kotanga to ko valider compte oyo ebombami. Ba dossiers na yango ebombami.
+account_write_error|Ekokaki te kobomba mbongwana ya compte.
+cancel|Kolongolama

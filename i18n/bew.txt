@@ -1,0 +1,25 @@
+profile|Profil
+back|Balik
+picture|Foto profil
+classic|Klasik
+abstract|Abstrak
+name|Nama
+intention|Niat
+save|Simpan
+local_profile|Profil lokal
+read_error|Gak bisa baca profilnya.
+save_error|Gak bisa nyimpen perubahan.
+invalid|Pake paling banyak 63 byte buat nama dan 127 byte buat niat.
+language|Bahasa
+account|Akun
+account_guest|Kagak ada akun di perangkat ini
+account_local|Akun disimpan di perangkat ini
+account_create|Bikin akun
+account_sign_out|Keluar
+account_create_message|Bikin akun baru? Kebiasaan lu sekarang tetep di akun mereka sendiri.
+account_sign_out_message|Cadangin kunci lu dulu. Tanpa cadangan atau perangkat lain yang udah masuk, lu kagak bisa masuk lagi.
+account_keep_profile|Simpan nama dan niat profil gue
+account_changed|Akun yang dipilih berubah. Buka lagi layar ini sebelum lanjut.
+account_read_error|Gak bisa baca atau validasi akun yang disimpan. Berkas-berkasnya udah disimpan.
+account_write_error|Gak bisa nyimpen perubahan akun.
+cancel|Batal

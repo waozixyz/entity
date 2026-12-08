@@ -1,0 +1,25 @@
+profile|itukutuku
+back|Lesu tale
+picture|Na iyaloyalo ni itukutuku
+classic|kilai levu
+abstract|Vakalekaleka
+name|Yaca
+intention|Na inaki
+save|Vakabula
+local_profile|Na itukutuku ni vanua
+read_error|E sega ni rawa ni wiliki na itukutuku.
+save_error|E sega ni rawa ni vakabulai na veisau.
+invalid|Vakayagataka ena levu duadua ni 63 na baiti me baleta na yaca kei na 127 na baiti me baleta na inaki.
+language|Vosa
+account|Akaude
+account_guest|Sega ni dua na akaude ena misini oqo .
+account_local|Akaude maroroi ena misini oqo .
+account_create|Cakava na akaude
+account_sign_out|Saini mai
+account_create_message|Vakacava e dua na akaude vou? Na nomu itovo ena gauna oqo e tiko ga ena nodra dui akaude.
+account_sign_out_message|Vakasuka taumada na nomu ki. Ke sega na veivakadeitaki se dua tale na iyaya ni saini-ena sega ni rawa ni o saini lesu tale.
+account_keep_profile|Maroroya na yaca ni noqu itukutuku kei na inaki .
+account_changed|Na akaude digitaki e veisau. Dolava tale na sikirini oqo ni bera ni o tomana.
+account_read_error|E sega ni rawa ni wiliki se vakadeitaka na akaude maroroi. Sa maroroi tu na kena faile.
+account_write_error|E sega ni rawa ni vakabulai na veisau ni akaude.
+cancel|Vakasuka

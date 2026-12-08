@@ -1,0 +1,25 @@
+profile|Próifíl
+back|Ar ais
+picture|Pictiúr próifíle
+classic|Clasaiceach
+abstract|Coimriú
+name|Ainm
+intention|Intinn
+save|Sábháil
+local_profile|Próifíl áitiúil
+read_error|Níorbh fhéidir an phróifíl a léamh.
+save_error|Níorbh fhéidir na hathruithe a shábháil.
+invalid|Bain úsáid as 63 beart ar a mhéad don ainm agus 127 beart don rún.
+language|Teanga
+account|Cuntas
+account_guest|Níl aon chuntas ar an ngléas seo
+account_local|Cuntas sábháilte ar an ngléas seo
+account_create|Cruthaigh cuntas
+account_sign_out|Sínigh amach
+account_create_message|Cruthaigh cuntas nua? Fanann do nósanna reatha lena gcuntas féin.
+account_sign_out_message|Cúltaca d'eochair ar dtús. Gan cúltaca nó gléas sínithe isteach eile ní féidir leat síniú isteach arís.
+account_keep_profile|Coinnigh m'ainm próifíle agus mo rún
+account_changed|Athraíodh an cuntas roghnaithe. Athoscail an scáileán seo sula leanann tú ar aghaidh.
+account_read_error|Níorbh fhéidir an cuntas sábháilte a léamh ná a bhailíochtú. Coinníodh a comhaid.
+account_write_error|Níorbh fhéidir an t-athrú cuntais a shábháil.
+cancel|Cealaigh

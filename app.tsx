@@ -1,6 +1,7 @@
 import {signal} from "ziran/ui";
 import {readData,writeData} from "ziran";
-import {languageCodes,languageNames,t} from "./locale";
+import {t} from "./locale";
+import {languageCodes,languageNames,languageDirections} from "../../modules/i18n/languages";
 import {startStandaloneAccounts} from "./account/standalone";
 import {ProfileScreen} from "./screens/profile";
 startStandaloneAccounts();
@@ -11,10 +12,10 @@ function setLocale(value:string) {
   }
 }
 export function App() {
-  return <main className="mui">
+  return <main className="mui" lang={languageCodes[locale.value]} dir={languageDirections[locale.value]}>
     <label htmlFor="entity-language">{t(locale.value,"language")}</label>
     <select id="entity-language" value={String(locale.value)} onChange={setLocale}>
-      {languageNames.map((name,index)=><option key={languageCodes[index]} value={String(index)}>{name}</option>)}
+      {languageNames.map((name,index)=><option key={languageCodes[index]} value={String(index)} lang={languageCodes[index]} dir={languageDirections[index]}>{name}</option>)}
     </select>
     <ProfileScreen active={()=>true} locale={()=>locale.value} unlocked={()=>false}/>
   </main>;

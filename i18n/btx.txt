@@ -1,0 +1,25 @@
+profile|Profil .
+back|Mulihken
+picture|Gambar profil .
+classic|Klasik .
+abstract|Ringkasen .
+name|Gelar .
+intention|Niat .
+save|Simpan .
+local_profile|Profil daerah .
+read_error|La banci ngoge profilna.
+save_error|La banci isimpan perubahen.
+invalid|Gunakenlah paling lambat 63 bait guna gelar ras 127 bait guna niat.
+language|Bahasa .
+account|Rekening .
+account_guest|La lit akun i bas perangkat enda .
+account_local|Rekening si isimpan i bas perangkat enda .
+account_create|Erbahan akun .
+account_sign_out|Kenca ndarat .
+account_create_message|Erbahan akun si mbaru? Kebiasanndu si genduari tetap ras rekeningna sendiri.
+account_sign_out_message|Cadangken lebe kuncindu. Adi la lit cadangan ntah pe alat si deban si nggo masuk, la banci kam masuk mulihi.
+account_keep_profile|Jagalah gelar ras niat profilku .
+account_changed|Rekening si ipilih e berubah. Buka mulihi layar enda ope denga ilanjutkenndu.
+account_read_error|La banci ibaca ntah pe isahken akun si isimpan. Berkas-berkasna enggo isimpan.
+account_write_error|La banci isimpan perubahen rekening.
+cancel|Batalken .

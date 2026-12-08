@@ -1,0 +1,25 @@
+profile|Profil
+back|Nazad
+picture|Slika profila
+classic|Classic
+abstract|Sažetak
+name|Ime
+intention|Namjera
+save|Sačuvaj
+local_profile|Lokalni profil
+read_error|Nije moguće pročitati profil.
+save_error|Nije moguće sačuvati promjene.
+invalid|Koristite najviše 63 bajta za ime i 127 bajtova za nameru.
+language|Jezik
+account|Račun
+account_guest|Nema naloga na ovom uređaju
+account_local|Nalog sačuvan na ovom uređaju
+account_create|Kreirajte nalog
+account_sign_out|Odjavite se
+account_create_message|Kreirati novi nalog? Vaše trenutne navike ostaju na njihovom računu.
+account_sign_out_message|Prvo napravite rezervnu kopiju ključa. Bez rezervne kopije ili drugog prijavljenog uređaja ne možete se ponovo prijaviti.
+account_keep_profile|Zadrži ime mog profila i nameru
+account_changed|Izabrani nalog je promenjen. Ponovo otvorite ovaj ekran prije nego nastavite.
+account_read_error|Nije moguće pročitati ili potvrditi sačuvani nalog. Njegovi dosijei su sačuvani.
+account_write_error|Nije moguće sačuvati promjenu računa.
+cancel|Otkaži

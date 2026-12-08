@@ -1,0 +1,25 @@
+profile|Enyoreka
+back|Omugongo
+picture|Ekishushani ky'omuntu
+classic|Eya ira
+abstract|Ebihandiikirwe
+name|Eiziina
+intention|Ekigyendererwa
+save|Biika
+local_profile|Ebirikukwata aha kyanga
+read_error|Tibarikubaasa kushoma ebirikukwata aha muntu.
+save_error|Tibarikubaasa kubiika empindahinduka.
+invalid|Koresa bytes ezitarikukira ahari 63 ahabw’eiziina kandi bytes 127 ahabw’ekigyendererwa.
+language|Orurimi
+account|Akawunti
+account_guest|Tihariho akawunti aha kikwato eki .
+account_local|Akawunti ebiikirwe aha kikwato eki .
+account_create|Taho akawunti
+account_sign_out|Kurugaho
+account_create_message|Okukora akawunti ensya? Emize yaawe eya hati neeguma aha akawunti yaabo.
+account_sign_out_message|Banza ogarukyeho ekishumuruzo kyawe. Hatariho backup nari ekindi kikwato eki orikutaahamu torikubaasa kugaruka kutaahamu.
+account_keep_profile|Guma n'eiziina ryangye n'ekigyendererwa kyangye .
+account_changed|Akawunti eyatoorainwe ekahinduka. Garuka oigureho ekishushani eki otakagumizamu.
+account_read_error|Tibarikubaasa kushoma nari kuhamya akawunti ebiikire. Fayiro zaayo zibiikwa.
+account_write_error|Tibarikubaasa kubiika empindahinduka ya akawunti.
+cancel|Okusazamu

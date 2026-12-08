@@ -1,0 +1,25 @@
+profile|Profiili
+back|Takaisin
+picture|Profile picture
+classic|Klassinen
+abstract|Tiivistelmä
+name|Nimi
+intention|Tarkoitus
+save|Tallenna
+local_profile|Paikallinen profiili
+read_error|Could not read the profile.
+save_error|Could not save changes.
+invalid|Käytä enintään 63 tavua nimelle ja 127 tavua tarkoitukselle.
+language|Kieli
+account|Tili
+account_guest|No account on this device
+account_local|Account saved on this device
+account_create|Luo tili
+account_sign_out|Kirjaudu ulos
+account_create_message|Create a new account? Your current habits stay with their own account.
+account_sign_out_message|Varmuuskopioi ensin avain. Et voi kirjautua takaisin ilman varmuuskopiota tai toista sisäänkirjautunutta laitetta.
+account_keep_profile|Keep my profile name and intention
+account_changed|The selected account changed. Avaa tämä näyttö uudelleen ennen kuin jatkat.
+account_read_error|Tallennettua tiliä ei voitu lukea tai vahvistaa. Its files have been kept.
+account_write_error|Could not save the account change.
+cancel|Peruuta

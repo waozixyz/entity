@@ -1,0 +1,25 @@
+profile|Profil
+back|Vissza
+picture|Profilkép
+classic|Klasszikus
+abstract|Absztrakt
+name|Név
+intention|Szándék
+save|Mentés
+local_profile|Helyi profil
+read_error|Nem sikerült elolvasni a profilt.
+save_error|Nem sikerült menteni a változtatásokat.
+invalid|Legfeljebb 63 bájtot használjon a névnek és 127 bájtot a szándéknak.
+language|Nyelv
+account|Számla
+account_guest|Nincs fiók ezen az eszközön
+account_local|Ezen az eszközön mentett fiók
+account_create|Fiók létrehozása
+account_sign_out|Jelentkezzen ki
+account_create_message|Új fiók létrehozása? Jelenlegi szokásai a saját számlájukon maradnak.
+account_sign_out_message|Először készítsen biztonsági másolatot a kulcsáról. Biztonsági másolat vagy más bejelentkezett eszköz nélkül nem tud újra bejelentkezni.
+account_keep_profile|Tartsa meg profilnevemet és szándékomat
+account_changed|A kiválasztott fiók megváltozott. A folytatás előtt nyissa meg újra ezt a képernyőt.
+account_read_error|Nem sikerült beolvasni vagy ellenőrizni a mentett fiókot. Az aktáit megőrizték.
+account_write_error|Nem sikerült menteni a fiókmódosítást.
+cancel|Mégsem

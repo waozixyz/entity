@@ -1,0 +1,25 @@
+profile|Profile
+back|Balik
+picture|Ritrato sa profile
+classic|Klasiko
+abstract|Abstract
+name|Pangaran
+intention|Intensyon
+save|I-save
+local_profile|Lokal na profile
+read_error|Dai nabasa an profile.
+save_error|Dai na-save an mga pagbabago.
+invalid|Maggamit nin pinakadakol na 63 bytes para sa pangaran asin 127 bytes para sa intensyon.
+language|Tataramon
+account|Kuwenta
+account_guest|Mayo nin account sa aparatong ini
+account_local|An account na-save sa aparatong ini
+account_create|Magmukna nin account
+account_sign_out|Magluwas
+account_create_message|Magmukna nin bagong account? An saimong presenteng mga gawi nagdadanay sa saindang sadiring kwenta.
+account_sign_out_message|I-back up nguna an saimong susi. Kun mayo nin backup o ibang naka-sign-in na aparato dai ka makaka-sign in giraray.
+account_keep_profile|Itago an sakuyang pangaran asin intensyon sa profile
+account_changed|An piniling account nagbago. Buksan giraray an screen na ini bago magpadagos.
+account_read_error|Dai nabasa o na-validate an na-save na account. An mga file kaini itinago.
+account_write_error|Dai na-save an pagbabago kan account.
+cancel|Kanselaron

@@ -1,5 +1,6 @@
 import {viewport} from "ziran/ui";
 import {t} from "../locale";
+import {languageCodes,languageDirections} from "../../../modules/i18n/languages";
 import {AccountSection} from "../account/section";
 import {ProfilePicture} from "../pictures/image";
 import {PicturePicker} from "../pictures/picker";
@@ -10,7 +11,7 @@ import "../profile/profile.css";
 // Entity owns the screen. A host supplies navigation, language and verified
 // unlocks, without importing Habits or owning profile business rules here.
 export function ProfileScreen(props:{active:()=>boolean;locale:()=>number;onBack?:()=>void;unlocked:(app:string)=>boolean}) {
-  return <section id="entity-profile" className="entity-profile mui" width={Math.max(0,Math.min(640,viewport().width-32))} when={props.active()} lang={languageCodesFor(props.locale())}>
+  return <section id="entity-profile" className="entity-profile mui" width={Math.max(0,Math.min(640,viewport().width-32))} when={props.active()} lang={languageCodes[props.locale()] || ""} dir={languageDirections[props.locale()]}>
     <div className="entity-profile-heading">
       <button when={props.onBack!==undefined} onClick={()=>{if(props.onBack) props.onBack();}}>{t(props.locale(),"back")}</button>
       <h1 className="mui-h6">{t(props.locale(),"profile")}</h1>
@@ -35,8 +36,4 @@ export function ProfileScreen(props:{active:()=>boolean;locale:()=>number;onBack
         columns={()=>Math.max(1,Math.floor((Math.min(640,viewport().width-32)-32)/60))} unlocked={props.unlocked}/>
     </div>
   </section>;
-}
-function languageCodesFor(index:number):string {
-  const codes=["en","de","es","cs","fr","pt","ru","ja","ko","zh"];
-  return index>=0 && index<codes.length ? codes[index] : "";
 }

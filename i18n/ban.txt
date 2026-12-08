@@ -1,0 +1,25 @@
+profile|Profil
+back|Mawali
+picture|Gambar profil
+classic|Klasik
+abstract|Ringkesan
+name|Wastan
+intention|Tetujon
+save|Simpen
+local_profile|Profil lokal
+read_error|Tan prasida ngwacen profil.
+save_error|Tan prasida nyimpen pauwahan.
+invalid|Anggen paling akeh 63 byte antuk wastan lan 127 byte antuk pikayunan.
+language|Basa
+account|Rekening
+account_guest|Tan wénten akun ring piranti puniki
+account_local|Akun sané kasimpen ring piranti puniki
+account_create|Ngaryanin akun
+account_sign_out|Medal
+account_create_message|Ngaryanin akun anyar? Kebiasaan Sametoné mangkin tetep nganggén akun ipuné soang-soang.
+account_sign_out_message|Cadangan dumun kunci druene. Tanpa cadangan utawi piranti sané sampun ngranjing, Sameton nénten prasida ngranjing malih.
+account_keep_profile|Simpen wastan lan pikayunan profil tiangé
+account_changed|Akun sane kapilih punika kauwah. Bukak malih layar puniki sadurung nglanturang.
+account_read_error|Tan prasida ngwacen utawi ngevalidasi akun sane kasimpen. Berkas-berkasnyané sampun kasimpen.
+account_write_error|Tan prasida nyimpen pauwahan akun.
+cancel|Ngingsirang

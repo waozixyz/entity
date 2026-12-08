@@ -1,0 +1,25 @@
+profile|Profile chungchang
+back|Hnunglam
+picture|Profile thlalak
+classic|Classic tih a ni
+abstract|Thuhmahruai
+name|Hming
+intention|Tumna
+save|Save rawh
+local_profile|Tualchhung chanchin
+read_error|Profile a chhiar thei lo.
+save_error|Hrilhfiahna a save thei lo.
+invalid|Hming atan a tam berah byte 63 hmang la, tum atan byte 127 hmang rawh.
+language|Ṭawng hman dan
+account|Account tih hi a ni
+account_guest|He device-ah hian account a awm lo
+account_local|He device ah hian account save a ni
+account_create|Account siam rawh
+account_sign_out|Sign out rawh
+account_create_message|Account thar siam tur em ni? Tuna i tih dan chu anmahni account-ah a awm reng a ni.
+account_sign_out_message|I key kha back up hmasa phawt ang che. Backup emaw signed-in device dang emaw tel lo chuan i sign in leh thei lo.
+account_keep_profile|Ka profile hming leh ka tum chu vawng reng rawh
+account_changed|Account thlan chu a danglam ta. I chhunzawm hmain he screen hi hawng leh rawh.
+account_read_error|Saved account chu a chhiar thei lo va, a validate thei lo bawk. A file te chu dahkhawm a ni tawh.
+account_write_error|Account thlak danglamna chu a save thei lo.
+cancel|Cancel theih a ni

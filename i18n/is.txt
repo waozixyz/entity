@@ -1,0 +1,25 @@
+profile|Snið
+back|Til baka
+picture|Prófílmynd
+classic|Klassískt
+abstract|Ágrip
+name|Nafn
+intention|Ætlun
+save|Vista
+local_profile|Staðbundin upplýsingar
+read_error|Gat ekki lesið prófílinn.
+save_error|Gat ekki vistað breytingar.
+invalid|Notaðu að hámarki 63 bæti fyrir nafnið og 127 bæti fyrir ætlunina.
+language|Tungumál
+account|Reikningur
+account_guest|Enginn reikningur á þessu tæki
+account_local|Reikningur vistaður á þessu tæki
+account_create|Búðu til reikning
+account_sign_out|Skráðu þig út
+account_create_message|Búa til nýjan reikning? Núverandi venjur þínar haldast með þeirra eigin reikning.
+account_sign_out_message|Taktu fyrst öryggisafrit af lyklinum. Án öryggisafrits eða annars innskráðs tækis geturðu ekki skráð þig aftur inn.
+account_keep_profile|Halda prófílnafni mínu og ásetningi
+account_changed|Valinn reikningur breyttist. Opnaðu þennan skjá aftur áður en þú heldur áfram.
+account_read_error|Gat ekki lesið eða staðfest vistaða reikninginn. Skrár þess hafa verið geymdar.
+account_write_error|Gat ekki vistað reikningsbreytinguna.
+cancel|Hætta við

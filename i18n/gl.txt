@@ -1,0 +1,25 @@
+profile|Perfil
+back|Atrás
+picture|Imaxe de perfil
+classic|Clásico
+abstract|Resumo
+name|Nome
+intention|Intención
+save|Gardar
+local_profile|Perfil local
+read_error|Non se puido ler o perfil.
+save_error|Non se puideron gardar os cambios.
+invalid|Use como máximo 63 bytes para o nome e 127 bytes para a intención.
+language|Lingua
+account|Conta
+account_guest|Non hai conta neste dispositivo
+account_local|Conta gardada neste dispositivo
+account_create|Crear conta
+account_sign_out|Pechar sesión
+account_create_message|Crear unha nova conta? Os teus hábitos actuais mantéñense coa súa propia conta.
+account_sign_out_message|Fai primeiro unha copia de seguranza da túa chave. Sen unha copia de seguranza ou outro dispositivo no que iniciase sesión non poderás iniciar sesión de novo.
+account_keep_profile|Manter o nome e a intención do meu perfil
+account_changed|A conta seleccionada cambiou. Volve abrir esta pantalla antes de continuar.
+account_read_error|Non se puido ler nin validar a conta gardada. Os seus ficheiros foron gardados.
+account_write_error|Non se puido gardar o cambio da conta.
+cancel|Cancelar

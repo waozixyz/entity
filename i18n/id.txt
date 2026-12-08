@@ -1,0 +1,25 @@
+profile|Profil
+back|Kembali
+picture|Gambar profil
+classic|Klasik
+abstract|Abstrak
+name|Nama
+intention|Niat
+save|Simpan
+local_profile|Profil lokal
+read_error|Tidak dapat membaca profil.
+save_error|Tidak dapat menyimpan perubahan.
+invalid|Gunakan paling banyak 63 byte untuk nama dan 127 byte untuk maksud.
+language|Bahasa
+account|Akun
+account_guest|Tidak ada akun di perangkat ini
+account_local|Akun disimpan di perangkat ini
+account_create|Buat akun
+account_sign_out|Keluar
+account_create_message|Buat akun baru? Kebiasaan Anda saat ini tetap dengan akunnya sendiri.
+account_sign_out_message|Cadangkan kunci Anda terlebih dahulu. Tanpa cadangan atau perangkat lain yang digunakan untuk masuk, Anda tidak dapat masuk kembali.
+account_keep_profile|Simpan nama profil dan niat saya
+account_changed|Akun yang dipilih berubah. Buka kembali layar ini sebelum melanjutkan.
+account_read_error|Tidak dapat membaca atau memvalidasi akun yang disimpan. File-filenya telah disimpan.
+account_write_error|Tidak dapat menyimpan perubahan akun.
+cancel|Batal

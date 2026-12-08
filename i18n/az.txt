@@ -1,0 +1,25 @@
+profile|Profil
+back|Geri
+picture|Profil şəkli
+classic|Klassik
+abstract|Annotasiya
+name|Adı
+intention|Niyyət
+save|Saxla
+local_profile|Yerli profil
+read_error|Profili oxumaq mümkün olmadı.
+save_error|Dəyişiklikləri saxlamaq mümkün olmadı.
+invalid|Ad üçün ən çox 63 bayt və niyyət üçün 127 bayt istifadə edin.
+language|Dil
+account|Hesab
+account_guest|Bu cihazda hesab yoxdur
+account_local|Bu cihazda saxlanılan hesab
+account_create|Hesab yaradın
+account_sign_out|Çıxın
+account_create_message|Yeni hesab yaradın? Cari vərdişləriniz öz hesabında qalır.
+account_sign_out_message|Əvvəlcə açarınızın ehtiyat nüsxəsini çıxarın. Yedəkləmə və ya daxil olduğunuz başqa cihaz olmadan yenidən daxil ola bilməzsiniz.
+account_keep_profile|Profil adımı və niyyətimi saxla
+account_changed|Seçilmiş hesab dəyişdi. Davam etməzdən əvvəl bu ekranı yenidən açın.
+account_read_error|Saxlanmış hesabı oxumaq və ya təsdiqləmək mümkün olmadı. Onun sənədləri saxlanılıb.
+account_write_error|Hesab dəyişikliyini saxlamaq mümkün olmadı.
+cancel|Ləğv et

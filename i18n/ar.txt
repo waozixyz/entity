@@ -1,0 +1,25 @@
+profile|الملف الشخصي
+back|العودة
+picture|الصورة الشخصية
+classic|كلاسيكي
+abstract|الملخص
+name|الاسم
+intention|النية
+save|حفظ
+local_profile|الملف الشخصي المحلي
+read_error|لا يمكن قراءة الملف الشخصي.
+save_error|لا يمكن حفظ التغييرات.
+invalid|استخدم 63 بايت على الأكثر للاسم و127 بايت للقصد.
+language|اللغة
+account|الحساب
+account_guest|لا يوجد حساب على هذا الجهاز
+account_local|الحساب محفوظ على هذا الجهاز
+account_create|إنشاء حساب
+account_sign_out|تسجيل الخروج
+account_create_message|إنشاء حساب جديد؟ عاداتك الحالية تبقى مع حسابها الخاص.
+account_sign_out_message|قم بعمل نسخة احتياطية من مفتاحك أولاً. بدون نسخة احتياطية أو جهاز آخر تم تسجيل الدخول إليه، لا يمكنك تسجيل الدخول مرة أخرى.
+account_keep_profile|احتفظ باسم ملفي الشخصي ونواياه
+account_changed|تم تغيير الحساب المحدد. أعد فتح هذه الشاشة قبل المتابعة.
+account_read_error|لا يمكن قراءة الحساب المحفوظ أو التحقق من صحته. وتم حفظ ملفاته.
+account_write_error|لا يمكن حفظ تغيير الحساب.
+cancel|إلغاء

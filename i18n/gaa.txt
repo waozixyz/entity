@@ -1,0 +1,25 @@
+profile|Ehe saji
+back|Sɛɛ
+picture|Mɔ he mfoniri
+classic|Klasik
+abstract|Sane kuku
+name|Gbɛi
+intention|Yiŋtoo
+save|Kpɔ̃ɔ
+local_profile|Kuu lɛ mli saji
+read_error|Enyɛɛɛ ekane saji ni aŋmala ashwie shi lɛ.
+save_error|Anyɛɛɛ akɛ tsakemɔi lɛ ato.
+invalid|Kɛ hoo lɛ, okɛ bytes 63 atsu nii kɛha gbɛi lɛ kɛ bytes 127 kɛha yiŋtoo lɛ.
+language|Wiemɔ
+account|Akɔntaabuu
+account_guest|Akaunt ko bɛ tsɔne nɛɛ nɔ
+account_local|Akɔntaabuu ni akɛto tsɔne nɛɛ nɔ
+account_create|Feemɔ akaunt
+account_sign_out|Okɛ ohe awo mli
+account_create_message|Ani ooofee akaunt hee? Osubaŋi ni yɔɔ amrɔ nɛɛ hiɔ amɛ diɛŋtsɛ amɛ akaunti lɛ mli.
+account_sign_out_message|Back o-key lɛ klɛŋklɛŋ. Kɛji backup loo tsɔne kroko ni okɛwo mli lɛ bɛ lɛ, onyɛŋ okɛ ohe awo mli ekoŋŋ.
+account_keep_profile|Kɛ mi profail gbɛi kɛ yiŋtoo lɛ ahi shi
+account_changed|Akɔntaabuu ni ahala lɛ tsake. Gbelemɔ skrin nɛɛ ekoŋŋ dani oya nɔ.
+account_read_error|Enyɛɛɛ ekane loo ekwɛ akɛ akɔntaabuu ni akɛto lɛ ja. Akɛ efaili lɛ eto.
+account_write_error|Anyɛɛɛ akɛ akɔntaabuu tsakemɔ lɛ ato.
+cancel|Kpata

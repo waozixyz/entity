@@ -1,0 +1,25 @@
+profile|פרופיל
+back|חזרה
+picture|תמונת פרופיל
+classic|קלאסי
+abstract|תקציר
+name|שם
+intention|כוונה
+save|שמור
+local_profile|פרופיל מקומי
+read_error|לא ניתן היה לקרוא את הפרופיל.
+save_error|לא ניתן לשמור שינויים.
+invalid|השתמשו לכל היותר ב-63 בתים עבור השם ו-127 בתים עבור הכוונה.
+language|שפה
+account|חשבון
+account_guest|אין חשבון במכשיר זה
+account_local|החשבון נשמר במכשיר זה
+account_create|צור חשבון
+account_sign_out|צא
+account_create_message|ליצור חשבון חדש? ההרגלים הנוכחיים שלך נשארים בחשבון שלהם.
+account_sign_out_message|גבה תחילה את המפתח שלך. ללא גיבוי או מכשיר אחר מחובר לא ניתן להיכנס חזרה.
+account_keep_profile|שמור את שם הפרופיל והכוונה שלי
+account_changed|החשבון שנבחר השתנה. פתח מחדש את המסך הזה לפני שתמשיך.
+account_read_error|לא ניתן היה לקרוא או לאמת את החשבון השמור. התיקים שלה נשמרו.
+account_write_error|לא ניתן לשמור את שינוי החשבון.
+cancel|בטל

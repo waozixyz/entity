@@ -1,0 +1,25 @@
+profile|Profil
+back|Tilbage
+picture|Profilbillede
+classic|Klassisk
+abstract|Abstrakt
+name|Navn
+intention|Hensigt
+save|Gem
+local_profile|Lokal profil
+read_error|Kunne ikke læse profilen.
+save_error|Kunne ikke gemme ændringer.
+invalid|Brug højst 63 bytes til navnet og 127 bytes til hensigten.
+language|Sprog
+account|Konto
+account_guest|Ingen konto på denne enhed
+account_local|Konto gemt på denne enhed
+account_create|Opret konto
+account_sign_out|Log ud
+account_create_message|Oprette en ny konto? Dine nuværende vaner forbliver med deres egen konto.
+account_sign_out_message|Sikkerhedskopier din nøgle først. Uden en sikkerhedskopi eller en anden logget ind enhed kan du ikke logge ind igen.
+account_keep_profile|Behold mit profilnavn og min hensigt
+account_changed|Den valgte konto er ændret. Åbn denne skærm igen, før du fortsætter.
+account_read_error|Kunne ikke læse eller validere den gemte konto. Dens filer er blevet opbevaret.
+account_write_error|Kontoændringen kunne ikke gemmes.
+cancel|Annuller

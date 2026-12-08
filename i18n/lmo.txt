@@ -1,0 +1,25 @@
+profile|Profil
+back|Indrée
+picture|Immagin del profil
+classic|Classich
+abstract|Astratt
+name|Nom
+intention|Intenziun
+save|Salvar
+local_profile|Profil local
+read_error|Pudeva minga legg el profil.
+save_error|Pudeva minga salvà i modifich.
+invalid|Duperà al massim 63 byte per el nomm e 127 byte per l’intenziun.
+language|Lengua
+account|Cont
+account_guest|Nissun cunt sü chestu dispusitif
+account_local|Cont salvà sü chestu dispusitif
+account_create|Crea cunt
+account_sign_out|Desconetta
+account_create_message|Crear un nœuf cunt? I tò abitudin d’incœu restan cunt el propri conto.
+account_sign_out_message|Fà prima un backup de la ciaf. Senza un backup o un olter dispusitif cun l’access pœu no entrà ancamò.
+account_keep_profile|Mantegni el mè nomm del profil e l’intenziun
+account_changed|El cunt seleziunà l’è cambià. Apri ancamò chestu schermo prima de continuà.
+account_read_error|Pudeva minga legg o validar el cunt salvà. I sò file sun stà cunservà.
+account_write_error|Pudeva minga salvà la modifica del cunt.
+cancel|Annulla

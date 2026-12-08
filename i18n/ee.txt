@@ -1,0 +1,25 @@
+profile|Ameŋunyatakakawo
+back|Trɔ yi megbe
+picture|Ameŋunyatakaka ƒe nɔnɔmetata
+classic|Nu xoxowo
+abstract|Nya kpui aɖe
+name|Ŋkɔ
+intention|Tameɖoɖo
+save|Ðe Ðoƒe
+local_profile|Nutoa me ƒe nyatakakawo
+read_error|Mete ŋu xlẽ nɔnɔmetata la o.
+save_error|Mete ŋu dzra tɔtrɔwo ɖo o.
+invalid|Zã byte 63 ya teti na ŋkɔa kple byte 127 na tameɖoɖoa.
+language|Gbegbɔgblɔ
+account|Akɔntabubu
+account_guest|Akɔntabubu aɖeke mele mɔ̃ sia dzi o
+account_local|Akɔntabubu si wodzra ɖo ɖe mɔ̃ sia dzi
+account_create|Wɔ akɔntabubu
+account_sign_out|De asi ete
+account_create_message|Wɔ akɔnta yeyea? Wò numame siwo li fifia nɔa woawo ŋutɔ ƒe akɔnta me.
+account_sign_out_message|Wɔ wò safuia ƒe kɔpi gbã. Ne womewɔ backup alo mɔ̃ bubu si nède asi o la, màte ŋu agbugbɔ age ɖe eme o.
+account_keep_profile|Na nye profile ŋkɔ kple tameɖoɖo nanɔ asinye
+account_changed|Akɔntabubu si wotia la trɔ. Gbugbɔ ʋu screen sia hafi nàyi edzi.
+account_read_error|Mete ŋu xlẽ alo da asi ɖe akɔntabubu si wodzra ɖo la dzi o. Wodzra eƒe faɛlwo ɖo.
+account_write_error|Mete ŋu dzra akɔnta ƒe tɔtrɔa ɖo o.
+cancel|Te fli ɖe eme

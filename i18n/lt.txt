@@ -1,0 +1,25 @@
+profile|Profilis
+back|Atgal
+picture|Profilio nuotrauka
+classic|Klasikinis
+abstract|Santrauka
+name|Vardas
+intention|Ketinimas
+save|Išsaugoti
+local_profile|Vietinis profilis
+read_error|Nepavyko perskaityti profilio.
+save_error|Nepavyko išsaugoti pakeitimų.
+invalid|Naudokite ne daugiau kaip 63 baitus pavadinimui ir 127 baitus tikslui.
+language|Kalba
+account|Sąskaita
+account_guest|Šiame įrenginyje nėra paskyros
+account_local|Paskyra išsaugota šiame įrenginyje
+account_create|Sukurti paskyrą
+account_sign_out|Atsijunkite
+account_create_message|Sukurti naują paskyrą? Jūsų dabartiniai įpročiai lieka jų pačių sąskaita.
+account_sign_out_message|Pirmiausia sukurkite atsarginę rakto atsarginę kopiją. Be atsarginės kopijos ar kito įrenginio, prie kurio esate prisijungę, negalėsite vėl prisijungti.
+account_keep_profile|Pasilikti mano profilio vardą ir ketinimą
+account_changed|Pasirinkta paskyra pasikeitė. Prieš tęsdami iš naujo atidarykite šį ekraną.
+account_read_error|Nepavyko perskaityti arba patvirtinti išsaugotos paskyros. Jos bylos buvo saugomos.
+account_write_error|Nepavyko išsaugoti paskyros pakeitimo.
+cancel|Atšaukti

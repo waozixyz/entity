@@ -1,0 +1,25 @@
+profile|Profile
+back|Bumalik
+picture|Larawan sa profile
+classic|Klasiko
+abstract|Abstract
+name|Pangalan
+intention|Intensiyon
+save|I-save
+local_profile|Lokal na profile
+read_error|Hindi mabasa ang profile.
+save_error|Hindi ma-save ang mga pagbabago.
+invalid|Gumamit ng hindi hihigit sa 63 byte para sa pangalan at 127 byte para sa intensyon.
+language|Wika
+account|Account
+account_guest|Walang account sa device na ito
+account_local|Na-save ang account sa device na ito
+account_create|Lumikha ng account
+account_sign_out|Mag-sign out
+account_create_message|Gumawa ng bagong account? Ang iyong kasalukuyang mga gawi ay nananatili sa kanilang sariling account.
+account_sign_out_message|I-back up muna ang iyong susi. Kung walang backup o ibang naka-sign in na device hindi ka makakapag-sign in muli.
+account_keep_profile|Panatilihin ang aking pangalan sa profile at intensyon
+account_changed|Nagbago ang napiling account. Muling buksan ang screen na ito bago magpatuloy.
+account_read_error|Hindi mabasa o mapatunayan ang naka-save na account. Ang mga file nito ay iniingatan.
+account_write_error|Hindi ma-save ang pagbabago ng account.
+cancel|Kanselahin

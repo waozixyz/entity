@@ -1,0 +1,25 @@
+profile|Profiel
+back|Terug
+picture|Profielfoto
+classic|Klassiek
+abstract|Opsomming
+name|Naam
+intention|Voorneme
+save|Stoor
+local_profile|Plaaslike profiel
+read_error|Kon nie die profiel lees nie.
+save_error|Kon nie veranderinge stoor nie.
+invalid|Gebruik hoogstens 63 grepe vir die naam en 127 grepe vir die bedoeling.
+language|Taal
+account|Rekening
+account_guest|Geen rekening op hierdie toestel nie
+account_local|Rekening op hierdie toestel gestoor
+account_create|Skep rekening
+account_sign_out|Teken uit
+account_create_message|Skep 'n nuwe rekening? Jou huidige gewoontes bly by hul eie rekening.
+account_sign_out_message|Rugsteun eers jou sleutel. Sonder 'n rugsteun of 'n ander aangemelde toestel kan jy nie weer aanmeld nie.
+account_keep_profile|Hou my profielnaam en voorneme
+account_changed|Die gekose rekening het verander. Maak hierdie skerm weer oop voordat jy voortgaan.
+account_read_error|Kon nie die gestoorde rekening lees of valideer nie. Sy lêers is bewaar.
+account_write_error|Kon nie die rekeningverandering stoor nie.
+cancel|Kanselleer

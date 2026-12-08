@@ -1,0 +1,25 @@
+profile|Nsɛm a ɛfa ho
+back|Akyi
+picture|Profile mfonini
+classic|Nsɛm a wɔde di dwuma wɔ ɔkwan a ɛyɛ nwonwa so
+abstract|Nsɛm a wɔabɔ no mua
+name|Edin
+intention|Adwene a ɛwɔ akyi
+save|Fa sie
+local_profile|Mpɔtam hɔ nsɛm ho nsɛm
+read_error|Wantumi ankenkan profile no.
+save_error|Entumi nkora nsakraeɛ so.
+invalid|Fa baiti a ɛboro so 63 di dwuma ma edin no ne baiti 127 ma adwene no.
+language|Kasa a wɔde di dwuma
+account|Akontaabu
+account_guest|Akontaabu biara nni saa afiri yi so
+account_local|Akontaabu a wɔde asie wɔ saa afiri yi so
+account_create|Yɛ akontaabu
+account_sign_out|Fa wo nsa hyɛ ase
+account_create_message|Yɛ akontaabu foforo? Wo mprempren suban ahorow no tra wɔn ankasa akontaabu so.
+account_sign_out_message|Di kan kɔ wo safe no so. Sɛ wunni backup anaa device foforo a woahyɛn mu a wuntumi nsan nkɔ mu bio.
+account_keep_profile|Fa me profile din ne m’adwene sie
+account_changed|Akontaabu a wɔapaw no sesae. San bue saa screen yi ansa na woatoa so.
+account_read_error|Antumi ankenkan anaa annye akontaabu a wɔakora so no antom. Wɔde ne fael ahorow no asie.
+account_write_error|Entumi nkora akontaabu nsakrae no so.
+cancel|Twa mu

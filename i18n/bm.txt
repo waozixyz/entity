@@ -1,0 +1,25 @@
+profile|Ɲɛfɔli
+back|Kɔfɛ
+picture|Profil ja
+classic|Klasik
+abstract|Kuma surun
+name|Tɔgɔ
+intention|Laɲini
+save|Kisi
+local_profile|Sigida ka kunnafoni
+read_error|A ma se ka profil kalan.
+save_error|A ma se ka fɛn caman sɛgɛsɛgɛ fɛn caman Changements.
+invalid|Baara kɛ ni bayt 63 ye a caya la tɔgɔ la ani bayt 127 ŋaniya kama.
+language|Kanko
+account|Jatebɔsɛbɛn
+account_guest|Jatebɔ tɛ nin minɛn in kan
+account_local|Jatebɔsɛbɛn min maralen bɛ nin minɛn in kan
+account_create|Jatebɔsɛbɛn dabɔ
+account_sign_out|I bolonɔ bila
+account_create_message|Ka jatebɔsɛbɛn kura da wa? I ka sisan delinakow bɛ to u yɛrɛ ka jatebɔ la.
+account_sign_out_message|Aw bɛ aw ka kilisi kɔpi fɔlɔ. Ni kɔpi walima minɛn wɛrɛ donna i bolo i tɛ se ka segin ka don a kɔnɔ.
+account_keep_profile|Ne ka profil tɔgɔ ni ne ka ŋaniya mara
+account_changed|Jatebɔ sugandilen jiginna. Aw bɛ nin ekran in da wuli kokura sani aw ka taa ɲɛ.
+account_read_error|A ma se ka jatebɔsɛbɛn maralen kalan walima k’a sɛmɛntiya. A ka dosiyew maralen don.
+account_write_error|A ma se ka jatebɔsɛbɛn caman cili mara.
+cancel|A ka kan ka ban

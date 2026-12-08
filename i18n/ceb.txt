@@ -1,0 +1,25 @@
+profile|Profile
+back|Balik
+picture|Hulagway sa profile
+classic|Klasiko
+abstract|Abstrak
+name|Ngalan
+intention|Katuyoan
+save|Luwasa
+local_profile|Lokal nga profile
+read_error|Dili mabasa ang profile.
+save_error|Dili makatipig sa mga kausaban.
+invalid|Gamita ang labing daghan nga 63 bytes alang sa ngalan ug 127 bytes alang sa tuyo.
+language|Pinulongan
+account|Account
+account_guest|Walay account niini nga device
+account_local|Account nga gitipigan niini nga device
+account_create|Paghimo og account
+account_sign_out|Pag-sign out
+account_create_message|Paghimo ug bag-ong account? Ang imong mga batasan karon nagpabilin sa ilang kaugalingon nga account.
+account_sign_out_message|I-back up una ang imong yawe. Kung walay backup o laing device nga gi-sign-in dili ka maka-sign in.
+account_keep_profile|Hupti ang akong ngalan sa profile ug tuyo
+account_changed|Ang pinili nga asoy nausab. Ablihi kini nga screen sa dili pa magpadayon.
+account_read_error|Dili mabasa o ma-validate ang gitipigan nga account. Ang mga file niini gitipigan.
+account_write_error|Dili ma-save ang pagbag-o sa account.
+cancel|Pagkansela

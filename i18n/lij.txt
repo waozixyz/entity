@@ -1,0 +1,25 @@
+profile|Profilo
+back|Derê
+picture|Immagine do profilo
+classic|Clascico
+abstract|Astræto
+name|Nomme
+intention|Intençion
+save|Salvâ
+local_profile|Profilo do pòsto
+read_error|No l'é stæto poscibile leze o profî.
+save_error|No l'é stæto poscibile sarvâ i cangiamenti.
+invalid|Utilizzâ a-o manco 63 byte pe-o nomme e 127 byte pe l’intençion.
+language|Lengua
+account|Conto
+account_guest|Nisciun conto in sce sto dispoxitivo
+account_local|Conto sarvou in sce sto dispoxitivo
+account_create|Creâ un conto
+account_sign_out|Desconnectâse
+account_create_message|Creâ un neuvo conto? E vòstre abitudini d'ancheu arrestan co-o seu conto.
+account_sign_out_message|Fæ primma un backup da vòstra clave. Sensa un backup ò un atro dispoxitivo con l'accesso no peu fâ l'accesso torna.
+account_keep_profile|Mantegnî o mæ nomme de profî e l'intençion
+account_changed|O conto seleçionou o l'é cangiou. Arvî torna sto schermo avanti de anâ avanti.
+account_read_error|No l'é stæto poscibile leze ò validâ o conto sarvou. I seu file son stæti conservæ.
+account_write_error|No l'é stæto poscibile sarvâ o cangiamento do conto.
+cancel|Annulla

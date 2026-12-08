@@ -1,0 +1,25 @@
+profile|Profiel
+back|Terug
+picture|Profielfoto
+classic|Klassiek
+abstract|Abstract
+name|Naam
+intention|Intentie
+save|Opsjlaon
+local_profile|Lokale profiel
+read_error|Kon ut profiel neet leze.
+save_error|Kon wijziginge neet opsjlaon.
+invalid|Gebruik maximaal 63 bytes veur de naom en 127 bytes veur de intentie.
+language|Taol
+account|Rekening
+account_guest|Geen account op dit apparaat
+account_local|Account opgeslage op dit apparaat
+account_create|Rekening make
+account_sign_out|Meld oet
+account_create_message|Maak un nuuj account? Uw huidige gewoente blieve bij hun eige rekening.
+account_sign_out_message|Maak iers ‘n reservekopie vaan eur sleutel. Zonder un reservekopie of un aander ingelogd apparaat kins se neet trök aonmelde.
+account_keep_profile|Blief mien profielnaom en intentie
+account_changed|‘t Geselecteerde account is veranderd. Maak dit scherm weer open veurtot geer doorgeit.
+account_read_error|Kon ‘t opgesjlage rekening neet leze of validere. De bestande zien bewaord.
+account_write_error|Kon de accountverandering neet opsjlaon.
+cancel|Annulere

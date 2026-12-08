@@ -1,0 +1,25 @@
+profile|Chiimo
+back|Kujokela
+picture|Cifwanikiso chamuntu
+classic|Chiindi
+abstract|Mubufwiifwi
+name|Zina
+intention|Makanze
+save|bamba
+local_profile|Makani aabusena
+read_error|Teewakakonzya kubala mpuwo.
+save_error|Tachikonzeka kubamba kusanduka.
+invalid|Belesya 63 bytes kuzina antoomwe a 127 bytes ku makanze.
+language|Mwaambo
+account|Akaunti
+account_guest|Kunyina akaunti aachibelesyo eechi
+account_local|Akaunti yakabambwa aachibelesyo eechi
+account_create|Panga akaunti
+account_sign_out|Kozwa
+account_create_message|Kupanga akaunti mpya? Ziyanza zyako zyamazubaano zilazumanana kuba aakkaunti yazyo.
+account_sign_out_message|Kosaanguna kubamba kkii yako. Kakwiina chikwabilizyo naakuti chimwi chibelesyo chakunjilila tokonzyi kunjila lubo.
+account_keep_profile|Kobamba zina lyangu aamakanze aangu
+account_changed|Akaunti yakasalwa yakasanduka. Jula alimwi chipekupeku eechi katanazumanana.
+account_read_error|Tachikonzyi kubala naa kusinizya akaunti yakabamba. Mafayela aayo akabambwa.
+account_write_error|Tachikonzeka kubamba kusanduka kwaakkawunti.
+cancel|Kuleka

@@ -1,0 +1,25 @@
+profile|Kit kwo peri
+back|Dok cen
+picture|Cal pa ngati
+classic|Classic
+abstract|Abstract
+name|Nying
+intention|Miti
+save|Gwok
+local_profile|Lembe mi kabedo
+read_error|Acopo kwanu ngo lembe ma jukiewo iwi dhanu.
+save_error|Ecopu ngo gwoko aloka loka.
+invalid|Ti ku 63 bytes pi nying man 127 bytes pi paru.
+language|Dho
+account|Akaunti
+account_guest|Ungo akaunti iwi jam tic eni
+account_local|Akaunti ma jugwoko iwi jam tic eni
+account_create|Caku akaunti
+account_sign_out|Wok woko
+account_create_message|Caku akaunti manyen? Kit kura peri ma kawoni ubedo ku akaunti migi gigi.
+account_sign_out_message|Gwoko funguwa peri mir acel. Ka ipe ku backup nyo jam tic mange ma igoyo i iye, icopo dok i iye ngo.
+account_keep_profile|Gwok nying para man paru para
+account_changed|Akaunti ma juyero ulokore. Yab screen eni kendu mapodi imediri.
+account_read_error|Ecopu ngo kwanu nyo yiko akaunti ma jugwoku. Fail pare jugwoko.
+account_write_error|Ecopu ngo gwoko aloka loka mi akaunti.
+cancel|Wek

@@ -1,0 +1,25 @@
+profile|Profil
+back|Rück
+picture|Profil pilt
+classic|Klaasixe
+abstract|Resumé
+name|Naame
+intention|Intentsioon
+save|Repareere
+local_profile|Lokaal profiil
+read_error|Khont net te profiil leese.
+save_error|Khont nët ënerunge xpaare.
+invalid|Tuu khanst mee wii 63 xprooche penutse fer te naame un 127 xprooche fer ti intentsioon.
+language|Xprooch
+account|Konto
+account_guest|Keen kontripuytsioon uf tiise apteelung .
+account_local|Konto kexpaart uf tiise apteelung .
+account_create|Konto mache
+account_sign_out|Aus xraype
+account_create_message|Tuu een nay kontripuytsioon mache? Tayn aktuaale kewoonheete plaype mit tëne sayn aychne kontripuytsioone.
+account_sign_out_message|Tuu tayn xlëcht ëyerst uf phase. Oone een sicherheets kopii orer een aner aanmeldungs apteelung, khanst tuu tich nët tsurik aan xtele.
+account_keep_profile|Hal mayn profiil naame un intentsioon .
+account_changed|Te auskesuuchte kontripuytsioon is keënert kep. Tuu tiise xpiichle noch mool uf mache eepst tuu wayter keest.
+account_read_error|Khont net tas kexpaartne kontripuytsioon leese ore valitiire. Sayn fiile sin kehal këp.
+account_write_error|Konnt net ti kontripuytsioon ënere.
+cancel|Annuleere

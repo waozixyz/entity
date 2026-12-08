@@ -1,0 +1,25 @@
+profile|Profila
+back|Atzera
+picture|Profileko argazkia
+classic|Klasikoa
+abstract|Laburpena
+name|Izena
+intention|Asmoa
+save|Gorde
+local_profile|Tokiko profila
+read_error|Ezin izan da profila irakurri.
+save_error|Ezin izan dira aldaketak gorde.
+invalid|Erabili gehienez 63 byte izenarako eta 127 byte asmoarako.
+language|Hizkuntza
+account|Kontua
+account_guest|Ez dago konturik gailu honetan
+account_local|Gailu honetan gordetako kontua
+account_create|Sortu kontua
+account_sign_out|Saioa amaitu
+account_create_message|Kontu berri bat sortu? Zure egungo ohiturak bere kontuarekin geratzen dira.
+account_sign_out_message|Egin giltzaren babeskopia lehenik. Babeskopiarik edo saioa hasitako beste gailurik gabe ezin duzu berriro saioa hasi.
+account_keep_profile|Mantendu nire profilaren izena eta asmoa
+account_changed|Hautatutako kontua aldatu da. Ireki berriro pantaila hau jarraitu aurretik.
+account_read_error|Ezin izan da gordetako kontua irakurri edo balioztatu. Bere fitxategiak gorde dira.
+account_write_error|Ezin izan da kontu aldaketa gorde.
+cancel|Utzi

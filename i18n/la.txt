@@ -1,0 +1,25 @@
+profile|Profile
+back|Back
+picture|Profile picture
+classic|Classic
+abstract|Abstract
+name|Nomen
+intention|Intentio
+save|Servare
+local_profile|Local profile
+read_error|Profile legere non potuit.
+save_error|Mutationes servare non poterant.
+invalid|Plurimum uti 63 bytes pro nomine et 127 bytes pro intentione.
+language|Language
+account|Account
+account_guest|Nulla ratio de hac arte
+account_local|Rationem in hac arte servavit
+account_create|Create account
+account_sign_out|Exire
+account_create_message|Novam rationem crea? Habitus vena tua cum sua ratione manebit.
+account_sign_out_message|Tergum clavem tuam primum. Sine tergum vel alius signatus-in fabrica non potes subscribere retro in.
+account_keep_profile|Serva nomen profile meum et intentionem
+account_changed|Ratio delectorum mutata est. Recludere hoc screen jugis.
+account_read_error|Rationem servatam legere vel convalidare non potuerunt. Eius fasciculi servati sunt.
+account_write_error|Rationem mutare non potuit;
+cancel|Cancel

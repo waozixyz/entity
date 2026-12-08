@@ -1,0 +1,25 @@
+profile|Profile
+back|Hnulei
+picture|Profile hmanthlak
+classic|A hlan lio
+abstract|A tawinak
+name|Min
+intention|Tinhmi
+save|Khumh
+local_profile|Khuachung sining
+read_error|Profile rel khawh a si lo.
+save_error|Thlennak pawl kha chiah khawh a si lo.
+invalid|Min caah a tam bik 63 bytes le tinhmi caah 127 bytes hmang.
+language|Holh
+account|Account
+account_guest|Hi thilri ah hin account a um lo
+account_local|Hi thilri ah chiahmi account
+account_create|Account ser
+account_sign_out|Chuah
+account_create_message|Account thar ser? Atu na ziaza hna cu anmah tein an um.
+account_sign_out_message|Na tawhfung kha backup tuah hmasa. Backup asiloah a dang luhnak thilri um loin na lut ṭhan kho lai lo.
+account_keep_profile|Ka profile min le ka tinhmi kha chiah
+account_changed|Thimmi account cu aa thleng. Pehzulh hlanah hi screen hi on tthan.
+account_read_error|A chiahmi account kha rel khawh le fehter khawh a si lo. A file pawl cu chiah an si cang.
+account_write_error|Account thlennak kha chiah khawh a si lo.
+cancel|Cancel

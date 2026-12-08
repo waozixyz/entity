@@ -1,0 +1,25 @@
+profile|Bayanan martaba
+back|Baya
+picture|Hoton bayanin martaba
+classic|Classic
+abstract|Abstract
+name|Suna
+intention|Niyya
+save|Ajiye
+local_profile|Bayanan martaba na gida
+read_error|Ba a iya karanta bayanin martaba ba.
+save_error|An kasa ajiye canje-canje.
+invalid|Yi amfani da mafi yawan bytes 63 don sunan da 127 bytes don niyya.
+language|Harshe
+account|Account
+account_guest|Babu lissafi akan wannan na'urar
+account_local|Ajiye asusu akan wannan na'urar
+account_create|Ƙirƙiri asusu
+account_sign_out|Fita
+account_create_message|Ƙirƙiri sabon asusu? Halin ku na yanzu yana kasancewa tare da nasu asusun.
+account_sign_out_message|Ajiye maɓallinku tukuna. Ba tare da wariyar ajiya ko wata na'urar da aka sa hannu ba ba za ku iya shiga ba.
+account_keep_profile|Rike sunan bayanin martaba na da niyya
+account_changed|An canza asusun da aka zaɓa. Sake buɗe wannan allon kafin a ci gaba.
+account_read_error|Ba a iya karantawa ko inganta asusun da aka ajiye ba. An adana fayilolinsa.
+account_write_error|Ba a iya ajiye canjin asusun ba.
+cancel|Soke

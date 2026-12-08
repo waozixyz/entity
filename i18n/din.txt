@@ -1,0 +1,25 @@
+profile|Kë tɔ̈u yïn thïn
+back|Dhuk ciëën
+picture|Thura de raan ëbɛ̈n
+classic|Kë thɛɛr
+abstract|Kë cï yök
+name|Rin
+intention|Kë wïc
+save|Tɔ̈ɔ̈u
+local_profile|Käk ë pïïr ë baai
+read_error|Acï lëu bï athör ë pïïr kueen.
+save_error|Acï lëu bï käk cï waar yiic gël.
+invalid|Luɔi ë thää juëc 63 ë rin ku 127 ë thää ë thää.
+language|Thoŋ
+account|Akɔɔn
+account_guest|Acïn wëu tɔ̈ në ye adit kënë yic .
+account_local|Akɔɔn cï tɔ̈ɔ̈u në ye adit kënë yic .
+account_create|Loi ë ɣön ë tɔ̈ɔ̈u
+account_sign_out|Gät bei
+account_create_message|Cäŋ ë lööŋ yam? Käk ë pïïrdu ëmɛn aye rëër ke yïn ë rot.
+account_sign_out_message|Dhuk ë thokdu tueŋ. Të cïn kën ë gël wala kën dɛ̈t cï tääu-pïny yïn acïï lëu ba dhuk ciëën.
+account_keep_profile|Tääu ë rinku ku kë wïc .
+account_changed|Aciëŋ cï kuany acï rot waar. Dhuk ë thëm kënë nhom ke yïn këc lɔ tueŋ.
+account_read_error|Acï lëu bï kueen ku gɛ̈t ë athör cï tɔ̈ɔ̈u. Fiilke aacï keek tɔ̈ɔ̈u.
+account_write_error|Acï lëu bï gël ë gɛ̈r ë wëu.
+cancel|Cɔl

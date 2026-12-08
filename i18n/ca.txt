@@ -1,0 +1,25 @@
+profile|Perfil
+back|Enrere
+picture|Imatge de perfil
+classic|Clàssic
+abstract|Resum
+name|Nom
+intention|Intenció
+save|Guardar
+local_profile|Perfil local
+read_error|No s'ha pogut llegir el perfil.
+save_error|No s'han pogut desar els canvis.
+invalid|Utilitzeu com a màxim 63 bytes per al nom i 127 bytes per a la intenció.
+language|Llengua
+account|Compte
+account_guest|No hi ha cap compte en aquest dispositiu
+account_local|Compte desat en aquest dispositiu
+account_create|Crear compte
+account_sign_out|Tancar la sessió
+account_create_message|Voleu crear un compte nou? Els vostres hàbits actuals es mantenen amb el seu propi compte.
+account_sign_out_message|Feu una còpia de seguretat de la vostra clau primer. Sense una còpia de seguretat o un altre dispositiu amb la sessió iniciada, no podeu tornar a iniciar la sessió.
+account_keep_profile|Mantenir el meu perfil i la intenció
+account_changed|El compte seleccionat ha canviat. Torneu a obrir aquesta pantalla abans de continuar.
+account_read_error|No s'ha pogut llegir ni validar el compte desat. Els seus fitxers s'han conservat.
+account_write_error|No s'ha pogut desar el canvi de compte.
+cancel|Cancel·lar

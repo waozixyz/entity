@@ -17,8 +17,10 @@ npm run check:entity
 
 `app.tsx` starts the standalone app and can be previewed directly in the editor.
 `entity.tsx` reexports that entry. `screens/profile.tsx` is the same screen Habits
-uses. Its host supplies navigation, language and verified app unlocks. All ten Habits
-languages are available. Standalone Entity and Habits can create a local
+uses. Its host supplies navigation, language and verified app unlocks. Entity and Habits share the same language registry and 109 complete app catalogs.
+The target inventory has 194 languages and variants; the remaining 85 catalogs
+are unfinished.
+New catalogs are machine translated; native-speaker review is pending. Standalone Entity and Habits can create a local
 ML-DSA-44 account, edit its profile and sign out. This does not authenticate a
 network session. Embedding hosts opt into account controls with
 `connectAccounts`; importing the screen alone does not select private keys.

@@ -1,0 +1,25 @@
+profile|Profil
+back|Mulak .
+picture|Gambar profil .
+classic|Klasik .
+abstract|Ringkasan .
+name|Goar .
+intention|Sangkap .
+save|Simpan .
+local_profile|Profil ni luat i .
+read_error|Ndang boi manjaha profil.
+save_error|Ndang boi disimpan angka parubahan.
+invalid|Pangke ma godangna 63 bait tu goar jala 127 bait tu sangkap.
+language|Bahasa .
+account|Rekening .
+account_guest|Ndang adong akun di perangkat on .
+account_local|Rekening na disimpan di perangkat on .
+account_create|Mambahen akun .
+account_sign_out|Marsitandaan .
+account_create_message|Mambahen akun na imbaru? Hasomalanmu saonari tinggal di rekeningna sandiri.
+account_sign_out_message|Cadangan ma jolo kuncimu. Molo ndang adong cadangan manang alat na asing naung masuk, ndang boi hamu masuk muse.
+account_keep_profile|Jaga ma goar ni profilku dohot sangkapku .
+account_changed|Muba ma rekening na pinillit i. Buka ma muse layar on andorang so diuduti.
+account_read_error|Ndang boi manjaha manang mangsahhon rekening na disimpan. Nunga disimpan berkasna.
+account_write_error|Ndang boi disimpan perubahan rekening.
+cancel|Batalhon .

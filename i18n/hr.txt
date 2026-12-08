@@ -1,0 +1,25 @@
+profile|Profil
+back|Natrag
+picture|Profilna slika
+classic|Klasično
+abstract|Sažetak
+name|Ime
+intention|Namjera
+save|Spremiti
+local_profile|Lokalni profil
+read_error|Nije moguće pročitati profil.
+save_error|Nije moguće spremiti promjene.
+invalid|Koristite najviše 63 bajta za ime i 127 bajta za namjeru.
+language|Jezik
+account|Račun
+account_guest|Nema računa na ovom uređaju
+account_local|Račun spremljen na ovom uređaju
+account_create|Kreirajte račun
+account_sign_out|Odjava
+account_create_message|Napraviti novi račun? Vaše trenutne navike ostaju na svom računu.
+account_sign_out_message|Prvo napravite sigurnosnu kopiju ključa. Bez sigurnosne kopije ili drugog uređaja na koji ste prijavljeni ne možete se ponovno prijaviti.
+account_keep_profile|Zadrži ime i namjeru mog profila
+account_changed|Odabrani račun je promijenjen. Ponovno otvorite ovaj zaslon prije nastavka.
+account_read_error|Nije moguće pročitati ili potvrditi spremljeni račun. Njegovi dosjei su sačuvani.
+account_write_error|Nije moguće spremiti promjenu računa.
+cancel|Poništiti
