@@ -23,7 +23,7 @@ export const setImages:string[] = [
   "jungle/tiger",
   "jungle/toucan",
   "wurm",
-  "breeze/flowers",
+  "breeze/taichi-embrace-tree",
   "werk/0",
   "werk/1",
   "werk/2",
@@ -60,11 +60,11 @@ export const setImages:string[] = [
   "habits/5",
   "habits/6",
   "habits/7",
-  "breeze/lotus",
-  "breeze/lavender",
-  "breeze/magnolia",
-  "breeze/cherry-blossoms",
-  "breeze/water-lily",
-  "breeze/peony",
-  "breeze/jasmine"
+  "breeze/single-whip",
+  "breeze/brush-knee",
+  "breeze/yoga-tree",
+  "breeze/warrior-two",
+  "breeze/meditation-ivory",
+  "breeze/meditation-indigo",
+  "breeze/mindful-breathing"
 ];

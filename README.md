@@ -85,8 +85,9 @@ pictures. Every collection and the abstract selection are bundled as a single
 cell-128 PNG sprite sheet with a crop manifest (`<sheet>.json`) in the same
 format as the Classic atlas. Rounded portraits use the optional image host;
 they do not require Cairo. Breeze uses a four-column, two-row sheet with eight
-individually padded botanical portraits; its original flower remains picture 11,
-and new choices use indices 48–54. Other saved collection IDs are unchanged.
+individually padded tai chi, yoga and meditation portraits. Picture 11 now shows
+tai chi embrace tree; the remaining choices retain indices 48–54. Other saved
+collection IDs are unchanged.
 All bundled bitmap assets use PNG. The Classic sheet and its crop manifest belong
 here, separately from UI icons.
 

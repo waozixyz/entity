@@ -12,7 +12,7 @@
   "icons": [
     {
       "index": 0,
-      "name": "breeze/flowers",
+      "name": "breeze/taichi-embrace-tree",
       "x": 0,
       "y": 0,
       "width": 128,
@@ -20,7 +20,7 @@
     },
     {
       "index": 1,
-      "name": "breeze/lotus",
+      "name": "breeze/single-whip",
       "x": 128,
       "y": 0,
       "width": 128,
@@ -28,7 +28,7 @@
     },
     {
       "index": 2,
-      "name": "breeze/lavender",
+      "name": "breeze/brush-knee",
       "x": 256,
       "y": 0,
       "width": 128,
@@ -36,7 +36,7 @@
     },
     {
       "index": 3,
-      "name": "breeze/magnolia",
+      "name": "breeze/yoga-tree",
       "x": 384,
       "y": 0,
       "width": 128,
@@ -44,7 +44,7 @@
     },
     {
       "index": 4,
-      "name": "breeze/cherry-blossoms",
+      "name": "breeze/warrior-two",
       "x": 0,
       "y": 128,
       "width": 128,
@@ -52,7 +52,7 @@
     },
     {
       "index": 5,
-      "name": "breeze/water-lily",
+      "name": "breeze/meditation-ivory",
       "x": 128,
       "y": 128,
       "width": 128,
@@ -60,7 +60,7 @@
     },
     {
       "index": 6,
-      "name": "breeze/peony",
+      "name": "breeze/meditation-indigo",
       "x": 256,
       "y": 128,
       "width": 128,
@@ -68,7 +68,7 @@
     },
     {
       "index": 7,
-      "name": "breeze/jasmine",
+      "name": "breeze/mindful-breathing",
       "x": 384,
       "y": 128,
       "width": 128,
