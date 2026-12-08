@@ -17,3 +17,4 @@ export function App() {
     <ProfileScreen active={()=>true} locale={()=>locale.value} unlocked={()=>false}/>
   </main>;
 }
+export default <window title="Entity" w={700} h={800} bg="#ffffff"><App/></window>;

@@ -11,13 +11,13 @@ Run from the Ziran checkout:
 
 ```sh
 npm run check:entity
-./ziran run apps/entity/entity.tsx
-./ziran build apps/entity/entity.tsx --target native -o build/entity
+./ziran run apps/entity/app.tsx
+./ziran build apps/entity/app.tsx --target native -o build/entity
 ```
 
-`entity.tsx` starts the standalone app; `app.tsx` composes its language selector
-and profile screen. `screens/profile.tsx` is the same screen Habits uses. Its
-host supplies navigation, language and verified app unlocks. All ten Habits
+`app.tsx` starts the standalone app and can be previewed directly in the editor.
+`entity.tsx` reexports that entry. `screens/profile.tsx` is the same screen Habits
+uses. Its host supplies navigation, language and verified app unlocks. All ten Habits
 languages are available. The UI currently edits the local profile's name,
 intention and picture; it does not sign into an account.
 The controlled screen imports Ziran's optional Material CSS module so its form
