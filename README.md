@@ -52,7 +52,16 @@ The store supports validated restoration and keeps the current private
 `self_context` in the same key document. Selecting the same account retains that
 context unless the caller supplies a replacement; restoring a recovery document
 uses its authenticated context. Invalid context is rejected before profile or
-key writes. Encrypted backup and recovery UI remain unfinished.
+key writes. `account/backup.ts` prepares encrypted exports and restores with the
+shared asynchronous backup operation. It captures the starting account, checks a
+caller-supplied scope guard while polling and before delivery/selection, exposes
+only encrypted export text and the recovered public identity, and requires an
+explicit commit after decryption. Failed writes retain the prepared restoration
+for retry; completed commits are idempotent. Callers invalidate the guard on any
+account/store lifecycle change, including switching away and back to the same
+owner. Export preparation and file saving are separate actions so the browser's
+save picker can run from a fresh user gesture. Encrypted backup and recovery UI
+remain unfinished.
 `account/standalone.ts` composes the optional storage and
 signing providers, separately from account state and screen controls.
 
