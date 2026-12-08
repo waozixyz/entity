@@ -104,7 +104,13 @@ network activity. Hosts supply account-scoped storage and authenticated record
 transport. Reading original appearance documents retains their persisted fields;
 unknown or malformed selections are rejected without changing the caller's state.
 
-Still required for the complete port: the remaining profile/account screens and preferences,
-account switching and preferences UI, authenticated Mesh
-transport, picture-unlock storage/sync, records and the original extension flows.
+`pictures/unlocks.ts` ports the original first-use markers and account unlock
+records behind explicit host callbacks; see [picture unlocks](pictures/unlocks.md).
+Its account/revision cache and 2-second refresh window preserve the original
+behavior. The standalone app still needs the real installed-app, marker storage
+and account records providers before these unlocks can be enabled.
+
+Still required for the complete port: the remaining profile/account screens and
+preferences, account switching, authenticated Mesh transport, durable records and
+the original extension flows.
 The picture and appearance modules alone do not establish account or app parity.
