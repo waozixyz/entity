@@ -2,19 +2,75 @@
   "version": 1,
   "sheet": "breeze",
   "image": "breeze.png",
-  "icon_count": 1,
+  "icon_count": 8,
   "cell_size": 128,
-  "content_size": 128,
-  "columns": 1,
-  "rows": 1,
-  "width": 128,
-  "height": 128,
+  "content_size": 112,
+  "columns": 4,
+  "rows": 2,
+  "width": 512,
+  "height": 256,
   "icons": [
     {
       "index": 0,
       "name": "breeze/flowers",
       "x": 0,
       "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 1,
+      "name": "breeze/lotus",
+      "x": 128,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 2,
+      "name": "breeze/lavender",
+      "x": 256,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 3,
+      "name": "breeze/magnolia",
+      "x": 384,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 4,
+      "name": "breeze/cherry-blossoms",
+      "x": 0,
+      "y": 128,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 5,
+      "name": "breeze/water-lily",
+      "x": 128,
+      "y": 128,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 6,
+      "name": "breeze/peony",
+      "x": 256,
+      "y": 128,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 7,
+      "name": "breeze/jasmine",
+      "x": 384,
+      "y": 128,
       "width": 128,
       "height": 128
     }

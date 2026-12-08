@@ -1,5 +1,5 @@
 import type {Resource} from "ziran";
-import atlas from "./assets/pfp.webp";
+import atlas from "./assets/pfp.png";
 import abstractImage from "./assets/abstract.png";
 import shoveyImage from "./assets/shovey.png";
 import jungleImage from "./assets/jungle.png";
@@ -25,9 +25,11 @@ export function setSheetPicture(globalIndex:number):SheetPicture | undefined {
   if (Math.floor(globalIndex)!==globalIndex || globalIndex<0) return undefined;
   for (let s=0;s<pictureSets.length;s++) {
     const set=pictureSets[s];
-    if (globalIndex<set.first || globalIndex>=set.first+set.count) continue;
+    let index=-1;
+    for (let p=0;p<set.pictures.length;p++) if (set.pictures[p]===globalIndex) index=p;
+    if (index<0) continue;
     for (let i=0;i<setSheets.length;i++) if (setSheets[i].name===set.name) {
-      const index=globalIndex-set.first, columns=Math.min(set.count,8);
+      const columns=set.columns;
       return {image:setSheets[i].image,x:(index%columns)*pictureCell,
         y:Math.floor(index/columns)*pictureCell,width:pictureCell,height:pictureCell};
     }

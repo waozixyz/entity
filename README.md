@@ -46,22 +46,29 @@ profile before writing the selected `account.key`, and rejects stale account
 actions. Copying a guest profile requires the displayed choice. Sign-out removes
 the selected key while retaining guest and owner profiles. Corrupt data and IO
 failures remain explicit; account changes are not multi-document transactions.
-The store supports validated key restoration; encrypted backup and recovery UI
-remain unfinished. `account/standalone.ts` composes the optional storage and
+The store supports validated restoration and keeps the current private
+`self_context` in the same key document. Selecting the same account retains that
+context unless the caller supplies a replacement; restoring a recovery document
+uses its authenticated context. Invalid context is rejected before profile or
+key writes. Encrypted backup and recovery UI remain unfinished.
+`account/standalone.ts` composes the optional storage and
 signing providers, separately from account state and screen controls.
 
 `pictures/choice.ts` keeps the original public profile numbers, older node
 numbers, deterministic initial choices, and pending-choice adoption rules.
-`pictures/sets.ts` declares the six original app collections, all 48 persisted
-image indices, desktop identities and account unlock record IDs. Rendering a
+`pictures/sets.ts` declares the six original app collections, all 48 original persisted
+image indices and seven appended Breeze choices, desktop identities and account unlock record IDs. Rendering a
 saved choice does not require the collection to remain unlocked.
 
 `pictures/image.tsx` exports `ProfilePicture`, including the original detailed
-flower image, 28 Classic choices, eight abstract pictures, and 48 collection
+flower image, 28 Classic choices, eight abstract pictures, and 55 collection
 pictures. Every collection and the abstract selection are bundled as a single
 cell-128 PNG sprite sheet with a crop manifest (`<sheet>.json`) in the same
 format as the Classic atlas. Rounded portraits use the optional image host;
-they do not require Cairo. The Classic sheet and its crop manifest belong
+they do not require Cairo. Breeze uses a four-column, two-row sheet with eight
+individually padded botanical portraits; its original flower remains picture 11,
+and new choices use indices 48–54. Other saved collection IDs are unchanged.
+All bundled bitmap assets use PNG. The Classic sheet and its crop manifest belong
 here, separately from UI icons.
 
 `pictures/picker.tsx` exports a controlled `PicturePicker`. Callers provide its

@@ -13,7 +13,7 @@ interface PickerProps {
   unlocked:(app:string)=>boolean;
 }
 function slots(group:number,allowed:number):number[] {
-  const count=group===-1 ? abstractCount : group===-2 ? 28 : pictureSets[group].count;
+  const count=group===-1 ? abstractCount : group===-2 ? 28 : pictureSets[group].pictures.length;
   const result:number[]=[];
   for (let i=0;i<count;i++) if (group!==-2 || (allowed & (1<<i))!==0) result.push(i);
   return result;
@@ -21,12 +21,12 @@ function slots(group:number,allowed:number):number[] {
 function choice(current:PictureChoice,group:number,index:number):PictureChoice {
   if (group===-1) return withPublicIcon(current,127+index);
   if (group===-2) return withPublicIcon(current,index<25 ? 41+index : 124+index-25);
-  return withSetPicture(current,pictureSets[group].first+index);
+  return withSetPicture(current,pictureSets[group].pictures[index]);
 }
 function selected(current:PictureChoice,group:number,index:number):boolean {
   if (group===-1) return current.picture_kind===1 && current.abstract_picture===index;
   if (group===-2) return current.picture_kind===0 && current.picture===index;
-  return current.picture_kind===3 && current.set_picture===pictureSets[group].first+index;
+  return current.picture_kind===3 && current.set_picture===pictureSets[group].pictures[index];
 }
 export function PicturePicker(props:PickerProps) {
   const expanded=signal([true,false,false,false,false,false,false,false]);
