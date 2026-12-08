@@ -1,108 +1,302 @@
-import {parseJson} from "ziran";
-import {objectMembers,memberText} from "../../../modules/json/members";
-import {byteLength} from "../../../modules/text/utf8";
-import {nodeOrigin} from "../../../modules/mesh/origin";
-import {defaultAppearance} from "../appearance";
-import {abstractCount} from "../pictures/sets";
-import type {Appearance} from "../appearance";
+import { parseJson } from "ziran";
+import { objectMembers, memberText } from "../../../../modules/json/members";
+import { byteLength } from "../../../../modules/text/utf8";
+import { nodeOrigin } from "../../../../modules/mesh/origin";
+import { defaultAppearance } from "../appearance";
+import { abstractCount } from "../pictures/sets";
+import type { Appearance } from "../appearance";
 
-export interface Extension {id:string;label:string;summary:string;badge:string;icon:string}
+export interface Extension {
+  id: string;
+  label: string;
+  summary: string;
+  badge: string;
+  icon: string;
+}
+
 export interface Profile extends Appearance {
-  owner_id:string;name:string;intention:string;pictures:number;theme:number;accent:number;
-  material:boolean;host_navigation:boolean;controls:number;profile_sections:number;show_storage:boolean;
-  preferred:number;nodes:string[];extensions:Extension[];
+  owner_id: string;
+  name: string;
+  intention: string;
+  pictures: number;
+  theme: number;
+  accent: number;
+  material: boolean;
+  host_navigation: boolean;
+  controls: number;
+  profile_sections: number;
+  show_storage: boolean;
+  preferred: number;
+  nodes: string[];
+  extensions: Extension[];
 }
-export const defaultNode="https://api.waozi.xyz";
-export function defaultProfile():Profile {
-  const picture=defaultAppearance();
-  return {owner_id:"",name:"",intention:"",picture_kind:picture.picture_kind,picture:picture.picture,
-    abstract_picture:picture.abstract_picture,set_picture:picture.set_picture,appearance_changed:0,
-    pictures:268435455,theme:0,accent:0,material:true,host_navigation:false,controls:33,
-    profile_sections:31,show_storage:true,preferred:0,nodes:[defaultNode],extensions:[]};
-}
-function integer(value:unknown,min:number,max:number):number {
-  return typeof value==="number" && Math.floor(value)===value && value>=min && value<=max ? value : -1;
-}
-function text(value:unknown,capacity:number,required=false):value is string {
-  return typeof value==="string" && value.indexOf("\u0000")<0 && byteLength(value)<capacity && (!required || value.length>0);
-}
-export function readProfile(document:string):Profile | undefined {
-  if (!document.length || byteLength(document)>16384) return undefined;
-  const members=objectMembers(document);
-  if (!members) return undefined;
-  const field=(name:string):unknown=>{const raw=memberText(members,name);return raw===undefined ? undefined : parseJson(raw).value;};
-  const number=(name:string,min:number,max:number,initial=-1):number=>{
-    const value=field(name);return value===undefined ? initial : integer(value,min,max);
+
+export const defaultNode = "https://api.waozi.xyz";
+
+export function defaultProfile(): Profile {
+  const picture = defaultAppearance();
+  return {
+    owner_id: "",
+    name: "",
+    intention: "",
+    picture_kind: picture.picture_kind,
+    picture: picture.picture,
+    abstract_picture: picture.abstract_picture,
+    set_picture: picture.set_picture,
+    appearance_changed: 0,
+    pictures: 268435455,
+    theme: 0,
+    accent: 0,
+    material: true,
+    host_navigation: false,
+    controls: 33,
+    profile_sections: 31,
+    show_storage: true,
+    preferred: 0,
+    nodes: [defaultNode],
+    extensions: []
   };
-  if (field("version")!==1) return undefined;
-  const result=defaultProfile();
-  const owner=field("owner_id"),name=field("name"),intention=field("intention");
-  if (owner!==undefined && !text(owner,65) || !text(name,64) || !text(intention,128)) return undefined;
-  result.owner_id=owner===undefined ? "" : owner as string;result.name=name;result.intention=intention;
-  if (result.owner_id!=="") {
-    if (result.owner_id.length!==64) return undefined;
-    for (let i=0;i<64;i++) {const c=result.owner_id.charAt(i);if (!(c>="0" && c<="9" || c>="a" && c<="f")) return undefined;}
+}
+
+function integer(value: unknown, min: number, max: number): number {
+  return typeof value === "number" &&
+    Math.floor(value) === value &&
+    value >= min &&
+    value <= max
+    ? value
+    : -1;
+}
+
+function text(value: unknown, capacity: number, required = false): value is string {
+  return (
+    typeof value === "string" &&
+    value.indexOf("\u0000") < 0 &&
+    byteLength(value) < capacity &&
+    (!required || value.length > 0)
+  );
+}
+
+export function readProfile(document: string): Profile | undefined {
+  if (!document.length || byteLength(document) > 16384) {
+    return undefined;
   }
-  result.picture=number("picture",0,27);
-  result.picture_kind=number("picture_kind",0,3,0);
-  result.abstract_picture=number("abstract_picture",0,abstractCount-1,0);
-  result.set_picture=number("set_picture",0,47,0);
-  result.appearance_changed=number("appearance_changed",0,9007199254740991,0);
-  result.pictures=number("pictures",1,268435455,268435455);
-  result.theme=number("theme",0,2);result.accent=number("accent",0,15);result.controls=number("controls",0,63);
-  result.preferred=number("preferred",0,7);result.profile_sections=number("profile_sections",0,31,31);
-  const navigation=number("host_navigation",0,1,0),storage=number("show_storage",0,1,1),material=number("material",0,1);
-  if (result.picture<0 || result.picture_kind<0 || result.abstract_picture<0 || result.set_picture<0 || result.appearance_changed<0 ||
-      result.pictures<1 || !(result.pictures & (1<<result.picture)) || result.theme<0 || result.accent<0 || result.controls<0 ||
-      result.preferred<0 || result.profile_sections<0 || navigation<0 || storage<0 || material<0) return undefined;
-  if (result.picture_kind===2) result.picture_kind=0;
-  result.host_navigation=navigation===1;result.show_storage=storage===1;result.material=material===1;
-  const nodes=field("nodes"),extensions=field("extensions");
-  if (!Array.isArray(nodes) || nodes.length<1 || nodes.length>8 || result.preferred>=nodes.length ||
-      !Array.isArray(extensions) || extensions.length>8) return undefined;
-  result.nodes=[];result.extensions=[];
-  for (let i=0;i<nodes.length;i++) {
-    if (!text(nodes[i],256,true)) return undefined;
-    const origin=nodeOrigin(nodes[i]);
-    if (!origin) return undefined;
-    for (let j=0;j<result.nodes.length;j++) if (result.nodes[j]===origin) return undefined;
+  const members = objectMembers(document);
+  if (!members) {
+    return undefined;
+  }
+  const field = (name: string): unknown => {
+    const raw = memberText(members, name);
+    return raw === undefined ? undefined : parseJson(raw).value;
+  };
+  const number = (name: string, min: number, max: number, initial = -1): number => {
+    const value = field(name);
+    return value === undefined ? initial : integer(value, min, max);
+  };
+  if (field("version") !== 1) {
+    return undefined;
+  }
+  const result = defaultProfile();
+  const owner = field("owner_id"),
+    name = field("name"),
+    intention = field("intention");
+  if (
+    (owner !== undefined && !text(owner, 65)) ||
+    !text(name, 64) ||
+    !text(intention, 128)
+  ) {
+    return undefined;
+  }
+  result.owner_id = owner === undefined ? "" : (owner as string);
+  result.name = name;
+  result.intention = intention;
+  if (result.owner_id !== "") {
+    if (result.owner_id.length !== 64) {
+      return undefined;
+    }
+    for (let i = 0; i < 64; i++) {
+      const c = result.owner_id.charAt(i);
+      if (!((c >= "0" && c <= "9") || (c >= "a" && c <= "f"))) {
+        return undefined;
+      }
+    }
+  }
+  result.picture = number("picture", 0, 27);
+  result.picture_kind = number("picture_kind", 0, 3, 0);
+  result.abstract_picture = number("abstract_picture", 0, abstractCount - 1, 0);
+  result.set_picture = number("set_picture", 0, 47, 0);
+  result.appearance_changed = number("appearance_changed", 0, 9007199254740991, 0);
+  result.pictures = number("pictures", 1, 268435455, 268435455);
+  result.theme = number("theme", 0, 2);
+  result.accent = number("accent", 0, 15);
+  result.controls = number("controls", 0, 63);
+  result.preferred = number("preferred", 0, 7);
+  result.profile_sections = number("profile_sections", 0, 31, 31);
+  const navigation = number("host_navigation", 0, 1, 0),
+    storage = number("show_storage", 0, 1, 1),
+    material = number("material", 0, 1);
+  if (
+    result.picture < 0 ||
+    result.picture_kind < 0 ||
+    result.abstract_picture < 0 ||
+    result.set_picture < 0 ||
+    result.appearance_changed < 0 ||
+    result.pictures < 1 ||
+    !(result.pictures & (1 << result.picture)) ||
+    result.theme < 0 ||
+    result.accent < 0 ||
+    result.controls < 0 ||
+    result.preferred < 0 ||
+    result.profile_sections < 0 ||
+    navigation < 0 ||
+    storage < 0 ||
+    material < 0
+  ) {
+    return undefined;
+  }
+  if (result.picture_kind === 2) {
+    result.picture_kind = 0;
+  }
+  result.host_navigation = navigation === 1;
+  result.show_storage = storage === 1;
+  result.material = material === 1;
+  const nodes = field("nodes"),
+    extensions = field("extensions");
+  if (
+    !Array.isArray(nodes) ||
+    nodes.length < 1 ||
+    nodes.length > 8 ||
+    result.preferred >= nodes.length ||
+    !Array.isArray(extensions) ||
+    extensions.length > 8
+  ) {
+    return undefined;
+  }
+  result.nodes = [];
+  result.extensions = [];
+  for (let i = 0; i < nodes.length; i++) {
+    if (!text(nodes[i], 256, true)) {
+      return undefined;
+    }
+    const origin = nodeOrigin(nodes[i]);
+    if (!origin) {
+      return undefined;
+    }
+    for (let j = 0; j < result.nodes.length; j++) {
+      if (result.nodes[j] === origin) {
+        return undefined;
+      }
+    }
     result.nodes.push(origin);
   }
-  for (let i=0;i<extensions.length;i++) {
-    const value=extensions[i];
-    if (typeof value!=="object" || value===null || Array.isArray(value)) return undefined;
-    if (!text(value.id,40,true) || !text(value.label,128,true) ||
-        value.summary!==undefined && !text(value.summary,256) || value.badge!==undefined && !text(value.badge,64) ||
-        value.icon!==undefined && !text(value.icon,32)) return undefined;
-    for (let j=0;j<result.extensions.length;j++) if (result.extensions[j].id===value.id) return undefined;
-    result.extensions.push({id:value.id,label:value.label,summary:value.summary ?? "",badge:value.badge ?? "",icon:value.icon ?? ""});
+  for (let i = 0; i < extensions.length; i++) {
+    const value = extensions[i];
+    if (typeof value !== "object" || value === null || Array.isArray(value)) {
+      return undefined;
+    }
+    if (
+      !text(value.id, 40, true) ||
+      !text(value.label, 128, true) ||
+      (value.summary !== undefined && !text(value.summary, 256)) ||
+      (value.badge !== undefined && !text(value.badge, 64)) ||
+      (value.icon !== undefined && !text(value.icon, 32))
+    ) {
+      return undefined;
+    }
+    for (let j = 0; j < result.extensions.length; j++) {
+      if (result.extensions[j].id === value.id) {
+        return undefined;
+      }
+    }
+    result.extensions.push({
+      id: value.id,
+      label: value.label,
+      summary: value.summary ?? "",
+      badge: value.badge ?? "",
+      icon: value.icon ?? ""
+    });
   }
   return result;
 }
-function quote(value:string):string {
-  let result='"';
-  for (let i=0;i<value.length;i++) {
-    const c=value.charAt(i);
-    if (c==='"' || c==="\\") result+="\\"+c;
-    else if (c==="\n") result+="\\n";
-    else if (c==="\r") result+="\\r";
-    else if (c==="\t") result+="\\t";
-    else if (value.charCodeAt(i)>=32) result+=c;
+
+function quote(value: string): string {
+  let result = '"';
+  for (let i = 0; i < value.length; i++) {
+    const c = value.charAt(i);
+    if (c === '"' || c === "\\") {
+      result += "\\" + c;
+    } else if (c === "\n") {
+      result += "\\n";
+    } else if (c === "\r") {
+      result += "\\r";
+    } else if (c === "\t") {
+      result += "\\t";
+    } else if (value.charCodeAt(i) >= 32) {
+      result += c;
+    }
   }
-  return result+'"';
+  return result + '"';
 }
-export function writeProfile(value:Profile):string | undefined {
-  let nodes="",extensions="";
-  for (let i=0;i<value.nodes.length;i++) nodes+=(i ? "," : "")+quote(value.nodes[i]);
-  for (let i=0;i<value.extensions.length;i++) {
-    const e=value.extensions[i];
-    extensions+=(i ? "," : "")+'{"id":'+quote(e.id)+',"label":'+quote(e.label)+',"summary":'+quote(e.summary)+',"badge":'+quote(e.badge)+',"icon":'+quote(e.icon)+'}';
+
+export function writeProfile(value: Profile): string | undefined {
+  let nodes = "",
+    extensions = "";
+  for (let i = 0; i < value.nodes.length; i++) {
+    nodes += (i ? "," : "") + quote(value.nodes[i]);
   }
-  const document='{"version":1,"owner_id":'+quote(value.owner_id)+',"name":'+quote(value.name)+',"intention":'+quote(value.intention)+
-    ',"picture_kind":'+value.picture_kind+',"abstract_picture":'+value.abstract_picture+(value.picture_kind===3 ? ',"set_picture":'+value.set_picture : '')+
-    ',"appearance_changed":'+value.appearance_changed+',"host_navigation":'+(value.host_navigation ? 1 : 0)+',"profile_sections":'+value.profile_sections+
-    ',"show_storage":'+(value.show_storage ? 1 : 0)+',"picture":'+value.picture+',"pictures":'+value.pictures+',"theme":'+value.theme+
-    ',"accent":'+value.accent+',"material":'+(value.material ? 1 : 0)+',"controls":'+value.controls+',"preferred":'+value.preferred+
-    ',"nodes":['+nodes+'],"extensions":['+extensions+']}';
-  return readProfile(document)===undefined ? undefined : document;
+  for (let i = 0; i < value.extensions.length; i++) {
+    const e = value.extensions[i];
+    extensions +=
+      (i ? "," : "") +
+      '{"id":' +
+      quote(e.id) +
+      ',"label":' +
+      quote(e.label) +
+      ',"summary":' +
+      quote(e.summary) +
+      ',"badge":' +
+      quote(e.badge) +
+      ',"icon":' +
+      quote(e.icon) +
+      "}";
+  }
+  const document =
+    '{"version":1,"owner_id":' +
+    quote(value.owner_id) +
+    ',"name":' +
+    quote(value.name) +
+    ',"intention":' +
+    quote(value.intention) +
+    ',"picture_kind":' +
+    value.picture_kind +
+    ',"abstract_picture":' +
+    value.abstract_picture +
+    (value.picture_kind === 3 ? ',"set_picture":' + value.set_picture : "") +
+    ',"appearance_changed":' +
+    value.appearance_changed +
+    ',"host_navigation":' +
+    (value.host_navigation ? 1 : 0) +
+    ',"profile_sections":' +
+    value.profile_sections +
+    ',"show_storage":' +
+    (value.show_storage ? 1 : 0) +
+    ',"picture":' +
+    value.picture +
+    ',"pictures":' +
+    value.pictures +
+    ',"theme":' +
+    value.theme +
+    ',"accent":' +
+    value.accent +
+    ',"material":' +
+    (value.material ? 1 : 0) +
+    ',"controls":' +
+    value.controls +
+    ',"preferred":' +
+    value.preferred +
+    ',"nodes":[' +
+    nodes +
+    '],"extensions":[' +
+    extensions +
+    "]}";
+  return readProfile(document) === undefined ? undefined : document;
 }

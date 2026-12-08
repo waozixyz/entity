@@ -11,8 +11,8 @@ Run from the Ziran checkout:
 
 ```sh
 npm run check:entity
-./ziran run apps/entity/app.tsx
-./ziran build apps/entity/app.tsx --target native -o build/entity
+./ziran run apps/waozi/entity/app.tsx
+./ziran build apps/waozi/entity/app.tsx --target native -o build/entity
 ```
 
 `app.tsx` starts the standalone app and can be previewed directly in the editor.
