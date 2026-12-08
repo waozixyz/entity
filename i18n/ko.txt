@@ -11,3 +11,15 @@ read_error|프로필을 읽을 수 없습니다.
 save_error|변경 사항을 저장할 수 없습니다.
 invalid|이름은 63바이트, 의도는 127바이트 이내로 입력하세요.
 language|언어
+account|계정
+account_guest|이 기기에 계정이 없습니다
+account_local|이 기기에 저장된 계정
+account_create|계정 만들기
+account_sign_out|로그아웃
+account_create_message|새 계정을 만드시겠습니까? 현재 습관은 원래 계정에 그대로 남습니다.
+account_sign_out_message|먼저 키를 백업하세요. 백업이나 로그인된 다른 기기가 없으면 다시 로그인할 수 없습니다.
+account_keep_profile|프로필 이름과 다짐 유지
+account_changed|선택한 계정이 변경되었습니다. 이 화면을 다시 연 후 계속하세요.
+account_read_error|저장된 계정을 읽거나 확인하지 못했습니다. 파일은 보존되었습니다.
+account_write_error|계정 변경 사항을 저장하지 못했습니다.
+cancel|취소

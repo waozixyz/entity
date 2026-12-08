@@ -11,3 +11,15 @@ read_error|Profil se nepodařilo načíst.
 save_error|Změny se nepodařilo uložit.
 invalid|Použij nejvýše 63 bajtů pro jméno a 127 bajtů pro záměr.
 language|Jazyk
+account|Účet
+account_guest|Na tomto zařízení není žádný účet
+account_local|Účet uložený na tomto zařízení
+account_create|Vytvořit účet
+account_sign_out|Odhlásit se
+account_create_message|Vytvořit nový účet? Tvé současné návyky zůstanou ve svém vlastním účtu.
+account_sign_out_message|Nejprve si zálohuj klíč. Bez zálohy nebo jiného přihlášeného zařízení se nebudeš moci znovu přihlásit.
+account_keep_profile|Ponechat jméno a záměr mého profilu
+account_changed|Vybraný účet se změnil. Než budeš pokračovat, otevři tuto obrazovku znovu.
+account_read_error|Uložený účet se nepodařilo přečíst nebo ověřit. Jeho soubory zůstaly zachovány.
+account_write_error|Změnu účtu se nepodařilo uložit.
+cancel|Zrušit

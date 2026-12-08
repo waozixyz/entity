@@ -11,3 +11,15 @@ read_error|プロフィールを読み込めませんでした。
 save_error|変更を保存できませんでした。
 invalid|名前は63バイト以内、意図は127バイト以内にしてください。
 language|言語
+account|アカウント
+account_guest|この端末にアカウントはありません
+account_local|この端末に保存されたアカウント
+account_create|アカウントを作成
+account_sign_out|サインアウト
+account_create_message|新しいアカウントを作成しますか？現在の習慣は元のアカウントに残ります。
+account_sign_out_message|先にキーをバックアップしてください。バックアップやサインイン済みの別の端末がないと、再びサインインできません。
+account_keep_profile|プロフィールの名前と目標を引き継ぐ
+account_changed|選択中のアカウントが変更されました。この画面を開き直してから続けてください。
+account_read_error|保存されたアカウントの読み込みまたは検証に失敗しました。ファイルは保持されています。
+account_write_error|アカウントの変更を保存できませんでした。
+cancel|キャンセル

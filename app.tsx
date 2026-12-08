@@ -1,7 +1,9 @@
 import {signal} from "ziran/ui";
 import {readData,writeData} from "ziran";
 import {languageCodes,languageNames,t} from "./locale";
+import {startStandaloneAccounts} from "./account/standalone";
 import {ProfileScreen} from "./screens/profile";
+startStandaloneAccounts();
 const locale=signal<number>(readData("entity","language",0));
 function setLocale(value:string) {
   for (let index=0;index<languageCodes.length;index++) if (String(index)===value) {

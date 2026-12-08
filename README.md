@@ -18,8 +18,10 @@ npm run check:entity
 `app.tsx` starts the standalone app and can be previewed directly in the editor.
 `entity.tsx` reexports that entry. `screens/profile.tsx` is the same screen Habits
 uses. Its host supplies navigation, language and verified app unlocks. All ten Habits
-languages are available. The UI currently edits the local profile's name,
-intention and picture; it does not sign into an account.
+languages are available. Standalone Entity and Habits can create a local
+ML-DSA-44 account, edit its profile and sign out. This does not authenticate a
+network session. Embedding hosts opt into account controls with
+`connectAccounts`; importing the screen alone does not select private keys.
 The controlled screen imports Ziran's optional Material CSS module so its form
 controls and primary Save action share the same theme when embedded in Habits
 or run independently.
@@ -30,11 +32,23 @@ preferences. It contains no keys. `profile/store.ts` accepts host-scoped documen
 storage, rereads before changing a picture, preserves other profile fields and
 updates UI state only after a successful write. Corrupt documents are reported
 and are not overwritten. The default native document is
-`$XDG_DATA_HOME/ziran/entity/entity.json`; this does not migrate an original Entity
-store or provide account isolation or cross-process compare-and-swap.
+`$XDG_DATA_HOME/ziran/entity/entity.json`; owner profiles use
+`entity.<public-id>.json` in the same directory. Each store captures its owner
+and rejects mismatched profile documents. This does not migrate an original
+Entity store or provide cross-process compare-and-swap.
 Node-origin validation lives in Ziran's optional `modules/mesh/origin.ts` so
 profile editing and account transport use the same origin contract. Moving that
 validator does not enable sign-in or network activity in the profile screen.
+
+`account/store.ts` accepts removable private documents and an explicit key
+provider. It validates the original `account-key-v1` format, prepares the target
+profile before writing the selected `account.key`, and rejects stale account
+actions. Copying a guest profile requires the displayed choice. Sign-out removes
+the selected key while retaining guest and owner profiles. Corrupt data and IO
+failures remain explicit; account changes are not multi-document transactions.
+The store supports validated key restoration; encrypted backup and recovery UI
+remain unfinished. `account/standalone.ts` composes the optional storage and
+signing providers, separately from account state and screen controls.
 
 `pictures/choice.ts` keeps the original public profile numbers, older node
 numbers, deterministic initial choices, and pending-choice adoption rules.
@@ -64,6 +78,6 @@ transport. Reading original appearance documents retains their persisted fields;
 unknown or malformed selections are rejected without changing the caller's state.
 
 Still required for the complete port: the remaining profile/account screens and preferences,
-native key storage, account creation/recovery and switching, authenticated Mesh
+encrypted backup/recovery and switching UI, authenticated Mesh
 transport, picture-unlock storage/sync, records and the original extension flows.
 The picture and appearance modules alone do not establish account or app parity.

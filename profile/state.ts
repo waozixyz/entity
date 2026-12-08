@@ -4,7 +4,7 @@ import {byteLength} from "../../../modules/text/utf8";
 import {profileStore} from "./store";
 import type {PictureChoice} from "../pictures/choice";
 
-const store=profileStore(documents("entity"));
+let store=profileStore(documents("entity"));
 const initial=store.read();
 export const profile=signal(initial.value);
 export const profileStatus=signal(initial.ok ? "ok" : "read-error");
@@ -27,4 +27,8 @@ export function saveIdentity() {
   current.value.name=draftName.value;current.value.intention=draftIntention.value;
   if (!store.write(current.value)) {profileStatus.value="write-error";return;}
   profile.value=current.value;profileStatus.value="ok";
+}
+
+export function selectProfile(owner:string) {
+  store=profileStore(documents("entity"),owner);refreshProfile();
 }

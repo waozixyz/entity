@@ -11,3 +11,15 @@ read_error|Could not read the profile.
 save_error|Could not save changes.
 invalid|Use at most 63 bytes for the name and 127 bytes for the intention.
 language|Language
+account|Account
+account_guest|No account on this device
+account_local|Account saved on this device
+account_create|Create account
+account_sign_out|Sign out
+account_create_message|Create a new account? Your current habits stay with their own account.
+account_sign_out_message|Back up your key first. Without a backup or another signed-in device you cannot sign back in.
+account_keep_profile|Keep my profile name and intention
+account_changed|The selected account changed. Reopen this screen before continuing.
+account_read_error|Could not read or validate the saved account. Its files have been kept.
+account_write_error|Could not save the account change.
+cancel|Cancel

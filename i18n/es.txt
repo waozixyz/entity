@@ -11,3 +11,15 @@ read_error|No se pudo leer el perfil.
 save_error|No se pudieron guardar los cambios.
 invalid|Usa como máximo 63 bytes para el nombre y 127 bytes para la intención.
 language|Idioma
+account|Cuenta
+account_guest|No hay ninguna cuenta en este dispositivo
+account_local|Cuenta guardada en este dispositivo
+account_create|Crear cuenta
+account_sign_out|Cerrar sesión
+account_create_message|¿Crear una cuenta nueva? Tus hábitos actuales permanecerán en su propia cuenta.
+account_sign_out_message|Primero haz una copia de tu clave. Sin ella u otro dispositivo con la sesión iniciada, no podrás volver a entrar.
+account_keep_profile|Conservar el nombre y la intención de mi perfil
+account_changed|La cuenta seleccionada ha cambiado. Vuelve a abrir esta pantalla antes de continuar.
+account_read_error|No se pudo leer o validar la cuenta guardada. Se han conservado sus archivos.
+account_write_error|No se pudo guardar el cambio de cuenta.
+cancel|Cancelar

@@ -1,5 +1,6 @@
 import {viewport} from "ziran/ui";
 import {t} from "../locale";
+import {AccountSection} from "../account/section";
 import {ProfilePicture} from "../pictures/image";
 import {PicturePicker} from "../pictures/picker";
 import {profile,profileStatus,draftName,draftIntention,choosePicture,saveIdentity} from "../profile/state";
@@ -14,6 +15,7 @@ export function ProfileScreen(props:{active:()=>boolean;locale:()=>number;onBack
       <button when={props.onBack!==undefined} onClick={()=>{if(props.onBack) props.onBack();}}>{t(props.locale(),"back")}</button>
       <h1 className="mui-h6">{t(props.locale(),"profile")}</h1>
     </div>
+    <AccountSection locale={props.locale}/>
     <p role="alert" when={profileStatus.value==="read-error"}>{t(props.locale(),"read_error")}</p>
     <p role="alert" when={profileStatus.value==="write-error"}>{t(props.locale(),"save_error")}</p>
     <p role="alert" when={profileStatus.value==="invalid"}>{t(props.locale(),"invalid")}</p>

@@ -11,3 +11,15 @@ read_error|无法读取个人资料。
 save_error|无法保存更改。
 invalid|姓名最多为63字节，意图最多为127字节。
 language|语言
+account|账户
+account_guest|此设备上没有账户
+account_local|已保存在此设备上的账户
+account_create|创建账户
+account_sign_out|退出登录
+account_create_message|要创建新账户吗？现有习惯将保留在原来的账户中。
+account_sign_out_message|请先备份密钥。如果没有备份或其他已登录的设备，你将无法再次登录。
+account_keep_profile|保留我的个人资料名称和意向
+account_changed|所选账户已更改。请重新打开此页面后再继续。
+account_read_error|无法读取或验证已保存的账户。其文件已保留。
+account_write_error|无法保存账户更改。
+cancel|取消

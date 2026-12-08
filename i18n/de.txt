@@ -11,3 +11,15 @@ read_error|Das Profil konnte nicht gelesen werden.
 save_error|Änderungen konnten nicht gespeichert werden.
 invalid|Verwende höchstens 63 Bytes für den Namen und 127 Bytes für die Absicht.
 language|Sprache
+account|Konto
+account_guest|Kein Konto auf diesem Gerät
+account_local|Konto auf diesem Gerät gespeichert
+account_create|Konto erstellen
+account_sign_out|Abmelden
+account_create_message|Neues Konto erstellen? Deine bisherigen Gewohnheiten bleiben in ihrem eigenen Konto.
+account_sign_out_message|Sichere zuerst deinen Schlüssel. Ohne Sicherung oder ein anderes angemeldetes Gerät kannst du dich nicht erneut anmelden.
+account_keep_profile|Profilnamen und Absicht behalten
+account_changed|Das ausgewählte Konto wurde geändert. Öffne diese Ansicht erneut, bevor du fortfährst.
+account_read_error|Das gespeicherte Konto konnte nicht gelesen oder geprüft werden. Seine Dateien wurden beibehalten.
+account_write_error|Die Kontoänderung konnte nicht gespeichert werden.
+cancel|Abbrechen
