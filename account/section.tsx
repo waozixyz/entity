@@ -5,6 +5,8 @@ import {
   accountsAvailable,
   accountOwner,
   accountStatus,
+  accountError,
+  accountWriting,
   accountAction,
   keepLocalProfile,
   requestAccount,
@@ -14,9 +16,14 @@ import {
 } from "./state";
 import { RecoveryDialog } from "./recovery-view";
 import { recoveryAvailable, openRecovery } from "./recovery-state";
+import { profileWriting } from "../profile/state";
 import "./account.css";
 
 export function AccountSection(props: { locale: () => number }) {
+  const ready = () => accountStatus.value === "ok";
+  const busy = () => accountWriting.value || profileWriting.value;
+  const error = () =>
+    accountError.value !== "" ? accountError.value : accountStatus.value;
   return (
     <section
       when={accountsAvailable.value}
@@ -24,35 +31,41 @@ export function AccountSection(props: { locale: () => number }) {
       aria-label={t(props.locale(), "account")}
     >
       <h2 className="mui-h6">{t(props.locale(), "account")}</h2>
-      <p when={accountOwner.value === ""}>{t(props.locale(), "account_guest")}</p>
-      <p when={accountOwner.value !== ""}>{t(props.locale(), "account_local")}</p>
+      <p when={ready() && accountOwner.value === ""}>
+        {t(props.locale(), "account_guest")}
+      </p>
+      <p when={ready() && accountOwner.value !== ""}>
+        {t(props.locale(), "account_local")}
+      </p>
       <p
         id="entity-account-owner"
         className="entity-account-id"
-        when={accountOwner.value !== ""}
+        when={ready() && accountOwner.value !== ""}
       >
         {accountOwner.value}
       </p>
-      <p role="alert" when={accountStatus.value !== "ok"}>
+      <p role="alert" when={error() !== "ok" && error() !== "pending"}>
         {t(
           props.locale(),
-          accountStatus.value === "changed"
+          error() === "changed"
             ? "account_changed"
-            : accountStatus.value === "write"
+            : error() === "write"
               ? "account_write_error"
               : "account_read_error"
         )}
       </p>
-      <div className="entity-account-actions">
+      <div className="entity-account-actions" when={ready()}>
         <button
           when={accountOwner.value === ""}
           id="entity-create-account"
+          disabled={busy()}
           onClick={() => requestAccount("create")}
         >
           {t(props.locale(), "account_create")}
         </button>
         <button
           id="entity-backup-account"
+          disabled={busy()}
           when={recoveryAvailable.value && accountOwner.value !== ""}
           onClick={() => openRecovery("backup")}
         >
@@ -60,6 +73,7 @@ export function AccountSection(props: { locale: () => number }) {
         </button>
         <button
           id="entity-restore-account"
+          disabled={busy()}
           when={recoveryAvailable.value}
           onClick={() => openRecovery("restore")}
         >
@@ -67,6 +81,7 @@ export function AccountSection(props: { locale: () => number }) {
         </button>
         <button
           id="entity-sign-out"
+          disabled={busy()}
           when={accountOwner.value !== ""}
           onClick={() => requestAccount("sign-out")}
         >
@@ -106,6 +121,7 @@ export function AccountSection(props: { locale: () => number }) {
             id="entity-keep-profile"
             type="checkbox"
             checked={keepLocalProfile.value}
+            disabled={accountWriting.value}
             onChange={(value) => {
               keepLocalProfile.value = value;
             }}
@@ -113,12 +129,17 @@ export function AccountSection(props: { locale: () => number }) {
           {t(props.locale(), "account_keep_profile")}
         </label>
         <div className="entity-account-actions">
-          <button id="entity-account-cancel" onClick={cancelAccount}>
+          <button
+            id="entity-account-cancel"
+            disabled={accountWriting.value}
+            onClick={cancelAccount}
+          >
             {t(props.locale(), "cancel")}
           </button>
           <button
             className="mui-filled"
             id="entity-account-confirm-action"
+            disabled={busy()}
             onClick={() => {
               if (accountAction.value === "create") {
                 createAccount();

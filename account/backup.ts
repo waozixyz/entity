@@ -8,7 +8,8 @@ import type {
 } from "../../../../modules/mesh/backup-operation";
 import type { Recovery } from "../../../../modules/mesh/recovery";
 import type { KeyProvider } from "../../../../modules/mesh/keys";
-import type { AccountChange, AccountStore } from "./store";
+import { rejectedAccount } from "./store";
+import type { AccountChange, AccountOperation, AccountStore } from "./store";
 
 export type AccountBackupResult =
   | { state: "pending" }
@@ -29,7 +30,7 @@ export interface AccountBackup {
 
 export interface AccountRestore {
   poll: () => AccountRestoreResult;
-  commit: (keepProfile?: boolean) => AccountChange;
+  commit: (keepProfile?: boolean) => AccountOperation;
   cancel: () => AccountRestoreResult;
 }
 
@@ -143,7 +144,7 @@ export function prepareAccountRestore(
   const startOwner = expectedOwner;
   let result: AccountRestoreResult = { state: "pending" },
     recovered: Recovery | undefined;
-  let saved: AccountChange | undefined;
+  let committing: AccountOperation | undefined;
   const selected = store.read();
   if (!current()) {
     result = { state: "error", error: "changed" };
@@ -170,7 +171,7 @@ export function prepareAccountRestore(
   }
   function poll(): AccountRestoreResult {
     if (
-      saved !== undefined ||
+      committing !== undefined ||
       result.state === "cancelled" ||
       result.state === "error"
     ) {
@@ -198,35 +199,50 @@ export function prepareAccountRestore(
     }
     return result;
   }
-  function commit(keepProfile = false): AccountChange {
-    if (saved !== undefined) {
-      return saved;
+  function commit(keepProfile = false): AccountOperation {
+    if (committing !== undefined) {
+      return committing;
     }
     if (invalidate()) {
-      return { ok: false, error: "changed" };
+      return rejectedAccount("changed");
     }
     if (recovered === undefined || result.state !== "ready") {
-      return { ok: false, error: "not-ready" };
+      return rejectedAccount("not-ready");
     }
-    const changed = store.select(recovered.keys, {
+    const change = store.select(recovered.keys, {
       expectedOwner: startOwner,
       keepProfile,
       created: false,
       context: recovered.context
     });
-    if (changed.ok) {
-      saved = changed;
-      recovered = undefined;
-      result = { state: "restored", owner: changed.owner };
-    } else if (changed.error === "changed") {
-      recovered = undefined;
-      result = { state: "error", error: "changed" };
-    }
-    return changed;
+    let final: AccountChange | undefined;
+    committing = {
+      poll: () => {
+        if (final !== undefined) {
+          return final;
+        }
+        final = change.poll();
+        if (final === undefined) {
+          return undefined;
+        }
+        if (final.ok) {
+          recovered = undefined;
+          result = { state: "restored", owner: final.owner };
+        } else {
+          committing = undefined;
+          if (final.error === "changed") {
+            recovered = undefined;
+            result = { state: "error", error: "changed" };
+          }
+        }
+        return final;
+      }
+    };
+    return committing;
   }
   function cancel(): AccountRestoreResult {
     if (
-      saved !== undefined ||
+      committing !== undefined ||
       result.state === "cancelled" ||
       result.state === "error"
     ) {

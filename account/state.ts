@@ -1,20 +1,27 @@
 import { signal } from "ziran/ui";
-import { selectProfile, profile, profileStatus } from "../profile/state";
-import type { AccountChange, AccountStore } from "./store";
+import {
+  clearProfile,
+  pollProfile,
+  profile,
+  profileEditable,
+  profileStatus,
+  profileWriting,
+  selectProfile
+} from "../profile/state";
+import type { AccountChange, AccountOperation, AccountStore } from "./store";
 
 let store: AccountStore | undefined;
 let actionOwner = "",
   generation = 0,
   context = "";
 let profileOwner: string | undefined;
+let pending:
+  { change: AccountOperation; finish?: (result: AccountChange) => void } | undefined;
 const cancellation: (() => void)[] = [];
 
 function invalidate() {
   generation++;
-  accountAction.value = "";
-  for (let i = 0; i < cancellation.length; i++) {
-    cancellation[i]();
-  }
+  cancelAccount();
 }
 
 export function onAccountCancel(listener: () => void) {
@@ -39,7 +46,9 @@ export function accountSession() {
 const listeners: ((owner: string, status: string) => void)[] = [];
 export const accountsAvailable = signal(false);
 export const accountOwner = signal(""),
-  accountStatus = signal("ok");
+  accountStatus = signal("pending"),
+  accountError = signal(""),
+  accountWriting = signal(false);
 export const accountAction = signal(""),
   keepLocalProfile = signal(false);
 
@@ -49,76 +58,140 @@ function notify() {
   }
 }
 
-export function refreshAccount() {
-  if (store === undefined) {
-    return;
+function unreadable(status: string): boolean {
+  if (accountStatus.value === status) {
+    return false;
+  }
+  invalidate();
+  profileOwner = undefined;
+  clearProfile("read-error");
+  accountStatus.value = status;
+  notify();
+  return true;
+}
+
+export function refreshAccount(): boolean {
+  if (store === undefined || accountWriting.value) {
+    return false;
+  }
+  if (!store.ready()) {
+    return store.failed() ? unreadable("read") : false;
   }
   const current = store.read();
-  const status = current.ok ? "ok" : current.error;
   if (!current.ok) {
-    if (accountStatus.value !== status) {
-      invalidate();
-    }
-    accountStatus.value = status;
-    profileStatus.value = "read-error";
-    notify();
-    return;
+    return unreadable(current.error);
   }
   const owner = current.keys === undefined ? "" : current.keys.accountId;
-  if (
+  const changed =
     owner !== accountOwner.value ||
     current.context !== context ||
-    accountStatus.value !== "ok"
-  ) {
+    accountStatus.value !== "ok";
+  const needsProfile = profileOwner !== owner || profileStatus.value === "read-error";
+  if (needsProfile) {
+    if (!selectProfile(store.profile(owner))) {
+      return unreadable("profile");
+    }
+    profileOwner = owner;
+  }
+  if (changed) {
     invalidate();
   }
   context = current.context;
   accountStatus.value = "ok";
   accountOwner.value = owner;
-  if (profileOwner !== owner || profileStatus.value === "read-error") {
-    selectProfile(owner);
-    profileOwner = owner;
+  profileEditable.value = true;
+  if (changed || needsProfile) {
+    notify();
   }
-  if (profileStatus.value !== "ok") {
-    invalidate();
-    accountStatus.value = "profile";
-  }
-  notify();
+  return changed || needsProfile;
 }
 
-export function acceptAccount(result: AccountChange) {
-  accountStatus.value = result.ok ? "ok" : result.error;
-  if (!result.ok) {
-    return;
+function pollAccountChange(): boolean {
+  const active = pending;
+  if (active === undefined) {
+    return false;
   }
-  accountAction.value = "";
-  refreshAccount();
+  const result = active.change.poll();
+  if (result === undefined) {
+    return false;
+  }
+  pending = undefined;
+  accountWriting.value = false;
+  accountError.value = result.ok ? "" : result.error;
+  if (result.ok || result.error === "changed") {
+    refreshAccount();
+  } else {
+    profileEditable.value = accountStatus.value === "ok";
+  }
+  if (result.ok) {
+    cancelAccount();
+  }
+  if (active.finish !== undefined) {
+    active.finish(result);
+  }
+  return true;
+}
+
+export function beginAccountChange(
+  start: () => AccountOperation,
+  finish?: (result: AccountChange) => void
+): boolean {
+  if (
+    store === undefined ||
+    accountStatus.value !== "ok" ||
+    accountWriting.value ||
+    profileWriting.value
+  ) {
+    return false;
+  }
+  accountWriting.value = true;
+  accountError.value = "";
+  profileEditable.value = false;
+  pending = { change: start(), finish };
+  pollAccountChange();
+  return true;
+}
+
+export function pollAccounts(): boolean {
+  const initialized = accountStatus.value === "pending" && refreshAccount();
+  const changedAccount = pollAccountChange();
+  const changedProfile = pollProfile();
+  return initialized || changedAccount || changedProfile;
 }
 
 export function requestAccount(action: string) {
+  if (accountWriting.value || profileWriting.value) {
+    return;
+  }
   cancelAccount();
   refreshAccount();
   if (store === undefined || accountStatus.value !== "ok") {
     return;
   }
+  accountError.value = "";
   actionOwner = accountOwner.value;
   accountAction.value = action;
   keepLocalProfile.value = profile.value.name !== "" || profile.value.intention !== "";
 }
 
 export function createAccount() {
-  if (store !== undefined) {
-    acceptAccount(store.create(actionOwner, keepLocalProfile.value));
+  const selected = store;
+  if (selected !== undefined && accountAction.value === "create") {
+    beginAccountChange(() => selected.create(actionOwner, keepLocalProfile.value));
   }
 }
 
 export function signOut() {
-  if (store !== undefined) {
-    acceptAccount(store.signOut(actionOwner));
+  const selected = store;
+  if (selected !== undefined && accountAction.value === "sign-out") {
+    beginAccountChange(() => selected.signOut(actionOwner));
   }
 }
 
 export function cancelAccount() {
+  if (accountWriting.value) {
+    return;
+  }
   accountAction.value = "";
   for (let i = 0; i < cancellation.length; i++) {
     cancellation[i]();
@@ -126,11 +199,19 @@ export function cancelAccount() {
 }
 
 export function connectAccounts(value: AccountStore) {
+  pending = undefined;
+  accountWriting.value = false;
   invalidate();
   profileOwner = undefined;
+  clearProfile("pending");
   store = value;
+  accountOwner.value = "";
+  accountStatus.value = "pending";
+  accountError.value = "";
   accountsAvailable.value = true;
-  refreshAccount();
+  if (!refreshAccount()) {
+    notify();
+  }
 }
 
 export function observeAccounts(listener: (owner: string, status: string) => void) {

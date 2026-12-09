@@ -12,7 +12,7 @@ import {
   cancelAccount,
   onAccountCancel,
   refreshAccount,
-  acceptAccount,
+  beginAccountChange,
   keepLocalProfile
 } from "./state";
 
@@ -206,20 +206,27 @@ export function restoreBackup() {
   if (!current()) {
     return;
   }
-  const changed = restoring.commit(keepLocalProfile.value);
-  if (changed.ok) {
-    acceptAccount(changed);
-    cancelAccount();
-  } else {
-    error(changed.error, "confirm");
-  }
+  const prepared = restoring;
+  beginAccountChange(
+    () => {
+      recoveryError.value = "";
+      recoveryPhase.value = "committing";
+      return prepared.commit(keepLocalProfile.value);
+    },
+    (changed) => {
+      if (!changed.ok && restoring === prepared) {
+        error(changed.error, "confirm");
+      }
+    }
+  );
 }
 
 export function recoveryBusy(): boolean {
   return (
     recoveryPhase.value === "opening" ||
     recoveryPhase.value === "deriving" ||
-    recoveryPhase.value === "saving"
+    recoveryPhase.value === "saving" ||
+    recoveryPhase.value === "committing"
   );
 }
 

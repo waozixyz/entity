@@ -14,6 +14,7 @@ interface PickerProps {
   abstractLabel: () => string;
   columns: () => number;
   allowed?: () => number;
+  disabled?: () => boolean;
   unlocked: (app: string) => boolean;
 }
 
@@ -98,6 +99,7 @@ export function PicturePicker(props: PickerProps) {
                         ? "2px solid #00864b"
                         : "2px solid #dddddd"
                     }
+                    disabled={props.disabled !== undefined && props.disabled()}
                     onClick={() => props.onChange(choice(props.value(), group, index))}
                   >
                     <ProfilePicture

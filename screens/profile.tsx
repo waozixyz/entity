@@ -8,6 +8,8 @@ import { PicturePicker } from "../pictures/picker";
 import {
   profile,
   profileStatus,
+  profileEditable,
+  profileWriting,
   draftName,
   draftIntention,
   choosePicture,
@@ -24,6 +26,7 @@ export function ProfileScreen(props: {
   onBack?: () => void;
   unlocked: (app: string) => boolean;
 }) {
+  const disabled = () => !profileEditable.value || profileWriting.value;
   return (
     <section
       id="entity-profile"
@@ -57,7 +60,9 @@ export function ProfileScreen(props: {
       <p role="alert" when={profileStatus.value === "invalid"}>
         {t(props.locale(), "invalid")}
       </p>
-      <div when={profileStatus.value !== "read-error"}>
+      <div
+        when={profileStatus.value !== "pending" && profileStatus.value !== "read-error"}
+      >
         <ProfilePicture
           choice={() => profile.value}
           size={96}
@@ -71,6 +76,7 @@ export function ProfileScreen(props: {
           type="text"
           autocomplete="nickname"
           value={draftName.value}
+          disabled={disabled()}
           onInput={(value) => {
             draftName.value = value;
           }}
@@ -80,11 +86,17 @@ export function ProfileScreen(props: {
           id="entity-intention"
           rows={3}
           value={draftIntention.value}
+          disabled={disabled()}
           onInput={(value) => {
             draftIntention.value = value;
           }}
         />
-        <button className="mui-filled" id="entity-save" onClick={saveIdentity}>
+        <button
+          className="mui-filled"
+          id="entity-save"
+          disabled={disabled()}
+          onClick={saveIdentity}
+        >
           {t(props.locale(), "save")}
         </button>
         <h2 className="mui-h6">{t(props.locale(), "picture")}</h2>
@@ -92,6 +104,7 @@ export function ProfileScreen(props: {
           id="entity-picture"
           value={() => profile.value}
           onChange={choosePicture}
+          disabled={disabled}
           allowed={() => profile.value.pictures}
           classicLabel={() => t(props.locale(), "classic")}
           abstractLabel={() => t(props.locale(), "abstract")}

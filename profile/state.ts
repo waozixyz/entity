@@ -1,56 +1,142 @@
 import { signal } from "ziran/ui";
-import { documents } from "../../../../modules/storage/documents";
+import type { DocumentWrite } from "../../../../modules/storage/documents";
 import { byteLength } from "../../../../modules/text/utf8";
-import { profileStore } from "./store";
+import { defaultProfile } from "./model";
+import type { ProfileStore, ProfileWrite } from "./store";
 import type { PictureChoice } from "../pictures/choice";
 
-let store = profileStore(documents("entity"));
-const initial = store.read();
-export const profile = signal(initial.value);
-export const profileStatus = signal(initial.ok ? "ok" : "read-error");
-export const draftName = signal(initial.value.name),
-  draftIntention = signal(initial.value.intention);
+let store: ProfileStore | undefined;
+let pending:
+  | {
+      write: DocumentWrite;
+      resetDraft: boolean;
+      retry: (() => ProfileWrite) | undefined;
+    }
+  | undefined;
 
-export function refreshProfile() {
-  const next = store.read();
-  profileStatus.value = next.ok ? "ok" : "read-error";
-  if (!next.ok) {
-    return;
+export const profile = signal(defaultProfile());
+export const profileStatus = signal("pending");
+export const profileEditable = signal(false),
+  profileWriting = signal(false);
+export const draftName = signal(""),
+  draftIntention = signal("");
+
+function refreshProfile(resetDraft: boolean): boolean {
+  const next = store === undefined ? undefined : store.read();
+  if (next === undefined || !next.ok) {
+    profileStatus.value = "read-error";
+    return false;
   }
   profile.value = next.value;
-  draftName.value = next.value.name;
-  draftIntention.value = next.value.intention;
+  if (resetDraft) {
+    draftName.value = next.value.name;
+    draftIntention.value = next.value.intention;
+  }
+  profileStatus.value = "ok";
+  return true;
+}
+
+export function clearProfile(status: string) {
+  store = undefined;
+  pending = undefined;
+  profileEditable.value = false;
+  profileWriting.value = false;
+  profileStatus.value = status;
+  profile.value = defaultProfile();
+  draftName.value = "";
+  draftIntention.value = "";
+}
+
+export function selectProfile(selected: ProfileStore): boolean {
+  store = selected;
+  return refreshProfile(true);
+}
+
+export function pollProfile(): boolean {
+  const change = pending;
+  if (change === undefined) {
+    return false;
+  }
+  if (change.write.done()) {
+    pending = undefined;
+    profileWriting.value = false;
+    refreshProfile(change.resetDraft);
+    return true;
+  }
+  if (change.write.conflict()) {
+    if (change.retry !== undefined) {
+      const next = change.retry();
+      if (next.ok) {
+        pending = {
+          write: next.write,
+          resetDraft: change.resetDraft,
+          retry: undefined
+        };
+        return false;
+      }
+      profileStatus.value = next.error;
+    } else if (refreshProfile(false)) {
+      profileStatus.value = "write-error";
+    }
+  } else if (change.write.failed()) {
+    profileStatus.value = "write-error";
+  } else {
+    return false;
+  }
+  pending = undefined;
+  profileWriting.value = false;
+  return true;
+}
+
+function save(edit: (selected: ProfileStore) => ProfileWrite, resetDraft = false) {
+  const selected = store;
+  if (selected === undefined || !profileEditable.value || profileWriting.value) {
+    return;
+  }
+  const retry = () => edit(selected);
+  const change = retry();
+  if (!change.ok) {
+    profileStatus.value = change.error;
+    return;
+  }
+  pending = { write: change.write, resetDraft, retry };
+  profileWriting.value = true;
+  pollProfile();
 }
 
 export function choosePicture(choice: PictureChoice) {
-  const next = store.choose(choice, Date.now());
-  profileStatus.value = next ? "ok" : "write-error";
-  if (next) {
-    profile.value = next;
-  }
+  const now = Date.now();
+  save((selected) => selected.choose(choice, now));
 }
 
 export function saveIdentity() {
-  if (byteLength(draftName.value) > 63 || byteLength(draftIntention.value) > 127) {
+  if (!profileEditable.value || profileWriting.value) {
+    return;
+  }
+  const name = draftName.value,
+    intention = draftIntention.value;
+  if (
+    byteLength(name) > 63 ||
+    byteLength(intention) > 127 ||
+    name.indexOf("\u0000") >= 0 ||
+    intention.indexOf("\u0000") >= 0
+  ) {
     profileStatus.value = "invalid";
     return;
   }
-  const current = store.read();
-  if (!current.ok) {
-    profileStatus.value = "read-error";
-    return;
-  }
-  current.value.name = draftName.value;
-  current.value.intention = draftIntention.value;
-  if (!store.write(current.value)) {
-    profileStatus.value = "write-error";
-    return;
-  }
-  profile.value = current.value;
-  profileStatus.value = "ok";
-}
-
-export function selectProfile(owner: string) {
-  store = profileStore(documents("entity"), owner);
-  refreshProfile();
+  const nameChanged = name !== profile.value.name,
+    intentionChanged = intention !== profile.value.intention;
+  save(
+    (selected) =>
+      selected.update((value) => {
+        if (nameChanged) {
+          value.name = name;
+        }
+        if (intentionChanged) {
+          value.intention = intention;
+        }
+        return true;
+      }),
+    true
+  );
 }

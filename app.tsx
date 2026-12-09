@@ -12,7 +12,7 @@ import {
 import { startStandaloneAccounts } from "./account/standalone";
 import { ProfileScreen } from "./screens/profile";
 
-startStandaloneAccounts();
+const frameAccounts = startStandaloneAccounts();
 const locale = signal<number>(readData("entity", "language", 0));
 
 function setLocale(value: string) {
@@ -25,12 +25,18 @@ function setLocale(value: string) {
   }
 }
 
+function frame(time: number): boolean {
+  const themeChanged = appearance.frame(time);
+  const accountsChanged = frameAccounts();
+  return themeChanged || accountsChanged;
+}
+
 export function App() {
   return (
     <main
       className={appearance.className()}
       style={appearance.style()}
-      onFrame={appearance.frame}
+      onFrame={frame}
       lang={languageCodes[locale.value]}
       dir={languageDirections[locale.value]}
     >

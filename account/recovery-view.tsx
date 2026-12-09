@@ -2,7 +2,12 @@ import { viewport } from "ziran/ui";
 import { t } from "../locale";
 import { Dialog, DialogBody, DialogActions } from "../../../../modules/ui/dialog";
 import type { Picker } from "../../../../modules/files/text";
-import { accountAction, keepLocalProfile, cancelAccount } from "./state";
+import {
+  accountAction,
+  accountWriting,
+  keepLocalProfile,
+  cancelAccount
+} from "./state";
 import {
   recoveryPhase,
   recoveryError,
@@ -135,7 +140,11 @@ export function RecoveryDialog(props: { locale: () => number }) {
         </div>
       </DialogBody>
       <DialogActions>
-        <button id="entity-recovery-cancel" onClick={cancelAccount}>
+        <button
+          id="entity-recovery-cancel"
+          disabled={accountWriting.value}
+          onClick={cancelAccount}
+        >
           {t(props.locale(), "cancel")}
         </button>
         <button
