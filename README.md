@@ -3,7 +3,7 @@
 Entity is a separate application, ported from
 [`11a54acb`](https://git.waozi.xyz/waozi/entity/commit/11a54acb9fd80cb3de0db680bc85d0199e8edafd).
 Tao pins this independent Entity repository as a Git submodule. Entity owns
-its profile screen and account state. Habits embeds the same controlled screen
+its profile screen and account state. Habits embeds the controlled TSX screen
 through the Entity navigation interface.
 
 Run from the Ziran checkout:
@@ -12,11 +12,17 @@ Run from the Ziran checkout:
 npm run check:entity
 ./ziran run apps/waozi/entity/app.tsx
 ./ziran build apps/waozi/entity/app.tsx --target native -o build/entity
+tools/install-app apps/waozi/entity
+tools/open-app entity
 ```
 
-`app.tsx` starts the standalone app and can be previewed directly in the editor.
-`entity.tsx` reexports that entry. `screens/profile.tsx` is the same screen Habits
-uses. Its host supplies navigation, language and verified app unlocks. Entity and Habits share the same language registry and 109 complete app catalogs.
+`app.tsx` starts the standalone app with the C profile layout in
+`screens/profile.c`. `entity.tsx` reexports the standalone entry. The desktop
+installation exposes `entity.profile` version 1 while the app is running.
+Apps can query the selected portrait and open the profile through
+`profile/client.ts`. The desktop screen and Habits use the same profile
+documents, account state and picture catalog. Entity and Habits share the same
+language registry and 109 complete app catalogs.
 The target inventory has 194 languages and variants; the remaining 85 catalogs
 are unfinished.
 New catalogs are machine translated; native-speaker review is pending. Standalone Entity and Habits can create a local

@@ -8,11 +8,37 @@ import {
   languageDirections
 } from "../../../modules/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
-import { ProfileScreen } from "./screens/profile";
+import { NativeProfileScreen } from "./screens/native-profile";
+import { profilePicture } from "./profile/state";
+import { copyPicture } from "./pictures/choice";
 
 const appearance = systemTheme();
 const frameAccounts = startStandaloneAccounts();
 const locale = signal<number>(readData("entity", "language", 0));
+const pictureApp = signal("entity");
+
+export function EntityService(request: string): string {
+  if (request === "api") {
+    return '{"id":"entity","api":1}';
+  }
+  if (request.slice(0, 5) === "open:") {
+    const app = request.slice(5);
+    if (app.length > 0 && app.length <= 63) {
+      pictureApp.value = app;
+      return '{"status":"ok"}';
+    }
+  }
+  if (request.slice(0, 8) === "picture:") {
+    const app = request.slice(8);
+    if (app.length > 0 && app.length <= 63) {
+      const selected = profilePicture(app);
+      if (selected !== undefined) {
+        return JSON.stringify(copyPicture(selected));
+      }
+    }
+  }
+  return '{"status":"unavailable"}';
+}
 
 function setLocale(value: string) {
   for (let index = 0; index < languageCodes.length; index++) {
@@ -52,9 +78,10 @@ export function App() {
           </option>
         ))}
       </select>
-      <ProfileScreen
+      <NativeProfileScreen
         active={() => true}
         locale={() => locale.value}
+        pictureApp={() => pictureApp.value}
         unlocked={() => false}
       />
     </main>

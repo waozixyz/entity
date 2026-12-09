@@ -1,0 +1,4 @@
+{
+  "register": "zx_entity_register",
+  "native": { "sources": ["screens/profile.c"] }
+}
