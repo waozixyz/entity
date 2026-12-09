@@ -107,6 +107,12 @@ collection IDs are unchanged.
 All bundled bitmap assets use PNG. The Classic sheet and its crop manifest belong
 here, separately from UI icons.
 
+`pictures/host.ts` decodes the released `entity.profile` picture reply into a
+`PictureChoice`: the original public icon domain and all 48 original collection
+asset paths retain their identities. Unknown or unavailable replies return no
+choice. `ProfilePicture` accepts that absence and renders no image, so embedded
+apps can use the same bundled atlases without substituting a local profile.
+
 `pictures/picker.tsx` exports a controlled `PicturePicker`. Callers provide its
 current choice, change action, translated Classic/Abstract labels, column count
 and app-unlock predicate. Bundled assets alone grant no unlock. Collections

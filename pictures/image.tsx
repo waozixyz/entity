@@ -19,8 +19,8 @@ function crop(sheet: SheetPicture, round: boolean) {
   };
 }
 
-export function pictureImage(choice: PictureChoice) {
-  if (!validPicture(choice)) {
+export function pictureImage(choice: PictureChoice | undefined) {
+  if (choice === undefined || !validPicture(choice)) {
     return undefined;
   }
   if (choice.picture_kind === 1) {
@@ -47,13 +47,13 @@ export function pictureImage(choice: PictureChoice) {
 }
 
 export function ProfilePicture(props: {
-  choice: () => PictureChoice;
+  choice: () => PictureChoice | undefined;
   size?: number;
   label: () => string;
 }) {
   return (
     <img
-      when={validPicture(props.choice())}
+      when={pictureImage(props.choice()) !== undefined}
       src={pictureImage(props.choice())!.image}
       srcX={pictureImage(props.choice())!.x}
       srcY={pictureImage(props.choice())!.y}
