@@ -47,3 +47,5 @@ backup_online_absent|Mayong online na backup
 backup_online_check|Siyasaton an online na backup
 backup_online_remove|Halea an online na backup
 backup_status_error|Dai nasiyasat an online na backup.
+backup_code_invalid|Salâ an kodigo.
+backup_code_wait|Dakul nang pagsubok. Subukan giraray sa ibang oras.

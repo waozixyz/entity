@@ -47,3 +47,5 @@ backup_online_absent|Tsis muaj daim thaub qab hauv is taws nem
 backup_online_check|Xyuas daim thaub qab hauv is taws nem
 backup_online_remove|Rho tawm daim thaub qab hauv is taws nem
 backup_status_error|Xyuas tsis tau daim thaub qab hauv is taws nem.
+backup_code_invalid|Tus lej tsis raug.
+backup_code_wait|Sim ntau dhau lawm. Rov sim dua tom qab.

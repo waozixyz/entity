@@ -47,3 +47,5 @@ backup_online_absent|Wala sang online nga backup
 backup_online_check|Usisaa ang online nga backup
 backup_online_remove|Kuhaa ang online nga backup
 backup_status_error|Wala mausisa ang online nga backup.
+backup_code_invalid|Sala ang code.
+backup_code_wait|Sobra na kadamo ang mga pagtilaw. Tilawi liwat sa ulihi.

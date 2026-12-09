@@ -47,3 +47,5 @@ backup_online_absent|Nema mrežne sigurnosne kopije
 backup_online_check|Provjeri mrežnu sigurnosnu kopiju
 backup_online_remove|Izbriši mrežnu sigurnosnu kopiju
 backup_status_error|Nije bilo moguće provjeriti mrežnu sigurnosnu kopiju.
+backup_code_invalid|Nevažeći kôd.
+backup_code_wait|Previše pokušaja. Pokušajte ponovo kasnije.

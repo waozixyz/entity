@@ -47,3 +47,5 @@ backup_online_absent|Kɔpi aɖeke meli le Internet dzi o
 backup_online_check|Dzro kɔpi si le Internet dzi me
 backup_online_remove|Ɖe kɔpi si le Internet dzi ɖa
 backup_status_error|Míete ŋu dzro kɔpi si le Internet dzi me o.
+backup_code_invalid|Kɔd la mesɔ o.
+backup_code_wait|Ète kpɔ zi geɖe akpa. Te kpɔ ake emegbe.

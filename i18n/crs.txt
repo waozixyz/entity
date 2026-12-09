@@ -47,3 +47,5 @@ backup_online_absent|Napa kopi sovgard lo Internet
 backup_online_check|Verifye kopi sovgard lo Internet
 backup_online_remove|Efaz kopi sovgard lo Internet
 backup_status_error|Pa’n kapab verifye kopi sovgard lo Internet.
+backup_code_invalid|Kod pa valid.
+backup_code_wait|Tro bokou tantativ. Esey ankor pli tar.

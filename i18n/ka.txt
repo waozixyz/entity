@@ -47,3 +47,5 @@ backup_online_absent|ონლაინ სარეზერვო ასლი
 backup_online_check|ონლაინ სარეზერვო ასლის შემოწმება
 backup_online_remove|ონლაინ სარეზერვო ასლის წაშლა
 backup_status_error|ონლაინ სარეზერვო ასლის შემოწმება ვერ მოხერხდა.
+backup_code_invalid|კოდი არასწორია.
+backup_code_wait|ზედმეტად ბევრი მცდელობაა. მოგვიანებით ხელახლა სცადეთ.

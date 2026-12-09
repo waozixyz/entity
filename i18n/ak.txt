@@ -47,3 +47,5 @@ backup_online_absent|Kɔpi a wɔakora wɔ intanɛt so biara nni hɔ
 backup_online_check|Hwɛ kɔpi a wɔakora wɔ intanɛt so
 backup_online_remove|Yi kɔpi a wɔakora wɔ intanɛt so fi hɔ
 backup_status_error|Yɛantumi anhwɛ kɔpi a wɔakora wɔ intanɛt so.
+backup_code_invalid|Koodu no nyɛ nokware.
+backup_code_wait|Woabɔ mmɔden pii dodo. San sɔ hwɛ akyiri yi.

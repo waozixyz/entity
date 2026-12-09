@@ -47,3 +47,5 @@ backup_online_absent|No hi ha cap còpia de seguretat en línia
 backup_online_check|Comprova la còpia de seguretat en línia
 backup_online_remove|Suprimeix la còpia de seguretat en línia
 backup_status_error|No s’ha pogut comprovar la còpia de seguretat en línia.
+backup_code_invalid|Codi no vàlid.
+backup_code_wait|Massa intents. Torneu-ho a provar més tard.

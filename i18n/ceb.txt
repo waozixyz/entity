@@ -47,3 +47,5 @@ backup_online_absent|Walay online nga kopya sa reserba
 backup_online_check|Susiha ang online nga kopya sa reserba
 backup_online_remove|Tangtanga ang online nga kopya sa reserba
 backup_status_error|Wala masusi ang online nga kopya sa reserba.
+backup_code_invalid|Sayop ang kodigo.
+backup_code_wait|Sobra na ang mga pagsulay. Sulayi pag-usab unya.

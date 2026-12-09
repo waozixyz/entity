@@ -47,3 +47,5 @@ backup_online_absent|Keng Online-Sécherung
 backup_online_check|Online-Sécherung kontrolléieren
 backup_online_remove|Online-Sécherung läschen
 backup_status_error|D’Online-Sécherung konnt net kontrolléiert ginn.
+backup_code_invalid|Ongëltege Code.
+backup_code_wait|Ze vill Versich. Probéier et spéider nach eng Kéier.

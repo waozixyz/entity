@@ -47,3 +47,5 @@ backup_online_absent|Níl cóip chúltaca ar líne ann
 backup_online_check|Seiceáil an chóip chúltaca ar líne
 backup_online_remove|Scrios an chóip chúltaca ar líne
 backup_status_error|Níorbh fhéidir an chóip chúltaca ar líne a sheiceáil.
+backup_code_invalid|Cód neamhbhailí.
+backup_code_wait|An iomarca iarrachtaí. Bain triail eile as ar ball.

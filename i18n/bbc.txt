@@ -47,3 +47,5 @@ backup_online_absent|Ndang adong cadangan online
 backup_online_check|Pariksa cadangan online
 backup_online_remove|Hapus cadangan online
 backup_status_error|Ndang boi dipariksa cadangan online.
+backup_code_invalid|Salah kode i.
+backup_code_wait|Nunga godang situtu dicoba. Coba muse haduan.

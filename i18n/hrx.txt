@@ -47,3 +47,5 @@ backup_online_absent|Kään Online-Sicherung
 backup_online_check|Online-Sicherung iwwerpriefe
 backup_online_remove|Online-Sicherung lösche
 backup_status_error|Die Online-Sicherung konnt net iwwerpriefe werre.
+backup_code_invalid|Der Code iss net giltich.
+backup_code_wait|Zu viele Versuche. Versuch's späder noch emol.

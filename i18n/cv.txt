@@ -47,3 +47,5 @@ backup_online_absent|Онлайн резерв копийӗ ҫук
 backup_online_check|Онлайн резерв копийне тӗрӗсле
 backup_online_remove|Онлайн резерв копийне кӑлар
 backup_status_error|Онлайн резерв копийне тӗрӗслеме пулмарӗ.
+backup_code_invalid|Код тӗрӗс мар.
+backup_code_wait|Тӗрӗслев ытла нумай. Каярах каллех тӗрӗслӗр.

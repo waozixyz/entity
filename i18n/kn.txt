@@ -47,3 +47,5 @@ backup_online_absent|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಇಲ್ಲ
 backup_online_check|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಪರಿಶೀಲಿಸಿ
 backup_online_remove|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಅಳಿಸಿ
 backup_status_error|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.
+backup_code_invalid|ಕೋಡ್ ಅಮಾನ್ಯವಾಗಿದೆ.
+backup_code_wait|ಹಲವಾರು ಪ್ರಯತ್ನಗಳಾಗಿವೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.

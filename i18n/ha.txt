@@ -47,3 +47,5 @@ backup_online_absent|Babu kwafin ajiya a intanet
 backup_online_check|Duba kwafin ajiya a intanet
 backup_online_remove|Goge kwafin ajiya a intanet
 backup_status_error|An kasa duba kwafin ajiya a intanet.
+backup_code_invalid|Lambar ba ta inganta ba.
+backup_code_wait|An yi ƙoƙari da yawa. Sake gwadawa daga baya.

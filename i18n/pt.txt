@@ -47,3 +47,5 @@ backup_online_absent|Não há cópia de segurança online
 backup_online_check|Verificar cópia de segurança online
 backup_online_remove|Excluir cópia de segurança online
 backup_status_error|Não foi possível verificar a cópia de segurança online.
+backup_code_invalid|Código inválido.
+backup_code_wait|Muitas tentativas. Tente novamente mais tarde.

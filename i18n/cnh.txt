@@ -47,3 +47,5 @@ backup_online_absent|Online backup a um lo
 backup_online_check|Online backup kha zoh
 backup_online_remove|Online backup kha hlonh
 backup_status_error|Online backup zoh khawh a si lo.
+backup_code_invalid|Code a dik lo.
+backup_code_wait|I zuam tuk. A hnu ah i zuam ṭhan.

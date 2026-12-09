@@ -47,3 +47,5 @@ backup_online_absent|没有在线备份
 backup_online_check|检查在线备份
 backup_online_remove|删除在线备份
 backup_status_error|无法检查在线备份。
+backup_code_invalid|验证码无效。
+backup_code_wait|尝试次数过多，请稍后再试。

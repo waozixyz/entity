@@ -47,3 +47,5 @@ backup_online_absent|Keine Online-Sicherung
 backup_online_check|Online-Sicherung prüfen
 backup_online_remove|Online-Sicherung löschen
 backup_status_error|Die Online-Sicherung konnte nicht geprüft werden.
+backup_code_invalid|Ungültiger Code.
+backup_code_wait|Zu viele Versuche. Versuche es später erneut.

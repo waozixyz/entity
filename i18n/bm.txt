@@ -47,3 +47,5 @@ backup_online_absent|Mara kopi tɛ ɛntɛrinɛti kan
 backup_online_check|Mara kopi lajɛ ɛntɛrinɛti kan
 backup_online_remove|Mara kopi bɔ ɛntɛrinɛti kan
 backup_status_error|Mara kopi lajɛli ma se ɛntɛrinɛti kan.
+backup_code_invalid|Kode tɛ tiɲɛ.
+backup_code_wait|I ka ɲinini ka ca kojugu. I ka segin ka a ɲini kɔfɛ.

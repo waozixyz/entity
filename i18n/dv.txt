@@ -47,3 +47,5 @@ backup_online_absent|އޮންލައިން ބެކަޕެއް ނެތް
 backup_online_check|އޮންލައިން ބެކަޕް ޗެކް ކުރައްވާ
 backup_online_remove|އޮންލައިން ބެކަޕް ފޮހެލާ
 backup_status_error|އޮންލައިން ބެކަޕް ޗެކް ކުރެވުނެއް ނޫން.
+backup_code_invalid|ކޯޑު ރަނގަޅުނޫން.
+backup_code_wait|ވަރަށް ގިނަ ފަހަރު ކުރި މަސައްކަތް. ފަހުން އަލުން މަސައްކަތް ކުރޭ.

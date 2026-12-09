@@ -47,3 +47,5 @@ backup_online_absent|Gein online reservekopie
 backup_online_check|Controleer de online reservekopie
 backup_online_remove|Wis de online reservekopie
 backup_status_error|De online reservekopie kós neet waere gecontroleerd.
+backup_code_invalid|Óngeldige code.
+backup_code_wait|Te väöl poginge. Probeir 't later nog ins.

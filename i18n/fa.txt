@@ -47,3 +47,5 @@ backup_online_absent|نسخهٔ پشتیبان آنلاین وجود ندارد
 backup_online_check|بررسی نسخهٔ پشتیبان آنلاین
 backup_online_remove|حذف نسخهٔ پشتیبان آنلاین
 backup_status_error|بررسی نسخهٔ پشتیبان آنلاین ممکن نبود.
+backup_code_invalid|کد نامعتبر است.
+backup_code_wait|تعداد تلاش‌ها بیش از حد است. بعداً دوباره تلاش کنید.

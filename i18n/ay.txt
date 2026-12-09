@@ -47,3 +47,5 @@ backup_online_absent|Internetan imata qillqatax janiw utjkiti
 backup_online_check|Internetan imata qillqat uñakipaña
 backup_online_remove|Internetan imata qillqat chhaqtayaña
 backup_status_error|Internetan imata qillqatax janiw uñakipasiñ puedkiti.
+backup_code_invalid|Kodigox janiw chiqäkiti.
+backup_code_wait|Walja kutiw yant'ata. Qhipat wasitat yant'am.

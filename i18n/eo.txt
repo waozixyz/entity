@@ -47,3 +47,5 @@ backup_online_absent|Neniu reta sekurkopio
 backup_online_check|Kontroli retan sekurkopion
 backup_online_remove|Forigi retan sekurkopion
 backup_status_error|Ne eblis kontroli la retan sekurkopion.
+backup_code_invalid|Nevalida kodo.
+backup_code_wait|Tro multaj provoj. Reprovu poste.

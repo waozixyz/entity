@@ -47,3 +47,5 @@ backup_online_absent|Nɔ bakɔp nɔ de na intanɛt
 backup_online_check|Chɛk di bakɔp we de na intanɛt
 backup_online_remove|Dilit di bakɔp we de na intanɛt
 backup_status_error|Wi nɔ bin ebul fɔ chɛk di bakɔp na intanɛt.
+backup_code_invalid|Di kod nɔ valid.
+backup_code_wait|Yu dɔn tray bɔku tɛm. Tray bak afta.

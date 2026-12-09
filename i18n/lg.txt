@@ -47,3 +47,5 @@ backup_online_absent|Tewali kopi ya kutereka ku mutimbagano
 backup_online_check|Kebera kopi ya kutereka ku mutimbagano
 backup_online_remove|Sangula kopi ya kutereka ku mutimbagano
 backup_status_error|Kopi ya kutereka ku mutimbagano teyakeberebwa.
+backup_code_invalid|Koodi nkyamu.
+backup_code_wait|Ogezezzaako emirundi mingi nnyo. Gezaako nate oluvannyuma.

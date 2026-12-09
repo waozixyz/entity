@@ -47,3 +47,5 @@ backup_online_absent|ບໍ່ມີສຳເນົາສຳຮອງອອນ�
 backup_online_check|ກວດສອບສຳເນົາສຳຮອງອອນລາຍ
 backup_online_remove|ລຶບສຳເນົາສຳຮອງອອນລາຍ
 backup_status_error|ບໍ່ສາມາດກວດສອບສຳເນົາສໍາຮອງອອນລາຍໄດ້.
+backup_code_invalid|ລະຫັດບໍ່ຖືກຕ້ອງ.
+backup_code_wait|ພະຍາຍາມຫຼາຍຄັ້ງເກີນໄປ. ລອງໃໝ່ພາຍຫຼັງ.

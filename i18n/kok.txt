@@ -47,3 +47,5 @@ backup_online_absent|ऑनलायन बॅकअप ना
 backup_online_check|ऑनलायन बॅकअप तपासात
 backup_online_remove|ऑनलायन बॅकअप काडून उडयात
 backup_status_error|ऑनलायन बॅकअप तपासूंक जालें ना.
+backup_code_invalid|कोड वैध ना.
+backup_code_wait|जायते प्रयत्न जाले. मागीर परत यत्न करात.

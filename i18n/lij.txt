@@ -47,3 +47,5 @@ backup_online_absent|Nisciunn-a còpia de seguessa in linia
 backup_online_check|Contròlla a còpia de seguessa in linia
 backup_online_remove|Scancella a còpia de seguessa in linia
 backup_status_error|No s’é posciuo controllâ a còpia de seguessa in linia.
+backup_code_invalid|Còdice no valido.
+backup_code_wait|Tròppi tentativi. Preuva torna ciù tardi.

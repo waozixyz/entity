@@ -1,4 +1,5 @@
 import { signal } from "ziran/ui";
+import { normalizeTwoFactorCode } from "../../../../modules/mesh/auth";
 import type { BackupRequestOperation } from "../../../../modules/mesh/backup-online";
 import type { AccountKeys } from "../../../../modules/mesh/keys";
 import { now } from "../../../../modules/time/time";
@@ -26,6 +27,14 @@ let provider: OnlineBackupManagement | undefined,
   nextCheck = 0,
   active: BackupRequestOperation | undefined,
   method: "GET" | "DELETE" = "GET";
+
+export function backupCodeRequired(error: string): boolean {
+  return (
+    error === "two-factor" ||
+    error === "two-factor-invalid" ||
+    error === "two-factor-rate-limit"
+  );
+}
 
 function reset(originValue = "") {
   if (active !== undefined) {
@@ -82,7 +91,11 @@ function start(
     return;
   }
   method = next;
-  active = remote.request(next, target, snapshot.keys, remoteBackupCode.value, () => {
+  const code = normalizeTwoFactorCode(remoteBackupCode.value);
+  if (backupCodeRequired(remoteBackupError.value) && !code) {
+    return;
+  }
+  active = remote.request(next, target, snapshot.keys, code, () => {
     if (!selected.current() || !activeDialog() || currentOrigin() !== target) {
       return false;
     }
@@ -100,6 +113,7 @@ function start(
 }
 
 export function pauseBackupStatus() {
+  remoteBackupCode.value = "";
   if (active !== undefined) {
     active.cancel();
     active = undefined;
@@ -123,6 +137,8 @@ export function manageOnlineBackup(
   }
   if (action === "cancel") {
     remoteBackupConfirm.value = false;
+    remoteBackupError.value = "";
+    remoteBackupCode.value = "";
   } else if (action === "check") {
     start("GET", currentOrigin, activeDialog);
   } else if (action === "confirm" && remoteBackupStored.value === "present") {
@@ -160,13 +176,13 @@ export function pollBackupManagement(
       remoteBackupStored.value = result.stored ? "present" : "absent";
       remoteBackupConfirm.value = false;
     } else if (result.state === "error") {
-      remoteBackupError.value =
-        result.error === "two-factor"
-          ? result.error
-          : method === "DELETE"
-            ? "remove"
-            : "status";
-      if (method === "DELETE" && result.error !== "two-factor") {
+      const challenge = backupCodeRequired(result.error);
+      remoteBackupError.value = challenge
+        ? result.error
+        : method === "DELETE"
+          ? "remove"
+          : "status";
+      if (method === "DELETE" && !challenge) {
         // Check the node again before offering another removal after an ambiguous reply.
         remoteBackupStored.value = "";
         remoteBackupConfirm.value = false;
@@ -177,7 +193,7 @@ export function pollBackupManagement(
   if (
     origin &&
     !remoteBackupConfirm.value &&
-    remoteBackupError.value !== "two-factor" &&
+    !backupCodeRequired(remoteBackupError.value) &&
     now() >= nextCheck
   ) {
     start("GET", currentOrigin, activeDialog);

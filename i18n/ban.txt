@@ -47,3 +47,5 @@ backup_online_absent|Sing ada cadangan online
 backup_online_check|Pariksa cadangan online
 backup_online_remove|Apus cadangan online
 backup_status_error|Cadangan online sing bisa kapariksa.
+backup_code_invalid|Kode nénten patut.
+backup_code_wait|Akeh pisan pacobaan. Coba malih benjang.

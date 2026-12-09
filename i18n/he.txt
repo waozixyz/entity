@@ -47,3 +47,5 @@ backup_online_absent|אין גיבוי מקוון
 backup_online_check|בדיקת הגיבוי המקוון
 backup_online_remove|מחיקת הגיבוי המקוון
 backup_status_error|לא ניתן לבדוק את הגיבוי המקוון.
+backup_code_invalid|הקוד שגוי.
+backup_code_wait|יותר מדי ניסיונות. יש לנסות שוב מאוחר יותר.

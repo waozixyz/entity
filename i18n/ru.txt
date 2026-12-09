@@ -47,3 +47,5 @@ backup_online_absent|Резервной копии в сети нет
 backup_online_check|Проверить резервную копию в сети
 backup_online_remove|Удалить резервную копию в сети
 backup_status_error|Не удалось проверить резервную копию в сети.
+backup_code_invalid|Неверный код.
+backup_code_wait|Слишком много попыток. Повторите попытку позже.

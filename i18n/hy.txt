@@ -47,3 +47,5 @@ backup_online_absent|Առցանց պահուստային պատճեն չկա
 backup_online_check|Ստուգել առցանց պահուստային պատճենը
 backup_online_remove|Ջնջել առցանց պահուստային պատճենը
 backup_status_error|Չհաջողվեց ստուգել առցանց պահուստային պատճենը։
+backup_code_invalid|Կոդն անվավեր է։
+backup_code_wait|Չափազանց շատ փորձեր։ Ավելի ուշ նորից փորձեք։

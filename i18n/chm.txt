@@ -47,3 +47,5 @@ backup_online_absent|Интернетыште аралыме копий уке
 backup_online_check|Интернетыште аралыме копийым тергаш
 backup_online_remove|Интернетыште аралыме копийым кораҥдаш
 backup_status_error|Интернетыште аралыме копийым тергаш огеш лий.
+backup_code_invalid|Код чын огыл.
+backup_code_wait|Шукерте тыршеныт. Вара угыч тыршыза.

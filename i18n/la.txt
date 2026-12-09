@@ -47,3 +47,5 @@ backup_online_absent|Nullum exemplar subsidiarium in interreti
 backup_online_check|Exemplar subsidiarium in interreti inspice
 backup_online_remove|Exemplar subsidiarium in interreti dele
 backup_status_error|Exemplar subsidiarium in interreti inspici non potuit.
+backup_code_invalid|Codex invalidus.
+backup_code_wait|Nimis multa conamina. Postea iterum conare.

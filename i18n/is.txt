@@ -47,3 +47,5 @@ backup_online_absent|Ekkert öryggisafrit á netinu
 backup_online_check|Athuga öryggisafrit á netinu
 backup_online_remove|Eyða öryggisafriti á netinu
 backup_status_error|Ekki tókst að athuga öryggisafritið á netinu.
+backup_code_invalid|Ógildur kóði.
+backup_code_wait|Of margar tilraunir. Reyndu aftur síðar.

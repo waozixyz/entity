@@ -84,6 +84,11 @@ response. Closing the dialog or changing account or node invalidates pending
 work and clears the dialog’s in-memory bearer. Encrypted local files use the
 same independent account recovery controls.
 
+When Mesh requires a second factor for a backup login, Entity accepts a
+six-digit authenticator code or a Mesh recovery code. A rejected code clears
+the entry and leaves the same action available for an explicit retry. Switching
+the selected account or node discards the pending challenge and code.
+
 `pictures/choice.ts` keeps the original public profile numbers, older node
 numbers, deterministic initial choices, and pending-choice adoption rules.
 `pictures/sets.ts` declares the six original app collections, all 48 original persisted

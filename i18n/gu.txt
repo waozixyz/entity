@@ -47,3 +47,5 @@ backup_online_absent|ઑનલાઇન બૅકઅપ નથી
 backup_online_check|ઑનલાઇન બૅકઅપ તપાસો
 backup_online_remove|ઑનલાઇન બૅકઅપ કાઢી નાખો
 backup_status_error|ઑનલાઇન બૅકઅપ તપાસી શકાયું નહીં.
+backup_code_invalid|કોડ અમાન્ય છે.
+backup_code_wait|ખૂબ વધારે પ્રયાસો થયા છે. થોડી વાર પછી ફરી પ્રયાસ કરો.

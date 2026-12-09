@@ -47,3 +47,5 @@ backup_online_absent|Onlayn ehtiyat nüsxə yoxdur
 backup_online_check|Onlayn ehtiyat nüsxəni yoxla
 backup_online_remove|Onlayn ehtiyat nüsxəni sil
 backup_status_error|Onlayn ehtiyat nüsxəni yoxlamaq mümkün olmadı.
+backup_code_invalid|Kod yanlışdır.
+backup_code_wait|Həddən çox cəhd edilib. Sonra yenidən cəhd edin.

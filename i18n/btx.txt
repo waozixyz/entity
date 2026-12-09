@@ -47,3 +47,5 @@ backup_online_absent|Lenga lit cadangan online
 backup_online_check|Periksa cadangan online
 backup_online_remove|Apus cadangan online
 backup_status_error|Cadangan online la banci iperiksa.
+backup_code_invalid|Salah kode i.
+backup_code_wait|Enggo reh lalap icuba. Cuba mulak kari.

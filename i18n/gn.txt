@@ -47,3 +47,5 @@ backup_online_absent|Ndaipóri ñongatuha internet-pe
 backup_online_check|Ehecha ñongatuha internet-pe
 backup_online_remove|Embogue ñongatuha internet-pe
 backup_status_error|Ndaikatúi ojehecha ñongatuha internet-pe.
+backup_code_invalid|Kódigo ndoikói.
+backup_code_wait|Reñeha'ã hetáma. Eñeha'ã jey ag̃ave.

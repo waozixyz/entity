@@ -47,3 +47,5 @@ backup_online_absent|Enggak ada cadangan daring
 backup_online_check|Periksa cadangan daring
 backup_online_remove|Apus cadangan daring
 backup_status_error|Cadangan daring kagak bisa diperiksa.
+backup_code_invalid|Kodenya salah.
+backup_code_wait|Kebanyakan nyoba. Coba lagi nanti.

@@ -47,3 +47,5 @@ backup_online_absent|অনলাইনে কোনো ব্যাকআপ �
 backup_online_check|অনলাইন ব্যাকআপ পরীক্ষা করুন
 backup_online_remove|অনলাইন ব্যাকআপ মুছে ফেলুন
 backup_status_error|অনলাইন ব্যাকআপ পরীক্ষা করা যায়নি।
+backup_code_invalid|কোডটি সঠিক নয়।
+backup_code_wait|অনেকবার চেষ্টা করা হয়েছে। পরে আবার চেষ্টা করুন।

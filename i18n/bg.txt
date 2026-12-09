@@ -47,3 +47,5 @@ backup_online_absent|Няма онлайн резервно копие
 backup_online_check|Провери онлайн резервното копие
 backup_online_remove|Изтрий онлайн резервното копие
 backup_status_error|Онлайн резервното копие не можа да бъде проверено.
+backup_code_invalid|Невалиден код.
+backup_code_wait|Твърде много опити. Опитайте отново по-късно.

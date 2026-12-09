@@ -47,3 +47,5 @@ backup_online_absent|Ora ana serep online
 backup_online_check|Priksa serep online
 backup_online_remove|Busak serep online
 backup_status_error|Serep online ora bisa dipriksa.
+backup_code_invalid|Kode ora bener.
+backup_code_wait|Wis kakehan nyoba. Coba maneh mengko.

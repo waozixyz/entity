@@ -47,3 +47,5 @@ backup_online_absent|ʻAʻohe kope papaʻa ma ka pūnaewele
 backup_online_check|E nānā i ke kope papaʻa ma ka pūnaewele
 backup_online_remove|E holoi i ke kope papaʻa ma ka pūnaewele
 backup_status_error|ʻAʻole i hiki ke nānā i ke kope papaʻa ma ka pūnaewele.
+backup_code_invalid|Helu kuhi kūpono ʻole.
+backup_code_wait|Ua nui loa nā hoʻāʻo. E hoʻāʻo hou ma hope.

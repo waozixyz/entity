@@ -47,3 +47,5 @@ backup_online_absent|Kopi ya kobomba ezali te na internet
 backup_online_check|Tala kopi ya kobomba na internet
 backup_online_remove|Longola kopi ya kobomba na internet
 backup_status_error|Tokokaki te kotala kopi ya kobomba na internet.
+backup_code_invalid|Kode ezali malamu te.
+backup_code_wait|Omeyi mbala mingi koleka. Meka lisusu na nsima.

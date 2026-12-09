@@ -47,3 +47,5 @@ backup_online_absent|Hana cadangan online
 backup_online_check|Peureksa cadangan online
 backup_online_remove|Sampôh cadangan online
 backup_status_error|Cadangan online hana jeuet dipeureksa.
+backup_code_invalid|Kode salah.
+backup_code_wait|Leubeh that meucuba. Cuba lom singoh.

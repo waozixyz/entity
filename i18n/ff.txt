@@ -47,3 +47,5 @@ backup_online_absent|Ndeentol e enternet alaa
 backup_online_check|Ƴeewto ndeentol e enternet
 backup_online_remove|Momtu ndeentol e enternet
 backup_status_error|Ƴeewtagol ndeentol e enternet waawaa.
+backup_code_invalid|Kod oo moƴƴaani.
+backup_code_wait|Ƴeewtaade ɗuuɗi haa ɓurti. Eto kadi caggal.

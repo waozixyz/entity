@@ -47,3 +47,5 @@ backup_online_absent|Awan ti online a backup
 backup_online_check|Kitaen ti online a backup
 backup_online_remove|Ikkaten ti online a backup
 backup_status_error|Saan a nakita ti online a backup.
+backup_code_invalid|Saan a balido ti kodigo.
+backup_code_wait|Napalabes ti bilang ti panagpadas. Padasem manen inton madamdama.

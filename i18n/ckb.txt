@@ -47,3 +47,5 @@ backup_online_absent|هیچ پاشەکەوتێکی سەرهێڵ نییە
 backup_online_check|پاشەکەوتی سەرهێڵ بپشکنە
 backup_online_remove|پاشەکەوتی سەرهێڵ بسڕەوە
 backup_status_error|پشکنینی پاشەکەوتی سەرهێڵ سەرکەوتوو نەبوو.
+backup_code_invalid|کۆدەکە دروست نییە.
+backup_code_wait|هەوڵەکان زۆرن. دواتر دووبارە هەوڵ بدەوە.

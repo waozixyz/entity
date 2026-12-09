@@ -47,3 +47,5 @@ backup_online_absent|Žádná online záloha
 backup_online_check|Zkontrolovat online zálohu
 backup_online_remove|Odstranit online zálohu
 backup_status_error|Online zálohu se nepodařilo zkontrolovat.
+backup_code_invalid|Neplatný kód.
+backup_code_wait|Příliš mnoho pokusů. Zkuste to znovu později.

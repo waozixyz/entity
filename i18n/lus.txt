@@ -47,3 +47,5 @@ backup_online_absent|Online backup a awm lo
 backup_online_check|Online backup en fiah rawh
 backup_online_remove|Online backup paih rawh
 backup_status_error|Online backup enfiah theih a ni lo.
+backup_code_invalid|Code a dik lo.
+backup_code_wait|I tum vawi tam lutuk. Hnuah i tum leh rawh.

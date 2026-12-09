@@ -47,3 +47,5 @@ backup_online_absent|Dim copi wrth gefn ar-lein
 backup_online_check|Gwirio’r copi wrth gefn ar-lein
 backup_online_remove|Dileu’r copi wrth gefn ar-lein
 backup_status_error|Methu gwirio’r copi wrth gefn ar-lein.
+backup_code_invalid|Cod annilys.
+backup_code_wait|Gormod o geisiadau. Rhowch gynnig arall arni yn nes ymlaen.

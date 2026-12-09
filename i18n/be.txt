@@ -47,3 +47,5 @@ backup_online_absent|Няма рэзервовай копіі ў інтэрнэ�
 backup_online_check|Праверыць рэзервовую копію ў інтэрнэце
 backup_online_remove|Выдаліць рэзервовую копію ў інтэрнэце
 backup_status_error|Не ўдалося праверыць рэзервовую копію ў інтэрнэце.
+backup_code_invalid|Няправільны код.
+backup_code_wait|Зашмат спроб. Паспрабуйце пазней.

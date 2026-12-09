@@ -47,3 +47,5 @@ backup_online_absent|Sega ni tiko na ilavelave e na initaneti
 backup_online_check|Dikeva na ilavelave e na initaneti
 backup_online_remove|Bokoca na ilavelave e na initaneti
 backup_status_error|E sega ni rawa ni dikevi na ilavelave e na initaneti.
+backup_code_invalid|E cala na naba ni veivakadeitaki.
+backup_code_wait|Sa rui levu na sasaga. Tovolea tale e muri.

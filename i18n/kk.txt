@@ -47,3 +47,5 @@ backup_online_absent|Онлайн сақтық көшірме жоқ
 backup_online_check|Онлайн сақтық көшірмені тексеру
 backup_online_remove|Онлайн сақтық көшірмені жою
 backup_status_error|Онлайн сақтық көшірмені тексеру мүмкін болмады.
+backup_code_invalid|Код жарамсыз.
+backup_code_wait|Тым көп әрекет жасалды. Кейінірек қайта көріңіз.

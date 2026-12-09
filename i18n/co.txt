@@ -47,3 +47,5 @@ backup_online_absent|Nisuna copia di salvezza in linea
 backup_online_check|Verificà a copia di salvezza in linea
 backup_online_remove|Sguassà a copia di salvezza in linea
 backup_status_error|Ùn si hè pussutu verificà a copia di salvezza in linea.
+backup_code_invalid|Codice micca validu.
+backup_code_wait|Troppi tentativi. Pruvate torna più tardi.

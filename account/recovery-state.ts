@@ -1,4 +1,5 @@
 import { signal } from "ziran/ui";
+import { normalizeTwoFactorCode } from "../../../../modules/mesh/auth";
 import { startOpenBackup } from "../../../../modules/mesh/backup-operation";
 import type {
   BackupOperation,
@@ -9,7 +10,7 @@ import type { AccountKeys, KeyProvider } from "../../../../modules/mesh/keys";
 import type { Picker, Result } from "../../../../modules/files/text";
 import { parseBackup } from "../../../../modules/mesh/backup";
 import { profile } from "../profile/state";
-import { pauseBackupStatus } from "./backup-management";
+import { backupCodeRequired, pauseBackupStatus } from "./backup-management";
 import { prepareAccountBackup, prepareAccountRestore } from "./backup";
 import type { AccountBackup, AccountRestore } from "./backup";
 import {
@@ -300,13 +301,25 @@ export function saveOnlineBackup() {
     error("node", "ready");
     return;
   }
+  const code = normalizeTwoFactorCode(backupTwoFactor.value);
+  if (twoFactorRequired.value) {
+    if (uploadNode !== origin) {
+      backupTwoFactor.value = "";
+      twoFactorRequired.value = false;
+      error("changed", "ready");
+      return;
+    }
+    if (!code) {
+      return;
+    }
+  }
   uploadNode = origin;
   uploading = remote.save(
     origin,
     account.keys,
     prepared.text,
     prepared.verifier,
-    backupTwoFactor.value,
+    code,
     () => {
       if (!selected.current() || recoveryNode() !== origin) {
         return false;
@@ -411,6 +424,7 @@ export function pollRecovery(): boolean {
     if (uploadNode !== recoveryNode()) {
       uploading.cancel();
       uploading = undefined;
+      twoFactorRequired.value = false;
       error("changed", "ready");
       return true;
     }
@@ -423,7 +437,7 @@ export function pollRecovery(): boolean {
       savedBackup();
     } else if (result.state === "error") {
       twoFactorRequired.value =
-        twoFactorRequired.value || result.error === "two-factor";
+        twoFactorRequired.value || backupCodeRequired(result.error);
       error(result.error, "ready");
     } else {
       recoveryPhase.value = "ready";

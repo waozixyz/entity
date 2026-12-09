@@ -47,3 +47,5 @@ backup_online_absent|ཡོངས་འབྲེལ་གྱི་ཟུར་�
 backup_online_check|ཡོངས་འབྲེལ་གྱི་ཟུར་གསོག་བརྟག་ཞིབ་འབད།
 backup_online_remove|ཡོངས་འབྲེལ་གྱི་ཟུར་གསོག་བཏོན་གཏང་།
 backup_status_error|ཡོངས་འབྲེལ་གྱི་ཟུར་གསོག་བརྟག་ཞིབ་འབད་མ་ཚུགས།
+backup_code_invalid|ཨང་རྟགས་མ་བདེན།
+backup_code_wait|འབད་རྩོལ་མང་དྲགས་སོ་ནུག། ཤུལ་ལས་ལོག་སྟེ་འབད་གནང་།

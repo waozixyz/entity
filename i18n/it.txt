@@ -47,3 +47,5 @@ backup_online_absent|Nessun backup online
 backup_online_check|Verifica il backup online
 backup_online_remove|Elimina il backup online
 backup_status_error|Impossibile verificare il backup online.
+backup_code_invalid|Codice non valido.
+backup_code_wait|Troppi tentativi. Riprova più tardi.

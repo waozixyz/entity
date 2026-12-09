@@ -47,3 +47,5 @@ backup_online_absent|Nissuna copia de segureza in linea
 backup_online_check|Controlla la copia de segureza in linea
 backup_online_remove|Scancela la copia de segureza in linea
 backup_status_error|Se gh’è minga poduu controllà la copia de segureza in linea.
+backup_code_invalid|Codes minga valid.
+backup_code_wait|Tropp tentativ. Pruva amò pù tard.

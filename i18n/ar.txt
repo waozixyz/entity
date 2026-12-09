@@ -47,3 +47,5 @@ backup_online_absent|لا توجد نسخة احتياطية على الإنتر
 backup_online_check|تحقق من النسخة الاحتياطية على الإنترنت
 backup_online_remove|احذف النسخة الاحتياطية على الإنترنت
 backup_status_error|تعذر التحقق من النسخة الاحتياطية على الإنترنت.
+backup_code_invalid|الرمز غير صالح.
+backup_code_wait|محاولات كثيرة جدًا. حاول مجددًا لاحقًا.

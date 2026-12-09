@@ -47,3 +47,5 @@ backup_online_absent|Nėra atsarginės kopijos internete
 backup_online_check|Patikrinti atsarginę kopiją internete
 backup_online_remove|Pašalinti atsarginę kopiją internete
 backup_status_error|Nepavyko patikrinti atsarginės kopijos internete.
+backup_code_invalid|Netinkamas kodas.
+backup_code_wait|Per daug bandymų. Bandykite dar kartą vėliau.

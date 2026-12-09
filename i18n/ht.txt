@@ -47,3 +47,5 @@ backup_online_absent|Pa gen kopi sovgad sou entènèt
 backup_online_check|Tcheke kopi sovgad sou entènèt la
 backup_online_remove|Efase kopi sovgad sou entènèt la
 backup_status_error|Nou pa t kapab tcheke kopi sovgad sou entènèt la.
+backup_code_invalid|Kòd la pa valab.
+backup_code_wait|Twòp tantativ. Eseye ankò pita.

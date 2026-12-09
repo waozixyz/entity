@@ -47,3 +47,5 @@ backup_online_absent|온라인 백업이 없습니다
 backup_online_check|온라인 백업 확인
 backup_online_remove|온라인 백업 삭제
 backup_status_error|온라인 백업을 확인할 수 없습니다.
+backup_code_invalid|유효하지 않은 코드입니다.
+backup_code_wait|시도 횟수가 너무 많습니다. 나중에 다시 시도하세요.

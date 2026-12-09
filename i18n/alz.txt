@@ -47,3 +47,5 @@ backup_online_absent|Gwok onlain pe
 backup_online_check|Ngʼi gwok onlain
 backup_online_remove|Kwany gwok onlain
 backup_status_error|Acopo ngʼiyo gwok onlain ngo.
+backup_code_invalid|Kod ber ngo.
+backup_code_wait|Itemo mapol tutwal. Tem kendo lacen.

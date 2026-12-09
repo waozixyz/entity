@@ -1,4 +1,5 @@
 import { viewport } from "ziran/ui";
+import { normalizeTwoFactorCode } from "../../../../modules/mesh/auth";
 import { OnlineBackupManagementView } from "./backup-management-view";
 import { remoteBackupConfirm } from "./backup-management";
 import { t } from "../locale";
@@ -56,8 +57,11 @@ export function RecoveryDialog(props: { locale: () => number }) {
     if (recoveryError.value === "write") {
       return t(props.locale(), "account_write_error");
     }
-    if (recoveryError.value === "two-factor") {
-      return "2FA";
+    if (recoveryError.value === "two-factor-invalid") {
+      return t(props.locale(), "backup_code_invalid");
+    }
+    if (recoveryError.value === "two-factor-rate-limit") {
+      return t(props.locale(), "backup_code_wait");
     }
     if (onlineRestore.value || recoveryPhase.value === "ready") {
       if (
@@ -84,7 +88,10 @@ export function RecoveryDialog(props: { locale: () => number }) {
     >
       <h2>{label()}</h2>
       <DialogBody>
-        <p role="alert" when={recoveryError.value !== ""}>
+        <p
+          role="alert"
+          when={recoveryError.value !== "" && recoveryError.value !== "two-factor"}
+        >
           {message()}
         </p>
         <OnlineBackupManagementView locale={props.locale} />
@@ -187,7 +194,8 @@ export function RecoveryDialog(props: { locale: () => number }) {
             <input
               id="entity-backup-two-factor"
               autocomplete="one-time-code"
-              maxlength={6}
+              maxlength={32}
+              type="password"
               value={backupTwoFactor.value}
               onInput={(value) => {
                 backupTwoFactor.value = value;
@@ -249,7 +257,9 @@ export function RecoveryDialog(props: { locale: () => number }) {
             onlineAvailable.value &&
             recoveryNode() !== ""
           }
-          disabled={twoFactorRequired.value && backupTwoFactor.value.length !== 6}
+          disabled={
+            twoFactorRequired.value && !normalizeTwoFactorCode(backupTwoFactor.value)
+          }
           onClick={saveOnlineBackup}
         >
           {t(props.locale(), "save")} · {t(props.locale(), "node_default")}

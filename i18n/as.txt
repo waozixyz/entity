@@ -47,3 +47,5 @@ backup_online_absent|অনলাইন বেকআপ নাই
 backup_online_check|অনলাইন বেকআপ পৰীক্ষা কৰক
 backup_online_remove|অনলাইন বেকআপ আঁতৰাওক
 backup_status_error|অনলাইন বেকআপ পৰীক্ষা কৰিব পৰা নগ’ল।
+backup_code_invalid|কোডটো বৈধ নহয়।
+backup_code_wait|বহুবাৰ চেষ্টা কৰা হৈছে। পিছত পুনৰ চেষ্টা কৰক।

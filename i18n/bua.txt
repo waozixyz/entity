@@ -47,3 +47,5 @@ backup_online_absent|Онлайн нөөсэ хуулбари үгы
 backup_online_check|Онлайн нөөсэ хуулбари шалгаха
 backup_online_remove|Онлайн нөөсэ хуулбари усадхаха
 backup_status_error|Онлайн нөөсэ хуулбари шалгажа шадаагүй.
+backup_code_invalid|Код буруу байна.
+backup_code_wait|Хэтэ олон удаа туршагдаа. Һүүлдэ дахин туршагты.

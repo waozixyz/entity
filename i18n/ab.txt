@@ -47,3 +47,5 @@ backup_online_absent|Аонлаинҵәахра ыҟаӡам
 backup_online_check|Аонлаинҵәахра гәҭаҵа
 backup_online_remove|Аонлаинҵәахра анышәх
 backup_status_error|Аонлаинҵәахра гәарҭар ауам.
+backup_code_invalid|Акод ииашам.
+backup_code_wait|Аҽазышәарақәа рацәахеит. Ԥыҭрак рышьҭахь еиҭа шәҽазышәшәа.

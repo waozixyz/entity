@@ -47,3 +47,5 @@ backup_online_absent|Geen aanlyn rugsteun nie
 backup_online_check|Gaan aanlyn rugsteun na
 backup_online_remove|Verwyder aanlyn rugsteun
 backup_status_error|Kon nie die aanlyn rugsteun nagaan nie.
+backup_code_invalid|Ongeldige kode.
+backup_code_wait|Te veel pogings. Probeer later weer.

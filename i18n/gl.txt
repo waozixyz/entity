@@ -47,3 +47,5 @@ backup_online_absent|Non hai copia de seguranza en liña
 backup_online_check|Comprobar a copia de seguranza en liña
 backup_online_remove|Eliminar a copia de seguranza en liña
 backup_status_error|Non se puido comprobar a copia de seguranza en liña.
+backup_code_invalid|Código non válido.
+backup_code_wait|Demasiados intentos. Téntao de novo máis tarde.

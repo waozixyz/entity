@@ -47,3 +47,5 @@ backup_online_absent|የመስመር ላይ ምትኬ የለም
 backup_online_check|የመስመር ላይ ምትኬን ፈትሽ
 backup_online_remove|የመስመር ላይ ምትኬን አስወግድ
 backup_status_error|የመስመር ላይ ምትኬን መፈተሽ አልተቻለም።
+backup_code_invalid|ልክ ያልሆነ ኮድ።
+backup_code_wait|በጣም ብዙ ሙከራዎች። ቆይተው እንደገና ይሞክሩ።

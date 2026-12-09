@@ -47,3 +47,5 @@ backup_online_absent|ऑनलाइन बैकअप नइखे
 backup_online_check|ऑनलाइन बैकअप जाँचीं
 backup_online_remove|ऑनलाइन बैकअप हटाईं
 backup_status_error|ऑनलाइन बैकअप के जाँच ना हो सकल।
+backup_code_invalid|कोड गलत बा।
+backup_code_wait|बहुत बेर कोसिस हो गइल। बाद में फेरु कोसिस करीं।

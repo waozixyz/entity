@@ -47,3 +47,5 @@ backup_online_absent|Apana kopi yakacingetwa paindaneti
 backup_online_check|Ona kopi yakacingetwa paindaneti
 backup_online_remove|Dzima kopi yakacingetwa paindaneti
 backup_status_error|Kopi yakacingetwa paindaneti haina kukwanisa kuongororwa.
+backup_code_invalid|Khodhi haina kururama.
+backup_code_wait|Maedza kakawanda. Edzai zvakare pava paya.

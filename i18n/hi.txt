@@ -47,3 +47,5 @@ backup_online_absent|कोई ऑनलाइन बैकअप नहीं �
 backup_online_check|ऑनलाइन बैकअप जाँचें
 backup_online_remove|ऑनलाइन बैकअप हटाएँ
 backup_status_error|ऑनलाइन बैकअप की जाँच नहीं हो सकी।
+backup_code_invalid|कोड मान्य नहीं है।
+backup_code_wait|बहुत बार कोशिश की गई। बाद में फिर से कोशिश करें।

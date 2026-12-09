@@ -47,3 +47,5 @@ backup_online_absent|Nincs online biztonsági mentés
 backup_online_check|Online biztonsági mentés ellenőrzése
 backup_online_remove|Online biztonsági mentés törlése
 backup_status_error|Az online biztonsági mentés ellenőrzése sikertelen.
+backup_code_invalid|Érvénytelen kód.
+backup_code_wait|Túl sok próbálkozás. Próbálja újra később.

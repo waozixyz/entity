@@ -47,3 +47,5 @@ backup_online_absent|Chan eil lethbhreac-glèidhidh air loidhne ann
 backup_online_check|Thoir sùil air an lethbhreac-glèidhidh air loidhne
 backup_online_remove|Sguab às an lethbhreac-glèidhidh air loidhne
 backup_status_error|Cha b’ urrainn dhuinn an lethbhreac-glèidhidh air loidhne a dhearbhadh.
+backup_code_invalid|Còd mì-dhligheach.
+backup_code_wait|Cus oidhirpean. Feuch ris a-rithist an ceann greis.

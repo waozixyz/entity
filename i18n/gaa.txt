@@ -47,3 +47,5 @@ backup_online_absent|Kɔpi ni yɛ intanɛt nɔ bɛ
 backup_online_check|Hwɛ kɔpi ni yɛ intanɛt nɔ
 backup_online_remove|Jie kɔpi ni yɛ intanɛt nɔ
 backup_status_error|Wɛnyɛ wòhwɛ kɔpi ni yɛ intanɛt nɔ.
+backup_code_invalid|Kood lɛ ehiɛɛ.
+backup_code_wait|Ofɔɔ mɔdɛŋ pii. Ka ekoŋŋ ni akɛɛ sɛɛ.

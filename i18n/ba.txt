@@ -47,3 +47,5 @@ backup_online_absent|Онлайн резерв күсермә юҡ
 backup_online_check|Онлайн резерв күсермәне тикшереү
 backup_online_remove|Онлайн резерв күсермәне юйыу
 backup_status_error|Онлайн резерв күсермәне тикшереп булманы.
+backup_code_invalid|Код дөрөҫ түгел.
+backup_code_wait|Һынауҙар артыҡ күп. Һуңыраҡ яңынан һынап ҡарағыҙ.

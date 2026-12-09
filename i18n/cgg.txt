@@ -47,3 +47,5 @@ backup_online_absent|Tihariho kopi eyabiikirwe aha Intaneeti
 backup_online_check|Kebera kopi eyabiikirwe aha Intaneeti
 backup_online_remove|Iha kopi eyabiikirwe aha Intaneeti
 backup_status_error|Kikaremwa kukyebera kopi eyabiikirwe aha Intaneeti.
+backup_code_invalid|Koodi teri eya mazima.
+backup_code_wait|Ogezaho emirundi mingi munonga. Ogarukye ogereze bwanyima.

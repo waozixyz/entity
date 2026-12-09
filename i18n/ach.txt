@@ -47,3 +47,5 @@ backup_online_absent|Gwok mo pe i intanet
 backup_online_check|Rot gwok ma i intanet
 backup_online_remove|Kwany gwok ma i intanet
 backup_status_error|Pe atwero roto gwok ma i intanet.
+backup_code_invalid|Kod pe atir.
+backup_code_wait|Item mapol tutwal. Tem dok lacen.

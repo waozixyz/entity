@@ -47,3 +47,5 @@ backup_online_absent|Enweghị nkwado ndabere n’ịntanetị
 backup_online_check|Lelee nkwado ndabere n’ịntanetị
 backup_online_remove|Hichapụ nkwado ndabere n’ịntanetị
 backup_status_error|Enweghị ike ilelee nkwado ndabere n’ịntanetị.
+backup_code_invalid|Koodu adabaghị.
+backup_code_wait|Ị nwara ọtụtụ ugboro. Gbalịa ọzọ ma emechaa.

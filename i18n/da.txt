@@ -47,3 +47,5 @@ backup_online_absent|Ingen onlinesikkerhedskopi
 backup_online_check|Kontrollér onlinesikkerhedskopi
 backup_online_remove|Slet onlinesikkerhedskopi
 backup_status_error|Onlinesikkerhedskopien kunne ikke kontrolleres.
+backup_code_invalid|Ugyldig kode.
+backup_code_wait|For mange forsøg. Prøv igen senere.

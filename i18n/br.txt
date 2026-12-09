@@ -47,3 +47,5 @@ backup_online_absent|Eilad saveteet ebet enlinenn
 backup_online_check|Gwiriañ an eilad saveteet enlinenn
 backup_online_remove|Dilemel an eilad saveteet enlinenn
 backup_status_error|Ne c’haller ket gwiriaiñ an eilad saveteet enlinenn.
+backup_code_invalid|Kod direizh.
+backup_code_wait|Re a daolioù-esae. Klaskit en-dro diwezhatoc'h.

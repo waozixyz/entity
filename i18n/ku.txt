@@ -47,3 +47,5 @@ backup_online_absent|Kopiya ewlehiyê ya serhêl tune ye
 backup_online_check|Kopiya ewlehiyê ya serhêl kontrol bike
 backup_online_remove|Kopiya ewlehiyê ya serhêl jê bibe
 backup_status_error|Kopiya ewlehiyê ya serhêl nehat kontrolkirin.
+backup_code_invalid|Kod nederbasdar e.
+backup_code_wait|Gelek caran hate ceribandin. Paşê dîsa biceribîne.

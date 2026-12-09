@@ -47,3 +47,5 @@ backup_online_absent|Онлайн камдык көчүрмө жок
 backup_online_check|Онлайн камдык көчүрмөнү текшерүү
 backup_online_remove|Онлайн камдык көчүрмөнү өчүрүү
 backup_status_error|Онлайн камдык көчүрмөнү текшерүү мүмкүн болбоду.
+backup_code_invalid|Код жараксыз.
+backup_code_wait|Өтө көп аракет жасалды. Кийинчерээк кайра аракет кылыңыз.
