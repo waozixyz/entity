@@ -15,7 +15,7 @@ import {
   cancelAccount
 } from "./state";
 import { RecoveryDialog } from "./recovery-view";
-import { recoveryAvailable, openRecovery } from "./recovery-state";
+import { recoveryAvailable, openRecovery, signOutBackupSaved } from "./recovery-state";
 import { profileWriting } from "../profile/state";
 import "./account.css";
 
@@ -113,7 +113,9 @@ export function AccountSection(props: { locale: () => number }) {
             props.locale(),
             accountAction.value === "create"
               ? "account_create_message"
-              : "account_sign_out_message"
+              : signOutBackupSaved.value
+                ? "backup_saved"
+                : "account_sign_out_message"
           )}
         </p>
         <label when={accountAction.value === "create"}>
@@ -129,6 +131,18 @@ export function AccountSection(props: { locale: () => number }) {
           {t(props.locale(), "account_keep_profile")}
         </label>
         <div className="entity-account-actions">
+          <button
+            id="entity-sign-out-backup"
+            disabled={busy()}
+            when={
+              accountAction.value === "sign-out" &&
+              recoveryAvailable.value &&
+              !signOutBackupSaved.value
+            }
+            onClick={() => openRecovery("backup", true)}
+          >
+            {t(props.locale(), "backup_title")}
+          </button>
           <button
             id="entity-account-cancel"
             disabled={accountWriting.value}

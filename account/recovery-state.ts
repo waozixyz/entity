@@ -30,7 +30,8 @@ export interface RecoveryServices {
 
 export const recoveryAvailable = signal(false),
   recoveryPhase = signal("form"),
-  recoveryError = signal("");
+  recoveryError = signal(""),
+  signOutBackupSaved = signal(false);
 export const backupPassword = signal(""),
   backupRepeat = signal(""),
   backupFile = signal(""),
@@ -41,7 +42,8 @@ let exporting: AccountBackup | undefined, restoring: AccountRestore | undefined;
 let sealed = "",
   name = "",
   input = "",
-  fileId = 0;
+  fileId = 0,
+  returnToSignOut = false;
 
 function clear() {
   if (exporting !== undefined) {
@@ -54,6 +56,7 @@ function clear() {
     services.files.cancel(fileId);
   }
   fileId = 0;
+  returnToSignOut = false;
   exporting = undefined;
   restoring = undefined;
   session = undefined;
@@ -66,6 +69,7 @@ function clear() {
   restoredOwner.value = "";
   recoveryPhase.value = "form";
   recoveryError.value = "";
+  signOutBackupSaved.value = false;
 }
 
 onAccountCancel(clear);
@@ -76,15 +80,44 @@ export function connectRecovery(value: RecoveryServices) {
   recoveryAvailable.value = true;
 }
 
-export function openRecovery(mode: string) {
+export function openRecovery(mode: string, fromSignOut = false) {
   if (services === undefined || (mode !== "backup" && mode !== "restore")) {
     return;
   }
+  const previous = fromSignOut ? accountSession() : undefined;
+  if (fromSignOut && (mode !== "backup" || accountAction.value !== "sign-out")) {
+    return;
+  }
   requestAccount(mode);
+  if (accountAction.value !== mode) {
+    return;
+  }
   session = accountSession();
-  if (session === undefined || (mode === "backup" && session.owner === "")) {
+  if (
+    session === undefined ||
+    (mode === "backup" && session.owner === "") ||
+    (fromSignOut && (previous === undefined || !previous.current()))
+  ) {
     cancelAccount();
     return;
+  }
+  returnToSignOut = fromSignOut;
+}
+
+export function dismissRecovery() {
+  const selected = session;
+  if (!returnToSignOut || selected === undefined || !selected.current()) {
+    cancelAccount();
+    return;
+  }
+  const saved = recoveryPhase.value === "saved";
+  requestAccount("sign-out");
+  if (!selected.current()) {
+    cancelAccount();
+    return;
+  }
+  if (accountAction.value === "sign-out") {
+    signOutBackupSaved.value = saved;
   }
 }
 
@@ -259,6 +292,9 @@ export function pollRecovery(): boolean {
         sealed = "";
         exporting = undefined;
         recoveryPhase.value = "saved";
+        if (returnToSignOut) {
+          dismissRecovery();
+        }
       } else if (parseBackup(result.text) === undefined) {
         error("format", "form");
       } else {
