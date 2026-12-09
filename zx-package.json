@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "name": "waozi-apps/entity",
+  "description": "Entity account, profile, and picture contracts for Waozi applications.",
+  "entries": {
+    "hosted": {
+      "source": "hosted.tsx",
+      "kind": "library"
+    },
+    "profile": {
+      "source": "profile/api.ts",
+      "kind": "library"
+    }
+  },
+  "dependencies": {
+    "ziran/argon2id": "latest",
+    "ziran/bytes": "latest",
+    "ziran/files": "latest",
+    "ziran/http": "latest",
+    "ziran/i18n": "latest",
+    "ziran/json": "latest",
+    "ziran/mesh-module": "latest",
+    "ziran/mldsa44": "latest",
+    "ziran/mui": "latest",
+    "ziran/storage": "latest",
+    "ziran/text": "latest",
+    "ziran/time": "latest",
+    "ziran/ui": "latest"
+  },
+  "hosts": {
+    "native": "native.json"
+  }
+}
