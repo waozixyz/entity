@@ -29,3 +29,8 @@
 .entity-recovery-form input {
   width: 100%;
 }
+.entity-dialog-wide {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+}

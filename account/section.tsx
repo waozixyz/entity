@@ -135,19 +135,20 @@ export function AccountSection(props: { locale: () => number }) {
           />
           {t(props.locale(), "account_keep_profile")}
         </label>
+        <button
+          id="entity-sign-out-backup"
+          className="entity-dialog-wide"
+          disabled={busy()}
+          when={
+            accountAction.value === "sign-out" &&
+            recoveryAvailable.value &&
+            !signOutBackupSaved.value
+          }
+          onClick={() => openRecovery("backup", true)}
+        >
+          {t(props.locale(), "backup_title")}
+        </button>
         <div className="ziran-dialog-actions">
-          <button
-            id="entity-sign-out-backup"
-            disabled={busy()}
-            when={
-              accountAction.value === "sign-out" &&
-              recoveryAvailable.value &&
-              !signOutBackupSaved.value
-            }
-            onClick={() => openRecovery("backup", true)}
-          >
-            {t(props.locale(), "backup_title")}
-          </button>
           <button
             id="entity-account-cancel"
             disabled={accountWriting.value}
