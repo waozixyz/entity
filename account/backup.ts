@@ -1,19 +1,15 @@
-import {
-  startSealBackup,
-  startOpenBackup
-} from "../../../../modules/mesh/backup-operation";
+import { startSealBackup } from "../../../../modules/mesh/backup-operation";
 import type {
   BackupOperation,
   Derivation
 } from "../../../../modules/mesh/backup-operation";
 import type { Recovery } from "../../../../modules/mesh/recovery";
-import type { KeyProvider } from "../../../../modules/mesh/keys";
 import { rejectedAccount } from "./store";
 import type { AccountChange, AccountOperation, AccountStore } from "./store";
 
 export type AccountBackupResult =
   | { state: "pending" }
-  | { state: "ready"; owner: string; name: string; text: string }
+  | { state: "ready"; owner: string; name: string; text: string; verifier?: string }
   | { state: "cancelled" }
   | { state: "error"; error: string };
 export type AccountRestoreResult =
@@ -47,7 +43,8 @@ export function prepareAccountBackup(
   repeat: string,
   derivation: Derivation,
   random: () => string,
-  current: () => boolean
+  current: () => boolean,
+  online: boolean
 ): AccountBackup {
   let final: AccountBackupResult | undefined, operation: BackupOperation | undefined;
   const selected = store.read();
@@ -68,7 +65,8 @@ export function prepareAccountBackup(
       { keys: selected.keys, context },
       password,
       derivation,
-      random
+      random,
+      online
     );
   }
   function cancel(): AccountBackupResult {
@@ -122,7 +120,13 @@ export function prepareAccountBackup(
       ) {
         return finish(failure("changed"));
       }
-      return finish({ state: "ready", owner, name: owner + ".key", text: result.text });
+      return finish({
+        state: "ready",
+        owner,
+        name: owner + ".key",
+        text: result.text,
+        verifier: result.verifier
+      });
     }
     return finish(result.state === "opened" ? failure("protocol") : result);
   }
@@ -134,10 +138,7 @@ export function prepareAccountBackup(
 export function prepareAccountRestore(
   store: AccountStore,
   expectedOwner: string,
-  text: string,
-  password: string,
-  derivation: Derivation,
-  keys: KeyProvider,
+  open: () => BackupOperation,
   current: () => boolean
 ): AccountRestore {
   let operation: BackupOperation | undefined;
@@ -155,7 +156,7 @@ export function prepareAccountRestore(
   ) {
     result = { state: "error", error: "changed" };
   } else {
-    operation = startOpenBackup(text, password, derivation, keys);
+    operation = open();
   }
   function invalidate(): boolean {
     if (current()) {

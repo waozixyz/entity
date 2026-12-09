@@ -9,10 +9,18 @@ import {
   backupPassword,
   backupRepeat,
   backupFile,
+  backupAccount,
+  backupTwoFactor,
+  onlineAvailable,
+  onlineRestore,
+  twoFactorRequired,
   restoredOwner,
   chooseBackup,
+  selectRestoreSource,
+  recoveryNode,
   prepareRecovery,
   saveBackup,
+  saveOnlineBackup,
   restoreBackup,
   dismissRecovery,
   recoveryBusy,
@@ -46,6 +54,21 @@ export function RecoveryDialog(props: { locale: () => number }) {
     if (recoveryError.value === "write") {
       return t(props.locale(), "account_write_error");
     }
+    if (recoveryError.value === "two-factor") {
+      return "2FA";
+    }
+    if (onlineRestore.value || recoveryPhase.value === "ready") {
+      if (
+        recoveryError.value === "credentials" ||
+        recoveryError.value === "account-reference"
+      ) {
+        return t(props.locale(), "account_read_error");
+      }
+      return t(
+        props.locale(),
+        accountAction.value === "restore" ? "read_error" : "save_error"
+      );
+    }
     return t(props.locale(), "backup_error");
   }
   return (
@@ -64,9 +87,38 @@ export function RecoveryDialog(props: { locale: () => number }) {
         </p>
         <div when={recoveryPhase.value === "form"} className="entity-recovery-form">
           <div when={accountAction.value === "restore"}>
-            <button id="entity-backup-open" onClick={() => chooseBackup(picker(false))}>
+            <button
+              id="entity-backup-open"
+              onClick={() => {
+                selectRestoreSource(false);
+                chooseBackup(picker(false));
+              }}
+            >
               {t(props.locale(), "backup_open")}
             </button>
+            <button
+              id="entity-backup-open-online"
+              when={onlineAvailable.value && recoveryNode() !== ""}
+              aria-pressed={onlineRestore.value}
+              onClick={() => selectRestoreSource(true)}
+            >
+              {t(props.locale(), "restore_title")} · {t(props.locale(), "node_default")}
+            </button>
+            <div when={onlineRestore.value}>
+              <p className="entity-account-id">{recoveryNode()}</p>
+              <label htmlFor="entity-backup-reference">
+                {t(props.locale(), "account")} (@ · ID)
+              </label>
+              <input
+                id="entity-backup-reference"
+                autocomplete="username"
+                maxlength={80}
+                value={backupAccount.value}
+                onInput={(value) => {
+                  backupAccount.value = value;
+                }}
+              />
+            </div>
             <p
               id="entity-backup-file"
               className="entity-account-id"
@@ -114,6 +166,29 @@ export function RecoveryDialog(props: { locale: () => number }) {
         <p role="status" when={recoveryPhase.value === "ready"}>
           {t(props.locale(), "backup_ready")}
         </p>
+        <div
+          when={
+            recoveryPhase.value === "ready" &&
+            onlineAvailable.value &&
+            recoveryNode() !== ""
+          }
+        >
+          <p className="entity-account-id">
+            {t(props.locale(), "node_default")} · {recoveryNode()}
+          </p>
+          <div when={twoFactorRequired.value}>
+            <label htmlFor="entity-backup-two-factor">2FA</label>
+            <input
+              id="entity-backup-two-factor"
+              autocomplete="one-time-code"
+              maxlength={6}
+              value={backupTwoFactor.value}
+              onInput={(value) => {
+                backupTwoFactor.value = value;
+              }}
+            />
+          </div>
+        </div>
         <p role="status" when={recoveryPhase.value === "saved"}>
           {t(props.locale(), "backup_saved")}
         </p>
@@ -149,7 +224,10 @@ export function RecoveryDialog(props: { locale: () => number }) {
           when={recoveryPhase.value === "form"}
           disabled={
             backupPassword.value === "" ||
-            (accountAction.value === "restore" && backupFile.value === "")
+            (accountAction.value === "restore" &&
+              (onlineRestore.value
+                ? backupAccount.value === ""
+                : backupFile.value === ""))
           }
           onClick={prepareRecovery}
         >
@@ -157,6 +235,18 @@ export function RecoveryDialog(props: { locale: () => number }) {
             props.locale(),
             accountAction.value === "backup" ? "backup_prepare" : "backup_unlock"
           )}
+        </button>
+        <button
+          id="entity-backup-save-online"
+          when={
+            recoveryPhase.value === "ready" &&
+            onlineAvailable.value &&
+            recoveryNode() !== ""
+          }
+          disabled={twoFactorRequired.value && backupTwoFactor.value.length !== 6}
+          onClick={saveOnlineBackup}
+        >
+          {t(props.locale(), "save")} · {t(props.locale(), "node_default")}
         </button>
         <button
           id="entity-backup-save"

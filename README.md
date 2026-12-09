@@ -21,8 +21,8 @@ uses. Its host supplies navigation, language and verified app unlocks. Entity an
 The target inventory has 194 languages and variants; the remaining 85 catalogs
 are unfinished.
 New catalogs are machine translated; native-speaker review is pending. Standalone Entity and Habits can create a local
-ML-DSA-44 account, edit its profile and sign out. This does not authenticate a
-network session. Embedding hosts opt into account controls with
+ML-DSA-44 account, edit its profile and sign out. Creating a local account
+leaves network authentication to the services that need it. Embedding hosts opt into account controls with
 `connectAccounts`; importing the screen alone does not select private keys.
 The controlled screen imports Ziran's optional Material CSS module so its form
 controls and primary Save action share the same theme when embedded in Habits
@@ -39,8 +39,7 @@ and are not overwritten. The default native document is
 and rejects mismatched profile documents. This does not migrate an original
 Entity store or provide cross-process compare-and-swap.
 Node-origin validation lives in Ziran's optional `modules/mesh/origin.ts` so
-profile editing and account transport use the same origin contract. Moving that
-validator does not enable sign-in or network activity in the profile screen.
+profile editing and account transport use the same origin contract.
 
 `account/store.ts` accepts removable private documents and an explicit key
 provider. It validates the original `account-key-v1` format, prepares the target
@@ -55,7 +54,7 @@ uses its authenticated context. Invalid context is rejected before profile or
 key writes. `account/backup.ts` prepares encrypted exports and restores with the
 shared asynchronous backup operation. It captures the starting account, checks a
 caller-supplied scope guard while polling and before delivery/selection, exposes
-only encrypted export text and the recovered public identity, and requires an
+encrypted export text and the recovered public identity, and requires an
 explicit commit after decryption. Failed writes retain the prepared restoration
 for retry; completed commits are idempotent. Callers invalidate the guard on any
 account/store lifecycle change, including switching away and back to the same
@@ -69,9 +68,14 @@ require the original password policy; existing backups accept their original
 password. File and account write failures stay visible and support retry.
 Opening these controls preserves unsaved profile edits. Embedded hosts opt in
 with `connectRecovery`; the standalone composition supplies the optional
-Argon2id, signing and text-file providers.
-`account/standalone.ts` composes the optional storage and
-signing providers, separately from account state and screen controls.
+Argon2id, signing, text-file and Mesh transport providers. The online backup
+actions use the profile's preferred node and display its origin. Saving signs
+in using the installation's shared client ID and sends the sealed backup and
+password verifier. Restoring accepts a username or public ID, derives the proof
+locally and checks the restored key's identity before asking the user to select
+it. The node stores the backup for that account, and the device retains the
+password only while starting local derivation. A successful backup from the
+sign-out dialog returns to the explicit sign-out confirmation.
 
 `pictures/choice.ts` keeps the original public profile numbers, older node
 numbers, deterministic initial choices, and pending-choice adoption rules.
@@ -111,6 +115,6 @@ behavior. The standalone app still needs the real installed-app, marker storage
 and account records providers before these unlocks can be enabled.
 
 Still required for the complete port: the remaining profile/account screens and
-preferences, account switching, authenticated Mesh transport, durable records and
+preferences, online backup status and removal, account switching, durable records and
 the original extension flows.
 The picture and appearance modules alone do not establish account or app parity.
