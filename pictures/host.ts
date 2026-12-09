@@ -6,7 +6,7 @@ import {
   withSetPicture,
   type PictureChoice
 } from "./choice";
-import { setImages } from "./sets";
+import { abstractCount, setImages } from "./sets";
 
 // The released entity.profile service returns public icon numbers or one of
 // its original collection asset paths. Unknown replies leave the image empty.
@@ -22,7 +22,7 @@ export function pictureFromHost(value: string | undefined): PictureChoice | unde
       numeric = false;
     } else {
       icon = icon * 10 + digit;
-      if (icon > 129) {
+      if (icon >= 127 + abstractCount) {
         numeric = false;
       }
     }

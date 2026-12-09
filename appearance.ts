@@ -57,12 +57,13 @@ export function appearanceDiffers(
 export function stampAppearance(
   previous: Appearance,
   next: PictureChoice,
-  now: number
+  now: number,
+  explicit = false
 ): Appearance | undefined {
   if (!valid(previous) || !validPicture(next)) {
     return undefined;
   }
-  if (!appearanceDiffers(previous, next)) {
+  if (!explicit && !appearanceDiffers(previous, next)) {
     return withTime(next, previous.appearance_changed);
   }
   if (!integer(now, 0, 9007199254740991)) {

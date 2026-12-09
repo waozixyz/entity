@@ -8,7 +8,6 @@ import type { AccountKeys, KeyProvider } from "../../../../modules/mesh/keys";
 import { readRecovery, writeRecovery } from "../../../../modules/mesh/recovery";
 import { profileStore } from "../profile/store";
 import type { ProfileStore } from "../profile/store";
-import { initialPicture } from "../pictures/choice";
 
 export type AccountRead =
   | { ok: true; keys: AccountKeys | undefined; context: string }
@@ -145,10 +144,6 @@ export function accountStore(
         }
         value = local.value;
         value.owner_id = owner;
-      }
-      if (choice.created) {
-        value.picture_kind = 0;
-        value.picture = initialPicture(owner, value.pictures);
       }
       const write = target.write(value, saved.version);
       if (!write.ok) {

@@ -91,14 +91,13 @@ export function PicturePicker(props: PickerProps) {
                   <button
                     id={`${props.id}-picture-${position}-${index}`}
                     key={index}
-                    className="entity-picture-choice"
+                    className={
+                      selected(props.value(), group, index)
+                        ? "entity-picture-choice entity-picture-selected"
+                        : "entity-picture-choice"
+                    }
                     aria-label={`${title(group)} ${index + 1}`}
                     aria-pressed={selected(props.value(), group, index)}
-                    border={
-                      selected(props.value(), group, index)
-                        ? "2px solid #00864b"
-                        : "2px solid #dddddd"
-                    }
                     disabled={props.disabled !== undefined && props.disabled()}
                     onClick={() => props.onChange(choice(props.value(), group, index))}
                   >

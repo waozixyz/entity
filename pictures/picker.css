@@ -13,6 +13,10 @@
   width: 64px;
   height: 64px;
   padding: 6px;
-  border-radius: 12px;
+  border-radius: var(--mui-radius-card);
+  border: 2px solid var(--mui-divider);
   background: var(--mui-surface-container);
+}
+.entity-picture-choice.entity-picture-selected {
+  border-color: var(--mui-primary-main);
 }

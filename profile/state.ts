@@ -5,6 +5,7 @@ import { defaultProfile } from "./model";
 import type { Profile } from "./model";
 import type { ProfileStore, ProfileWrite } from "./store";
 import type { PictureChoice } from "../pictures/choice";
+import { appDefaultPicture } from "../pictures/defaults";
 
 let store: ProfileStore | undefined;
 let pending:
@@ -21,6 +22,16 @@ export const profileEditable = signal(false),
   profileWriting = signal(false);
 export const draftName = signal(""),
   draftIntention = signal("");
+
+export function profilePicture(app: string): PictureChoice | undefined {
+  if (profileStatus.value === "pending" || profileStatus.value === "read-error") {
+    return undefined;
+  }
+  const current = profile.value;
+  return current.app_picture_default === true
+    ? appDefaultPicture(app, current.owner_id, current, current.pictures)
+    : current;
+}
 
 function refreshProfile(resetDraft: boolean): boolean {
   const next = store === undefined ? undefined : store.read();

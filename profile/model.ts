@@ -2,8 +2,8 @@ import { parseJson } from "ziran";
 import { objectMembers, memberText } from "../../../../modules/json/members";
 import { byteLength } from "../../../../modules/text/utf8";
 import { nodeOrigin } from "../../../../modules/mesh/origin";
-import { defaultAppearance } from "../appearance";
-import { abstractCount } from "../pictures/sets";
+import { appearanceDiffers, defaultAppearance } from "../appearance";
+import { abstractCount, setImages } from "../pictures/sets";
 import type { Appearance } from "../appearance";
 
 export interface Extension {
@@ -15,6 +15,7 @@ export interface Extension {
 }
 
 export interface Profile extends Appearance {
+  app_picture_default?: true;
   owner_id: string;
   name: string;
   intention: string;
@@ -46,6 +47,7 @@ export function defaultProfile(): Profile {
     abstract_picture: picture.abstract_picture,
     set_picture: picture.set_picture,
     appearance_changed: 0,
+    app_picture_default: true,
     pictures: 268435455,
     theme: 0,
     accent: 0,
@@ -125,8 +127,18 @@ export function readProfile(document: string): Profile | undefined {
   result.picture = number("picture", 0, 27);
   result.picture_kind = number("picture_kind", 0, 3, 0);
   result.abstract_picture = number("abstract_picture", 0, abstractCount - 1, 0);
-  result.set_picture = number("set_picture", 0, 47, 0);
+  result.set_picture = number("set_picture", 0, setImages.length - 1, 0);
   result.appearance_changed = number("appearance_changed", 0, 9007199254740991, 0);
+  const appDefault = field("app_picture_default");
+  if (appDefault !== undefined && appDefault !== true) {
+    return undefined;
+  }
+  result.app_picture_default =
+    appDefault === true &&
+    result.appearance_changed === 0 &&
+    !appearanceDiffers(result, defaultAppearance())
+      ? true
+      : undefined;
   result.pictures = number("pictures", 1, 268435455, 268435455);
   result.theme = number("theme", 0, 2);
   result.accent = number("accent", 0, 15);
@@ -275,6 +287,7 @@ export function writeProfile(value: Profile): string | undefined {
     (value.picture_kind === 3 ? ',"set_picture":' + value.set_picture : "") +
     ',"appearance_changed":' +
     value.appearance_changed +
+    (value.app_picture_default === true ? ',"app_picture_default":true' : "") +
     ',"host_navigation":' +
     (value.host_navigation ? 1 : 0) +
     ',"profile_sections":' +

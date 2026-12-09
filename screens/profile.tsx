@@ -8,6 +8,7 @@ import { ProfilePicture } from "../pictures/image";
 import { PicturePicker } from "../pictures/picker";
 import {
   profile,
+  profilePicture,
   profileStatus,
   profileEditable,
   profileWriting,
@@ -24,14 +25,16 @@ import "../profile/profile.css";
 export function ProfileScreen(props: {
   active: () => boolean;
   locale: () => number;
+  pictureApp?: string;
   onBack?: () => void;
   unlocked: (app: string) => boolean;
 }) {
   const disabled = () => !profileEditable.value || profileWriting.value;
+  const picture = () => profilePicture(props.pictureApp ?? "entity");
   return (
     <section
       id="entity-profile"
-      className="entity-profile mui"
+      className="entity-profile"
       width={Math.max(0, Math.min(640, viewport().width - 32))}
       when={props.active()}
       lang={languageCodes[props.locale()] || ""}
@@ -66,7 +69,7 @@ export function ProfileScreen(props: {
         when={profileStatus.value !== "pending" && profileStatus.value !== "read-error"}
       >
         <ProfilePicture
-          choice={() => profile.value}
+          choice={picture}
           size={96}
           label={() => t(props.locale(), "picture")}
         />
@@ -104,7 +107,7 @@ export function ProfileScreen(props: {
         <h2 className="mui-h6">{t(props.locale(), "picture")}</h2>
         <PicturePicker
           id="entity-picture"
-          value={() => profile.value}
+          value={() => picture() ?? profile.value}
           onChange={choosePicture}
           disabled={disabled}
           allowed={() => profile.value.pictures}

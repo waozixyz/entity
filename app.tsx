@@ -1,8 +1,6 @@
-import { systemTheme } from "../../../modules/mui/system";
-
-const appearance = systemTheme();
 import { signal } from "ziran/ui";
 import { readData, writeData } from "ziran";
+import { systemTheme } from "../../../modules/mui/system";
 import { t } from "./locale";
 import {
   languageCodes,
@@ -12,6 +10,7 @@ import {
 import { startStandaloneAccounts } from "./account/standalone";
 import { ProfileScreen } from "./screens/profile";
 
+const appearance = systemTheme();
 const frameAccounts = startStandaloneAccounts();
 const locale = signal<number>(readData("entity", "language", 0));
 

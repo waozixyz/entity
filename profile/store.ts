@@ -70,7 +70,12 @@ export function profileStore(storage: DocumentStorage, owner = ""): ProfileStore
   }
   function choose(choice: PictureChoice, now: number): ProfileWrite {
     return update((value) => {
-      const appearance = stampAppearance(value, choice, now);
+      const appearance = stampAppearance(
+        value,
+        choice,
+        now,
+        value.app_picture_default === true
+      );
       if (appearance === undefined) {
         return false;
       }
@@ -79,6 +84,7 @@ export function profileStore(storage: DocumentStorage, owner = ""): ProfileStore
       value.abstract_picture = appearance.abstract_picture;
       value.set_picture = appearance.set_picture;
       value.appearance_changed = appearance.appearance_changed;
+      value.app_picture_default = undefined;
       return true;
     });
   }
