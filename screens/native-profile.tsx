@@ -28,6 +28,7 @@ export function NativeProfileScreen(props: {
   locale: () => number;
   pictureApp: () => string;
   onBack?: () => void;
+  heading?: boolean;
   unlocked: (app: string) => boolean;
 }): Element {
   const word = (key: string) => () => t(props.locale(), key);
@@ -40,6 +41,7 @@ export function NativeProfileScreen(props: {
     active: props.active,
     lang: () => languageCodes[props.locale()] || "",
     dir: () => languageDirections[props.locale()],
+    heading: props.heading !== false,
     hasBack: props.onBack !== undefined,
     back: () => {
       cancelAccount();

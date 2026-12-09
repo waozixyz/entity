@@ -41,7 +41,8 @@ static ZxValue profile_screen(ZxRuntime *r, ZxValue self, const ZxValue *args,
       zx_ui_element(r, "button", back_props, COUNT(back_props), &back_text, 1),
       heading(r, "h1", field(r, state, "profileLabel")),
   };
-  ZxUiProperty header_props[] = {{"className", zx_utf8(r, "entity-profile-heading")}};
+  ZxUiProperty header_props[] = {{"className", zx_utf8(r, "entity-profile-heading")},
+                                 {"when", field(r, state, "heading")}};
   ZxValue header = zx_ui_element(r, "div", header_props, COUNT(header_props),
                                  header_children, COUNT(header_children));
 
