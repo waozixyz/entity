@@ -16,7 +16,7 @@ account_guest|Gjin akkount op dit apparaat
 account_local|Akkount bewarre op dit apparaat
 account_create|Account oanmeitsje
 account_sign_out|Ofmelde
-account_create_message|In nij akkount oanmeitsje? Jo hjoeddeistige gewoanten bliuwe mei har eigen rekken.
+account_create_message|In nij akkount oanmeitsje? Jo lokale profyl bliuwt op dit apparaat.
 account_sign_out_message|Meitsje earst in reservekopy fan jo kaai. Sûnder in reservekopy of in oar oanmeld apparaat kinne jo net wer oanmelde.
 account_keep_profile|Hâld myn profylnamme en yntinsje
 account_changed|It selektearre akkount feroare. Iepenje dit skerm opnij foardat jo trochgean.

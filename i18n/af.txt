@@ -16,7 +16,7 @@ account_guest|Geen rekening op hierdie toestel nie
 account_local|Rekening op hierdie toestel gestoor
 account_create|Skep rekening
 account_sign_out|Teken uit
-account_create_message|Skep 'n nuwe rekening? Jou huidige gewoontes bly by hul eie rekening.
+account_create_message|Skep 'n nuwe rekening? Jou plaaslike profiel bly op hierdie toestel.
 account_sign_out_message|Rugsteun eers jou sleutel. Sonder 'n rugsteun of 'n ander aangemelde toestel kan jy nie weer aanmeld nie.
 account_keep_profile|Hou my profielnaam en voorneme
 account_changed|Die gekose rekening het verander. Maak hierdie skerm weer oop voordat jy voortgaan.

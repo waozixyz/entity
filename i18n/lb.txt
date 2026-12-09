@@ -16,7 +16,7 @@ account_guest|Kee Kont op dësem Apparat
 account_local|Kont op dësem Apparat gespäichert
 account_create|Kont erstellen
 account_sign_out|Ausschreiwung
-account_create_message|En neie Kont erstellen? Är aktuell Gewunnechten bleiwen mat hiren eegene Kont.
+account_create_message|En neie Kont erstellen? Äre lokale Profil bleift op dësem Apparat.
 account_sign_out_message|Backupéiert Äre Schlëssel als éischt. Ouni e Backup oder en aneren ugemellt Apparat kënnt Dir net zréck aloggen.
 account_keep_profile|Halt mäi Profilnumm an Absicht
 account_changed|De gewielte Kont geännert. Reouverture dësem Écran ier Dir weider geet.

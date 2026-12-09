@@ -16,7 +16,7 @@ account_guest|Tan wénten akun ring piranti puniki
 account_local|Akun sané kasimpen ring piranti puniki
 account_create|Ngaryanin akun
 account_sign_out|Medal
-account_create_message|Ngaryanin akun anyar? Kebiasaan Sametoné mangkin tetep nganggén akun ipuné soang-soang.
+account_create_message|Ngaryanin akun anyar? Profil lokal Ragané tetep ring piranti puniki.
 account_sign_out_message|Cadangan dumun kunci druene. Tanpa cadangan utawi piranti sané sampun ngranjing, Sameton nénten prasida ngranjing malih.
 account_keep_profile|Simpen wastan lan pikayunan profil tiangé
 account_changed|Akun sane kapilih punika kauwah. Bukak malih layar puniki sadurung nglanturang.

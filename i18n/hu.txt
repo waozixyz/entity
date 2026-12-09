@@ -16,7 +16,7 @@ account_guest|Nincs fiók ezen az eszközön
 account_local|Ezen az eszközön mentett fiók
 account_create|Fiók létrehozása
 account_sign_out|Jelentkezzen ki
-account_create_message|Új fiók létrehozása? Jelenlegi szokásai a saját számlájukon maradnak.
+account_create_message|Új fiók létrehozása? A helyi profilja ezen az eszközön marad.
 account_sign_out_message|Először készítsen biztonsági másolatot a kulcsáról. Biztonsági másolat vagy más bejelentkezett eszköz nélkül nem tud újra bejelentkezni.
 account_keep_profile|Tartsa meg profilnevemet és szándékomat
 account_changed|A kiválasztott fiók megváltozott. A folytatás előtt nyissa meg újra ezt a képernyőt.

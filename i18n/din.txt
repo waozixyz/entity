@@ -16,7 +16,7 @@ account_guest|Acïn wëu tɔ̈ në ye adit kënë yic .
 account_local|Akɔɔn cï tɔ̈ɔ̈u në ye adit kënë yic .
 account_create|Loi ë ɣön ë tɔ̈ɔ̈u
 account_sign_out|Gät bei
-account_create_message|Cäŋ ë lööŋ yam? Käk ë pïïrdu ëmɛn aye rëër ke yïn ë rot.
+account_create_message|Cäŋ ë lööŋ yam? Profile du ë baai aye rëër në kä kënë.
 account_sign_out_message|Dhuk ë thokdu tueŋ. Të cïn kën ë gël wala kën dɛ̈t cï tääu-pïny yïn acïï lëu ba dhuk ciëën.
 account_keep_profile|Tääu ë rinku ku kë wïc .
 account_changed|Aciëŋ cï kuany acï rot waar. Dhuk ë thëm kënë nhom ke yïn këc lɔ tueŋ.

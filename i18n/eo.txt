@@ -16,7 +16,7 @@ account_guest|Neniu konto sur ĉi tiu aparato
 account_local|Konto konservita sur ĉi tiu aparato
 account_create|Krei konton
 account_sign_out|Eliru
-account_create_message|Ĉu krei novan konton? Viaj nunaj kutimoj restas kun sia propra konto.
+account_create_message|Ĉu krei novan konton? Via loka profilo restas en ĉi tiu aparato.
 account_sign_out_message|Unue konservu vian ŝlosilon. Sen rezerva aŭ alia ensalutinta aparato vi ne povas reensaluti.
 account_keep_profile|Konservu mian profilnomon kaj intencon
 account_changed|La elektita konto ŝanĝiĝis. Remalfermu ĉi tiun ekranon antaŭ ol daŭrigi.

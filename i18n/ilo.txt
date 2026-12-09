@@ -16,7 +16,7 @@ account_guest|Awan ti account iti daytoy nga alikamen
 account_local|Naidulin ti account iti daytoy nga alikamen
 account_create|Mangaramid ti account
 account_sign_out|Agpirma
-account_create_message|Mangaramid ti baro nga account? Agtalinaed dagiti agdama nga ugali iti bukodda nga account.
+account_create_message|Mangaramid ti baro nga account? Agtalinaed ti lokal a profilemo iti daytoy a device.
 account_sign_out_message|I-back up nga umuna ti tulbekmo. No awan ti backup wenno sabali pay a signed-in device saanmo a mabalin ti ag-sign back.
 account_keep_profile|Idulin ti nagan ken panggep ti profile-ko
 account_changed|Nagbaliw ti napili nga account. Luktan manen daytoy nga iskrin sakbay nga ituloy.

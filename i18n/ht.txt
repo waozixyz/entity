@@ -16,7 +16,7 @@ account_guest|Pa gen kont sou aparèy sa a
 account_local|Kont ki sove sou aparèy sa a
 account_create|Kreye yon kont
 account_sign_out|Dekonekte
-account_create_message|Kreye yon nouvo kont? Abitid aktyèl ou rete ak pwòp kont yo.
+account_create_message|Kreye yon nouvo kont? Pwofil lokal ou a rete sou aparèy sa a.
 account_sign_out_message|Fè bak kle ou an premye. San yon sovgad oswa yon lòt aparèy ki konekte ou pa ka konekte ankò.
 account_keep_profile|Kenbe non pwofil mwen ak entansyon mwen
 account_changed|Kont chwazi a chanje. Relouvri ekran sa a anvan ou kontinye.

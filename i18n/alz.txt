@@ -16,7 +16,7 @@ account_guest|Ungo akaunti iwi jam tic eni
 account_local|Akaunti ma jugwoko iwi jam tic eni
 account_create|Caku akaunti
 account_sign_out|Wok woko
-account_create_message|Caku akaunti manyen? Kit kura peri ma kawoni ubedo ku akaunti migi gigi.
+account_create_message|Caku akaunti manyen? Profile peri ma kakaini ubedo i jamb maeni.
 account_sign_out_message|Gwoko funguwa peri mir acel. Ka ipe ku backup nyo jam tic mange ma igoyo i iye, icopo dok i iye ngo.
 account_keep_profile|Gwok nying para man paru para
 account_changed|Akaunti ma juyero ulokore. Yab screen eni kendu mapodi imediri.

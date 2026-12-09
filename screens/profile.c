@@ -26,6 +26,12 @@ static ZxValue paragraph(ZxRuntime *r, ZxValue when, ZxValue text) {
   return zx_ui_element(r, "p", props, COUNT(props), &text, 1);
 }
 
+static ZxValue group(ZxRuntime *r, const char *class_name, const ZxValue *children,
+                     size_t count) {
+  ZxUiProperty props[] = {{"className", zx_utf8(r, class_name)}};
+  return zx_ui_element(r, "div", props, COUNT(props), children, count);
+}
+
 static ZxValue profile_screen(ZxRuntime *r, ZxValue self, const ZxValue *args,
                               size_t count) {
   (void)self;
@@ -66,23 +72,31 @@ static ZxValue profile_screen(ZxRuntime *r, ZxValue self, const ZxValue *args,
       {"onClick", field(r, state, "save")},
   };
   ZxValue save_text = field(r, state, "saveLabel");
-  ZxValue body_children[] = {
+  ZxValue identity[] = {
       field(r, state, "picture"),
       paragraph(r, field(r, state, "guest"), field(r, state, "guestLabel")),
-      paragraph(r, field(r, state, "signedIn"), field(r, state, "owner")),
+  };
+  ZxValue details[] = {
+      group(r, "entity-profile-identity", identity, COUNT(identity)),
       label(r, "entity-name", field(r, state, "nameLabel")),
       zx_ui_element(r, "input", name_props, COUNT(name_props), NULL, 0),
       label(r, "entity-intention", field(r, state, "intentionLabel")),
       zx_ui_element(r, "textarea", intention_props, COUNT(intention_props), NULL, 0),
       zx_ui_element(r, "button", save_props, COUNT(save_props), &save_text, 1),
+  };
+  ZxValue pictures[] = {
       heading(r, "h2", field(r, state, "pictureLabel")),
       field(r, state, "picker"),
   };
+  ZxValue body_children[] = {
+      group(r, "entity-profile-card", details, COUNT(details)),
+      group(r, "entity-profile-card", pictures, COUNT(pictures)),
+  };
   ZxUiProperty body_props[] = {{"when", field(r, state, "loaded")}};
+  ZxValue connection[] = {field(r, state, "account"), field(r, state, "nodes")};
   ZxValue children[] = {
       header,
-      field(r, state, "account"),
-      field(r, state, "nodes"),
+      group(r, "entity-profile-card", connection, COUNT(connection)),
       message(r, field(r, state, "readError"), field(r, state, "readErrorLabel")),
       message(r, field(r, state, "writeError"), field(r, state, "writeErrorLabel")),
       message(r, field(r, state, "invalid"), field(r, state, "invalidLabel")),

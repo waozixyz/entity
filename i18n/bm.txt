@@ -16,7 +16,7 @@ account_guest|Jatebɔ tɛ nin minɛn in kan
 account_local|Jatebɔsɛbɛn min maralen bɛ nin minɛn in kan
 account_create|Jatebɔsɛbɛn dabɔ
 account_sign_out|I bolonɔ bila
-account_create_message|Ka jatebɔsɛbɛn kura da wa? I ka sisan delinakow bɛ to u yɛrɛ ka jatebɔ la.
+account_create_message|Ka jatebɔsɛbɛn kura da wa? I ka profil min bɛ yan bɛna to nin minɛn in kan.
 account_sign_out_message|Aw bɛ aw ka kilisi kɔpi fɔlɔ. Ni kɔpi walima minɛn wɛrɛ donna i bolo i tɛ se ka segin ka don a kɔnɔ.
 account_keep_profile|Ne ka profil tɔgɔ ni ne ka ŋaniya mara
 account_changed|Jatebɔ sugandilen jiginna. Aw bɛ nin ekran in da wuli kokura sani aw ka taa ɲɛ.

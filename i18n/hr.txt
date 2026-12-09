@@ -16,7 +16,7 @@ account_guest|Nema računa na ovom uređaju
 account_local|Račun spremljen na ovom uređaju
 account_create|Kreirajte račun
 account_sign_out|Odjava
-account_create_message|Napraviti novi račun? Vaše trenutne navike ostaju na svom računu.
+account_create_message|Napraviti novi račun? Vaš lokalni profil ostaje na ovom uređaju.
 account_sign_out_message|Prvo napravite sigurnosnu kopiju ključa. Bez sigurnosne kopije ili drugog uređaja na koji ste prijavljeni ne možete se ponovno prijaviti.
 account_keep_profile|Zadrži ime i namjeru mog profila
 account_changed|Odabrani račun je promijenjen. Ponovno otvorite ovaj zaslon prije nastavka.

@@ -16,7 +16,7 @@ account_guest|No hi ha cap compte en aquest dispositiu
 account_local|Compte desat en aquest dispositiu
 account_create|Crear compte
 account_sign_out|Tancar la sessió
-account_create_message|Voleu crear un compte nou? Els vostres hàbits actuals es mantenen amb el seu propi compte.
+account_create_message|Voleu crear un compte nou? El vostre perfil local es queda en aquest dispositiu.
 account_sign_out_message|Feu una còpia de seguretat de la vostra clau primer. Sense una còpia de seguretat o un altre dispositiu amb la sessió iniciada, no podeu tornar a iniciar la sessió.
 account_keep_profile|Mantenir el meu perfil i la intenció
 account_changed|El compte seleccionat ha canviat. Torneu a obrir aquesta pantalla abans de continuar.

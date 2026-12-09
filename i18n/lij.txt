@@ -16,7 +16,7 @@ account_guest|Nisciun conto in sce sto dispoxitivo
 account_local|Conto sarvou in sce sto dispoxitivo
 account_create|Creâ un conto
 account_sign_out|Desconnectâse
-account_create_message|Creâ un neuvo conto? E vòstre abitudini d'ancheu arrestan co-o seu conto.
+account_create_message|Creâ un neuvo conto? O vòstro profî locale o resta in sce sto dispoxitivo.
 account_sign_out_message|Fæ primma un backup da vòstra clave. Sensa un backup ò un atro dispoxitivo con l'accesso no peu fâ l'accesso torna.
 account_keep_profile|Mantegnî o mæ nomme de profî e l'intençion
 account_changed|O conto seleçionou o l'é cangiou. Arvî torna sto schermo avanti de anâ avanti.

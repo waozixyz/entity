@@ -16,7 +16,7 @@ account_guest|Akaunt ko bɛ tsɔne nɛɛ nɔ
 account_local|Akɔntaabuu ni akɛto tsɔne nɛɛ nɔ
 account_create|Feemɔ akaunt
 account_sign_out|Okɛ ohe awo mli
-account_create_message|Ani ooofee akaunt hee? Osubaŋi ni yɔɔ amrɔ nɛɛ hiɔ amɛ diɛŋtsɛ amɛ akaunti lɛ mli.
+account_create_message|Ani ooofee akaunt hee? Bo profile ni yɔɔ biɛ lɛ baahi nibii nɛɛ nɔ.
 account_sign_out_message|Back o-key lɛ klɛŋklɛŋ. Kɛji backup loo tsɔne kroko ni okɛwo mli lɛ bɛ lɛ, onyɛŋ okɛ ohe awo mli ekoŋŋ.
 account_keep_profile|Kɛ mi profail gbɛi kɛ yiŋtoo lɛ ahi shi
 account_changed|Akɔntaabuu ni ahala lɛ tsake. Gbelemɔ skrin nɛɛ ekoŋŋ dani oya nɔ.

@@ -16,7 +16,7 @@ account_guest|Lang dong akun bani perangkat on
 account_local|Akun na isimpan bani perangkat on
 account_create|Mambahen akun
 account_sign_out|Kaluar
-account_create_message|Mambahen akun na baru? Hasomalanmu sonari totap do bani akun ni sidea sandiri.
+account_create_message|Mambahen akun na baru? Profil lokalmu tinggal i perangkat on.
 account_sign_out_message|Bahen ma lobei kunci nasiam. Anggo lang dong cadangan atap alat na legan na dob masuk, lang boi nasiam masuk use.
 account_keep_profile|Simpan ma goran profilku pakon sura-surangku
 account_changed|Akun na ipilih domma mubah. Buka use layar on paima manoruskon.

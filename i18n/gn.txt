@@ -16,7 +16,7 @@ account_guest|Ndaipóri cuenta ko tembipuru’ípe
 account_local|Cuenta oñeñongatúva ko tembipuru’ípe
 account_create|Ojapo cuenta
 account_sign_out|Osẽvo
-account_create_message|¿Ojapo peteĩ cuenta pyahu? Umi nde jepokuaa ko’áĝagua opyta ikuenta tee reheve.
+account_create_message|¿Ojapo peteĩ cuenta pyahu? Nde perfil ko'apegua opyta ko dispositivo-pe.
 account_sign_out_message|Eñongatu raẽ nde llave. Peteĩ jekopytyjoja térã ambue tembipuru’i reike’ỹre ndaikatúi reike jey.
 account_keep_profile|Eñongatu che perfil réra ha che intención
 account_changed|Pe cuenta ojeporavóva oñemoambue. Eipe’a jey ko pantalla eñepyrũ mboyve.

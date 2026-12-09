@@ -16,7 +16,7 @@ account_guest|Nisun contu nant'à stu dispusitivu
 account_local|Account salvatu nant'à stu dispusitivu
 account_create|Crea contu
 account_sign_out|Sign out
-account_create_message|Crea un novu contu? I vostri abitudini attuali stanu cù u so propiu contu.
+account_create_message|Crea un novu contu? U vostru prufilu lucale ferma nant'à st'apparechju.
 account_sign_out_message|Salvà a vostra chjave prima. Senza una copia di salvezza o un altru dispositivu firmatu ùn pudete micca firmà torna.
 account_keep_profile|Mantene u mo nome di prufilu è l'intenzione
 account_changed|U contu sceltu cambiatu. Riapre sta schermu prima di cuntinuà.

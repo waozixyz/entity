@@ -16,7 +16,7 @@ account_guest|Tihariho akawunti aha kikwato eki .
 account_local|Akawunti ebiikirwe aha kikwato eki .
 account_create|Taho akawunti
 account_sign_out|Kurugaho
-account_create_message|Okukora akawunti ensya? Emize yaawe eya hati neeguma aha akawunti yaabo.
+account_create_message|Okukora akawunti ensya? Purofayiro yaawe y'aha neeguma aha kyoma eki.
 account_sign_out_message|Banza ogarukyeho ekishumuruzo kyawe. Hatariho backup nari ekindi kikwato eki orikutaahamu torikubaasa kugaruka kutaahamu.
 account_keep_profile|Guma n'eiziina ryangye n'ekigyendererwa kyangye .
 account_changed|Akawunti eyatoorainwe ekahinduka. Garuka oigureho ekishushani eki otakagumizamu.

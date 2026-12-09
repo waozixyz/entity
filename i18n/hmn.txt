@@ -16,7 +16,7 @@ account_guest|Tsis muaj tus account ntawm lub cuab yeej no
 account_local|Tus account khaws tseg ntawm lub cuab yeej no
 account_create|Tsim tus account
 account_sign_out|§ 18 ZPO
-account_create_message|Tsim ib tug account tshiab? Koj tus cwj pwm tam sim no nyob nrog lawv tus account.
+account_create_message|Tsim ib tug account tshiab? Koj daim profile hauv zos tseem nyob ntawm lub cuab yeej no.
 account_sign_out_message|Rov qab koj tus yuam sij ua ntej. Yog tsis muaj thaub qab lossis lwm lub cuab yeej kos npe koj tsis tuaj yeem kos npe rov qab.
 account_keep_profile|Khaws kuv lub npe profile thiab lub hom phiaj
 account_changed|Tus lej xaiv tau hloov pauv. Rov qhib qhov screen no ua ntej txuas ntxiv.

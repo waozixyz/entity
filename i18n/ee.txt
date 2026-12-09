@@ -16,7 +16,7 @@ account_guest|Akɔntabubu aɖeke mele mɔ̃ sia dzi o
 account_local|Akɔntabubu si wodzra ɖo ɖe mɔ̃ sia dzi
 account_create|Wɔ akɔntabubu
 account_sign_out|De asi ete
-account_create_message|Wɔ akɔnta yeyea? Wò numame siwo li fifia nɔa woawo ŋutɔ ƒe akɔnta me.
+account_create_message|Wɔ akɔnta yeyea? Wò nɔnɔme si le afi sia la anɔ dɔwɔnu sia dzi.
 account_sign_out_message|Wɔ wò safuia ƒe kɔpi gbã. Ne womewɔ backup alo mɔ̃ bubu si nède asi o la, màte ŋu agbugbɔ age ɖe eme o.
 account_keep_profile|Na nye profile ŋkɔ kple tameɖoɖo nanɔ asinye
 account_changed|Akɔntabubu si wotia la trɔ. Gbugbɔ ʋu screen sia hafi nàyi edzi.

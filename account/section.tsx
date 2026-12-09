@@ -19,6 +19,11 @@ import { recoveryAvailable, openRecovery, signOutBackupSaved } from "./recovery-
 import { profileWriting } from "../profile/state";
 import "./account.css";
 
+// Public IDs are 64 hex digits; their ends identify an account at a glance.
+function shortId(id: string): string {
+  return id.length > 20 ? id.slice(0, 8) + "…" + id.slice(id.length - 8) : id;
+}
+
 export function AccountSection(props: { locale: () => number }) {
   const ready = () => accountStatus.value === "ok";
   const busy = () => accountWriting.value || profileWriting.value;
@@ -42,7 +47,7 @@ export function AccountSection(props: { locale: () => number }) {
         className="entity-account-id"
         when={ready() && accountOwner.value !== ""}
       >
-        {accountOwner.value}
+        {shortId(accountOwner.value)}
       </p>
       <p role="alert" when={error() !== "ok" && error() !== "pending"}>
         {t(
@@ -130,7 +135,7 @@ export function AccountSection(props: { locale: () => number }) {
           />
           {t(props.locale(), "account_keep_profile")}
         </label>
-        <div className="entity-account-actions">
+        <div className="ziran-dialog-actions">
           <button
             id="entity-sign-out-backup"
             disabled={busy()}

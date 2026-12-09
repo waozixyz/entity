@@ -16,7 +16,7 @@ account_guest|Sellel seadmel pole kontot
 account_local|Sellesse seadmesse salvestatud konto
 account_create|Loo konto
 account_sign_out|Logi välja
-account_create_message|Kas luua uus konto? Teie praegused harjumused jäävad nende enda kontole.
+account_create_message|Kas luua uus konto? Teie kohalik profiil jääb sellesse seadmesse.
 account_sign_out_message|Varundage esmalt võti. Ilma varukoopiata või muu sisselogitud seadmeta ei saa te uuesti sisse logida.
 account_keep_profile|Jäta minu profiilinimi ja kavatsus alles
 account_changed|Valitud konto muutus. Enne jätkamist avage see ekraan uuesti.

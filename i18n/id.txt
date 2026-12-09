@@ -16,7 +16,7 @@ account_guest|Tidak ada akun di perangkat ini
 account_local|Akun disimpan di perangkat ini
 account_create|Buat akun
 account_sign_out|Keluar
-account_create_message|Buat akun baru? Kebiasaan Anda saat ini tetap dengan akunnya sendiri.
+account_create_message|Buat akun baru? Profil lokal Anda tetap di perangkat ini.
 account_sign_out_message|Cadangkan kunci Anda terlebih dahulu. Tanpa cadangan atau perangkat lain yang digunakan untuk masuk, Anda tidak dapat masuk kembali.
 account_keep_profile|Simpan nama profil dan niat saya
 account_changed|Akun yang dipilih berubah. Buka kembali layar ini sebelum melanjutkan.

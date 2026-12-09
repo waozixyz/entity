@@ -16,7 +16,7 @@ account_guest|Ez dago konturik gailu honetan
 account_local|Gailu honetan gordetako kontua
 account_create|Sortu kontua
 account_sign_out|Saioa amaitu
-account_create_message|Kontu berri bat sortu? Zure egungo ohiturak bere kontuarekin geratzen dira.
+account_create_message|Kontu berri bat sortu? Zure profil lokala gailu honetan geratzen da.
 account_sign_out_message|Egin giltzaren babeskopia lehenik. Babeskopiarik edo saioa hasitako beste gailurik gabe ezin duzu berriro saioa hasi.
 account_keep_profile|Mantendu nire profilaren izena eta asmoa
 account_changed|Hautatutako kontua aldatu da. Ireki berriro pantaila hau jarraitu aurretik.

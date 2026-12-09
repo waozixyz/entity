@@ -16,7 +16,7 @@ account_guest|No account on this device
 account_local|Account saved on this device
 account_create|Create account
 account_sign_out|Sign out
-account_create_message|Create a new account? Your current habits stay with their own account.
+account_create_message|Create a new account? Your local profile stays on this device.
 account_sign_out_message|Back up your key first. Without a backup or another signed-in device you cannot sign back in.
 account_keep_profile|Keep my profile name and intention
 account_changed|The selected account changed. Reopen this screen before continuing.

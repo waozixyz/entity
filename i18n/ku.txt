@@ -16,7 +16,7 @@ account_guest|Li ser vê cîhazê hesab tune
 account_local|Hesabê li ser vê cîhazê hatî tomarkirin
 account_create|Hesab biafirîne
 account_sign_out|Derkeve
-account_create_message|Hesabek nû biafirîne? Adetên weyên heyî bi hesabê xwe re dimînin.
+account_create_message|Hesabek nû biafirîne? Profîla te ya herêmî li ser vê cîhazê dimîne.
 account_sign_out_message|Pêşî mifteya xwe paşde hilde. Bêyî hilanînê yan jî amûreke din a têketinê hûn nikarin dîsa têkevinê.
 account_keep_profile|Nav û mebesta profîla min biparêze
 account_changed|Hesabê hilbijartî guherî. Berî ku dom bike vê ekranê ji nû ve veke.

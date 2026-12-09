@@ -1,13 +1,19 @@
+.entity-pictures {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .entity-picture-heading {
   width: 100%;
-  padding: 12px;
-  font-size: var(--mui-font-18);
-  margin: 8px 0;
+  box-sizing: border-box;
+  padding: 10px 16px;
+  font-size: var(--mui-font-15);
+  text-align: left;
 }
 .entity-picture-row {
   display: flex;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-top: 8px;
 }
 .entity-picture-choice {
   width: 64px;

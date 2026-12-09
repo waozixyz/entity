@@ -6,11 +6,41 @@
   gap: 16px;
   align-items: center;
 }
+.entity-profile-card {
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--mui-divider);
+  background: var(--mui-surface);
+}
+.entity-profile-card h2 {
+  margin: 0 0 12px;
+}
+.entity-profile-identity {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.entity-profile-identity p {
+  overflow-wrap: anywhere;
+}
 .entity-profile label {
-  margin-top: 12px;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  font-size: var(--mui-font-13);
+  color: var(--mui-text-secondary);
+}
+.entity-profile input,
+.entity-profile textarea,
+#entity-save {
+  width: 100%;
+  box-sizing: border-box;
 }
 .entity-profile textarea {
   min-height: 84px;
+}
+#entity-save {
+  margin-top: 16px;
 }
 .entity-nodes-list {
   display: flex;
@@ -20,4 +50,16 @@
 .entity-node-origin,
 .entity-nodes-list button {
   overflow-wrap: anywhere;
+}
+#entity-nodes-open {
+  margin-top: 8px;
+}
+dialog::backdrop {
+  background: transparent;
+}
+.entity-profile .ziran-dialog {
+  border-color: var(--mui-divider);
+  background: var(--mui-surface);
+  color: var(--mui-text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }

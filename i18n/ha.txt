@@ -16,7 +16,7 @@ account_guest|Babu lissafi akan wannan na'urar
 account_local|Ajiye asusu akan wannan na'urar
 account_create|Ƙirƙiri asusu
 account_sign_out|Fita
-account_create_message|Ƙirƙiri sabon asusu? Halin ku na yanzu yana kasancewa tare da nasu asusun.
+account_create_message|Ƙirƙiri sabon asusu? Bayanin martabarku na gida yana nan a kan wannan na'urar.
 account_sign_out_message|Ajiye maɓallinku tukuna. Ba tare da wariyar ajiya ko wata na'urar da aka sa hannu ba ba za ku iya shiga ba.
 account_keep_profile|Rike sunan bayanin martaba na da niyya
 account_changed|An canza asusun da aka zaɓa. Sake buɗe wannan allon kafin a ci gaba.

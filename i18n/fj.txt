@@ -16,7 +16,7 @@ account_guest|Sega ni dua na akaude ena misini oqo .
 account_local|Akaude maroroi ena misini oqo .
 account_create|Cakava na akaude
 account_sign_out|Saini mai
-account_create_message|Vakacava e dua na akaude vou? Na nomu itovo ena gauna oqo e tiko ga ena nodra dui akaude.
+account_create_message|Vakacava e dua na akaude vou? Na nomu profile vakaloka ena tiko ga ena misini oqo.
 account_sign_out_message|Vakasuka taumada na nomu ki. Ke sega na veivakadeitaki se dua tale na iyaya ni saini-ena sega ni rawa ni o saini lesu tale.
 account_keep_profile|Maroroya na yaca ni noqu itukutuku kei na inaki .
 account_changed|Na akaude digitaki e veisau. Dolava tale na sikirini oqo ni bera ni o tomana.

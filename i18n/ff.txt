@@ -16,7 +16,7 @@ account_guest|Alaa konte e nder ooɗoo kaɓirgal
 account_local|Konte keɓtinaaɗe e ooɗoo kaɓirgal
 account_create|Sosde konte
 account_sign_out|Siynude yaltude
-account_create_message|Sosde konte kese? Aadaaji maa jooni ɗii ina keddii e konte mum en.
+account_create_message|Sosde konte kese? Profil maa nokkuuru ina heddoo e kaɓirgal ngal.
 account_sign_out_message|Backup key maa ko adii. So a alaa backup walla kaɓirgal goɗɗal naatngal a waawaa naatde.
 account_keep_profile|Resndu innde am e anniya am
 account_changed|Konte cuɓaaɗe ɗee mbayliima. Uddit ndee ekran hade maa jokkude.

@@ -16,7 +16,7 @@ account_guest|Geen account op dit apparaat
 account_local|Account opgeslage op dit apparaat
 account_create|Rekening make
 account_sign_out|Meld oet
-account_create_message|Maak un nuuj account? Uw huidige gewoente blieve bij hun eige rekening.
+account_create_message|Maak un nuuj account? Uw lokaal profiel blief op dit apparaat.
 account_sign_out_message|Maak iers ‘n reservekopie vaan eur sleutel. Zonder un reservekopie of un aander ingelogd apparaat kins se neet trök aonmelde.
 account_keep_profile|Blief mien profielnaom en intentie
 account_changed|‘t Geselecteerde account is veranderd. Maak dit scherm weer open veurtot geer doorgeit.

@@ -16,7 +16,7 @@ account_guest|この端末にアカウントはありません
 account_local|この端末に保存されたアカウント
 account_create|アカウントを作成
 account_sign_out|サインアウト
-account_create_message|新しいアカウントを作成しますか？現在の習慣は元のアカウントに残ります。
+account_create_message|新しいアカウントを作成しますか？ローカルのプロフィールはこの端末に残ります。
 account_sign_out_message|先にキーをバックアップしてください。バックアップやサインイン済みの別の端末がないと、再びサインインできません。
 account_keep_profile|プロフィールの名前と目標を引き継ぐ
 account_changed|選択中のアカウントが変更されました。この画面を開き直してから続けてください。

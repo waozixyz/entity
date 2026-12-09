@@ -16,7 +16,7 @@ account_guest|Chan eil cunntas air an inneal seo
 account_local|Cunntas air a shàbhaladh air an inneal seo
 account_create|Cruthaich cunntas
 account_sign_out|Soidhnig a mach
-account_create_message|Cruthaich cunntas ùr? Bidh na cleachdaidhean gnàthach agad a’ fuireach leis a’ chunntas aca fhèin.
+account_create_message|Cruthaich cunntas ùr? Fanaidh a' phròifil ionadail agad air an uidheam seo.
 account_sign_out_message|Cùl suas an iuchair agad an toiseach. Às aonais cùl-taic no inneal soidhnichte eile chan urrainn dhut clàradh a-steach air ais.
 account_keep_profile|Cùm m' ainm pròifil agus mo rùn
 account_changed|Dh'atharraich an cunntas taghte. Fosgail an sgrìn seo a-rithist mus lean thu air adhart.

@@ -16,7 +16,7 @@ account_guest|በዚህ መሣሪያ ላይ ምንም መለያ የለም።
 account_local|መለያ በዚህ መሣሪያ ላይ ተቀምጧል
 account_create|መለያ ይፍጠሩ
 account_sign_out|ዘግተህ ውጣ
-account_create_message|አዲስ መለያ ይፍጠሩ? አሁን ያሉት ልማዶችዎ በራሳቸው መለያ ይቆያሉ።
+account_create_message|አዲስ መለያ ይፍጠሩ? የአካባቢ መገለጫዎ በዚህ መሣሪያ ላይ ይቆያል።
 account_sign_out_message|መጀመሪያ ቁልፍህን ምትኬ አስቀምጥ። ያለ ምትኬ ወይም ሌላ በመለያ የገባ መሳሪያ ተመልሰው መግባት አይችሉም።
 account_keep_profile|የመገለጫ ስሜን እና አላማዬን አቆይ
 account_changed|የተመረጠው መለያ ተቀይሯል። ከመቀጠልዎ በፊት ይህን ማያ ገጽ እንደገና ይክፈቱት።

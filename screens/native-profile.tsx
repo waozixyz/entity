@@ -29,12 +29,15 @@ export function NativeProfileScreen(props: {
   pictureApp: () => string;
   onBack?: () => void;
   heading?: boolean;
+  // Hosts that give the profile its own window let it fill that window.
+  fill?: boolean;
   unlocked: (app: string) => boolean;
 }): Element {
   const word = (key: string) => () => t(props.locale(), key);
   const disabled = () => !profileEditable.value || profileWriting.value;
   const picture = () => profilePicture(props.pictureApp());
-  const width = () => Math.max(0, Math.min(640, viewport().width - 32));
+  const width = () =>
+    Math.max(0, Math.min(640, viewport().width - (props.fill === true ? 0 : 32)));
   const status = (value: string) => () => profileStatus.value === value;
   return buildProfile({
     width,
@@ -64,8 +67,6 @@ export function NativeProfileScreen(props: {
     picture: <ProfilePicture choice={picture} size={96} label={word("picture")} />,
     guest: () => profile.value.owner_id === "",
     guestLabel: word("local_profile"),
-    signedIn: () => profile.value.owner_id !== "",
-    owner: () => profile.value.owner_id,
     nameLabel: word("name"),
     name: () => draftName.value,
     setName: (value: string) => {
@@ -89,7 +90,7 @@ export function NativeProfileScreen(props: {
         allowed={() => profile.value.pictures}
         classicLabel={word("classic")}
         abstractLabel={word("abstract")}
-        columns={() => Math.max(1, Math.floor((width() - 32) / 60))}
+        columns={() => Math.max(1, Math.floor((width() - 66 + 8) / 72))}
         unlocked={props.unlocked}
       />
     )

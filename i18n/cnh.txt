@@ -16,7 +16,7 @@ account_guest|Hi thilri ah hin account a um lo
 account_local|Hi thilri ah chiahmi account
 account_create|Account ser
 account_sign_out|Chuah
-account_create_message|Account thar ser? Atu na ziaza hna cu anmah tein an um.
+account_create_message|Account thar ser? Na profile cu hi device ah hin a um ko lai.
 account_sign_out_message|Na tawhfung kha backup tuah hmasa. Backup asiloah a dang luhnak thilri um loin na lut ṭhan kho lai lo.
 account_keep_profile|Ka profile min le ka tinhmi kha chiah
 account_changed|Thimmi account cu aa thleng. Pehzulh hlanah hi screen hi on tthan.

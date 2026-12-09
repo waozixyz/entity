@@ -16,7 +16,7 @@ account_guest|La lit akun i bas perangkat enda .
 account_local|Rekening si isimpan i bas perangkat enda .
 account_create|Erbahan akun .
 account_sign_out|Kenca ndarat .
-account_create_message|Erbahan akun si mbaru? Kebiasanndu si genduari tetap ras rekeningna sendiri.
+account_create_message|Erbahan akun si mbaru? Profil lokalndu tetap i perangkat enda.
 account_sign_out_message|Cadangken lebe kuncindu. Adi la lit cadangan ntah pe alat si deban si nggo masuk, la banci kam masuk mulihi.
 account_keep_profile|Jagalah gelar ras niat profilku .
 account_changed|Rekening si ipilih e berubah. Buka mulihi layar enda ope denga ilanjutkenndu.

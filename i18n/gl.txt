@@ -16,7 +16,7 @@ account_guest|Non hai conta neste dispositivo
 account_local|Conta gardada neste dispositivo
 account_create|Crear conta
 account_sign_out|Pechar sesión
-account_create_message|Crear unha nova conta? Os teus hábitos actuais mantéñense coa súa propia conta.
+account_create_message|Crear unha nova conta? O teu perfil local queda neste dispositivo.
 account_sign_out_message|Fai primeiro unha copia de seguranza da túa chave. Sen unha copia de seguranza ou outro dispositivo no que iniciase sesión non poderás iniciar sesión de novo.
 account_keep_profile|Manter o nome e a intención do meu perfil
 account_changed|A conta seleccionada cambiou. Volve abrir esta pantalla antes de continuar.

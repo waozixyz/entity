@@ -1,5 +1,5 @@
-.entity-account {
-  padding-bottom: 16px;
+.entity-account h2 {
+  margin: 0 0 4px;
 }
 .entity-account-id {
   overflow-wrap: anywhere;
@@ -7,9 +7,15 @@
 }
 .entity-account-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
   margin-top: 12px;
+}
+.entity-account-actions button,
+#entity-nodes-open {
+  width: 100%;
+  box-sizing: border-box;
+  white-space: nowrap;
 }
 
 .entity-recovery-form {

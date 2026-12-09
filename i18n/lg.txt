@@ -16,7 +16,7 @@ account_guest|Tewali akawunti ku kyuma kino
 account_local|Akawunti eterekeddwa ku kyuma kino
 account_create|Tonda akawunti
 account_sign_out|Omukono okuvaayo
-account_create_message|Okukola akawunti empya? Emize gyo egy’akaseera kano gisigala ku akawunti yaabwe.
+account_create_message|Okukola akawunti empya? Pulofayilo yo ey'omu kitundu esigala ku kyuma kino.
 account_sign_out_message|Sooka otereke ekisumuluzo kyo. Awatali backup oba ekyuma ekirala ekiyingidde tosobola kuddamu kuyingira.
 account_keep_profile|Kuuma erinnya lyange erya profile n’ekigendererwa kyange
 account_changed|Akawunti erongooseddwa yakyuka. Ddamu ggulawo screen eno nga tonnagenda mu maaso.

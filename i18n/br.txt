@@ -16,7 +16,7 @@ account_guest|Kont ebet war an dafariad-mañ
 account_local|Kont enrollet war an dafariad-mañ
 account_create|Krouiñ ur gont
 account_sign_out|Dilemel
-account_create_message|Krouiñ ur gont nevez ? Chom a ra ho kustumoù bremañ gant o c'hont o-unan.
+account_create_message|Krouiñ ur gont nevez ? Chom a ra ho profil lec'hel war an trevnad-mañ.
 account_sign_out_message|Gwarezit ho alc'hwez da gentañ. Hep ur gwarez pe un urzhiataer kevreet all n'hallit ket kevreañ en-dro.
 account_keep_profile|Mirout ma anv profil ha ma mennozh
 account_changed|Cheñchet eo bet ar gont diuzet. Digeriñ ar skramm-mañ en-dro a-raok kenderc'hel.

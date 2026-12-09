@@ -16,7 +16,7 @@ account_guest|Kein Konto auf diesem Gerät
 account_local|Konto auf diesem Gerät gespeichert
 account_create|Konto erstellen
 account_sign_out|Abmelden
-account_create_message|Neues Konto erstellen? Deine bisherigen Gewohnheiten bleiben in ihrem eigenen Konto.
+account_create_message|Neues Konto erstellen? Dein lokales Profil bleibt auf diesem Gerät.
 account_sign_out_message|Sichere zuerst deinen Schlüssel. Ohne Sicherung oder ein anderes angemeldetes Gerät kannst du dich nicht erneut anmelden.
 account_keep_profile|Profilnamen und Absicht behalten
 account_changed|Das ausgewählte Konto wurde geändert. Öffne diese Ansicht erneut, bevor du fortfährst.

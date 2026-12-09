@@ -16,7 +16,7 @@ account_guest|Dim cyfrif ar y ddyfais hon
 account_local|Cyfrif wedi'i gadw ar y ddyfais hon
 account_create|Creu cyfrif
 account_sign_out|Arwydd allan
-account_create_message|Creu cyfrif newydd? Mae eich arferion presennol yn aros gyda'u cyfrif eu hunain.
+account_create_message|Creu cyfrif newydd? Mae eich proffil lleol yn aros ar y ddyfais hon.
 account_sign_out_message|Cefnwch eich allwedd yn gyntaf. Heb gopi wrth gefn neu ddyfais arall wedi'i mewngofnodi ni allwch fewngofnodi eto.
 account_keep_profile|Cadw fy enw proffil a bwriad
 account_changed|Newidiwyd y cyfrif dewisedig. Ailagor y sgrin hon cyn parhau.

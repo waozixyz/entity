@@ -16,7 +16,7 @@ account_guest|ʻAʻohe moʻokāki ma kēia mea hana
 account_local|Mālama ʻia ka moʻokāki ma kēia hāmeʻa
 account_create|Hana i ka mooolelo
 account_sign_out|Haʻalele
-account_create_message|Hana i mooolelo hou? ʻO kāu mau hana i kēia manawa e noho me kā lākou moʻokāki ponoʻī.
+account_create_message|Hana i mooolelo hou? Noho kou moʻolelo kūloko ma kēia hāmeʻa.
 account_sign_out_message|E hoʻihoʻi mua i kāu kī. Me ka ʻole o kahi hoʻihoʻi a i ʻole kahi mea i hoʻopaʻa inoa ʻia ʻaʻole hiki iā ʻoe ke hoʻopaʻa inoa hou.
 account_keep_profile|E mālama i koʻu inoa a me koʻu manaʻo
 account_changed|Ua hoololiia ka mooolelo i kohoia. E wehe hou i kēia pale ma mua o ka hoʻomau.

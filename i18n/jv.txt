@@ -16,7 +16,7 @@ account_guest|Ora ana akun ing piranti iki
 account_local|Akun sing disimpen ing piranti iki
 account_create|Nggawe akun
 account_sign_out|Mlebu metu
-account_create_message|Nggawe akun anyar? Kebiasaan sampeyan saiki tetep nganggo akun dhewe.
+account_create_message|Nggawe akun anyar? Profil lokal sampeyan tetep ana ing piranti iki.
 account_sign_out_message|Gawe serep kuncimu dhisik. Tanpa serep utawa piranti mlebu liyane sampeyan ora bisa mlebu maneh.
 account_keep_profile|Tansah jeneng profil lan niat
 account_changed|Akun sing dipilih diganti. Bukak maneh layar iki sadurunge nerusake.

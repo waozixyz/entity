@@ -16,7 +16,7 @@ account_guest|napa kont lo sa laparey
 account_local|Kont in ganny prezerve lo sa laparey
 account_create|kree en kont
 account_sign_out|sorti
-account_create_message|kree en nouvo kont? ou bann labitid aktyel i reste avek zot prop kont.
+account_create_message|kree en nouvo kont? Ou profil lokal i reste lo sa laparey.
 account_sign_out_message|fer en backup ou lakle avan. san en backup ou en lot laparey ki'n sinyen ou pa kapab sinyen ankor.
 account_keep_profile|gard mon non profil ek lentansyon
 account_changed|Kont selekte in sanze. reouver sa lekran avan kontinyen.

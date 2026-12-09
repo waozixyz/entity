@@ -16,7 +16,7 @@ account_guest|He device-ah hian account a awm lo
 account_local|He device ah hian account save a ni
 account_create|Account siam rawh
 account_sign_out|Sign out rawh
-account_create_message|Account thar siam tur em ni? Tuna i tih dan chu anmahni account-ah a awm reng a ni.
+account_create_message|Account thar siam tur em ni? I profile local chu he device-ah hian a awm reng ang.
 account_sign_out_message|I key kha back up hmasa phawt ang che. Backup emaw signed-in device dang emaw tel lo chuan i sign in leh thei lo.
 account_keep_profile|Ka profile hming leh ka tum chu vawng reng rawh
 account_changed|Account thlan chu a danglam ta. I chhunzawm hmain he screen hi hawng leh rawh.

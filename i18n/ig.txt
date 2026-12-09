@@ -16,7 +16,7 @@ account_guest|Enweghị akaụntụ na ngwaọrụ a
 account_local|echekwara akaụntụ na ngwaọrụ a
 account_create|Mepụta akaụntụ
 account_sign_out|Wepụ
-account_create_message|Mepụta akaụntụ ọhụrụ? Omume gị ugbu a na-anọ na akaụntụ nke ha.
+account_create_message|Mepụta akaụntụ ọhụrụ? Profaịlụ mpaghara gị na-anọ na ngwaọrụ a.
 account_sign_out_message|Buru ụzọ kwado igodo gị. Enweghị nkwado ndabere na mpaghara ma ọ bụ ngwaọrụ abanyela, ị nweghị ike ịbanye.
 account_keep_profile|Debe aha profaịlụ m na ebumnuche m
 account_changed|Akaụntụ ahọpụtara gbanwere. Mepee ihuenyo a tupu ịga n'ihu.

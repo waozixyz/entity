@@ -16,7 +16,7 @@ account_guest|Enginn reikningur á þessu tæki
 account_local|Reikningur vistaður á þessu tæki
 account_create|Búðu til reikning
 account_sign_out|Skráðu þig út
-account_create_message|Búa til nýjan reikning? Núverandi venjur þínar haldast með þeirra eigin reikning.
+account_create_message|Búa til nýjan reikning? Staðbundni prófíllinn þinn verður áfram á þessu tæki.
 account_sign_out_message|Taktu fyrst öryggisafrit af lyklinum. Án öryggisafrits eða annars innskráðs tækis geturðu ekki skráð þig aftur inn.
 account_keep_profile|Halda prófílnafni mínu og ásetningi
 account_changed|Valinn reikningur breyttist. Opnaðu þennan skjá aftur áður en þú heldur áfram.

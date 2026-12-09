@@ -16,7 +16,7 @@ account_guest|Nissun cunt sü chestu dispusitif
 account_local|Cont salvà sü chestu dispusitif
 account_create|Crea cunt
 account_sign_out|Desconetta
-account_create_message|Crear un nœuf cunt? I tò abitudin d’incœu restan cunt el propri conto.
+account_create_message|Crear un nœuf cunt? El tò profil local el resta in su quell dispositiv chì.
 account_sign_out_message|Fà prima un backup de la ciaf. Senza un backup o un olter dispusitif cun l’access pœu no entrà ancamò.
 account_keep_profile|Mantegni el mè nomm del profil e l’intenziun
 account_changed|El cunt seleziunà l’è cambià. Apri ancamò chestu schermo prima de continuà.

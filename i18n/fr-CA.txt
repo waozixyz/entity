@@ -16,7 +16,7 @@ account_guest|Aucun compte sur cet appareil
 account_local|Compte enregistré sur cet appareil
 account_create|Créer un compte
 account_sign_out|Déconnexion
-account_create_message|Créer un nouveau compte ? Vos habitudes actuelles restent avec leur propre compte.
+account_create_message|Créer un nouveau compte ? Votre profil local reste sur cet appareil.
 account_sign_out_message|Sauvegardez d'abord votre clé. Sans sauvegarde ou sans autre appareil connecté, vous ne pouvez pas vous reconnecter.
 account_keep_profile|Conserver mon nom et mon intention de profil
 account_changed|Le compte sélectionné a changé. Rouvrez cet écran avant de continuer.

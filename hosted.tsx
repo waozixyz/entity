@@ -13,6 +13,8 @@ export interface HostedProfile {
   app: string;
   // The host's language as a code from the shared language registry.
   language: string;
+  // True on touch screens: controls get Material's comfortable size.
+  touch: boolean;
   // The host's colors as CSS colors.
   background: string;
   surface: string;
@@ -64,7 +66,10 @@ export function profileView(options: HostedProfile): Element | undefined {
   const locale = languageIndex(options.language);
   const theme = createTheme({
     mode: "light",
-    palette: { primary: options.accent }
+    palette: { primary: options.accent },
+    density: options.touch ? "comfortable" : "standard",
+    radius: 4,
+    buttonRadius: 20
   });
   if (locale < 0 || !theme) {
     return undefined;
@@ -82,6 +87,7 @@ export function profileView(options: HostedProfile): Element | undefined {
       <NativeProfileScreen
         active={() => true}
         heading={false}
+        fill={true}
         locale={() => locale}
         pictureApp={() => app}
         unlocked={(set: string) => set === app}

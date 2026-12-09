@@ -16,7 +16,7 @@ account_guest|Níl aon chuntas ar an ngléas seo
 account_local|Cuntas sábháilte ar an ngléas seo
 account_create|Cruthaigh cuntas
 account_sign_out|Sínigh amach
-account_create_message|Cruthaigh cuntas nua? Fanann do nósanna reatha lena gcuntas féin.
+account_create_message|Cruthaigh cuntas nua? Fanann do phróifíl áitiúil ar an ngléas seo.
 account_sign_out_message|Cúltaca d'eochair ar dtús. Gan cúltaca nó gléas sínithe isteach eile ní féidir leat síniú isteach arís.
 account_keep_profile|Coinnigh m'ainm próifíle agus mo rún
 account_changed|Athraíodh an cuntas roghnaithe. Athoscail an scáileán seo sula leanann tú ar aghaidh.

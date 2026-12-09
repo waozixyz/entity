@@ -16,7 +16,7 @@ account_guest|Nema naloga na ovom uređaju
 account_local|Nalog sačuvan na ovom uređaju
 account_create|Kreirajte nalog
 account_sign_out|Odjavite se
-account_create_message|Kreirati novi nalog? Vaše trenutne navike ostaju na njihovom računu.
+account_create_message|Kreirati novi nalog? Vaš lokalni profil ostaje na ovom uređaju.
 account_sign_out_message|Prvo napravite rezervnu kopiju ključa. Bez rezervne kopije ili drugog prijavljenog uređaja ne možete se ponovo prijaviti.
 account_keep_profile|Zadrži ime mog profila i nameru
 account_changed|Izabrani nalog je promenjen. Ponovo otvorite ovaj ekran prije nego nastavite.

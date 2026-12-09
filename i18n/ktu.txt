@@ -16,7 +16,7 @@ account_guest|Ata konti mosi ve na apareyi yai .
 account_local|Konti yina bo me bumba na apareyi yai .
 account_create|Kusala konti .
 account_sign_out|Kubasika
-account_create_message|Kusala konti ya mpa? Bikalulu na nge ya ntangu yai ke bikalaka na konti na bo mosi.
+account_create_message|Kusala konti ya mpa? Profil na nge ya kisika ke bikala na aparey yai.
 account_sign_out_message|Baka ntete nsapi na nge. Kana nge kele ve ti sauvegarde to apareyi ya nkaka yina nge me kota, nge lenda kota diaka ve.
 account_keep_profile|Bumba zina na mono mpi lukanu na mono .
 account_changed|Disolo ya bo me pona me soba. Kangula diaka écran yai na ntwala ya kulanda.

@@ -16,7 +16,7 @@ account_guest|Pe tye akaunti mo i kom jami eni
 account_local|Ki gwoko akaunti i kom jami ni
 account_create|Yab akaunti
 account_sign_out|Dony woko
-account_create_message|Yabo akaunt manyen? Kit ma itiimo kwede i kare ni tye i kin gii.
+account_create_message|Yabo akaunt manyen? Profile mamegi me kany-ni bedo i jami man.
 account_sign_out_message|Gwok gin ma ki keto ni mukwongo. Labongo gin ma ki gwoko onyo gin mukene ma ki keto iye, pi itwero dwogo iye.
 account_keep_profile|Gwok nying na ki gin ma imito timo
 account_changed|Akaunti ma ki yero ni oloko. Yab gin ma ki neno ni ma peya i mede anyim.

@@ -16,7 +16,7 @@ account_guest|Bu cihazda hesab yoxdur
 account_local|Bu cihazda saxlanılan hesab
 account_create|Hesab yaradın
 account_sign_out|Çıxın
-account_create_message|Yeni hesab yaradın? Cari vərdişləriniz öz hesabında qalır.
+account_create_message|Yeni hesab yaradın? Yerli profiliniz bu cihazda qalır.
 account_sign_out_message|Əvvəlcə açarınızın ehtiyat nüsxəsini çıxarın. Yedəkləmə və ya daxil olduğunuz başqa cihaz olmadan yenidən daxil ola bilməzsiniz.
 account_keep_profile|Profil adımı və niyyətimi saxla
 account_changed|Seçilmiş hesab dəyişdi. Davam etməzdən əvvəl bu ekranı yenidən açın.

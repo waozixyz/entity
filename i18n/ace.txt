@@ -16,7 +16,7 @@ account_guest|Hana akun bak alat nyoe .
 account_local|Akun nyang ka teusimpan bak alat nyoe .
 account_create|Peugot akun .
 account_sign_out|Peuteubiet
-account_create_message|Peugöt akun barô? Kebiasaan droeneuh jinoe tinggai ngon akun droe.
+account_create_message|Peugöt akun barô? Profil lokal droeneuh teutap na bak alat nyoe.
 account_sign_out_message|Back up kunci droeneuh dilee. Meunyo hana backup atawa alat laen nyang ka neutamong droeneuh hana jeuet neutamong lom.
 account_keep_profile|Jaga nan profil dan niet lon .
 account_changed|Akun nyang ka geupiléh nyan meu-ubah. Buka lom layar nyoe sigohlom neusambong.
