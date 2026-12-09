@@ -43,3 +43,7 @@ node_default|Sigud a node
 node_make_default|Ikeddeng a kas sigud
 node_remove|Ikkaten ti node
 node_invalid|Di umiso ti adres ti node
+backup_online_absent|Awan ti online a backup
+backup_online_check|Kitaen ti online a backup
+backup_online_remove|Ikkaten ti online a backup
+backup_status_error|Saan a nakita ti online a backup.

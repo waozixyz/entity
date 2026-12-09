@@ -43,3 +43,7 @@ node_default|Ихадоу анод
 node_make_default|Ихаданы иҟаҵара
 node_remove|Анод аныхра
 node_invalid|Анод аҭыӡҭыԥ ииашам
+backup_online_absent|Аонлаинҵәахра ыҟаӡам
+backup_online_check|Аонлаинҵәахра гәҭаҵа
+backup_online_remove|Аонлаинҵәахра анышәх
+backup_status_error|Аонлаинҵәахра гәарҭар ауам.

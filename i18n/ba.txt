@@ -43,3 +43,7 @@ node_default|Төп төйөн
 node_make_default|Төп итеп ҡуйыу
 node_remove|Төйөндө юйыу
 node_invalid|Төйөн адресы дөрөҫ түгел
+backup_online_absent|Онлайн резерв күсермә юҡ
+backup_online_check|Онлайн резерв күсермәне тикшереү
+backup_online_remove|Онлайн резерв күсермәне юйыу
+backup_status_error|Онлайн резерв күсермәне тикшереп булманы.

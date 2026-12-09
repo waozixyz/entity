@@ -43,3 +43,7 @@ node_default|Default node
 node_make_default|Default atan ruat rawh
 node_remove|Node paih rawh
 node_invalid|Node awmna a dik lo
+backup_online_absent|Online backup a awm lo
+backup_online_check|Online backup en fiah rawh
+backup_online_remove|Online backup paih rawh
+backup_status_error|Online backup enfiah theih a ni lo.

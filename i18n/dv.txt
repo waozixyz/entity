@@ -43,3 +43,7 @@ node_default|ޑިފޯލްޓް ނޯޑު
 node_make_default|ޑިފޯލްޓްކަމަށް ހަދާ
 node_remove|ނޯޑު ނައްތާލާ
 node_invalid|ނޯޑުގެ އެޑްރެސް ރަނގަޅުނޫން
+backup_online_absent|އޮންލައިން ބެކަޕެއް ނެތް
+backup_online_check|އޮންލައިން ބެކަޕް ޗެކް ކުރައްވާ
+backup_online_remove|އޮންލައިން ބެކަޕް ފޮހެލާ
+backup_status_error|އޮންލައިން ބެކަޕް ޗެކް ކުރެވުނެއް ނޫން.

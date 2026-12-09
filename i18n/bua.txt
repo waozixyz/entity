@@ -43,3 +43,7 @@ node_default|Гол узел
 node_make_default|Гол болгожо табиха
 node_remove|Узел усадхаха
 node_invalid|Узелай хаяг буруу
+backup_online_absent|Онлайн нөөсэ хуулбари үгы
+backup_online_check|Онлайн нөөсэ хуулбари шалгаха
+backup_online_remove|Онлайн нөөсэ хуулбари усадхаха
+backup_status_error|Онлайн нөөсэ хуулбари шалгажа шадаагүй.

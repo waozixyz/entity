@@ -43,3 +43,7 @@ node_default|Nodo predeterminado
 node_make_default|Definir como predeterminado
 node_remove|Eliminar o nodo
 node_invalid|Enderezo do nodo incorrecto
+backup_online_absent|Non hai copia de seguranza en liña
+backup_online_check|Comprobar a copia de seguranza en liña
+backup_online_remove|Eliminar a copia de seguranza en liña
+backup_status_error|Non se puido comprobar a copia de seguranza en liña.

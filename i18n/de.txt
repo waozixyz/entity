@@ -43,3 +43,7 @@ node_default|Standardknoten
 node_make_default|Als Standard festlegen
 node_remove|Knoten entfernen
 node_invalid|Ungültige Knotenadresse
+backup_online_absent|Keine Online-Sicherung
+backup_online_check|Online-Sicherung prüfen
+backup_online_remove|Online-Sicherung löschen
+backup_status_error|Die Online-Sicherung konnte nicht geprüft werden.

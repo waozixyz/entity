@@ -43,3 +43,7 @@ node_default|Nodus praedefinitus
 node_make_default|Praedefinitum elige
 node_remove|Nodum remove
 node_invalid|Inscriptio nodi invalida est
+backup_online_absent|Nullum exemplar subsidiarium in interreti
+backup_online_check|Exemplar subsidiarium in interreti inspice
+backup_online_remove|Exemplar subsidiarium in interreti dele
+backup_status_error|Exemplar subsidiarium in interreti inspici non potuit.

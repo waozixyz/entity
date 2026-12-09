@@ -43,3 +43,7 @@ node_default|Node utama
 node_make_default|Peujeuet keu node utama
 node_remove|Sampôh node
 node_invalid|Alamat node hana sah
+backup_online_absent|Hana cadangan online
+backup_online_check|Peureksa cadangan online
+backup_online_remove|Sampôh cadangan online
+backup_status_error|Cadangan online hana jeuet dipeureksa.

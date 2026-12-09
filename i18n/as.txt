@@ -43,3 +43,7 @@ node_default|ডিফ’ল্ট ন’ড
 node_make_default|ডিফ’ল্ট হিচাপে ছেট কৰক
 node_remove|ন’ড আঁতৰাওক
 node_invalid|ন’ডৰ ঠিকনা বৈধ নহয়
+backup_online_absent|অনলাইন বেকআপ নাই
+backup_online_check|অনলাইন বেকআপ পৰীক্ষা কৰক
+backup_online_remove|অনলাইন বেকআপ আঁতৰাওক
+backup_status_error|অনলাইন বেকআপ পৰীক্ষা কৰিব পৰা নগ’ল।

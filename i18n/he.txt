@@ -43,3 +43,7 @@ node_default|צומת ברירת מחדל
 node_make_default|הגדרה כברירת מחדל
 node_remove|הסרת צומת
 node_invalid|כתובת הצומת אינה תקינה
+backup_online_absent|אין גיבוי מקוון
+backup_online_check|בדיקת הגיבוי המקוון
+backup_online_remove|מחיקת הגיבוי המקוון
+backup_status_error|לא ניתן לבדוק את הגיבוי המקוון.

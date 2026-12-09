@@ -43,3 +43,7 @@ node_default|Nod diofyn
 node_make_default|Gosod fel y rhagosodiad
 node_remove|Tynnu'r nod
 node_invalid|Cyfeiriad nod annilys
+backup_online_absent|Dim copi wrth gefn ar-lein
+backup_online_check|Gwirio’r copi wrth gefn ar-lein
+backup_online_remove|Dileu’r copi wrth gefn ar-lein
+backup_status_error|Methu gwirio’r copi wrth gefn ar-lein.

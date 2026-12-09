@@ -43,3 +43,7 @@ node_default|Hman pengmi node
 node_make_default|Hman pengmi ah ser
 node_remove|Node hlonh
 node_invalid|Node umnak a dik lo
+backup_online_absent|Online backup a um lo
+backup_online_check|Online backup kha zoh
+backup_online_remove|Online backup kha hlonh
+backup_status_error|Online backup zoh khawh a si lo.

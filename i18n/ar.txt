@@ -43,3 +43,7 @@ node_default|العقدة الافتراضية
 node_make_default|تعيين كافتراضي
 node_remove|إزالة العقدة
 node_invalid|عنوان العقدة غير صالح
+backup_online_absent|لا توجد نسخة احتياطية على الإنترنت
+backup_online_check|تحقق من النسخة الاحتياطية على الإنترنت
+backup_online_remove|احذف النسخة الاحتياطية على الإنترنت
+backup_status_error|تعذر التحقق من النسخة الاحتياطية على الإنترنت.

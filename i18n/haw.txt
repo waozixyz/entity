@@ -43,3 +43,7 @@ node_default|Node paʻamau
 node_make_default|Hoʻonoho ma ke ʻano he paʻamau
 node_remove|Wehe i ka node
 node_invalid|Hewa ka helu wahi o ka node
+backup_online_absent|ʻAʻohe kope papaʻa ma ka pūnaewele
+backup_online_check|E nānā i ke kope papaʻa ma ka pūnaewele
+backup_online_remove|E holoi i ke kope papaʻa ma ka pūnaewele
+backup_status_error|ʻAʻole i hiki ke nānā i ke kope papaʻa ma ka pūnaewele.

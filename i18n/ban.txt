@@ -43,3 +43,7 @@ node_default|Simpul utama
 node_make_default|Dadosang simpul utama
 node_remove|Busak simpul
 node_invalid|Alamat simpul nenten patut
+backup_online_absent|Sing ada cadangan online
+backup_online_check|Pariksa cadangan online
+backup_online_remove|Apus cadangan online
+backup_status_error|Cadangan online sing bisa kapariksa.

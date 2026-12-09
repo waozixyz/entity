@@ -43,3 +43,7 @@ node_default|Вузел па змаўчанні
 node_make_default|Зрабіць асноўным
 node_remove|Выдаліць вузел
 node_invalid|Несапраўдны адрас вузла
+backup_online_absent|Няма рэзервовай копіі ў інтэрнэце
+backup_online_check|Праверыць рэзервовую копію ў інтэрнэце
+backup_online_remove|Выдаліць рэзервовую копію ў інтэрнэце
+backup_status_error|Не ўдалося праверыць рэзервовую копію ў інтэрнэце.

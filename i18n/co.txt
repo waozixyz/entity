@@ -43,3 +43,7 @@ node_default|Nodu predefinitu
 node_make_default|Impostà cum’è predefinitu
 node_remove|Caccià u nodu
 node_invalid|Indirizzu di u nodu micca validu
+backup_online_absent|Nisuna copia di salvezza in linea
+backup_online_check|Verificà a copia di salvezza in linea
+backup_online_remove|Sguassà a copia di salvezza in linea
+backup_status_error|Ùn si hè pussutu verificà a copia di salvezza in linea.

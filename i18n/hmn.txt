@@ -43,3 +43,7 @@ node_default|Node qub
 node_make_default|Teem ua qhov qub
 node_remove|Tshem node
 node_invalid|Chaw nyob ntawm node tsis raug
+backup_online_absent|Tsis muaj daim thaub qab hauv is taws nem
+backup_online_check|Xyuas daim thaub qab hauv is taws nem
+backup_online_remove|Rho tawm daim thaub qab hauv is taws nem
+backup_status_error|Xyuas tsis tau daim thaub qab hauv is taws nem.

@@ -2,10 +2,9 @@
 
 Entity is a separate application, ported from
 [`11a54acb`](https://git.waozi.xyz/waozi/entity/commit/11a54acb9fd80cb3de0db680bc85d0199e8edafd).
-The full Entity port is in progress. This folder is an independent Git repository
-with the original Entity history, not a Ziran submodule. Entity does not import
-Habits and remains outside Ziran's execution core. Habits imports Entity's
-controlled profile screen and navigation interface.
+Tao pins this independent Entity repository as a Git submodule. Entity owns
+its profile screen and account state. Habits embeds the same controlled screen
+through the Entity navigation interface.
 
 Run from the Ziran checkout:
 
@@ -77,6 +76,14 @@ it. The node stores the backup for that account, and the device retains the
 password only while starting local derivation. A successful backup from the
 sign-out dialog returns to the explicit sign-out confirmation.
 
+`account/backup-management.ts` requests signed backup status for the selected
+account and preferred node. It refreshes while the backup dialog is open and
+shows the last confirmed state. Removal requires confirmation for that node.
+The dialog checks status again before offering removal after an ambiguous
+response. Closing the dialog or changing account or node invalidates pending
+work and clears the dialog’s in-memory bearer. Encrypted local files use the
+same independent account recovery controls.
+
 `pictures/choice.ts` keeps the original public profile numbers, older node
 numbers, deterministic initial choices, and pending-choice adoption rules.
 `pictures/sets.ts` declares the six original app collections, all 48 original persisted
@@ -115,6 +122,6 @@ behavior. The standalone app still needs the real installed-app, marker storage
 and account records providers before these unlocks can be enabled.
 
 Still required for the complete port: the remaining profile/account screens and
-preferences, online backup status and removal, account switching, durable records and
+preferences, account switching, durable records and
 the original extension flows.
 The picture and appearance modules alone do not establish account or app parity.

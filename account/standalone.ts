@@ -7,14 +7,18 @@ import {
   cancel as cancelFile
 } from "../../../../modules/files/text";
 import { connectRecovery } from "./recovery-state";
+import { connectBackupManagement } from "./backup-management";
 import { documents } from "../../../../modules/storage/documents";
 import { generate, publicKey, sign, verify } from "../../../../modules/mldsa44/keys";
 import { accountStore } from "./store";
 import { connectAccounts, pollAccounts } from "./state";
 import {
   startOnlineBackupOpen,
-  startOnlineBackupSave
+  startOnlineBackupSave,
+  startOnlineBackupStatus,
+  startOnlineBackupRemoval
 } from "../../../../modules/mesh/backup-online";
+import type { BoundSession } from "../../../../modules/mesh/login";
 import { clientIdentity } from "../../../../modules/mesh/client-id";
 import {
   start as startHttp,
@@ -30,7 +34,28 @@ export function startStandaloneAccounts(): () => boolean {
     transport = { start: startHttp, poll: pollHttp, cancel: cancelHttp },
     derivation = { start, poll, cancel },
     client = clientIdentity(storage, randomId);
+  const session: { value?: BoundSession } = {};
   connectAccounts(accountStore(storage, keys));
+  connectBackupManagement({
+    request: (method, origin, account, twoFactor, current) => {
+      const options = {
+        origin,
+        keys: account,
+        provider: keys,
+        client: client.poll,
+        now,
+        current,
+        twoFactor,
+        session
+      };
+      return method === "GET"
+        ? startOnlineBackupStatus(options, transport)
+        : startOnlineBackupRemoval(options, transport);
+    },
+    clearSession: () => {
+      session.value = undefined;
+    }
+  });
   connectRecovery({
     derivation,
     keys,
@@ -53,7 +78,8 @@ export function startStandaloneAccounts(): () => boolean {
             current,
             text,
             verifier,
-            twoFactor
+            twoFactor,
+            session
           },
           transport
         )

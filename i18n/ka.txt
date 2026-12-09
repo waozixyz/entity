@@ -43,3 +43,7 @@ node_default|ნაგულისხმევი კვანძი
 node_make_default|ნაგულისხმევად დაყენება
 node_remove|კვანძის მოცილება
 node_invalid|კვანძის მისამართი არასწორია
+backup_online_absent|ონლაინ სარეზერვო ასლი არ არის
+backup_online_check|ონლაინ სარეზერვო ასლის შემოწმება
+backup_online_remove|ონლაინ სარეზერვო ასლის წაშლა
+backup_status_error|ონლაინ სარეზერვო ასლის შემოწმება ვერ მოხერხდა.

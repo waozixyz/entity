@@ -43,3 +43,7 @@ node_default|ಡೀಫಾಲ್ಟ್ ನೋಡ್
 node_make_default|ಡೀಫಾಲ್ಟ್ ಆಗಿ ಹೊಂದಿಸಿ
 node_remove|ನೋಡ್ ತೆಗೆದುಹಾಕಿ
 node_invalid|ಅಮಾನ್ಯ ನೋಡ್ ವಿಳಾಸ
+backup_online_absent|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಇಲ್ಲ
+backup_online_check|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಪರಿಶೀಲಿಸಿ
+backup_online_remove|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಅಳಿಸಿ
+backup_status_error|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.

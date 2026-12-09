@@ -43,3 +43,7 @@ node_default|Node taumada
 node_make_default|Tuvanaka me node taumada
 node_remove|Kauta laivi na node
 node_invalid|E cala na itikotiko ni node
+backup_online_absent|Sega ni tiko na ilavelave e na initaneti
+backup_online_check|Dikeva na ilavelave e na initaneti
+backup_online_remove|Bokoca na ilavelave e na initaneti
+backup_status_error|E sega ni rawa ni dikevi na ilavelave e na initaneti.

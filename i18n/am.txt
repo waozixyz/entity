@@ -43,3 +43,7 @@ node_default|ነባሪ ኖድ
 node_make_default|ነባሪ ያድርጉ
 node_remove|ኖድ ያስወግዱ
 node_invalid|ልክ ያልሆነ የኖድ አድራሻ
+backup_online_absent|የመስመር ላይ ምትኬ የለም
+backup_online_check|የመስመር ላይ ምትኬን ፈትሽ
+backup_online_remove|የመስመር ላይ ምትኬን አስወግድ
+backup_status_error|የመስመር ላይ ምትኬን መፈተሽ አልተቻለም።

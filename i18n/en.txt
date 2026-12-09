@@ -43,3 +43,7 @@ node_default|Default node
 node_make_default|Make default
 node_remove|Remove node
 node_invalid|Invalid node address
+backup_online_absent|No online backup
+backup_online_check|Check online backup
+backup_online_remove|Remove online backup
+backup_status_error|Could not check online backup.

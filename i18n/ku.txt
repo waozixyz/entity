@@ -43,3 +43,7 @@ node_default|Girê standard
 node_make_default|Wek standard saz bike
 node_remove|Girê rake
 node_invalid|Navnîşana girê nederbasdar e
+backup_online_absent|Kopiya ewlehiyê ya serhêl tune ye
+backup_online_check|Kopiya ewlehiyê ya serhêl kontrol bike
+backup_online_remove|Kopiya ewlehiyê ya serhêl jê bibe
+backup_status_error|Kopiya ewlehiyê ya serhêl nehat kontrolkirin.

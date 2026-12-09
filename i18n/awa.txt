@@ -43,3 +43,7 @@ node_default|डिफ़ॉल्ट नोड
 node_make_default|डिफ़ॉल्ट बनाव
 node_remove|नोड हटाव
 node_invalid|नोड के पता गलत अहै
+backup_online_absent|ऑनलाइन बैकअप नाहीं है
+backup_online_check|ऑनलाइन बैकअप जाँचव
+backup_online_remove|ऑनलाइन बैकअप हटाव
+backup_status_error|ऑनलाइन बैकअप जाँचा नाहीं जा सका।

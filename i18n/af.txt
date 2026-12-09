@@ -43,3 +43,7 @@ node_default|Versteknodus
 node_make_default|Stel as verstek
 node_remove|Verwyder nodus
 node_invalid|Ongeldige nodusadres
+backup_online_absent|Geen aanlyn rugsteun nie
+backup_online_check|Gaan aanlyn rugsteun na
+backup_online_remove|Verwyder aanlyn rugsteun
+backup_status_error|Kon nie die aanlyn rugsteun nagaan nie.

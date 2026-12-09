@@ -43,3 +43,7 @@ node_default|Node ya ntete
 node_make_default|Tula yo node ya ntete
 node_remove|Katula node
 node_invalid|Adrese ya node kele ya mbote ve
+backup_online_absent|Kopi ya kubumba na internet kele ve
+backup_online_check|Tala kopi ya kubumba na internet
+backup_online_remove|Katula kopi ya kubumba na internet
+backup_status_error|Beto lendaka ve kutala kopi ya kubumba na internet.

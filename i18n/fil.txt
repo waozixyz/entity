@@ -43,3 +43,7 @@ node_default|Default na node
 node_make_default|Itakda bilang default
 node_remove|Alisin ang node
 node_invalid|Hindi wastong address ng node
+backup_online_absent|Walang online na backup
+backup_online_check|Suriin ang online na backup
+backup_online_remove|Burahin ang online na backup
+backup_status_error|Hindi nasuri ang online na backup.

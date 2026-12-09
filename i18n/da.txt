@@ -43,3 +43,7 @@ node_default|Standardnode
 node_make_default|Angiv som standard
 node_remove|Fjern node
 node_invalid|Ugyldig nodeadresse
+backup_online_absent|Ingen onlinesikkerhedskopi
+backup_online_check|Kontrollér onlinesikkerhedskopi
+backup_online_remove|Slet onlinesikkerhedskopi
+backup_status_error|Onlinesikkerhedskopien kunne ikke kontrolleres.

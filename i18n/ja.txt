@@ -43,3 +43,7 @@ node_default|既定のノード
 node_make_default|既定に設定
 node_remove|ノードを削除
 node_invalid|ノードのアドレスが無効です
+backup_online_absent|オンラインバックアップがありません
+backup_online_check|オンラインバックアップを確認
+backup_online_remove|オンラインバックアップを削除
+backup_status_error|オンラインバックアップを確認できませんでした。

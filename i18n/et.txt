@@ -43,3 +43,7 @@ node_default|Vaikesõlm
 node_make_default|Määra vaikimisi
 node_remove|Eemalda sõlm
 node_invalid|Vigane sõlme aadress
+backup_online_absent|Veebivarukoopia puudub
+backup_online_check|Kontrolli veebivarukoopiat
+backup_online_remove|Kustuta veebivarukoopia
+backup_status_error|Veebivarukoopia kontrollimine nurjus.

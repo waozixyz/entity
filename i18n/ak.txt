@@ -43,3 +43,7 @@ node_default|Node titiriw
 node_make_default|Fa yɛ node titiriw
 node_remove|Yi node fi mu
 node_invalid|Node no adrɛse nyɛ nokware
+backup_online_absent|Kɔpi a wɔakora wɔ intanɛt so biara nni hɔ
+backup_online_check|Hwɛ kɔpi a wɔakora wɔ intanɛt so
+backup_online_remove|Yi kɔpi a wɔakora wɔ intanɛt so fi hɔ
+backup_status_error|Yɛantumi anhwɛ kɔpi a wɔakora wɔ intanɛt so.

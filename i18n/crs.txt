@@ -43,3 +43,7 @@ node_default|Nod par defo
 node_make_default|Swazir konman nod par defo
 node_remove|Retir nod
 node_invalid|Ladres nod i envalid
+backup_online_absent|Napa kopi sovgard lo Internet
+backup_online_check|Verifye kopi sovgard lo Internet
+backup_online_remove|Efaz kopi sovgard lo Internet
+backup_status_error|Pa’n kapab verifye kopi sovgard lo Internet.

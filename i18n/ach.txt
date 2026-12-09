@@ -43,3 +43,7 @@ node_default|Node madit
 node_make_default|Ket calo node madit
 node_remove|Kwany node
 node_invalid|Kanonge me node pe atir
+backup_online_absent|Gwok mo pe i intanet
+backup_online_check|Rot gwok ma i intanet
+backup_online_remove|Kwany gwok ma i intanet
+backup_status_error|Pe atwero roto gwok ma i intanet.

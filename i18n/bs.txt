@@ -43,3 +43,7 @@ node_default|Zadani čvor
 node_make_default|Postavi kao zadano
 node_remove|Ukloni čvor
 node_invalid|Nevažeća adresa čvora
+backup_online_absent|Nema sigurnosne kopije na mreži
+backup_online_check|Provjeri sigurnosnu kopiju na mreži
+backup_online_remove|Ukloni sigurnosnu kopiju na mreži
+backup_status_error|Provjera sigurnosne kopije na mreži nije uspjela.

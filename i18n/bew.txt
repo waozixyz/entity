@@ -43,3 +43,7 @@ node_default|Simpul bawaan
 node_make_default|Jadiin bawaan
 node_remove|Apus simpul
 node_invalid|Alamat simpul enggak sah
+backup_online_absent|Enggak ada cadangan daring
+backup_online_check|Periksa cadangan daring
+backup_online_remove|Apus cadangan daring
+backup_status_error|Cadangan daring kagak bisa diperiksa.

@@ -43,3 +43,7 @@ node_default|Тӗп тӗвӗ
 node_make_default|Тӗп тӗвӗ тӑвас
 node_remove|Тӗвӗ кӑлар
 node_invalid|Тӗвӗ адресӗ тӗрӗс мар
+backup_online_absent|Онлайн резерв копийӗ ҫук
+backup_online_check|Онлайн резерв копийне тӗрӗсле
+backup_online_remove|Онлайн резерв копийне кӑлар
+backup_status_error|Онлайн резерв копийне тӗрӗслеме пулмарӗ.

@@ -43,3 +43,7 @@ node_default|Node madit
 node_make_default|Ket me acel
 node_remove|Kwany node
 node_invalid|Kanonge me node pe tye atir
+backup_online_absent|Gwok onlain pe
+backup_online_check|Ngʼi gwok onlain
+backup_online_remove|Kwany gwok onlain
+backup_status_error|Acopo ngʼiyo gwok onlain ngo.

@@ -43,3 +43,7 @@ node_default|སྔོན་སྒྲིག་ནོཌ།
 node_make_default|སྔོན་སྒྲིག་སྦེ་བཟོ།
 node_remove|ནོཌ་བཏོན་གཏང་།
 node_invalid|ནོཌ་གི་ཁ་བྱང་ནོར་བས།
+backup_online_absent|ཡོངས་འབྲེལ་གྱི་ཟུར་གསོག་མེད།
+backup_online_check|ཡོངས་འབྲེལ་གྱི་ཟུར་གསོག་བརྟག་ཞིབ་འབད།
+backup_online_remove|ཡོངས་འབྲེལ་གྱི་ཟུར་གསོག་བཏོན་གཏང་།
+backup_status_error|ཡོངས་འབྲེལ་གྱི་ཟུར་གསོག་བརྟག་ཞིབ་འབད་མ་ཚུགས།

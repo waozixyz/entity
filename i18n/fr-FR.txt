@@ -43,3 +43,7 @@ node_default|Nœud par défaut
 node_make_default|Définir par défaut
 node_remove|Supprimer le nœud
 node_invalid|Adresse de nœud invalide
+backup_online_absent|Aucune sauvegarde en ligne
+backup_online_check|Vérifier la sauvegarde en ligne
+backup_online_remove|Supprimer la sauvegarde en ligne
+backup_status_error|Impossible de vérifier la sauvegarde en ligne.

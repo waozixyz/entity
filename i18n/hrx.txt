@@ -43,3 +43,7 @@ node_default|Standardknóde
 node_make_default|Als Standard setze
 node_remove|Knóde wekduun
 node_invalid|Ungiltisch Knóde-Adress
+backup_online_absent|Kään Online-Sicherung
+backup_online_check|Online-Sicherung iwwerpriefe
+backup_online_remove|Online-Sicherung lösche
+backup_status_error|Die Online-Sicherung konnt net iwwerpriefe werre.

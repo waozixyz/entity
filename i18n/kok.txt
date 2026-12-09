@@ -43,3 +43,7 @@ node_default|मुळावो नोड
 node_make_default|मुळावो म्हणून थारायात
 node_remove|नोड काडून उडयात
 node_invalid|नोडाचो नामो चुकीचो आसा
+backup_online_absent|ऑनलायन बॅकअप ना
+backup_online_check|ऑनलायन बॅकअप तपासात
+backup_online_remove|ऑनलायन बॅकअप काडून उडयात
+backup_status_error|ऑनलायन बॅकअप तपासूंक जालें ना.

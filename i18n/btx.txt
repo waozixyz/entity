@@ -43,3 +43,7 @@ node_default|Node utama
 node_make_default|Bahan jadi node utama
 node_remove|Buang node
 node_invalid|Alamat node la sah
+backup_online_absent|Lenga lit cadangan online
+backup_online_check|Periksa cadangan online
+backup_online_remove|Apus cadangan online
+backup_status_error|Cadangan online la banci iperiksa.

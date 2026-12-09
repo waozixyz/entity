@@ -43,3 +43,7 @@ node_default|Oletussolmu
 node_make_default|Aseta oletukseksi
 node_remove|Poista solmu
 node_invalid|Virheellinen solmun osoite
+backup_online_absent|Ei verkkovarmuuskopiota
+backup_online_check|Tarkista verkkovarmuuskopio
+backup_online_remove|Poista verkkovarmuuskopio
+backup_status_error|Verkkovarmuuskopiota ei voitu tarkistaa.

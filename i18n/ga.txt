@@ -43,3 +43,7 @@ node_default|Nód réamhshocraithe
 node_make_default|Socraigh mar réamhshocrú
 node_remove|Bain an nód
 node_invalid|Seoladh neamhbhailí don nód
+backup_online_absent|Níl cóip chúltaca ar líne ann
+backup_online_check|Seiceáil an chóip chúltaca ar líne
+backup_online_remove|Scrios an chóip chúltaca ar líne
+backup_status_error|Níorbh fhéidir an chóip chúltaca ar líne a sheiceáil.

@@ -43,3 +43,7 @@ node_default|گرێی بنەڕەت
 node_make_default|دانان وەک بنەڕەت
 node_remove|لابردنی گرێ
 node_invalid|ناونیشانی گرێ نادروستە
+backup_online_absent|هیچ پاشەکەوتێکی سەرهێڵ نییە
+backup_online_check|پاشەکەوتی سەرهێڵ بپشکنە
+backup_online_remove|پاشەکەوتی سەرهێڵ بسڕەوە
+backup_status_error|پشکنینی پاشەکەوتی سەرهێڵ سەرکەوتوو نەبوو.

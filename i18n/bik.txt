@@ -43,3 +43,7 @@ node_default|Panginot na node
 node_make_default|Gibuhon na panginot
 node_remove|Halion an node
 node_invalid|Sala an direksiyon kan node
+backup_online_absent|Mayong online na backup
+backup_online_check|Siyasaton an online na backup
+backup_online_remove|Halea an online na backup
+backup_status_error|Dai nasiyasat an online na backup.

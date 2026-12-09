@@ -43,3 +43,7 @@ node_default|Nœud ya liboso
 node_make_default|Tya lokola ya liboso
 node_remove|Longola nœud
 node_invalid|Adresi ya nœud ezali malamu te
+backup_online_absent|Kopi ya kobomba ezali te na internet
+backup_online_check|Tala kopi ya kobomba na internet
+backup_online_remove|Longola kopi ya kobomba na internet
+backup_status_error|Tokokaki te kotala kopi ya kobomba na internet.

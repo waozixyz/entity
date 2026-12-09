@@ -43,3 +43,7 @@ node_default|Node mawɗo
 node_make_default|Waɗ ɗum node mawɗo
 node_remove|Momtu node
 node_invalid|Ñiiɓirde node moƴƴaani
+backup_online_absent|Ndeentol e enternet alaa
+backup_online_check|Ƴeewto ndeentol e enternet
+backup_online_remove|Momtu ndeentol e enternet
+backup_status_error|Ƴeewtagol ndeentol e enternet waawaa.

@@ -43,3 +43,7 @@ node_default|گره پیش‌فرض
 node_make_default|تنظیم به‌عنوان پیش‌فرض
 node_remove|حذف گره
 node_invalid|نشانی گره نامعتبر است
+backup_online_absent|نسخهٔ پشتیبان آنلاین وجود ندارد
+backup_online_check|بررسی نسخهٔ پشتیبان آنلاین
+backup_online_remove|حذف نسخهٔ پشتیبان آنلاین
+backup_status_error|بررسی نسخهٔ پشتیبان آنلاین ممکن نبود.

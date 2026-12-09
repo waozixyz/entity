@@ -43,3 +43,7 @@ node_default|Skoulm dre ziouer
 node_make_default|Lakaat dre ziouer
 node_remove|Dilemel ar skoulm
 node_invalid|Chomlec’h skoulm didalvoudek
+backup_online_absent|Eilad saveteet ebet enlinenn
+backup_online_check|Gwiriañ an eilad saveteet enlinenn
+backup_online_remove|Dilemel an eilad saveteet enlinenn
+backup_status_error|Ne c’haller ket gwiriaiñ an eilad saveteet enlinenn.

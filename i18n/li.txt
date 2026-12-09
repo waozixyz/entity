@@ -43,3 +43,7 @@ node_default|Standaardknuuppunt
 node_make_default|Es standaard instèlle
 node_remove|Knuuppunt eweghaole
 node_invalid|Óngeljig knuuppuntadres
+backup_online_absent|Gein online reservekopie
+backup_online_check|Controleer de online reservekopie
+backup_online_remove|Wis de online reservekopie
+backup_status_error|De online reservekopie kós neet waere gecontroleerd.

@@ -43,3 +43,7 @@ node_default|Тӱҥ узел
 node_make_default|Тӱҥлан шындаш
 node_remove|Узелым кораҥдаш
 node_invalid|Узелын адресше чын огыл
+backup_online_absent|Интернетыште аралыме копий уке
+backup_online_check|Интернетыште аралыме копийым тергаш
+backup_online_remove|Интернетыште аралыме копийым кораҥдаш
+backup_status_error|Интернетыште аралыме копийым тергаш огеш лий.

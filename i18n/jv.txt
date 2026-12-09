@@ -43,3 +43,7 @@ node_default|Simpul baku
 node_make_default|Dadèkaké baku
 node_remove|Busak simpul
 node_invalid|Alamat simpul ora sah
+backup_online_absent|Ora ana serep online
+backup_online_check|Priksa serep online
+backup_online_remove|Busak serep online
+backup_status_error|Serep online ora bisa dipriksa.

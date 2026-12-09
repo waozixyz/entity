@@ -43,3 +43,7 @@ node_default|Standardknuet
 node_make_default|Als Standard festleeën
 node_remove|Knuet ewechhuelen
 node_invalid|Ongülteg Adress vum Knuet
+backup_online_absent|Keng Online-Sécherung
+backup_online_check|Online-Sécherung kontrolléieren
+backup_online_remove|Online-Sécherung läschen
+backup_status_error|D’Online-Sécherung konnt net kontrolléiert ginn.

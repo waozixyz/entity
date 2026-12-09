@@ -43,3 +43,7 @@ node_default|Sjálfgefinn hnútur
 node_make_default|Gera sjálfgefinn
 node_remove|Fjarlægja hnút
 node_invalid|Ógilt vistfang hnúts
+backup_online_absent|Ekkert öryggisafrit á netinu
+backup_online_check|Athuga öryggisafrit á netinu
+backup_online_remove|Eyða öryggisafriti á netinu
+backup_status_error|Ekki tókst að athuga öryggisafritið á netinu.

@@ -43,3 +43,7 @@ node_default|Ög-belgilengen düğüm
 node_make_default|Ög-belgilengen et
 node_remove|Düğümni sil
 node_invalid|Düğüm adresi keçersiz
+backup_online_absent|Onlayn yedek nusqa yoq
+backup_online_check|Onlayn yedek nusqanı teşker
+backup_online_remove|Onlayn yedek nusqanı sil
+backup_status_error|Onlayn yedek nusqanı teşkerip olmadı.

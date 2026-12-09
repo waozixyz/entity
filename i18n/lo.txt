@@ -43,3 +43,7 @@ node_default|ໂໜດເລີ່ມຕົ້ນ
 node_make_default|ຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນ
 node_remove|ເອົາໂໜດອອກ
 node_invalid|ທີ່ຢູ່ຂອງໂໜດບໍ່ຖືກຕ້ອງ
+backup_online_absent|ບໍ່ມີສຳເນົາສຳຮອງອອນລາຍ
+backup_online_check|ກວດສອບສຳເນົາສຳຮອງອອນລາຍ
+backup_online_remove|ລຶບສຳເນົາສຳຮອງອອນລາຍ
+backup_status_error|ບໍ່ສາມາດກວດສອບສຳເນົາສໍາຮອງອອນລາຍໄດ້.

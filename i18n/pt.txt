@@ -43,3 +43,7 @@ node_default|Nó padrão
 node_make_default|Definir como padrão
 node_remove|Remover nó
 node_invalid|Endereço do nó inválido
+backup_online_absent|Não há cópia de segurança online
+backup_online_check|Verificar cópia de segurança online
+backup_online_remove|Excluir cópia de segurança online
+backup_status_error|Não foi possível verificar a cópia de segurança online.

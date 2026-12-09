@@ -1,4 +1,6 @@
 import { viewport } from "ziran/ui";
+import { OnlineBackupManagementView } from "./backup-management-view";
+import { remoteBackupConfirm } from "./backup-management";
 import { t } from "../locale";
 import { Dialog, DialogBody, DialogActions } from "../../../../modules/ui/dialog";
 import type { Picker } from "../../../../modules/files/text";
@@ -85,7 +87,11 @@ export function RecoveryDialog(props: { locale: () => number }) {
         <p role="alert" when={recoveryError.value !== ""}>
           {message()}
         </p>
-        <div when={recoveryPhase.value === "form"} className="entity-recovery-form">
+        <OnlineBackupManagementView locale={props.locale} />
+        <div
+          when={recoveryPhase.value === "form" && !remoteBackupConfirm.value}
+          className="entity-recovery-form"
+        >
           <div when={accountAction.value === "restore"}>
             <button
               id="entity-backup-open"
@@ -221,7 +227,7 @@ export function RecoveryDialog(props: { locale: () => number }) {
         <button
           id="entity-recovery-prepare"
           className="mui-filled"
-          when={recoveryPhase.value === "form"}
+          when={recoveryPhase.value === "form" && !remoteBackupConfirm.value}
           disabled={
             backupPassword.value === "" ||
             (accountAction.value === "restore" &&

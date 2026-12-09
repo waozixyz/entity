@@ -43,3 +43,7 @@ node_default|Nœud pa defo
 node_make_default|Mete kòm pa defo
 node_remove|Retire nœud la
 node_invalid|Adrès nœud la pa valab
+backup_online_absent|Pa gen kopi sovgad sou entènèt
+backup_online_check|Tcheke kopi sovgad sou entènèt la
+backup_online_remove|Efase kopi sovgad sou entènèt la
+backup_status_error|Nou pa t kapab tcheke kopi sovgad sou entènèt la.

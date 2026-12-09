@@ -43,3 +43,7 @@ node_default|Nodo ypykue
 node_make_default|Emohenda nodo ypykue ramo
 node_remove|Eipe’a nodo
 node_invalid|Nodo rendaite ndovaléi
+backup_online_absent|Ndaipóri ñongatuha internet-pe
+backup_online_check|Ehecha ñongatuha internet-pe
+backup_online_remove|Embogue ñongatuha internet-pe
+backup_status_error|Ndaikatúi ojehecha ñongatuha internet-pe.

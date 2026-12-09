@@ -43,3 +43,7 @@ node_default|Node predeterminat
 node_make_default|Defineix com a predeterminat
 node_remove|Suprimeix el node
 node_invalid|Adreça del node no vàlida
+backup_online_absent|No hi ha cap còpia de seguretat en línia
+backup_online_check|Comprova la còpia de seguretat en línia
+backup_online_remove|Suprimeix la còpia de seguretat en línia
+backup_status_error|No s’ha pogut comprovar la còpia de seguretat en línia.

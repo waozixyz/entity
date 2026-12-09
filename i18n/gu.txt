@@ -43,3 +43,7 @@ node_default|ડિફૉલ્ટ નોડ
 node_make_default|ડિફૉલ્ટ તરીકે સેટ કરો
 node_remove|નોડ દૂર કરો
 node_invalid|નોડનું સરનામું અમાન્ય છે
+backup_online_absent|ઑનલાઇન બૅકઅપ નથી
+backup_online_check|ઑનલાઇન બૅકઅપ તપાસો
+backup_online_remove|ઑનલાઇન બૅકઅપ કાઢી નાખો
+backup_status_error|ઑનલાઇન બૅકઅપ તપાસી શકાયું નહીં.

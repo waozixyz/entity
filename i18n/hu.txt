@@ -43,3 +43,7 @@ node_default|Alapértelmezett csomópont
 node_make_default|Beállítás alapértelmezettként
 node_remove|Csomópont eltávolítása
 node_invalid|Érvénytelen csomópontcím
+backup_online_absent|Nincs online biztonsági mentés
+backup_online_check|Online biztonsági mentés ellenőrzése
+backup_online_remove|Online biztonsági mentés törlése
+backup_status_error|Az online biztonsági mentés ellenőrzése sikertelen.

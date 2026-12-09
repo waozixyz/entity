@@ -43,3 +43,7 @@ node_default|Neudo predefinio
 node_make_default|Metti comme predefinio
 node_remove|Scancella o neudo
 node_invalid|Indirisso do neudo no valido
+backup_online_absent|Nisciunn-a còpia de seguessa in linia
+backup_online_check|Contròlla a còpia de seguessa in linia
+backup_online_remove|Scancella a còpia de seguessa in linia
+backup_status_error|No s’é posciuo controllâ a còpia de seguessa in linia.

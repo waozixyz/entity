@@ -43,3 +43,7 @@ node_default|Node enkuru
 node_make_default|Gihindure enkuru
 node_remove|Ihaho node
 node_invalid|Adureesi ya node tehikire
+backup_online_absent|Tihariho kopi eyabiikirwe aha Intaneeti
+backup_online_check|Kebera kopi eyabiikirwe aha Intaneeti
+backup_online_remove|Iha kopi eyabiikirwe aha Intaneeti
+backup_status_error|Kikaremwa kukyebera kopi eyabiikirwe aha Intaneeti.

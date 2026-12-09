@@ -43,3 +43,7 @@ node_default|Nod predefinii
 node_make_default|Mett come predefinii
 node_remove|Tira via el nod
 node_invalid|Indirizz del nod minga valid
+backup_online_absent|Nissuna copia de segureza in linea
+backup_online_check|Controlla la copia de segureza in linea
+backup_online_remove|Scancela la copia de segureza in linea
+backup_status_error|Se gh’è minga poduu controllà la copia de segureza in linea.

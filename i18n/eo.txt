@@ -43,3 +43,7 @@ node_default|Defaŭlta nodo
 node_make_default|Agordi kiel defaŭltan
 node_remove|Forigi nodon
 node_invalid|Nevalida noda adreso
+backup_online_absent|Neniu reta sekurkopio
+backup_online_check|Kontroli retan sekurkopion
+backup_online_remove|Forigi retan sekurkopion
+backup_status_error|Ne eblis kontroli la retan sekurkopion.

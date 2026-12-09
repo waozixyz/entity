@@ -9,6 +9,7 @@ import type { AccountKeys, KeyProvider } from "../../../../modules/mesh/keys";
 import type { Picker, Result } from "../../../../modules/files/text";
 import { parseBackup } from "../../../../modules/mesh/backup";
 import { profile } from "../profile/state";
+import { pauseBackupStatus } from "./backup-management";
 import { prepareAccountBackup, prepareAccountRestore } from "./backup";
 import type { AccountBackup, AccountRestore } from "./backup";
 import {
@@ -221,6 +222,7 @@ export function prepareRecovery() {
   }
   recoveryError.value = "";
   if (accountAction.value === "backup") {
+    pauseBackupStatus();
     exporting = prepareAccountBackup(
       selected.store,
       selected.owner,

@@ -43,3 +43,7 @@ node_default|Լռելյայն հանգույց
 node_make_default|Դարձնել լռելյայն
 node_remove|Հեռացնել հանգույցը
 node_invalid|Հանգույցի հասցեն անվավեր է
+backup_online_absent|Առցանց պահուստային պատճեն չկա
+backup_online_check|Ստուգել առցանց պահուստային պատճենը
+backup_online_remove|Ջնջել առցանց պահուստային պատճենը
+backup_status_error|Չհաջողվեց ստուգել առցանց պահուստային պատճենը։

@@ -43,3 +43,7 @@ node_default|Nodo lehenetsia
 node_make_default|Ezarri lehenetsi gisa
 node_remove|Kendu nodoa
 node_invalid|Nodoaren helbidea baliogabea da
+backup_online_absent|Ez dago lineako babeskopiarik
+backup_online_check|Egiaztatu lineako babeskopia
+backup_online_remove|Ezabatu lineako babeskopia
+backup_status_error|Ezin izan da lineako babeskopia egiaztatu.

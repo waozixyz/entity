@@ -43,3 +43,7 @@ node_default|Nayrïr nodu
 node_make_default|Nayrïr nodur tukuyaña
 node_remove|Nodu apsuña
 node_invalid|Nodun utjawipax janiw chiqäkiti
+backup_online_absent|Internetan imata qillqatax janiw utjkiti
+backup_online_check|Internetan imata qillqat uñakipaña
+backup_online_remove|Internetan imata qillqat chhaqtayaña
+backup_status_error|Internetan imata qillqatax janiw uñakipasiñ puedkiti.

@@ -43,3 +43,7 @@ node_default|Standart qovşaq
 node_make_default|Standart olaraq təyin et
 node_remove|Qovşağı sil
 node_invalid|Qovşaq ünvanı yanlışdır
+backup_online_absent|Onlayn ehtiyat nüsxə yoxdur
+backup_online_check|Onlayn ehtiyat nüsxəni yoxla
+backup_online_remove|Onlayn ehtiyat nüsxəni sil
+backup_status_error|Onlayn ehtiyat nüsxəni yoxlamaq mümkün olmadı.

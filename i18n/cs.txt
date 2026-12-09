@@ -43,3 +43,7 @@ node_default|Výchozí uzel
 node_make_default|Nastavit jako výchozí
 node_remove|Odebrat uzel
 node_invalid|Neplatná adresa uzlu
+backup_online_absent|Žádná online záloha
+backup_online_check|Zkontrolovat online zálohu
+backup_online_remove|Odstranit online zálohu
+backup_status_error|Online zálohu se nepodařilo zkontrolovat.

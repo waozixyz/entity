@@ -43,3 +43,7 @@ node_default|Node vevi
 node_make_default|Wɔe node vevi
 node_remove|Ɖe node ɖa
 node_invalid|Node ƒe adrɛs la mesɔ o
+backup_online_absent|Kɔpi aɖeke meli le Internet dzi o
+backup_online_check|Dzro kɔpi si le Internet dzi me
+backup_online_remove|Ɖe kɔpi si le Internet dzi ɖa
+backup_status_error|Míete ŋu dzro kɔpi si le Internet dzi me o.

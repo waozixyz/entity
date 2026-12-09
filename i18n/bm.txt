@@ -43,3 +43,7 @@ node_default|Nɔdɔ fɔlɔ
 node_make_default|A kɛ nɔdɔ fɔlɔ ye
 node_remove|Nɔdɔ bɔ yen
 node_invalid|Nɔdɔ ka adɛrɛsi tɛ ɲɛ
+backup_online_absent|Mara kopi tɛ ɛntɛrinɛti kan
+backup_online_check|Mara kopi lajɛ ɛntɛrinɛti kan
+backup_online_remove|Mara kopi bɔ ɛntɛrinɛti kan
+backup_status_error|Mara kopi lajɛli ma se ɛntɛrinɛti kan.

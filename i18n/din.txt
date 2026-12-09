@@ -43,3 +43,7 @@ node_default|Node dït
 node_make_default|Kɔc bï node dït
 node_remove|Yai node
 node_invalid|Tɛ̈n ë node acï rɛ̈ɛ̈r
+backup_online_absent|Kɔpi tɔ̈ në intanet acï tɔ̈
+backup_online_check|Them kɔpi tɔ̈ në intanet
+backup_online_remove|Cuat kɔpi tɔ̈ në intanet
+backup_status_error|Kɔpi tɔ̈ në intanet acï lëu bï them.

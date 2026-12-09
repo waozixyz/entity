@@ -43,3 +43,7 @@ node_default|Възел по подразбиране
 node_make_default|Задаване по подразбиране
 node_remove|Премахване на възела
 node_invalid|Невалиден адрес на възела
+backup_online_absent|Няма онлайн резервно копие
+backup_online_check|Провери онлайн резервното копие
+backup_online_remove|Изтрий онлайн резервното копие
+backup_status_error|Онлайн резервното копие не можа да бъде проверено.

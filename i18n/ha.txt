@@ -43,3 +43,7 @@ node_default|Node na asali
 node_make_default|Saita a matsayin na asali
 node_remove|Cire node
 node_invalid|Adireshin node bai inganta ba
+backup_online_absent|Babu kwafin ajiya a intanet
+backup_online_check|Duba kwafin ajiya a intanet
+backup_online_remove|Goge kwafin ajiya a intanet
+backup_status_error|An kasa duba kwafin ajiya a intanet.

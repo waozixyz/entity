@@ -43,3 +43,7 @@ node_default|ডিফল্ট নোড
 node_make_default|ডিফল্ট হিসেবে সেট করুন
 node_remove|নোড সরান
 node_invalid|নোডের ঠিকানা অবৈধ
+backup_online_absent|অনলাইনে কোনো ব্যাকআপ নেই
+backup_online_check|অনলাইন ব্যাকআপ পরীক্ষা করুন
+backup_online_remove|অনলাইন ব্যাকআপ মুছে ফেলুন
+backup_status_error|অনলাইন ব্যাকআপ পরীক্ষা করা যায়নি।

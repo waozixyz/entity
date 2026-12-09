@@ -43,3 +43,7 @@ node_default|ថ្នាំងលំនាំដើម
 node_make_default|កំណត់ជាលំនាំដើម
 node_remove|ដកថ្នាំងចេញ
 node_invalid|អាសយដ្ឋានថ្នាំងមិនត្រឹមត្រូវ
+backup_online_absent|មិនមានច្បាប់ចម្លងបម្រុងតាមអ៊ីនធឺណិតទេ
+backup_online_check|ពិនិត្យច្បាប់ចម្លងបម្រុងតាមអ៊ីនធឺណិត
+backup_online_remove|លុបច្បាប់ចម្លងបម្រុងតាមអ៊ីនធឺណិត
+backup_status_error|មិនអាចពិនិត្យច្បាប់ចម្លងបម្រុងតាមអ៊ីនធឺណិតបានទេ។
