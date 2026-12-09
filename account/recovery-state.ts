@@ -1,14 +1,11 @@
-import { signal } from "ziran/ui";
-import { normalizeTwoFactorCode } from "../../../../modules/mesh/auth";
-import { startOpenBackup } from "../../../../modules/mesh/backup-operation";
-import type {
-  BackupOperation,
-  Derivation
-} from "../../../../modules/mesh/backup-operation";
-import type { OnlineSaveOperation } from "../../../../modules/mesh/backup-online";
-import type { AccountKeys, KeyProvider } from "../../../../modules/mesh/keys";
-import type { Picker, Result } from "../../../../modules/files/text";
-import { parseBackup } from "../../../../modules/mesh/backup";
+import { signal } from "ziran";
+import { normalizeTwoFactorCode } from "ziran/mesh-module/auth";
+import { startOpenBackup } from "ziran/mesh-module/backup-operation";
+import type { BackupOperation, Derivation } from "ziran/mesh-module/backup-operation";
+import type { OnlineSaveOperation } from "ziran/mesh-module/backup-online";
+import type { AccountKeys, KeyProvider } from "ziran/mesh-module/keys";
+import type { Picker, Result } from "ziran/files/text";
+import { parseBackup } from "ziran/mesh-module/backup";
 import { profile } from "../profile/state";
 import { backupCodeRequired, pauseBackupStatus } from "./backup-management";
 import { prepareAccountBackup, prepareAccountRestore } from "./backup";

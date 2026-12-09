@@ -1,7 +1,7 @@
-import { signal, viewport } from "ziran/ui";
-import { Dialog, DialogActions, DialogBody } from "../../../../modules/ui/dialog";
-import { nodeOrigin } from "../../../../modules/mesh/origin";
-import { byteLength } from "../../../../modules/text/utf8";
+import { signal, viewport } from "ziran";
+import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
+import { nodeOrigin } from "ziran/mesh-module/origin";
+import { byteLength } from "ziran/text/utf8";
 import { t } from "../locale";
 import { nodesControl, nodeLimit } from "../profile/model";
 import {

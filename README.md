@@ -3,10 +3,12 @@
 Entity is a separate application, ported from
 [`11a54acb`](https://git.waozi.xyz/waozi/entity/commit/11a54acb9fd80cb3de0db680bc85d0199e8edafd).
 Tao pins this independent Entity repository as a Git submodule. Entity owns
-its profile screen and account state. Habits embeds the controlled TSX screen
-through the Entity navigation interface.
+its profile screen and account state. Habits uses the controlled TSX screen
+and its account controller through `waozi-apps/entity/profile`.
 
-Run from the Ziran checkout:
+Run `ziran install` in the Entity directory after cloning. Use `ziran update`
+there to refresh `ziran.lock` and the project's `modules/` directory. Run the
+following commands from the Ziran checkout.
 
 ```sh
 npm run check:entity
@@ -21,7 +23,7 @@ tools/open-app entity
 installation exposes `entity.profile` version 1 while the app is running.
 Apps can query the selected portrait and open the profile through
 `profile/client.ts`. Other apps show the profile in their own window with
-`hosted.tsx`: `profileView` takes the host app's id, its language code and its
+`waozi-apps/entity/hosted`: `profileView` takes the host app's id, its language code and its
 colors and returns the profile element, which a TSX app places and a love game
 shows with `love/ui`. The desktop screen and Habits use the same profile
 documents, account state and picture catalog. Entity and Habits share the same
@@ -46,7 +48,7 @@ and are not overwritten. The default native document is
 `entity.<public-id>.json` in the same directory. Each store captures its owner
 and rejects mismatched profile documents. This does not migrate an original
 Entity store or provide cross-process compare-and-swap.
-Node-origin validation lives in Ziran's optional `modules/mesh/origin.ts` so
+Node-origin validation lives in the `ziran/mesh-module/origin` package entry so
 profile editing and account transport use the same origin contract.
 
 `account/store.ts` accepts removable private documents and an explicit key

@@ -1,8 +1,8 @@
-import { signal } from "ziran/ui";
-import { normalizeTwoFactorCode } from "../../../../modules/mesh/auth";
-import type { BackupRequestOperation } from "../../../../modules/mesh/backup-online";
-import type { AccountKeys } from "../../../../modules/mesh/keys";
-import { now } from "../../../../modules/time/time";
+import { signal } from "ziran";
+import { normalizeTwoFactorCode } from "ziran/mesh-module/auth";
+import type { BackupRequestOperation } from "ziran/mesh-module/backup-online";
+import type { AccountKeys } from "ziran/mesh-module/keys";
+import { now } from "ziran/time/time";
 import { accountSession, onAccountCancel, refreshAccount } from "./state";
 
 export interface OnlineBackupManagement {

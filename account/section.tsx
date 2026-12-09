@@ -1,6 +1,6 @@
 import { t } from "../locale";
-import { viewport } from "ziran/ui";
-import { Dialog } from "../../../../modules/ui/dialog";
+import { viewport } from "ziran";
+import { Dialog } from "ziran/ui/dialog";
 import {
   accountsAvailable,
   accountOwner,

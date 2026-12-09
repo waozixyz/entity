@@ -11,3 +11,19 @@ ui = true
 
 [capabilities]
 entity.profile = 1
+
+[dependencies]
+"ziran/app" = "latest"
+"ziran/argon2id" = "latest"
+"ziran/bytes" = "latest"
+"ziran/files" = "latest"
+"ziran/http" = "latest"
+"ziran/i18n" = "latest"
+"ziran/json" = "latest"
+"ziran/mesh-module" = "latest"
+"ziran/mldsa44" = "latest"
+"ziran/mui" = "latest"
+"ziran/storage" = "latest"
+"ziran/text" = "latest"
+"ziran/time" = "latest"
+"ziran/ui" = "latest"

@@ -1,5 +1,5 @@
 import { parseJson } from "ziran";
-import { isObject } from "../../../../modules/json/json";
+import { isObject } from "ziran/json/json";
 import { pictureSets } from "./sets";
 
 // Original Entity picture-set unlock persistence and sync, ported from

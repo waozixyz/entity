@@ -1,6 +1,6 @@
-import { signal } from "ziran/ui";
-import type { DocumentWrite } from "../../../../modules/storage/documents";
-import { byteLength } from "../../../../modules/text/utf8";
+import { signal } from "ziran";
+import type { DocumentWrite } from "ziran/storage/documents";
+import { byteLength } from "ziran/text/utf8";
 import { defaultProfile } from "./model";
 import type { Profile } from "./model";
 import type { ProfileStore, ProfileWrite } from "./store";

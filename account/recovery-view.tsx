@@ -1,10 +1,10 @@
-import { viewport } from "ziran/ui";
-import { normalizeTwoFactorCode } from "../../../../modules/mesh/auth";
+import { viewport } from "ziran";
+import { normalizeTwoFactorCode } from "ziran/mesh-module/auth";
 import { OnlineBackupManagementView } from "./backup-management-view";
 import { remoteBackupConfirm } from "./backup-management";
 import { t } from "../locale";
-import { Dialog, DialogBody, DialogActions } from "../../../../modules/ui/dialog";
-import type { Picker } from "../../../../modules/files/text";
+import { Dialog, DialogBody, DialogActions } from "ziran/ui/dialog";
+import type { Picker } from "ziran/files/text";
 import { accountAction, accountWriting, keepLocalProfile } from "./state";
 import {
   recoveryPhase,

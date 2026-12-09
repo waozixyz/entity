@@ -1,4 +1,4 @@
-import { encodeUtf8 } from "../../../../modules/text/utf8";
+import { encodeUtf8 } from "ziran/text/utf8";
 import { setImages, abstractCount } from "./sets";
 
 export interface PictureChoice {

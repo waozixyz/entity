@@ -1,6 +1,6 @@
 import { native, type Element } from "ziran";
-import { viewport } from "ziran/ui";
-import { languageCodes, languageDirections } from "../../../../modules/i18n/languages";
+import { viewport } from "ziran";
+import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { cancelAccount } from "../account/state";
 import { AccountSection } from "../account/section";
 import { t } from "../locale";
@@ -18,7 +18,17 @@ import {
   profileWriting,
   saveIdentity
 } from "../profile/state";
-import "../../../../modules/mui";
+import "ziran/mui/palette.css";
+import "ziran/mui/foundation.css";
+import "ziran/mui/typography.css";
+import "ziran/mui/controls.css";
+import "ziran/mui/selection.css";
+import "ziran/mui/surfaces.css";
+import "ziran/mui/navigation.css";
+import "ziran/mui/layout.css";
+import "ziran/mui/progress.css";
+import "ziran/mui/accordion.css";
+import "ziran/mui/platform.css";
 import "../profile/profile.css";
 
 const buildProfile = native("entity.profile") as (controls: unknown) => Element;

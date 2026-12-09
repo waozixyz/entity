@@ -2,11 +2,11 @@ import type {
   DocumentStorage,
   DocumentVersion,
   DocumentWrite
-} from "../../../../modules/storage/documents";
+} from "ziran/storage/documents";
 import { defaultProfile, readProfile, writeProfile } from "./model";
 import type { Profile } from "./model";
 import type { PictureChoice } from "../pictures/choice";
-import { isHex } from "../../../../modules/bytes/hex";
+import { isHex } from "ziran/bytes/hex";
 import { stampAppearance } from "../appearance";
 
 export type ProfileRead =

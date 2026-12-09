@@ -1,4 +1,4 @@
-import { signal } from "ziran/ui";
+import { signal } from "ziran";
 import {
   clearProfile,
   pollProfile,

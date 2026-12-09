@@ -1,5 +1,5 @@
-import { signal } from "ziran/ui";
-import { gridRows } from "../../../../modules/ui/grid";
+import { signal } from "ziran";
+import { gridRows } from "ziran/ui/grid";
 import { pictureSets, abstractCount } from "./sets";
 import { withPublicIcon, withSetPicture } from "./choice";
 import type { PictureChoice } from "./choice";

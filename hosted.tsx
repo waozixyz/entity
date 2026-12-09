@@ -1,6 +1,6 @@
 import type { Element } from "ziran";
-import { createTheme } from "../../../modules/mui/theme";
-import { languageCodes, languageDirections } from "../../../modules/i18n/languages";
+import { createTheme } from "ziran/mui/theme";
+import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
 import { NativeProfileScreen } from "./screens/native-profile";
 

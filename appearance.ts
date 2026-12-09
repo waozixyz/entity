@@ -1,6 +1,6 @@
 import { parseJson } from "ziran";
-import { byteLength } from "../../../modules/text/utf8";
-import { objectMembers, memberText } from "../../../modules/json/members";
+import { byteLength } from "ziran/text/utf8";
+import { objectMembers, memberText } from "ziran/json/members";
 import { defaultPicture, validPicture } from "./pictures/choice";
 import type { PictureChoice } from "./pictures/choice";
 import { setImages, abstractCount } from "./pictures/sets";

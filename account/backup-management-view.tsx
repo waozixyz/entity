@@ -1,5 +1,5 @@
 import { t } from "../locale";
-import { normalizeTwoFactorCode } from "../../../../modules/mesh/auth";
+import { normalizeTwoFactorCode } from "ziran/mesh-module/auth";
 import { accountAction } from "./state";
 import { onlineAvailable, recoveryNode, recoveryPhase } from "./recovery-state";
 import {

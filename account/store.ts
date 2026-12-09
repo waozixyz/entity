@@ -2,10 +2,10 @@ import type {
   DocumentVersion,
   DocumentWrite,
   RemovableDocuments
-} from "../../../../modules/storage/documents";
-import { createKeys, validate } from "../../../../modules/mesh/keys";
-import type { AccountKeys, KeyProvider } from "../../../../modules/mesh/keys";
-import { readRecovery, writeRecovery } from "../../../../modules/mesh/recovery";
+} from "ziran/storage/documents";
+import { createKeys, validate } from "ziran/mesh-module/keys";
+import type { AccountKeys, KeyProvider } from "ziran/mesh-module/keys";
+import { readRecovery, writeRecovery } from "ziran/mesh-module/recovery";
 import { profileStore } from "../profile/store";
 import type { ProfileStore } from "../profile/store";
 

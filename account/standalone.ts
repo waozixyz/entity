@@ -1,15 +1,15 @@
 import { randomId } from "ziran";
-import { start, poll, cancel } from "../../../../modules/argon2id/derive";
+import { start, poll, cancel } from "ziran/argon2id/derive";
 import {
   openText,
   saveText,
   poll as pollFile,
   cancel as cancelFile
-} from "../../../../modules/files/text";
+} from "ziran/files/text";
 import { connectRecovery } from "./recovery-state";
 import { connectBackupManagement } from "./backup-management";
-import { documents } from "../../../../modules/storage/documents";
-import { generate, publicKey, sign, verify } from "../../../../modules/mldsa44/keys";
+import { documents } from "ziran/storage/documents";
+import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import { accountStore } from "./store";
 import { connectAccounts, pollAccounts } from "./state";
 import {
@@ -17,15 +17,15 @@ import {
   startOnlineBackupSave,
   startOnlineBackupStatus,
   startOnlineBackupRemoval
-} from "../../../../modules/mesh/backup-online";
-import type { BoundSession } from "../../../../modules/mesh/login";
-import { clientIdentity } from "../../../../modules/mesh/client-id";
+} from "ziran/mesh-module/backup-online";
+import type { BoundSession } from "ziran/mesh-module/login";
+import { clientIdentity } from "ziran/mesh-module/client-id";
 import {
   start as startHttp,
   poll as pollHttp,
   cancel as cancelHttp
-} from "../../../../modules/http/text";
-import { now } from "../../../../modules/time/time";
+} from "ziran/http/text";
+import { now } from "ziran/time/time";
 
 // Drive the returned function on each host frame, including while storage opens.
 export function startStandaloneAccounts(): () => boolean {

@@ -1,5 +1,5 @@
 import { parseJson } from "ziran";
-import { requestInstalledContract } from "../../../../modules/app/installed";
+import { requestInstalledContract } from "ziran/app/installed";
 import { validPicture, type PictureChoice } from "../pictures/choice";
 import { pictureImage } from "../pictures/image";
 

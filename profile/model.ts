@@ -1,7 +1,7 @@
 import { parseJson } from "ziran";
-import { objectMembers, memberText } from "../../../../modules/json/members";
-import { byteLength } from "../../../../modules/text/utf8";
-import { nodeOrigin } from "../../../../modules/mesh/origin";
+import { objectMembers, memberText } from "ziran/json/members";
+import { byteLength } from "ziran/text/utf8";
+import { nodeOrigin } from "ziran/mesh-module/origin";
 import { appearanceDiffers, defaultAppearance } from "../appearance";
 import { abstractCount, setImages } from "../pictures/sets";
 import type { Appearance } from "../appearance";

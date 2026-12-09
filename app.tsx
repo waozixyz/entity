@@ -1,12 +1,8 @@
-import { signal } from "ziran/ui";
+import { signal } from "ziran";
 import { readData, writeData } from "ziran";
-import { systemTheme } from "../../../modules/mui/system";
+import { systemTheme } from "ziran/mui/system";
 import { t } from "./locale";
-import {
-  languageCodes,
-  languageNames,
-  languageDirections
-} from "../../../modules/i18n/languages";
+import { languageCodes, languageNames, languageDirections } from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
 import { NativeProfileScreen } from "./screens/native-profile";
 import { profilePicture } from "./profile/state";

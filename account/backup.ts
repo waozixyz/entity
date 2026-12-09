@@ -1,9 +1,6 @@
-import { startSealBackup } from "../../../../modules/mesh/backup-operation";
-import type {
-  BackupOperation,
-  Derivation
-} from "../../../../modules/mesh/backup-operation";
-import type { Recovery } from "../../../../modules/mesh/recovery";
+import { startSealBackup } from "ziran/mesh-module/backup-operation";
+import type { BackupOperation, Derivation } from "ziran/mesh-module/backup-operation";
+import type { Recovery } from "ziran/mesh-module/recovery";
 import { rejectedAccount } from "./store";
 import type { AccountChange, AccountOperation, AccountStore } from "./store";
 
