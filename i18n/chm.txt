@@ -36,3 +36,10 @@ backup_ready|Арален кодаш ямде
 backup_saved|Резерв копий арален
 backup_working|Паша…
 backup_error|Операцийым ыштен пытарен кертын огыл. Файл ден шолыпмутым тергыза, вара угыч тӧчен ончо.
+nodes|Узел-влак
+node_add|Узелым ешараш
+node_address|Узелын адресше
+node_default|Тӱҥ узел
+node_make_default|Тӱҥлан шындаш
+node_remove|Узелым кораҥдаш
+node_invalid|Узелын адресше чын огыл

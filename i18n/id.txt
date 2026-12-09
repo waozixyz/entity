@@ -36,3 +36,10 @@ backup_ready|Siap menyimpan
 backup_saved|Cadangan disimpan
 backup_working|Bekerja…
 backup_error|Tidak dapat menyelesaikan operasi. Periksa file dan kata sandinya, lalu coba lagi.
+nodes|Simpul
+node_add|Tambahkan simpul
+node_address|Alamat simpul
+node_default|Simpul bawaan
+node_make_default|Jadikan bawaan
+node_remove|Hapus simpul
+node_invalid|Alamat simpul tidak valid

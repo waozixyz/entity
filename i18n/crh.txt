@@ -36,3 +36,10 @@ backup_ready|Къуртармагъа азыр .
 backup_saved|Запас копиясы сакъланды .
 backup_working|Ишлемек...
 backup_error|Операцияны битире бильмеди. Файлны ве парольни тешкеринъиз, сонъра кене тырышынъыз.
+nodes|Düğümler
+node_add|Düğüm qoş
+node_address|Düğüm adresi
+node_default|Ög-belgilengen düğüm
+node_make_default|Ög-belgilengen et
+node_remove|Düğümni sil
+node_invalid|Düğüm adresi keçersiz

@@ -36,3 +36,10 @@ backup_ready|बचाने लेई तैयार
 backup_saved|बैकअप सेव कीता गेआ
 backup_working|काम करदे...
 backup_error|ऑपरेशन पूरा नेईं करी सकेआ। फाइल ते पासवर्ड दी जांच करो, फिर दुबारा कोशश करो.
+nodes|नोड
+node_add|नोड जोड़ो
+node_address|नोड दा पता
+node_default|डिफ़ॉल्ट नोड
+node_make_default|डिफ़ॉल्ट बनाओ
+node_remove|नोड हटाओ
+node_invalid|नोड दा पता गलत ऐ

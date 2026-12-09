@@ -36,3 +36,10 @@ backup_ready|Pronto para salvar
 backup_saved|Backup salvo
 backup_working|Processando…
 backup_error|Não foi possível concluir a operação. Verifique o arquivo e a senha e tente novamente.
+nodes|Nós
+node_add|Adicionar nó
+node_address|Endereço do nó
+node_default|Nó padrão
+node_make_default|Definir como padrão
+node_remove|Remover nó
+node_invalid|Endereço do nó inválido

@@ -36,3 +36,10 @@ backup_ready|Rade paluahon .
 backup_saved|Cadangan disimpan .
 backup_working|Mangula...
 backup_error|Inda bisa manyudahi operasi i. Parrohahon ma file dohot sandi, dung i coba ma muse.
+nodes|Node
+node_add|Tambai node
+node_address|Alamat node
+node_default|Node na utama
+node_make_default|Bahen gabe node utama
+node_remove|Hapus node
+node_invalid|Alamat node ndang sah

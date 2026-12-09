@@ -36,3 +36,10 @@ backup_ready|Handa nang magtipid
 backup_saved|Na-save an backup
 backup_working|Nagtatrabaho...
 backup_error|Dai natapos an operasyon. Hilingon an sagunson asin sekretong panlaog, dangan probaran giraray.
+nodes|Mga node
+node_add|Magdugang nin node
+node_address|Direksiyon kan node
+node_default|Panginot na node
+node_make_default|Gibuhon na panginot
+node_remove|Halion an node
+node_invalid|Sala an direksiyon kan node

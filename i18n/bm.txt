@@ -36,3 +36,10 @@ backup_ready|Labɛn ka kisi
 backup_saved|Backup maralen don
 backup_working|Baarakɛlaw...
 backup_error|A ma se ka opereli dafa. Aw ye dosiye ni tɔgɔlasɛbɛn lajɛ, o kɔ aw bɛ segin k’a lajɛ.
+nodes|Nɔdɔw
+node_add|Nɔdɔ dɔ fara a kan
+node_address|Nɔdɔ ka adɛrɛsi
+node_default|Nɔdɔ fɔlɔ
+node_make_default|A kɛ nɔdɔ fɔlɔ ye
+node_remove|Nɔdɔ bɔ yen
+node_invalid|Nɔdɔ ka adɛrɛsi tɛ ɲɛ

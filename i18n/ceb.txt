@@ -36,3 +36,10 @@ backup_ready|Andam sa pagluwas
 backup_saved|Gitipigan ang backup
 backup_working|Nagtrabaho…
 backup_error|Dili makompleto ang operasyon. Susiha ang file ug password, unya sulayi pag-usab.
+nodes|Mga node
+node_add|Pagdugang og node
+node_address|Adres sa node
+node_default|Default nga node
+node_make_default|Himoong default
+node_remove|Tangtanga ang node
+node_invalid|Dili balido ang adres sa node

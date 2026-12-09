@@ -36,3 +36,10 @@ backup_ready|Хадагалхада бэлэн
 backup_saved|Нөөсэ хадагалагдаа
 backup_working|Ажаллажа байна...
 backup_error|Үйлэдбэри дүүргэжэ шадаагүй. Файл ба нууц үгэ шалгаад, дахин туршагты.
+nodes|Узелнууд
+node_add|Узел нэмэхэ
+node_address|Узелай хаяг
+node_default|Гол узел
+node_make_default|Гол болгожо табиха
+node_remove|Узел усадхаха
+node_invalid|Узелай хаяг буруу

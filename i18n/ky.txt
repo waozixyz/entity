@@ -36,3 +36,10 @@ backup_ready|Сактоого даяр
 backup_saved|Камдык көчүрмө сакталды
 backup_working|Иштеп жатат…
 backup_error|Операция аягына чыга алган жок. Файлды жана сырсөздү текшерип, кайра аракет кылыңыз.
+nodes|Түйүндөр
+node_add|Түйүн кошуу
+node_address|Түйүндүн дареги
+node_default|Демейки түйүн
+node_make_default|Демейки кылуу
+node_remove|Түйүндү өчүрүү
+node_invalid|Түйүндүн дареги жараксыз

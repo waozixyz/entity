@@ -36,3 +36,10 @@ backup_ready|Qhispiyañataki wakicht’ata
 backup_saved|Backup ukax qhispiyatawa
 backup_working|Irnaqaña...
 backup_error|Janiw operación tukuyañjamäkiti. Archivo ukat contraseña uñakipt’aña, ukatx mayamp yant’aña.
+nodes|Nodunakapa
+node_add|Nodu yapxataña
+node_address|Nodun utjawi
+node_default|Nayrïr nodu
+node_make_default|Nayrïr nodur tukuyaña
+node_remove|Nodu apsuña
+node_invalid|Nodun utjawipax janiw chiqäkiti

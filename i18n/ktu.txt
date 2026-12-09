@@ -36,3 +36,10 @@ backup_ready|Kuyilama na kugulusa .
 backup_saved|Bo me bumba kopi .
 backup_working|Kusala...
 backup_error|Yandi lendaka ve kumanisa kisalu yina. Tala fichier mpi mot de passe, na nima meka diaka.
+nodes|Ba node
+node_add|Yika node
+node_address|Adrese ya node
+node_default|Node ya ntete
+node_make_default|Tula yo node ya ntete
+node_remove|Katula node
+node_invalid|Adrese ya node kele ya mbote ve

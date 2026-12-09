@@ -36,3 +36,10 @@ backup_ready|Paratus servare
 backup_saved|Tergum servavit
 backup_working|Operari...
 backup_error|Non poterat perficere operationem. Reprehendo tabella et tesseram, deinde iterum tenta.
+nodes|Nodi
+node_add|Nodum adde
+node_address|Inscriptio nodi
+node_default|Nodus praedefinitus
+node_make_default|Praedefinitum elige
+node_remove|Nodum remove
+node_invalid|Inscriptio nodi invalida est

@@ -36,3 +36,10 @@ backup_ready|Pronti pe sarvâ .
 backup_saved|O backup sarvou
 backup_working|Travaggiâ...
 backup_error|No l'é stæto poscibile completâ l'operaçion. Controllâ o file e a password, e dapeu provâ torna.
+nodes|Neudi
+node_add|Azonzi un neudo
+node_address|Indirisso do neudo
+node_default|Neudo predefinio
+node_make_default|Metti comme predefinio
+node_remove|Scancella o neudo
+node_invalid|Indirisso do neudo no valido

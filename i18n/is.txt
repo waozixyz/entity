@@ -36,3 +36,10 @@ backup_ready|Tilbúið til vistunar
 backup_saved|Afrit vistað
 backup_working|Vinnur…
 backup_error|Ekki tókst að ljúka aðgerðinni. Athugaðu skrána og lykilorðið og reyndu svo aftur.
+nodes|Hnútar
+node_add|Bæta við hnút
+node_address|Vistfang hnúts
+node_default|Sjálfgefinn hnútur
+node_make_default|Gera sjálfgefinn
+node_remove|Fjarlægja hnút
+node_invalid|Ógilt vistfang hnúts

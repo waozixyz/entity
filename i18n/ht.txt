@@ -36,3 +36,10 @@ backup_ready|Pare pou sove
 backup_saved|Sovgad sove
 backup_working|Travay...
 backup_error|Pa t 'kapab fini operasyon an. Tcheke fichye a ak modpas, epi eseye ankò.
+nodes|Nœuds
+node_add|Ajoute yon nœud
+node_address|Adrès nœud la
+node_default|Nœud pa defo
+node_make_default|Mete kòm pa defo
+node_remove|Retire nœud la
+node_invalid|Adrès nœud la pa valab

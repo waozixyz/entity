@@ -36,3 +36,10 @@ backup_ready|Ҡотҡарырға әҙер .
 backup_saved|Резерв копияһы һаҡланған
 backup_working|Эшләп...
 backup_error|Операцияны тамамлай алманы. Файлды һәм паролде тикшерегеҙ, һуңынан яңынан тырышығыҙ.
+nodes|Төйөндәр
+node_add|Төйөн өҫтәү
+node_address|Төйөн адресы
+node_default|Төп төйөн
+node_make_default|Төп итеп ҡуйыу
+node_remove|Төйөндө юйыу
+node_invalid|Төйөн адресы дөрөҫ түгел

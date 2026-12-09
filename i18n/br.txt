@@ -36,3 +36,10 @@ backup_ready|Prest da enrollañ
 backup_saved|Enrollet eo bet an enrolladenn
 backup_working|O labourat…
 backup_error|N'eo ket bet gallet echuiñ an oberiadenn. Gwiriit ar restr hag ar ger-tremen, ha klaskit en-dro.
+nodes|Skoulmoù
+node_add|Ouzhpennañ ur skoulm
+node_address|Chomlec’h ar skoulm
+node_default|Skoulm dre ziouer
+node_make_default|Lakaat dre ziouer
+node_remove|Dilemel ar skoulm
+node_invalid|Chomlec’h skoulm didalvoudek

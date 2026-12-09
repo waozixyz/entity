@@ -36,3 +36,10 @@ backup_ready|Готово сохранить
 backup_saved|Резервная копия сохранена.
 backup_working|Обработка…
 backup_error|Не удалось завершить операцию. Проверьте файл и пароль, затем повторите попытку.
+nodes|Узлы
+node_add|Добавить узел
+node_address|Адрес узла
+node_default|Узел по умолчанию
+node_make_default|Сделать основным
+node_remove|Удалить узел
+node_invalid|Недопустимый адрес узла

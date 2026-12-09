@@ -36,3 +36,10 @@ backup_ready|Heɓde hisnude
 backup_saved|Backup hisnaama
 backup_working|Golle...
 backup_error|Waawaa timminde golle ɗee. Ƴeewto fiilngo ngoo e konngol ngol, caggal ɗuum ƴeewto.
+nodes|Nodeeji
+node_add|Ɓeydu node
+node_address|Ñiiɓirde node
+node_default|Node mawɗo
+node_make_default|Waɗ ɗum node mawɗo
+node_remove|Momtu node
+node_invalid|Ñiiɓirde node moƴƴaani

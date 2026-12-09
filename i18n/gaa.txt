@@ -36,3 +36,10 @@ backup_ready|Efee klalo akɛ ebaahere
 backup_saved|Akɛ sɛɛkuu lɛ eto
 backup_working|Nitsumɔ...
 backup_error|Enyɛɛɛ egbe opireshɛn lɛ naa. Kwɛmɔ faili lɛ kɛ paswɛd lɛ, ni oka ekoŋŋ.
+nodes|Nodei
+node_add|Kɛ node yɛ he
+node_address|Node adrese
+node_default|Node titli
+node_make_default|Ma lɛ node titli
+node_remove|Yi node kɛjo
+node_invalid|Node adrese lɛ yɛ shishiŋmɔ

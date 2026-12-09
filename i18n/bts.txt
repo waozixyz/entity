@@ -36,3 +36,10 @@ backup_ready|Siap laho menyimpan
 backup_saved|Cadangan domma isimpan
 backup_working|Marhorja...
 backup_error|Lang boi salosei operasi ai. Pareksa ma file pakon sandi, dob ai coba ma use.
+nodes|Node
+node_add|Tambahken node
+node_address|Alamat node
+node_default|Node utama
+node_make_default|Bahen jadi node utama
+node_remove|Hapus node
+node_invalid|Alamat node seng sah

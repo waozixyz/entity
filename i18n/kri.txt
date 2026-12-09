@@ -36,3 +36,10 @@ backup_ready|Rɛdi fɔ sev
 backup_saved|Dɛn dɔn sev bak-ap
 backup_working|We dɛn de wok...
 backup_error|I nɔ bin ebul fɔ dɔn di ɔpreshɔn. Chek di fayl ɛn paswɔd, dɔn tray bak.
+nodes|Dɛn nod
+node_add|Add nod
+node_address|Nod adres
+node_default|Difɔlt nod
+node_make_default|Sɛt am as difɔlt
+node_remove|Pul nod
+node_invalid|Di nod adres nɔ kɔrɛkt

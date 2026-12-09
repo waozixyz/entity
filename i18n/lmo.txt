@@ -36,3 +36,10 @@ backup_ready|Pront per salvà
 backup_saved|Salvà el backup
 backup_working|Lavurand...
 backup_error|Pudeva minga cumpletar l’operaziun. Cuntrula el file e la password, e dopu pruva ancamò.
+nodes|Nod
+node_add|Zonta on nod
+node_address|Indirizz del nod
+node_default|Nod predefinii
+node_make_default|Mett come predefinii
+node_remove|Tira via el nod
+node_invalid|Indirizz del nod minga valid

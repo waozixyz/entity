@@ -36,3 +36,10 @@ backup_ready|Preta por ŝpari
 backup_saved|Rezervo konservita
 backup_working|Laborante...
 backup_error|Ne povis kompletigi la operacion. Kontrolu la dosieron kaj pasvorton, poste provu denove.
+nodes|Nodoj
+node_add|Aldoni nodon
+node_address|Adreso de la nodo
+node_default|Defaŭlta nodo
+node_make_default|Agordi kiel defaŭltan
+node_remove|Forigi nodon
+node_invalid|Nevalida noda adreso

@@ -36,3 +36,10 @@ backup_ready|Nakasagana nga ag-save
 backup_saved|Naidulin ti backup
 backup_working|Agtartrabaho...
 backup_error|Saan a nakompleto ti operasion. Kitaen ti file ken password, sa padasen manen.
+nodes|Dagiti node
+node_add|Mangnayon iti node
+node_address|Adres ti node
+node_default|Sigud a node
+node_make_default|Ikeddeng a kas sigud
+node_remove|Ikkaten ti node
+node_invalid|Di umiso ti adres ti node

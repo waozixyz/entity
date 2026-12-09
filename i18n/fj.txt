@@ -36,3 +36,10 @@ backup_ready|Vakarau me vakabulai .
 backup_saved|Vakabulai na itukutuku
 backup_working|Cakacaka...
 backup_error|E sega ni rawa ni vakacavari na veisele. Raica na faile kei na vosanicuru, qai tovolea tale.
+nodes|Veika ni node
+node_add|Kuria na node
+node_address|Itikotiko ni node
+node_default|Node taumada
+node_make_default|Tuvanaka me node taumada
+node_remove|Kauta laivi na node
+node_invalid|E cala na itikotiko ni node

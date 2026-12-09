@@ -36,3 +36,10 @@ backup_ready|Wole klalo be yewoaɖe ga
 backup_saved|Wodzra backup ɖo
 backup_working|Dɔwɔwɔ...
 backup_error|Mete ŋu wu dɔwɔwɔa nu o. Kpɔ faɛl la kple nyagbea ɖa, emegbe nàgadze agbagba ake.
+nodes|Nodewo
+node_add|Tsɔ node kpee
+node_address|Node ƒe adrɛs
+node_default|Node vevi
+node_make_default|Wɔe node vevi
+node_remove|Ɖe node ɖa
+node_invalid|Node ƒe adrɛs la mesɔ o

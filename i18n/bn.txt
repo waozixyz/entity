@@ -36,3 +36,10 @@ backup_ready|সংরক্ষণের জন্য প্রস্তুত
 backup_saved|ব্যাকআপ সংরক্ষিত
 backup_working|কাজ…
 backup_error|অপারেশন সম্পূর্ণ করতে পারেনি. ফাইল এবং পাসওয়ার্ড চেক করুন, তারপর আবার চেষ্টা করুন।
+nodes|নোড
+node_add|নোড যোগ করুন
+node_address|নোডের ঠিকানা
+node_default|ডিফল্ট নোড
+node_make_default|ডিফল্ট হিসেবে সেট করুন
+node_remove|নোড সরান
+node_invalid|নোডের ঠিকানা অবৈধ

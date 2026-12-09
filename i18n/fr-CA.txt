@@ -36,3 +36,10 @@ backup_ready|Prêt à enregistrer
 backup_saved|Sauvegarde enregistrée
 backup_working|Traitement en cours…
 backup_error|Impossible de terminer l'opération. Vérifiez le fichier et le mot de passe, puis réessayez.
+nodes|Nœuds
+node_add|Ajouter un nœud
+node_address|Adresse du nœud
+node_default|Nœud par défaut
+node_make_default|Définir par défaut
+node_remove|Supprimer le nœud
+node_invalid|Adresse de nœud invalide

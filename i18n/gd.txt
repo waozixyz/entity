@@ -36,3 +36,10 @@ backup_ready|Deiseil airson a shàbhaladh
 backup_saved|Cùl-taic air a shàbhaladh
 backup_working|Ag obair…
 backup_error|Cha b’ urrainn dhuinn an obair a chrìochnachadh. Thoir sùil air an fhaidhle agus am facal-faire, agus feuch ris a-rithist.
+nodes|Nòdan
+node_add|Cuir nòd ris
+node_address|Seòladh an nòid
+node_default|Nòd bunaiteach
+node_make_default|Suidhich mar bhunait
+node_remove|Thoir air falbh an nòd
+node_invalid|Seòladh nòid mì-dhligheach

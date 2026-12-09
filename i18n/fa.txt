@@ -36,3 +36,10 @@ backup_ready|آماده ذخیره
 backup_saved|نسخه پشتیبان ذخیره شد
 backup_working|کار…
 backup_error|عملیات تکمیل نشد. فایل و رمز عبور را بررسی کنید، سپس دوباره امتحان کنید.
+nodes|گره‌ها
+node_add|افزودن گره
+node_address|نشانی گره
+node_default|گره پیش‌فرض
+node_make_default|تنظیم به‌عنوان پیش‌فرض
+node_remove|حذف گره
+node_invalid|نشانی گره نامعتبر است

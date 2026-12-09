@@ -36,3 +36,10 @@ backup_ready|Réidh le sábháil
 backup_saved|Cúltaca sábháilte
 backup_working|Ag obair…
 backup_error|Níorbh fhéidir an oibríocht a chríochnú. Seiceáil an comhad agus an pasfhocal, ansin bain triail eile as.
+nodes|Nóid
+node_add|Cuir nód leis
+node_address|Seoladh an nóid
+node_default|Nód réamhshocraithe
+node_make_default|Socraigh mar réamhshocrú
+node_remove|Bain an nód
+node_invalid|Seoladh neamhbhailí don nód

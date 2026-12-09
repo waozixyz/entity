@@ -36,3 +36,10 @@ backup_ready|جاهز للحفظ
 backup_saved|تم حفظ النسخة الاحتياطية
 backup_working|العمل…
 backup_error|لا يمكن إكمال العملية. تحقق من الملف وكلمة المرور، ثم حاول مرة أخرى.
+nodes|العُقد
+node_add|إضافة عقدة
+node_address|عنوان العقدة
+node_default|العقدة الافتراضية
+node_make_default|تعيين كافتراضي
+node_remove|إزالة العقدة
+node_invalid|عنوان العقدة غير صالح

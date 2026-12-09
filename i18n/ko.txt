@@ -36,3 +36,10 @@ backup_ready|저장 준비 완료
 backup_saved|백업이 저장되었습니다
 backup_working|처리 중…
 backup_error|작업을 완료할 수 없습니다. 파일과 비밀번호를 확인한 후 다시 시도하세요.
+nodes|노드
+node_add|노드 추가
+node_address|노드 주소
+node_default|기본 노드
+node_make_default|기본으로 설정
+node_remove|노드 삭제
+node_invalid|유효하지 않은 노드 주소

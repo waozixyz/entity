@@ -36,3 +36,10 @@ backup_ready|Bereit zum Speichern
 backup_saved|Sicherung gespeichert
 backup_working|Wird verarbeitet…
 backup_error|Der Vorgang konnte nicht abgeschlossen werden. Überprüfen Sie die Datei und das Passwort und versuchen Sie es dann erneut.
+nodes|Knoten
+node_add|Knoten hinzufügen
+node_address|Knotenadresse
+node_default|Standardknoten
+node_make_default|Als Standard festlegen
+node_remove|Knoten entfernen
+node_invalid|Ungültige Knotenadresse

@@ -36,3 +36,10 @@ backup_ready|Oyeteekateekire kujuna .
 backup_saved|Okugaruzaho kubiikirwe .
 backup_working|Okukora...
 backup_error|Tibarikubaasa kuheza okushemezibwa. Kyebera fairo na password, reero ogarukye ogyezeho.
+nodes|Node
+node_add|Ongeraho node
+node_address|Adureesi ya node
+node_default|Node enkuru
+node_make_default|Gihindure enkuru
+node_remove|Ihaho node
+node_invalid|Adureesi ya node tehikire

@@ -36,3 +36,10 @@ backup_ready|Klar til at gemme
 backup_saved|Backup gemt
 backup_working|Arbejder...
 backup_error|Kunne ikke fuldføre handlingen. Tjek filen og adgangskoden, og prøv derefter igen.
+nodes|Noder
+node_add|Tilføj node
+node_address|Nodens adresse
+node_default|Standardnode
+node_make_default|Angiv som standard
+node_remove|Fjern node
+node_invalid|Ugyldig nodeadresse

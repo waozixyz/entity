@@ -36,3 +36,10 @@ backup_ready|Bereet fir ze späicheren
 backup_saved|Backupsatellit gespäichert
 backup_working|Schafft ...
 backup_error|Konnt d'Operatioun net fäerdeg maachen. Kontrolléiert d'Datei a Passwuert, probéiert dann nach eng Kéier.
+nodes|Kniet
+node_add|Knuet derbäisetzen
+node_address|Adress vum Knuet
+node_default|Standardknuet
+node_make_default|Als Standard festleeën
+node_remove|Knuet ewechhuelen
+node_invalid|Ongülteg Adress vum Knuet

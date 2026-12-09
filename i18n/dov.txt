@@ -36,3 +36,10 @@ backup_ready|Kulibambila kuvwuna
 backup_saved|Kubamba kwakakwabililwa
 backup_working|Kubeleka...
 backup_error|Taakwe naakakonzya kumanizya mulimo. Langa fayela a pasiwedi, mpawo usole alimwi.
+nodes|Ma node
+node_add|Yungizya node
+node_address|Kujatikizya kwa node
+node_default|Node pati
+node_make_default|Bika kuba node pati
+node_remove|Gwisya node
+node_invalid|Kujatikizya kwa node takululami

@@ -36,3 +36,10 @@ backup_ready|Saxlamağa hazırdır
 backup_saved|Yedək saxlandı
 backup_working|İşləyir...
 backup_error|Əməliyyatı tamamlamaq mümkün olmadı. Faylı və parolu yoxlayın, sonra yenidən cəhd edin.
+nodes|Qovşaqlar
+node_add|Qovşaq əlavə et
+node_address|Qovşaq ünvanı
+node_default|Standart qovşaq
+node_make_default|Standart olaraq təyin et
+node_remove|Qovşağı sil
+node_invalid|Qovşaq ünvanı yanlışdır

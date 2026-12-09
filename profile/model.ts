@@ -32,6 +32,8 @@ export interface Profile extends Appearance {
 }
 
 export const defaultNode = "https://api.waozi.xyz";
+export const nodeLimit = 8;
+export const nodesControl = 32;
 
 export function defaultProfile(): Profile {
   const picture = defaultAppearance();
@@ -49,7 +51,7 @@ export function defaultProfile(): Profile {
     accent: 0,
     material: true,
     host_navigation: false,
-    controls: 33,
+    controls: 1 | nodesControl,
     profile_sections: 31,
     show_storage: true,
     preferred: 0,
@@ -129,7 +131,7 @@ export function readProfile(document: string): Profile | undefined {
   result.theme = number("theme", 0, 2);
   result.accent = number("accent", 0, 15);
   result.controls = number("controls", 0, 63);
-  result.preferred = number("preferred", 0, 7);
+  result.preferred = number("preferred", 0, nodeLimit - 1);
   result.profile_sections = number("profile_sections", 0, 31, 31);
   const navigation = number("host_navigation", 0, 1, 0),
     storage = number("show_storage", 0, 1, 1),
@@ -164,7 +166,7 @@ export function readProfile(document: string): Profile | undefined {
   if (
     !Array.isArray(nodes) ||
     nodes.length < 1 ||
-    nodes.length > 8 ||
+    nodes.length > nodeLimit ||
     result.preferred >= nodes.length ||
     !Array.isArray(extensions) ||
     extensions.length > 8

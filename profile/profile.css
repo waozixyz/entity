@@ -24,3 +24,12 @@
   padding: 10px;
   border-radius: 6px;
 }
+.entity-nodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.entity-node-origin,
+.entity-nodes-list button {
+  overflow-wrap: anywhere;
+}

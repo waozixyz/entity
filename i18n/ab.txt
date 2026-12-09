@@ -36,3 +36,10 @@ backup_ready|Аиқәырхара иазыхиоуп
 backup_saved|Аҵәахра еиқәырхоуп
 backup_working|Аусура...
 backup_error|Аоперациа ахыркәшара ауам. Афаили апарольи гәашәҭ, нас даҽазнык шәҽазышәшәа.
+nodes|Анодқәа
+node_add|Анод ацҵара
+node_address|Анод аҭыӡҭыԥ
+node_default|Ихадоу анод
+node_make_default|Ихаданы иҟаҵара
+node_remove|Анод аныхра
+node_invalid|Анод аҭыӡҭыԥ ииашам

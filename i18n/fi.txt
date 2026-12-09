@@ -36,3 +36,10 @@ backup_ready|Valmis tallentamaan
 backup_saved|Varmuuskopio tallennettu
 backup_working|Työskentelee…
 backup_error|Toimintoa ei voitu suorittaa loppuun. Tarkista tiedosto ja salasana ja yritä sitten uudelleen.
+nodes|Solmut
+node_add|Lisää solmu
+node_address|Solmun osoite
+node_default|Oletussolmu
+node_make_default|Aseta oletukseksi
+node_remove|Poista solmu
+node_invalid|Virheellinen solmun osoite

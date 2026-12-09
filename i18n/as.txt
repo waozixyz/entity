@@ -36,3 +36,10 @@ backup_ready|সংৰক্ষণ কৰিবলৈ সাজু
 backup_saved|বেকআপ সংৰক্ষণ কৰা হৈছে
 backup_working|কাম কৰি থকা...
 backup_error|অপাৰেচন সম্পূৰ্ণ কৰিব পৰা নগ'ল। ফাইল আৰু গুপ্তশব্দ পৰীক্ষা কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক।
+nodes|ন’ডসমূহ
+node_add|ন’ড যোগ কৰক
+node_address|ন’ডৰ ঠিকনা
+node_default|ডিফ’ল্ট ন’ড
+node_make_default|ডিফ’ল্ট হিচাপে ছেট কৰক
+node_remove|ন’ড আঁতৰাওক
+node_invalid|ন’ডৰ ঠিকনা বৈধ নহয়

@@ -36,3 +36,10 @@ backup_ready|Npaj kom txuag
 backup_saved|Thaub qab khaws tseg
 backup_working|Ua haujlwm…
 backup_error|Tsis tuaj yeem ua tiav qhov haujlwm. Xyuas cov ntaub ntawv thiab tus password, tom qab ntawd sim dua.
+nodes|Cov node
+node_add|Ntxiv node
+node_address|Chaw nyob ntawm node
+node_default|Node qub
+node_make_default|Teem ua qhov qub
+node_remove|Tshem node
+node_invalid|Chaw nyob ntawm node tsis raug

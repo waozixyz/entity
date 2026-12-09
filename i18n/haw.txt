@@ -36,3 +36,10 @@ backup_ready|Mākaukau e mālama
 backup_saved|Mālama ʻia ka waihona
 backup_working|Ke hana nei…
 backup_error|ʻAʻole hiki ke hoʻopau i ka hana. E nānā i ka faila a me ka ʻōlelo huna, a laila e hoʻāʻo hou.
+nodes|Nā node
+node_add|Hoʻohui i node
+node_address|Helu wahi o ka node
+node_default|Node paʻamau
+node_make_default|Hoʻonoho ma ke ʻano he paʻamau
+node_remove|Wehe i ka node
+node_invalid|Hewa ka helu wahi o ka node

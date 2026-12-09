@@ -36,3 +36,10 @@ backup_ready|Сақтауға дайын
 backup_saved|Сақтық көшірме сақталды
 backup_working|Жұмыс істеуде…
 backup_error|Операцияны аяқтау мүмкін болмады. Файл мен құпия сөзді тексеріп, әрекетті қайталаңыз.
+nodes|Түйіндер
+node_add|Түйін қосу
+node_address|Түйін мекенжайы
+node_default|Әдепкі түйін
+node_make_default|Әдепкі етіп орнату
+node_remove|Түйінді жою
+node_invalid|Түйін мекенжайы жарамсыз

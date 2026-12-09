@@ -36,3 +36,10 @@ backup_ready|Acï guiir bï kony .
 backup_saved|Kë cï tɔ̈ɔ̈u acï tɔ̈ɔ̈u
 backup_working|Luɔi...
 backup_error|Acï lëu bï thök ë luɔi. Tïŋ athör ku wël ë lëk, ku them ba bɛɛr them.
+nodes|Node kɔ̈k
+node_add|Mat node
+node_address|Tɛ̈n ë node
+node_default|Node dït
+node_make_default|Kɔc bï node dït
+node_remove|Yai node
+node_invalid|Tɛ̈n ë node acï rɛ̈ɛ̈r

@@ -36,3 +36,10 @@ backup_ready|Yn barod i arbed
 backup_saved|Copi wrth gefn wedi'i gadw
 backup_working|Yn gweithio…
 backup_error|Methu â chwblhau'r llawdriniaeth. Gwiriwch y ffeil a'r cyfrinair, yna ceisiwch eto.
+nodes|Nodau
+node_add|Ychwanegu nod
+node_address|Cyfeiriad y nod
+node_default|Nod diofyn
+node_make_default|Gosod fel y rhagosodiad
+node_remove|Tynnu'r nod
+node_invalid|Cyfeiriad nod annilys

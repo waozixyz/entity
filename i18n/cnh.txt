@@ -36,3 +36,10 @@ backup_ready|Khamh awkah timhcia a si cang
 backup_saved|Backup cu chiah a si cang
 backup_working|Riantuan...
 backup_error|Operation cu a dih kho lo. File le password kha zoh, cun i zuam tthan.
+nodes|Node pawl
+node_add|Node chap
+node_address|Node umnak
+node_default|Hman pengmi node
+node_make_default|Hman pengmi ah ser
+node_remove|Node hlonh
+node_invalid|Node umnak a dik lo

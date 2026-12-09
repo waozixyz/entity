@@ -36,3 +36,10 @@ backup_ready|ಉಳಿಸಲು ಸಿದ್ಧವಾಗಿದೆ
 backup_saved|ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗಿದೆ
 backup_working|ಕೆಲಸ…
 backup_error|ಕಾರ್ಯಾಚರಣೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಫೈಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಪರಿಶೀಲಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
+nodes|ನೋಡ್‌ಗಳು
+node_add|ನೋಡ್ ಸೇರಿಸಿ
+node_address|ನೋಡ್ ವಿಳಾಸ
+node_default|ಡೀಫಾಲ್ಟ್ ನೋಡ್
+node_make_default|ಡೀಫಾಲ್ಟ್ ಆಗಿ ಹೊಂದಿಸಿ
+node_remove|ನೋಡ್ ತೆಗೆದುಹಾಕಿ
+node_invalid|ಅಮಾನ್ಯ ನೋಡ್ ವಿಳಾಸ

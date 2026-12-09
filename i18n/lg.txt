@@ -36,3 +36,10 @@ backup_ready|Mwetegefu okutereka
 backup_saved|Backup eterekeddwa
 backup_working|Okukola...
 backup_error|Teyasobodde kumaliriza kulongoosa. Kebera fayiro ne password, olwo ogezeeko nate.
+nodes|Node
+node_add|Yongerako node
+node_address|Endagiriro ya node
+node_default|Node esookerwako
+node_make_default|Gifuule esookerwako
+node_remove|Ggyawo node
+node_invalid|Endagiriro ya node si ntuufu

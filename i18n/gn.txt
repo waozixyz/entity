@@ -36,3 +36,10 @@ backup_ready|Oĩma osalva haguã
 backup_saved|Ojeñongatu jekopytyjoja
 backup_working|Omba’apóva...
 backup_error|Ndaikatúi omohu’ã pe operación. Ejesareko vore ha ñe’ẽñemi rehe, upéi eñeha’ã jey.
+nodes|Nodo kuéra
+node_add|Embojoapy nodo
+node_address|Nodo rendaite
+node_default|Nodo ypykue
+node_make_default|Emohenda nodo ypykue ramo
+node_remove|Eipe’a nodo
+node_invalid|Nodo rendaite ndovaléi

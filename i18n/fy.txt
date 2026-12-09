@@ -36,3 +36,10 @@ backup_ready|Klear om te bewarjen
 backup_saved|Reservekopy bewarre
 backup_working|Wurkje ...
 backup_error|Koe de operaasje net foltôgje. Kontrolearje it bestân en wachtwurd, en besykje it dan nochris.
+nodes|Knooppunten
+node_add|Knooppunt tafoegje
+node_address|Adres fan knooppunt
+node_default|Standertknooppunt
+node_make_default|As standert ynstelle
+node_remove|Knooppunt fuortsmite
+node_invalid|Unjildich knooppuntadres

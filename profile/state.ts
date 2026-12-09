@@ -2,6 +2,7 @@ import { signal } from "ziran/ui";
 import type { DocumentWrite } from "../../../../modules/storage/documents";
 import { byteLength } from "../../../../modules/text/utf8";
 import { defaultProfile } from "./model";
+import type { Profile } from "./model";
 import type { ProfileStore, ProfileWrite } from "./store";
 import type { PictureChoice } from "../pictures/choice";
 
@@ -107,6 +108,15 @@ function save(edit: (selected: ProfileStore) => ProfileWrite, resetDraft = false
 export function choosePicture(choice: PictureChoice) {
   const now = Date.now();
   save((selected) => selected.choose(choice, now));
+}
+
+export function editNodes(edit: (value: Profile) => boolean) {
+  save((selected) => {
+    const change = selected.update(edit);
+    return !change.ok && change.error === "invalid"
+      ? { ok: false, error: "write-error" }
+      : change;
+  });
 }
 
 export function saveIdentity() {

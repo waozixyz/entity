@@ -36,3 +36,10 @@ backup_ready|Siap guna nelamatken .
 backup_saved|Cadangan si isimpan .
 backup_working|Erdahin...
 backup_error|La banci dung operasi e. Perdiateken file ras kata sandi, kenca si e cubaken mulihi.
+nodes|Node
+node_add|Tambahken node
+node_address|Alamat node
+node_default|Node utama
+node_make_default|Bahan jadi node utama
+node_remove|Buang node
+node_invalid|Alamat node la sah

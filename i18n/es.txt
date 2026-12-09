@@ -36,3 +36,10 @@ backup_ready|Listo para guardar
 backup_saved|Copia de seguridad guardada
 backup_working|Procesando…
 backup_error|No se pudo completar la operación. Verifique el archivo y la contraseña y vuelva a intentarlo.
+nodes|Nodos
+node_add|Añadir nodo
+node_address|Dirección del nodo
+node_default|Nodo predeterminado
+node_make_default|Establecer como predeterminado
+node_remove|Eliminar nodo
+node_invalid|Dirección del nodo no válida

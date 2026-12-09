@@ -36,3 +36,10 @@ backup_ready|Dị njikere ịchekwa
 backup_saved|echekwara ndabere
 backup_working|Na-arụ ọrụ…
 backup_error|Enweghị ike imecha ọrụ ahụ. Lelee faịlụ na paswọọdụ, wee gbalịa ọzọ.
+nodes|Nọdụ
+node_add|Tinye nọọdụ
+node_address|Adreesị nọọdụ
+node_default|Nọdụ ndabara
+node_make_default|Tọọ ka ọ bụrụ ndabara
+node_remove|Wepụ nọọdụ
+node_invalid|Adreesị nọọdụ adịghị irè

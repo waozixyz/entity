@@ -36,3 +36,10 @@ backup_ready|Chhandam turin a inpeih tawh
 backup_saved|Backup a save tawh
 backup_working|Hnathawh...
 backup_error|Operation a zo thei lo. File leh password kha check la, ti leh rawh.
+nodes|Node te
+node_add|Node belh rawh
+node_address|Node awmna
+node_default|Default node
+node_make_default|Default atan ruat rawh
+node_remove|Node paih rawh
+node_invalid|Node awmna a dik lo

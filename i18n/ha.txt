@@ -36,3 +36,10 @@ backup_ready|Shirye don ajiyewa
 backup_saved|Ajiyayyen Ajiyayyen
 backup_working|Yana aiki…
 backup_error|An kasa kammala aikin. Duba fayil ɗin da kalmar wucewa, sannan a sake gwadawa.
+nodes|Node-node
+node_add|Ƙara node
+node_address|Adireshin node
+node_default|Node na asali
+node_make_default|Saita a matsayin na asali
+node_remove|Cire node
+node_invalid|Adireshin node bai inganta ba

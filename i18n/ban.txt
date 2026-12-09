@@ -36,3 +36,10 @@ backup_ready|Siaga pacang nyimpen .
 backup_saved|Cadangan sampun kasimpen
 backup_working|Makarya...
 backup_error|Tan prasida muputang operasi. Priksa berkas lan sandi, raris indayang malih.
+nodes|Simpul
+node_add|Wewehin simpul
+node_address|Alamat simpul
+node_default|Simpul utama
+node_make_default|Dadosang simpul utama
+node_remove|Busak simpul
+node_invalid|Alamat simpul nenten patut

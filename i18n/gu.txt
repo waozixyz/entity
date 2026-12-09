@@ -36,3 +36,10 @@ backup_ready|સાચવવા માટે તૈયાર
 backup_saved|બેકઅપ સાચવ્યું
 backup_working|કાર્યરત...
 backup_error|ઓપરેશન પૂર્ણ કરી શકાયું નથી. ફાઇલ અને પાસવર્ડ તપાસો, પછી ફરી પ્રયાસ કરો.
+nodes|નોડ્સ
+node_add|નોડ ઉમેરો
+node_address|નોડનું સરનામું
+node_default|ડિફૉલ્ટ નોડ
+node_make_default|ડિફૉલ્ટ તરીકે સેટ કરો
+node_remove|નોડ દૂર કરો
+node_invalid|નોડનું સરનામું અમાન્ય છે

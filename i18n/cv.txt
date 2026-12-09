@@ -36,3 +36,10 @@ backup_ready|Ҫыхӑнма хатӗр
 backup_saved|Резерв копийӗ упраннӑ
 backup_working|Ӗҫлекен...
 backup_error|Операцие вӗҫне ҫитереймерӗм. Файла тата парольне тӗрӗслӗр, унтан тепӗр хут тытӑнса пӑхӑр.
+nodes|Тӗвӗсем
+node_add|Тӗвӗ хуш
+node_address|Тӗвӗ адресӗ
+node_default|Тӗп тӗвӗ
+node_make_default|Тӗп тӗвӗ тӑвас
+node_remove|Тӗвӗ кӑлар
+node_invalid|Тӗвӗ адресӗ тӗрӗс мар

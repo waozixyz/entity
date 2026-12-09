@@ -36,3 +36,10 @@ backup_ready|Gereed om te stoor
 backup_saved|Rugsteun gestoor
 backup_working|Werk …
 backup_error|Kon nie die bewerking voltooi nie. Gaan die lêer en wagwoord na en probeer dan weer.
+nodes|Nodusse
+node_add|Voeg nodus by
+node_address|Nodusadres
+node_default|Versteknodus
+node_make_default|Stel as verstek
+node_remove|Verwyder nodus
+node_invalid|Ongeldige nodusadres

@@ -36,3 +36,10 @@ backup_ready|Atera mi gwoko
 backup_saved|Gwok ma jugwoko
 backup_working|Tic...
 backup_error|Ecopu ngo daru tic ne. Nen file man password, man tem kendu.
+nodes|Node
+node_add|Med node
+node_address|Kanonge me node
+node_default|Node madit
+node_make_default|Ket me acel
+node_remove|Kwany node
+node_invalid|Kanonge me node pe tye atir

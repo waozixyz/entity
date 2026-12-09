@@ -36,3 +36,10 @@ backup_ready|Mentésre kész
 backup_saved|Biztonsági másolat mentve
 backup_working|Működik…
 backup_error|Nem sikerült befejezni a műveletet. Ellenőrizze a fájlt és a jelszót, majd próbálja újra.
+nodes|Csomópontok
+node_add|Csomópont hozzáadása
+node_address|Csomópont címe
+node_default|Alapértelmezett csomópont
+node_make_default|Beállítás alapértelmezettként
+node_remove|Csomópont eltávolítása
+node_invalid|Érvénytelen csomópontcím

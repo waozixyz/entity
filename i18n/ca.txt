@@ -36,3 +36,10 @@ backup_ready|A punt per desar
 backup_saved|S'ha desat la còpia de seguretat
 backup_working|Treballant...
 backup_error|No s'ha pogut completar l'operació. Comproveu el fitxer i la contrasenya i torneu-ho a provar.
+nodes|Nodes
+node_add|Afegeix un node
+node_address|Adreça del node
+node_default|Node predeterminat
+node_make_default|Defineix com a predeterminat
+node_remove|Suprimeix el node
+node_invalid|Adreça del node no vàlida

@@ -36,3 +36,10 @@ backup_ready|Klaar um op te slaon
 backup_saved|Reservekopie opgeslage
 backup_working|Werkende…
 backup_error|Kon de bewerking neet voltooie. Controleer ut bestand en ut wachtwoord, en probeer dan nog ummer.
+nodes|Knuuppunte
+node_add|Knuuppunt toevoege
+node_address|Adres van 't knuuppunt
+node_default|Standaardknuuppunt
+node_make_default|Es standaard instèlle
+node_remove|Knuuppunt eweghaole
+node_invalid|Óngeljig knuuppuntadres

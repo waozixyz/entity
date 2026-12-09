@@ -36,3 +36,10 @@ backup_ready|Handa nang makatipid
 backup_saved|Na-save ang backup
 backup_working|Nagtatrabaho…
 backup_error|Hindi makumpleto ang operasyon. Suriin ang file at password, pagkatapos ay subukang muli.
+nodes|Mga node
+node_add|Magdagdag ng node
+node_address|Address ng node
+node_default|Default na node
+node_make_default|Itakda bilang default
+node_remove|Alisin ang node
+node_invalid|Hindi wastong address ng node

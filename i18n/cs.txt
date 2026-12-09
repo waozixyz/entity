@@ -36,3 +36,10 @@ backup_ready|Připraveno k uložení
 backup_saved|Záloha byla uložena
 backup_working|Zpracovávání…
 backup_error|Operaci nelze dokončit. Zkontrolujte soubor a heslo a zkuste to znovu.
+nodes|Uzly
+node_add|Přidat uzel
+node_address|Adresa uzlu
+node_default|Výchozí uzel
+node_make_default|Nastavit jako výchozí
+node_remove|Odebrat uzel
+node_invalid|Neplatná adresa uzlu

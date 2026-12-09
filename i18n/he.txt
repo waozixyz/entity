@@ -36,3 +36,10 @@ backup_ready|מוכן לשמור
 backup_saved|הגיבוי נשמר
 backup_working|עובד...
 backup_error|לא ניתן להשלים את הפעולה. בדוק את הקובץ והסיסמה ולאחר מכן נסה שוב.
+nodes|צמתים
+node_add|הוספת צומת
+node_address|כתובת הצומת
+node_default|צומת ברירת מחדל
+node_make_default|הגדרה כברירת מחדל
+node_remove|הסרת צומת
+node_invalid|כתובת הצומת אינה תקינה

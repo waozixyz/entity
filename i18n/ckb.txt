@@ -36,3 +36,10 @@ backup_ready|ئامادەیە بۆ پاشەکەوتکردن
 backup_saved|پاشەکەوتەکە پاشەکەوت کراوە
 backup_working|کارکردن...
 backup_error|نەیتوانی نەشتەرگەرییەکە تەواو بکات. فایل و وشەی نهێنی بپشکنە، پاشان هەوڵبدەرەوە.
+nodes|گرێکان
+node_add|زیادکردنی گرێ
+node_address|ناونیشانی گرێ
+node_default|گرێی بنەڕەت
+node_make_default|دانان وەک بنەڕەت
+node_remove|لابردنی گرێ
+node_invalid|ناونیشانی گرێ نادروستە

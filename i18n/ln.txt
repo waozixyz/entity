@@ -36,3 +36,10 @@ backup_ready|Prêt ya kobikisa
 backup_saved|Backup ebombami
 backup_working|Kosala...
 backup_error|Akoki kosilisa lipaso yango te. Talá fisyé mpe mot de passe, na nsima meká lisusu.
+nodes|Ba nœud
+node_add|Bakisa nœud
+node_address|Adresi ya nœud
+node_default|Nœud ya liboso
+node_make_default|Tya lokola ya liboso
+node_remove|Longola nœud
+node_invalid|Adresi ya nœud ezali malamu te

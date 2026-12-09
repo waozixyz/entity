@@ -36,3 +36,10 @@ backup_ready|Wɔasiesie ne ho sɛ wɔbɛkora so
 backup_saved|Wɔakora backup so
 backup_working|Adwumayɛ...
 backup_error|Antumi anwie oprehyɛn no. Hwɛ fael no ne password no, afei sɔ hwɛ bio.
+nodes|Node ahorow
+node_add|Fa node ka ho
+node_address|Node no adrɛse
+node_default|Node titiriw
+node_make_default|Fa yɛ node titiriw
+node_remove|Yi node fi mu
+node_invalid|Node no adrɛse nyɛ nokware

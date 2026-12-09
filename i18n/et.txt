@@ -36,3 +36,10 @@ backup_ready|Salvestamiseks valmis
 backup_saved|Varukoopia salvestatud
 backup_working|Töötab…
 backup_error|Toimingut ei saanud lõpule viia. Kontrollige faili ja parooli ning proovige uuesti.
+nodes|Sõlmed
+node_add|Lisa sõlm
+node_address|Sõlme aadress
+node_default|Vaikesõlm
+node_make_default|Määra vaikimisi
+node_remove|Eemalda sõlm
+node_invalid|Vigane sõlme aadress

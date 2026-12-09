@@ -36,3 +36,10 @@ backup_ready|Handa na nga magluwas
 backup_saved|Na-save ang backup
 backup_working|Nagatrabaho...
 backup_error|Indi matapos ang operasyon. Tan-awa ang file kag password, dayon tilawi liwat.
+nodes|Mga node
+node_add|Magdugang sang node
+node_address|Adres sang node
+node_default|Default nga node
+node_make_default|Himua nga default
+node_remove|Kuhaa ang node
+node_invalid|Indi balido ang adres sang node

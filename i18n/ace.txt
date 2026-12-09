@@ -36,3 +36,10 @@ backup_ready|Siap keu simpan .
 backup_saved|Cadangan nyang ka teusimpan .
 backup_working|Meukeurija...
 backup_error|Hana jeuët geupeuseuleusoë operasi. Cek file ngon kata sandi, lheuh nyan neucuba lom.
+nodes|Node
+node_add|Tamah node
+node_address|Alamat node
+node_default|Node utama
+node_make_default|Peujeuet keu node utama
+node_remove|Sampôh node
+node_invalid|Alamat node hana sah

@@ -36,3 +36,10 @@ backup_ready|Paruošta išsaugoti
 backup_saved|Atsarginė kopija išsaugota
 backup_working|Dirba…
 backup_error|Nepavyko užbaigti operacijos. Patikrinkite failą ir slaptažodį, tada bandykite dar kartą.
+nodes|Mazgai
+node_add|Pridėti mazgą
+node_address|Mazgo adresas
+node_default|Numatytasis mazgas
+node_make_default|Nustatyti kaip numatytąjį
+node_remove|Pašalinti mazgą
+node_invalid|Netinkamas mazgo adresas

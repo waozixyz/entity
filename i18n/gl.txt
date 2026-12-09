@@ -36,3 +36,10 @@ backup_ready|Listo para gardar
 backup_saved|Gardouse a copia de seguranza
 backup_working|Traballando...
 backup_error|Non se puido completar a operación. Comproba o ficheiro e o contrasinal e téntao de novo.
+nodes|Nodos
+node_add|Engadir un nodo
+node_address|Enderezo do nodo
+node_default|Nodo predeterminado
+node_make_default|Definir como predeterminado
+node_remove|Eliminar o nodo
+node_invalid|Enderezo do nodo incorrecto

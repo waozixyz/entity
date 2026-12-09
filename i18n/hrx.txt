@@ -36,3 +36,10 @@ backup_ready|Klaych fer se rëte .
 backup_saved|Sicherheet is kexpaart .
 backup_working|Arbeit...
 backup_error|Kont net ti operatsioon fërtich mache. Tuu ti file un tas pasëyert noo kuke, tan tuu noch mool proope.
+nodes|Knóde
+node_add|Knóde dezu duun
+node_address|Adress vum Knóde
+node_default|Standardknóde
+node_make_default|Als Standard setze
+node_remove|Knóde wekduun
+node_invalid|Ungiltisch Knóde-Adress

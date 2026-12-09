@@ -36,3 +36,10 @@ backup_ready|Gordetzeko prest
 backup_saved|Babeskopia gorde da
 backup_working|Lan egiten…
 backup_error|Ezin izan da eragiketa burutu. Egiaztatu fitxategia eta pasahitza, eta saiatu berriro.
+nodes|Nodoak
+node_add|Gehitu nodoa
+node_address|Nodoaren helbidea
+node_default|Nodo lehenetsia
+node_make_default|Ezarri lehenetsi gisa
+node_remove|Kendu nodoa
+node_invalid|Nodoaren helbidea baliogabea da

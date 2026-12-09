@@ -36,3 +36,10 @@ backup_ready|वाचवपाक तयार
 backup_saved|बॅकअप जतनाय घेतलो
 backup_working|काम करपी...
 backup_error|ऑपरेशन पुराय करूंक शकलें ना. फायल आनी पासवर्ड तपासात, मागीर परतून यत्न करात.
+nodes|नोड
+node_add|नोड जोडात
+node_address|नोडाचो नामो
+node_default|मुळावो नोड
+node_make_default|मुळावो म्हणून थारायात
+node_remove|नोड काडून उडयात
+node_invalid|नोडाचो नामो चुकीचो आसा

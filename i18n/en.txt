@@ -36,3 +36,10 @@ backup_ready|Ready to save
 backup_saved|Backup saved
 backup_working|Working…
 backup_error|Could not complete the operation. Check the file and password, then try again.
+nodes|Nodes
+node_add|Add node
+node_address|Node address
+node_default|Default node
+node_make_default|Make default
+node_remove|Remove node
+node_invalid|Invalid node address

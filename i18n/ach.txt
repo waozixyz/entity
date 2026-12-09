@@ -36,3 +36,10 @@ backup_ready|Tye atera me gwoko
 backup_saved|Gwok ma ki gwoko
 backup_working|Tic...
 backup_error|Pe twero tyeko tic ni. Nen karatac ki lok ma ki keto me donyo iye, ki dong tem doki.
+nodes|Node
+node_add|Med node
+node_address|Kanonge me node
+node_default|Node madit
+node_make_default|Ket calo node madit
+node_remove|Kwany node
+node_invalid|Kanonge me node pe atir

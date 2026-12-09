@@ -36,3 +36,10 @@ backup_ready|Siap nyimpen
 backup_saved|Gawe serep disimpen
 backup_working|Kerja…
 backup_error|Ora bisa ngrampungake operasi. Priksa file lan sandhi, banjur coba maneh.
+nodes|Simpul
+node_add|Tambah simpul
+node_address|Alamat simpul
+node_default|Simpul baku
+node_make_default|Dadèkaké baku
+node_remove|Busak simpul
+node_invalid|Alamat simpul ora sah

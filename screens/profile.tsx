@@ -3,6 +3,7 @@ import { t } from "../locale";
 import { languageCodes, languageDirections } from "../../../../modules/i18n/languages";
 import { cancelAccount } from "../account/state";
 import { AccountSection } from "../account/section";
+import { Nodes } from "../nodes/view";
 import { ProfilePicture } from "../pictures/image";
 import { PicturePicker } from "../pictures/picker";
 import {
@@ -51,6 +52,7 @@ export function ProfileScreen(props: {
         <h1 className="mui-h6">{t(props.locale(), "profile")}</h1>
       </div>
       <AccountSection locale={props.locale} />
+      <Nodes active={props.active} locale={props.locale} />
       <p role="alert" when={profileStatus.value === "read-error"}>
         {t(props.locale(), "read_error")}
       </p>

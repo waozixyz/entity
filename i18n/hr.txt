@@ -36,3 +36,10 @@ backup_ready|Spremni za spremanje
 backup_saved|Sigurnosna kopija spremljena
 backup_working|Radi...
 backup_error|Nije moguće dovršiti operaciju. Provjerite datoteku i lozinku, a zatim pokušajte ponovno.
+nodes|Čvorovi
+node_add|Dodaj čvor
+node_address|Adresa čvora
+node_default|Zadani čvor
+node_make_default|Postavi kao zadano
+node_remove|Ukloni čvor
+node_invalid|Nevažeća adresa čvora

@@ -36,3 +36,10 @@ backup_ready|保存する準備ができました
 backup_saved|バックアップが保存されました
 backup_working|処理中…
 backup_error|操作を完了できませんでした。ファイルとパスワードを確認して、再試行してください。
+nodes|ノード
+node_add|ノードを追加
+node_address|ノードのアドレス
+node_default|既定のノード
+node_make_default|既定に設定
+node_remove|ノードを削除
+node_invalid|ノードのアドレスが無効です

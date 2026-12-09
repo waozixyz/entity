@@ -36,3 +36,10 @@ backup_ready|pare pou prezerve
 backup_saved|Backup in ganny prezerve
 backup_working|Travay…
 backup_error|pa ti kapab konplet sa loperasyon. tyek sa dosye ek mo pas, apre esey ankor.
+nodes|Bann nod
+node_add|Azout en nod
+node_address|Ladres nod
+node_default|Nod par defo
+node_make_default|Swazir konman nod par defo
+node_remove|Retir nod
+node_invalid|Ladres nod i envalid

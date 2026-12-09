@@ -36,3 +36,10 @@ backup_ready|Гатовы да захавання
 backup_saved|Рэзервовая копія захавана
 backup_working|Працуе...
 backup_error|Не атрымалася завяршыць аперацыю. Праверце файл і пароль і паўтарыце спробу.
+nodes|Вузлы
+node_add|Дадаць вузел
+node_address|Адрас вузла
+node_default|Вузел па змаўчанні
+node_make_default|Зрабіць асноўным
+node_remove|Выдаліць вузел
+node_invalid|Несапраўдны адрас вузла

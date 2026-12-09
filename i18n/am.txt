@@ -36,3 +36,10 @@ backup_ready|ለማስቀመጥ ዝግጁ
 backup_saved|ምትኬ ተቀምጧል
 backup_working|በመስራት ላይ…
 backup_error|ቀዶ ጥገናውን ማጠናቀቅ አልተቻለም። ፋይሉን እና የይለፍ ቃሉን ያረጋግጡ እና እንደገና ይሞክሩ።
+nodes|ኖዶች
+node_add|ኖድ ያክሉ
+node_address|የኖድ አድራሻ
+node_default|ነባሪ ኖድ
+node_make_default|ነባሪ ያድርጉ
+node_remove|ኖድ ያስወግዱ
+node_invalid|ልክ ያልሆነ የኖድ አድራሻ
