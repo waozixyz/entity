@@ -16,7 +16,7 @@ account_guest|Hana akun bak alat nyoe .
 account_local|Akun nyang ka teusimpan bak alat nyoe .
 account_create|Peugot akun .
 account_sign_out|Peuteubiet
-account_create_message|Peugöt akun barô? Profil lokal droeneuh teutap na bak alat nyoe.
+account_create_message|Peugöt akun barô?
 account_sign_out_message|Back up kunci droeneuh dilee. Meunyo hana backup atawa alat laen nyang ka neutamong droeneuh hana jeuet neutamong lom.
 account_changed|Akun nyang ka geupiléh nyan meu-ubah. Buka lom layar nyoe sigohlom neusambong.
 account_read_error|Hana jeuet tabaca atawa ta validasi akun nyang ka teusimpan. Berkas-berkas jih ka jikeubah.
@@ -49,3 +49,4 @@ sign_in|Tamöng
 username|Nan pengguna
 key_import|Impor file kunci
 close|Tutôp
+signed_in_as|Ka tamöng sibagoe %s

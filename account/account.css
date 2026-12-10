@@ -33,3 +33,7 @@
   box-sizing: border-box;
   margin-top: 12px;
 }
+.entity-account-name {
+  font-weight: 600;
+  margin: 4px 0 0;
+}

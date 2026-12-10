@@ -16,7 +16,7 @@ account_guest|Jatebɔ tɛ nin minɛn in kan
 account_local|Jatebɔsɛbɛn min maralen bɛ nin minɛn in kan
 account_create|Jatebɔsɛbɛn dabɔ
 account_sign_out|I bolonɔ bila
-account_create_message|Ka jatebɔsɛbɛn kura da wa? I ka profil min bɛ yan bɛna to nin minɛn in kan.
+account_create_message|Ka jatebɔsɛbɛn kura da wa?
 account_sign_out_message|Aw bɛ aw ka kilisi kɔpi fɔlɔ. Ni kɔpi walima minɛn wɛrɛ donna i bolo i tɛ se ka segin ka don a kɔnɔ.
 account_changed|Jatebɔ sugandilen jiginna. Aw bɛ nin ekran in da wuli kokura sani aw ka taa ɲɛ.
 account_read_error|A ma se ka jatebɔsɛbɛn maralen kalan walima k’a sɛmɛntiya. A ka dosiyew maralen don.
@@ -49,3 +49,4 @@ sign_in|Don
 username|Baarakɛla tɔgɔ
 key_import|Kile fisiye don
 close|A datugu
+signed_in_as|I donna i n'a fɔ ko %s

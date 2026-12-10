@@ -16,7 +16,7 @@ account_guest|ʻAʻohe moʻokāki ma kēia mea hana
 account_local|Mālama ʻia ka moʻokāki ma kēia hāmeʻa
 account_create|Hana i ka mooolelo
 account_sign_out|Haʻalele
-account_create_message|Hana i mooolelo hou? Noho kou moʻolelo kūloko ma kēia hāmeʻa.
+account_create_message|Hana i mooolelo hou?
 account_sign_out_message|E hoʻihoʻi mua i kāu kī. Me ka ʻole o kahi hoʻihoʻi a i ʻole kahi mea i hoʻopaʻa inoa ʻia ʻaʻole hiki iā ʻoe ke hoʻopaʻa inoa hou.
 account_changed|Ua hoololiia ka mooolelo i kohoia. E wehe hou i kēia pale ma mua o ka hoʻomau.
 account_read_error|ʻAʻole hiki ke heluhelu a hōʻoia i ka moʻokāki i mālama ʻia. Ua mālama ʻia kāna mau faila.
@@ -49,3 +49,4 @@ sign_in|E komo
 username|Inoa mea hoʻohana
 key_import|Hoʻokomo i ka waihona kī
 close|Pani
+signed_in_as|Ua komo ʻia ma ke ʻano ʻo %s

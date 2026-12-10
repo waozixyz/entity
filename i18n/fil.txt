@@ -16,7 +16,7 @@ account_guest|Walang account sa device na ito
 account_local|Na-save ang account sa device na ito
 account_create|Lumikha ng account
 account_sign_out|Mag-sign out
-account_create_message|Gumawa ng bagong account? Mananatili sa device na ito ang iyong lokal na profile.
+account_create_message|Gumawa ng bagong account?
 account_sign_out_message|I-back up muna ang iyong susi. Kung walang backup o ibang naka-sign in na device hindi ka makakapag-sign in muli.
 account_changed|Nagbago ang napiling account. Muling buksan ang screen na ito bago magpatuloy.
 account_read_error|Hindi mabasa o mapatunayan ang naka-save na account. Ang mga file nito ay iniingatan.
@@ -49,3 +49,4 @@ sign_in|Mag-sign in
 username|Username
 key_import|I-import ang key file
 close|Isara
+signed_in_as|Naka-sign in bilang %s

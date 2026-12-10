@@ -16,7 +16,7 @@ account_guest|No hi ha cap compte en aquest dispositiu
 account_local|Compte desat en aquest dispositiu
 account_create|Crear compte
 account_sign_out|Tancar la sessió
-account_create_message|Voleu crear un compte nou? El vostre perfil local es queda en aquest dispositiu.
+account_create_message|Voleu crear un compte nou?
 account_sign_out_message|Feu una còpia de seguretat de la vostra clau primer. Sense una còpia de seguretat o un altre dispositiu amb la sessió iniciada, no podeu tornar a iniciar la sessió.
 account_changed|El compte seleccionat ha canviat. Torneu a obrir aquesta pantalla abans de continuar.
 account_read_error|No s'ha pogut llegir ni validar el compte desat. Els seus fitxers s'han conservat.
@@ -49,3 +49,4 @@ sign_in|Inicia la sessió
 username|Nom d'usuari
 key_import|Importa un fitxer de clau
 close|Tanca
+signed_in_as|Has iniciat la sessió com a %s

@@ -16,7 +16,7 @@ account_guest|No hay ninguna cuenta en este dispositivo
 account_local|Cuenta guardada en este dispositivo
 account_create|Crear cuenta
 account_sign_out|Cerrar sesión
-account_create_message|¿Crear una cuenta nueva? Tu perfil local se queda en este dispositivo.
+account_create_message|¿Crear una cuenta nueva?
 account_sign_out_message|Primero haz una copia de tu clave. Sin ella u otro dispositivo con la sesión iniciada, no podrás volver a entrar.
 account_changed|La cuenta seleccionada ha cambiado. Vuelve a abrir esta pantalla antes de continuar.
 account_read_error|No se pudo leer o validar la cuenta guardada. Se han conservado sus archivos.
@@ -49,3 +49,4 @@ sign_in|Iniciar sesión
 username|Nombre de usuario
 key_import|Importar archivo de clave
 close|Cerrar
+signed_in_as|Sesión iniciada como %s

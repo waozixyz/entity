@@ -16,7 +16,7 @@ account_guest|Na tomto zařízení není žádný účet
 account_local|Účet uložený na tomto zařízení
 account_create|Vytvořit účet
 account_sign_out|Odhlásit se
-account_create_message|Vytvořit nový účet? Tvůj místní profil zůstane v tomto zařízení.
+account_create_message|Vytvořit nový účet?
 account_sign_out_message|Nejprve si zálohuj klíč. Bez zálohy nebo jiného přihlášeného zařízení se nebudeš moci znovu přihlásit.
 account_changed|Vybraný účet se změnil. Než budeš pokračovat, otevři tuto obrazovku znovu.
 account_read_error|Uložený účet se nepodařilo přečíst nebo ověřit. Jeho soubory zůstaly zachovány.
@@ -49,3 +49,4 @@ sign_in|Přihlásit se
 username|Uživatelské jméno
 key_import|Importovat soubor s klíčem
 close|Zavřít
+signed_in_as|Přihlášeno jako %s

@@ -16,7 +16,7 @@ account_guest|Mayo nin account sa aparatong ini
 account_local|An account na-save sa aparatong ini
 account_create|Magmukna nin account
 account_sign_out|Magluwas
-account_create_message|Magmukna nin bagong account? An saimong lokal na profile madanay sa device na ini.
+account_create_message|Magmukna nin bagong account?
 account_sign_out_message|I-back up nguna an saimong susi. Kun mayo nin backup o ibang naka-sign-in na aparato dai ka makaka-sign in giraray.
 account_changed|An piniling account nagbago. Buksan giraray an screen na ini bago magpadagos.
 account_read_error|Dai nabasa o na-validate an na-save na account. An mga file kaini itinago.
@@ -49,3 +49,4 @@ sign_in|Mag-sign in
 username|Username
 key_import|I-import an key file
 close|Isara
+signed_in_as|Nakalaog bilang %s

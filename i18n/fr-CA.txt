@@ -16,7 +16,7 @@ account_guest|Aucun compte sur cet appareil
 account_local|Compte enregistré sur cet appareil
 account_create|Créer un compte
 account_sign_out|Déconnexion
-account_create_message|Créer un nouveau compte ? Votre profil local reste sur cet appareil.
+account_create_message|Créer un nouveau compte ?
 account_sign_out_message|Sauvegardez d'abord votre clé. Sans sauvegarde ou sans autre appareil connecté, vous ne pouvez pas vous reconnecter.
 account_changed|Le compte sélectionné a changé. Rouvrez cet écran avant de continuer.
 account_read_error|Impossible de lire ou de valider le compte enregistré. Ses dossiers ont été conservés.
@@ -49,3 +49,4 @@ sign_in|Se connecter
 username|Nom d'utilisateur
 key_import|Importer un fichier de clé
 close|Fermer
+signed_in_as|Connecté en tant que %s

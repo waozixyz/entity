@@ -16,7 +16,7 @@ account_guest|La lit akun i bas perangkat enda .
 account_local|Rekening si isimpan i bas perangkat enda .
 account_create|Erbahan akun .
 account_sign_out|Kenca ndarat .
-account_create_message|Erbahan akun si mbaru? Profil lokalndu tetap i perangkat enda.
+account_create_message|Erbahan akun si mbaru?
 account_sign_out_message|Cadangken lebe kuncindu. Adi la lit cadangan ntah pe alat si deban si nggo masuk, la banci kam masuk mulihi.
 account_changed|Rekening si ipilih e berubah. Buka mulihi layar enda ope denga ilanjutkenndu.
 account_read_error|La banci ibaca ntah pe isahken akun si isimpan. Berkas-berkasna enggo isimpan.
@@ -49,3 +49,4 @@ sign_in|Masuk
 username|Gelar pengguna
 key_import|Impor file kunci
 close|Tutup
+signed_in_as|Enggo masuk bagi %s

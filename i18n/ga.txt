@@ -16,7 +16,7 @@ account_guest|Níl aon chuntas ar an ngléas seo
 account_local|Cuntas sábháilte ar an ngléas seo
 account_create|Cruthaigh cuntas
 account_sign_out|Sínigh amach
-account_create_message|Cruthaigh cuntas nua? Fanann do phróifíl áitiúil ar an ngléas seo.
+account_create_message|Cruthaigh cuntas nua?
 account_sign_out_message|Cúltaca d'eochair ar dtús. Gan cúltaca nó gléas sínithe isteach eile ní féidir leat síniú isteach arís.
 account_changed|Athraíodh an cuntas roghnaithe. Athoscail an scáileán seo sula leanann tú ar aghaidh.
 account_read_error|Níorbh fhéidir an cuntas sábháilte a léamh ná a bhailíochtú. Coinníodh a comhaid.
@@ -49,3 +49,4 @@ sign_in|Sínigh isteach
 username|Ainm úsáideora
 key_import|Iompórtáil comhad eochrach
 close|Dún
+signed_in_as|Sínithe isteach mar %s

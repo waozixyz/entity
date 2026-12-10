@@ -16,7 +16,7 @@ account_guest|Tan wénten akun ring piranti puniki
 account_local|Akun sané kasimpen ring piranti puniki
 account_create|Ngaryanin akun
 account_sign_out|Medal
-account_create_message|Ngaryanin akun anyar? Profil lokal Ragané tetep ring piranti puniki.
+account_create_message|Ngaryanin akun anyar?
 account_sign_out_message|Cadangan dumun kunci druene. Tanpa cadangan utawi piranti sané sampun ngranjing, Sameton nénten prasida ngranjing malih.
 account_changed|Akun sane kapilih punika kauwah. Bukak malih layar puniki sadurung nglanturang.
 account_read_error|Tan prasida ngwacen utawi ngevalidasi akun sane kasimpen. Berkas-berkasnyané sampun kasimpen.
@@ -49,3 +49,4 @@ sign_in|Mlebu
 username|Wasta pengguna
 key_import|Impor berkas kunci
 close|Tutup
+signed_in_as|Sampun macelep pinaka %s

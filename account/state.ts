@@ -1,14 +1,66 @@
 import { signal } from "ziran";
+import type { AccountKeys } from "ziran/mesh-module/keys";
 import {
   clearProfile,
   followProfile,
   pollProfile,
+  profile,
   profileEditable,
   profileStatus,
   profileWriting,
   selectProfile
 } from "../profile/state";
+import type { ProfileStore } from "../profile/store";
+import { pumpProfileSync } from "../profile/sync";
+import type { ProfileSyncScope } from "../profile/sync";
 import type { AccountChange, AccountOperation, AccountStore } from "./store";
+
+let syncAccount: { owner: string; keys: AccountKeys; store: ProfileStore } | undefined;
+
+function syncKeys(accounts: AccountStore, owner: string) {
+  const cached = syncAccount;
+  if (cached !== undefined && cached.owner === owner) {
+    return cached;
+  }
+  const read = accounts.read();
+  if (!read.ok || read.keys === undefined || read.keys.accountId !== owner) {
+    return undefined;
+  }
+  const fresh = { owner, keys: read.keys, store: accounts.profile(owner) };
+  syncAccount = fresh;
+  return fresh;
+}
+
+function syncScope(): ProfileSyncScope | undefined {
+  const session = accountSession();
+  if (session === undefined) {
+    return undefined;
+  }
+  const value = profile.value;
+  if (
+    session.owner === "" ||
+    profileStatus.value !== "ok" ||
+    value.owner_id !== session.owner
+  ) {
+    return undefined;
+  }
+  const accounts = session.store;
+  if (accounts === undefined) {
+    return undefined;
+  }
+  const selected = syncKeys(accounts, session.owner);
+  if (selected === undefined) {
+    return undefined;
+  }
+  return {
+    owner: session.owner,
+    origin: value.nodes[value.preferred],
+    keys: selected.keys,
+    store: selected.store,
+    value: () => profile.value,
+    current: session.current
+  };
+}
 
 let store: AccountStore | undefined;
 let actionOwner = "",
@@ -170,7 +222,8 @@ export function pollAccounts(): boolean {
     refreshed = refreshAccount();
     refreshed = followProfile() || refreshed;
   }
-  return refreshed || changedAccount || changedProfile;
+  const synced = pumpProfileSync(syncScope());
+  return refreshed || changedAccount || changedProfile || synced;
 }
 
 export function requestAccount(action: string) {

@@ -16,7 +16,7 @@ account_guest|Ora ana akun ing piranti iki
 account_local|Akun sing disimpen ing piranti iki
 account_create|Nggawe akun
 account_sign_out|Mlebu metu
-account_create_message|Nggawe akun anyar? Profil lokal sampeyan tetep ana ing piranti iki.
+account_create_message|Nggawe akun anyar?
 account_sign_out_message|Gawe serep kuncimu dhisik. Tanpa serep utawa piranti mlebu liyane sampeyan ora bisa mlebu maneh.
 account_changed|Akun sing dipilih diganti. Bukak maneh layar iki sadurunge nerusake.
 account_read_error|Ora bisa maca utawa ngesyahke akun sing disimpen. File-file kasebut disimpen.
@@ -49,3 +49,4 @@ sign_in|Mlebu
 username|Jeneng panganggo
 key_import|Impor file kunci
 close|Tutup
+signed_in_as|Mlebu minangka %s

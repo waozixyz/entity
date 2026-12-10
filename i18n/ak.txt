@@ -16,7 +16,7 @@ account_guest|Akontaabu biara nni saa afiri yi so
 account_local|Akontaabu a wɔde asie wɔ saa afiri yi so
 account_create|Yɛ akontaabu
 account_sign_out|Fa wo nsa hyɛ ase
-account_create_message|Yɛ akontaabu foforo? Wo profile a ɛwɔ ha no bɛtena mfiri yi so.
+account_create_message|Yɛ akontaabu foforo?
 account_sign_out_message|Di kan kɔ wo safe no so. Sɛ wunni backup anaa device foforo a woahyɛn mu a wuntumi nsan nkɔ mu bio.
 account_changed|Akontaabu a wɔapaw no sesae. San bue saa screen yi ansa na woatoa so.
 account_read_error|Antumi ankenkan anaa annye akontaabu a wɔakora so no antom. Wɔde ne fael ahorow no asie.
@@ -49,3 +49,4 @@ sign_in|Wura mu
 username|Din a wode di dwuma
 key_import|Fa safe fael bra mu
 close|To mu
+signed_in_as|Wo akɔ mu sɛ %s

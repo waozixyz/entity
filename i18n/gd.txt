@@ -16,7 +16,7 @@ account_guest|Chan eil cunntas air an inneal seo
 account_local|Cunntas air a shàbhaladh air an inneal seo
 account_create|Cruthaich cunntas
 account_sign_out|Soidhnig a mach
-account_create_message|Cruthaich cunntas ùr? Fanaidh a' phròifil ionadail agad air an uidheam seo.
+account_create_message|Cruthaich cunntas ùr?
 account_sign_out_message|Cùl suas an iuchair agad an toiseach. Às aonais cùl-taic no inneal soidhnichte eile chan urrainn dhut clàradh a-steach air ais.
 account_changed|Dh'atharraich an cunntas taghte. Fosgail an sgrìn seo a-rithist mus lean thu air adhart.
 account_read_error|Cha b' urrainn dhuinn an cunntas a chaidh a shàbhaladh a leughadh no a dhearbhadh. Chaidh na faidhlichean aige a chumail.
@@ -49,3 +49,4 @@ sign_in|Clàraich a-steach
 username|Ainm-cleachdaiche
 key_import|Ion-phortaich faidhle iuchrach
 close|Dùin
+signed_in_as|Air clàradh a-steach mar %s

@@ -16,7 +16,7 @@ account_guest|Keen kontripuytsioon uf tiise apteelung .
 account_local|Konto kexpaart uf tiise apteelung .
 account_create|Konto mache
 account_sign_out|Aus xraype
-account_create_message|Tuu een nay kontripuytsioon mache? Tayn lokaales Profiil playpt uf tem Keraet.
+account_create_message|Tuu een nay kontripuytsioon mache?
 account_sign_out_message|Tuu tayn xlëcht ëyerst uf phase. Oone een sicherheets kopii orer een aner aanmeldungs apteelung, khanst tuu tich nët tsurik aan xtele.
 account_changed|Te auskesuuchte kontripuytsioon is keënert kep. Tuu tiise xpiichle noch mool uf mache eepst tuu wayter keest.
 account_read_error|Khont net tas kexpaartne kontripuytsioon leese ore valitiire. Sayn fiile sin kehal këp.
@@ -49,3 +49,4 @@ sign_in|Aanmelle
 username|Benutzernoome
 key_import|Schlüsseldatei importiere
 close|Zumache
+signed_in_as|Ingeloggt als %s

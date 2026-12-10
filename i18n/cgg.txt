@@ -16,7 +16,7 @@ account_guest|Tihariho akawunti aha kikwato eki .
 account_local|Akawunti ebiikirwe aha kikwato eki .
 account_create|Taho akawunti
 account_sign_out|Kurugaho
-account_create_message|Okukora akawunti ensya? Purofayiro yaawe y'aha neeguma aha kyoma eki.
+account_create_message|Okukora akawunti ensya?
 account_sign_out_message|Banza ogarukyeho ekishumuruzo kyawe. Hatariho backup nari ekindi kikwato eki orikutaahamu torikubaasa kugaruka kutaahamu.
 account_changed|Akawunti eyatoorainwe ekahinduka. Garuka oigureho ekishushani eki otakagumizamu.
 account_read_error|Tibarikubaasa kushoma nari kuhamya akawunti ebiikire. Fayiro zaayo zibiikwa.
@@ -49,3 +49,4 @@ sign_in|Taaha
 username|Eiziina ry'okukozesa
 key_import|Reeta fairo y'ekisumuruzo
 close|Kinga
+signed_in_as|Waataahamu nka %s

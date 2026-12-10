@@ -16,7 +16,7 @@ account_guest|Kein Konto auf diesem Gerät
 account_local|Konto auf diesem Gerät gespeichert
 account_create|Konto erstellen
 account_sign_out|Abmelden
-account_create_message|Neues Konto erstellen? Dein lokales Profil bleibt auf diesem Gerät.
+account_create_message|Neues Konto erstellen?
 account_sign_out_message|Sichere zuerst deinen Schlüssel. Ohne Sicherung oder ein anderes angemeldetes Gerät kannst du dich nicht erneut anmelden.
 account_changed|Das ausgewählte Konto wurde geändert. Öffne diese Ansicht erneut, bevor du fortfährst.
 account_read_error|Das gespeicherte Konto konnte nicht gelesen oder geprüft werden. Seine Dateien wurden beibehalten.
@@ -49,3 +49,4 @@ sign_in|Anmelden
 username|Benutzername
 key_import|Schlüsseldatei importieren
 close|Schließen
+signed_in_as|Angemeldet als %s

@@ -6,6 +6,7 @@ import type { Profile } from "./model";
 import type { ProfileStore, ProfileWrite } from "./store";
 import type { PictureChoice } from "../pictures/choice";
 import { appDefaultPicture } from "../pictures/defaults";
+import { profileSyncReady } from "./sync";
 
 let store: ProfileStore | undefined;
 let pending:
@@ -182,7 +183,11 @@ export function saveIdentity() {
 }
 
 export function profileLanguageReady(): boolean {
-  return profileStatus.value === "ok" || profileStatus.value === "write-error";
+  const value = profile.value;
+  return (
+    (profileStatus.value === "ok" || profileStatus.value === "write-error") &&
+    profileSyncReady(value.owner_id, value.nodes[value.preferred])
+  );
 }
 
 export function profileLanguage(): string {
@@ -232,6 +237,9 @@ export function migrateProfileLanguage(code: string): string {
     selected.update((value) => {
       if (value.language === "") {
         value.language = code;
+        if (value.language_changed === 0) {
+          value.language_changed = 1;
+        }
       }
       return true;
     })

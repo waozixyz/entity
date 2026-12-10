@@ -16,7 +16,7 @@ account_guest|Tewali akawunti ku kyuma kino
 account_local|Akawunti eterekeddwa ku kyuma kino
 account_create|Tonda akawunti
 account_sign_out|Omukono okuvaayo
-account_create_message|Okukola akawunti empya? Pulofayilo yo ey'omu kitundu esigala ku kyuma kino.
+account_create_message|Okukola akawunti empya?
 account_sign_out_message|Sooka otereke ekisumuluzo kyo. Awatali backup oba ekyuma ekirala ekiyingidde tosobola kuddamu kuyingira.
 account_changed|Akawunti erongooseddwa yakyuka. Ddamu ggulawo screen eno nga tonnagenda mu maaso.
 account_read_error|Teyasobodde kusoma oba kukakasa akawunti eterekeddwa. Fayiro zaayo zikuumiddwa.
@@ -49,3 +49,4 @@ sign_in|Yingira
 username|Erinnya ly'omukozesa
 key_import|Yingiza fayiro y'ekisumuluzo
 close|Ggalawo
+signed_in_as|Oyingidde nga %s

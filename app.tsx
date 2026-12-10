@@ -1,7 +1,11 @@
 import { signal } from "ziran";
 import { systemTheme } from "ziran/mui/system";
 import { t } from "./locale";
-import { languageCodes, languageDirections } from "ziran/i18n/languages";
+import {
+  languageCodes,
+  languageDirections,
+  systemLanguage
+} from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
 import { NativeProfileScreen } from "./screens/native-profile";
 import { profileLanguage, profilePicture } from "./profile/state";
@@ -35,7 +39,8 @@ export function EntityService(request: string): string {
 }
 
 function locale(): number {
-  const code = profileLanguage();
+  const chosen = profileLanguage();
+  const code = chosen !== "" ? chosen : systemLanguage();
   for (let index = 0; index < languageCodes.length; index++) {
     if (languageCodes[index] === code) {
       return index;

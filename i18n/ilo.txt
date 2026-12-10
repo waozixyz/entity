@@ -16,7 +16,7 @@ account_guest|Awan ti account iti daytoy nga alikamen
 account_local|Naidulin ti account iti daytoy nga alikamen
 account_create|Mangaramid ti account
 account_sign_out|Agpirma
-account_create_message|Mangaramid ti baro nga account? Agtalinaed ti lokal a profilemo iti daytoy a device.
+account_create_message|Mangaramid ti baro nga account?
 account_sign_out_message|I-back up nga umuna ti tulbekmo. No awan ti backup wenno sabali pay a signed-in device saanmo a mabalin ti ag-sign back.
 account_changed|Nagbaliw ti napili nga account. Luktan manen daytoy nga iskrin sakbay nga ituloy.
 account_read_error|Saan a mabasa wenno mapasingkedan ti naidulin nga account. Naidulin dagiti file-na.
@@ -49,3 +49,4 @@ sign_in|Sumrek
 username|Nagan ti agus-usar
 key_import|I-import ti key file
 close|Iserra
+signed_in_as|Nakastrek kas %s

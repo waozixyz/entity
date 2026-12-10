@@ -16,7 +16,7 @@ account_guest|אין חשבון במכשיר זה
 account_local|החשבון נשמר במכשיר זה
 account_create|צור חשבון
 account_sign_out|צא
-account_create_message|ליצור חשבון חדש? הפרופיל המקומי שלך נשאר במכשיר הזה.
+account_create_message|ליצור חשבון חדש?
 account_sign_out_message|גבה תחילה את המפתח שלך. ללא גיבוי או מכשיר אחר מחובר לא ניתן להיכנס חזרה.
 account_changed|החשבון שנבחר השתנה. פתח מחדש את המסך הזה לפני שתמשיך.
 account_read_error|לא ניתן היה לקרוא או לאמת את החשבון השמור. התיקים שלה נשמרו.
@@ -49,3 +49,4 @@ sign_in|התחברות
 username|שם משתמש
 key_import|ייבוא קובץ מפתח
 close|סגירה
+signed_in_as|מחובר בתור %s

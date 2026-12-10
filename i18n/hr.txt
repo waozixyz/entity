@@ -16,7 +16,7 @@ account_guest|Nema računa na ovom uređaju
 account_local|Račun spremljen na ovom uređaju
 account_create|Kreirajte račun
 account_sign_out|Odjava
-account_create_message|Napraviti novi račun? Vaš lokalni profil ostaje na ovom uređaju.
+account_create_message|Napraviti novi račun?
 account_sign_out_message|Prvo napravite sigurnosnu kopiju ključa. Bez sigurnosne kopije ili drugog uređaja na koji ste prijavljeni ne možete se ponovno prijaviti.
 account_changed|Odabrani račun je promijenjen. Ponovno otvorite ovaj zaslon prije nastavka.
 account_read_error|Nije moguće pročitati ili potvrditi spremljeni račun. Njegovi dosjei su sačuvani.
@@ -49,3 +49,4 @@ sign_in|Prijava
 username|Korisničko ime
 key_import|Uvezi datoteku ključa
 close|Zatvori
+signed_in_as|Prijavljeni ste kao %s

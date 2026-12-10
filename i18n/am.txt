@@ -16,7 +16,7 @@ account_guest|በዚህ መሣሪያ ላይ ምንም መለያ የለም።
 account_local|መለያ በዚህ መሣሪያ ላይ ተቀምጧል
 account_create|መለያ ይፍጠሩ
 account_sign_out|ዘግተህ ውጣ
-account_create_message|አዲስ መለያ ይፍጠሩ? የአካባቢ መገለጫዎ በዚህ መሣሪያ ላይ ይቆያል።
+account_create_message|አዲስ መለያ ይፍጠሩ?
 account_sign_out_message|መጀመሪያ ቁልፍህን ምትኬ አስቀምጥ። ያለ ምትኬ ወይም ሌላ በመለያ የገባ መሳሪያ ተመልሰው መግባት አይችሉም።
 account_changed|የተመረጠው መለያ ተቀይሯል። ከመቀጠልዎ በፊት ይህን ማያ ገጽ እንደገና ይክፈቱት።
 account_read_error|የተቀመጠውን መለያ ማንበብ ወይም ማረጋገጥ አልተቻለም። ፋይሎቹ ተጠብቀዋል።
@@ -49,3 +49,4 @@ sign_in|ግባ
 username|የተጠቃሚ ስም
 key_import|የቁልፍ ፋይል አስመጣ
 close|ዝጋ
+signed_in_as|እንደ %s ገብተዋል

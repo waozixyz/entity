@@ -16,7 +16,7 @@ account_guest|No account on this device
 account_local|Account saved on this device
 account_create|Luo tili
 account_sign_out|Kirjaudu ulos
-account_create_message|Luodaanko uusi tili? Paikallinen profiilisi säilyy tällä laitteella.
+account_create_message|Luodaanko uusi tili?
 account_sign_out_message|Varmuuskopioi ensin avain. Et voi kirjautua takaisin ilman varmuuskopiota tai toista sisäänkirjautunutta laitetta.
 account_changed|The selected account changed. Avaa tämä näyttö uudelleen ennen kuin jatkat.
 account_read_error|Tallennettua tiliä ei voitu lukea tai vahvistaa. Its files have been kept.
@@ -49,3 +49,4 @@ sign_in|Kirjaudu sisään
 username|Käyttäjänimi
 key_import|Tuo avaintiedosto
 close|Sulje
+signed_in_as|Kirjauduttu käyttäjänä %s

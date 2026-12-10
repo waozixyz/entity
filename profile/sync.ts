@@ -1,0 +1,679 @@
+import { parseJson, randomId, signal } from "ziran";
+import { decodeHex } from "ziran/bytes/hex";
+import { isObject } from "ziran/json/json";
+import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
+import type { AccountKeys, KeyProvider } from "ziran/mesh-module/keys";
+import type { BoundSession, LoginResult } from "ziran/mesh-module/login";
+import type { LoginOptions } from "ziran/mesh-module/login";
+import type { ClientId } from "ziran/mesh-module/client-id";
+import type { RegistrationHint } from "ziran/mesh-module/records";
+import type { SyncOptions, SyncResult } from "ziran/mesh-module/sync";
+import { sessionValid } from "ziran/mesh-module/session";
+import { createDevice, readDeviceSeed } from "ziran/mesh-module/device";
+import type { DeviceIdentity, DeviceProvider } from "ziran/mesh-module/device";
+import {
+  entityRecordCollection,
+  entityRecordEnvelope,
+  entityRecordKind,
+  entityRecordNonceText,
+  openEntityRecord,
+  sealEntityRecord
+} from "ziran/mesh-module/entity";
+import { decodeUtf8, encodeUtf8 } from "ziran/text/utf8";
+import { formatUtc } from "ziran/time/utc";
+import { appearanceId, appearanceSchema } from "../appearance";
+import type { Profile } from "./model";
+import type { ProfileStore, ProfileWrite } from "./store";
+import { rememberAccount } from "../account/known";
+import {
+  mergeAppearanceRecord,
+  mergeProfileRecord,
+  profileKind,
+  profileRecordClock,
+  profileRecordId,
+  profileSchema,
+  writeAppearanceRecord,
+  writeProfileRecord
+} from "./records";
+
+export interface ProfileSyncDeps {
+  storage: DocumentStorage;
+  client: () => ClientId;
+  session: { value?: BoundSession };
+  login: (options: LoginOptions) => {
+    poll: () => LoginResult;
+    cancel: () => LoginResult;
+  };
+  sync: (options: SyncOptions) => { poll: () => SyncResult; cancel: () => SyncResult };
+  keys: KeyProvider;
+  device: DeviceProvider;
+  now: () => number;
+}
+
+export interface ProfileSyncScope {
+  owner: string;
+  origin: string;
+  keys: AccountKeys;
+  store: ProfileStore;
+  value: () => Profile;
+  current: () => boolean;
+}
+
+interface SyncState {
+  origin: string;
+  since: number;
+  cursor: string;
+  pulled: boolean;
+  appearance: number;
+  profile: number;
+  registered?: RegistrationHint;
+}
+
+const interval = 60000;
+const delay = 2000;
+const retryDelay = 30000;
+const plainLimit = 146432;
+
+let deps: ProfileSyncDeps | undefined;
+let scopeKey = "";
+let state: SyncState | undefined;
+let device: DeviceIdentity | undefined;
+let login: { poll: () => LoginResult; cancel: () => LoginResult } | undefined;
+let request: { poll: () => SyncResult; cancel: () => SyncResult } | undefined;
+let uploads = { appearance: -1, profile: -1 };
+let received = { appearance: -1, profile: -1 };
+let merging: { write: DocumentWrite; response: Record<string, unknown> } | undefined;
+let nextRound = 0;
+let rounds = 0;
+
+export const profileSynced = signal(""),
+  profileSyncStatus = signal("idle");
+
+export function connectProfileSync(value: ProfileSyncDeps) {
+  deps = value;
+}
+
+function stateName(owner: string): string {
+  return "profile-sync." + owner + ".json";
+}
+
+function freshState(origin: string): SyncState {
+  return { origin, since: 0, cursor: "", pulled: false, appearance: 0, profile: 0 };
+}
+
+function number(value: unknown): number {
+  return typeof value === "number" && Math.floor(value) === value && value >= 0
+    ? value
+    : -1;
+}
+
+function readState(storage: DocumentStorage, owner: string, origin: string): SyncState {
+  const document = storage.read(stateName(owner));
+  if (!document.ok || document.missing) {
+    return freshState(origin);
+  }
+  const parsed = parseJson(document.text);
+  if (!parsed.ok || !isObject(parsed.value) || parsed.value.origin !== origin) {
+    return freshState(origin);
+  }
+  const v = parsed.value;
+  const since = number(v.since),
+    appearance = number(v.appearance),
+    profile = number(v.profile);
+  if (since < 0 || appearance < 0 || profile < 0 || typeof v.cursor !== "string") {
+    return freshState(origin);
+  }
+  const result: SyncState = {
+    origin,
+    since,
+    cursor: v.cursor,
+    pulled: v.pulled === true,
+    appearance,
+    profile
+  };
+  if (isObject(v.registered)) {
+    result.registered = v.registered as unknown as RegistrationHint;
+  }
+  return result;
+}
+
+function saveState(storage: DocumentStorage, owner: string, value: SyncState): boolean {
+  const name = stateName(owner);
+  const current = storage.read(name);
+  if (!current.ok) {
+    return false;
+  }
+  const version = current.missing ? { missing: true } : { text: current.text };
+  return storage.writeIf(name, JSON.stringify(value), version) !== undefined;
+}
+
+function deviceIdentity(storage: DocumentStorage, provider: DeviceProvider) {
+  if (device !== undefined) {
+    return device;
+  }
+  const saved = storage.read("device.key");
+  if (!saved.ok) {
+    return undefined;
+  }
+  if (!saved.missing) {
+    const read = readDeviceSeed(saved.text, provider);
+    if (read.ok) {
+      device = read.identity;
+      return device;
+    }
+    return undefined;
+  }
+  const created = createDevice(provider);
+  if (!created.ok) {
+    return undefined;
+  }
+  const seed = created.identity.exportSeed();
+  if (
+    seed === undefined ||
+    storage.writeIf("device.key", seed, { missing: true }) === undefined
+  ) {
+    created.identity.release();
+    return undefined;
+  }
+  device = created.identity;
+  return device;
+}
+
+function random64(): string | undefined {
+  return randomId() + randomId();
+}
+
+function nonce(): number[] | undefined {
+  const bytes = decodeHex(randomId() + randomId());
+  if (bytes === undefined) {
+    return undefined;
+  }
+  const result: number[] = [];
+  for (let i = 0; i < 24; i++) {
+    result.push(bytes[i]);
+  }
+  return result;
+}
+
+function sealed(
+  privateKey: number[],
+  owner: string,
+  id: string,
+  schema: string,
+  document: string,
+  changed: number
+): string | undefined {
+  const collection = entityRecordCollection(profileKind);
+  const bytes = nonce();
+  if (collection === undefined || bytes === undefined) {
+    return undefined;
+  }
+  const text = sealEntityRecord(
+    privateKey,
+    { account_id: owner, kind: profileKind, id, schema },
+    encodeUtf8(document),
+    bytes
+  );
+  const nonceText = entityRecordNonceText(bytes);
+  if (text === undefined || nonceText === undefined) {
+    return undefined;
+  }
+  return JSON.stringify({
+    collection,
+    id,
+    key_id: "entity-v1",
+    nonce: nonceText,
+    ciphertext: text,
+    updated_at: formatUtc(changed),
+    schema_version: 1
+  });
+}
+
+function body(
+  scope: ProfileSyncScope,
+  client: string,
+  value: Profile
+): string | undefined {
+  const current = state as SyncState;
+  const privateKey = decodeHex(scope.keys.privateKey);
+  if (privateKey === undefined) {
+    return undefined;
+  }
+  uploads = { appearance: -1, profile: -1 };
+  let records = "";
+  if (current.pulled) {
+    if (value.appearance_changed > current.appearance) {
+      const document = writeAppearanceRecord(value);
+      const record =
+        document === undefined
+          ? undefined
+          : sealed(
+              privateKey,
+              scope.owner,
+              appearanceId,
+              appearanceSchema,
+              document,
+              value.appearance_changed
+            );
+      if (record !== undefined) {
+        records += record;
+        uploads.appearance = value.appearance_changed;
+      }
+    }
+    const clock = profileRecordClock(value);
+    if (clock > current.profile) {
+      const record = sealed(
+        privateKey,
+        scope.owner,
+        profileRecordId,
+        profileSchema,
+        writeProfileRecord(value),
+        clock
+      );
+      if (record !== undefined) {
+        records += (records === "" ? "" : ",") + record;
+        uploads.profile = clock;
+      }
+    }
+  }
+  for (let i = 0; i < privateKey.length; i++) {
+    privateKey[i] = 0;
+  }
+  return (
+    '{"protocol_version":6,"app_id":"entity","user_id_hash":"' +
+    scope.owner +
+    '","client_id":"' +
+    client +
+    '","since_server_version":' +
+    current.since +
+    ',"encrypted_records_only":true,"record_limit":16' +
+    (current.cursor !== "" ? ',"record_cursor":' + current.cursor : "") +
+    ',"encrypted_records":[' +
+    records +
+    "]}"
+  );
+}
+
+function openRecord(
+  scope: ProfileSyncScope,
+  privateKey: number[],
+  record: Record<string, unknown>
+): { id: string; document: string } | undefined {
+  const collection = record.collection,
+    id = record.id,
+    cipher = record.ciphertext;
+  if (
+    typeof collection !== "string" ||
+    entityRecordKind(collection) !== profileKind ||
+    typeof id !== "string" ||
+    (id !== appearanceId && id !== profileRecordId) ||
+    record.key_id !== "entity-v1" ||
+    typeof cipher !== "string" ||
+    (record.deleted_at !== undefined && record.deleted_at !== 0)
+  ) {
+    return undefined;
+  }
+  const envelope = entityRecordEnvelope(cipher);
+  const envelopeText = envelope === undefined ? undefined : decodeUtf8(envelope);
+  if (envelopeText === undefined) {
+    return undefined;
+  }
+  const opened = openEntityRecord(
+    privateKey,
+    { account_id: scope.owner, kind: profileKind, id, schema: "" },
+    envelopeText,
+    plainLimit
+  );
+  if (
+    opened === undefined ||
+    opened.schema !== (id === appearanceId ? appearanceSchema : profileSchema)
+  ) {
+    return undefined;
+  }
+  const document = decodeUtf8(opened.plaintext);
+  return document === undefined ? undefined : { id, document };
+}
+
+function receivedClock(id: string, document: string): number {
+  const parsed = parseJson(document);
+  if (!parsed.ok || !isObject(parsed.value)) {
+    return -1;
+  }
+  const v = parsed.value;
+  if (id === appearanceId) {
+    return number(v.appearance_changed);
+  }
+  return Math.max(
+    number(v.identity_changed),
+    number(v.nodes_changed),
+    number(v.language_changed)
+  );
+}
+
+function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
+  const found: { id: string; document: string }[] = [];
+  received = { appearance: -1, profile: -1 };
+  const changes = response.changes;
+  const list = isObject(changes) ? changes.encrypted_records : undefined;
+  if (!Array.isArray(list)) {
+    return found;
+  }
+  const privateKey = decodeHex(scope.keys.privateKey);
+  if (privateKey === undefined) {
+    return found;
+  }
+  for (let i = 0; i < list.length; i++) {
+    const item = list[i];
+    if (isObject(item)) {
+      const opened = openRecord(scope, privateKey, item as Record<string, unknown>);
+      if (opened !== undefined) {
+        found.push(opened);
+        const clock = receivedClock(opened.id, opened.document);
+        if (opened.id === appearanceId) {
+          received.appearance = Math.max(received.appearance, clock);
+        } else {
+          received.profile = Math.max(received.profile, clock);
+        }
+      }
+    }
+  }
+  for (let i = 0; i < privateKey.length; i++) {
+    privateKey[i] = 0;
+  }
+  return found;
+}
+
+function merge(
+  scope: ProfileSyncScope,
+  response: Record<string, unknown>
+): ProfileWrite | undefined {
+  const records = incoming(scope, response);
+  if (records.length === 0) {
+    return undefined;
+  }
+  let changed = false;
+  const write = scope.store.update((value) => {
+    for (let i = 0; i < records.length; i++) {
+      const merged =
+        records[i].id === appearanceId
+          ? mergeAppearanceRecord(value, records[i].document)
+          : mergeProfileRecord(value, records[i].document);
+      changed = merged || changed;
+    }
+    return changed;
+  });
+  return changed ? write : undefined;
+}
+
+function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boolean {
+  const current = state as SyncState;
+  const storage = (deps as ProfileSyncDeps).storage;
+  const version = number(response.server_version);
+  if (version < 0) {
+    return false;
+  }
+  if (uploads.appearance > current.appearance) {
+    current.appearance = uploads.appearance;
+  }
+  if (uploads.profile > current.profile) {
+    current.profile = uploads.profile;
+  }
+  const read = scope.store.read();
+  if (read.ok) {
+    if (
+      received.appearance >= 0 &&
+      read.value.appearance_changed <= received.appearance
+    ) {
+      current.appearance = Math.max(current.appearance, read.value.appearance_changed);
+    }
+    const clock = profileRecordClock(read.value);
+    if (received.profile >= 0 && clock <= received.profile) {
+      current.profile = Math.max(current.profile, clock);
+    }
+  }
+  received = { appearance: -1, profile: -1 };
+  const cursor = response.record_cursor;
+  current.cursor = isObject(cursor) ? JSON.stringify(cursor) : "";
+  const more = current.cursor !== "";
+  if (!more && response.changes_complete !== false) {
+    current.since = version;
+    current.pulled = true;
+  }
+  if (!saveState(storage, scope.owner, current)) {
+    return false;
+  }
+  if (current.pulled) {
+    profileSynced.value = scope.owner + "\n" + scope.origin;
+  }
+  return true;
+}
+
+function dirty(value: Profile): boolean {
+  const current = state as SyncState;
+  return (
+    value.appearance_changed > current.appearance ||
+    profileRecordClock(value) > current.profile
+  );
+}
+
+function stop() {
+  if (login !== undefined) {
+    login.cancel();
+  }
+  if (request !== undefined) {
+    request.cancel();
+  }
+  login = undefined;
+  request = undefined;
+  merging = undefined;
+}
+
+export function profileSyncReady(owner: string, origin: string): boolean {
+  if (owner === "" || profileSynced.value === owner + "\n" + origin) {
+    return true;
+  }
+  const d = deps;
+  if (d === undefined || readState(d.storage, owner, origin).pulled !== true) {
+    return false;
+  }
+  profileSynced.value = owner + "\n" + origin;
+  return true;
+}
+
+function begin(scope: ProfileSyncScope, time: number): void {
+  const d = deps as ProfileSyncDeps;
+  const client = d.client();
+  if (client.state !== "ready") {
+    if (client.state === "error") {
+      nextRound = time + retryDelay;
+    }
+    return;
+  }
+  const identity = deviceIdentity(d.storage, d.device);
+  if (identity === undefined) {
+    profileSyncStatus.value = "failed";
+    nextRound = time + retryDelay;
+    return;
+  }
+  const session = d.session.value;
+  if (
+    session === undefined ||
+    session.origin !== scope.origin ||
+    session.accountId !== scope.owner ||
+    session.clientId !== client.id ||
+    !sessionValid(session.value, d.now())
+  ) {
+    d.session.value = undefined;
+    login = d.login({
+      origin: scope.origin,
+      identity: {
+        accountId: scope.owner,
+        publicKey: scope.keys.publicKey,
+        clientId: client.id,
+        restore: false
+      },
+      sign: (message) => {
+        const signed = d.keys.sign(scope.keys.privateKey, message);
+        return signed.ok ? signed.signature : undefined;
+      },
+      now: d.now
+    });
+    profileSyncStatus.value = "syncing";
+    return;
+  }
+  const read = scope.store.read();
+  if (!read.ok) {
+    nextRound = time + retryDelay;
+    return;
+  }
+  const text = body(scope, client.id, read.value);
+  if (text === undefined) {
+    profileSyncStatus.value = "failed";
+    nextRound = time + retryDelay;
+    return;
+  }
+  const current = state as SyncState;
+  const options: SyncOptions = {
+    origin: scope.origin,
+    account: { accountId: scope.owner, clientId: client.id },
+    appId: "entity",
+    session,
+    device: identity.device,
+    sign: (message) => {
+      const signed = d.keys.sign(scope.keys.privateKey, message);
+      return signed.ok ? signed.signature : undefined;
+    },
+    now: d.now,
+    random: random64,
+    body: text
+  };
+  if (current.registered !== undefined) {
+    options.registered = current.registered;
+  }
+  request = d.sync(options);
+  rounds++;
+  profileSyncStatus.value = "syncing";
+}
+
+export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
+  const d = deps;
+  if (d === undefined) {
+    return false;
+  }
+  const key = scope === undefined ? "" : scope.owner + "\n" + scope.origin;
+  if (key !== scopeKey) {
+    stop();
+    scopeKey = key;
+    state =
+      scope === undefined ? undefined : readState(d.storage, scope.owner, scope.origin);
+    nextRound = 0;
+    rounds = 0;
+    profileSyncStatus.value = scope === undefined ? "idle" : "pending";
+    if (state !== undefined && state.pulled && scope !== undefined) {
+      profileSynced.value = key;
+    }
+  }
+  if (scope === undefined || state === undefined || !scope.current()) {
+    return false;
+  }
+  const time = Date.now();
+  if (merging !== undefined) {
+    const write = merging.write;
+    if (write.done()) {
+      const response = merging.response;
+      merging = undefined;
+      if (!finish(scope, response)) {
+        nextRound = time + retryDelay;
+        profileSyncStatus.value = "failed";
+      }
+      return true;
+    }
+    if (write.conflict() || write.failed()) {
+      merging = undefined;
+      nextRound = time + delay;
+    }
+    return false;
+  }
+  if (login !== undefined) {
+    const result = login.poll();
+    if (result.state === "pending") {
+      return false;
+    }
+    login = undefined;
+    if (result.state === "ready") {
+      d.session.value = result.session;
+      const value = result.session.value;
+      if (value.aliasKnown && value.alias !== "") {
+        rememberAccount(scope.owner, value.alias);
+      }
+      nextRound = 0;
+    } else {
+      profileSyncStatus.value = "failed";
+      nextRound = time + retryDelay;
+    }
+    return false;
+  }
+  if (request !== undefined) {
+    const result = request.poll();
+    if (result.state === "pending") {
+      return false;
+    }
+    request = undefined;
+    if (result.state !== "ready" || result.status !== 200) {
+      if (result.state === "ready" && result.status === 401) {
+        d.session.value = undefined;
+      }
+      if (result.state === "error" && result.code === 7) {
+        d.session.value = undefined;
+      }
+      profileSyncStatus.value = "failed";
+      nextRound = time + retryDelay;
+      return false;
+    }
+    if (result.registration !== null) {
+      (state as SyncState).registered = result.registration;
+    }
+    const parsed = parseJson(result.body);
+    if (!parsed.ok || !isObject(parsed.value)) {
+      profileSyncStatus.value = "failed";
+      nextRound = time + retryDelay;
+      return false;
+    }
+    const response = parsed.value as Record<string, unknown>;
+    const write = merge(scope, response);
+    if (write !== undefined && write.ok) {
+      merging = { write: write.write, response };
+      return false;
+    }
+    if (write !== undefined && !write.ok) {
+      profileSyncStatus.value = "failed";
+      nextRound = time + retryDelay;
+      return false;
+    }
+    if (!finish(scope, response)) {
+      profileSyncStatus.value = "failed";
+      nextRound = time + retryDelay;
+      return false;
+    }
+    const pending = (state as SyncState).cursor !== "" || dirty(scope.value());
+    profileSyncStatus.value = pending ? "syncing" : "synced";
+    nextRound = pending && rounds < 32 ? 0 : time + interval;
+    if (!pending) {
+      rounds = 0;
+    }
+    return true;
+  }
+  if (time < nextRound) {
+    if (
+      !(state as SyncState).pulled ||
+      nextRound - time <= delay ||
+      !dirty(scope.value())
+    ) {
+      return false;
+    }
+    nextRound = time + delay;
+    return false;
+  }
+  begin(scope, time);
+  return false;
+}

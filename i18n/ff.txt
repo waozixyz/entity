@@ -16,7 +16,7 @@ account_guest|Alaa konte e nder ooɗoo kaɓirgal
 account_local|Konte keɓtinaaɗe e ooɗoo kaɓirgal
 account_create|Sosde konte
 account_sign_out|Siynude yaltude
-account_create_message|Sosde konte kese? Profil maa nokkuuru ina heddoo e kaɓirgal ngal.
+account_create_message|Sosde konte kese?
 account_sign_out_message|Backup key maa ko adii. So a alaa backup walla kaɓirgal goɗɗal naatngal a waawaa naatde.
 account_changed|Konte cuɓaaɗe ɗee mbayliima. Uddit ndee ekran hade maa jokkude.
 account_read_error|Waawaa janngude walla tabitinde konte hisnaaɗe ɗee. Dosiyeeji mayre keɓaama.
@@ -49,3 +49,4 @@ sign_in|Seŋo
 username|Innde kuutoroowo
 key_import|Naatnu fiilde coktirgal
 close|Uddu
+signed_in_as|A naatii ko %s

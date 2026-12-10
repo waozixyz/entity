@@ -16,7 +16,7 @@ account_guest|Compte moko te na dispositif oyo
 account_local|Compte oyo ebombami na aparɛyi oyo
 account_create|Kosala compte
 account_sign_out|Kobima na maboko
-account_create_message|Kosala compte ya sika? Profil na yo ya esika etikalaka na aparey oyo.
+account_create_message|Kosala compte ya sika?
 account_sign_out_message|Salá liboso sauvegarde ya fungola na yo. Soki ozali na sauvegarde to dispositif mosusu oyo okɔti te okoki kokɔta lisusu te.
 account_changed|Compte oyo eponami ebongwanaki. Fungola lisusu écran oyo liboso ya kokoba.
 account_read_error|Ekokaki te kotanga to ko valider compte oyo ebombami. Ba dossiers na yango ebombami.
@@ -49,3 +49,4 @@ sign_in|Kota
 username|Nkombo ya mosaleli
 key_import|Kotisa fichier ya fungola
 close|Kanga
+signed_in_as|Okoti lokola %s

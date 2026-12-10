@@ -142,6 +142,7 @@ export function RecoveryDialog(props: { locale: () => number }) {
             }
             id="entity-backup-password"
             type="password"
+            autofocus={accountAction.value === "restore" && backupAccount.value !== ""}
             autocomplete={
               accountAction.value === "backup" ? "new-password" : "current-password"
             }

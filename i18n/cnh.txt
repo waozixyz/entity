@@ -16,7 +16,7 @@ account_guest|Hi thilri ah hin account a um lo
 account_local|Hi thilri ah chiahmi account
 account_create|Account ser
 account_sign_out|Chuah
-account_create_message|Account thar ser? Na profile cu hi device ah hin a um ko lai.
+account_create_message|Account thar ser?
 account_sign_out_message|Na tawhfung kha backup tuah hmasa. Backup asiloah a dang luhnak thilri um loin na lut ṭhan kho lai lo.
 account_changed|Thimmi account cu aa thleng. Pehzulh hlanah hi screen hi on tthan.
 account_read_error|A chiahmi account kha rel khawh le fehter khawh a si lo. A file pawl cu chiah an si cang.
@@ -49,3 +49,4 @@ sign_in|Luh
 username|Hmangtu min
 key_import|Key file chuah
 close|Khar
+signed_in_as|%s in na lut cang

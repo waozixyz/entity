@@ -16,7 +16,7 @@ account_guest|Lang dong akun bani perangkat on
 account_local|Akun na isimpan bani perangkat on
 account_create|Mambahen akun
 account_sign_out|Kaluar
-account_create_message|Mambahen akun na baru? Profil lokalmu tinggal i perangkat on.
+account_create_message|Mambahen akun na baru?
 account_sign_out_message|Bahen ma lobei kunci nasiam. Anggo lang dong cadangan atap alat na legan na dob masuk, lang boi nasiam masuk use.
 account_changed|Akun na ipilih domma mubah. Buka use layar on paima manoruskon.
 account_read_error|Lang boi mambasa atap pe mangsahkon akun na dob isimpan. Berkas-berkasni domma isimpan.
@@ -49,3 +49,4 @@ sign_in|Masuk
 username|Goran pangguna
 key_import|Impor file kunci
 close|Tutup
+signed_in_as|Domma masuk songon %s

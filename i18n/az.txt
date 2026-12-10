@@ -16,7 +16,7 @@ account_guest|Bu cihazda hesab yoxdur
 account_local|Bu cihazda saxlanılan hesab
 account_create|Hesab yaradın
 account_sign_out|Çıxın
-account_create_message|Yeni hesab yaradın? Yerli profiliniz bu cihazda qalır.
+account_create_message|Yeni hesab yaradın?
 account_sign_out_message|Əvvəlcə açarınızın ehtiyat nüsxəsini çıxarın. Yedəkləmə və ya daxil olduğunuz başqa cihaz olmadan yenidən daxil ola bilməzsiniz.
 account_changed|Seçilmiş hesab dəyişdi. Davam etməzdən əvvəl bu ekranı yenidən açın.
 account_read_error|Saxlanmış hesabı oxumaq və ya təsdiqləmək mümkün olmadı. Onun sənədləri saxlanılıb.
@@ -49,3 +49,4 @@ sign_in|Daxil ol
 username|İstifadəçi adı
 key_import|Açar faylını idxal et
 close|Bağla
+signed_in_as|%s kimi daxil olundu

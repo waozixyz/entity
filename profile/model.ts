@@ -21,6 +21,9 @@ export interface Profile extends Appearance {
   name: string;
   intention: string;
   language: string;
+  identity_changed: number;
+  nodes_changed: number;
+  language_changed: number;
   pictures: number;
   theme: number;
   accent: number;
@@ -45,6 +48,9 @@ export function defaultProfile(): Profile {
     name: "",
     intention: "",
     language: "",
+    identity_changed: 0,
+    nodes_changed: 0,
+    language_changed: 0,
     picture_kind: picture.picture_kind,
     picture: picture.picture,
     abstract_picture: picture.abstract_picture,
@@ -148,6 +154,9 @@ export function readProfile(document: string): Profile | undefined {
   result.abstract_picture = number("abstract_picture", 0, abstractCount - 1, 0);
   result.set_picture = number("set_picture", 0, setImages.length - 1, 0);
   result.appearance_changed = number("appearance_changed", 0, 9007199254740991, 0);
+  result.identity_changed = number("identity_changed", 0, 9007199254740991, 0);
+  result.nodes_changed = number("nodes_changed", 0, 9007199254740991, 0);
+  result.language_changed = number("language_changed", 0, 9007199254740991, 0);
   const appDefault = field("app_picture_default");
   if (appDefault !== undefined && appDefault !== true) {
     return undefined;
@@ -173,6 +182,9 @@ export function readProfile(document: string): Profile | undefined {
     result.abstract_picture < 0 ||
     result.set_picture < 0 ||
     result.appearance_changed < 0 ||
+    result.identity_changed < 0 ||
+    result.nodes_changed < 0 ||
+    result.language_changed < 0 ||
     result.pictures < 1 ||
     !(result.pictures & (1 << result.picture)) ||
     result.theme < 0 ||
@@ -270,6 +282,49 @@ function quote(value: string): string {
   return result + '"';
 }
 
+function clock(name: string, value: number): string {
+  return value > 0 ? ',"' + name + '":' + value : "";
+}
+
+function sameNodes(a: Profile, b: Profile): boolean {
+  if (a.preferred !== b.preferred || a.nodes.length !== b.nodes.length) {
+    return false;
+  }
+  for (let i = 0; i < a.nodes.length; i++) {
+    if (a.nodes[i] !== b.nodes[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function later(previous: number, now: number): number {
+  return now > previous ? now : previous + 1;
+}
+
+export function stampProfile(previous: Profile, next: Profile, now: number) {
+  if (
+    next.identity_changed === previous.identity_changed &&
+    (next.name !== previous.name || next.intention !== previous.intention)
+  ) {
+    next.identity_changed = later(previous.identity_changed, now);
+  }
+  if (next.nodes_changed === previous.nodes_changed && !sameNodes(previous, next)) {
+    next.nodes_changed = later(previous.nodes_changed, now);
+  }
+  if (
+    next.language_changed === previous.language_changed &&
+    next.language !== previous.language
+  ) {
+    next.language_changed = later(previous.language_changed, now);
+  }
+}
+
+export function copyProfile(value: Profile): Profile {
+  const copy = readProfile(writeProfile(value) ?? "");
+  return copy === undefined ? value : copy;
+}
+
 export function writeProfile(value: Profile): string | undefined {
   let nodes = "",
     extensions = "";
@@ -307,6 +362,9 @@ export function writeProfile(value: Profile): string | undefined {
     (value.picture_kind === 3 ? ',"set_picture":' + value.set_picture : "") +
     ',"appearance_changed":' +
     value.appearance_changed +
+    clock("identity_changed", value.identity_changed) +
+    clock("nodes_changed", value.nodes_changed) +
+    clock("language_changed", value.language_changed) +
     (value.app_picture_default === true ? ',"app_picture_default":true' : "") +
     ',"host_navigation":' +
     (value.host_navigation ? 1 : 0) +

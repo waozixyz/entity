@@ -16,7 +16,7 @@ account_guest|Бу махсулатта эсап ёкъ .
 account_local|Бу махсулатта сакълангъан эсап .
 account_create|Эсапны яратмакъ .
 account_sign_out|Чыкъмакъ .
-account_create_message|Янъы эсап япмакъ керекми? Ерли профилинъиз бу джиазда къала.
+account_create_message|Янъы эсап япмакъ керекми?
 account_sign_out_message|Башта анахтарынъызнынъ архивини япынъыз. Запас копиясыз я да башкъа ичери кирген махсулатсыз сиз кене ичери кирип оламазсынъыз.
 account_changed|Сайлангъан эсап денъишти. Девам этмезден эвель, бу экранны кене ачынъыз.
 account_read_error|Сакълангъан эсапны окъуп я да тасдыкълап оламады. Онынъ файллары сакъланды.
@@ -49,3 +49,4 @@ sign_in|Kir
 username|Qullanıcı adı
 key_import|Anahtar faylını import et
 close|Qapat
+signed_in_as|%s olaraq kirdiñiz

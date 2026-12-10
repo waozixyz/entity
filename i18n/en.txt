@@ -16,7 +16,7 @@ account_guest|No account on this device
 account_local|Account saved on this device
 account_create|Create account
 account_sign_out|Sign out
-account_create_message|Create a new account? Your local profile stays on this device.
+account_create_message|Create a new account?
 account_sign_out_message|Back up your key first. Without a backup or another signed-in device you cannot sign back in.
 account_changed|The selected account changed. Reopen this screen before continuing.
 account_read_error|Could not read or validate the saved account. Its files have been kept.
@@ -49,3 +49,4 @@ sign_in|Sign in
 username|Username
 key_import|Import key file
 close|Close
+signed_in_as|Signed in as %s

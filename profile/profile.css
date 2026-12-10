@@ -98,9 +98,6 @@
 .entity-nodes-list button.entity-node-add {
   align-self: flex-start;
 }
-dialog::backdrop {
-  background: transparent;
-}
 .entity-profile .ziran-dialog {
   border-color: var(--mui-divider);
   background: var(--mui-surface);

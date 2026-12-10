@@ -16,7 +16,7 @@ account_guest|此设备上没有账户
 account_local|已保存在此设备上的账户
 account_create|创建账户
 account_sign_out|退出登录
-account_create_message|要创建新账户吗？本地个人资料将保留在此设备上。
+account_create_message|要创建新账户吗？
 account_sign_out_message|请先备份密钥。如果没有备份或其他已登录的设备，你将无法再次登录。
 account_changed|所选账户已更改。请重新打开此页面后再继续。
 account_read_error|无法读取或验证已保存的账户。其文件已保留。
@@ -49,3 +49,4 @@ sign_in|登录
 username|用户名
 key_import|导入密钥文件
 close|关闭
+signed_in_as|已以 %s 身份登录

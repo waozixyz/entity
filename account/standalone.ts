@@ -12,7 +12,8 @@ import { documents } from "ziran/storage/documents";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import { accountStore } from "./store";
-import { connectAccounts, pollAccounts } from "./state";
+import { connectAccounts, observeAccounts, pollAccounts } from "./state";
+import { connectKnownAccounts, followKnownAccount } from "./known";
 import {
   startOnlineBackupOpen,
   startOnlineBackupSave,
@@ -27,6 +28,14 @@ import {
   cancel as cancelHttp
 } from "ziran/http/text";
 import { now } from "ziran/time/time";
+import { login } from "ziran/mesh-module/http";
+import { sync } from "ziran/mesh-module/sync-http";
+import {
+  generate as generateDevice,
+  publicKey as devicePublicKey,
+  sign as signDevice
+} from "ziran/ed25519/keys";
+import { connectProfileSync } from "../profile/sync";
 
 // Drive the returned function on each host frame, including while storage opens.
 export function startStandaloneAccounts(
@@ -37,7 +46,19 @@ export function startStandaloneAccounts(
     derivation = { start, poll, cancel },
     client = clientIdentity(storage, randomId);
   const session: { value?: BoundSession } = {};
+  connectKnownAccounts(storage);
   connectAccounts(accountStore(storage, keys));
+  observeAccounts((owner) => followKnownAccount(owner));
+  connectProfileSync({
+    storage,
+    client: client.poll,
+    session,
+    login,
+    sync: (options) => sync(options, null),
+    keys,
+    device: { generate: generateDevice, publicKey: devicePublicKey, sign: signDevice },
+    now
+  });
   connectBackupManagement({
     request: (method, origin, account, twoFactor, current) => {
       const options = {

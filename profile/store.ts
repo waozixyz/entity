@@ -3,7 +3,13 @@ import type {
   DocumentVersion,
   DocumentWrite
 } from "ziran/storage/documents";
-import { defaultProfile, readProfile, writeProfile } from "./model";
+import {
+  copyProfile,
+  defaultProfile,
+  readProfile,
+  stampProfile,
+  writeProfile
+} from "./model";
 import type { Profile } from "./model";
 import type { PictureChoice } from "../pictures/choice";
 import { isHex } from "ziran/bytes/hex";
@@ -63,9 +69,11 @@ export function profileStore(storage: DocumentStorage, owner = ""): ProfileStore
     if (!current.ok) {
       return { ok: false, error: "read-error" };
     }
+    const before = copyProfile(current.value);
     if (!edit(current.value)) {
       return { ok: false, error: "invalid" };
     }
+    stampProfile(before, current.value, Date.now());
     return write(current.value, current.version);
   }
   function choose(choice: PictureChoice, now: number): ProfileWrite {

@@ -16,7 +16,7 @@ account_guest|Babu lissafi akan wannan na'urar
 account_local|Ajiye asusu akan wannan na'urar
 account_create|Ƙirƙiri asusu
 account_sign_out|Fita
-account_create_message|Ƙirƙiri sabon asusu? Bayanin martabarku na gida yana nan a kan wannan na'urar.
+account_create_message|Ƙirƙiri sabon asusu?
 account_sign_out_message|Ajiye maɓallinku tukuna. Ba tare da wariyar ajiya ko wata na'urar da aka sa hannu ba ba za ku iya shiga ba.
 account_changed|An canza asusun da aka zaɓa. Sake buɗe wannan allon kafin a ci gaba.
 account_read_error|Ba a iya karantawa ko inganta asusun da aka ajiye ba. An adana fayilolinsa.
@@ -49,3 +49,4 @@ sign_in|Shiga
 username|Sunan mai amfani
 key_import|Shigo da fayil ɗin maɓalli
 close|Rufe
+signed_in_as|An shiga a matsayin %s

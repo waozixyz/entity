@@ -16,7 +16,7 @@ account_guest|Enginn reikningur á þessu tæki
 account_local|Reikningur vistaður á þessu tæki
 account_create|Búðu til reikning
 account_sign_out|Skráðu þig út
-account_create_message|Búa til nýjan reikning? Staðbundni prófíllinn þinn verður áfram á þessu tæki.
+account_create_message|Búa til nýjan reikning?
 account_sign_out_message|Taktu fyrst öryggisafrit af lyklinum. Án öryggisafrits eða annars innskráðs tækis geturðu ekki skráð þig aftur inn.
 account_changed|Valinn reikningur breyttist. Opnaðu þennan skjá aftur áður en þú heldur áfram.
 account_read_error|Gat ekki lesið eða staðfest vistaða reikninginn. Skrár þess hafa verið geymdar.
@@ -49,3 +49,4 @@ sign_in|Skrá inn
 username|Notandanafn
 key_import|Flytja inn lykilskrá
 close|Loka
+signed_in_as|Skráð(ur) inn sem %s

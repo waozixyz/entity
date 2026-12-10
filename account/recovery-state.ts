@@ -7,6 +7,7 @@ import type { Picker, Result } from "ziran/files/text";
 import { profile } from "../profile/state";
 import { backupCodeRequired, pauseBackupStatus } from "./backup-management";
 import { prepareAccountBackup, prepareAccountRestore } from "./backup";
+import { recentUsername, rememberAccount, signedInNotice } from "./known";
 import { keyFileKind, keyFileNeedsPassword, openKeyFile } from "./key-file";
 import type { AccountBackup, AccountRestore } from "./backup";
 import {
@@ -138,6 +139,9 @@ export function openRecovery(mode: string, fromSignOut = false) {
     return;
   }
   returnToSignOut = fromSignOut;
+  if (mode === "restore" && backupAccount.value === "") {
+    backupAccount.value = recentUsername();
+  }
 }
 
 export function dismissRecovery() {
@@ -389,7 +393,9 @@ export function restoreBackup() {
   if (!current()) {
     return;
   }
-  const prepared = restoring;
+  const prepared = restoring,
+    owner = restoredOwner.value,
+    typed = backupFile.value === "" ? backupAccount.value : "";
   beginAccountChange(
     () => {
       recoveryError.value = "";
@@ -397,7 +403,10 @@ export function restoreBackup() {
       return prepared.commit(false);
     },
     (changed) => {
-      if (!changed.ok && restoring === prepared) {
+      if (changed.ok) {
+        rememberAccount(owner, typed);
+        signedInNotice(owner, typed);
+      } else if (restoring === prepared) {
         error(changed.error, "confirm");
       }
     }

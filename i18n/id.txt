@@ -16,7 +16,7 @@ account_guest|Tidak ada akun di perangkat ini
 account_local|Akun disimpan di perangkat ini
 account_create|Buat akun
 account_sign_out|Keluar
-account_create_message|Buat akun baru? Profil lokal Anda tetap di perangkat ini.
+account_create_message|Buat akun baru?
 account_sign_out_message|Cadangkan kunci Anda terlebih dahulu. Tanpa cadangan atau perangkat lain yang digunakan untuk masuk, Anda tidak dapat masuk kembali.
 account_changed|Akun yang dipilih berubah. Buka kembali layar ini sebelum melanjutkan.
 account_read_error|Tidak dapat membaca atau memvalidasi akun yang disimpan. File-filenya telah disimpan.
@@ -49,3 +49,4 @@ sign_in|Masuk
 username|Nama pengguna
 key_import|Impor file kunci
 close|Tutup
+signed_in_as|Masuk sebagai %s

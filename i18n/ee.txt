@@ -16,7 +16,7 @@ account_guest|Akɔntabubu aɖeke mele mɔ̃ sia dzi o
 account_local|Akɔntabubu si wodzra ɖo ɖe mɔ̃ sia dzi
 account_create|Wɔ akɔntabubu
 account_sign_out|De asi ete
-account_create_message|Wɔ akɔnta yeyea? Wò nɔnɔme si le afi sia la anɔ dɔwɔnu sia dzi.
+account_create_message|Wɔ akɔnta yeyea?
 account_sign_out_message|Wɔ wò safuia ƒe kɔpi gbã. Ne womewɔ backup alo mɔ̃ bubu si nède asi o la, màte ŋu agbugbɔ age ɖe eme o.
 account_changed|Akɔntabubu si wotia la trɔ. Gbugbɔ ʋu screen sia hafi nàyi edzi.
 account_read_error|Mete ŋu xlẽ alo da asi ɖe akɔntabubu si wodzra ɖo la dzi o. Wodzra eƒe faɛlwo ɖo.
@@ -49,3 +49,4 @@ sign_in|Ge ɖe eme
 username|Zãla ƒe ŋkɔ
 key_import|Tsɔ safui faɛl va
 close|Tu
+signed_in_as|Ège ɖe eme abe %s ene

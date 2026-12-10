@@ -16,7 +16,7 @@ account_guest|Nulla ratio de hac arte
 account_local|Rationem in hac arte servavit
 account_create|Create account
 account_sign_out|Exire
-account_create_message|Novam rationem crea? Profilum tuum locale in hoc instrumento manet.
+account_create_message|Novam rationem crea?
 account_sign_out_message|Tergum clavem tuam primum. Sine tergum vel alius signatus-in fabrica non potes subscribere retro in.
 account_changed|Ratio delectorum mutata est. Recludere hoc screen jugis.
 account_read_error|Rationem servatam legere vel convalidare non potuerunt. Eius fasciculi servati sunt.
@@ -49,3 +49,4 @@ sign_in|Inire
 username|Nomen usoris
 key_import|Importare limam clavis
 close|Claude
+signed_in_as|Inisti ut %s

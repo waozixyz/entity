@@ -16,7 +16,7 @@ account_guest|Ungo akaunti iwi jam tic eni
 account_local|Akaunti ma jugwoko iwi jam tic eni
 account_create|Caku akaunti
 account_sign_out|Wok woko
-account_create_message|Caku akaunti manyen? Profile peri ma kakaini ubedo i jamb maeni.
+account_create_message|Caku akaunti manyen?
 account_sign_out_message|Gwoko funguwa peri mir acel. Ka ipe ku backup nyo jam tic mange ma igoyo i iye, icopo dok i iye ngo.
 account_changed|Akaunti ma juyero ulokore. Yab screen eni kendu mapodi imediri.
 account_read_error|Ecopu ngo kwanu nyo yiko akaunti ma jugwoku. Fail pare jugwoko.
@@ -49,3 +49,4 @@ sign_in|Donj
 username|Nying ma itiyo kude
 key_import|Kel fail ma cik
 close|Ceg
+signed_in_as|Idonjo calu %s
