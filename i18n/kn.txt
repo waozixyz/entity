@@ -24,13 +24,10 @@ account_read_error|ಉಳಿಸಿದ ಖಾತೆಯನ್ನು ಓದಲು �
 account_write_error|ಖಾತೆ ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ.
 cancel|ರದ್ದು
 backup_title|ಬ್ಯಾಕಪ್ ಖಾತೆ
-restore_title|ಖಾತೆಯನ್ನು ಮರುಸ್ಥಾಪಿಸಿ
 backup_password|ಪಾಸ್ವರ್ಡ್
 backup_repeat|ಪಾಸ್ವರ್ಡ್ ಅನ್ನು ಪುನರಾವರ್ತಿಸಿ
 backup_policy|ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು, ಸಣ್ಣ ಅಕ್ಷರ ಮತ್ತು ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಿ.
 backup_prepare|ಬ್ಯಾಕಪ್ ತಯಾರಿಸಿ
-backup_open|ಬ್ಯಾಕಪ್ ಫೈಲ್ ತೆರೆಯಿರಿ
-backup_unlock|ಅನ್ಲಾಕ್ ಬ್ಯಾಕ್ಅಪ್
 backup_confirm|ಈ ಖಾತೆಯನ್ನು ಮರುಸ್ಥಾಪಿಸುವುದೇ?
 backup_ready|ಉಳಿಸಲು ಸಿದ್ಧವಾಗಿದೆ
 backup_saved|ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗಿದೆ
@@ -49,3 +46,6 @@ backup_online_remove|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಅಳಿಸ
 backup_status_error|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.
 backup_code_invalid|ಕೋಡ್ ಅಮಾನ್ಯವಾಗಿದೆ.
 backup_code_wait|ಹಲವಾರು ಪ್ರಯತ್ನಗಳಾಗಿವೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
+sign_in|ಸೈನ್ ಇನ್ ಮಾಡಿ
+username|ಬಳಕೆದಾರ ಹೆಸರು
+key_import|ಕೀ ಫೈಲ್ ಆಮದು ಮಾಡಿ

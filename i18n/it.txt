@@ -24,13 +24,10 @@ account_read_error|Impossibile leggere o convalidare l'account salvato. I suoi f
 account_write_error|Impossibile salvare la modifica dell'account.
 cancel|Annulla
 backup_title|Backup dell'account
-restore_title|Ripristina l'account
 backup_password|Parola d'ordine
 backup_repeat|Ripetere la password
 backup_policy|Utilizzare almeno 8 caratteri, una lettera minuscola e un numero.
 backup_prepare|Preparare il backup
-backup_open|Apri il file di backup
-backup_unlock|Sblocca il backup
 backup_confirm|Ripristinare questo account?
 backup_ready|Pronto per il salvataggio
 backup_saved|Backup salvato
@@ -49,3 +46,6 @@ backup_online_remove|Elimina il backup online
 backup_status_error|Impossibile verificare il backup online.
 backup_code_invalid|Codice non valido.
 backup_code_wait|Troppi tentativi. Riprova più tardi.
+sign_in|Accedi
+username|Nome utente
+key_import|Importa file chiave

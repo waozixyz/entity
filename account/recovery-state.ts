@@ -1,14 +1,13 @@
 import { signal } from "ziran";
 import { normalizeTwoFactorCode } from "ziran/mesh-module/auth";
-import { startOpenBackup } from "ziran/mesh-module/backup-operation";
 import type { BackupOperation, Derivation } from "ziran/mesh-module/backup-operation";
 import type { OnlineSaveOperation } from "ziran/mesh-module/backup-online";
 import type { AccountKeys, KeyProvider } from "ziran/mesh-module/keys";
 import type { Picker, Result } from "ziran/files/text";
-import { parseBackup } from "ziran/mesh-module/backup";
 import { profile } from "../profile/state";
 import { backupCodeRequired, pauseBackupStatus } from "./backup-management";
 import { prepareAccountBackup, prepareAccountRestore } from "./backup";
+import { keyFileKind, keyFileNeedsPassword, openKeyFile } from "./key-file";
 import type { AccountBackup, AccountRestore } from "./backup";
 import {
   accountSession,
@@ -53,7 +52,7 @@ export const backupPassword = signal(""),
   backupFile = signal(""),
   restoredOwner = signal("");
 export const onlineAvailable = signal(false),
-  onlineRestore = signal(false),
+  keyFileLocked = signal(false),
   backupAccount = signal(""),
   twoFactorRequired = signal(false),
   backupTwoFactor = signal("");
@@ -97,7 +96,7 @@ function clear() {
   backupAccount.value = "";
   backupTwoFactor.value = "";
   twoFactorRequired.value = false;
-  onlineRestore.value = false;
+  keyFileLocked.value = false;
   restoredOwner.value = "";
   recoveryPhase.value = "form";
   recoveryError.value = "";
@@ -116,18 +115,6 @@ export function connectRecovery(value: RecoveryServices) {
 export function recoveryNode(): string {
   const value = profile.value;
   return value.nodes[value.preferred] ?? "";
-}
-
-export function selectRestoreSource(online: boolean) {
-  if (recoveryPhase.value !== "form" || onlineRestore.value === online) {
-    return;
-  }
-  onlineRestore.value = online;
-  recoveryError.value = "";
-  backupPassword.value = "";
-  backupFile.value = "";
-  backupAccount.value = "";
-  input = "";
 }
 
 export function openRecovery(mode: string, fromSignOut = false) {
@@ -184,7 +171,7 @@ function error(value: string, phase: string) {
   recoveryPhase.value = phase;
 }
 
-export function chooseBackup(picker: Picker) {
+export function importKeyFile(picker: Picker) {
   if (
     services === undefined ||
     !current() ||
@@ -194,10 +181,11 @@ export function chooseBackup(picker: Picker) {
     return;
   }
   recoveryError.value = "";
-  const result = services.files.openText(picker, 17000);
+  const result = services.files.openText(picker, 17663);
   if (result.state === "started") {
     input = "";
     backupFile.value = "";
+    keyFileLocked.value = false;
     fileId = result.id;
     recoveryPhase.value = "opening";
   } else if (result.state === "error") {
@@ -207,6 +195,63 @@ export function chooseBackup(picker: Picker) {
   }
 }
 
+function startRestore(password: string): boolean {
+  const provider = services,
+    selected = session;
+  if (provider === undefined || selected === undefined) {
+    return false;
+  }
+  const remote = provider.online,
+    origin = input === "" ? recoveryNode() : "";
+  if (input === "" && (remote === undefined || !origin)) {
+    error("node", "form");
+    return false;
+  }
+  restoring =
+    input === "" && remote !== undefined
+      ? prepareAccountRestore(
+          selected.store,
+          selected.owner,
+          () => remote.open(origin, backupAccount.value, password),
+          () => selected.current() && recoveryNode() === origin
+        )
+      : prepareAccountRestore(
+          selected.store,
+          selected.owner,
+          () => openKeyFile(input, password, provider.derivation, provider.keys),
+          selected.current
+        );
+  return true;
+}
+
+export function enterAccountName(value: string) {
+  backupAccount.value = value;
+  if (input !== "" && recoveryPhase.value === "form") {
+    input = "";
+    backupFile.value = "";
+    keyFileLocked.value = false;
+  }
+}
+
+export function signIn() {
+  if (
+    services === undefined ||
+    session === undefined ||
+    !current() ||
+    accountAction.value !== "restore" ||
+    recoveryPhase.value !== "form"
+  ) {
+    return;
+  }
+  recoveryError.value = "";
+  if (!startRestore(backupPassword.value)) {
+    return;
+  }
+  backupPassword.value = "";
+  recoveryPhase.value = "deriving";
+  pollRecovery();
+}
+
 export function prepareRecovery() {
   const provider = services,
     selected = session;
@@ -214,53 +259,23 @@ export function prepareRecovery() {
     provider === undefined ||
     selected === undefined ||
     !current() ||
+    accountAction.value !== "backup" ||
     recoveryPhase.value !== "form"
   ) {
     return;
   }
   recoveryError.value = "";
-  if (accountAction.value === "backup") {
-    pauseBackupStatus();
-    exporting = prepareAccountBackup(
-      selected.store,
-      selected.owner,
-      backupPassword.value,
-      backupRepeat.value,
-      provider.derivation,
-      provider.random,
-      selected.current,
-      provider.online !== undefined
-    );
-  } else if (accountAction.value === "restore") {
-    const remote = provider.online,
-      online = onlineRestore.value,
-      origin = online ? recoveryNode() : "",
-      password = backupPassword.value;
-    if (online && (remote === undefined || !origin)) {
-      error("node", "form");
-      return;
-    }
-    if (!online && !input) {
-      error("format", "form");
-      return;
-    }
-    restoring =
-      online && remote !== undefined
-        ? prepareAccountRestore(
-            selected.store,
-            selected.owner,
-            () => remote.open(origin, backupAccount.value, password),
-            () => selected.current() && recoveryNode() === origin
-          )
-        : prepareAccountRestore(
-            selected.store,
-            selected.owner,
-            () => startOpenBackup(input, password, provider.derivation, provider.keys),
-            selected.current
-          );
-  } else {
-    return;
-  }
+  pauseBackupStatus();
+  exporting = prepareAccountBackup(
+    selected.store,
+    selected.owner,
+    backupPassword.value,
+    backupRepeat.value,
+    provider.derivation,
+    provider.random,
+    selected.current,
+    provider.online !== undefined
+  );
   backupPassword.value = "";
   backupRepeat.value = "";
   recoveryPhase.value = "deriving";
@@ -461,12 +476,21 @@ export function pollRecovery(): boolean {
     } else if (result.state === "done") {
       if (saving) {
         savedBackup();
-      } else if (parseBackup(result.text) === undefined) {
-        error("format", "form");
       } else {
-        input = result.text;
-        backupFile.value = result.name;
-        recoveryPhase.value = "form";
+        const kind = keyFileKind(result.text);
+        if (kind === "unknown") {
+          error("format", "form");
+        } else {
+          input = result.text;
+          backupFile.value = result.name;
+          backupPassword.value = "";
+          keyFileLocked.value = keyFileNeedsPassword(kind);
+          recoveryPhase.value = "form";
+          if (!keyFileLocked.value && startRestore("")) {
+            recoveryPhase.value = "deriving";
+            return pollRecovery();
+          }
+        }
       }
     } else {
       error("protocol", saving ? "ready" : "form");

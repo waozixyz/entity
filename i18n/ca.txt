@@ -24,13 +24,10 @@ account_read_error|No s'ha pogut llegir ni validar el compte desat. Els seus fit
 account_write_error|No s'ha pogut desar el canvi de compte.
 cancel|Cancel·lar
 backup_title|Còpia de seguretat del compte
-restore_title|Restaura el compte
 backup_password|Contrasenya
 backup_repeat|Repetiu la contrasenya
 backup_policy|Utilitzeu almenys 8 caràcters, una lletra minúscula i un número.
 backup_prepare|Prepara la còpia de seguretat
-backup_open|Obre el fitxer de còpia de seguretat
-backup_unlock|Desbloqueja la còpia de seguretat
 backup_confirm|Voleu restaurar aquest compte?
 backup_ready|A punt per desar
 backup_saved|S'ha desat la còpia de seguretat
@@ -49,3 +46,6 @@ backup_online_remove|Suprimeix la còpia de seguretat en línia
 backup_status_error|No s’ha pogut comprovar la còpia de seguretat en línia.
 backup_code_invalid|Codi no vàlid.
 backup_code_wait|Massa intents. Torneu-ho a provar més tard.
+sign_in|Inicia la sessió
+username|Nom d'usuari
+key_import|Importa un fitxer de clau

@@ -24,13 +24,10 @@ account_read_error|Չհաջողվեց կարդալ կամ վավերացնել �
 account_write_error|Չհաջողվեց պահպանել հաշվի փոփոխությունը:
 cancel|Չեղարկել
 backup_title|Կրկնօրինակեք հաշիվը
-restore_title|Վերականգնել հաշիվը
 backup_password|Գաղտնաբառ
 backup_repeat|Կրկնել գաղտնաբառը
 backup_policy|Օգտագործեք առնվազն 8 նիշ, փոքրատառ և թիվ։
 backup_prepare|Պատրաստեք կրկնօրինակում
-backup_open|Բացեք կրկնօրինակ ֆայլը
-backup_unlock|Ապակողպեք կրկնօրինակը
 backup_confirm|Վերականգնե՞լ այս հաշիվը:
 backup_ready|Պատրաստ է փրկել
 backup_saved|Պահուստավորումը պահված է
@@ -49,3 +46,6 @@ backup_online_remove|Ջնջել առցանց պահուստային պատճեն
 backup_status_error|Չհաջողվեց ստուգել առցանց պահուստային պատճենը։
 backup_code_invalid|Կոդն անվավեր է։
 backup_code_wait|Չափազանց շատ փորձեր։ Ավելի ուշ նորից փորձեք։
+sign_in|Մուտք գործել
+username|Օգտանուն
+key_import|Ներմուծել բանալու ֆայլ

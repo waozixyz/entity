@@ -24,13 +24,10 @@ account_read_error|לא ניתן היה לקרוא או לאמת את החשבו
 account_write_error|לא ניתן לשמור את שינוי החשבון.
 cancel|בטל
 backup_title|גיבוי חשבון
-restore_title|שחזר חשבון
 backup_password|סיסמה
 backup_repeat|חזור על הסיסמה
 backup_policy|השתמש ב-8 תווים לפחות, באות קטנה ומספר.
 backup_prepare|הכן גיבוי
-backup_open|פתח את קובץ הגיבוי
-backup_unlock|בטל נעילת גיבוי
 backup_confirm|לשחזר את החשבון הזה?
 backup_ready|מוכן לשמור
 backup_saved|הגיבוי נשמר
@@ -49,3 +46,6 @@ backup_online_remove|מחיקת הגיבוי המקוון
 backup_status_error|לא ניתן לבדוק את הגיבוי המקוון.
 backup_code_invalid|הקוד שגוי.
 backup_code_wait|יותר מדי ניסיונות. יש לנסות שוב מאוחר יותר.
+sign_in|התחברות
+username|שם משתמש
+key_import|ייבוא קובץ מפתח

@@ -24,13 +24,10 @@ account_read_error|સાચવેલ એકાઉન્ટ વાંચી અ�
 account_write_error|એકાઉન્ટ ફેરફાર સાચવી શક્યા નથી.
 cancel|રદ કરો
 backup_title|બેકઅપ એકાઉન્ટ
-restore_title|એકાઉન્ટ પુનઃસ્થાપિત કરો
 backup_password|પાસવર્ડ
 backup_repeat|પાસવર્ડનું પુનરાવર્તન કરો
 backup_policy|ઓછામાં ઓછા 8 અક્ષરો, એક લોઅરકેસ અક્ષર અને સંખ્યાનો ઉપયોગ કરો.
 backup_prepare|બેકઅપ તૈયાર કરો
-backup_open|બેકઅપ ફાઇલ ખોલો
-backup_unlock|બેકઅપ અનલોક કરો
 backup_confirm|આ એકાઉન્ટ પુનઃસ્થાપિત કરીએ?
 backup_ready|સાચવવા માટે તૈયાર
 backup_saved|બેકઅપ સાચવ્યું
@@ -49,3 +46,6 @@ backup_online_remove|ઑનલાઇન બૅકઅપ કાઢી નાખ�
 backup_status_error|ઑનલાઇન બૅકઅપ તપાસી શકાયું નહીં.
 backup_code_invalid|કોડ અમાન્ય છે.
 backup_code_wait|ખૂબ વધારે પ્રયાસો થયા છે. થોડી વાર પછી ફરી પ્રયાસ કરો.
+sign_in|સાઇન ઇન કરો
+username|વપરાશકર્તા નામ
+key_import|કી ફાઇલ આયાત કરો

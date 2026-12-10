@@ -24,13 +24,10 @@ account_read_error|Non se puido ler nin validar a conta gardada. Os seus ficheir
 account_write_error|Non se puido gardar o cambio da conta.
 cancel|Cancelar
 backup_title|Facer unha copia de seguranza da conta
-restore_title|Restaurar conta
 backup_password|Contrasinal
 backup_repeat|Repita o contrasinal
 backup_policy|Use polo menos 8 caracteres, unha letra minúscula e un número.
 backup_prepare|Prepara a copia de seguridade
-backup_open|Abre o ficheiro de copia de seguridade
-backup_unlock|Desbloquear copia de seguranza
 backup_confirm|Queres restaurar esta conta?
 backup_ready|Listo para gardar
 backup_saved|Gardouse a copia de seguranza
@@ -49,3 +46,6 @@ backup_online_remove|Eliminar a copia de seguranza en liña
 backup_status_error|Non se puido comprobar a copia de seguranza en liña.
 backup_code_invalid|Código non válido.
 backup_code_wait|Demasiados intentos. Téntao de novo máis tarde.
+sign_in|Iniciar sesión
+username|Nome de usuario
+key_import|Importar ficheiro de chave

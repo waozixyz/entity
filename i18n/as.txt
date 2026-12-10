@@ -24,13 +24,10 @@ account_read_error|সংৰক্ষিত একাউণ্টটো পঢ�
 account_write_error|একাউণ্ট পৰিবৰ্তন সংৰক্ষণ কৰিব পৰা নগ'ল।
 cancel|বাতিল কৰা
 backup_title|বেক আপ একাউণ্ট
-restore_title|একাউণ্ট পুনৰুদ্ধাৰ কৰক
 backup_password|পাছৱৰ্ড
 backup_repeat|পাছৱৰ্ড পুনৰাবৃত্তি কৰক
 backup_policy|অন্ততঃ ৮টা আখৰ, এটা সৰু আখৰ আৰু এটা সংখ্যা ব্যৱহাৰ কৰক।
 backup_prepare|বেকআপ প্ৰস্তুত কৰক
-backup_open|বেকআপ ফাইল খোলক
-backup_unlock|বেকআপ আনলক কৰক
 backup_confirm|এই একাউণ্টটো পুনৰুদ্ধাৰ কৰক?
 backup_ready|সংৰক্ষণ কৰিবলৈ সাজু
 backup_saved|বেকআপ সংৰক্ষণ কৰা হৈছে
@@ -49,3 +46,6 @@ backup_online_remove|অনলাইন বেকআপ আঁতৰাওক
 backup_status_error|অনলাইন বেকআপ পৰীক্ষা কৰিব পৰা নগ’ল।
 backup_code_invalid|কোডটো বৈধ নহয়।
 backup_code_wait|বহুবাৰ চেষ্টা কৰা হৈছে। পিছত পুনৰ চেষ্টা কৰক।
+sign_in|ছাইন ইন কৰক
+username|ব্যৱহাৰকাৰীৰ নাম
+key_import|কি ফাইল আমদানি কৰক

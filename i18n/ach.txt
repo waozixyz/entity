@@ -24,13 +24,10 @@ account_read_error|Pe kitwero kwano onyo moko akaunti ma ki gwoko ni. Ki gwoko k
 account_write_error|Pe kitwero gwoko alokaloka me akaunti ni.
 cancel|Juko
 backup_title|Gwok akaunti ni
-restore_title|Dwok akaunti ni
 backup_password|Nying me donyo
 backup_repeat|Dok cen lok me donyo
 backup_policy|Tii ki coc ma romo 8, coc matidi ki namba.
 backup_prepare|Yub gin ma ki gwoko
-backup_open|Yab gin ma ki gwoko ni
-backup_unlock|Yabo gin ma ki gwoko
 backup_confirm|dwoko akaunti ni cen?
 backup_ready|Tye atera me gwoko
 backup_saved|Gwok ma ki gwoko
@@ -49,3 +46,6 @@ backup_online_remove|Kwany gwok ma i intanet
 backup_status_error|Pe atwero roto gwok ma i intanet.
 backup_code_invalid|Kod pe atir.
 backup_code_wait|Item mapol tutwal. Tem dok lacen.
+sign_in|Donyo
+username|Nying latic
+key_import|Kel fail me kii

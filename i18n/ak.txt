@@ -24,13 +24,10 @@ account_read_error|Antumi ankenkan anaa annye akontaabu a wɔakora so no antom. 
 account_write_error|Entumi nkora akontaabu nsakrae no so.
 cancel|Twa mu
 backup_title|Back up akontaabu
-restore_title|San fa akontaabu no ba
 backup_password|Asɛmfua a wɔde hyɛ mu
 backup_repeat|Tia password no mu bio
 backup_policy|Anyɛ yiye koraa no, fa nkyerɛwde 8, nkyerɛwde nketewa ne nɔma di dwuma.
 backup_prepare|Siesie backup
-backup_open|Bue fael a wode bɛbɔ wo ho ban
-backup_unlock|Bue backup no mu
 backup_confirm|San de saa akontaabu yi ba?
 backup_ready|Wɔasiesie ne ho sɛ wɔbɛkora so
 backup_saved|Wɔakora backup so
@@ -49,3 +46,6 @@ backup_online_remove|Yi kɔpi a wɔakora wɔ intanɛt so fi hɔ
 backup_status_error|Yɛantumi anhwɛ kɔpi a wɔakora wɔ intanɛt so.
 backup_code_invalid|Koodu no nyɛ nokware.
 backup_code_wait|Woabɔ mmɔden pii dodo. San sɔ hwɛ akyiri yi.
+sign_in|Wura mu
+username|Din a wode di dwuma
+key_import|Fa safe fael bra mu

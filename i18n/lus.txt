@@ -24,13 +24,10 @@ account_read_error|Saved account chu a chhiar thei lo va, a validate thei lo baw
 account_write_error|Account thlak danglamna chu a save thei lo.
 cancel|Cancel theih a ni
 backup_title|Account chu back up rawh
-restore_title|Account siam that leh rawh
 backup_password|Password hmanga thumal hman dan
 backup_repeat|Password tih leh rawh
 backup_policy|Character 8 tal hmang la, letter te tak te leh number pakhat hmang ang che.
 backup_prepare|Backup buatsaih rawh
-backup_open|Backup file hawng rawh
-backup_unlock|Backup chu unlock rawh
 backup_confirm|He account hi siam that leh rawh?
 backup_ready|Chhandam turin a inpeih tawh
 backup_saved|Backup a save tawh
@@ -49,3 +46,6 @@ backup_online_remove|Online backup paih rawh
 backup_status_error|Online backup enfiah theih a ni lo.
 backup_code_invalid|Code a dik lo.
 backup_code_wait|I tum vawi tam lutuk. Hnuah i tum leh rawh.
+sign_in|Lût rawh
+username|Hmangtu hming
+key_import|Key file lak lût rawh

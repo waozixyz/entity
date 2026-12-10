@@ -24,13 +24,10 @@ account_read_error|Ezin izan da gordetako kontua irakurri edo balioztatu. Bere f
 account_write_error|Ezin izan da kontu aldaketa gorde.
 cancel|Utzi
 backup_title|Egin kontuaren babeskopia
-restore_title|Berrezarri kontua
 backup_password|Pasahitza
 backup_repeat|Errepikatu pasahitza
 backup_policy|Erabili gutxienez 8 karaktere, letra xehe bat eta zenbaki bat.
 backup_prepare|Prestatu babeskopia
-backup_open|Ireki babeskopia fitxategia
-backup_unlock|Desblokeatu babeskopia
 backup_confirm|Kontu hau leheneratu?
 backup_ready|Gordetzeko prest
 backup_saved|Babeskopia gorde da
@@ -49,3 +46,6 @@ backup_online_remove|Ezabatu lineako babeskopia
 backup_status_error|Ezin izan da lineako babeskopia egiaztatu.
 backup_code_invalid|Kode baliogabea.
 backup_code_wait|Saiakera gehiegi. Saiatu berriro geroago.
+sign_in|Hasi saioa
+username|Erabiltzaile-izena
+key_import|Inportatu gako-fitxategia

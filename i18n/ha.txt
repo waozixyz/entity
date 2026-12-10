@@ -24,13 +24,10 @@ account_read_error|Ba a iya karantawa ko inganta asusun da aka ajiye ba. An adan
 account_write_error|Ba a iya ajiye canjin asusun ba.
 cancel|Soke
 backup_title|Ajiye asusu
-restore_title|Maida asusu
 backup_password|Kalmar sirri
 backup_repeat|Maimaita kalmar sirri
 backup_policy|Yi amfani da aƙalla haruffa 8, ƙaramin harafi da lamba.
 backup_prepare|Shirya madadin
-backup_open|Buɗe fayil ɗin madadin
-backup_unlock|Buɗe madadin
 backup_confirm|Maida wannan asusun?
 backup_ready|Shirye don ajiyewa
 backup_saved|Ajiyayyen Ajiyayyen
@@ -49,3 +46,6 @@ backup_online_remove|Goge kwafin ajiya a intanet
 backup_status_error|An kasa duba kwafin ajiya a intanet.
 backup_code_invalid|Lambar ba ta inganta ba.
 backup_code_wait|An yi ƙoƙari da yawa. Sake gwadawa daga baya.
+sign_in|Shiga
+username|Sunan mai amfani
+key_import|Shigo da fayil ɗin maɓalli

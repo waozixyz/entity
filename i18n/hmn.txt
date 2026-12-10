@@ -24,13 +24,10 @@ account_read_error|Tsis tuaj yeem nyeem lossis siv tau tus lej khaws cia. Nws co
 account_write_error|Tsis tuaj yeem khaws cov nyiaj hloov pauv.
 cancel|Ncua tseg
 backup_title|Thaub qab account
-restore_title|Restore tus account
 backup_password|Tus password
 backup_repeat|Rov ua dua tus password
 backup_policy|Siv tsawg kawg yog 8 tus cim, ib tsab ntawv me thiab tus lej.
 backup_prepare|Npaj thaub qab
-backup_open|Qhib cov ntaub ntawv thaub qab
-backup_unlock|Xauv thaub qab
 backup_confirm|Rov qab kho tus account no?
 backup_ready|Npaj kom txuag
 backup_saved|Thaub qab khaws tseg
@@ -49,3 +46,6 @@ backup_online_remove|Rho tawm daim thaub qab hauv is taws nem
 backup_status_error|Xyuas tsis tau daim thaub qab hauv is taws nem.
 backup_code_invalid|Tus lej tsis raug.
 backup_code_wait|Sim ntau dhau lawm. Rov sim dua tom qab.
+sign_in|Nkag mus
+username|Lub npe siv
+key_import|Muab cov ntaub ntawv yuam sij los

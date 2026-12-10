@@ -24,13 +24,10 @@ account_read_error|Konnt de gespäicherte Kont net liesen oder validéieren. Sen
 account_write_error|Konnt d'Kontännerung net späicheren.
 cancel|Ofbriechen
 backup_title|Backup Kont
-restore_title|Restauréieren Kont
 backup_password|Passwuert
 backup_repeat|Widderhuelen Passwuert
 backup_policy|Benotzt op d'mannst 8 Zeechen, e klenge Buschtaf an eng Zuel.
 backup_prepare|Preparéieren Backupsatellit
-backup_open|Open Backupsatellit Fichier
-backup_unlock|Spär Backupsatellit
 backup_confirm|Dëse Kont restauréieren?
 backup_ready|Bereet fir ze späicheren
 backup_saved|Backupsatellit gespäichert
@@ -49,3 +46,6 @@ backup_online_remove|Online-Sécherung läschen
 backup_status_error|D’Online-Sécherung konnt net kontrolléiert ginn.
 backup_code_invalid|Ongëltege Code.
 backup_code_wait|Ze vill Versich. Probéier et spéider nach eng Kéier.
+sign_in|Aloggen
+username|Benotzernumm
+key_import|Schlësseldatei importéieren

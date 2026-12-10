@@ -84,7 +84,7 @@ export function AccountSection(props: { locale: () => number; heading?: boolean 
           when={recoveryAvailable.value}
           onClick={() => openRecovery("restore")}
         >
-          {t(props.locale(), "restore_title")}
+          {t(props.locale(), "sign_in")}
         </button>
         <button
           id="entity-sign-out"

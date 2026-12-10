@@ -24,13 +24,10 @@ account_read_error|सहेजल खाता के पढ़ल भा म�
 account_write_error|खाता बदलाव के सहेजल ना जा सकल।
 cancel|रद्द कर दिहल जाला
 backup_title|खाता के बैकअप लेवे के बा
-restore_title|खाता के बहाल कइल
 backup_password|पासवर्ड के बा
 backup_repeat|पासवर्ड दोहरावल जाला
 backup_policy|कम से कम 8 गो अक्षर, एगो छोट अक्षर आ एगो नंबर के इस्तेमाल करीं।
 backup_prepare|बैकअप के तइयारी कइल जाला
-backup_open|बैकअप फाइल खोलीं
-backup_unlock|बैकअप के अनलॉक करीं
 backup_confirm|एह खाता के बहाल कइल जाव?
 backup_ready|बचावे खातिर तइयार बा
 backup_saved|बैकअप सेव हो गइल
@@ -49,3 +46,6 @@ backup_online_remove|ऑनलाइन बैकअप हटाईं
 backup_status_error|ऑनलाइन बैकअप के जाँच ना हो सकल।
 backup_code_invalid|कोड गलत बा।
 backup_code_wait|बहुत बेर कोसिस हो गइल। बाद में फेरु कोसिस करीं।
+sign_in|साइन इन करीं
+username|यूजरनेम
+key_import|की फाइल आयात करीं

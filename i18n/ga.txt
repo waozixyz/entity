@@ -24,13 +24,10 @@ account_read_error|Níorbh fhéidir an cuntas sábháilte a léamh ná a bhailí
 account_write_error|Níorbh fhéidir an t-athrú cuntais a shábháil.
 cancel|Cealaigh
 backup_title|Cuntas cúltaca
-restore_title|Athchóirigh an cuntas
 backup_password|Pasfhocal
 backup_repeat|Déan pasfhocal arís
 backup_policy|Bain úsáid as 8 gcarachtar ar a laghad, as litir bheag agus as uimhir.
 backup_prepare|Ullmhaigh cúltaca
-backup_open|Oscail comhad cúltaca
-backup_unlock|Díghlasáil cúltaca
 backup_confirm|Athchóirigh an cuntas seo?
 backup_ready|Réidh le sábháil
 backup_saved|Cúltaca sábháilte
@@ -49,3 +46,6 @@ backup_online_remove|Scrios an chóip chúltaca ar líne
 backup_status_error|Níorbh fhéidir an chóip chúltaca ar líne a sheiceáil.
 backup_code_invalid|Cód neamhbhailí.
 backup_code_wait|An iomarca iarrachtaí. Bain triail eile as ar ball.
+sign_in|Sínigh isteach
+username|Ainm úsáideora
+key_import|Iompórtáil comhad eochrach

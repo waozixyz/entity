@@ -24,13 +24,10 @@ account_read_error|སྲུང་བཞག་འབད་ཡོད་པའི�
 account_write_error|རྩིས་ཐོ་བསྒྱུར་བཅོས་སྲུང་བཞག་འབད་མ་ཚུགས།
 cancel|ཆ་མེད་གཏང་།
 backup_title|རྒྱབ་ལྗོངས་རྩིས་ཐོ།
-restore_title|རྩིས་ཁྲ་སླར་གསོ།
 backup_password|གསང་གྲངས།
 backup_repeat|གསང་གྲངས་བསྐྱར་ཟློས།
 backup_policy|ཉུང་མཐར་ཡང་ཡིག་འབྲུ་༨ དང་ཡི་གུ་ཆུང་བ་གཅིག་དང་ཨང་གྲངས་གཅིག་ལག་ལེན་འཐབ།
 backup_prepare|རྒྱབ་ཐག་གྲ་སྒྲིག་བྱེད།
-backup_open|རྒྱབ་ལྗོངས་ཡིག་ཆ་ཁ་ཕྱེ།
-backup_unlock|རྒྱབ་ཐག་ཕྱེ་བ།
 backup_confirm|རྩིས་ཁྲ་འདི་སླར་གསོ་བྱེད་དགོས་སམ།
 backup_ready|སྐྱོབ་པར་གྲ་སྒྲིག།
 backup_saved|རྒྱབ་ཐག་ཉར་ཚགས་བྱས།
@@ -49,3 +46,6 @@ backup_online_remove|ཡོངས་འབྲེལ་གྱི་ཟུར་�
 backup_status_error|ཡོངས་འབྲེལ་གྱི་ཟུར་གསོག་བརྟག་ཞིབ་འབད་མ་ཚུགས།
 backup_code_invalid|ཨང་རྟགས་མ་བདེན།
 backup_code_wait|འབད་རྩོལ་མང་དྲགས་སོ་ནུག། ཤུལ་ལས་ལོག་སྟེ་འབད་གནང་།
+sign_in|ནང་བསྐྱོད།
+username|ལག་ལེན་པའི་མིང་།
+key_import|ལྡེ་མིག་ཡིག་ཆ་ནང་འདྲེན།

@@ -24,13 +24,10 @@ account_read_error|ʻAʻole hiki ke heluhelu a hōʻoia i ka moʻokāki i mālam
 account_write_error|ʻAʻole hiki ke mālama i ka hoʻololi moʻokāki.
 cancel|Hoopau
 backup_title|Hoʻihoʻi i ka moʻokāki
-restore_title|Hoʻihoʻi i ka moʻokāki
 backup_password|ʻŌlelo huna
 backup_repeat|E hana hou i ka ʻōlelo huna
 backup_policy|E hoʻohana ma ka liʻiliʻi he 8 mau huaʻōlelo, kahi leka liʻiliʻi a me kahi helu.
 backup_prepare|E hoʻomākaukau i ke kākoʻo
-backup_open|E wehe i ka waihona waihona
-backup_unlock|Wehe i ka waihona
 backup_confirm|Hoʻihoʻi hou i kēia moʻolelo?
 backup_ready|Mākaukau e mālama
 backup_saved|Mālama ʻia ka waihona
@@ -49,3 +46,6 @@ backup_online_remove|E holoi i ke kope papaʻa ma ka pūnaewele
 backup_status_error|ʻAʻole i hiki ke nānā i ke kope papaʻa ma ka pūnaewele.
 backup_code_invalid|Helu kuhi kūpono ʻole.
 backup_code_wait|Ua nui loa nā hoʻāʻo. E hoʻāʻo hou ma hope.
+sign_in|E komo
+username|Inoa mea hoʻohana
+key_import|Hoʻokomo i ka waihona kī

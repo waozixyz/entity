@@ -24,13 +24,10 @@ account_read_error|Не може да се прочете или потвърд�
 account_write_error|Не може да се запази промяната в акаунта.
 cancel|Отмяна
 backup_title|Архивиране на акаунт
-restore_title|Възстановяване на акаунт
 backup_password|Парола
 backup_repeat|Повторете паролата
 backup_policy|Използвайте поне 8 знака, малка буква и число.
 backup_prepare|Подгответе резервно копие
-backup_open|Отворете архивния файл
-backup_unlock|Отключване на архивиране
 backup_confirm|Възстановяване на този акаунт?
 backup_ready|Готов за запазване
 backup_saved|Резервното копие е запазено
@@ -49,3 +46,6 @@ backup_online_remove|Изтрий онлайн резервното копие
 backup_status_error|Онлайн резервното копие не можа да бъде проверено.
 backup_code_invalid|Невалиден код.
 backup_code_wait|Твърде много опити. Опитайте отново по-късно.
+sign_in|Вход
+username|Потребителско име
+key_import|Импортиране на файл с ключ

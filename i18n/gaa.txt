@@ -24,13 +24,10 @@ account_read_error|Enyɛɛɛ ekane loo ekwɛ akɛ akɔntaabuu ni akɛto lɛ ja. 
 account_write_error|Anyɛɛɛ akɛ akɔntaabuu tsakemɔ lɛ ato.
 cancel|Kpata
 backup_title|Baa akaunt lɛ sɛɛ
-restore_title|Ku sɛɛ okɛ akaunti lɛ aba
 backup_password|Paswɛd
 backup_repeat|Tsɔɔmɔ paswɛd lɛ ekoŋŋ
 backup_policy|Kɛ hoo lɛ, okɛ niŋmaa okadii 8, niŋmaa okadii bibii kɛ yibɔ atsu nii.
 backup_prepare|Saamɔ sɛɛkuu
-backup_open|Gbelemɔ faili ni akɛtoɔ sɛɛ lɛ
-backup_unlock|Gbelemɔ sɛɛkuu lɛ
 backup_confirm|Okɛ akɔntaabuu nɛɛ aku sɛɛ aba?
 backup_ready|Efee klalo akɛ ebaahere
 backup_saved|Akɛ sɛɛkuu lɛ eto
@@ -49,3 +46,6 @@ backup_online_remove|Jie kɔpi ni yɛ intanɛt nɔ
 backup_status_error|Wɛnyɛ wòhwɛ kɔpi ni yɛ intanɛt nɔ.
 backup_code_invalid|Kood lɛ ehiɛɛ.
 backup_code_wait|Ofɔɔ mɔdɛŋ pii. Ka ekoŋŋ ni akɛɛ sɛɛ.
+sign_in|Bote mli
+username|Mɔ ni kɛtsuɔ nii lɛ gbɛi
+key_import|Kɛ safi faili lɛ ba

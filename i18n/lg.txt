@@ -24,13 +24,10 @@ account_read_error|Teyasobodde kusoma oba kukakasa akawunti eterekeddwa. Fayiro 
 account_write_error|Teyasobodde kutereka nkyukakyuka ya akawunti.
 cancel|Okusazaamu
 backup_title|Akawunti ya Back up
-restore_title|Okuzzaawo akawunti
 backup_password|Ekigambo ky’okuyita
 backup_repeat|Ddamu ekigambo ky’okuyingira
 backup_policy|Kozesa ennukuta ezitakka wansi wa 8, ennukuta entono n’ennamba.
 backup_prepare|Tegeka backup
-backup_open|Ggulawo fayiro ya backup
-backup_unlock|Sumulula backup
 backup_confirm|Okuzzaawo akawunti eno?
 backup_ready|Mwetegefu okutereka
 backup_saved|Backup eterekeddwa
@@ -49,3 +46,6 @@ backup_online_remove|Sangula kopi ya kutereka ku mutimbagano
 backup_status_error|Kopi ya kutereka ku mutimbagano teyakeberebwa.
 backup_code_invalid|Koodi nkyamu.
 backup_code_wait|Ogezezzaako emirundi mingi nnyo. Gezaako nate oluvannyuma.
+sign_in|Yingira
+username|Erinnya ly'omukozesa
+key_import|Yingiza fayiro y'ekisumuluzo

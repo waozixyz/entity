@@ -24,13 +24,10 @@ account_read_error|ບໍ່ສາມາດອ່ານ ຫຼືກວດສອ
 account_write_error|ບໍ່ສາມາດບັນທຶກການປ່ຽນແປງບັນຊີໄດ້.
 cancel|ຍົກເລີກ
 backup_title|ບັນ​ຊີ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​
-restore_title|ການ​ຟື້ນ​ຟູ​ບັນ​ຊີ​
 backup_password|ລະຫັດຜ່ານ
 backup_repeat|ເຮັດ​ເລ​ື້ມ​ຄືນ​ລະ​ຫັດ​ຜ່ານ​
 backup_policy|ໃຊ້ຢ່າງໜ້ອຍ 8 ຕົວອັກສອນ, ຕົວພິມນ້ອຍ ແລະ ຕົວເລກ.
 backup_prepare|ການ​ກະ​ກຽມ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​
-backup_open|ເປີດ​ໄຟລ​໌​າ​ຮອງ​
-backup_unlock|ປົດ​ລັອກ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​
 backup_confirm|ກູ້ຄືນບັນຊີນີ້ບໍ?
 backup_ready|ພ້ອມ​ທີ່​ຈະ​ຊ່ວຍ​ປະ​ຢັດ​
 backup_saved|ການ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​ບັນ​ທຶກ​ໄວ້​
@@ -49,3 +46,6 @@ backup_online_remove|ລຶບສຳເນົາສຳຮອງອອນລາ�
 backup_status_error|ບໍ່ສາມາດກວດສອບສຳເນົາສໍາຮອງອອນລາຍໄດ້.
 backup_code_invalid|ລະຫັດບໍ່ຖືກຕ້ອງ.
 backup_code_wait|ພະຍາຍາມຫຼາຍຄັ້ງເກີນໄປ. ລອງໃໝ່ພາຍຫຼັງ.
+sign_in|ເຂົ້າສູ່ລະບົບ
+username|ຊື່ຜູ້ໃຊ້
+key_import|ນຳເຂົ້າໄຟລ໌ກະແຈ

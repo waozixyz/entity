@@ -24,13 +24,10 @@ account_read_error|Lenda tanga ve to kundima konti yina bo me bumba. Bo me bumba
 account_write_error|Lenda kubumba ve nsobolo ya konti.
 cancel|Kukatula
 backup_title|Sala konti ya nima .
-restore_title|Vutula konti .
 backup_password|Mot de passe
 backup_repeat|Vutula mot de passe .
 backup_policy|Sadila ata bisono 8, kisono ya fioti mpi nimero.
 backup_prepare|Kuyidika mambu ya nima .
-backup_open|Kangula fichier ya lutaninu .
-backup_unlock|Kangula sauvegarde .
 backup_confirm|Kuvutula disolo yai?
 backup_ready|Kuyilama na kugulusa .
 backup_saved|Bo me bumba kopi .
@@ -49,3 +46,6 @@ backup_online_remove|Katula kopi ya kubumba na internet
 backup_status_error|Beto lendaka ve kutala kopi ya kubumba na internet.
 backup_code_invalid|Kode kele ya mbote ve.
 backup_code_wait|Nge me meka mbala mingi. Meka diaka na nima.
+sign_in|Kota
+username|Zina ya musadi
+key_import|Kotisa fichier ya fungula

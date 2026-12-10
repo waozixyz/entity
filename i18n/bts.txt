@@ -24,13 +24,10 @@ account_read_error|Lang boi mambasa atap pe mangsahkon akun na dob isimpan. Berk
 account_write_error|Lang boi isimpan perubahan akun.
 cancel|Batalhon
 backup_title|Cadangan akun
-restore_title|Paulakkon akun
 backup_password|Sandi
 backup_repeat|Ulang ma sandi
 backup_policy|Pakei ma saotikni 8 karakter, sada huruf na etek pakon sada nomor.
 backup_prepare|Pasirsirhon cadangan
-backup_open|Buka file cadangan
-backup_unlock|Buka kunci cadangan
 backup_confirm|Paulakhon akun on?
 backup_ready|Siap laho menyimpan
 backup_saved|Cadangan domma isimpan
@@ -49,3 +46,6 @@ backup_online_remove|Apus cadangan online
 backup_status_error|Cadangan online lang banci iperiksa.
 backup_code_invalid|Salah kode i.
 backup_code_wait|Enggo bahat kal icuba. Cuba mulak kari.
+sign_in|Masuk
+username|Goran pangguna
+key_import|Impor file kunci

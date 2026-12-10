@@ -24,13 +24,10 @@ account_read_error|Аралыме шотышто лудын але терген 
 account_write_error|Аккаунт вашталтышым арален кодаш ок лий.
 cancel|Отменить
 backup_title|Резервный копийлан аккаунт
-restore_title|Аккаунтым пӧртылташ
 backup_password|Шолыпмут
 backup_repeat|Парольым угыч
 backup_policy|8 символ деч шагал огыл, изи буквам да цифрым кучылтман.
 backup_prepare|Резерв копийым ямдылаш
-backup_open|Резервный копий файлым почаш
-backup_unlock|Резерв копийым почаш
 backup_confirm|Тиде шотышто пӧртылташ?
 backup_ready|Арален кодаш ямде
 backup_saved|Резерв копий арален
@@ -49,3 +46,6 @@ backup_online_remove|Интернетыште аралыме копийым ко
 backup_status_error|Интернетыште аралыме копийым тергаш огеш лий.
 backup_code_invalid|Код чын огыл.
 backup_code_wait|Шукерте тыршеныт. Вара угыч тыршыза.
+sign_in|Пураш
+username|Кучылтышын лӱмжӧ
+key_import|Тӱҥ файлым импортироватлаш

@@ -24,13 +24,10 @@ account_read_error|Nɔ ebul fɔ rid ɔ validet di akɔn we dɛn dɔn sev. Dɛn d
 account_write_error|Nɔ bin ebul fɔ sev di chenj na di akɔn.
 cancel|Kansel fɔ di wok
 backup_title|Bak-ap akɔn
-restore_title|Ristɔr di akɔn
 backup_password|Paswɔd
 backup_repeat|Ripit paswɔd
 backup_policy|Yuz at le 8 aks, wan smɔl lɛta ɛn wan nɔmba.
 backup_prepare|Pripia bak-ap
-backup_open|Opin bak-ap fayl
-backup_unlock|Ɔnlɔk bak-ap
 backup_confirm|Fɔ mek dis akɔn kam bak?
 backup_ready|Rɛdi fɔ sev
 backup_saved|Dɛn dɔn sev bak-ap
@@ -49,3 +46,6 @@ backup_online_remove|Dilit di bakɔp we de na intanɛt
 backup_status_error|Wi nɔ bin ebul fɔ chɛk di bakɔp na intanɛt.
 backup_code_invalid|Di kod nɔ valid.
 backup_code_wait|Yu dɔn tray bɔku tɛm. Tray bak afta.
+sign_in|Sayn in
+username|Yuz nem
+key_import|Impɔt ki fayl

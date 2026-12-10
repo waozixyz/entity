@@ -24,13 +24,10 @@ account_read_error|የተቀመጠውን መለያ ማንበብ ወይም ማረ
 account_write_error|የመለያ ለውጡን ማስቀመጥ አልተቻለም።
 cancel|ሰርዝ
 backup_title|መለያ ምትኬ ያስቀምጡ
-restore_title|መለያ ወደነበረበት ይመልሱ
 backup_password|የይለፍ ቃል
 backup_repeat|የይለፍ ቃል ይድገሙ
 backup_policy|ቢያንስ 8 ቁምፊዎችን፣ ትንሽ ሆሄያትን እና ቁጥርን ተጠቀም።
 backup_prepare|ምትኬን ያዘጋጁ
-backup_open|የመጠባበቂያ ፋይልን ክፈት
-backup_unlock|ምትኬን ይክፈቱ
 backup_confirm|ይህ መለያ ወደነበረበት ይመለስ?
 backup_ready|ለማስቀመጥ ዝግጁ
 backup_saved|ምትኬ ተቀምጧል
@@ -49,3 +46,6 @@ backup_online_remove|የመስመር ላይ ምትኬን አስወግድ
 backup_status_error|የመስመር ላይ ምትኬን መፈተሽ አልተቻለም።
 backup_code_invalid|ልክ ያልሆነ ኮድ።
 backup_code_wait|በጣም ብዙ ሙከራዎች። ቆይተው እንደገና ይሞክሩ።
+sign_in|ግባ
+username|የተጠቃሚ ስም
+key_import|የቁልፍ ፋይል አስመጣ

@@ -24,13 +24,10 @@ account_read_error|Ùn pudia leghje o cunvalidà u contu salvatu. I so schedari 
 account_write_error|Ùn pudia salvà u cambiamentu contu.
 cancel|Cancella
 backup_title|Salvà u contu
-restore_title|Risturà u contu
 backup_password|Password
 backup_repeat|Repetite a password
 backup_policy|Aduprate almenu 8 caratteri, una lettera minuscula è un numeru.
 backup_prepare|Preparate una copia di salvezza
-backup_open|Aprite u schedariu di salvezza
-backup_unlock|Sblocca a copia di salvezza
 backup_confirm|Risturà stu contu ?
 backup_ready|Pronta à salvà
 backup_saved|Backup salvatu
@@ -49,3 +46,6 @@ backup_online_remove|Sguassà a copia di salvezza in linea
 backup_status_error|Ùn si hè pussutu verificà a copia di salvezza in linea.
 backup_code_invalid|Codice micca validu.
 backup_code_wait|Troppi tentativi. Pruvate torna più tardi.
+sign_in|Cunnettesi
+username|Nome d'utilizatore
+key_import|Impurtà un schedariu di chjave

@@ -24,13 +24,10 @@ account_read_error|Ne eblis legi aŭ validigi la konservitan konton. Ĝiaj dosie
 account_write_error|Ne eblis konservi la kontan ŝanĝon.
 cancel|Nuligi
 backup_title|Rezervu konton
-restore_title|Restarigu konton
 backup_password|Pasvorto
 backup_repeat|Ripetu pasvorton
 backup_policy|Uzu almenaŭ 8 signojn, minusklan literon kaj ciferon.
 backup_prepare|Preparu sekurkopion
-backup_open|Malfermu rezervan dosieron
-backup_unlock|Malŝlosu sekurkopion
 backup_confirm|Ĉu restarigi ĉi tiun konton?
 backup_ready|Preta por ŝpari
 backup_saved|Rezervo konservita
@@ -49,3 +46,6 @@ backup_online_remove|Forigi retan sekurkopion
 backup_status_error|Ne eblis kontroli la retan sekurkopion.
 backup_code_invalid|Nevalida kodo.
 backup_code_wait|Tro multaj provoj. Reprovu poste.
+sign_in|Ensaluti
+username|Uzantnomo
+key_import|Importi ŝlosilan dosieron

@@ -24,13 +24,10 @@ account_read_error|لا يمكن قراءة الحساب المحفوظ أو ا�
 account_write_error|لا يمكن حفظ تغيير الحساب.
 cancel|إلغاء
 backup_title|حساب احتياطي
-restore_title|استعادة الحساب
 backup_password|كلمة المرور
 backup_repeat|كرر كلمة المرور
 backup_policy|استخدم 8 أحرف على الأقل، وحرفًا صغيرًا ورقمًا.
 backup_prepare|إعداد النسخ الاحتياطي
-backup_open|فتح ملف النسخ الاحتياطي
-backup_unlock|فتح النسخة الاحتياطية
 backup_confirm|استعادة هذا الحساب؟
 backup_ready|جاهز للحفظ
 backup_saved|تم حفظ النسخة الاحتياطية
@@ -49,3 +46,6 @@ backup_online_remove|احذف النسخة الاحتياطية على الإن�
 backup_status_error|تعذر التحقق من النسخة الاحتياطية على الإنترنت.
 backup_code_invalid|الرمز غير صالح.
 backup_code_wait|محاولات كثيرة جدًا. حاول مجددًا لاحقًا.
+sign_in|تسجيل الدخول
+username|اسم المستخدم
+key_import|استيراد ملف المفتاح

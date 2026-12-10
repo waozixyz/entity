@@ -24,13 +24,10 @@ account_read_error|Ecopu ngo kwanu nyo yiko akaunti ma jugwoku. Fail pare jugwok
 account_write_error|Ecopu ngo gwoko aloka loka mi akaunti.
 cancel|Wek
 backup_title|Gwoko akaunti
-restore_title|Dwok akaunti
 backup_password|Lanyuth
 backup_repeat|Dwok wang dhugola
 backup_policy|Ti ku coc 8, coc ma nok man namba.
 backup_prepare|Yub backup
-backup_open|Yab waraga mi gwoko piny
-backup_unlock|Yab backup
 backup_confirm|Dwok akaunti eni?
 backup_ready|Atera mi gwoko
 backup_saved|Gwok ma jugwoko
@@ -49,3 +46,6 @@ backup_online_remove|Kwany gwok onlain
 backup_status_error|Acopo ngʼiyo gwok onlain ngo.
 backup_code_invalid|Kod ber ngo.
 backup_code_wait|Itemo mapol tutwal. Tem kendo lacen.
+sign_in|Donj
+username|Nying ma itiyo kude
+key_import|Kel fail ma cik

@@ -48,9 +48,6 @@ export function OnlineBackupManagementView(props: { locale: () => number }) {
   return (
     <div when={active()} onFrame={() => pollBackupManagement(recoveryNode, active)}>
       <div when={recoveryNode() !== ""}>
-        <p className="entity-account-id">
-          {t(props.locale(), "node_default")} · {recoveryNode()}
-        </p>
         <p
           id="entity-online-backup-status"
           role="status"

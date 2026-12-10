@@ -24,13 +24,10 @@ account_read_error|نمی توان حساب ذخیره شده را خواند ی
 account_write_error|تغییر حساب ذخیره نشد.
 cancel|لغو
 backup_title|از حساب کاربری نسخه پشتیبان تهیه کنید
-restore_title|بازیابی حساب
 backup_password|رمز عبور
 backup_repeat|رمز عبور را تکرار کنید
 backup_policy|از حداقل 8 کاراکتر، یک حرف کوچک و یک عدد استفاده کنید.
 backup_prepare|پشتیبان تهیه کنید
-backup_open|فایل پشتیبان را باز کنید
-backup_unlock|قفل پشتیبان را باز کنید
 backup_confirm|این حساب بازیابی شود؟
 backup_ready|آماده ذخیره
 backup_saved|نسخه پشتیبان ذخیره شد
@@ -49,3 +46,6 @@ backup_online_remove|حذف نسخهٔ پشتیبان آنلاین
 backup_status_error|بررسی نسخهٔ پشتیبان آنلاین ممکن نبود.
 backup_code_invalid|کد نامعتبر است.
 backup_code_wait|تعداد تلاش‌ها بیش از حد است. بعداً دوباره تلاش کنید.
+sign_in|ورود
+username|نام کاربری
+key_import|وارد کردن فایل کلید

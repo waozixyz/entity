@@ -24,13 +24,10 @@ account_read_error|Waawaa janngude walla tabitinde konte hisnaaɗe ɗee. Dosiyee
 account_write_error|Waawaa hisnude waylo konte.
 cancel|Ɓooygol
 backup_title|Konte backup
-restore_title|Wartirde konte
 backup_password|Konngol
 backup_repeat|Fuɗɗito konngol
 backup_policy|Huutoro ko famɗi fof alkule 8, alkulal tokosal e limoore.
 backup_prepare|Pewjanɗe backup
-backup_open|Uddit fiilngo backup
-backup_unlock|Uddit backup
 backup_confirm|Wartirde ndee hiisa?
 backup_ready|Heɓde hisnude
 backup_saved|Backup hisnaama
@@ -49,3 +46,6 @@ backup_online_remove|Momtu ndeentol e enternet
 backup_status_error|Ƴeewtagol ndeentol e enternet waawaa.
 backup_code_invalid|Kod oo moƴƴaani.
 backup_code_wait|Ƴeewtaade ɗuuɗi haa ɓurti. Eto kadi caggal.
+sign_in|Seŋo
+username|Innde kuutoroowo
+key_import|Naatnu fiilde coktirgal

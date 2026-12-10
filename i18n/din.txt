@@ -24,13 +24,10 @@ account_read_error|Acï lëu bï kueen ku gɛ̈t ë athör cï tɔ̈ɔ̈u. Fiilk
 account_write_error|Acï lëu bï gël ë gɛ̈r ë wëu.
 cancel|Cɔl
 backup_title|Dhuk ciëën ë wëu
-restore_title|Dhuk ë wëu
 backup_password|Wɛ̈t ë gël
 backup_repeat|Dhuɔ̈kë wɛ̈t ë gël
 backup_policy|Luɔ̈ɔ̈i ë wël 8, athör thiin koor ku namba.
 backup_prepare|Tääu ë nhom piny
-backup_open|Liep athör ë tɔ̈ɔ̈u
-backup_unlock|Löny ë tɔ̈ɔ̈u .
 backup_confirm|Ku dhuk ë tɛ̈ɛ̈n?
 backup_ready|Acï guiir bï kony .
 backup_saved|Kë cï tɔ̈ɔ̈u acï tɔ̈ɔ̈u
@@ -49,3 +46,6 @@ backup_online_remove|Cuat kɔpi tɔ̈ në intanet
 backup_status_error|Kɔpi tɔ̈ në intanet acï lëu bï them.
 backup_code_invalid|Kod acï lɔ̈c.
 backup_code_wait|Them a juëc apɛi. Them kɔ̈k ciɛlic.
+sign_in|Lɔ̈ thïn
+username|Rin de raan
+key_import|Lɔ̈k fayil de kɛ̈ŋ

@@ -24,13 +24,10 @@ account_read_error|Nem sikerült beolvasni vagy ellenőrizni a mentett fiókot. 
 account_write_error|Nem sikerült menteni a fiókmódosítást.
 cancel|Mégsem
 backup_title|A fiók biztonsági mentése
-restore_title|Fiók visszaállítása
 backup_password|Jelszó
 backup_repeat|Ismételje meg a jelszót
 backup_policy|Használjon legalább 8 karaktert, egy kisbetűt és egy számot.
 backup_prepare|Készítsen biztonsági másolatot
-backup_open|Nyissa meg a biztonsági másolat fájlját
-backup_unlock|Oldja fel a biztonsági mentést
 backup_confirm|Visszaállítja ezt a fiókot?
 backup_ready|Mentésre kész
 backup_saved|Biztonsági másolat mentve
@@ -49,3 +46,6 @@ backup_online_remove|Online biztonsági mentés törlése
 backup_status_error|Az online biztonsági mentés ellenőrzése sikertelen.
 backup_code_invalid|Érvénytelen kód.
 backup_code_wait|Túl sok próbálkozás. Próbálja újra később.
+sign_in|Bejelentkezés
+username|Felhasználónév
+key_import|Kulcsfájl importálása

@@ -24,13 +24,10 @@ account_read_error|Иҵәаху аҳасабтә ԥхьара ма ашьақә�
 account_write_error|Ахыԥхьаӡара аԥсахра еиқәырхара ауам.
 cancel|Аԥыхра
 backup_title|Аконт аҵәахра
-restore_title|Аконт еиҭашьақәыргылатәуп
 backup_password|Аԥсыӡажәа
 backup_repeat|Аԥсыӡажәа еиҭаҳәа
 backup_policy|8 нышанала, ҩыра хәыҷык, ԥхьаӡарак ахархәара.
 backup_prepare|Аҵәахратә копиеи азыҟаҵара
-backup_open|Аҵәахратә фаил аарттәуп
-backup_unlock|Аҵәахра аартра
 backup_confirm|Ари аконт еиҭашьақәыргылатәума?
 backup_ready|Аиқәырхара иазыхиоуп
 backup_saved|Аҵәахра еиқәырхоуп
@@ -49,3 +46,6 @@ backup_online_remove|Аонлаинҵәахра анышәх
 backup_status_error|Аонлаинҵәахра гәарҭар ауам.
 backup_code_invalid|Акод ииашам.
 backup_code_wait|Аҽазышәарақәа рацәахеит. Ԥыҭрак рышьҭахь еиҭа шәҽазышәшәа.
+sign_in|Аҭалара
+username|Ахьӡ
+key_import|Ацаԥхаҭә афаил аимпорт

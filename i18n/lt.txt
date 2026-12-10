@@ -24,13 +24,10 @@ account_read_error|Nepavyko perskaityti arba patvirtinti išsaugotos paskyros. J
 account_write_error|Nepavyko išsaugoti paskyros pakeitimo.
 cancel|Atšaukti
 backup_title|Atsarginė paskyros kopija
-restore_title|Atkurti paskyrą
 backup_password|Slaptažodis
 backup_repeat|Pakartokite slaptažodį
 backup_policy|Naudokite bent 8 simbolius, mažąją raidę ir skaičių.
 backup_prepare|Paruoškite atsarginę kopiją
-backup_open|Atidarykite atsarginės kopijos failą
-backup_unlock|Atrakinti atsarginę kopiją
 backup_confirm|Atkurti šią paskyrą?
 backup_ready|Paruošta išsaugoti
 backup_saved|Atsarginė kopija išsaugota
@@ -49,3 +46,6 @@ backup_online_remove|Pašalinti atsarginę kopiją internete
 backup_status_error|Nepavyko patikrinti atsarginės kopijos internete.
 backup_code_invalid|Netinkamas kodas.
 backup_code_wait|Per daug bandymų. Bandykite dar kartą vėliau.
+sign_in|Prisijungti
+username|Naudotojo vardas
+key_import|Importuoti rakto failą

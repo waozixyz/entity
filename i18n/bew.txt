@@ -24,13 +24,10 @@ account_read_error|Gak bisa baca atau validasi akun yang disimpan. Berkas-berkas
 account_write_error|Gak bisa nyimpen perubahan akun.
 cancel|Batal
 backup_title|Cadangan akun
-restore_title|Pulihin akun
 backup_password|Kata sandi
 backup_repeat|Ulang kata sandi
 backup_policy|Pake minimal 8 karakter, huruf kecil dan angka.
 backup_prepare|Siapin cadangan
-backup_open|Buka file cadangan
-backup_unlock|Buka kunci cadangan
 backup_confirm|Ngembaliin akun ini?
 backup_ready|Siap buat nyimpen
 backup_saved|Cadangan disimpan
@@ -49,3 +46,6 @@ backup_online_remove|Apus cadangan daring
 backup_status_error|Cadangan daring kagak bisa diperiksa.
 backup_code_invalid|Kodenya salah.
 backup_code_wait|Kebanyakan nyoba. Coba lagi nanti.
+sign_in|Masuk
+username|Nama pengguna
+key_import|Impor file kunci

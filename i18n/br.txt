@@ -24,13 +24,10 @@ account_read_error|N'haller ket lenn pe kadarnaat ar gont enrollet. Miret eo bet
 account_write_error|N'haller ket enrollañ ar c'hemm kont.
 cancel|Nullañ
 backup_title|Gont gwareziñ
-restore_title|Adderaouekaat ar gont
 backup_password|Ger-tremen
 backup_repeat|Adlavaret ar ger-tremen
 backup_policy|Implijout 8 arouezenn da nebeutañ, ul lizherenn vihan hag un niver.
 backup_prepare|Prientiñ an enrolladenn
-backup_open|Digeriñ ar restr gwareziñ
-backup_unlock|Dibrennañ ar gwareziñ
 backup_confirm|Adderaouekaat ar gont-mañ ?
 backup_ready|Prest da enrollañ
 backup_saved|Enrollet eo bet an enrolladenn
@@ -49,3 +46,6 @@ backup_online_remove|Dilemel an eilad saveteet enlinenn
 backup_status_error|Ne c’haller ket gwiriaiñ an eilad saveteet enlinenn.
 backup_code_invalid|Kod direizh.
 backup_code_wait|Re a daolioù-esae. Klaskit en-dro diwezhatoc'h.
+sign_in|Kevreañ
+username|Anv implijer
+key_import|Enporzhiañ ur restr alc'hwez

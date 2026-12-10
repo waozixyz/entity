@@ -24,13 +24,10 @@ account_read_error|Сакталган эсепти окуу же текшерү�
 account_write_error|Каттоо эсебинин өзгөртүүсү сакталган жок.
 cancel|Жокко чыгаруу
 backup_title|Каттоо эсебинин камдык көчүрмөсү
-restore_title|Каттоо эсебин калыбына келтирүү
 backup_password|Сырсөз
 backup_repeat|Сырсөздү кайталаңыз
 backup_policy|Кеминде 8 белги, кичине тамга жана санды колдонуңуз.
 backup_prepare|Камдык көчүрмөнү даярдаңыз
-backup_open|Камдык файлды ачыңыз
-backup_unlock|Камдык көчүрмөнү ачуу
 backup_confirm|Бул каттоо эсеби калыбына келтирилсинби?
 backup_ready|Сактоого даяр
 backup_saved|Камдык көчүрмө сакталды
@@ -49,3 +46,6 @@ backup_online_remove|Онлайн камдык көчүрмөнү өчүрүү
 backup_status_error|Онлайн камдык көчүрмөнү текшерүү мүмкүн болбоду.
 backup_code_invalid|Код жараксыз.
 backup_code_wait|Өтө көп аракет жасалды. Кийинчерээк кайра аракет кылыңыз.
+sign_in|Кирүү
+username|Колдонуучунун аты
+key_import|Ачкыч файлын импорттоо

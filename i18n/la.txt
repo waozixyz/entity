@@ -24,13 +24,10 @@ account_read_error|Rationem servatam legere vel convalidare non potuerunt. Eius 
 account_write_error|Rationem mutare non potuit;
 cancel|Cancel
 backup_title|Retro up account
-restore_title|Redde rationem
 backup_password|Password
 backup_repeat|Repetere tesseram
 backup_policy|Utere saltem 8 characteribus, litteris minusculae et numero.
 backup_prepare|Para tergum
-backup_open|Patefacio tergum lima
-backup_unlock|Basem tergum
 backup_confirm|Reddite hanc rationem?
 backup_ready|Paratus servare
 backup_saved|Tergum servavit
@@ -49,3 +46,6 @@ backup_online_remove|Exemplar subsidiarium in interreti dele
 backup_status_error|Exemplar subsidiarium in interreti inspici non potuit.
 backup_code_invalid|Codex invalidus.
 backup_code_wait|Nimis multa conamina. Postea iterum conare.
+sign_in|Inire
+username|Nomen usoris
+key_import|Importare limam clavis

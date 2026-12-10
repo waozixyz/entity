@@ -24,13 +24,10 @@ account_read_error|Ndang boi manjaha manang mangsahhon rekening na disimpan. Nun
 account_write_error|Ndang boi disimpan perubahan rekening.
 cancel|Batalhon .
 backup_title|Cadangan akun .
-restore_title|Paulakhon akun .
 backup_password|Sandiwara .
 backup_repeat|Ulang ma sandiwara .
 backup_policy|Pake saotikna 8 huruf, sada huruf na menek dohot sada angka.
 backup_prepare|Paradehon cadangan .
-backup_open|Buka ma file cadangan .
-backup_unlock|Buka kunci cadangan .
 backup_confirm|Paulakhon akun on?
 backup_ready|Rade paluahon .
 backup_saved|Cadangan disimpan .
@@ -49,3 +46,6 @@ backup_online_remove|Hapus cadangan online
 backup_status_error|Ndang boi dipariksa cadangan online.
 backup_code_invalid|Salah kode i.
 backup_code_wait|Nunga godang situtu dicoba. Coba muse haduan.
+sign_in|Masuk
+username|Goar pangguna
+key_import|Impor file kunci

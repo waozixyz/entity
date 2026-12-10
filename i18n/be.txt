@@ -24,13 +24,10 @@ account_read_error|Немагчыма прачытаць або праверыц
 account_write_error|Немагчыма захаваць змяненне рахунку.
 cancel|Адмяніць
 backup_title|Рэзервовае капіраванне ўліковага запісу
-restore_title|Аднавіць уліковы запіс
 backup_password|Пароль
 backup_repeat|Паўтарыце пароль
 backup_policy|Выкарыстоўвайце не менш за 8 сімвалаў, малую літару і лічбу.
 backup_prepare|Падрыхтуйце рэзервовую копію
-backup_open|Адкрыць файл рэзервовай копіі
-backup_unlock|Разблакіраваць рэзервовае капіраванне
 backup_confirm|Аднавіць гэты ўліковы запіс?
 backup_ready|Гатовы да захавання
 backup_saved|Рэзервовая копія захавана
@@ -49,3 +46,6 @@ backup_online_remove|Выдаліць рэзервовую копію ў інт�
 backup_status_error|Не ўдалося праверыць рэзервовую копію ў інтэрнэце.
 backup_code_invalid|Няправільны код.
 backup_code_wait|Зашмат спроб. Паспрабуйце пазней.
+sign_in|Увайсці
+username|Імя карыстальніка
+key_import|Імпартаваць файл ключа

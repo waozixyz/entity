@@ -83,7 +83,12 @@ backup saving and confirmed restoration dialogs. Password fields clear when
 preparation starts or the dialog closes. Switching account/store scope cancels
 in-flight work; leaving the profile screen also cancels its dialog. New backups
 require the original password policy; existing backups accept their original
-password. File and account write failures stay visible and support retry.
+password. `account/key-file.ts` opens every key backup Entity and Inbe
+have written: plain `account-key-v1` and `ksync-account-key-v1` text, its JSON
+`exported_key` form, PBKDF2 `ksync-account-key-v2` and `mesh-account-key-v3`
+files, and Argon2id `waozi-account-backup-v3` backups. Plain files restore
+without a password. One sign-in dialog takes a username and password for an
+online backup and imports a key file in place. File and account write failures stay visible and support retry.
 Opening these controls preserves unsaved profile edits. Embedded hosts opt in
 with `connectRecovery`; the standalone composition supplies the optional
 Argon2id, signing, text-file and Mesh transport providers. The online backup

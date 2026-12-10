@@ -24,13 +24,10 @@ account_read_error|Das gespeicherte Konto konnte nicht gelesen oder geprüft wer
 account_write_error|Die Kontoänderung konnte nicht gespeichert werden.
 cancel|Abbrechen
 backup_title|Konto sichern
-restore_title|Konto wiederherstellen
 backup_password|Passwort
 backup_repeat|Passwort wiederholen
 backup_policy|Verwenden Sie mindestens 8 Zeichen, einen Kleinbuchstaben und eine Zahl.
 backup_prepare|Backup vorbereiten
-backup_open|Sicherungsdatei öffnen
-backup_unlock|Backup entsperren
 backup_confirm|Dieses Konto wiederherstellen?
 backup_ready|Bereit zum Speichern
 backup_saved|Sicherung gespeichert
@@ -49,3 +46,6 @@ backup_online_remove|Online-Sicherung löschen
 backup_status_error|Die Online-Sicherung konnte nicht geprüft werden.
 backup_code_invalid|Ungültiger Code.
 backup_code_wait|Zu viele Versuche. Versuche es später erneut.
+sign_in|Anmelden
+username|Benutzername
+key_import|Schlüsseldatei importieren

@@ -24,13 +24,10 @@ account_read_error|La banci ibaca ntah pe isahken akun si isimpan. Berkas-berkas
 account_write_error|La banci isimpan perubahen rekening.
 cancel|Batalken .
 backup_title|Cadangan akun .
-restore_title|Mulihken akun .
 backup_password|Kata sandi .
 backup_repeat|Ulangi kata sandi .
 backup_policy|Gunaken sitikna 8 huruf, sada huruf kitik ras sada angka.
 backup_prepare|Sikapken cadangan .
-backup_open|Buka file cadangan .
-backup_unlock|Buka kunci cadangan .
 backup_confirm|Mulihken nge akun enda?
 backup_ready|Siap guna nelamatken .
 backup_saved|Cadangan si isimpan .
@@ -49,3 +46,6 @@ backup_online_remove|Apus cadangan online
 backup_status_error|Cadangan online la banci iperiksa.
 backup_code_invalid|Salah kode i.
 backup_code_wait|Enggo reh lalap icuba. Cuba mulak kari.
+sign_in|Masuk
+username|Gelar pengguna
+key_import|Impor file kunci

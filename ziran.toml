@@ -16,6 +16,7 @@ entity.profile = 1
 "ziran/app" = "latest"
 "ziran/argon2id" = "latest"
 "ziran/bytes" = "latest"
+"ziran/crypto-module" = "latest"
 "ziran/files" = "latest"
 "ziran/http" = "latest"
 "ziran/i18n" = "latest"

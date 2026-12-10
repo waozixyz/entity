@@ -24,13 +24,10 @@ account_read_error|No l'é stæto poscibile leze ò validâ o conto sarvou. I se
 account_write_error|No l'é stæto poscibile sarvâ o cangiamento do conto.
 cancel|Annulla
 backup_title|Conto de backup
-restore_title|Restaurâ o conto .
 backup_password|Password .
 backup_repeat|Repetî a password .
 backup_policy|Utilizzâ a-o manco 8 caratteri, unna lettia minuscola e un numero.
 backup_prepare|Preparâ o backup .
-backup_open|Arvî o file de backup .
-backup_unlock|Sbloccâ o backup .
 backup_confirm|Restaurâ sto conto?
 backup_ready|Pronti pe sarvâ .
 backup_saved|O backup sarvou
@@ -49,3 +46,6 @@ backup_online_remove|Scancella a còpia de seguessa in linia
 backup_status_error|No s’é posciuo controllâ a còpia de seguessa in linia.
 backup_code_invalid|Còdice no valido.
 backup_code_wait|Tròppi tentativi. Preuva torna ciù tardi.
+sign_in|Intra
+username|Nomme d'utente
+key_import|Importâ o file da ciave

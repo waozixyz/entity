@@ -24,13 +24,10 @@ account_read_error|बचाए गेदे खाते गी पढ़ने
 account_write_error|खाता बदलाव गी बचाई नेईं सकेआ।
 cancel|रद्द करना
 backup_title|बैकअप खाता
-restore_title|खाता बहाल करना
 backup_password|पासवर्ड दा
 backup_repeat|पासवर्ड दोहराओ
 backup_policy|घट्टोघट्ट 8 अक्षर, इक छोटे अक्षर ते इक नंबर दा इस्तेमाल करो।
 backup_prepare|बैकअप तैयार करो
-backup_open|बैकअप फाइल खोलो
-backup_unlock|बैकअप दा ताला खोलो
 backup_confirm|इस खाते गी बहाल करो?
 backup_ready|बचाने लेई तैयार
 backup_saved|बैकअप सेव कीता गेआ
@@ -49,3 +46,6 @@ backup_online_remove|ऑनलाइन बैकअप हटाओ
 backup_status_error|ऑनलाइन बैकअप दी जांच नेईं होई सकी।
 backup_code_invalid|कोड गलत ऐ।
 backup_code_wait|मते जतन होई गे। परतियै बाद च जतन करो।
+sign_in|साइन इन करो
+username|यूजरनेम
+key_import|की फाइल आयात करो

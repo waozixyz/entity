@@ -24,13 +24,10 @@ account_read_error|Hindi mabasa o mapatunayan ang naka-save na account. Ang mga 
 account_write_error|Hindi ma-save ang pagbabago ng account.
 cancel|Kanselahin
 backup_title|I-back up ang account
-restore_title|Ibalik ang account
 backup_password|Password
 backup_repeat|Ulitin ang password
 backup_policy|Gumamit ng hindi bababa sa 8 mga character, isang maliit na titik at isang numero.
 backup_prepare|Maghanda ng backup
-backup_open|Buksan ang backup na file
-backup_unlock|I-unlock ang backup
 backup_confirm|Ibalik ang account na ito?
 backup_ready|Handa nang makatipid
 backup_saved|Na-save ang backup
@@ -49,3 +46,6 @@ backup_online_remove|Burahin ang online na backup
 backup_status_error|Hindi nasuri ang online na backup.
 backup_code_invalid|Hindi wastong code.
 backup_code_wait|Masyadong maraming pagsubok. Subukan ulit mamaya.
+sign_in|Mag-sign in
+username|Username
+key_import|I-import ang key file

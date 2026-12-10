@@ -24,13 +24,10 @@ account_read_error|Kon ‘t opgesjlage rekening neet leze of validere. De bestan
 account_write_error|Kon de accountverandering neet opsjlaon.
 cancel|Annulere
 backup_title|Reservekopie
-restore_title|Rekeun hersjtèlle
 backup_password|Wachtwoord
 backup_repeat|Herhaol wachtwoord
 backup_policy|Gebruik op z’n mins 8 teikens, ‘n kleine letter en ‘n getal.
 backup_prepare|Maak reservekopie veur
-backup_open|Open backupbestand
-backup_unlock|Reservekopie ontgrendele
 backup_confirm|Dit account hersjtèlle?
 backup_ready|Klaar um op te slaon
 backup_saved|Reservekopie opgeslage
@@ -49,3 +46,6 @@ backup_online_remove|Wis de online reservekopie
 backup_status_error|De online reservekopie kós neet waere gecontroleerd.
 backup_code_invalid|Óngeldige code.
 backup_code_wait|Te väöl poginge. Probeir 't later nog ins.
+sign_in|Aanmelde
+username|Gebroekersnaam
+key_import|Sleutelbestand importere

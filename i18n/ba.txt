@@ -24,13 +24,10 @@ account_read_error|Һаҡланған иҫәп яҙмаһын уҡый йәки 
 account_write_error|Иҫәп яҙмаһын үҙгәртеүҙе һаҡлай алманы.
 cancel|Отмена
 backup_title|Резерв иҫәп яҙмаһы
-restore_title|Иҫәп яҙмаһын тергеҙеү
 backup_password|Пароль
 backup_repeat|Паролде ҡабатлау
 backup_policy|Кәмендә 8 символ, бәләкәй хәреф һәм һан ҡулланығыҙ.
 backup_prepare|Резерв копияһын әҙерләү
-backup_open|Резерв файлын асыу
-backup_unlock|Резерв копияһын асыу
 backup_confirm|Был иҫәп яҙмаһын тергеҙергәме?
 backup_ready|Ҡотҡарырға әҙер .
 backup_saved|Резерв копияһы һаҡланған
@@ -49,3 +46,6 @@ backup_online_remove|Онлайн резерв күсермәне юйыу
 backup_status_error|Онлайн резерв күсермәне тикшереп булманы.
 backup_code_invalid|Код дөрөҫ түгел.
 backup_code_wait|Һынауҙар артыҡ күп. Һуңыраҡ яңынан һынап ҡарағыҙ.
+sign_in|Инеү
+username|Ҡулланыусы исеме
+key_import|Асҡыс файлын импортлау

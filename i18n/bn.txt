@@ -24,13 +24,10 @@ account_read_error|সংরক্ষিত অ্যাকাউন্টটি
 account_write_error|অ্যাকাউন্ট পরিবর্তন সংরক্ষণ করা যায়নি।
 cancel|বাতিল করুন
 backup_title|ব্যাক আপ অ্যাকাউন্ট
-restore_title|অ্যাকাউন্ট পুনরুদ্ধার করুন
 backup_password|পাসওয়ার্ড
 backup_repeat|পাসওয়ার্ড পুনরাবৃত্তি করুন
 backup_policy|কমপক্ষে ৮টি অক্ষর, একটি ছোট হাতের অক্ষর এবং একটি সংখ্যা ব্যবহার করুন।
 backup_prepare|ব্যাকআপ প্রস্তুত
-backup_open|ব্যাকআপ ফাইল খুলুন
-backup_unlock|ব্যাকআপ আনলক করুন
 backup_confirm|এই অ্যাকাউন্টটি পুনরুদ্ধার করবেন?
 backup_ready|সংরক্ষণের জন্য প্রস্তুত
 backup_saved|ব্যাকআপ সংরক্ষিত
@@ -49,3 +46,6 @@ backup_online_remove|অনলাইন ব্যাকআপ মুছে ফ�
 backup_status_error|অনলাইন ব্যাকআপ পরীক্ষা করা যায়নি।
 backup_code_invalid|কোডটি সঠিক নয়।
 backup_code_wait|অনেকবার চেষ্টা করা হয়েছে। পরে আবার চেষ্টা করুন।
+sign_in|সাইন ইন করুন
+username|ব্যবহারকারীর নাম
+key_import|কী ফাইল আমদানি করুন

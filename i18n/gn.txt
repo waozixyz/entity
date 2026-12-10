@@ -24,13 +24,10 @@ account_read_error|Ndaikatúi omoñe’ẽ térã ovalida pe cuenta oñeñongat�
 account_write_error|Ndaikatúi oñongatu pe cuenta ñemoambue.
 cancel|Oñembogue haguã
 backup_title|Cuenta de copia de seguridad rehegua
-restore_title|Emoĩjey cuenta
 backup_password|Ñe’ẽñemi
 backup_repeat|Ejapo jey ñe’ẽñemi
 backup_policy|Eipuru 8 tai jepe, peteĩ tai michĩ ha peteĩ papapy.
 backup_prepare|Ombosako’i copia de seguridad
-backup_open|Eipe’a archivo jekopytyjoja rehegua
-backup_unlock|Ojepe’a pe jekopytyjoja
 backup_confirm|¿Remoĩjey ko mombe’upy?
 backup_ready|Oĩma osalva haguã
 backup_saved|Ojeñongatu jekopytyjoja
@@ -49,3 +46,6 @@ backup_online_remove|Embogue ñongatuha internet-pe
 backup_status_error|Ndaikatúi ojehecha ñongatuha internet-pe.
 backup_code_invalid|Kódigo ndoikói.
 backup_code_wait|Reñeha'ã hetáma. Eñeha'ã jey ag̃ave.
+sign_in|Eike
+username|Puruhára réra
+key_import|Egueru ñemboty marandurenda

@@ -24,13 +24,10 @@ account_read_error|保存されたアカウントの読み込みまたは検証�
 account_write_error|アカウントの変更を保存できませんでした。
 cancel|キャンセル
 backup_title|アカウントをバックアップ
-restore_title|アカウントを復元する
 backup_password|パスワード
 backup_repeat|パスワードの再入力
 backup_policy|8文字以上で、小文字のアルファベットと数字をそれぞれ1文字以上含めてください。
 backup_prepare|バックアップの準備
-backup_open|バックアップファイルを開く
-backup_unlock|バックアップのロックを解除する
 backup_confirm|このアカウントを復元しますか?
 backup_ready|保存する準備ができました
 backup_saved|バックアップが保存されました
@@ -49,3 +46,6 @@ backup_online_remove|オンラインバックアップを削除
 backup_status_error|オンラインバックアップを確認できませんでした。
 backup_code_invalid|無効なコードです。
 backup_code_wait|試行回数が多すぎます。しばらくしてから再試行してください。
+sign_in|サインイン
+username|ユーザー名
+key_import|鍵ファイルを読み込む
