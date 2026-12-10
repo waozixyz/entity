@@ -1,5 +1,5 @@
 import { t } from "../locale";
-import { viewport } from "ziran";
+import { viewport, type Element } from "ziran";
 import { Dialog } from "ziran/ui/dialog";
 import {
   accountsAvailable,
@@ -27,7 +27,11 @@ function signedInText(phrase: string, name: string): string {
     : phrase.slice(0, at) + name + phrase.slice(at + 2);
 }
 
-export function AccountSection(props: { locale: () => number; heading?: boolean }) {
+export function AccountSection(props: {
+  locale: () => number;
+  heading?: boolean;
+  actions?: Element;
+}) {
   const ready = () => accountStatus.value === "ok";
   const busy = () => accountWriting.value || profileWriting.value;
   const error = () =>
@@ -90,6 +94,12 @@ export function AccountSection(props: { locale: () => number; heading?: boolean 
         >
           {t(props.locale(), "account_sign_out")}
         </button>
+      </div>
+      <div
+        className="entity-account-actions"
+        when={ready() && props.actions !== undefined}
+      >
+        {props.actions}
       </div>
       <Dialog
         id="entity-account-confirm"

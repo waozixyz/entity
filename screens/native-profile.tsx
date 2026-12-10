@@ -59,6 +59,7 @@ export function NativeProfileScreen(props: {
   onBack?: () => void;
   fill?: boolean;
   unlocked: (app: string) => boolean;
+  actions?: Element;
 }): Element {
   const choosing = signal(false);
   const word = (key: string) => () => t(props.locale(), key);
@@ -84,7 +85,9 @@ export function NativeProfileScreen(props: {
     backLabel: word("back"),
     backIcon: <BackArrow />,
     nodes: <Nodes active={props.active} locale={props.locale} />,
-    account: <AccountSection locale={props.locale} heading={false} />,
+    account: (
+      <AccountSection locale={props.locale} heading={false} actions={props.actions} />
+    ),
     language: (
       <div className="entity-language">
         <label htmlFor="entity-language">{t(props.locale(), "language")}</label>
@@ -182,6 +185,7 @@ export function ProfileScreen(props: {
   pictureApp?: string;
   onBack?: () => void;
   unlocked: (app: string) => boolean;
+  actions?: Element;
 }): Element {
   return (
     <NativeProfileScreen
@@ -190,6 +194,7 @@ export function ProfileScreen(props: {
       pictureApp={() => props.pictureApp ?? "entity"}
       onBack={props.onBack}
       unlocked={props.unlocked}
+      actions={props.actions}
     />
   );
 }

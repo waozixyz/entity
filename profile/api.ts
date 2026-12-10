@@ -22,8 +22,10 @@ import {
   profilePicture as picture
 } from "./state";
 import { profileStore as store } from "./store";
+import { ProfileAction as Action } from "./action";
 
 export type { PictureChoice } from "../pictures/choice";
+export type { ProfileActionProps } from "./action";
 
 // One compiled library keeps account and profile signals shared by all consumers.
 export const AccountSection = Account;
@@ -39,6 +41,7 @@ export const refreshAccount = refresh;
 export const pictureFromHost = decodePicture;
 export const ProfilePicture = Picture;
 export const ProfileScreen = Screen;
+export const ProfileAction = Action;
 export const profile = current;
 export const profilePicture = picture;
 export const profileLanguage = language;

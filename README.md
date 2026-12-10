@@ -4,7 +4,7 @@ Entity is a separate application, ported from
 [`11a54acb`](https://git.waozi.xyz/waozi/entity/commit/11a54acb9fd80cb3de0db680bc85d0199e8edafd).
 Tao pins this independent Entity repository as a Git submodule. Entity owns
 its profile screen and account state. Habits and Jungle embed the same C
-profile screen and its account controller through `waozi-apps/entity/profile`.
+profile screen and its account controller through `waozi/entity/profile`.
 
 The profile screen has one generic layout for every host. A top bar holds a
 back arrow when the host supplies `onBack`, and a nodes button that opens node
@@ -13,6 +13,42 @@ a modal picture chooser when tapped, the name field with a Save button that
 appears once the name changes, and the account actions (Create account and
 Restore account for a guest; backup and sign-out for an account). The picture
 is drawn as a round avatar, and the chooser closes when a picture is chosen.
+
+Hosts can pass optional `actions` TSX to `ProfileScreen` or `AccountSection`.
+`ProfileAction` supplies the shared settings-row appearance and consumes one
+button activation. The host supplies translated text, icons, visibility, and
+navigation; Entity contains no host-specific behavior:
+
+```tsx
+import {
+  accountOwner,
+  ProfileAction,
+  ProfileScreen
+} from "waozi/entity/profile";
+
+<ProfileScreen
+  active={() => screen.value === "profile"}
+  locale={locale}
+  pictureApp="my-app"
+  unlocked={unlocked}
+  actions={
+    <ProfileAction
+      id="my-app-history"
+      label={historyLabel}
+      icon={<HistoryIcon />}
+      when={currentScopeReady}
+      onActivate={() => openHistory(accountOwner.value)}
+    />
+  }
+/>;
+```
+
+Use a stable, unique `id`. `label`, optional `detail`, `when`, and `disabled`
+are reactive callbacks; activation rechecks visibility and disabled state.
+Actions are hidden while the account controller is pending. Read the current
+account in the host callback and invalidate host navigation on account changes
+with `observeAccounts`, just as for the host's other account-scoped screens.
+The slot also accepts ordinary TSX when the host needs different content.
 
 Run `ziran install` in the Entity directory after cloning. Use `ziran update`
 there to refresh `ziran.lock` and the project's `modules/` directory. Run the
@@ -31,7 +67,7 @@ tools/open-app entity
 installation exposes `entity.profile` version 1 while the app is running.
 Apps can query the selected portrait and open the profile through
 `profile/client.ts`. Other apps show the profile in their own window with
-`waozi-apps/entity/hosted`: `profileView` takes the host app's id, its language code and its
+`waozi/entity/hosted`: `profileView` takes the host app's id, its language code and its
 colors and returns the profile element, which a TSX app places and a love game
 shows with `love/ui`. The desktop screen and Habits use the same profile
 documents, account state and picture catalog. Entity and Habits share the same
