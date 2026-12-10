@@ -42,12 +42,31 @@
   overflow-wrap: anywhere;
 }
 .entity-account-identity > a {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
-  padding: 12px 8px;
+  padding: 8px;
   box-sizing: border-box;
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
+}
+.entity-account-identity > a:focus-visible {
+  outline: none;
+}
+.entity-account-name > span {
+  display: block;
+  max-width: 100%;
+}
+.entity-account-name-focus {
+  display: block;
+  height: 1px;
+  margin-top: 2px;
+  background: transparent;
+}
+.entity-account-name:focus-visible .entity-account-name-focus,
+.entity-account-name:hover .entity-account-name-focus {
+  background: var(--mui-primary-main);
 }
 #entity-account-share {
   box-sizing: border-box;

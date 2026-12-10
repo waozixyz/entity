@@ -114,6 +114,14 @@ export function AccountIdentity(props: {
     accountOwner.value.slice(0, 8) +
     "…" +
     accountOwner.value.slice(accountOwner.value.length - 8);
+  const username = () => {
+    const value = accountUsername.value;
+    let start = 0;
+    while (start < value.length && value[start] === "@") {
+      start++;
+    }
+    return "@" + value.slice(start);
+  };
   return (
     <section className="entity-account-identity" when={ready()} onFrame={frame}>
       <a
@@ -126,7 +134,10 @@ export function AccountIdentity(props: {
           return true;
         }}
       >
-        {accountUsername.value}
+        <span>
+          {username()}
+          <span className="entity-account-name-focus" aria-hidden="true" />
+        </span>
       </a>
       <button
         id="entity-account-owner"
