@@ -1,78 +1,78 @@
 {
   "version": 1,
   "sheet": "habits",
-  "image": "habits.png",
+  "image": "habits.webp",
   "icon_count": 8,
-  "cell_size": 128,
-  "content_size": 128,
+  "cell_size": 336,
+  "content_size": 336,
   "columns": 8,
   "rows": 1,
-  "width": 1024,
-  "height": 128,
+  "width": 2688,
+  "height": 336,
   "icons": [
     {
       "index": 0,
       "name": "habits/0",
       "x": 0,
       "y": 0,
-      "width": 128,
-      "height": 128
+      "width": 336,
+      "height": 336
     },
     {
       "index": 1,
       "name": "habits/1",
-      "x": 128,
+      "x": 336,
       "y": 0,
-      "width": 128,
-      "height": 128
+      "width": 336,
+      "height": 336
     },
     {
       "index": 2,
       "name": "habits/2",
-      "x": 256,
+      "x": 672,
       "y": 0,
-      "width": 128,
-      "height": 128
+      "width": 336,
+      "height": 336
     },
     {
       "index": 3,
       "name": "habits/3",
-      "x": 384,
+      "x": 1008,
       "y": 0,
-      "width": 128,
-      "height": 128
+      "width": 336,
+      "height": 336
     },
     {
       "index": 4,
       "name": "habits/4",
-      "x": 512,
+      "x": 1344,
       "y": 0,
-      "width": 128,
-      "height": 128
+      "width": 336,
+      "height": 336
     },
     {
       "index": 5,
       "name": "habits/5",
-      "x": 640,
+      "x": 1680,
       "y": 0,
-      "width": 128,
-      "height": 128
+      "width": 336,
+      "height": 336
     },
     {
       "index": 6,
       "name": "habits/6",
-      "x": 768,
+      "x": 2016,
       "y": 0,
-      "width": 128,
-      "height": 128
+      "width": 336,
+      "height": 336
     },
     {
       "index": 7,
       "name": "habits/7",
-      "x": 896,
+      "x": 2352,
       "y": 0,
-      "width": 128,
-      "height": 128
+      "width": 336,
+      "height": 336
     }
   ]
 }

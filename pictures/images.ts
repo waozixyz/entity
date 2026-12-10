@@ -1,12 +1,12 @@
 import type { Resource } from "ziran";
-import atlas from "./assets/pfp.png";
-import abstractImage from "./assets/abstract.png";
-import shoveyImage from "./assets/shovey.png";
-import jungleImage from "./assets/jungle.png";
-import wurmImage from "./assets/wurm.png";
-import breezeImage from "./assets/breeze.png";
-import werkImage from "./assets/werk.png";
-import habitsImage from "./assets/habits.png";
+import atlas from "./assets/pfp.webp";
+import abstractImage from "./assets/abstract.webp";
+import shoveyImage from "./assets/shovey.webp";
+import jungleImage from "./assets/jungle.webp";
+import wurmImage from "./assets/wurm.webp";
+import breezeImage from "./assets/breeze.webp";
+import werkImage from "./assets/werk.webp";
+import habitsImage from "./assets/habits.webp";
 import { pictureSets } from "./sets";
 
 export const classicAtlas = atlas;
@@ -34,15 +34,16 @@ export function abstractPicture(index: number): SheetPicture {
 interface SetSheet {
   name: string;
   image: Resource;
+  cell: number;
 }
 
 const setSheets: SetSheet[] = [
-  { name: "werk", image: werkImage },
-  { name: "shovey", image: shoveyImage },
-  { name: "jungle", image: jungleImage },
-  { name: "wurm", image: wurmImage },
-  { name: "breeze", image: breezeImage },
-  { name: "habits", image: habitsImage }
+  { name: "werk", image: werkImage, cell: pictureCell },
+  { name: "shovey", image: shoveyImage, cell: pictureCell },
+  { name: "jungle", image: jungleImage, cell: pictureCell },
+  { name: "wurm", image: wurmImage, cell: pictureCell },
+  { name: "breeze", image: breezeImage, cell: pictureCell },
+  { name: "habits", image: habitsImage, cell: 336 }
 ];
 
 export function setSheetPicture(globalIndex: number): SheetPicture | undefined {
@@ -62,13 +63,14 @@ export function setSheetPicture(globalIndex: number): SheetPicture | undefined {
     }
     for (let i = 0; i < setSheets.length; i++) {
       if (setSheets[i].name === set.name) {
-        const columns = set.columns;
+        const columns = set.columns,
+          cell = setSheets[i].cell;
         return {
           image: setSheets[i].image,
-          x: (index % columns) * pictureCell,
-          y: Math.floor(index / columns) * pictureCell,
-          width: pictureCell,
-          height: pictureCell
+          x: (index % columns) * cell,
+          y: Math.floor(index / columns) * cell,
+          width: cell,
+          height: cell
         };
       }
     }
