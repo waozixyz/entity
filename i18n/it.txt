@@ -18,7 +18,6 @@ account_create|Crea un account
 account_sign_out|Esci
 account_create_message|Creare un nuovo account? Il tuo profilo locale resta su questo dispositivo.
 account_sign_out_message|Eseguire prima il backup della chiave. Senza un backup o un altro dispositivo su cui è stato effettuato l'accesso non è possibile accedere nuovamente.
-account_keep_profile|Conserva il nome e l'intenzione del mio profilo
 account_changed|L'account selezionato è cambiato. Riapri questa schermata prima di continuare.
 account_read_error|Impossibile leggere o convalidare l'account salvato. I suoi file sono stati conservati.
 account_write_error|Impossibile salvare la modifica dell'account.
@@ -49,3 +48,4 @@ backup_code_wait|Troppi tentativi. Riprova più tardi.
 sign_in|Accedi
 username|Nome utente
 key_import|Importa file chiave
+close|Chiudi

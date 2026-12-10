@@ -18,7 +18,6 @@ account_create|Kosala compte
 account_sign_out|Kobima na maboko
 account_create_message|Kosala compte ya sika? Profil na yo ya esika etikalaka na aparey oyo.
 account_sign_out_message|Salá liboso sauvegarde ya fungola na yo. Soki ozali na sauvegarde to dispositif mosusu oyo okɔti te okoki kokɔta lisusu te.
-account_keep_profile|Bomba kombo ya profil na ngai mpe mokano na ngai
 account_changed|Compte oyo eponami ebongwanaki. Fungola lisusu écran oyo liboso ya kokoba.
 account_read_error|Ekokaki te kotanga to ko valider compte oyo ebombami. Ba dossiers na yango ebombami.
 account_write_error|Ekokaki te kobomba mbongwana ya compte.
@@ -49,3 +48,4 @@ backup_code_wait|Omeyi mbala mingi koleka. Meka lisusu na nsima.
 sign_in|Kota
 username|Nkombo ya mosaleli
 key_import|Kotisa fichier ya fungola
+close|Kanga

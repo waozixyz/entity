@@ -18,7 +18,6 @@ account_create|Maghimo sang account
 account_sign_out|Mag-sign out
 account_create_message|Maghimo sang bag-o nga account? Ang imo lokal nga profile magapabilin sa sini nga device.
 account_sign_out_message|I-back up anay ang imo yabi. Kon wala sing backup ukon iban pa nga naka-sign-in nga device indi ka maka-sign in liwat.
-account_keep_profile|Hupti ang akon ngalan kag intensyon sa profile
 account_changed|Ang napili nga account nagbag-o. Buksi liwat ini nga screen antes magpadayon.
 account_read_error|Indi mabasa ukon ma-validate ang na-save nga account. Ang mga file sini gintipigan.
 account_write_error|Indi ma-save ang pagbag-o sang account.
@@ -49,3 +48,4 @@ backup_code_wait|Sobra na kadamo ang mga pagtilaw. Tilawi liwat sa ulihi.
 sign_in|Mag-sign in
 username|Username
 key_import|I-import ang key file
+close|Siraduhan

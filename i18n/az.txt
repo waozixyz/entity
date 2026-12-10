@@ -18,7 +18,6 @@ account_create|Hesab yaradın
 account_sign_out|Çıxın
 account_create_message|Yeni hesab yaradın? Yerli profiliniz bu cihazda qalır.
 account_sign_out_message|Əvvəlcə açarınızın ehtiyat nüsxəsini çıxarın. Yedəkləmə və ya daxil olduğunuz başqa cihaz olmadan yenidən daxil ola bilməzsiniz.
-account_keep_profile|Profil adımı və niyyətimi saxla
 account_changed|Seçilmiş hesab dəyişdi. Davam etməzdən əvvəl bu ekranı yenidən açın.
 account_read_error|Saxlanmış hesabı oxumaq və ya təsdiqləmək mümkün olmadı. Onun sənədləri saxlanılıb.
 account_write_error|Hesab dəyişikliyini saxlamaq mümkün olmadı.
@@ -49,3 +48,4 @@ backup_code_wait|Həddən çox cəhd edilib. Sonra yenidən cəhd edin.
 sign_in|Daxil ol
 username|İstifadəçi adı
 key_import|Açar faylını idxal et
+close|Bağla

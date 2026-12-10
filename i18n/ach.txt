@@ -18,7 +18,6 @@ account_create|Yab akaunti
 account_sign_out|Dony woko
 account_create_message|Yabo akaunt manyen? Profile mamegi me kany-ni bedo i jami man.
 account_sign_out_message|Gwok gin ma ki keto ni mukwongo. Labongo gin ma ki gwoko onyo gin mukene ma ki keto iye, pi itwero dwogo iye.
-account_keep_profile|Gwok nying na ki gin ma imito timo
 account_changed|Akaunti ma ki yero ni oloko. Yab gin ma ki neno ni ma peya i mede anyim.
 account_read_error|Pe kitwero kwano onyo moko akaunti ma ki gwoko ni. Ki gwoko karatac ne.
 account_write_error|Pe kitwero gwoko alokaloka me akaunti ni.
@@ -49,3 +48,4 @@ backup_code_wait|Item mapol tutwal. Tem dok lacen.
 sign_in|Donyo
 username|Nying latic
 key_import|Kel fail me kii
+close|Lor

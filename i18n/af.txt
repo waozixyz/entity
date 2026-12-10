@@ -18,7 +18,6 @@ account_create|Skep rekening
 account_sign_out|Teken uit
 account_create_message|Skep 'n nuwe rekening? Jou plaaslike profiel bly op hierdie toestel.
 account_sign_out_message|Rugsteun eers jou sleutel. Sonder 'n rugsteun of 'n ander aangemelde toestel kan jy nie weer aanmeld nie.
-account_keep_profile|Hou my profielnaam en voorneme
 account_changed|Die gekose rekening het verander. Maak hierdie skerm weer oop voordat jy voortgaan.
 account_read_error|Kon nie die gestoorde rekening lees of valideer nie. Sy lêers is bewaar.
 account_write_error|Kon nie die rekeningverandering stoor nie.
@@ -49,3 +48,4 @@ backup_code_wait|Te veel pogings. Probeer later weer.
 sign_in|Meld aan
 username|Gebruikersnaam
 key_import|Voer sleutellêer in
+close|Maak toe

@@ -18,7 +18,6 @@ account_create|መለያ ይፍጠሩ
 account_sign_out|ዘግተህ ውጣ
 account_create_message|አዲስ መለያ ይፍጠሩ? የአካባቢ መገለጫዎ በዚህ መሣሪያ ላይ ይቆያል።
 account_sign_out_message|መጀመሪያ ቁልፍህን ምትኬ አስቀምጥ። ያለ ምትኬ ወይም ሌላ በመለያ የገባ መሳሪያ ተመልሰው መግባት አይችሉም።
-account_keep_profile|የመገለጫ ስሜን እና አላማዬን አቆይ
 account_changed|የተመረጠው መለያ ተቀይሯል። ከመቀጠልዎ በፊት ይህን ማያ ገጽ እንደገና ይክፈቱት።
 account_read_error|የተቀመጠውን መለያ ማንበብ ወይም ማረጋገጥ አልተቻለም። ፋይሎቹ ተጠብቀዋል።
 account_write_error|የመለያ ለውጡን ማስቀመጥ አልተቻለም።
@@ -49,3 +48,4 @@ backup_code_wait|በጣም ብዙ ሙከራዎች። ቆይተው እንደገ�
 sign_in|ግባ
 username|የተጠቃሚ ስም
 key_import|የቁልፍ ፋይል አስመጣ
+close|ዝጋ

@@ -18,7 +18,6 @@ account_create|Cuenta luraña
 account_sign_out|Uñt’ayasiñataki
 account_create_message|¿Machaq cuenta luraña? Aka chiqan perfilamax aka dispositivon qhiparani.
 account_sign_out_message|Nayraqatax llave ukarux copia de seguridad lurañamawa. Jan mä copia de seguridad jan ukax yaqha dispositivo ukar mantañax utjkchi ukhax janiw wasitat mantañjamäkiti.
-account_keep_profile|Perfil suti ukat amtäwix imatäñapawa
 account_changed|Ajllit cuentax mayjt’ayatawa. Aka pantallaxa mayampi jist’arañawa janïra sarantkasaxa.
 account_read_error|Janiw qhispiyat cuenta liyt’añjamäkiti jan ukax chiqapar uñjañjamäkiti. Ukan archivonakapajj imatäjjewa.
 account_write_error|Janiw cuenta mayjt’ayañax qhispiyañjamäkiti.
@@ -49,3 +48,4 @@ backup_code_wait|Walja kutiw yant'ata. Qhipat wasitat yant'am.
 sign_in|Mantaña
 username|Apnaqiri suti
 key_import|Llave qillqata apantaña
+close|Jist'antaña

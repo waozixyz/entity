@@ -18,7 +18,6 @@ account_create|Panga akaunti
 account_sign_out|Kozwa
 account_create_message|Kupanga akaunti mpya? Pulofayilo yako yamuno ilakkala aa cibelesyo eeci.
 account_sign_out_message|Kosaanguna kubamba kkii yako. Kakwiina chikwabilizyo naakuti chimwi chibelesyo chakunjilila tokonzyi kunjila lubo.
-account_keep_profile|Kobamba zina lyangu aamakanze aangu
 account_changed|Akaunti yakasalwa yakasanduka. Jula alimwi chipekupeku eechi katanazumanana.
 account_read_error|Tachikonzyi kubala naa kusinizya akaunti yakabamba. Mafayela aayo akabambwa.
 account_write_error|Tachikonzeka kubamba kusanduka kwaakkawunti.
@@ -49,3 +48,4 @@ backup_code_wait|Maedza kakawanda. Edzai zvakare pava paya.
 sign_in|Njila
 username|Zina lyakubelesya
 key_import|Leta fayela lya cijaluzyo
+close|Jala

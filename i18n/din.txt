@@ -18,7 +18,6 @@ account_create|Loi ë ɣön ë tɔ̈ɔ̈u
 account_sign_out|Gät bei
 account_create_message|Cäŋ ë lööŋ yam? Profile du ë baai aye rëër në kä kënë.
 account_sign_out_message|Dhuk ë thokdu tueŋ. Të cïn kën ë gël wala kën dɛ̈t cï tääu-pïny yïn acïï lëu ba dhuk ciëën.
-account_keep_profile|Tääu ë rinku ku kë wïc .
 account_changed|Aciëŋ cï kuany acï rot waar. Dhuk ë thëm kënë nhom ke yïn këc lɔ tueŋ.
 account_read_error|Acï lëu bï kueen ku gɛ̈t ë athör cï tɔ̈ɔ̈u. Fiilke aacï keek tɔ̈ɔ̈u.
 account_write_error|Acï lëu bï gël ë gɛ̈r ë wëu.
@@ -49,3 +48,4 @@ backup_code_wait|Them a juëc apɛi. Them kɔ̈k ciɛlic.
 sign_in|Lɔ̈ thïn
 username|Rin de raan
 key_import|Lɔ̈k fayil de kɛ̈ŋ
+close|Thiök

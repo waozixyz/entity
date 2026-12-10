@@ -18,7 +18,6 @@ account_create|Create account
 account_sign_out|Exire
 account_create_message|Novam rationem crea? Profilum tuum locale in hoc instrumento manet.
 account_sign_out_message|Tergum clavem tuam primum. Sine tergum vel alius signatus-in fabrica non potes subscribere retro in.
-account_keep_profile|Serva nomen profile meum et intentionem
 account_changed|Ratio delectorum mutata est. Recludere hoc screen jugis.
 account_read_error|Rationem servatam legere vel convalidare non potuerunt. Eius fasciculi servati sunt.
 account_write_error|Rationem mutare non potuit;
@@ -49,3 +48,4 @@ backup_code_wait|Nimis multa conamina. Postea iterum conare.
 sign_in|Inire
 username|Nomen usoris
 key_import|Importare limam clavis
+close|Claude

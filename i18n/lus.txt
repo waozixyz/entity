@@ -18,7 +18,6 @@ account_create|Account siam rawh
 account_sign_out|Sign out rawh
 account_create_message|Account thar siam tur em ni? I profile local chu he device-ah hian a awm reng ang.
 account_sign_out_message|I key kha back up hmasa phawt ang che. Backup emaw signed-in device dang emaw tel lo chuan i sign in leh thei lo.
-account_keep_profile|Ka profile hming leh ka tum chu vawng reng rawh
 account_changed|Account thlan chu a danglam ta. I chhunzawm hmain he screen hi hawng leh rawh.
 account_read_error|Saved account chu a chhiar thei lo va, a validate thei lo bawk. A file te chu dahkhawm a ni tawh.
 account_write_error|Account thlak danglamna chu a save thei lo.
@@ -49,3 +48,4 @@ backup_code_wait|I tum vawi tam lutuk. Hnuah i tum leh rawh.
 sign_in|Lût rawh
 username|Hmangtu hming
 key_import|Key file lak lût rawh
+close|Khar rawh

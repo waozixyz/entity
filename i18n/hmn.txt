@@ -18,7 +18,6 @@ account_create|Tsim tus account
 account_sign_out|§ 18 ZPO
 account_create_message|Tsim ib tug account tshiab? Koj daim profile hauv zos tseem nyob ntawm lub cuab yeej no.
 account_sign_out_message|Rov qab koj tus yuam sij ua ntej. Yog tsis muaj thaub qab lossis lwm lub cuab yeej kos npe koj tsis tuaj yeem kos npe rov qab.
-account_keep_profile|Khaws kuv lub npe profile thiab lub hom phiaj
 account_changed|Tus lej xaiv tau hloov pauv. Rov qhib qhov screen no ua ntej txuas ntxiv.
 account_read_error|Tsis tuaj yeem nyeem lossis siv tau tus lej khaws cia. Nws cov ntaub ntawv tau khaws cia.
 account_write_error|Tsis tuaj yeem khaws cov nyiaj hloov pauv.
@@ -49,3 +48,4 @@ backup_code_wait|Sim ntau dhau lawm. Rov sim dua tom qab.
 sign_in|Nkag mus
 username|Lub npe siv
 key_import|Muab cov ntaub ntawv yuam sij los
+close|Kaw

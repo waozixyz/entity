@@ -18,7 +18,6 @@ account_create|Crear compte
 account_sign_out|Tancar la sessió
 account_create_message|Voleu crear un compte nou? El vostre perfil local es queda en aquest dispositiu.
 account_sign_out_message|Feu una còpia de seguretat de la vostra clau primer. Sense una còpia de seguretat o un altre dispositiu amb la sessió iniciada, no podeu tornar a iniciar la sessió.
-account_keep_profile|Mantenir el meu perfil i la intenció
 account_changed|El compte seleccionat ha canviat. Torneu a obrir aquesta pantalla abans de continuar.
 account_read_error|No s'ha pogut llegir ni validar el compte desat. Els seus fitxers s'han conservat.
 account_write_error|No s'ha pogut desar el canvi de compte.
@@ -49,3 +48,4 @@ backup_code_wait|Massa intents. Torneu-ho a provar més tard.
 sign_in|Inicia la sessió
 username|Nom d'usuari
 key_import|Importa un fitxer de clau
+close|Tanca

@@ -18,7 +18,6 @@ account_create|Ojapo cuenta
 account_sign_out|Osẽvo
 account_create_message|¿Ojapo peteĩ cuenta pyahu? Nde perfil ko'apegua opyta ko dispositivo-pe.
 account_sign_out_message|Eñongatu raẽ nde llave. Peteĩ jekopytyjoja térã ambue tembipuru’i reike’ỹre ndaikatúi reike jey.
-account_keep_profile|Eñongatu che perfil réra ha che intención
 account_changed|Pe cuenta ojeporavóva oñemoambue. Eipe’a jey ko pantalla eñepyrũ mboyve.
 account_read_error|Ndaikatúi omoñe’ẽ térã ovalida pe cuenta oñeñongatúva. Oñeñongatuma umi archivo orekóva.
 account_write_error|Ndaikatúi oñongatu pe cuenta ñemoambue.
@@ -49,3 +48,4 @@ backup_code_wait|Reñeha'ã hetáma. Eñeha'ã jey ag̃ave.
 sign_in|Eike
 username|Puruhára réra
 key_import|Egueru ñemboty marandurenda
+close|Mboty

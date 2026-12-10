@@ -18,7 +18,6 @@ account_create|Paghimo og account
 account_sign_out|Pag-sign out
 account_create_message|Paghimo ug bag-ong account? Ang imong lokal nga profile magpabilin niini nga device.
 account_sign_out_message|I-back up una ang imong yawe. Kung walay backup o laing device nga gi-sign-in dili ka maka-sign in.
-account_keep_profile|Hupti ang akong ngalan sa profile ug tuyo
 account_changed|Ang pinili nga asoy nausab. Ablihi kini nga screen sa dili pa magpadayon.
 account_read_error|Dili mabasa o ma-validate ang gitipigan nga account. Ang mga file niini gitipigan.
 account_write_error|Dili ma-save ang pagbag-o sa account.
@@ -49,3 +48,4 @@ backup_code_wait|Sobra na ang mga pagsulay. Sulayi pag-usab unya.
 sign_in|Pag-sign in
 username|Username
 key_import|I-import ang key file
+close|Isira

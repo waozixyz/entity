@@ -18,7 +18,6 @@ account_create|Créer un compte
 account_sign_out|Déconnexion
 account_create_message|Créer un nouveau compte ? Votre profil local reste sur cet appareil.
 account_sign_out_message|Sauvegardez d'abord votre clé. Sans sauvegarde ou sans autre appareil connecté, vous ne pouvez pas vous reconnecter.
-account_keep_profile|Conserver mon nom et mon intention de profil
 account_changed|Le compte sélectionné a changé. Rouvrez cet écran avant de continuer.
 account_read_error|Impossible de lire ou de valider le compte enregistré. Ses dossiers ont été conservés.
 account_write_error|Impossible d'enregistrer le changement de compte.
@@ -49,3 +48,4 @@ backup_code_wait|Trop de tentatives. Réessayez plus tard.
 sign_in|Se connecter
 username|Nom d'utilisateur
 key_import|Importer un fichier de clé
+close|Fermer

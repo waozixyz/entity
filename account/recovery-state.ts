@@ -16,8 +16,7 @@ import {
   cancelAccount,
   onAccountCancel,
   refreshAccount,
-  beginAccountChange,
-  keepLocalProfile
+  beginAccountChange
 } from "./state";
 
 export interface RecoveryServices {
@@ -395,7 +394,7 @@ export function restoreBackup() {
     () => {
       recoveryError.value = "";
       recoveryPhase.value = "committing";
-      return prepared.commit(keepLocalProfile.value);
+      return prepared.commit(false);
     },
     (changed) => {
       if (!changed.ok && restoring === prepared) {

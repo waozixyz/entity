@@ -18,7 +18,6 @@ account_create|Mambahen akun .
 account_sign_out|Marsitandaan .
 account_create_message|Mambahen akun na imbaru? Profil lokalmu tinggal di perangkat on.
 account_sign_out_message|Cadangan ma jolo kuncimu. Molo ndang adong cadangan manang alat na asing naung masuk, ndang boi hamu masuk muse.
-account_keep_profile|Jaga ma goar ni profilku dohot sangkapku .
 account_changed|Muba ma rekening na pinillit i. Buka ma muse layar on andorang so diuduti.
 account_read_error|Ndang boi manjaha manang mangsahhon rekening na disimpan. Nunga disimpan berkasna.
 account_write_error|Ndang boi disimpan perubahan rekening.
@@ -49,3 +48,4 @@ backup_code_wait|Nunga godang situtu dicoba. Coba muse haduan.
 sign_in|Masuk
 username|Goar pangguna
 key_import|Impor file kunci
+close|Tutup

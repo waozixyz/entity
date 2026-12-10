@@ -18,7 +18,6 @@ account_create|创建账户
 account_sign_out|退出登录
 account_create_message|要创建新账户吗？本地个人资料将保留在此设备上。
 account_sign_out_message|请先备份密钥。如果没有备份或其他已登录的设备，你将无法再次登录。
-account_keep_profile|保留我的个人资料名称和意向
 account_changed|所选账户已更改。请重新打开此页面后再继续。
 account_read_error|无法读取或验证已保存的账户。其文件已保留。
 account_write_error|无法保存账户更改。
@@ -49,3 +48,4 @@ backup_code_wait|尝试次数过多，请稍后再试。
 sign_in|登录
 username|用户名
 key_import|导入密钥文件
+close|关闭

@@ -18,7 +18,6 @@ account_create|Crea contu
 account_sign_out|Sign out
 account_create_message|Crea un novu contu? U vostru prufilu lucale ferma nant'à st'apparechju.
 account_sign_out_message|Salvà a vostra chjave prima. Senza una copia di salvezza o un altru dispositivu firmatu ùn pudete micca firmà torna.
-account_keep_profile|Mantene u mo nome di prufilu è l'intenzione
 account_changed|U contu sceltu cambiatu. Riapre sta schermu prima di cuntinuà.
 account_read_error|Ùn pudia leghje o cunvalidà u contu salvatu. I so schedari sò stati guardati.
 account_write_error|Ùn pudia salvà u cambiamentu contu.
@@ -49,3 +48,4 @@ backup_code_wait|Troppi tentativi. Pruvate torna più tardi.
 sign_in|Cunnettesi
 username|Nome d'utilizatore
 key_import|Impurtà un schedariu di chjave
+close|Chjode

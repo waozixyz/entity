@@ -18,7 +18,6 @@ account_create|Lumikha ng account
 account_sign_out|Mag-sign out
 account_create_message|Gumawa ng bagong account? Mananatili sa device na ito ang iyong lokal na profile.
 account_sign_out_message|I-back up muna ang iyong susi. Kung walang backup o ibang naka-sign in na device hindi ka makakapag-sign in muli.
-account_keep_profile|Panatilihin ang aking pangalan sa profile at intensyon
 account_changed|Nagbago ang napiling account. Muling buksan ang screen na ito bago magpatuloy.
 account_read_error|Hindi mabasa o mapatunayan ang naka-save na account. Ang mga file nito ay iniingatan.
 account_write_error|Hindi ma-save ang pagbabago ng account.
@@ -49,3 +48,4 @@ backup_code_wait|Masyadong maraming pagsubok. Subukan ulit mamaya.
 sign_in|Mag-sign in
 username|Username
 key_import|I-import ang key file
+close|Isara

@@ -18,7 +18,6 @@ account_create|Creu cyfrif
 account_sign_out|Arwydd allan
 account_create_message|Creu cyfrif newydd? Mae eich proffil lleol yn aros ar y ddyfais hon.
 account_sign_out_message|Cefnwch eich allwedd yn gyntaf. Heb gopi wrth gefn neu ddyfais arall wedi'i mewngofnodi ni allwch fewngofnodi eto.
-account_keep_profile|Cadw fy enw proffil a bwriad
 account_changed|Newidiwyd y cyfrif dewisedig. Ailagor y sgrin hon cyn parhau.
 account_read_error|Methu darllen na dilysu'r cyfrif a gadwyd. Mae ei ffeiliau wedi'u cadw.
 account_write_error|Methu cadw'r newid cyfrif.
@@ -49,3 +48,4 @@ backup_code_wait|Gormod o geisiadau. Rhowch gynnig arall arni yn nes ymlaen.
 sign_in|Mewngofnodi
 username|Enw defnyddiwr
 key_import|Mewnforio ffeil allwedd
+close|Cau

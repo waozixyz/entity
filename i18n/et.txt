@@ -18,7 +18,6 @@ account_create|Loo konto
 account_sign_out|Logi välja
 account_create_message|Kas luua uus konto? Teie kohalik profiil jääb sellesse seadmesse.
 account_sign_out_message|Varundage esmalt võti. Ilma varukoopiata või muu sisselogitud seadmeta ei saa te uuesti sisse logida.
-account_keep_profile|Jäta minu profiilinimi ja kavatsus alles
 account_changed|Valitud konto muutus. Enne jätkamist avage see ekraan uuesti.
 account_read_error|Salvestatud kontot ei õnnestunud lugeda ega kinnitada. Selle toimikud on säilinud.
 account_write_error|Konto muudatust ei õnnestunud salvestada.
@@ -49,3 +48,4 @@ backup_code_wait|Liiga palju katseid. Proovi hiljem uuesti.
 sign_in|Logi sisse
 username|Kasutajanimi
 key_import|Impordi võtmefail
+close|Sulge

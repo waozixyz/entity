@@ -2,7 +2,6 @@ import { signal } from "ziran";
 import {
   clearProfile,
   pollProfile,
-  profile,
   profileEditable,
   profileStatus,
   profileWriting,
@@ -51,8 +50,7 @@ export const accountOwner = signal(""),
   accountStatus = signal("pending"),
   accountError = signal(""),
   accountWriting = signal(false);
-export const accountAction = signal(""),
-  keepLocalProfile = signal(false);
+export const accountAction = signal("");
 
 function notify() {
   for (let i = 0; i < listeners.length; i++) {
@@ -185,13 +183,12 @@ export function requestAccount(action: string) {
   accountError.value = "";
   actionOwner = accountOwner.value;
   accountAction.value = action;
-  keepLocalProfile.value = profile.value.name !== "" || profile.value.intention !== "";
 }
 
 export function createAccount() {
   const selected = store;
   if (selected !== undefined && accountAction.value === "create") {
-    beginAccountChange(() => selected.create(actionOwner, keepLocalProfile.value));
+    beginAccountChange(() => selected.create(actionOwner, true));
   }
 }
 

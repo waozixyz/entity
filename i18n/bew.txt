@@ -18,7 +18,6 @@ account_create|Bikin akun
 account_sign_out|Keluar
 account_create_message|Bikin akun baru? Profil lokal lu tetep di perangkat ini.
 account_sign_out_message|Cadangin kunci lu dulu. Tanpa cadangan atau perangkat lain yang udah masuk, lu kagak bisa masuk lagi.
-account_keep_profile|Simpan nama dan niat profil gue
 account_changed|Akun yang dipilih berubah. Buka lagi layar ini sebelum lanjut.
 account_read_error|Gak bisa baca atau validasi akun yang disimpan. Berkas-berkasnya udah disimpan.
 account_write_error|Gak bisa nyimpen perubahan akun.
@@ -49,3 +48,4 @@ backup_code_wait|Kebanyakan nyoba. Coba lagi nanti.
 sign_in|Masuk
 username|Nama pengguna
 key_import|Impor file kunci
+close|Tutup

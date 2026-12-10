@@ -18,7 +18,6 @@ account_create|Sukurti paskyrą
 account_sign_out|Atsijunkite
 account_create_message|Sukurti naują paskyrą? Jūsų vietinis profilis lieka šiame įrenginyje.
 account_sign_out_message|Pirmiausia sukurkite atsarginę rakto atsarginę kopiją. Be atsarginės kopijos ar kito įrenginio, prie kurio esate prisijungę, negalėsite vėl prisijungti.
-account_keep_profile|Pasilikti mano profilio vardą ir ketinimą
 account_changed|Pasirinkta paskyra pasikeitė. Prieš tęsdami iš naujo atidarykite šį ekraną.
 account_read_error|Nepavyko perskaityti arba patvirtinti išsaugotos paskyros. Jos bylos buvo saugomos.
 account_write_error|Nepavyko išsaugoti paskyros pakeitimo.
@@ -49,3 +48,4 @@ backup_code_wait|Per daug bandymų. Bandykite dar kartą vėliau.
 sign_in|Prisijungti
 username|Naudotojo vardas
 key_import|Importuoti rakto failą
+close|Uždaryti

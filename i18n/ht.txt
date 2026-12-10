@@ -18,7 +18,6 @@ account_create|Kreye yon kont
 account_sign_out|Dekonekte
 account_create_message|Kreye yon nouvo kont? Pwofil lokal ou a rete sou aparèy sa a.
 account_sign_out_message|Fè bak kle ou an premye. San yon sovgad oswa yon lòt aparèy ki konekte ou pa ka konekte ankò.
-account_keep_profile|Kenbe non pwofil mwen ak entansyon mwen
 account_changed|Kont chwazi a chanje. Relouvri ekran sa a anvan ou kontinye.
 account_read_error|Pa t 'kapab li oswa valide kont ki te sove a. Dosye li yo te kenbe.
 account_write_error|Pa t 'kapab sove chanjman nan kont.
@@ -49,3 +48,4 @@ backup_code_wait|Twòp tantativ. Eseye ankò pita.
 sign_in|Konekte
 username|Non itilizatè
 key_import|Enpòte fichye kle
+close|Fèmen

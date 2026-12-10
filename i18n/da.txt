@@ -18,7 +18,6 @@ account_create|Opret konto
 account_sign_out|Log ud
 account_create_message|Oprette en ny konto? Din lokale profil bliver på denne enhed.
 account_sign_out_message|Sikkerhedskopier din nøgle først. Uden en sikkerhedskopi eller en anden logget ind enhed kan du ikke logge ind igen.
-account_keep_profile|Behold mit profilnavn og min hensigt
 account_changed|Den valgte konto er ændret. Åbn denne skærm igen, før du fortsætter.
 account_read_error|Kunne ikke læse eller validere den gemte konto. Dens filer er blevet opbevaret.
 account_write_error|Kontoændringen kunne ikke gemmes.
@@ -49,3 +48,4 @@ backup_code_wait|For mange forsøg. Prøv igen senere.
 sign_in|Log ind
 username|Brugernavn
 key_import|Importér nøglefil
+close|Luk

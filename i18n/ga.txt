@@ -18,7 +18,6 @@ account_create|Cruthaigh cuntas
 account_sign_out|Sínigh amach
 account_create_message|Cruthaigh cuntas nua? Fanann do phróifíl áitiúil ar an ngléas seo.
 account_sign_out_message|Cúltaca d'eochair ar dtús. Gan cúltaca nó gléas sínithe isteach eile ní féidir leat síniú isteach arís.
-account_keep_profile|Coinnigh m'ainm próifíle agus mo rún
 account_changed|Athraíodh an cuntas roghnaithe. Athoscail an scáileán seo sula leanann tú ar aghaidh.
 account_read_error|Níorbh fhéidir an cuntas sábháilte a léamh ná a bhailíochtú. Coinníodh a comhaid.
 account_write_error|Níorbh fhéidir an t-athrú cuntais a shábháil.
@@ -49,3 +48,4 @@ backup_code_wait|An iomarca iarrachtaí. Bain triail eile as ar ball.
 sign_in|Sínigh isteach
 username|Ainm úsáideora
 key_import|Iompórtáil comhad eochrach
+close|Dún

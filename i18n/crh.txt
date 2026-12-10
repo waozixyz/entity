@@ -18,7 +18,6 @@ account_create|Эсапны яратмакъ .
 account_sign_out|Чыкъмакъ .
 account_create_message|Янъы эсап япмакъ керекми? Ерли профилинъиз бу джиазда къала.
 account_sign_out_message|Башта анахтарынъызнынъ архивини япынъыз. Запас копиясыз я да башкъа ичери кирген махсулатсыз сиз кене ичери кирип оламазсынъыз.
-account_keep_profile|Меним профиль адымны ве ниетимни сакъла .
 account_changed|Сайлангъан эсап денъишти. Девам этмезден эвель, бу экранны кене ачынъыз.
 account_read_error|Сакълангъан эсапны окъуп я да тасдыкълап оламады. Онынъ файллары сакъланды.
 account_write_error|Эсап денъиштирювини сакълап оламады.
@@ -49,3 +48,4 @@ backup_code_wait|Çoq kere sınaldı. Soñra yañıdan deñeñiz.
 sign_in|Kir
 username|Qullanıcı adı
 key_import|Anahtar faylını import et
+close|Qapat

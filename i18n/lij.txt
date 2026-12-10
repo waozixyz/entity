@@ -18,7 +18,6 @@ account_create|Creâ un conto
 account_sign_out|Desconnectâse
 account_create_message|Creâ un neuvo conto? O vòstro profî locale o resta in sce sto dispoxitivo.
 account_sign_out_message|Fæ primma un backup da vòstra clave. Sensa un backup ò un atro dispoxitivo con l'accesso no peu fâ l'accesso torna.
-account_keep_profile|Mantegnî o mæ nomme de profî e l'intençion
 account_changed|O conto seleçionou o l'é cangiou. Arvî torna sto schermo avanti de anâ avanti.
 account_read_error|No l'é stæto poscibile leze ò validâ o conto sarvou. I seu file son stæti conservæ.
 account_write_error|No l'é stæto poscibile sarvâ o cangiamento do conto.
@@ -49,3 +48,4 @@ backup_code_wait|Tròppi tentativi. Preuva torna ciù tardi.
 sign_in|Intra
 username|Nomme d'utente
 key_import|Importâ o file da ciave
+close|Særa

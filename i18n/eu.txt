@@ -18,7 +18,6 @@ account_create|Sortu kontua
 account_sign_out|Saioa amaitu
 account_create_message|Kontu berri bat sortu? Zure profil lokala gailu honetan geratzen da.
 account_sign_out_message|Egin giltzaren babeskopia lehenik. Babeskopiarik edo saioa hasitako beste gailurik gabe ezin duzu berriro saioa hasi.
-account_keep_profile|Mantendu nire profilaren izena eta asmoa
 account_changed|Hautatutako kontua aldatu da. Ireki berriro pantaila hau jarraitu aurretik.
 account_read_error|Ezin izan da gordetako kontua irakurri edo balioztatu. Bere fitxategiak gorde dira.
 account_write_error|Ezin izan da kontu aldaketa gorde.
@@ -49,3 +48,4 @@ backup_code_wait|Saiakera gehiegi. Saiatu berriro geroago.
 sign_in|Hasi saioa
 username|Erabiltzaile-izena
 key_import|Inportatu gako-fitxategia
+close|Itxi

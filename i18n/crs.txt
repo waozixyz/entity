@@ -18,7 +18,6 @@ account_create|kree en kont
 account_sign_out|sorti
 account_create_message|kree en nouvo kont? Ou profil lokal i reste lo sa laparey.
 account_sign_out_message|fer en backup ou lakle avan. san en backup ou en lot laparey ki'n sinyen ou pa kapab sinyen ankor.
-account_keep_profile|gard mon non profil ek lentansyon
 account_changed|Kont selekte in sanze. reouver sa lekran avan kontinyen.
 account_read_error|Pa'n kapab lir oubyen valid sa kont ki'n ganny prezerve. Son bann dosye in ganny garde.
 account_write_error|Pa'n kapab prezerv sanzman kont.
@@ -49,3 +48,4 @@ backup_code_wait|Tro bokou tantativ. Esey ankor pli tar.
 sign_in|Konekte
 username|Non itilizater
 key_import|Enport fiser lakle
+close|Ferme

@@ -18,7 +18,6 @@ account_create|Hesab biafirîne
 account_sign_out|Derkeve
 account_create_message|Hesabek nû biafirîne? Profîla te ya herêmî li ser vê cîhazê dimîne.
 account_sign_out_message|Pêşî mifteya xwe paşde hilde. Bêyî hilanînê yan jî amûreke din a têketinê hûn nikarin dîsa têkevinê.
-account_keep_profile|Nav û mebesta profîla min biparêze
 account_changed|Hesabê hilbijartî guherî. Berî ku dom bike vê ekranê ji nû ve veke.
 account_read_error|Nikaribû hesabê tomarkirî bixwîne an rast bike. Dosyayên wê hatine parastin.
 account_write_error|Guherîna hesabê nehat tomarkirin.
@@ -49,3 +48,4 @@ backup_code_wait|Gelek caran hate ceribandin. Paşê dîsa biceribîne.
 sign_in|Têkeve
 username|Navê bikarhêner
 key_import|Pelê mifteyê têxe
+close|Bigire

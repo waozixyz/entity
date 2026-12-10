@@ -18,7 +18,6 @@ account_create|Búðu til reikning
 account_sign_out|Skráðu þig út
 account_create_message|Búa til nýjan reikning? Staðbundni prófíllinn þinn verður áfram á þessu tæki.
 account_sign_out_message|Taktu fyrst öryggisafrit af lyklinum. Án öryggisafrits eða annars innskráðs tækis geturðu ekki skráð þig aftur inn.
-account_keep_profile|Halda prófílnafni mínu og ásetningi
 account_changed|Valinn reikningur breyttist. Opnaðu þennan skjá aftur áður en þú heldur áfram.
 account_read_error|Gat ekki lesið eða staðfest vistaða reikninginn. Skrár þess hafa verið geymdar.
 account_write_error|Gat ekki vistað reikningsbreytinguna.
@@ -49,3 +48,4 @@ backup_code_wait|Of margar tilraunir. Reyndu aftur síðar.
 sign_in|Skrá inn
 username|Notandanafn
 key_import|Flytja inn lykilskrá
+close|Loka

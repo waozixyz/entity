@@ -8,7 +8,6 @@ import {
   accountError,
   accountWriting,
   accountAction,
-  keepLocalProfile,
   requestAccount,
   createAccount,
   signOut,
@@ -81,7 +80,7 @@ export function AccountSection(props: { locale: () => number; heading?: boolean 
         <button
           id="entity-restore-account"
           disabled={busy()}
-          when={recoveryAvailable.value}
+          when={recoveryAvailable.value && accountOwner.value === ""}
           onClick={() => openRecovery("restore")}
         >
           {t(props.locale(), "sign_in")}
@@ -125,18 +124,6 @@ export function AccountSection(props: { locale: () => number; heading?: boolean 
                 : "account_sign_out_message"
           )}
         </p>
-        <label when={accountAction.value === "create"}>
-          <input
-            id="entity-keep-profile"
-            type="checkbox"
-            checked={keepLocalProfile.value}
-            disabled={accountWriting.value}
-            onChange={(value) => {
-              keepLocalProfile.value = value;
-            }}
-          />
-          {t(props.locale(), "account_keep_profile")}
-        </label>
         <button
           id="entity-sign-out-backup"
           className="entity-dialog-wide"

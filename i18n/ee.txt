@@ -18,7 +18,6 @@ account_create|Wɔ akɔntabubu
 account_sign_out|De asi ete
 account_create_message|Wɔ akɔnta yeyea? Wò nɔnɔme si le afi sia la anɔ dɔwɔnu sia dzi.
 account_sign_out_message|Wɔ wò safuia ƒe kɔpi gbã. Ne womewɔ backup alo mɔ̃ bubu si nède asi o la, màte ŋu agbugbɔ age ɖe eme o.
-account_keep_profile|Na nye profile ŋkɔ kple tameɖoɖo nanɔ asinye
 account_changed|Akɔntabubu si wotia la trɔ. Gbugbɔ ʋu screen sia hafi nàyi edzi.
 account_read_error|Mete ŋu xlẽ alo da asi ɖe akɔntabubu si wodzra ɖo la dzi o. Wodzra eƒe faɛlwo ɖo.
 account_write_error|Mete ŋu dzra akɔnta ƒe tɔtrɔa ɖo o.
@@ -49,3 +48,4 @@ backup_code_wait|Ète kpɔ zi geɖe akpa. Te kpɔ ake emegbe.
 sign_in|Ge ɖe eme
 username|Zãla ƒe ŋkɔ
 key_import|Tsɔ safui faɛl va
+close|Tu

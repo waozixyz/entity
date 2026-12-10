@@ -18,7 +18,6 @@ account_create|Create account
 account_sign_out|Sign out
 account_create_message|Create a new account? Your local profile stays on this device.
 account_sign_out_message|Back up your key first. Without a backup or another signed-in device you cannot sign back in.
-account_keep_profile|Keep my profile name and intention
 account_changed|The selected account changed. Reopen this screen before continuing.
 account_read_error|Could not read or validate the saved account. Its files have been kept.
 account_write_error|Could not save the account change.
@@ -49,3 +48,4 @@ backup_code_wait|Too many attempts. Try again later.
 sign_in|Sign in
 username|Username
 key_import|Import key file
+close|Close

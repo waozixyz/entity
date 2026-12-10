@@ -18,7 +18,6 @@ account_create|צור חשבון
 account_sign_out|צא
 account_create_message|ליצור חשבון חדש? הפרופיל המקומי שלך נשאר במכשיר הזה.
 account_sign_out_message|גבה תחילה את המפתח שלך. ללא גיבוי או מכשיר אחר מחובר לא ניתן להיכנס חזרה.
-account_keep_profile|שמור את שם הפרופיל והכוונה שלי
 account_changed|החשבון שנבחר השתנה. פתח מחדש את המסך הזה לפני שתמשיך.
 account_read_error|לא ניתן היה לקרוא או לאמת את החשבון השמור. התיקים שלה נשמרו.
 account_write_error|לא ניתן לשמור את שינוי החשבון.
@@ -49,3 +48,4 @@ backup_code_wait|יותר מדי ניסיונות. יש לנסות שוב מאו
 sign_in|התחברות
 username|שם משתמש
 key_import|ייבוא קובץ מפתח
+close|סגירה

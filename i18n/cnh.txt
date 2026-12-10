@@ -18,7 +18,6 @@ account_create|Account ser
 account_sign_out|Chuah
 account_create_message|Account thar ser? Na profile cu hi device ah hin a um ko lai.
 account_sign_out_message|Na tawhfung kha backup tuah hmasa. Backup asiloah a dang luhnak thilri um loin na lut ṭhan kho lai lo.
-account_keep_profile|Ka profile min le ka tinhmi kha chiah
 account_changed|Thimmi account cu aa thleng. Pehzulh hlanah hi screen hi on tthan.
 account_read_error|A chiahmi account kha rel khawh le fehter khawh a si lo. A file pawl cu chiah an si cang.
 account_write_error|Account thlennak kha chiah khawh a si lo.
@@ -49,3 +48,4 @@ backup_code_wait|I zuam tuk. A hnu ah i zuam ṭhan.
 sign_in|Luh
 username|Hmangtu min
 key_import|Key file chuah
+close|Khar

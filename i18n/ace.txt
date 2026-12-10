@@ -18,7 +18,6 @@ account_create|Peugot akun .
 account_sign_out|Peuteubiet
 account_create_message|Peugöt akun barô? Profil lokal droeneuh teutap na bak alat nyoe.
 account_sign_out_message|Back up kunci droeneuh dilee. Meunyo hana backup atawa alat laen nyang ka neutamong droeneuh hana jeuet neutamong lom.
-account_keep_profile|Jaga nan profil dan niet lon .
 account_changed|Akun nyang ka geupiléh nyan meu-ubah. Buka lom layar nyoe sigohlom neusambong.
 account_read_error|Hana jeuet tabaca atawa ta validasi akun nyang ka teusimpan. Berkas-berkas jih ka jikeubah.
 account_write_error|Hana jeuet tapeutheun perubahan akun.
@@ -49,3 +48,4 @@ backup_code_wait|Leubeh that meucuba. Cuba lom singoh.
 sign_in|Tamöng
 username|Nan pengguna
 key_import|Impor file kunci
+close|Tutôp

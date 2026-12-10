@@ -18,7 +18,6 @@ account_create|Feemɔ akaunt
 account_sign_out|Okɛ ohe awo mli
 account_create_message|Ani ooofee akaunt hee? Bo profile ni yɔɔ biɛ lɛ baahi nibii nɛɛ nɔ.
 account_sign_out_message|Back o-key lɛ klɛŋklɛŋ. Kɛji backup loo tsɔne kroko ni okɛwo mli lɛ bɛ lɛ, onyɛŋ okɛ ohe awo mli ekoŋŋ.
-account_keep_profile|Kɛ mi profail gbɛi kɛ yiŋtoo lɛ ahi shi
 account_changed|Akɔntaabuu ni ahala lɛ tsake. Gbelemɔ skrin nɛɛ ekoŋŋ dani oya nɔ.
 account_read_error|Enyɛɛɛ ekane loo ekwɛ akɛ akɔntaabuu ni akɛto lɛ ja. Akɛ efaili lɛ eto.
 account_write_error|Anyɛɛɛ akɛ akɔntaabuu tsakemɔ lɛ ato.
@@ -49,3 +48,4 @@ backup_code_wait|Ofɔɔ mɔdɛŋ pii. Ka ekoŋŋ ni akɛɛ sɛɛ.
 sign_in|Bote mli
 username|Mɔ ni kɛtsuɔ nii lɛ gbɛi
 key_import|Kɛ safi faili lɛ ba
+close|Ŋa

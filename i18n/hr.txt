@@ -18,7 +18,6 @@ account_create|Kreirajte račun
 account_sign_out|Odjava
 account_create_message|Napraviti novi račun? Vaš lokalni profil ostaje na ovom uređaju.
 account_sign_out_message|Prvo napravite sigurnosnu kopiju ključa. Bez sigurnosne kopije ili drugog uređaja na koji ste prijavljeni ne možete se ponovno prijaviti.
-account_keep_profile|Zadrži ime i namjeru mog profila
 account_changed|Odabrani račun je promijenjen. Ponovno otvorite ovaj zaslon prije nastavka.
 account_read_error|Nije moguće pročitati ili potvrditi spremljeni račun. Njegovi dosjei su sačuvani.
 account_write_error|Nije moguće spremiti promjenu računa.
@@ -49,3 +48,4 @@ backup_code_wait|Previše pokušaja. Pokušajte ponovo kasnije.
 sign_in|Prijava
 username|Korisničko ime
 key_import|Uvezi datoteku ključa
+close|Zatvori

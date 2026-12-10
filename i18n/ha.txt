@@ -18,7 +18,6 @@ account_create|Ƙirƙiri asusu
 account_sign_out|Fita
 account_create_message|Ƙirƙiri sabon asusu? Bayanin martabarku na gida yana nan a kan wannan na'urar.
 account_sign_out_message|Ajiye maɓallinku tukuna. Ba tare da wariyar ajiya ko wata na'urar da aka sa hannu ba ba za ku iya shiga ba.
-account_keep_profile|Rike sunan bayanin martaba na da niyya
 account_changed|An canza asusun da aka zaɓa. Sake buɗe wannan allon kafin a ci gaba.
 account_read_error|Ba a iya karantawa ko inganta asusun da aka ajiye ba. An adana fayilolinsa.
 account_write_error|Ba a iya ajiye canjin asusun ba.
@@ -49,3 +48,4 @@ backup_code_wait|An yi ƙoƙari da yawa. Sake gwadawa daga baya.
 sign_in|Shiga
 username|Sunan mai amfani
 key_import|Shigo da fayil ɗin maɓalli
+close|Rufe

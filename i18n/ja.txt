@@ -18,7 +18,6 @@ account_create|アカウントを作成
 account_sign_out|サインアウト
 account_create_message|新しいアカウントを作成しますか？ローカルのプロフィールはこの端末に残ります。
 account_sign_out_message|先にキーをバックアップしてください。バックアップやサインイン済みの別の端末がないと、再びサインインできません。
-account_keep_profile|プロフィールの名前と目標を引き継ぐ
 account_changed|選択中のアカウントが変更されました。この画面を開き直してから続けてください。
 account_read_error|保存されたアカウントの読み込みまたは検証に失敗しました。ファイルは保持されています。
 account_write_error|アカウントの変更を保存できませんでした。
@@ -49,3 +48,4 @@ backup_code_wait|試行回数が多すぎます。しばらくしてから再試
 sign_in|サインイン
 username|ユーザー名
 key_import|鍵ファイルを読み込む
+close|閉じる

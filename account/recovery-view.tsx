@@ -5,7 +5,7 @@ import { remoteBackupConfirm } from "./backup-management";
 import { t } from "../locale";
 import { Dialog, DialogBody, DialogActions } from "ziran/ui/dialog";
 import type { Picker } from "ziran/files/text";
-import { accountAction, accountWriting, keepLocalProfile } from "./state";
+import { accountAction, accountWriting } from "./state";
 import {
   recoveryPhase,
   recoveryError,
@@ -212,17 +212,6 @@ export function RecoveryDialog(props: { locale: () => number }) {
           <p id="entity-recovered-owner" className="entity-account-id">
             {restoredOwner.value}
           </p>
-          <label>
-            <input
-              id="entity-restore-keep-profile"
-              type="checkbox"
-              checked={keepLocalProfile.value}
-              onChange={(value) => {
-                keepLocalProfile.value = value;
-              }}
-            />
-            {t(props.locale(), "account_keep_profile")}
-          </label>
         </div>
       </DialogBody>
       <DialogActions>

@@ -18,7 +18,6 @@ account_create|Account oanmeitsje
 account_sign_out|Ofmelde
 account_create_message|In nij akkount oanmeitsje? Jo lokale profyl bliuwt op dit apparaat.
 account_sign_out_message|Meitsje earst in reservekopy fan jo kaai. Sûnder in reservekopy of in oar oanmeld apparaat kinne jo net wer oanmelde.
-account_keep_profile|Hâld myn profylnamme en yntinsje
 account_changed|It selektearre akkount feroare. Iepenje dit skerm opnij foardat jo trochgean.
 account_read_error|Koe it bewarre akkount net lêze of falidearje. Syn bestannen binne bewarre.
 account_write_error|Koe de accountwiziging net bewarje.
@@ -49,3 +48,4 @@ backup_code_wait|Tefolle besykjen. Probearje it letter nochris.
 sign_in|Oanmelde
 username|Brûkersnamme
 key_import|Kaaitriem ymportearje
+close|Slute

@@ -18,7 +18,6 @@ account_create|Crea cunt
 account_sign_out|Desconetta
 account_create_message|Crear un nœuf cunt? El tò profil local el resta in su quell dispositiv chì.
 account_sign_out_message|Fà prima un backup de la ciaf. Senza un backup o un olter dispusitif cun l’access pœu no entrà ancamò.
-account_keep_profile|Mantegni el mè nomm del profil e l’intenziun
 account_changed|El cunt seleziunà l’è cambià. Apri ancamò chestu schermo prima de continuà.
 account_read_error|Pudeva minga legg o validar el cunt salvà. I sò file sun stà cunservà.
 account_write_error|Pudeva minga salvà la modifica del cunt.
@@ -49,3 +48,4 @@ backup_code_wait|Tropp tentativ. Pruva amò pù tard.
 sign_in|Intra
 username|Nom d'utent
 key_import|Importa el file de la ciav
+close|Sara

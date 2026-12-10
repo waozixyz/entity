@@ -18,7 +18,6 @@ account_create|Vytvořit účet
 account_sign_out|Odhlásit se
 account_create_message|Vytvořit nový účet? Tvůj místní profil zůstane v tomto zařízení.
 account_sign_out_message|Nejprve si zálohuj klíč. Bez zálohy nebo jiného přihlášeného zařízení se nebudeš moci znovu přihlásit.
-account_keep_profile|Ponechat jméno a záměr mého profilu
 account_changed|Vybraný účet se změnil. Než budeš pokračovat, otevři tuto obrazovku znovu.
 account_read_error|Uložený účet se nepodařilo přečíst nebo ověřit. Jeho soubory zůstaly zachovány.
 account_write_error|Změnu účtu se nepodařilo uložit.
@@ -49,3 +48,4 @@ backup_code_wait|Příliš mnoho pokusů. Zkuste to znovu později.
 sign_in|Přihlásit se
 username|Uživatelské jméno
 key_import|Importovat soubor s klíčem
+close|Zavřít

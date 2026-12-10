@@ -18,7 +18,6 @@ account_create|Crear conta
 account_sign_out|Pechar sesión
 account_create_message|Crear unha nova conta? O teu perfil local queda neste dispositivo.
 account_sign_out_message|Fai primeiro unha copia de seguranza da túa chave. Sen unha copia de seguranza ou outro dispositivo no que iniciase sesión non poderás iniciar sesión de novo.
-account_keep_profile|Manter o nome e a intención do meu perfil
 account_changed|A conta seleccionada cambiou. Volve abrir esta pantalla antes de continuar.
 account_read_error|Non se puido ler nin validar a conta gardada. Os seus ficheiros foron gardados.
 account_write_error|Non se puido gardar o cambio da conta.
@@ -49,3 +48,4 @@ backup_code_wait|Demasiados intentos. Téntao de novo máis tarde.
 sign_in|Iniciar sesión
 username|Nome de usuario
 key_import|Importar ficheiro de chave
+close|Pechar

@@ -18,7 +18,6 @@ account_create|Ngaryanin akun
 account_sign_out|Medal
 account_create_message|Ngaryanin akun anyar? Profil lokal Ragané tetep ring piranti puniki.
 account_sign_out_message|Cadangan dumun kunci druene. Tanpa cadangan utawi piranti sané sampun ngranjing, Sameton nénten prasida ngranjing malih.
-account_keep_profile|Simpen wastan lan pikayunan profil tiangé
 account_changed|Akun sane kapilih punika kauwah. Bukak malih layar puniki sadurung nglanturang.
 account_read_error|Tan prasida ngwacen utawi ngevalidasi akun sane kasimpen. Berkas-berkasnyané sampun kasimpen.
 account_write_error|Tan prasida nyimpen pauwahan akun.
@@ -49,3 +48,4 @@ backup_code_wait|Akeh pisan pacobaan. Coba malih benjang.
 sign_in|Mlebu
 username|Wasta pengguna
 key_import|Impor berkas kunci
+close|Tutup
