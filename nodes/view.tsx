@@ -37,7 +37,6 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
     owner.value === profile.value.owner_id &&
     profileStatus.value !== "pending" &&
     profileStatus.value !== "read-error";
-  const detail = () => nodeIndex(profile.value.nodes, selected.value) >= 0;
   const preferred = () => profile.value.nodes[profile.value.preferred];
 
   function resetView() {
@@ -48,13 +47,11 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
     invalid.value = false;
   }
 
-  function back() {
+  function close() {
     if (profileWriting.value) {
       return;
     }
-    if (!adding.value && !detail()) {
-      open.value = false;
-    }
+    open.value = false;
     resetView();
   }
 
@@ -172,7 +169,7 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
         open={isOpen}
         width={() => Math.max(1, Math.min(440, viewport().width - 32))}
         label={() => label("nodes")}
-        onCancel={back}
+        onCancel={close}
         scrollable={true}
       >
         <h2>{label("nodes")}</h2>
@@ -180,49 +177,63 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
           <p role="alert" when={profileStatus.value === "write-error"}>
             {label("save_error")}
           </p>
-          <div when={!detail() && !adding.value} className="entity-nodes-list">
+          <div className="entity-nodes-list" role="list">
             {profile.value.nodes.map((origin, index) => (
-              <button
-                key={origin}
-                id={"entity-node-" + index}
-                disabled={!editable()}
-                onClick={() => {
-                  selected.value = origin;
-                }}
-              >
-                {origin}
-                <span when={origin === preferred()}> · {label("node_default")}</span>
-              </button>
+              <div key={origin} className="entity-node-row" role="listitem">
+                <div
+                  className={
+                    origin === preferred()
+                      ? "entity-node entity-node-default"
+                      : "entity-node"
+                  }
+                >
+                  <button
+                    id={"entity-node-" + index}
+                    className="entity-node-address"
+                    aria-pressed={selected.value === origin}
+                    disabled={!editable()}
+                    onClick={() => {
+                      adding.value = false;
+                      selected.value = selected.value === origin ? "" : origin;
+                    }}
+                  >
+                    {origin}
+                  </button>
+                  <p className="entity-node-badge" when={origin === preferred()}>
+                    {label("node_default")}
+                  </p>
+                </div>
+                <div className="entity-node-actions" when={selected.value === origin}>
+                  <button
+                    id="entity-node-default"
+                    when={origin !== preferred()}
+                    disabled={!editable()}
+                    onClick={makeDefault}
+                  >
+                    {label("node_make_default")}
+                  </button>
+                  <button
+                    id="entity-node-remove"
+                    when={profile.value.nodes.length > 1}
+                    disabled={!editable()}
+                    onClick={removeNode}
+                  >
+                    {label("node_remove")}
+                  </button>
+                </div>
+              </div>
             ))}
             <button
               id="entity-node-add"
-              when={profile.value.nodes.length < nodeLimit}
+              className="entity-node-add"
+              when={!adding.value && profile.value.nodes.length < nodeLimit}
               disabled={!editable()}
               onClick={() => {
+                selected.value = "";
                 adding.value = true;
               }}
             >
               {label("node_add")}
-            </button>
-          </div>
-          <div when={detail()} className="entity-nodes-list">
-            <p className="entity-node-origin">{selected.value}</p>
-            <p when={selected.value === preferred()}>{label("node_default")}</p>
-            <button
-              id="entity-node-default"
-              when={selected.value !== preferred()}
-              disabled={!editable()}
-              onClick={makeDefault}
-            >
-              {label("node_make_default")}
-            </button>
-            <button
-              id="entity-node-remove"
-              when={profile.value.nodes.length > 1}
-              disabled={!editable()}
-              onClick={removeNode}
-            >
-              {label("node_remove")}
             </button>
           </div>
           <div when={adding.value} onFrame={finishAdd}>
@@ -253,8 +264,12 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
           </div>
         </DialogBody>
         <DialogActions>
-          <button id="entity-node-back" disabled={profileWriting.value} onClick={back}>
-            {label("back")}
+          <button
+            id="entity-node-close"
+            disabled={profileWriting.value}
+            onClick={close}
+          >
+            {label("close")}
           </button>
           <button
             id="entity-node-save"

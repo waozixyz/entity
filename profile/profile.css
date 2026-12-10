@@ -52,10 +52,51 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding: 2px;
 }
-.entity-node-origin,
-.entity-nodes-list button {
+.entity-node-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.entity-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--mui-divider);
+  border-radius: 8px;
+  background: var(--mui-surface);
+}
+.entity-node.entity-node-default {
+  border: 2px solid var(--mui-primary-main);
+  padding: 3px 11px 3px 3px;
+}
+.entity-nodes-list button.entity-node-address {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--mui-text);
+  text-align: left;
   overflow-wrap: anywhere;
+}
+.entity-node-badge {
+  margin: 0;
+  color: var(--mui-primary-main);
+  font-size: var(--mui-caption-size);
+  white-space: nowrap;
+}
+.entity-node-actions {
+  display: flex;
+  gap: 8px;
+  padding-left: 12px;
+}
+.entity-nodes-list button.entity-node-add {
+  align-self: flex-start;
 }
 dialog::backdrop {
   background: transparent;
@@ -65,4 +106,8 @@ dialog::backdrop {
   background: var(--mui-surface);
   color: var(--mui-text);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+#entity-node-address {
+  width: 100%;
+  box-sizing: border-box;
 }
