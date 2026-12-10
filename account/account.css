@@ -11,8 +11,7 @@
   gap: 8px;
   margin-top: 12px;
 }
-.entity-account-actions button,
-#entity-nodes-open {
+.entity-account-actions button {
   width: 100%;
   box-sizing: border-box;
   white-space: nowrap;

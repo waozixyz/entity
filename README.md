@@ -3,8 +3,16 @@
 Entity is a separate application, ported from
 [`11a54acb`](https://git.waozi.xyz/waozi/entity/commit/11a54acb9fd80cb3de0db680bc85d0199e8edafd).
 Tao pins this independent Entity repository as a Git submodule. Entity owns
-its profile screen and account state. Habits uses the controlled TSX screen
-and its account controller through `waozi-apps/entity/profile`.
+its profile screen and account state. Habits and Jungle embed the same C
+profile screen and its account controller through `waozi-apps/entity/profile`.
+
+The profile screen has one generic layout for every host. A top bar holds a
+back arrow when the host supplies `onBack`, and a nodes button that opens node
+configuration in a modal dialog. Below it come the profile picture, which opens
+a modal picture chooser when tapped, the name field with a Save button that
+appears once the name changes, and the account actions (Create account and
+Restore account for a guest; backup and sign-out for an account). The picture
+is drawn as a round avatar, and the chooser closes when a picture is chosen.
 
 Run `ziran install` in the Entity directory after cloning. Use `ziran update`
 there to refresh `ziran.lock` and the project's `modules/` directory. Run the

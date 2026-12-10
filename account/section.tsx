@@ -24,7 +24,7 @@ function shortId(id: string): string {
   return id.length > 20 ? id.slice(0, 8) + "…" + id.slice(id.length - 8) : id;
 }
 
-export function AccountSection(props: { locale: () => number }) {
+export function AccountSection(props: { locale: () => number; heading?: boolean }) {
   const ready = () => accountStatus.value === "ok";
   const busy = () => accountWriting.value || profileWriting.value;
   const error = () =>
@@ -35,11 +35,13 @@ export function AccountSection(props: { locale: () => number }) {
       className="entity-account"
       aria-label={t(props.locale(), "account")}
     >
-      <h2 className="mui-h6">{t(props.locale(), "account")}</h2>
-      <p when={ready() && accountOwner.value === ""}>
+      <h2 className="mui-h6" when={props.heading !== false}>
+        {t(props.locale(), "account")}
+      </h2>
+      <p when={props.heading !== false && ready() && accountOwner.value === ""}>
         {t(props.locale(), "account_guest")}
       </p>
-      <p when={ready() && accountOwner.value !== ""}>
+      <p when={props.heading !== false && ready() && accountOwner.value !== ""}>
         {t(props.locale(), "account_local")}
       </p>
       <p

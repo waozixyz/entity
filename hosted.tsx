@@ -86,7 +86,6 @@ export function profileView(options: HostedProfile): Element | undefined {
     >
       <NativeProfileScreen
         active={() => true}
-        heading={false}
         fill={true}
         locale={() => locale}
         pictureApp={() => app}

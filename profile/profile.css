@@ -1,45 +1,51 @@
 .entity-profile {
-  padding: 16px;
+  padding: 8px 16px 16px;
 }
-.entity-profile-heading {
+.entity-profile-top {
   display: flex;
-  gap: 16px;
   align-items: center;
+  gap: 8px;
+  min-height: 48px;
 }
-.entity-profile-card {
-  padding: 16px;
-  margin-bottom: 16px;
-  border-radius: 16px;
-  border: 1px solid var(--mui-divider);
-  background: var(--mui-surface);
+.entity-profile-space {
+  flex-grow: 1;
 }
-.entity-profile-card h2 {
-  margin: 0 0 12px;
-}
-.entity-profile-identity {
+.entity-profile-body {
   display: flex;
-  gap: 16px;
-  align-items: center;
+  flex-direction: column;
 }
-.entity-profile-identity p {
-  overflow-wrap: anywhere;
+.entity-profile-avatar {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 16px;
+}
+.entity-profile button.entity-profile-picture,
+.entity-profile button.entity-profile-picture:enabled:hover,
+.entity-profile button.entity-profile-picture:enabled:active {
+  appearance: none;
+  width: 124px;
+  min-width: 0;
+  height: 124px;
+  padding: 6px;
+  border: 0;
+  border-radius: 62px;
+  background: transparent;
+  box-shadow: none;
 }
 .entity-profile label {
-  margin-top: 16px;
   margin-bottom: 6px;
   font-size: var(--mui-font-13);
   color: var(--mui-text-secondary);
 }
 #entity-name,
-.entity-profile textarea,
 #entity-save {
   width: 100%;
   box-sizing: border-box;
 }
-.entity-profile textarea {
-  min-height: 84px;
-}
 #entity-save {
+  margin-top: 12px;
+}
+.entity-profile .entity-account {
   margin-top: 16px;
 }
 .entity-nodes-list {
@@ -50,9 +56,6 @@
 .entity-node-origin,
 .entity-nodes-list button {
   overflow-wrap: anywhere;
-}
-#entity-nodes-open {
-  margin-top: 8px;
 }
 dialog::backdrop {
   background: transparent;

@@ -50,6 +50,7 @@ export function ProfilePicture(props: {
   choice: () => PictureChoice | undefined;
   size?: number;
   label: () => string;
+  avatar?: boolean;
 }) {
   return (
     <img
@@ -62,7 +63,7 @@ export function ProfilePicture(props: {
       width={props.size ?? 64}
       height={props.size ?? 64}
       alt={props.label()}
-      style={`border-radius:${pictureImage(props.choice())!.round ? Math.floor((props.size ?? 64) / 2) : 0}px`}
+      style={`border-radius:${props.avatar === true || pictureImage(props.choice())!.round ? Math.floor((props.size ?? 64) / 2) : 0}px`}
     />
   );
 }

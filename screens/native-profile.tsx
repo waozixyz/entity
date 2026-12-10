@@ -1,15 +1,16 @@
-import { native, type Element } from "ziran";
+import { native, signal, type Element } from "ziran";
 import { viewport } from "ziran";
 import { languageCodes, languageDirections } from "ziran/i18n/languages";
+import { Dialog, DialogBody } from "ziran/ui/dialog";
 import { cancelAccount } from "../account/state";
 import { AccountSection } from "../account/section";
 import { t } from "../locale";
 import { Nodes } from "../nodes/view";
 import { ProfilePicture } from "../pictures/image";
 import { PicturePicker } from "../pictures/picker";
+import type { PictureChoice } from "../pictures/choice";
 import {
   choosePicture,
-  draftIntention,
   draftName,
   profile,
   profileEditable,
@@ -33,39 +34,54 @@ import "../profile/profile.css";
 
 const buildProfile = native("entity.profile") as (controls: unknown) => Element;
 
+function BackArrow(): Element {
+  return (
+    <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden={true}>
+      <path
+        d="M19 12L5 12M12 5L5 12L12 19"
+        fill="none"
+        stroke="currentColor"
+        stroke-width={2}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function NativeProfileScreen(props: {
   active: () => boolean;
   locale: () => number;
   pictureApp: () => string;
   onBack?: () => void;
-  heading?: boolean;
-  // Hosts that give the profile its own window let it fill that window.
   fill?: boolean;
   unlocked: (app: string) => boolean;
 }): Element {
+  const choosing = signal(false);
   const word = (key: string) => () => t(props.locale(), key);
   const disabled = () => !profileEditable.value || profileWriting.value;
   const picture = () => profilePicture(props.pictureApp());
   const width = () =>
     Math.max(0, Math.min(640, viewport().width - (props.fill === true ? 0 : 32)));
+  const dialogWidth = () => Math.max(1, Math.min(440, viewport().width - 32));
   const status = (value: string) => () => profileStatus.value === value;
   return buildProfile({
     width,
     active: props.active,
     lang: () => languageCodes[props.locale()] || "",
     dir: () => languageDirections[props.locale()],
-    heading: props.heading !== false,
     hasBack: props.onBack !== undefined,
     back: () => {
       cancelAccount();
+      choosing.value = false;
       if (props.onBack) {
         props.onBack();
       }
     },
     backLabel: word("back"),
-    profileLabel: word("profile"),
-    account: <AccountSection locale={props.locale} />,
+    backIcon: <BackArrow />,
     nodes: <Nodes active={props.active} locale={props.locale} />,
+    account: <AccountSection locale={props.locale} heading={false} />,
     readError: status("read-error"),
     readErrorLabel: word("read_error"),
     writeError: status("write-error"),
@@ -74,35 +90,76 @@ export function NativeProfileScreen(props: {
     invalidLabel: word("invalid"),
     loaded: () =>
       profileStatus.value !== "pending" && profileStatus.value !== "read-error",
-    picture: <ProfilePicture choice={picture} size={96} label={word("picture")} />,
-    guest: () => profile.value.owner_id === "",
-    guestLabel: word("local_profile"),
+    picture: (
+      <ProfilePicture
+        choice={picture}
+        size={112}
+        label={word("picture")}
+        avatar={true}
+      />
+    ),
+    pictureLabel: word("picture"),
+    openPicker: () => {
+      if (!disabled()) {
+        choosing.value = true;
+      }
+    },
     nameLabel: word("name"),
     name: () => draftName.value,
     setName: (value: string) => {
       draftName.value = value;
     },
-    intentionLabel: word("intention"),
-    intention: () => draftIntention.value,
-    setIntention: (value: string) => {
-      draftIntention.value = value;
-    },
+    nameChanged: () => draftName.value !== profile.value.name,
     disabled,
     save: saveIdentity,
     saveLabel: word("save"),
-    pictureLabel: word("picture"),
-    picker: (
-      <PicturePicker
-        id="entity-picture"
-        value={() => picture() ?? profile.value}
-        onChange={choosePicture}
-        disabled={disabled}
-        allowed={() => profile.value.pictures}
-        classicLabel={word("classic")}
-        abstractLabel={word("abstract")}
-        columns={() => Math.max(1, Math.floor((width() - 66 + 8) / 72))}
-        unlocked={props.unlocked}
-      />
+    pictureDialog: (
+      <Dialog
+        id="entity-picture-dialog"
+        open={() => choosing.value && props.active()}
+        width={dialogWidth}
+        label={word("picture")}
+        onCancel={() => {
+          choosing.value = false;
+        }}
+        scrollable={true}
+      >
+        <h2>{t(props.locale(), "picture")}</h2>
+        <DialogBody>
+          <PicturePicker
+            id="entity-picture"
+            value={() => picture() ?? profile.value}
+            onChange={(choice: PictureChoice) => {
+              choosePicture(choice);
+              choosing.value = false;
+            }}
+            disabled={disabled}
+            allowed={() => profile.value.pictures}
+            classicLabel={word("classic")}
+            abstractLabel={word("abstract")}
+            columns={() => Math.max(1, Math.floor((dialogWidth() - 48 + 8) / 72))}
+            unlocked={props.unlocked}
+          />
+        </DialogBody>
+      </Dialog>
     )
   });
+}
+
+export function ProfileScreen(props: {
+  active: () => boolean;
+  locale: () => number;
+  pictureApp?: string;
+  onBack?: () => void;
+  unlocked: (app: string) => boolean;
+}): Element {
+  return (
+    <NativeProfileScreen
+      active={props.active}
+      locale={props.locale}
+      pictureApp={() => props.pictureApp ?? "entity"}
+      onBack={props.onBack}
+      unlocked={props.unlocked}
+    />
+  );
 }

@@ -143,6 +143,9 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
     >
       <button
         id="entity-nodes-open"
+        className="mui-icon-button"
+        aria-label={label("nodes")}
+        title={label("nodes")}
         disabled={!editable()}
         onClick={() => {
           resetView();
@@ -150,7 +153,19 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
           open.value = true;
         }}
       >
-        {label("nodes")}
+        <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden={true}>
+          <path
+            d="M12 7L5 17M12 7L19 17M5 17L19 17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width={2}
+            stroke-linecap="round"
+          />
+          <path
+            d="M14.5 5A2.5 2.5 0 0 0 9.5 5A2.5 2.5 0 0 0 14.5 5 M7.5 17A2.5 2.5 0 0 0 2.5 17A2.5 2.5 0 0 0 7.5 17 M21.5 17A2.5 2.5 0 0 0 16.5 17A2.5 2.5 0 0 0 21.5 17"
+            fill="currentColor"
+          />
+        </svg>
       </button>
       <Dialog
         id="entity-nodes"

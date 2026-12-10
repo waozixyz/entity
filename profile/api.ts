@@ -10,7 +10,7 @@ import {
 } from "../account/state";
 import { pictureFromHost as decodePicture } from "../pictures/host";
 import { ProfilePicture as Picture } from "../pictures/image";
-import { ProfileScreen as Screen } from "../screens/profile";
+import { ProfileScreen as Screen } from "../screens/native-profile";
 import { profile as current, profilePicture as picture } from "./state";
 import { profileStore as store } from "./store";
 
