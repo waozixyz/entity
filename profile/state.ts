@@ -1,7 +1,7 @@
 import { signal } from "ziran";
 import type { DocumentWrite } from "ziran/storage/documents";
 import { byteLength } from "ziran/text/utf8";
-import { defaultProfile } from "./model";
+import { defaultProfile, knownLanguage } from "./model";
 import type { Profile } from "./model";
 import type { ProfileStore, ProfileWrite } from "./store";
 import type { PictureChoice } from "../pictures/choice";
@@ -57,6 +57,25 @@ export function clearProfile(status: string) {
   profile.value = defaultProfile();
   draftName.value = "";
   draftIntention.value = "";
+}
+
+export function followProfile(): boolean {
+  if (store === undefined || pending !== undefined || profileStatus.value !== "ok") {
+    return false;
+  }
+  const next = store.read();
+  if (!next.ok || JSON.stringify(next.value) === JSON.stringify(profile.value)) {
+    return false;
+  }
+  const previous = profile.value;
+  profile.value = next.value;
+  if (draftName.value === previous.name) {
+    draftName.value = next.value.name;
+  }
+  if (draftIntention.value === previous.intention) {
+    draftIntention.value = next.value.intention;
+  }
+  return true;
 }
 
 export function selectProfile(selected: ProfileStore): boolean {
@@ -160,4 +179,71 @@ export function saveIdentity() {
       }),
     true
   );
+}
+
+export function profileLanguageReady(): boolean {
+  return profileStatus.value === "ok" || profileStatus.value === "write-error";
+}
+
+export function profileLanguage(): string {
+  return profileLanguageReady() ? profile.value.language : "";
+}
+
+export function chooseProfileLanguage(code: string) {
+  if (code !== "" && !knownLanguage(code)) {
+    return;
+  }
+  save((selected) =>
+    selected.update((value) => {
+      value.language = code;
+      return true;
+    })
+  );
+}
+
+let migrating = "";
+
+export function migrateProfileLanguage(code: string): string {
+  if (code === "" || !knownLanguage(code)) {
+    return "kept";
+  }
+  if (!profileLanguageReady()) {
+    return "pending";
+  }
+  if (migrating !== "") {
+    if (profileWriting.value) {
+      return "pending";
+    }
+    const wanted = migrating;
+    migrating = "";
+    if (profile.value.language === wanted) {
+      return "ok";
+    }
+    return profile.value.language !== "" ? "kept" : "failed";
+  }
+  if (profile.value.language !== "") {
+    return "kept";
+  }
+  if (profileWriting.value || !profileEditable.value) {
+    return "pending";
+  }
+  migrating = code;
+  save((selected) =>
+    selected.update((value) => {
+      if (value.language === "") {
+        value.language = code;
+      }
+      return true;
+    })
+  );
+  if (!profileWriting.value) {
+    const wanted = migrating;
+    migrating = "";
+    return profile.value.language === wanted
+      ? "ok"
+      : profile.value.language !== ""
+        ? "kept"
+        : "failed";
+  }
+  return "pending";
 }

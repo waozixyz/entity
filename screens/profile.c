@@ -69,6 +69,7 @@ static ZxValue identity(ZxRuntime *r, ZxValue state) {
       label(r, "entity-name", field(r, state, "nameLabel")),
       zx_ui_element(r, "input", name_props, COUNT(name_props), NULL, 0),
       zx_ui_element(r, "button", save_props, COUNT(save_props), &save_text, 1),
+      field(r, state, "language"),
       field(r, state, "account"),
   };
   ZxUiProperty props[] = {{"className", zx_utf8(r, "entity-profile-body")},

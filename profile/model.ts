@@ -2,6 +2,7 @@ import { parseJson } from "ziran";
 import { objectMembers, memberText } from "ziran/json/members";
 import { byteLength } from "ziran/text/utf8";
 import { nodeOrigin } from "ziran/mesh-module/origin";
+import { languageCodes } from "ziran/i18n/languages";
 import { appearanceDiffers, defaultAppearance } from "../appearance";
 import { abstractCount, setImages } from "../pictures/sets";
 import type { Appearance } from "../appearance";
@@ -19,6 +20,7 @@ export interface Profile extends Appearance {
   owner_id: string;
   name: string;
   intention: string;
+  language: string;
   pictures: number;
   theme: number;
   accent: number;
@@ -42,6 +44,7 @@ export function defaultProfile(): Profile {
     owner_id: "",
     name: "",
     intention: "",
+    language: "",
     picture_kind: picture.picture_kind,
     picture: picture.picture,
     abstract_picture: picture.abstract_picture,
@@ -80,6 +83,15 @@ function text(value: unknown, capacity: number, required = false): value is stri
   );
 }
 
+export function knownLanguage(code: string): boolean {
+  for (let i = 0; i < languageCodes.length; i++) {
+    if (languageCodes[i] === code) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function readProfile(document: string): Profile | undefined {
   if (!document.length || byteLength(document) > 16384) {
     return undefined;
@@ -113,6 +125,13 @@ export function readProfile(document: string): Profile | undefined {
   result.owner_id = owner === undefined ? "" : (owner as string);
   result.name = name;
   result.intention = intention;
+  const language = field("language");
+  if (language !== undefined) {
+    if (typeof language !== "string" || !knownLanguage(language)) {
+      return undefined;
+    }
+    result.language = language;
+  }
   if (result.owner_id !== "") {
     if (result.owner_id.length !== 64) {
       return undefined;
@@ -280,6 +299,7 @@ export function writeProfile(value: Profile): string | undefined {
     quote(value.name) +
     ',"intention":' +
     quote(value.intention) +
+    (value.language !== "" ? ',"language":' + quote(value.language) : "") +
     ',"picture_kind":' +
     value.picture_kind +
     ',"abstract_picture":' +

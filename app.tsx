@@ -1,16 +1,14 @@
 import { signal } from "ziran";
-import { readData, writeData } from "ziran";
 import { systemTheme } from "ziran/mui/system";
 import { t } from "./locale";
-import { languageCodes, languageNames, languageDirections } from "ziran/i18n/languages";
+import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
 import { NativeProfileScreen } from "./screens/native-profile";
-import { profilePicture } from "./profile/state";
+import { profileLanguage, profilePicture } from "./profile/state";
 import { copyPicture } from "./pictures/choice";
 
 const appearance = systemTheme();
 const frameAccounts = startStandaloneAccounts();
-const locale = signal<number>(readData("entity", "language", 0));
 const pictureApp = signal("entity");
 
 export function EntityService(request: string): string {
@@ -36,14 +34,14 @@ export function EntityService(request: string): string {
   return '{"status":"unavailable"}';
 }
 
-function setLocale(value: string) {
+function locale(): number {
+  const code = profileLanguage();
   for (let index = 0; index < languageCodes.length; index++) {
-    if (String(index) === value) {
-      locale.value = index;
-      writeData("entity", "language", index);
-      return;
+    if (languageCodes[index] === code) {
+      return index;
     }
   }
+  return 0;
 }
 
 function frame(time: number): boolean {
@@ -58,25 +56,12 @@ export function App() {
       className={appearance.className()}
       style={appearance.style()}
       onFrame={frame}
-      lang={languageCodes[locale.value]}
-      dir={languageDirections[locale.value]}
+      lang={languageCodes[locale()]}
+      dir={languageDirections[locale()]}
     >
-      <label htmlFor="entity-language">{t(locale.value, "language")}</label>
-      <select id="entity-language" value={String(locale.value)} onChange={setLocale}>
-        {languageNames.map((name, index) => (
-          <option
-            key={languageCodes[index]}
-            value={String(index)}
-            lang={languageCodes[index]}
-            dir={languageDirections[index]}
-          >
-            {name}
-          </option>
-        ))}
-      </select>
       <NativeProfileScreen
         active={() => true}
-        locale={() => locale.value}
+        locale={locale}
         pictureApp={() => pictureApp.value}
         unlocked={() => false}
       />

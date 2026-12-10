@@ -1,6 +1,6 @@
 import { native, signal, type Element } from "ziran";
 import { viewport } from "ziran";
-import { languageCodes, languageDirections } from "ziran/i18n/languages";
+import { languageCodes, languageDirections, languageNames } from "ziran/i18n/languages";
 import { Dialog, DialogBody } from "ziran/ui/dialog";
 import { cancelAccount } from "../account/state";
 import { AccountSection } from "../account/section";
@@ -10,10 +10,12 @@ import { ProfilePicture } from "../pictures/image";
 import { PicturePicker } from "../pictures/picker";
 import type { PictureChoice } from "../pictures/choice";
 import {
+  chooseProfileLanguage,
   choosePicture,
   draftName,
   profile,
   profileEditable,
+  profileLanguage,
   profilePicture,
   profileStatus,
   profileWriting,
@@ -82,6 +84,32 @@ export function NativeProfileScreen(props: {
     backIcon: <BackArrow />,
     nodes: <Nodes active={props.active} locale={props.locale} />,
     account: <AccountSection locale={props.locale} heading={false} />,
+    language: (
+      <div className="entity-language">
+        <label htmlFor="entity-language">{t(props.locale(), "language")}</label>
+        <select
+          id="entity-language"
+          value={
+            profileLanguage() !== ""
+              ? profileLanguage()
+              : languageCodes[props.locale()] || ""
+          }
+          disabled={disabled()}
+          onChange={chooseProfileLanguage}
+        >
+          {languageNames.map((name, index) => (
+            <option
+              key={languageCodes[index]}
+              value={languageCodes[index]}
+              lang={languageCodes[index]}
+              dir={languageDirections[index]}
+            >
+              {name}
+            </option>
+          ))}
+        </select>
+      </div>
+    ),
     readError: status("read-error"),
     readErrorLabel: word("read_error"),
     writeError: status("write-error"),

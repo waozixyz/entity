@@ -3,6 +3,7 @@ import { createTheme } from "ziran/mui/theme";
 import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
 import { NativeProfileScreen } from "./screens/native-profile";
+import { profileLanguage } from "./profile/state";
 
 // Entity's profile inside another app's window, for hosts in any frontend:
 // a TSX app places the element, a love game shows it with love.ui. The
@@ -63,7 +64,11 @@ function languageIndex(code: string): number {
 }
 
 export function profileView(options: HostedProfile): Element | undefined {
-  const locale = languageIndex(options.language);
+  const host = languageIndex(options.language);
+  const locale = (): number => {
+    const chosen = languageIndex(profileLanguage());
+    return chosen >= 0 ? chosen : host;
+  };
   const theme = createTheme({
     mode: "light",
     palette: { primary: options.accent },
@@ -71,7 +76,7 @@ export function profileView(options: HostedProfile): Element | undefined {
     radius: 4,
     buttonRadius: 20
   });
-  if (locale < 0 || !theme) {
+  if (host < 0 || !theme) {
     return undefined;
   }
   const app = options.app;
@@ -81,13 +86,13 @@ export function profileView(options: HostedProfile): Element | undefined {
       className={theme.className}
       style={style}
       onFrame={() => frameAccounts()}
-      lang={languageCodes[locale]}
-      dir={languageDirections[locale]}
+      lang={languageCodes[locale()]}
+      dir={languageDirections[locale()]}
     >
       <NativeProfileScreen
         active={() => true}
         fill={true}
-        locale={() => locale}
+        locale={locale}
         pictureApp={() => app}
         unlocked={(set: string) => set === app}
       />

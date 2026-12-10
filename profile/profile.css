@@ -111,3 +111,13 @@ dialog::backdrop {
   width: 100%;
   box-sizing: border-box;
 }
+.entity-language {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+#entity-language {
+  width: 100%;
+  box-sizing: border-box;
+}

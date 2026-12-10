@@ -1,6 +1,7 @@
 import { signal } from "ziran";
 import {
   clearProfile,
+  followProfile,
   pollProfile,
   profileEditable,
   profileStatus,
@@ -167,6 +168,7 @@ export function pollAccounts(): boolean {
   ) {
     nextRefresh = time + refreshInterval;
     refreshed = refreshAccount();
+    refreshed = followProfile() || refreshed;
   }
   return refreshed || changedAccount || changedProfile;
 }

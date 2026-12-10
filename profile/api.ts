@@ -11,7 +11,14 @@ import {
 import { pictureFromHost as decodePicture } from "../pictures/host";
 import { ProfilePicture as Picture } from "../pictures/image";
 import { ProfileScreen as Screen } from "../screens/native-profile";
-import { profile as current, profilePicture as picture } from "./state";
+import {
+  chooseProfileLanguage as chooseLanguage,
+  migrateProfileLanguage as migrateLanguage,
+  profile as current,
+  profileLanguage as language,
+  profileLanguageReady as languageReady,
+  profilePicture as picture
+} from "./state";
 import { profileStore as store } from "./store";
 
 export type { PictureChoice } from "../pictures/choice";
@@ -30,4 +37,8 @@ export const ProfilePicture = Picture;
 export const ProfileScreen = Screen;
 export const profile = current;
 export const profilePicture = picture;
+export const profileLanguage = language;
+export const profileLanguageReady = languageReady;
+export const chooseProfileLanguage = chooseLanguage;
+export const migrateProfileLanguage = migrateLanguage;
 export const profileStore = store;
