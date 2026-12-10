@@ -17,19 +17,14 @@ import { RecoveryDialog } from "./recovery-view";
 import { recoveryAvailable, openRecovery, signOutBackupSaved } from "./recovery-state";
 import { profileWriting } from "../profile/state";
 import { Snackbar } from "ziran/mui/snackbar";
-import { accountNotice, accountUsername } from "./known";
+import { accountNotice } from "./known";
 import "./account.css";
 
-// Public IDs are 64 hex digits; their ends identify an account at a glance.
 function signedInText(phrase: string, name: string): string {
   const at = phrase.indexOf("%s");
   return at < 0
     ? phrase + " " + name
     : phrase.slice(0, at) + name + phrase.slice(at + 2);
-}
-
-function shortId(id: string): string {
-  return id.length > 20 ? id.slice(0, 8) + "…" + id.slice(id.length - 8) : id;
 }
 
 export function AccountSection(props: { locale: () => number; heading?: boolean }) {
@@ -51,20 +46,6 @@ export function AccountSection(props: { locale: () => number; heading?: boolean 
       </p>
       <p when={props.heading !== false && ready() && accountOwner.value !== ""}>
         {t(props.locale(), "account_local")}
-      </p>
-      <p
-        id="entity-account-username"
-        className="entity-account-name"
-        when={ready() && accountOwner.value !== "" && accountUsername.value !== ""}
-      >
-        {accountUsername.value}
-      </p>
-      <p
-        id="entity-account-owner"
-        className="entity-account-id"
-        when={ready() && accountOwner.value !== ""}
-      >
-        {shortId(accountOwner.value)}
       </p>
       <p role="alert" when={error() !== "ok" && error() !== "pending"}>
         {t(

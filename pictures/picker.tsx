@@ -117,13 +117,8 @@ export function PicturePicker(props: PickerProps) {
         }}
       />
       {groups().map((group) => (
-        <TabPanel
-          tabs={tabs}
-          key={String(group)}
-          value={String(group)}
-          selected={() => String(active())}
-        >
-          <div role="group" aria-label={title(group)}>
+        <TabPanel tabs={tabs} value={String(group)} selected={() => String(active())}>
+          <div key={String(group)} role="group" aria-label={title(group)}>
             {gridRows(
               slots(group, props.allowed ? props.allowed() : 268435455),
               Math.max(1, Math.floor(props.columns()))

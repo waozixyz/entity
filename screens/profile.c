@@ -62,10 +62,12 @@ static ZxValue identity(ZxRuntime *r, ZxValue state) {
   };
   ZxValue avatar =
       zx_ui_element(r, "button", picture_props, COUNT(picture_props), &picture, 1);
+  ZxValue avatar_children[] = {avatar, field(r, state, "identity")};
   ZxUiProperty avatar_props[] = {{"className", zx_utf8(r, "entity-profile-avatar")}};
   ZxValue save_text = field(r, state, "saveLabel");
   ZxValue children[] = {
-      zx_ui_element(r, "div", avatar_props, COUNT(avatar_props), &avatar, 1),
+      zx_ui_element(r, "div", avatar_props, COUNT(avatar_props), avatar_children,
+                    COUNT(avatar_children)),
       label(r, "entity-name", field(r, state, "nameLabel")),
       zx_ui_element(r, "input", name_props, COUNT(name_props), NULL, 0),
       zx_ui_element(r, "button", save_props, COUNT(save_props), &save_text, 1),

@@ -16,8 +16,35 @@
 }
 .entity-profile-avatar {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
   margin: 8px 0 16px;
+}
+.entity-account-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+.entity-account-identity > button {
+  appearance: none;
+  max-width: 100%;
+  padding: 4px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--mui-primary-main);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.entity-account-qr {
+  display: flex;
+  justify-content: center;
+}
+.entity-account-share-id {
+  overflow-wrap: anywhere;
+  font-size: var(--mui-font-12);
 }
 .entity-profile button.entity-profile-picture,
 .entity-profile button.entity-profile-picture:enabled:hover,

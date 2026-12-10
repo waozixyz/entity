@@ -4,6 +4,7 @@ import { languageCodes, languageDirections, languageNames } from "ziran/i18n/lan
 import { Dialog, DialogBody } from "ziran/ui/dialog";
 import { cancelAccount } from "../account/state";
 import { AccountSection } from "../account/section";
+import { AccountIdentity } from "../account/identity-view";
 import { t } from "../locale";
 import { Nodes } from "../nodes/view";
 import { ProfilePicture } from "../pictures/image";
@@ -127,6 +128,7 @@ export function NativeProfileScreen(props: {
       />
     ),
     pictureLabel: word("picture"),
+    identity: <AccountIdentity active={props.active} locale={props.locale} />,
     openPicker: () => {
       if (!disabled()) {
         choosing.value = true;
