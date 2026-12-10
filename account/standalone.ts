@@ -9,6 +9,7 @@ import {
 import { connectRecovery } from "./recovery-state";
 import { connectBackupManagement } from "./backup-management";
 import { documents } from "ziran/storage/documents";
+import type { RemovableDocuments } from "ziran/storage/documents";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import { accountStore } from "./store";
 import { connectAccounts, pollAccounts } from "./state";
@@ -28,10 +29,11 @@ import {
 import { now } from "ziran/time/time";
 
 // Drive the returned function on each host frame, including while storage opens.
-export function startStandaloneAccounts(): () => boolean {
+export function startStandaloneAccounts(
+  storage: RemovableDocuments = documents("entity")
+): () => boolean {
   const keys = { generate, publicKey, sign, verify };
-  const storage = documents("entity"),
-    transport = { start: startHttp, poll: pollHttp, cancel: cancelHttp },
+  const transport = { start: startHttp, poll: pollHttp, cancel: cancelHttp },
     derivation = { start, poll, cancel },
     client = clientIdentity(storage, randomId);
   const session: { value?: BoundSession } = {};
