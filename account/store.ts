@@ -27,6 +27,26 @@ type SelectionRead =
     }
   | { ok: false; error: string };
 
+interface ValidatedSelection {
+  text: string;
+  keys: AccountKeys;
+  context: string;
+}
+
+function snapshot(selection: ValidatedSelection): SelectionRead {
+  // Callers may edit their keys; never expose the cached validation result.
+  return {
+    ok: true,
+    keys: {
+      accountId: selection.keys.accountId,
+      publicKey: selection.keys.publicKey,
+      privateKey: selection.keys.privateKey
+    },
+    context: selection.context,
+    version: { text: selection.text }
+  };
+}
+
 export interface Selection {
   expectedOwner: string;
   keepProfile: boolean;
@@ -75,23 +95,35 @@ export function accountStore(
   storage: RemovableDocuments,
   provider: KeyProvider
 ): AccountStore {
+  let validated: ValidatedSelection | undefined;
+
   function readSelection(): SelectionRead {
     const saved = storage.read("account.key");
     if (!saved.ok) {
+      validated = undefined;
       return { ok: false, error: "read" };
     }
     if (saved.missing) {
+      validated = undefined;
       return { ok: true, keys: undefined, context: "", version: { missing: true } };
     }
+    // Always read shared storage, but validate unchanged key material only once.
+    const cached = validated;
+    if (cached !== undefined && cached.text === saved.text) {
+      return snapshot(cached);
+    }
+    validated = undefined;
     const decoded = readRecovery(saved.text, provider);
-    return decoded.ok
-      ? {
-          ok: true,
-          keys: decoded.recovery.keys,
-          context: decoded.recovery.context,
-          version: { text: saved.text }
-        }
-      : decoded;
+    if (!decoded.ok) {
+      return decoded;
+    }
+    const current = {
+      text: saved.text,
+      keys: decoded.recovery.keys,
+      context: decoded.recovery.context
+    };
+    validated = current;
+    return snapshot(current);
   }
 
   function read(): AccountRead {

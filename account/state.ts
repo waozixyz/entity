@@ -15,6 +15,8 @@ let actionOwner = "",
   generation = 0,
   context = "";
 let profileOwner: string | undefined;
+let nextRefresh = 0;
+const refreshInterval = 250;
 let pending:
   { change: AccountOperation; finish?: (result: AccountChange) => void } | undefined;
 const cancellation: (() => void)[] = [];
@@ -153,10 +155,22 @@ export function beginAccountChange(
 }
 
 export function pollAccounts(): boolean {
-  const initialized = accountStatus.value === "pending" && refreshAccount();
   const changedAccount = pollAccountChange();
   const changedProfile = pollProfile();
-  return initialized || changedAccount || changedProfile;
+  const time = Date.now();
+  let refreshed = false;
+  // Let writes finish against their selected profile before following a peer.
+  if (
+    !accountWriting.value &&
+    !profileWriting.value &&
+    (accountStatus.value === "pending" ||
+      time >= nextRefresh ||
+      time < nextRefresh - refreshInterval)
+  ) {
+    nextRefresh = time + refreshInterval;
+    refreshed = refreshAccount();
+  }
+  return refreshed || changedAccount || changedProfile;
 }
 
 export function requestAccount(action: string) {
@@ -208,6 +222,7 @@ export function connectAccounts(value: AccountStore) {
   accountOwner.value = "";
   accountStatus.value = "pending";
   accountError.value = "";
+  nextRefresh = 0;
   accountsAvailable.value = true;
   if (!refreshAccount()) {
     notify();
