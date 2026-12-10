@@ -50,3 +50,6 @@ username|Nome d'utilizatore
 key_import|Impurtà un schedariu di chjave
 close|Chjode
 signed_in_as|Cunnessu cum'è %s
+copied|Cupiatu
+copy_id|Cupià l'ID publicu
+copy_failed|Ùn si pò cupià.

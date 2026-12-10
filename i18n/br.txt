@@ -50,3 +50,6 @@ username|Anv implijer
 key_import|Enporzhiañ ur restr alc'hwez
 close|Serriñ
 signed_in_as|Kevreet evel %s
+copied|Eilet
+copy_id|Eilañ an ID foran
+copy_failed|N'eus ket bet gallet eilañ.

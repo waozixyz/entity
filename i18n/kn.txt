@@ -50,3 +50,6 @@ username|ಬಳಕೆದಾರ ಹೆಸರು
 key_import|ಕೀ ಫೈಲ್ ಆಮದು ಮಾಡಿ
 close|ಮುಚ್ಚಿ
 signed_in_as|%s ಆಗಿ ಸೈನ್ ಇನ್ ಮಾಡಲಾಗಿದೆ
+copied|ನಕಲಿಸಲಾಗಿದೆ
+copy_id|ಸಾರ್ವಜನಿಕ ID ನಕಲಿಸಿ
+copy_failed|ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.

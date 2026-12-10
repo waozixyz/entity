@@ -50,3 +50,6 @@ username|Ахьӡ
 key_import|Ацаԥхаҭә афаил аимпорт
 close|Аркра
 signed_in_as|%s ҳасабла шәнеиуп
+copied|Ахкьыԥхьра ҟаҵоуп
+copy_id|Алырша ID ахкьыԥхьра ҟаҵа
+copy_failed|Ахкьыԥхьра залымшеит.

@@ -50,3 +50,6 @@ username|Goar pangguna
 key_import|Impor file kunci
 close|Tutup
 signed_in_as|Nunga masuk songon %s
+copied|Nunga disalin
+copy_id|Salin ID publik
+copy_failed|Ndang boi disalin.

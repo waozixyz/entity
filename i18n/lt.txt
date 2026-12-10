@@ -50,3 +50,6 @@ username|Naudotojo vardas
 key_import|Importuoti rakto failą
 close|Uždaryti
 signed_in_as|Prisijungta kaip %s
+copied|Nukopijuota
+copy_id|Kopijuoti viešąjį ID
+copy_failed|Nepavyko nukopijuoti.

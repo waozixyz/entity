@@ -50,3 +50,6 @@ username|Lub npe siv
 key_import|Muab cov ntaub ntawv yuam sij los
 close|Kaw
 signed_in_as|Nkag mus ua %s
+copied|Luam lawm
+copy_id|Luam tus ID pej xeem
+copy_failed|Luam tsis tau.

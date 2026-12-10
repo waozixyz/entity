@@ -50,3 +50,6 @@ username|Усӑ куракан ячӗ
 key_import|Уҫӑ файлне импортла
 close|Хуп
 signed_in_as|%s пек кӗтӗр
+copied|Копиленӗ
+copy_id|Пуриншӗн уҫӑ ID-е копилес
+copy_failed|Копилеме пулмарӗ.

@@ -50,3 +50,6 @@ username|Nome utente
 key_import|Importa file chiave
 close|Chiudi
 signed_in_as|Accesso effettuato come %s
+copied|Copiato
+copy_id|Copia ID pubblico
+copy_failed|Impossibile copiare.

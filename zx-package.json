@@ -15,6 +15,7 @@
   "dependencies": {
     "ziran/argon2id": "latest",
     "ziran/bytes": "latest",
+    "ziran/clipboard": "latest",
     "ziran/crypto": "latest",
     "ziran/files": "latest",
     "ziran/http": "latest",

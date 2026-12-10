@@ -50,3 +50,6 @@ username|Navê bikarhêner
 key_import|Pelê mifteyê têxe
 close|Bigire
 signed_in_as|Wekî %s ketî hundir
+copied|Hat kopîkirin
+copy_id|Nasnameya giştî kopî bike
+copy_failed|Nehat kopîkirin.

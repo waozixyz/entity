@@ -50,3 +50,6 @@ username|Din a wode di dwuma
 key_import|Fa safe fael bra mu
 close|To mu
 signed_in_as|Wo akɔ mu sɛ %s
+copied|Wɔayɛ bi
+copy_id|Yɛ ID a obiara hu no bi
+copy_failed|Antumi anyɛ bi.

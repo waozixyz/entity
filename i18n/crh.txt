@@ -50,3 +50,6 @@ username|Qullanıcı adı
 key_import|Anahtar faylını import et
 close|Qapat
 signed_in_as|%s olaraq kirdiñiz
+copied|Kopiyalandı
+copy_id|Açıq ID-ni kopiyala
+copy_failed|Kopiyalamaq mümkün olmadı.

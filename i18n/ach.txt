@@ -50,3 +50,6 @@ username|Nying latic
 key_import|Kel fail me kii
 close|Lor
 signed_in_as|Idonyo calo %s
+copied|Gikopo
+copy_id|Kop ID me lwak
+copy_failed|Pe onongo twero kopo.

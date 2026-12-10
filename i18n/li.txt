@@ -50,3 +50,6 @@ username|Gebroekersnaam
 key_import|Sleutelbestand importere
 close|Sjloete
 signed_in_as|Aangemeld es %s
+copied|Gekopieerd
+copy_id|Kopieer ópenbaar ID
+copy_failed|Kós neet kopiëre.

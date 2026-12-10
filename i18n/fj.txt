@@ -50,3 +50,6 @@ username|Yaca ni vakayagataki
 key_import|Kauta mai na faile ni ki
 close|Sogota
 signed_in_as|O curu me vaka %s
+copied|Sa lavetaki
+copy_id|Lavetaka na ID raraba
+copy_failed|Sega ni rawa ni lavetaki.

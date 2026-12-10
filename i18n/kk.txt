@@ -50,3 +50,6 @@ username|Пайдаланушы аты
 key_import|Кілт файлын импорттау
 close|Жабу
 signed_in_as|%s ретінде кірдіңіз
+copied|Көшірілді
+copy_id|Ашық ID-ді көшіру
+copy_failed|Көшіру мүмкін болмады.

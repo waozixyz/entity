@@ -50,3 +50,6 @@ username|Erinnya ly'omukozesa
 key_import|Yingiza fayiro y'ekisumuluzo
 close|Ggalawo
 signed_in_as|Oyingidde nga %s
+copied|Kikoppeddwa
+copy_id|Koppa ID ey'olukale
+copy_failed|Tekisobose kukoppa.

@@ -50,3 +50,6 @@ username|Notandanafn
 key_import|Flytja inn lykilskrá
 close|Loka
 signed_in_as|Skráð(ur) inn sem %s
+copied|Afritað
+copy_id|Afrita opinbert auðkenni
+copy_failed|Ekki tókst að afrita.

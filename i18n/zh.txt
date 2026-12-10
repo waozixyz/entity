@@ -50,3 +50,6 @@ username|用户名
 key_import|导入密钥文件
 close|关闭
 signed_in_as|已以 %s 身份登录
+copied|已复制
+copy_id|复制公开 ID
+copy_failed|无法复制。

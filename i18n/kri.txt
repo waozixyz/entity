@@ -50,3 +50,6 @@ username|Yuz nem
 key_import|Impɔt ki fayl
 close|Klos
 signed_in_as|Yu dɔn sayn in as %s
+copied|Dɔn kopi
+copy_id|Kopi di pɔblik ID
+copy_failed|Nɔ ebul fɔ kopi.

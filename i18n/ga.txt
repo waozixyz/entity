@@ -50,3 +50,6 @@ username|Ainm úsáideora
 key_import|Iompórtáil comhad eochrach
 close|Dún
 signed_in_as|Sínithe isteach mar %s
+copied|Cóipeáilte
+copy_id|Cóipeáil an t-aitheantas poiblí
+copy_failed|Níorbh fhéidir cóipeáil.

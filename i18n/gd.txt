@@ -50,3 +50,6 @@ username|Ainm-cleachdaiche
 key_import|Ion-phortaich faidhle iuchrach
 close|Dùin
 signed_in_as|Air clàradh a-steach mar %s
+copied|Air a chopaigeadh
+copy_id|Dèan lethbhreac dhen ID phoblach
+copy_failed|Cha b’ urrainn lethbhreac a dhèanamh.

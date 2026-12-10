@@ -50,3 +50,6 @@ username|Wasta pengguna
 key_import|Impor berkas kunci
 close|Tutup
 signed_in_as|Sampun macelep pinaka %s
+copied|Sampun kasalin
+copy_id|Salin ID publik
+copy_failed|Nenten prasida nyalin.

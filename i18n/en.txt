@@ -50,3 +50,6 @@ username|Username
 key_import|Import key file
 close|Close
 signed_in_as|Signed in as %s
+copied|Copied
+copy_id|Copy public ID
+copy_failed|Could not copy.

@@ -50,3 +50,6 @@ username|Nom d'utent
 key_import|Importa el file de la ciav
 close|Sara
 signed_in_as|Intraa 'me %s
+copied|Copiad
+copy_id|Copia l'ID publich
+copy_failed|Se pò minga copià.

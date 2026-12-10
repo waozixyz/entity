@@ -1,4 +1,6 @@
-import { signal, viewport } from "ziran";
+import { parseJson, signal, viewport } from "ziran";
+import { timedClipboard } from "ziran/clipboard/timed";
+import { Snackbar } from "ziran/mui/snackbar";
 import { encode } from "ziran/qr/encode";
 import { Dialog } from "ziran/ui/dialog";
 import { t } from "../locale";
@@ -12,6 +14,63 @@ export function AccountIdentity(props: {
   const sharing = signal("");
   const size = signal(1);
   const path = signal("");
+  const copying = signal("");
+  const notice = signal("");
+  const noticeOwner = signal("");
+  const copyResult = (reply: unknown) => {
+    let state = "";
+    if (typeof reply === "string") {
+      const parsed = parseJson(reply);
+      if (parsed.ok && parsed.value !== null && typeof parsed.value === "object") {
+        const result = parsed.value as { state?: string };
+        if (typeof result.state === "string") {
+          state = result.state;
+        }
+      }
+    }
+    if (state === "pending") {
+      return;
+    }
+    if (props.active() && copying.value === accountOwner.value) {
+      notice.value = state === "done" ? "copied" : "copy_failed";
+    }
+    copying.value = "";
+  };
+  const copy = () => {
+    if (!ready() || copying.value !== "") {
+      return;
+    }
+    notice.value = "";
+    copying.value = accountOwner.value;
+    noticeOwner.value = accountOwner.value;
+    copyResult(
+      timedClipboard(
+        JSON.stringify({
+          command: "write",
+          value: copying.value,
+          seconds: 0
+        })
+      )
+    );
+  };
+  const frame = () => {
+    const previousNotice = notice.value;
+    const previousCopy = copying.value;
+    if (!props.active() || !ready() || noticeOwner.value !== accountOwner.value) {
+      notice.value = "";
+    }
+    if (copying.value !== "") {
+      copyResult(timedClipboard('{"command":"status"}'));
+    }
+    return notice.value !== previousNotice || copying.value !== previousCopy;
+  };
+  const qrPixels = () => {
+    const available = Math.max(1, Math.min(400, viewport().width - 32) - 40);
+    return Math.max(
+      size.value,
+      Math.floor(Math.min(256, available) / size.value) * size.value
+    );
+  };
   const ready = () => accountStatus.value === "ok" && accountOwner.value !== "";
   const close = () => {
     sharing.value = "";
@@ -56,20 +115,27 @@ export function AccountIdentity(props: {
     "…" +
     accountOwner.value.slice(accountOwner.value.length - 8);
   return (
-    <section className="entity-account-identity" when={ready()}>
-      <button
+    <section className="entity-account-identity" when={ready()} onFrame={frame}>
+      <a
         id="entity-account-username"
+        href="#entity-account-share"
         className="entity-account-name"
         when={accountUsername.value !== ""}
-        onClick={open}
+        onClick={() => {
+          open();
+          return true;
+        }}
       >
         {accountUsername.value}
-      </button>
+      </a>
       <button
         id="entity-account-owner"
         className="entity-account-id"
+        dir="ltr"
         when={accountUsername.value === ""}
-        onClick={open}
+        title={t(props.locale(), "copy_id")}
+        aria-label={t(props.locale(), "copy_id")}
+        onClick={copy}
       >
         {shortId()}
       </button>
@@ -84,28 +150,67 @@ export function AccountIdentity(props: {
         width={() => Math.max(1, Math.min(400, viewport().width - 32))}
         label={() => t(props.locale(), "account")}
         onCancel={close}
+        closeLabel={() => t(props.locale(), "close")}
+        scrollable={true}
       >
         <h2>{t(props.locale(), "account")}</h2>
-        <div className="entity-account-qr">
-          <svg
-            id="entity-account-qr"
-            width={240}
-            height={240}
-            viewBox={"0 0 " + size.value + " " + size.value}
-            role="img"
-            aria-label={sharing.value}
+        <div className="entity-account-share-body ziran-dialog-body">
+          <div className="entity-account-qr">
+            <svg
+              id="entity-account-qr"
+              width={qrPixels()}
+              height={qrPixels()}
+              shape-rendering="crispEdges"
+              viewBox={"0 0 " + size.value + " " + size.value}
+              role="img"
+              aria-label={sharing.value}
+            >
+              <rect width={size.value} height={size.value} fill="#ffffff" />
+              <path d={path.value} fill="#000000" />
+            </svg>
+          </div>
+          <button
+            id="entity-account-share-id"
+            className="entity-account-share-id"
+            dir="ltr"
+            title={t(props.locale(), "copy_id")}
+            aria-label={t(props.locale(), "copy_id")}
+            onClick={copy}
           >
-            <rect width={size.value} height={size.value} fill="#ffffff" />
-            <path d={path.value} fill="#000000" />
-          </svg>
-        </div>
-        <p className="entity-account-share-id">{sharing.value}</p>
-        <div className="ziran-dialog-actions">
-          <button id="entity-account-share-close" onClick={close}>
-            {t(props.locale(), "close")}
+            {sharing.value}
           </button>
         </div>
+        <Snackbar
+          id="entity-account-share-copy-notice"
+          open={() =>
+            props.active() &&
+            ready() &&
+            sharing.value === accountOwner.value &&
+            noticeOwner.value === accountOwner.value &&
+            notice.value !== ""
+          }
+          message={() => t(props.locale(), notice.value)}
+          autoHideDuration={3000}
+          onClose={() => {
+            notice.value = "";
+          }}
+        />
       </Dialog>
+      <Snackbar
+        id="entity-account-copy-notice"
+        open={() =>
+          props.active() &&
+          ready() &&
+          sharing.value !== accountOwner.value &&
+          noticeOwner.value === accountOwner.value &&
+          notice.value !== ""
+        }
+        message={() => t(props.locale(), notice.value)}
+        autoHideDuration={3000}
+        onClose={() => {
+          notice.value = "";
+        }}
+      />
     </section>
   );
 }

@@ -50,3 +50,6 @@ username|Apnaqiri suti
 key_import|Llave qillqata apantaña
 close|Jist'antaña
 signed_in_as|%s ukham mantawayxta
+copied|Copiatäxiwa
+copy_id|Taqinitak ID copiaña
+copy_failed|Janiw copiañjamäkiti.

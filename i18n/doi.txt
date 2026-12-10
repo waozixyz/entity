@@ -50,3 +50,6 @@ username|यूजरनेम
 key_import|की फाइल आयात करो
 close|बंद करो
 signed_in_as|%s दे रूपै च साइन इन होई गेआ
+copied|कॉपी होई गेआ
+copy_id|सार्वजनिक आईडी कॉपी करो
+copy_failed|कॉपी नेईं होई सकेआ।

@@ -50,3 +50,6 @@ username|የተጠቃሚ ስም
 key_import|የቁልፍ ፋይል አስመጣ
 close|ዝጋ
 signed_in_as|እንደ %s ገብተዋል
+copied|ተቀድቷል
+copy_id|ይፋዊ መለያን ቅዳ
+copy_failed|መቅዳት አልተቻለም።

@@ -50,3 +50,6 @@ username|Benutzernoome
 key_import|Schlüsseldatei importiere
 close|Zumache
 signed_in_as|Ingeloggt als %s
+copied|Kopiert
+copy_id|Effentlicha ID kopiere
+copy_failed|Hot net kopiere kenne.

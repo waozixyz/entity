@@ -50,3 +50,6 @@ username|Hmangtu min
 key_import|Key file chuah
 close|Khar
 signed_in_as|%s in na lut cang
+copied|Kawpi a si cang
+copy_id|Mipi ID kawpi tuah
+copy_failed|Kawpi tuah khawh a si lo.

@@ -50,3 +50,6 @@ username|שם משתמש
 key_import|ייבוא קובץ מפתח
 close|סגירה
 signed_in_as|מחובר בתור %s
+copied|הועתק
+copy_id|העתקת מזהה ציבורי
+copy_failed|לא ניתן להעתיק.

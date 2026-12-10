@@ -50,3 +50,6 @@ username|اسم المستخدم
 key_import|استيراد ملف المفتاح
 close|إغلاق
 signed_in_as|تم تسجيل الدخول باسم %s
+copied|تم النسخ
+copy_id|نسخ المعرّف العام
+copy_failed|تعذّر النسخ.

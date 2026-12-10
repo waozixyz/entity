@@ -50,3 +50,6 @@ username|Aha njirimara
 key_import|Bubata faịlụ igodo
 close|Mechie
 signed_in_as|Abanyela dị ka %s
+copied|Edepụtala
+copy_id|Detuo ID ọha
+copy_failed|Enweghị ike idetuo.

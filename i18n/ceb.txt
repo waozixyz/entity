@@ -50,3 +50,6 @@ username|Username
 key_import|I-import ang key file
 close|Isira
 signed_in_as|Naka-sign in isip %s
+copied|Nakopya
+copy_id|Kopyaha ang publikong ID
+copy_failed|Dili makopya.

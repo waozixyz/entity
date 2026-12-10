@@ -50,3 +50,6 @@ username|Nom d'usuari
 key_import|Importa un fitxer de clau
 close|Tanca
 signed_in_as|Has iniciat la sessió com a %s
+copied|Copiat
+copy_id|Copia l'ID públic
+copy_failed|No s'ha pogut copiar.

@@ -50,3 +50,6 @@ username|Eiziina ry'okukozesa
 key_import|Reeta fairo y'ekisumuruzo
 close|Kinga
 signed_in_as|Waataahamu nka %s
+copied|Yaakopwa
+copy_id|Kopa ID y'abantu boona
+copy_failed|Tikyabaasika kukopa.

@@ -50,3 +50,6 @@ username|Non itilizater
 key_import|Enport fiser lakle
 close|Ferme
 signed_in_as|Ou'n konekte konman %s
+copied|In kopye
+copy_id|Kopye ID piblik
+copy_failed|Pa'n kapab kopye.

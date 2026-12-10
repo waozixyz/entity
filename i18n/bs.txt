@@ -50,3 +50,6 @@ username|Korisničko ime
 key_import|Uvezi datoteku ključa
 close|Zatvori
 signed_in_as|Prijavljeni ste kao %s
+copied|Kopirano
+copy_id|Kopiraj javni ID
+copy_failed|Kopiranje nije uspjelo.

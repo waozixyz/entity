@@ -50,3 +50,6 @@ username|Puruhára réra
 key_import|Egueru ñemboty marandurenda
 close|Mboty
 signed_in_as|Ne'ẽmba ne rérape %s
+copied|Oñekopia
+copy_id|Ekopia ID opavavépe g̃uarã
+copy_failed|Ndaikatúi oñekopia.

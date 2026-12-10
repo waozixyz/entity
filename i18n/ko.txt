@@ -50,3 +50,6 @@ username|사용자 이름
 key_import|키 파일 가져오기
 close|닫기
 signed_in_as|%s(으)로 로그인됨
+copied|복사됨
+copy_id|공개 ID 복사
+copy_failed|복사할 수 없습니다.

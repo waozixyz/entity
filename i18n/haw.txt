@@ -50,3 +50,6 @@ username|Inoa mea hoʻohana
 key_import|Hoʻokomo i ka waihona kī
 close|Pani
 signed_in_as|Ua komo ʻia ma ke ʻano ʻo %s
+copied|Ua kope ʻia
+copy_id|Kope i ka ID lehulehu
+copy_failed|ʻAʻole hiki ke kope.

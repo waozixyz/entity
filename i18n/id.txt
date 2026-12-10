@@ -50,3 +50,6 @@ username|Nama pengguna
 key_import|Impor file kunci
 close|Tutup
 signed_in_as|Masuk sebagai %s
+copied|Disalin
+copy_id|Salin ID publik
+copy_failed|Tidak dapat menyalin.

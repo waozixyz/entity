@@ -50,3 +50,6 @@ username|Uzantnomo
 key_import|Importi ŝlosilan dosieron
 close|Fermi
 signed_in_as|Ensalutinta kiel %s
+copied|Kopiita
+copy_id|Kopii publikan identigilon
+copy_failed|Ne eblis kopii.

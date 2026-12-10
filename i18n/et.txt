@@ -50,3 +50,6 @@ username|Kasutajanimi
 key_import|Impordi võtmefail
 close|Sulge
 signed_in_as|Sisse logitud kui %s
+copied|Kopeeritud
+copy_id|Kopeeri avalik ID
+copy_failed|Kopeerimine nurjus.

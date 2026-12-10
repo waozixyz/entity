@@ -50,3 +50,6 @@ username|Käyttäjänimi
 key_import|Tuo avaintiedosto
 close|Sulje
 signed_in_as|Kirjauduttu käyttäjänä %s
+copied|Kopioitu
+copy_id|Kopioi julkinen tunniste
+copy_failed|Kopiointi epäonnistui.

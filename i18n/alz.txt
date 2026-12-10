@@ -50,3 +50,6 @@ username|Nying ma itiyo kude
 key_import|Kel fail ma cik
 close|Ceg
 signed_in_as|Idonjo calu %s
+copied|Okopi
+copy_id|Kopi ID pa lwak
+copy_failed|Pe romo kopi.

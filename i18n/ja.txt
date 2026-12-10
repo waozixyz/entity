@@ -50,3 +50,6 @@ username|ユーザー名
 key_import|鍵ファイルを読み込む
 close|閉じる
 signed_in_as|%s としてサインインしました
+copied|コピーしました
+copy_id|公開IDをコピー
+copy_failed|コピーできませんでした。

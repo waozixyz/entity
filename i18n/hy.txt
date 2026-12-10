@@ -50,3 +50,6 @@ username|Օգտանուն
 key_import|Ներմուծել բանալու ֆայլ
 close|Փակել
 signed_in_as|Մուտք եք գործել որպես %s
+copied|Պատճենված է
+copy_id|Պատճենել հանրային ID-ն
+copy_failed|Չհաջողվեց պատճենել։

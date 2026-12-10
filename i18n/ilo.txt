@@ -50,3 +50,6 @@ username|Nagan ti agus-usar
 key_import|I-import ti key file
 close|Iserra
 signed_in_as|Nakastrek kas %s
+copied|Nakopia
+copy_id|Kopiaen ti publiko nga ID
+copy_failed|Saan a makopia.

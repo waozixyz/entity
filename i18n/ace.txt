@@ -50,3 +50,6 @@ username|Nan pengguna
 key_import|Impor file kunci
 close|Tutôp
 signed_in_as|Ka tamöng sibagoe %s
+copied|Ka jipeusalèn
+copy_id|Peusalèn ID publik
+copy_failed|Hana jeuet jipeusalèn.

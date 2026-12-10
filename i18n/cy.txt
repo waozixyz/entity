@@ -50,3 +50,6 @@ username|Enw defnyddiwr
 key_import|Mewnforio ffeil allwedd
 close|Cau
 signed_in_as|Wedi mewngofnodi fel %s
+copied|Wedi copïo
+copy_id|Copïo'r ID cyhoeddus
+copy_failed|Methu copïo.

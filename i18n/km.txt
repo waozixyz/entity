@@ -50,3 +50,6 @@ username|ឈ្មោះអ្នកប្រើ
 key_import|នាំចូលឯកសារសោ
 close|បិទ
 signed_in_as|បានចូលជា %s
+copied|បានចម្លង
+copy_id|ចម្លងលេខសម្គាល់សាធារណៈ
+copy_failed|មិនអាចចម្លងបានទេ។

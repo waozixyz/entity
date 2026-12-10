@@ -50,3 +50,6 @@ username|Nkombo ya mosaleli
 key_import|Kotisa fichier ya fungola
 close|Kanga
 signed_in_as|Okoti lokola %s
+copied|Esalemi kopi
+copy_id|Sala kopi ya ID ya bato nyonso
+copy_failed|Ekoki kosala kopi te.

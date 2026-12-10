@@ -50,3 +50,6 @@ username|Ҡулланыусы исеме
 key_import|Асҡыс файлын импортлау
 close|Ябыу
 signed_in_as|%s булараҡ инелде
+copied|Күсерелде
+copy_id|Асыҡ ID-ны күсерергә
+copy_failed|Күсереп булманы.

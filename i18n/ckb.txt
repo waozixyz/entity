@@ -50,3 +50,6 @@ username|ناوی بەکارهێنەر
 key_import|هێنانی فایلی کلیل
 close|داخستن
 signed_in_as|وەک %s چوویتە ژوورەوە
+copied|کۆپی کرا
+copy_id|ناسنامەی گشتی کۆپی بکە
+copy_failed|کۆپی نەکرا.

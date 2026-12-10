@@ -50,3 +50,6 @@ username|Username
 key_import|I-import ang key file
 close|Isara
 signed_in_as|Naka-sign in bilang %s
+copied|Nakopya
+copy_id|Kopyahin ang pampublikong ID
+copy_failed|Hindi makopya.

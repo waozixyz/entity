@@ -50,3 +50,6 @@ username|Gelar pengguna
 key_import|Impor file kunci
 close|Tutup
 signed_in_as|Enggo masuk bagi %s
+copied|Enggo isalin
+copy_id|Salin ID publik
+copy_failed|La banci isalin.

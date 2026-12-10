@@ -50,3 +50,6 @@ username|વપરાશકર્તા નામ
 key_import|કી ફાઇલ આયાત કરો
 close|બંધ કરો
 signed_in_as|%s તરીકે સાઇન ઇન કર્યું
+copied|કૉપિ થયું
+copy_id|જાહેર ID કૉપિ કરો
+copy_failed|કૉપિ કરી શકાઈ નહીં.

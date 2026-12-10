@@ -50,3 +50,6 @@ username|Zina lyakubelesya
 key_import|Leta fayela lya cijaluzyo
 close|Jala
 signed_in_as|Mwanjila kali %s
+copied|Kopiwa
+copy_id|Kopi ID ya vanu vontsani
+copy_failed|Akukotekanga kukopi.

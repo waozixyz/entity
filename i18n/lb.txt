@@ -50,3 +50,6 @@ username|Benotzernumm
 key_import|Schlësseldatei importéieren
 close|Zoumaachen
 signed_in_as|Ageloggt als %s
+copied|Kopéiert
+copy_id|Ëffentlech ID kopéieren
+copy_failed|Konnt net kopéieren.

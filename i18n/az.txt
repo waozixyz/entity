@@ -50,3 +50,6 @@ username|İstifadəçi adı
 key_import|Açar faylını idxal et
 close|Bağla
 signed_in_as|%s kimi daxil olundu
+copied|Kopyalandı
+copy_id|İctimai ID-ni kopyala
+copy_failed|Kopyalamaq mümkün olmadı.

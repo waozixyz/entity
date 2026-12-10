@@ -50,3 +50,6 @@ username|Username
 key_import|I-import an key file
 close|Isara
 signed_in_as|Nakalaog bilang %s
+copied|Nakopya na
+copy_id|Kopyahon an pampublikong ID
+copy_failed|Dai nakopya.

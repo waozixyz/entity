@@ -50,3 +50,6 @@ username|Hmangtu hming
 key_import|Key file lak lût rawh
 close|Khar rawh
 signed_in_as|%s angin i lut a
+copied|Copy a ni ta
+copy_id|Public ID copy rawh
+copy_failed|Copy theih a ni lo.

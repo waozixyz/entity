@@ -50,3 +50,6 @@ username|Gebruikersnaam
 key_import|Voer sleutellêer in
 close|Maak toe
 signed_in_as|Aangemeld as %s
+copied|Gekopieer
+copy_id|Kopieer openbare ID
+copy_failed|Kon nie kopieer nie.

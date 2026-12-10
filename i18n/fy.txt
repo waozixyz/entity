@@ -50,3 +50,6 @@ username|Brûkersnamme
 key_import|Kaaitriem ymportearje
 close|Slute
 signed_in_as|Oanmeld as %s
+copied|Kopiearre
+copy_id|Iepenbiere ID kopiearje
+copy_failed|Kopiearjen mislearre.

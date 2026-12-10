@@ -50,3 +50,6 @@ username|Baarakɛla tɔgɔ
 key_import|Kile fisiye don
 close|A datugu
 signed_in_as|I donna i n'a fɔ ko %s
+copied|A kopira
+copy_id|Foroba ID kopi
+copy_failed|A ma se ka kopi.

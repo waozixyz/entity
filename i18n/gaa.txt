@@ -50,3 +50,6 @@ username|Mɔ ni kɛtsuɔ nii lɛ gbɛi
 key_import|Kɛ safi faili lɛ ba
 close|Ŋa
 signed_in_as|Obote mli akɛ %s
+copied|Ekopi
+copy_id|Kopi ID ni amɛ fɛɛ naa
+copy_failed|Ekɛɛ kopi.

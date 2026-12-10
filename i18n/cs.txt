@@ -50,3 +50,6 @@ username|Uživatelské jméno
 key_import|Importovat soubor s klíčem
 close|Zavřít
 signed_in_as|Přihlášeno jako %s
+copied|Zkopírováno
+copy_id|Kopírovat veřejné ID
+copy_failed|Kopírování se nezdařilo.

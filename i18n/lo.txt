@@ -50,3 +50,6 @@ username|ຊື່ຜູ້ໃຊ້
 key_import|ນຳເຂົ້າໄຟລ໌ກະແຈ
 close|ປິດ
 signed_in_as|ເຂົ້າສູ່ລະບົບເປັນ %s
+copied|ສຳເນົາແລ້ວ
+copy_id|ສຳເນົາ ID ສາທາລະນະ
+copy_failed|ບໍ່ສາມາດສຳເນົາໄດ້.

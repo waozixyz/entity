@@ -50,3 +50,6 @@ username|Zina ya musadi
 key_import|Kotisa fichier ya fungula
 close|Kanga
 signed_in_as|Nge me kota bonso %s
+copied|Bame sala kopi
+copy_id|Sala kopi ya ID ya bantu nyonso
+copy_failed|Lenda sala kopi ve.

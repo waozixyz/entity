@@ -50,3 +50,6 @@ username|Non itilizatè
 key_import|Enpòte fichye kle
 close|Fèmen
 signed_in_as|Konekte kòm %s
+copied|Kopye
+copy_id|Kopye ID piblik la
+copy_failed|Pa t kapab kopye.

@@ -50,3 +50,6 @@ username|Rin de raan
 key_import|Lɔ̈k fayil de kɛ̈ŋ
 close|Thiök
 signed_in_as|Ca lɔ̈ thïn cit %s
+copied|Acï kɔpi
+copy_id|Kɔpi ID de kɔc ëbën
+copy_failed|Kɔpi acïï looi.

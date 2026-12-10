@@ -50,3 +50,6 @@ username|Felhasználónév
 key_import|Kulcsfájl importálása
 close|Bezárás
 signed_in_as|Bejelentkezve mint %s
+copied|Másolva
+copy_id|Nyilvános azonosító másolása
+copy_failed|Nem sikerült másolni.

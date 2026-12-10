@@ -50,3 +50,6 @@ username|Nom d'utilisateur
 key_import|Importer un fichier de clé
 close|Fermer
 signed_in_as|Connecté en tant que %s
+copied|Copié
+copy_id|Copier l’identifiant public
+copy_failed|Impossible de copier.

@@ -50,3 +50,6 @@ username|Innde kuutoroowo
 key_import|Naatnu fiilde coktirgal
 close|Uddu
 signed_in_as|A naatii ko %s
+copied|Nataama
+copy_id|Natu ID peñcuɗo
+copy_failed|Horiima nataade.

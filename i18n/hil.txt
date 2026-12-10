@@ -50,3 +50,6 @@ username|Username
 key_import|I-import ang key file
 close|Siraduhan
 signed_in_as|Naka-sign in subong nga %s
+copied|Nakopya na
+copy_id|Kopyaha ang pampubliko nga ID
+copy_failed|Indi makopya.

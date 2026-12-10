@@ -28,23 +28,64 @@
   width: 100%;
   text-align: center;
 }
+.entity-account-identity > a,
 .entity-account-identity > button {
   appearance: none;
   max-width: 100%;
-  padding: 4px 12px;
+  padding: 4px 8px;
   border: 0;
+  border-radius: 0;
+  box-shadow: none;
   background: transparent;
   color: var(--mui-primary-main);
   text-align: center;
   overflow-wrap: anywhere;
 }
+.entity-account-identity > a {
+  display: block;
+  min-height: 44px;
+  padding: 12px 8px;
+  box-sizing: border-box;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#entity-account-share {
+  box-sizing: border-box;
+  text-align: center;
+}
+.entity-account-share-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+}
 .entity-account-qr {
   display: flex;
   justify-content: center;
+  flex-shrink: 0;
 }
-.entity-account-share-id {
+#entity-account-share-id {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--mui-divider);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mui-text-secondary);
   overflow-wrap: anywhere;
+  text-align: center;
   font-size: var(--mui-font-12);
+  line-height: 1.5;
+}
+#entity-account-share-id:enabled:hover {
+  background: var(--mui-hover);
+}
+#entity-account-share-id:enabled:active {
+  background: var(--mui-pressed);
 }
 .entity-profile button.entity-profile-picture,
 .entity-profile button.entity-profile-picture:enabled:hover,

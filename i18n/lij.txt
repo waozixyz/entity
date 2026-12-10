@@ -50,3 +50,6 @@ username|Nomme d'utente
 key_import|Importâ o file da ciave
 close|Særa
 signed_in_as|Intræ comme %s
+copied|Còpiòu
+copy_id|Còpia l'ID pùblico
+copy_failed|No se peu copiâ.

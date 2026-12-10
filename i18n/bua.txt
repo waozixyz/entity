@@ -50,3 +50,6 @@ username|Хэрэглэгшын нэрэ
 key_import|Түлхюурэй файл оруулха
 close|Хааха
 signed_in_as|%s болон ороошоо
+copied|Буулгагдаа
+copy_id|Ниитын ID буулгаха
+copy_failed|Буулгажа шадагдабагүй.

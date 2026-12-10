@@ -50,3 +50,6 @@ username|Sunan mai amfani
 key_import|Shigo da fayil ɗin maɓalli
 close|Rufe
 signed_in_as|An shiga a matsayin %s
+copied|An kwafa
+copy_id|Kwafa ID na jama'a
+copy_failed|An kasa kwafa.

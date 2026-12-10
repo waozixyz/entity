@@ -50,3 +50,6 @@ username|Erabiltzaile-izena
 key_import|Inportatu gako-fitxategia
 close|Itxi
 signed_in_as|%s gisa saioa hasita
+copied|Kopiatuta
+copy_id|Kopiatu ID publikoa
+copy_failed|Ezin izan da kopiatu.
