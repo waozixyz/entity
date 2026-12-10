@@ -50,12 +50,15 @@
 .entity-profile button.entity-profile-picture:enabled:hover,
 .entity-profile button.entity-profile-picture:enabled:active {
   appearance: none;
-  width: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
   min-width: 0;
-  height: 124px;
-  padding: 6px;
+  height: 112px;
+  padding: 0;
   border: 0;
-  border-radius: 62px;
+  border-radius: 56px;
   background: transparent;
   box-shadow: none;
 }

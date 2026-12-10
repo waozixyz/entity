@@ -10,12 +10,18 @@
 }
 .entity-pictures button.entity-picture-choice {
   appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   width: 64px;
+  min-width: 64px;
   height: 64px;
-  padding: 6px;
+  padding: 0;
   border-radius: 32px;
   border: 2px solid var(--mui-divider);
   background: var(--mui-surface-container);
+  overflow: hidden;
 }
 .entity-pictures button.entity-picture-choice[aria-pressed="true"] {
   border: 3px solid var(--mui-primary-main);

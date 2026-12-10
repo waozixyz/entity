@@ -1,4 +1,5 @@
 import type { PictureChoice } from "./choice";
+import "./image.css";
 import { validPicture } from "./choice";
 import { classicPictures } from "./catalog";
 import {
@@ -54,6 +55,7 @@ export function ProfilePicture(props: {
 }) {
   return (
     <img
+      className="entity-picture-image"
       when={pictureImage(props.choice()) !== undefined}
       src={pictureImage(props.choice())!.image}
       srcX={pictureImage(props.choice())!.x}

@@ -139,8 +139,9 @@ export function PicturePicker(props: PickerProps) {
                   >
                     <ProfilePicture
                       choice={() => choice(props.value(), group, index)}
-                      size={48}
+                      size={64 - (selected(props.value(), group, index) ? 6 : 4)}
                       label={() => `${title(group)} ${index + 1}`}
+                      avatar={true}
                     />
                   </button>
                 ))}
