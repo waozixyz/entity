@@ -65,11 +65,17 @@ export function AccountIdentity(props: {
     return notice.value !== previousNotice || copying.value !== previousCopy;
   };
   const qrPixels = () => {
-    const available = Math.max(1, Math.min(400, viewport().width - 32) - 40);
-    return Math.max(
-      size.value,
-      Math.floor(Math.min(256, available) / size.value) * size.value
+    // Reserve the dialog header, scan frame, and full-ID control. Even module
+    // scales keep the centered square on whole pixels at even viewport sizes.
+    const available = Math.max(
+      1,
+      Math.min(Math.min(400, viewport().width - 32) - 68, viewport().height - 260)
     );
+    const scale = Math.max(
+      1,
+      Math.floor(Math.min(288, available) / (size.value * 2)) * 2
+    );
+    return size.value * scale;
   };
   const ready = () => accountStatus.value === "ok" && accountOwner.value !== "";
   const close = () => {
@@ -166,7 +172,10 @@ export function AccountIdentity(props: {
       >
         <h2>{t(props.locale(), "account")}</h2>
         <div className="entity-account-share-body ziran-dialog-body">
-          <div className="entity-account-qr">
+          <div
+            className="entity-account-qr"
+            style={"width:" + (qrPixels() + 26) + "px"}
+          >
             <svg
               id="entity-account-qr"
               width={qrPixels()}
@@ -188,7 +197,19 @@ export function AccountIdentity(props: {
             aria-label={t(props.locale(), "copy_id")}
             onClick={copy}
           >
-            {sharing.value}
+            <span className="entity-account-share-copy">
+              <svg width={16} height={16} viewBox="0 0 24 24" aria-hidden={true}>
+                <path
+                  d="M8 8H20V20H8ZM4 16V4H16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width={2}
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>{t(props.locale(), "copy_id")}</span>
+            </span>
+            <span className="entity-account-share-value">{sharing.value}</span>
           </button>
         </div>
         <Snackbar
