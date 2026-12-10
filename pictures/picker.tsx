@@ -1,4 +1,5 @@
 import { signal } from "ziran";
+import { Tabs, TabPanel } from "ziran/mui/tabs";
 import { gridRows } from "ziran/ui/grid";
 import { pictureSets, abstractCount } from "./sets";
 import { withPublicIcon, withSetPicture } from "./choice";
@@ -57,62 +58,96 @@ function selected(current: PictureChoice, group: number, index: number): boolean
   );
 }
 
+function groupOf(current: PictureChoice): number {
+  if (current.picture_kind === 0) {
+    return -2;
+  }
+  if (current.picture_kind === 3) {
+    for (let group = 0; group < pictureSets.length; group++) {
+      const pictures = pictureSets[group].pictures;
+      for (let index = 0; index < pictures.length; index++) {
+        if (pictures[index] === current.set_picture) {
+          return group;
+        }
+      }
+    }
+  }
+  return -1;
+}
+
 export function PicturePicker(props: PickerProps) {
-  const expanded = signal([true, false, false, false, false, false, false, false]);
-  // Original picker order: Werkzeug, Abstract, Classic, then other app sets.
-  const groups = [0, -1, -2, 1, 2, 3, 4, 5];
+  const chosen = signal("");
   const title = (group: number) =>
     group === -1
       ? props.abstractLabel()
       : group === -2
         ? props.classicLabel()
         : pictureSets[group].title;
+  const groups = () => {
+    const result = [-1, -2];
+    for (let group = 0; group < pictureSets.length; group++) {
+      if (props.unlocked(pictureSets[group].app)) {
+        result.push(group);
+      }
+    }
+    return result;
+  };
+  const active = (): number => {
+    const available = groups();
+    const wanted = chosen.value === "" ? groupOf(props.value()) : Number(chosen.value);
+    for (let at = 0; at < available.length; at++) {
+      if (available[at] === wanted) {
+        return wanted;
+      }
+    }
+    return -1;
+  };
+  const tabs = props.id + "-tabs";
   return (
     <section id={props.id} className="entity-pictures">
-      {groups.map((group, position) => (
-        <section key={group} when={group < 0 || props.unlocked(pictureSets[group].app)}>
-          <button
-            id={`${props.id}-group-${position}`}
-            className="entity-picture-heading"
-            aria-expanded={expanded.value[position]}
-            onClick={() => {
-              expanded.value[position] = !expanded.value[position];
-            }}
-          >
-            {title(group)}
-          </button>
-          <div when={expanded.value[position]} role="group" aria-label={title(group)}>
-            {gridRows(
-              slots(group, props.allowed ? props.allowed() : 268435455),
-              Math.max(1, Math.floor(props.columns()))
-            ).map((row, rowIndex) => (
-              <div className="entity-picture-row" key={rowIndex}>
-                {row.map((index) => (
-                  <button
-                    id={`${props.id}-picture-${position}-${index}`}
-                    key={index}
-                    className={
-                      selected(props.value(), group, index)
-                        ? "entity-picture-choice entity-picture-selected"
-                        : "entity-picture-choice"
-                    }
-                    aria-label={`${title(group)} ${index + 1}`}
-                    aria-pressed={selected(props.value(), group, index)}
-                    disabled={props.disabled !== undefined && props.disabled()}
-                    onClick={() => props.onChange(choice(props.value(), group, index))}
-                  >
-                    <ProfilePicture
-                      choice={() => choice(props.value(), group, index)}
-                      size={48}
-                      label={() => `${title(group)} ${index + 1}`}
-                    />
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
+      <Tabs
+        id={tabs}
+        label={() => title(active())}
+        items={() =>
+          groups().map((group) => ({ id: String(group), label: title(group) }))
+        }
+        value={() => String(active())}
+        onChange={(value) => {
+          chosen.value = value;
+        }}
+      />
+      <TabPanel tabs={tabs} value={String(active())} selected={() => String(active())}>
+        <div role="group" aria-label={title(active())}>
+          {gridRows(
+            slots(active(), props.allowed ? props.allowed() : 268435455),
+            Math.max(1, Math.floor(props.columns()))
+          ).map((row, rowIndex) => (
+            <div className="entity-picture-row" key={rowIndex}>
+              {row.map((index) => (
+                <button
+                  id={`${props.id}-picture-${active()}-${index}`}
+                  key={index}
+                  className="entity-picture-choice"
+                  aria-label={`${title(active())} ${index + 1}`}
+                  aria-pressed={selected(props.value(), active(), index)}
+                  disabled={props.disabled !== undefined && props.disabled()}
+                  onClick={() => {
+                    const group = active();
+                    chosen.value = "";
+                    props.onChange(choice(props.value(), group, index));
+                  }}
+                >
+                  <ProfilePicture
+                    choice={() => choice(props.value(), active(), index)}
+                    size={48}
+                    label={() => `${title(active())} ${index + 1}`}
+                  />
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+      </TabPanel>
     </section>
   );
 }

@@ -3,26 +3,20 @@
   flex-direction: column;
   gap: 8px;
 }
-.entity-picture-heading {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px 16px;
-  font-size: var(--mui-font-15);
-  text-align: left;
-}
 .entity-picture-row {
   display: flex;
   gap: 8px;
   margin-top: 8px;
 }
-.entity-picture-choice {
+.entity-pictures button.entity-picture-choice {
+  appearance: none;
   width: 64px;
   height: 64px;
   padding: 6px;
-  border-radius: var(--mui-radius-card);
+  border-radius: 32px;
   border: 2px solid var(--mui-divider);
   background: var(--mui-surface-container);
 }
-.entity-picture-choice.entity-picture-selected {
-  border-color: var(--mui-primary-main);
+.entity-pictures button.entity-picture-choice[aria-pressed="true"] {
+  border: 3px solid var(--mui-primary-main);
 }
