@@ -119,17 +119,24 @@ numbers, deterministic initial choices, and pending-choice adoption rules.
 image indices and seven appended Breeze choices, desktop identities and account unlock record IDs. Rendering a
 saved choice does not require the collection to remain unlocked.
 
-`pictures/image.tsx` exports `ProfilePicture`, including the original detailed
-flower image, 28 Classic choices, eight abstract pictures, and 55 collection
-pictures. Every collection and the abstract selection are bundled as a single
-cell-128 PNG sprite sheet with a crop manifest (`<sheet>.json`) in the same
+`pictures/image.tsx` exports `ProfilePicture`, including 28 Classic choices,
+16 abstract pictures, and 55 collection pictures. Each collection and the
+abstract selection are bundled as a WebP sprite sheet with a crop manifest
+(`<sheet>.json`) in the same
 format as the Classic atlas. Rounded portraits use the optional image host;
 they do not require Cairo. Breeze uses a four-column, two-row sheet with eight
 individually padded tai chi, yoga and meditation portraits. Picture 11 now shows
 tai chi embrace tree; the remaining choices retain indices 48–54. Other saved
 collection IDs are unchanged.
-All bundled bitmap assets use PNG. The Classic sheet and its crop manifest belong
-here, separately from UI icons.
+The Classic sheet and its crop manifest belong here, separately from UI icons.
+Classic and Abstract use 128-pixel cells. The 28 Classic subjects retain public
+IDs 41–65 and 124–126. Abstract's original eight
+cells retain their pixels and indices; eight new sculptures are appended.
+The preserved PNG masters live in `pictures/assets/source/`. Run
+`python3 apps/waozi/entity/tools/package-pictures.py` from the Ziran root to
+reproduce both atlases with Pillow. Classic subjects keep their aspect ratio,
+fit inside circular portraits, and use transparent gutters rather than cutting
+through subjects that cross the master's nominal row boundaries.
 
 `pictures/host.ts` decodes the released `entity.profile` picture reply into a
 `PictureChoice`: the original public icon domain and all 48 original collection

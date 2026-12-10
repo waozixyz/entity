@@ -1,4 +1,4 @@
-export const abstractCount = 8;
+export const abstractCount = 16;
 
 export interface PictureSet {
   name: string;

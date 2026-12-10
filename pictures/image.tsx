@@ -31,11 +31,6 @@ export function pictureImage(choice: PictureChoice | undefined) {
     const sheet = setSheetPicture(choice.set_picture);
     return sheet ? crop(sheet, true) : undefined;
   }
-  // Entity renders this Classic selection with its detailed flower artwork.
-  if (choice.picture === 9) {
-    const sheet = setSheetPicture(11);
-    return sheet ? crop(sheet, false) : undefined;
-  }
   const cropRect = classicPictures[choice.picture];
   return {
     image: classicAtlas,

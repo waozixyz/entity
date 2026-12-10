@@ -2,12 +2,12 @@
   "version": 1,
   "sheet": "abstract",
   "image": "abstract.webp",
-  "icon_count": 8,
+  "icon_count": 16,
   "cell_size": 128,
   "content_size": 128,
-  "columns": 8,
+  "columns": 16,
   "rows": 1,
-  "width": 1024,
+  "width": 2048,
   "height": 128,
   "icons": [
     {
@@ -70,6 +70,70 @@
       "index": 7,
       "name": "abstract/midnight",
       "x": 896,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 8,
+      "name": "abstract/glass-knot",
+      "x": 1024,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 9,
+      "name": "abstract/amber-fold",
+      "x": 1152,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 10,
+      "name": "abstract/pearl-shell",
+      "x": 1280,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 11,
+      "name": "abstract/violet-crystal",
+      "x": 1408,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 12,
+      "name": "abstract/teal-infinity",
+      "x": 1536,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 13,
+      "name": "abstract/coral-sphere",
+      "x": 1664,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 14,
+      "name": "abstract/silver-ribbons",
+      "x": 1792,
+      "y": 0,
+      "width": 128,
+      "height": 128
+    },
+    {
+      "index": 15,
+      "name": "abstract/iridescent-rosette",
+      "x": 1920,
       "y": 0,
       "width": 128,
       "height": 128
