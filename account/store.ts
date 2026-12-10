@@ -1,3 +1,4 @@
+import { isHex } from "ziran/bytes/hex";
 import type {
   DocumentVersion,
   DocumentWrite,
@@ -67,6 +68,11 @@ export interface AccountStore {
     keepProfile: boolean
   ) => AccountOperation;
   signOut: (expectedOwner: string) => AccountOperation;
+  origin: (owner: string) => string;
+}
+
+function originName(owner: string): string {
+  return "account-origin." + owner + ".json";
 }
 
 export function rejectedAccount(error: string): AccountOperation {
@@ -183,7 +189,28 @@ export function accountStore(
       }
       profileWrite = write.write;
     }
-    // Publish the selection only after its profile write commits.
+    const originRead = storage.read(originName(owner));
+    if (!originRead.ok) {
+      return rejectedAccount("write");
+    }
+    const originText = choice.created
+      ? '{"version":1,"created":true}'
+      : '{"version":1,"created":false}';
+    let originWrite: DocumentWrite | undefined =
+      !originRead.missing && originRead.text === originText
+        ? undefined
+        : storage.writeIf(
+            originName(owner),
+            originText,
+            originRead.missing ? { missing: true } : { text: originRead.text }
+          );
+    if (
+      originWrite === undefined &&
+      (originRead.missing || originRead.text !== originText)
+    ) {
+      return rejectedAccount("write");
+    }
+    // Publish the selection only after its profile and origin writes commit.
     const version = current.version;
     let keyWrite: DocumentWrite | undefined, result: AccountChange | undefined;
     return {
@@ -199,6 +226,17 @@ export function accountStore(
           profileWrite = undefined;
           if (!prepared.ok) {
             result = prepared;
+            return result;
+          }
+        }
+        if (originWrite !== undefined) {
+          const recorded = persisted(originWrite, owner);
+          if (recorded === undefined) {
+            return undefined;
+          }
+          originWrite = undefined;
+          if (!recorded.ok) {
+            result = recorded;
             return result;
           }
         }
@@ -247,6 +285,19 @@ export function accountStore(
     return { poll: () => persisted(write, "") };
   }
 
+  function origin(owner: string): string {
+    if (!isHex(owner, 64)) {
+      return "pending";
+    }
+    const saved = storage.read(originName(owner));
+    if (!saved.ok) {
+      return "pending";
+    }
+    return !saved.missing && saved.text === '{"version":1,"created":true}'
+      ? "created"
+      : "existing";
+  }
+
   return {
     ready: storage.ready,
     failed: storage.failed,
@@ -255,6 +306,7 @@ export function accountStore(
     select,
     create,
     restore,
-    signOut
+    signOut,
+    origin
   };
 }

@@ -1,4 +1,5 @@
 import { AccountSection as Account } from "../account/section";
+import { accountOrigin as origin } from "../account/origin";
 import { startStandaloneAccounts as start } from "../account/standalone";
 import {
   accountOwner as owner,
@@ -27,6 +28,7 @@ export type { PictureChoice } from "../pictures/choice";
 export const AccountSection = Account;
 export const startStandaloneAccounts = start;
 export const accountOwner = owner;
+export const accountOrigin = origin;
 export const accountSession = session;
 export const accountStatus = status;
 export const cancelAccount = cancel;
