@@ -1,18 +1,18 @@
 import { decodeHex, encodeHex } from "ziran/bytes/hex";
-import { open as openChacha } from "ziran/crypto-module/chacha20-poly1305";
-import { cancel, poll, start } from "ziran/crypto-module/pbkdf2";
-import { open as openXchacha } from "ziran/crypto-module/xchacha20-poly1305";
-import { startOpenBackup } from "ziran/mesh-module/backup-operation";
+import { open as openChacha } from "ziran/crypto/chacha20-poly1305";
+import { cancel, poll, start } from "ziran/crypto/pbkdf2";
+import { open as openXchacha } from "ziran/crypto/xchacha20-poly1305";
+import { startOpenBackup } from "ziran/mesh/backup-operation";
 import type {
   BackupOperation,
   BackupResult,
   Derivation
-} from "ziran/mesh-module/backup-operation";
-import { parseBackup } from "ziran/mesh-module/backup";
-import type { KeyProvider } from "ziran/mesh-module/keys";
-import { publicId } from "ziran/mesh-module/keys";
-import { readRecovery } from "ziran/mesh-module/recovery";
-import type { Recovery } from "ziran/mesh-module/recovery";
+} from "ziran/mesh/backup-operation";
+import { parseBackup } from "ziran/mesh/backup";
+import type { KeyProvider } from "ziran/mesh/keys";
+import { publicId } from "ziran/mesh/keys";
+import { readRecovery } from "ziran/mesh/recovery";
+import type { Recovery } from "ziran/mesh/recovery";
 import { decodeUtf8, encodeUtf8 } from "ziran/text/utf8";
 
 export type KeyFileKind = "sealed" | "encrypted" | "plain" | "unknown";

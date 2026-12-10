@@ -19,17 +19,17 @@ import {
   startOnlineBackupSave,
   startOnlineBackupStatus,
   startOnlineBackupRemoval
-} from "ziran/mesh-module/backup-online";
-import type { BoundSession } from "ziran/mesh-module/login";
-import { clientIdentity } from "ziran/mesh-module/client-id";
+} from "ziran/mesh/backup-online";
+import type { BoundSession } from "ziran/mesh/login";
+import { clientIdentity } from "ziran/mesh/client-id";
 import {
   start as startHttp,
   poll as pollHttp,
   cancel as cancelHttp
 } from "ziran/http/text";
 import { now } from "ziran/time/time";
-import { login } from "ziran/mesh-module/http";
-import { sync } from "ziran/mesh-module/sync-http";
+import { login } from "ziran/mesh/http";
+import { sync } from "ziran/mesh/sync-http";
 import {
   generate as generateDevice,
   publicKey as devicePublicKey,

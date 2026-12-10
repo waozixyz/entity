@@ -4,9 +4,9 @@ import type {
   DocumentWrite,
   RemovableDocuments
 } from "ziran/storage/documents";
-import { createKeys, validate } from "ziran/mesh-module/keys";
-import type { AccountKeys, KeyProvider } from "ziran/mesh-module/keys";
-import { readRecovery, writeRecovery } from "ziran/mesh-module/recovery";
+import { createKeys, validate } from "ziran/mesh/keys";
+import type { AccountKeys, KeyProvider } from "ziran/mesh/keys";
+import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import { profileStore } from "../profile/store";
 import type { ProfileStore } from "../profile/store";
 

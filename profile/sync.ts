@@ -2,15 +2,15 @@ import { parseJson, randomId, signal } from "ziran";
 import { decodeHex } from "ziran/bytes/hex";
 import { isObject } from "ziran/json/json";
 import type { DocumentStorage, DocumentWrite } from "ziran/storage/documents";
-import type { AccountKeys, KeyProvider } from "ziran/mesh-module/keys";
-import type { BoundSession, LoginResult } from "ziran/mesh-module/login";
-import type { LoginOptions } from "ziran/mesh-module/login";
-import type { ClientId } from "ziran/mesh-module/client-id";
-import type { RegistrationHint } from "ziran/mesh-module/records";
-import type { SyncOptions, SyncResult } from "ziran/mesh-module/sync";
-import { sessionValid } from "ziran/mesh-module/session";
-import { createDevice, readDeviceSeed } from "ziran/mesh-module/device";
-import type { DeviceIdentity, DeviceProvider } from "ziran/mesh-module/device";
+import type { AccountKeys, KeyProvider } from "ziran/mesh/keys";
+import type { BoundSession, LoginResult } from "ziran/mesh/login";
+import type { LoginOptions } from "ziran/mesh/login";
+import type { ClientId } from "ziran/mesh/client-id";
+import type { RegistrationHint } from "ziran/mesh/records";
+import type { SyncOptions, SyncResult } from "ziran/mesh/sync";
+import { sessionValid } from "ziran/mesh/session";
+import { createDevice, readDeviceSeed } from "ziran/mesh/device";
+import type { DeviceIdentity, DeviceProvider } from "ziran/mesh/device";
 import {
   entityRecordCollection,
   entityRecordEnvelope,
@@ -18,7 +18,7 @@ import {
   entityRecordNonceText,
   openEntityRecord,
   sealEntityRecord
-} from "ziran/mesh-module/entity";
+} from "ziran/mesh/entity";
 import { decodeUtf8, encodeUtf8 } from "ziran/text/utf8";
 import { formatUtc } from "ziran/time/utc";
 import { appearanceId, appearanceSchema } from "../appearance";

@@ -56,7 +56,7 @@ and are not overwritten. The default native document is
 `entity.<public-id>.json` in the same directory. Each store captures its owner
 and rejects mismatched profile documents. This does not migrate an original
 Entity store or provide cross-process compare-and-swap.
-Node-origin validation lives in the `ziran/mesh-module/origin` package entry so
+Node-origin validation lives in the `ziran/mesh/origin` package entry so
 profile editing and account transport use the same origin contract.
 
 `account/store.ts` accepts removable private documents and an explicit key

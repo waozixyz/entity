@@ -15,11 +15,12 @@
   "dependencies": {
     "ziran/argon2id": "latest",
     "ziran/bytes": "latest",
+    "ziran/crypto": "latest",
     "ziran/files": "latest",
     "ziran/http": "latest",
     "ziran/i18n": "latest",
     "ziran/json": "latest",
-    "ziran/mesh-module": "latest",
+    "ziran/mesh": "latest",
     "ziran/mldsa44": "latest",
     "ziran/mui": "latest",
     "ziran/qr": "latest",

@@ -1,5 +1,5 @@
 import { signal } from "ziran";
-import type { AccountKeys } from "ziran/mesh-module/keys";
+import type { AccountKeys } from "ziran/mesh/keys";
 import {
   clearProfile,
   followProfile,

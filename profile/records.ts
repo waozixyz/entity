@@ -1,7 +1,7 @@
 import { parseJson } from "ziran";
 import { objectMembers, memberText } from "ziran/json/members";
 import { byteLength } from "ziran/text/utf8";
-import { nodeOrigin } from "ziran/mesh-module/origin";
+import { nodeOrigin } from "ziran/mesh/origin";
 import { knownLanguage, nodeLimit } from "./model";
 import type { Profile } from "./model";
 import { readAppearance, refreshAppearance, writeAppearance } from "../appearance";

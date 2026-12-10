@@ -1,5 +1,5 @@
 import { viewport } from "ziran";
-import { normalizeTwoFactorCode } from "ziran/mesh-module/auth";
+import { normalizeTwoFactorCode } from "ziran/mesh/auth";
 import { OnlineBackupManagementView } from "./backup-management-view";
 import { remoteBackupConfirm } from "./backup-management";
 import { t } from "../locale";
