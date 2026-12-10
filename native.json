@@ -1,9 +1,4 @@
 {
   "register": "zx_entity_register",
-  "native": {
-    "sources": ["screens/profile.c"]
-  },
-  "android": {
-    "sources": ["screens/profile.c"]
-  }
+  "sources": ["screens/profile.c"]
 }
