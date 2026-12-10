@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "name": "waozi-apps/entity",
+  "name": "waozi/entity",
   "description": "Entity account, profile, and picture contracts for Waozi applications.",
   "entries": {
     "hosted": {
