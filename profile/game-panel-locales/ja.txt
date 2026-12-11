@@ -34,3 +34,23 @@ profile_dew_plan_switch|残りの有料期間は、このプランの料金に�
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|更新
 dew_other_coin_button|他のコインで購入
+referral_title|紹介した友達
+referral_terms|何人でも招待できます。友達の有料購入額の5%をDewで獲得。友達は招待を承諾するとすぐに20 Dewを受け取れます。
+referral_signin|ログインして承諾・招待
+referral_success|承諾しました。特典の20 Dewが付与されました。
+referral_error|処理できませんでした。コードと接続を確認して再試行してください。紹介者は1アカウントにつき1人です。
+referral_copy_code|招待コードをコピー
+referral_share|招待リンクをコピー
+referral_earned|累計獲得額
+referral_adjustments|返金調整 / 相殺待ち
+referral_bound|このアカウントには既に紹介者がいます。
+referral_store|このエディションでは招待を承諾できません。
+referral_code|招待コード
+referral_confirm|このコードの紹介者を永久に確定しますか？公開名またはIDと承諾日が紹介者に表示されます。紹介者は1人のみです。
+referral_accept|紹介者を確定して20 Dewを受け取る
+referral_review|招待を確認
+referral_accepted|承諾した人
+referral_empty|承諾された招待はまだありません。
+referral_next|次のページ
+referral_pending|保留中の招待
+referral_issuer|紹介にはアカウントのノード https://api.waozi.xyz が必要です。プロフィールでノードを変更してください。

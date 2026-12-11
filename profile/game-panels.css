@@ -24,7 +24,8 @@
   padding: 16px;
   overflow-y: auto;
   min-height: 0;
-  flex: 1;
+  flex-grow: 1;
+  flex-shrink: 1;
 }
 .entity-game-card {
   display: flex;

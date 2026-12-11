@@ -9,6 +9,7 @@ import {
 } from "./level-records";
 import { connectLevelPublications } from "./level-publications";
 import { connectGameServices } from "./game-services";
+import { connectReferrals } from "./referrals";
 import { parseJson, randomId, signal } from "ziran";
 import { decodeHex } from "ziran/bytes/hex";
 import { isObject } from "ziran/json/json";
@@ -135,6 +136,7 @@ export function connectProfileSync(value: ProfileSyncDeps) {
   connectLevelPublications(value);
   connectGameProgress(value.storage);
   connectGameServices(value);
+  connectReferrals(value);
   deps = value;
 }
 

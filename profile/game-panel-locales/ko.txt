@@ -34,3 +34,23 @@ profile_dew_plan_switch|남은 유료 기간은 이 요금제 가격에 맞게 �
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|새로 고침
 dew_other_coin_button|다른 코인으로 구매
+referral_title|내 추천
+referral_terms|친구를 무제한으로 초대하세요. 친구의 유료 구매액 중 5%를 Dew로 받습니다. 친구는 수락 즉시 20 Dew를 받습니다.
+referral_signin|수락하거나 초대하려면 로그인
+referral_success|수락 완료: 환영 선물 20 Dew가 지급되었습니다.
+referral_error|요청을 완료하지 못했습니다. 코드와 연결을 확인하고 다시 시도하세요. 계정당 추천인은 한 명뿐입니다.
+referral_copy_code|초대 코드 복사
+referral_share|초대 링크 복사
+referral_earned|총 적립
+referral_adjustments|환불 조정 / 상계 대기
+referral_bound|이 계정에는 이미 추천인이 있습니다.
+referral_store|이 버전에서는 초대를 수락할 수 없습니다.
+referral_code|초대 코드
+referral_confirm|이 코드의 추천인을 영구 확정할까요? 추천인에게 공개 이름 또는 ID와 수락 날짜가 표시됩니다. 추천인은 한 명만 가능합니다.
+referral_accept|추천인 확정 및 20 Dew 받기
+referral_review|초대 검토
+referral_accepted|수락한 사람
+referral_empty|아직 수락된 초대가 없습니다.
+referral_next|다음 페이지
+referral_pending|보류 중인 초대
+referral_issuer|추천에는 계정 노드 https://api.waozi.xyz가 필요합니다. 프로필에서 노드를 변경하세요.

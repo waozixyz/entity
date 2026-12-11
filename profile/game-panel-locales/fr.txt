@@ -34,3 +34,23 @@ profile_dew_plan_switch|Votre temps payé restant est conservé, converti au pri
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Actualiser
 dew_other_coin_button|Acheter avec une autre crypto
+referral_title|Mes parrainages
+referral_terms|Invitez sans limite. Gagnez 5% en Dew sur leurs achats payés. Chaque ami reçoit 20 Dew dès son acceptation.
+referral_signin|Connectez-vous pour accepter ou inviter
+referral_success|Accepté : vos 20 Dew de bienvenue sont crédités.
+referral_error|Échec de la demande. Vérifiez le code et la connexion, puis réessayez. Un seul parrain est autorisé par compte.
+referral_copy_code|Copier le code
+referral_share|Copier le lien
+referral_earned|Total gagné
+referral_adjustments|Remboursements / compensation en attente
+referral_bound|Votre compte a déjà un parrain.
+referral_store|Cette édition ne permet pas d’accepter un parrainage.
+referral_code|Code d’invitation
+referral_confirm|Accepter définitivement le parrain de ce code ? Il verra votre nom public ou identifiant et la date d’acceptation. Un seul parrain est possible.
+referral_accept|Confirmer le parrain et recevoir 20 Dew
+referral_review|Vérifier l’invitation
+referral_accepted|Qui a accepté
+referral_empty|Aucune invitation acceptée pour le moment.
+referral_next|Page suivante
+referral_pending|Invitation en attente
+referral_issuer|Le parrainage nécessite le nœud https://api.waozi.xyz. Changez le nœud du compte dans Profil.

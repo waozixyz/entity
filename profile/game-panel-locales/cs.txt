@@ -34,3 +34,23 @@ profile_dew_plan_switch|Zbývající placený čas se zachová a přepočítá p
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Obnovit
 dew_other_coin_button|Koupit jinou kryptoměnou
+referral_title|Moje doporučení
+referral_terms|Zvěte přátele bez omezení. Získejte 5% v Dew z jejich placených nákupů. Každý přítel dostane ihned po přijetí 20 Dew.
+referral_signin|Přihlaste se pro přijetí nebo pozvání
+referral_success|Přijato: uvítacích 20 Dew bylo připsáno.
+referral_error|Požadavek se nezdařil. Zkontrolujte kód a připojení a zkuste to znovu. Účet může mít jen jednoho doporučitele.
+referral_copy_code|Kopírovat kód
+referral_share|Kopírovat odkaz
+referral_earned|Celkem získáno
+referral_adjustments|Vratky / čekající vyrovnání
+referral_bound|Váš účet už má doporučitele.
+referral_store|V této edici nelze přijímat pozvánky.
+referral_code|Kód pozvánky
+referral_confirm|Trvale přijmout doporučitele tohoto kódu? Uvidí vaše veřejné jméno nebo ID a datum přijetí. Můžete mít jen jednoho.
+referral_accept|Potvrdit doporučitele a získat 20 Dew
+referral_review|Zkontrolovat pozvánku
+referral_accepted|Kdo přijal
+referral_empty|Zatím žádné přijaté pozvánky.
+referral_next|Další stránka
+referral_pending|Čekající pozvánka
+referral_issuer|Doporučení vyžadují uzel účtu https://api.waozi.xyz. Změňte uzel v profilu.

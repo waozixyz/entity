@@ -36,6 +36,7 @@ import {
   playVerified
 } from "./game-panels-model";
 import type { RankRow, DewAccount, Funding, Deposit } from "./game-panels-model";
+import { referralPanel } from "./referral-panel";
 import "./game-panels.css";
 
 const billing = service("play-billing");
@@ -52,12 +53,13 @@ export function GamePanels(props: {
   section: string;
   edition: string;
   app: string;
+  invitation: string;
   language: string;
   locale: () => number;
   profileScreen: (active: () => boolean) => Element;
 }) {
   const section = signal(
-    props.section === "dew" || props.section === "leaderboard"
+    props.section === "dew" || props.section === "leaderboard" || props.section === "referrals"
       ? props.section
       : "profile"
   );
@@ -221,7 +223,13 @@ export function GamePanels(props: {
       return;
     }
   };
+  const referrals = referralPanel({
+    language: props.language, locale: props.locale, app: props.app,
+    platform: props.edition === "gplay" ? "play" : props.edition, invitation: props.invitation,
+    active: () => section.value === "referrals", profile: () => choose("profile"), resume: () => choose("referrals"),
+  });
   const frame = () => {
+    const referralChanged = referrals.frame();
     const now = Date.now();
     if (owner !== accountOwner.value || origin !== currentOrigin()) {
       reset();
@@ -240,7 +248,7 @@ export function GamePanels(props: {
       copied = reply.state === "done";
     }
     if (
-      section.value !== "profile" &&
+      (section.value === "dew" || section.value === "leaderboard") &&
       current() &&
       (!refreshed || now - lastPoll >= 250)
     ) {
@@ -329,7 +337,7 @@ export function GamePanels(props: {
       purchase: purchase === undefined ? "" : purchase.state()
     });
     if (next === snapshot) {
-      return false;
+      return referralChanged;
     }
     snapshot = next;
     revision.value++;
@@ -643,6 +651,8 @@ export function GamePanels(props: {
       </section>
     );
   };
+  const profileContent = props.profileScreen(() => section.value === "profile");
+  const referralsContent = <div className="entity-game-content">{referrals.view}</div>;
   return (
     <div className="entity-game-panels" onFrame={frame}>
       <nav className="entity-game-tabs">
@@ -661,10 +671,11 @@ export function GamePanels(props: {
         >
           {word("profile_leaderboard_title")}
         </button>
+        <button id="entity-referrals-tab" aria-pressed={section.value === "referrals"} onClick={() => choose("referrals")}>
+          {word("referral_title")}
+        </button>
       </nav>
-      {section.value === "profile" ? (
-        props.profileScreen(() => section.value === "profile")
-      ) : (
+      {section.value === "profile" ? profileContent : section.value === "referrals" ? referralsContent : (
         <div className="entity-game-content">
           <button onClick={refresh} disabled={!connected()}>
             {word("elist_refresh")}

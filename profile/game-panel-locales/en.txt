@@ -34,3 +34,23 @@ profile_dew_plan_switch|Your remaining paid time carries over, converted to this
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Refresh
 dew_other_coin_button|Buy with another coin
+referral_title|My referrals
+referral_terms|Invite unlimited friends. Earn 5% in Dew on their paid purchases. Each friend gets 20 Dew immediately when they accept.
+referral_signin|Sign in to accept or invite
+referral_success|Accepted — your 20 Dew welcome gift is credited.
+referral_error|Could not complete this request. Check the code and connection, then retry. Your account can have only one referrer.
+referral_copy_code|Copy invite code
+referral_share|Copy invite link
+referral_earned|Total earned
+referral_adjustments|Refund adjustments / pending offset
+referral_bound|Your account already has a referrer.
+referral_store|Referral acceptance is unavailable in this edition.
+referral_code|Invite code
+referral_confirm|Accept this code’s referrer permanently? They will see your public name or ID and acceptance date. You can have only one referrer.
+referral_accept|Confirm referrer and receive 20 Dew
+referral_review|Review invitation
+referral_accepted|Who accepted
+referral_empty|No accepted invitations yet.
+referral_next|Next page
+referral_pending|Pending invitation
+referral_issuer|Referrals require the account’s node to be https://api.waozi.xyz. Change the node in Profile to continue.

@@ -34,3 +34,23 @@ profile_dew_plan_switch|剩余的付费时间会按此方案的价格折算后�
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|刷新
 dew_other_coin_button|用其他币购买
+referral_title|我的推荐
+referral_terms|邀请人数不限。好友付费购买时，您可获得5%的Dew奖励。好友接受邀请后立即获得20 Dew。
+referral_signin|登录以接受或邀请
+referral_success|已接受，20 Dew欢迎礼已到账。
+referral_error|请求未完成。请检查邀请码和网络后重试。每个账户只能有一位推荐人。
+referral_copy_code|复制邀请码
+referral_share|复制邀请链接
+referral_earned|累计获得
+referral_adjustments|退款调整 / 待抵扣
+referral_bound|您的账户已有推荐人。
+referral_store|此版本无法接受邀请。
+referral_code|邀请码
+referral_confirm|永久确认此邀请码的推荐人？对方将看到您的公开名称或ID及接受日期。每个账户只能有一位推荐人。
+referral_accept|确认推荐人并领取20 Dew
+referral_review|查看邀请
+referral_accepted|已接受的好友
+referral_empty|暂无已接受的邀请。
+referral_next|下一页
+referral_pending|待接受的邀请
+referral_issuer|推荐功能要求账户使用 https://api.waozi.xyz 节点。请在个人资料中更改节点。
