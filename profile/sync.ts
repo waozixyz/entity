@@ -1,3 +1,13 @@
+import {
+  connectLevelRecords,
+  levelRecordEntries,
+  readLevelRecord,
+  mergeLevelRecord,
+  levelRecordId,
+  levelRecordKind,
+  levelRecordSchema
+} from "./level-records";
+import { connectLevelPublications } from "./level-publications";
 import { connectGameServices } from "./game-services";
 import { parseJson, randomId, signal } from "ziran";
 import { decodeHex } from "ziran/bytes/hex";
@@ -21,7 +31,7 @@ import {
   sealEntityRecord
 } from "ziran/mesh/entity";
 import { decodeUtf8, encodeUtf8 } from "ziran/text/utf8";
-import { formatUtc } from "ziran/time/utc";
+import { formatUtc, parseUtc } from "ziran/time/utc";
 import { appearanceId, appearanceSchema } from "../appearance";
 import type { Profile } from "./model";
 import type { ProfileStore, ProfileWrite } from "./store";
@@ -90,6 +100,7 @@ interface SyncState {
   profile: number;
   unlocks: number;
   games: { [id: string]: string };
+  levels: { [id: string]: number };
   previouslyPulled?: true;
   registered?: RegistrationHint;
 }
@@ -108,6 +119,8 @@ let request: { poll: () => SyncResult; cancel: () => SyncResult } | undefined;
 let uploads = { appearance: -1, profile: -1, unlocks: 0 };
 let received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
 let merging: { write: DocumentWrite; response: Record<string, unknown> } | undefined;
+let uploadedLevels: { [id: string]: number } = {};
+let receivedLevels: { [id: string]: number } = {};
 let uploadedGames: { [id: string]: string } = {};
 let receivedGames: { [game: string]: string } = {};
 let gameMerges: DocumentWrite[] = [];
@@ -118,6 +131,8 @@ export const profileSynced = signal(""),
   profileSyncStatus = signal("idle");
 
 export function connectProfileSync(value: ProfileSyncDeps) {
+  connectLevelRecords(value.storage);
+  connectLevelPublications(value);
   connectGameProgress(value.storage);
   connectGameServices(value);
   deps = value;
@@ -136,7 +151,8 @@ function freshState(origin: string): SyncState {
     appearance: 0,
     profile: 0,
     unlocks: 0,
-    games: {}
+    games: {},
+    levels: {}
   };
 }
 
@@ -184,7 +200,8 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
     appearance,
     profile,
     unlocks,
-    games: {}
+    games: {},
+    levels: {}
   };
   if (isObject(v.games)) {
     const ids = Object.keys(v.games);
@@ -201,6 +218,19 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
   } else {
     // Older profile-only cursors skipped game-progress records. Pull them
     // before acknowledging local earned progress on the shared account.
+    result.since = 0;
+    result.cursor = "";
+    result.previouslyPulled = result.pulled ? true : undefined;
+    result.pulled = false;
+  }
+  if (isObject(v.levels)) {
+    const ids = Object.keys(v.levels);
+    for (let i = 0; i < ids.length; i++) {
+      const id = ids[i],
+        clock = number(v.levels[id]);
+      if (levelRecordId(id) && clock > 0) result.levels[id] = clock;
+    }
+  } else {
     result.since = 0;
     result.cursor = "";
     result.previouslyPulled = result.pulled ? true : undefined;
@@ -320,6 +350,7 @@ function body(
   }
   uploads = { appearance: -1, profile: -1, unlocks: 0 };
   uploadedGames = {};
+  uploadedLevels = {};
   let records = "";
   let recordCount = 0;
   if (current.pulled) {
@@ -413,6 +444,37 @@ function body(
       }
     }
   }
+  if (current.pulled) {
+    const entries = levelRecordEntries(scope.owner);
+    for (let i = 0; i < entries.length && recordCount < 16; i++) {
+      const entry = entries[i];
+      if (current.levels[entry.id] === entry.changed) continue;
+      const value = readLevelRecord(scope.owner, entry.id);
+      if (value === undefined) continue;
+      const record = entry.deleted
+        ? JSON.stringify({
+            collection: entityRecordCollection(levelRecordKind),
+            id: entry.id,
+            key_id: "entity-v1",
+            updated_at: formatUtc(entry.changed),
+            deleted_at: entry.changed
+          })
+        : sealed(
+            privateKey,
+            scope.owner,
+            entry.id,
+            levelRecordSchema,
+            value.document,
+            entry.changed,
+            levelRecordKind
+          );
+      if (record !== undefined) {
+        records += (records === "" ? "" : ",") + record;
+        recordCount++;
+        uploadedLevels[entry.id] = entry.changed;
+      }
+    }
+  }
   for (let i = 0; i < privateKey.length; i++) {
     privateKey[i] = 0;
   }
@@ -448,7 +510,8 @@ function openRecord(
   if (
     typeof collection !== "string" ||
     (entityRecordKind(collection) !== profileKind &&
-      entityRecordKind(collection) !== gameProgressKind) ||
+      entityRecordKind(collection) !== gameProgressKind &&
+      entityRecordKind(collection) !== levelRecordKind) ||
     typeof id !== "string" ||
     (entityRecordKind(collection) === profileKind &&
       id !== appearanceId &&
@@ -481,6 +544,9 @@ function openRecord(
   }
   const schema = opened.schema;
   const matches =
+    (entityRecordKind(collection) === levelRecordKind &&
+      levelRecordId(id) &&
+      schema === levelRecordSchema) ||
     (entityRecordKind(collection) === gameProgressKind &&
       schema === gameProgressSchema) ||
     (entityRecordKind(collection) === profileKind &&
@@ -503,6 +569,7 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
   const found: ProfileRecord[] = [];
   received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
   receivedGames = {};
+  receivedLevels = {};
   gameMerges = [];
   const changes = response.changes;
   const list = isObject(changes) ? changes.encrypted_records : undefined;
@@ -516,6 +583,39 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
   for (let i = 0; i < list.length; i++) {
     const item = list[i];
     if (isObject(item)) {
+      if (
+        typeof item.collection === "string" &&
+        entityRecordKind(item.collection) === levelRecordKind &&
+        levelRecordId(item.id) &&
+        item.key_id === "entity-v1"
+      ) {
+        const changed =
+          typeof item.updated_at === "string" ? parseUtc(item.updated_at) : 0;
+        if (!(
+          changed > 0 &&
+          changed <= 9007199254740991 &&
+          Math.floor(changed) === changed
+        ))
+          continue;
+        const deleted = typeof item.deleted_at === "number" && item.deleted_at > 0;
+        const opened = deleted
+          ? undefined
+          : openRecord(scope, privateKey, item as Record<string, unknown>);
+        if (!deleted && (opened === undefined || opened.schema !== levelRecordSchema))
+          continue;
+        const change = mergeLevelRecord(scope.owner, {
+          id: item.id,
+          schema: levelRecordSchema,
+          changed,
+          deleted,
+          document: deleted ? "{}" : (opened as ProfileRecord).document
+        });
+        if (change !== undefined) {
+          gameMerges.push(change);
+          receivedLevels[item.id] = changed;
+        }
+        continue;
+      }
       const opened = openRecord(scope, privateKey, item as Record<string, unknown>);
       if (opened === undefined) {
         continue;
@@ -659,6 +759,18 @@ function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boo
       current.games[gameProgressId(name)] = receivedGames[name];
     }
   }
+  const levelIds = Object.keys(uploadedLevels);
+  for (let i = 0; i < levelIds.length; i++)
+    current.levels[levelIds[i]] = uploadedLevels[levelIds[i]];
+  const pulledLevels = Object.keys(receivedLevels);
+  for (let i = 0; i < pulledLevels.length; i++) {
+    const id = pulledLevels[i],
+      value = readLevelRecord(scope.owner, id);
+    if (value !== undefined && value.changed === receivedLevels[id])
+      current.levels[id] = receivedLevels[id];
+  }
+  uploadedLevels = {};
+  receivedLevels = {};
   uploadedGames = {};
   receivedGames = {};
   current.unlocks |= uploads.unlocks | received.unlocks;
@@ -682,6 +794,9 @@ function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boo
 
 function dirty(value: Profile): boolean {
   const current = state as SyncState;
+  const entries = levelRecordEntries(value.owner_id);
+  for (let i = 0; i < entries.length; i++)
+    if (current.levels[entries[i].id] !== entries[i].changed) return true;
   const names = gameProgressNames();
   for (let index = 0; index < names.length; index++) {
     const game = readGameProgress(value.owner_id, names[index]);
