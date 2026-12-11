@@ -1,10 +1,12 @@
+import { levelRecordsService, pumpLevelRecords, pumpLevelAdoption } from "./profile/level-records";
+import { levelPublications, pumpLevelPublications } from "./profile/level-publications";
 import { pumpGameServices } from "./profile/game-services";
 import { leaderboard as leaderboardService, completions as completionService, gameShop as shopService, dew as dewService, publications as publicationService } from "./profile/game-services";
 export function leaderboard(request: string): string { return leaderboardService(request); }
 export function completions(request: string): string { return completionService(request); }
 export function gameShop(request: string): string { return shopService(request); }
 export function dew(request: string): string { return dewService(request); }
-export function publications(request: string): string { return publicationService(request); }
+export function publications(request: string): string { return request.startsWith("{") ? levelPublications(request) : publicationService(request); }
 import { accountSession, syncScope } from "./account/state";
 import { profile } from "./profile/state";
 import { profileSyncReady, profileSyncStatus } from "./profile/sync";
@@ -17,6 +19,7 @@ import { NativeProfileScreen } from "./screens/native-profile";
 import { profileLanguage, recordPictureAppUse } from "./profile/state";
 import { GamePanels } from "./profile/game-panels";
 import { panelLanguage } from "./profile/game-panels-copy";
+import { pumpReferrals } from "./profile/referrals";
 
 // Entity's profile inside another app's window, for hosts in any frontend:
 // a TSX app places the element, a love game shows it with love.ui. The
@@ -24,6 +27,7 @@ import { panelLanguage } from "./profile/game-panels-copy";
 
 export interface HostedProfile {
   section?: string;
+  invitation?: string;
   edition?: string;
   // The host app's id: its picture choice and its unlocked picture set.
   app: string;
@@ -41,10 +45,19 @@ export interface HostedProfile {
 }
 
 const frameAccounts = startStandaloneAccounts();
+let hostedRevision = 0;
 
 export function pumpAccounts(): boolean {
   const changed = frameAccounts();
-  return pumpGameServices(syncScope(), profileSyncStatus.value === "failed") || changed;
+  const session = accountSession();
+  const levelsChanged = pumpLevelRecords(session === undefined ? "" : session.owner);
+  const adoptionChanged = session !== undefined && pumpLevelAdoption(session.owner);
+  const publicationsChanged = pumpLevelPublications(syncScope());
+  const referralsChanged = pumpReferrals(syncScope());
+  const servicesChanged = pumpGameServices(syncScope(), profileSyncStatus.value === "failed");
+  const updated = servicesChanged || levelsChanged || adoptionChanged || publicationsChanged || referralsChanged || changed;
+  if (updated) hostedRevision++;
+  return updated;
 }
 
 export function records(request: string): string {
@@ -53,6 +66,12 @@ export function records(request: string): string {
   const value = profile.value;
   const origin = value.nodes[value.preferred];
   return gameProgressService(owner, owner !== undefined && profileSyncReady(owner, origin), request);
+}
+
+export function levelRecords(request: string): string {
+  const session = accountSession(), owner = session === undefined ? undefined : session.owner;
+  const value = profile.value, origin = value.nodes[value.preferred];
+  return levelRecordsService(owner, owner !== undefined && profileSyncReady(owner, origin), request);
 }
 
 
@@ -111,31 +130,37 @@ export function profileView(options: HostedProfile): Element | undefined {
     return undefined;
   }
   const app = options.app;
-  const style = theme.style + hostStyle(options);
+  const style = theme.style + hostStyle(options) + (gamePanels ? "height:100%;width:100%;" : "");
+  const content = gamePanels ? <GamePanels
+    section={options.section ?? "profile"}
+    edition={options.edition ?? ""}
+    app={app}
+    invitation={options.invitation ?? ""}
+    language={options.language}
+    locale={locale}
+    profileScreen={(active) => <NativeProfileScreen active={active} fill={true} locale={locale} pictureApp={() => app} requireAccountForName={true} />}
+  /> : <NativeProfileScreen
+    active={() => true}
+    fill={true}
+    locale={locale}
+    pictureApp={() => app}
+  />;
+  let shownRevision = hostedRevision;
   return (
     <main
       className={theme.className}
       style={style}
       onFrame={() => {
-        const changed = pumpAccounts();
+        pumpAccounts();
+        // The host can process the same services before presenting this view.
+        const changed = shownRevision !== hostedRevision;
+        shownRevision = hostedRevision;
         return recordPictureAppUse(app) || changed;
       }}
       lang={languageCodes[locale()]}
       dir={languageDirections[locale()]}
     >
-      {gamePanels ? <GamePanels
-        section={options.section ?? "profile"}
-        edition={options.edition ?? ""}
-        app={app}
-        language={options.language}
-        locale={locale}
-        profileScreen={(active) => <NativeProfileScreen active={active} fill={true} locale={locale} pictureApp={() => app} />}
-      /> : <NativeProfileScreen
-        active={() => true}
-        fill={true}
-        locale={locale}
-        pictureApp={() => app}
-      />}
+      {content}
     </main>
   );
 }
