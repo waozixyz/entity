@@ -1,15 +1,30 @@
+import { pumpGameServices } from "./profile/game-services";
+import { leaderboard as leaderboardService, completions as completionService, gameShop as shopService, dew as dewService, publications as publicationService } from "./profile/game-services";
+export function leaderboard(request: string): string { return leaderboardService(request); }
+export function completions(request: string): string { return completionService(request); }
+export function gameShop(request: string): string { return shopService(request); }
+export function dew(request: string): string { return dewService(request); }
+export function publications(request: string): string { return publicationService(request); }
+import { accountSession, syncScope } from "./account/state";
+import { profile } from "./profile/state";
+import { profileSyncReady } from "./profile/sync";
+import { gameProgressService } from "./profile/game-progress";
 import type { Element } from "ziran";
 import { createTheme } from "ziran/mui/theme";
 import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
 import { NativeProfileScreen } from "./screens/native-profile";
 import { profileLanguage, recordPictureAppUse } from "./profile/state";
+import { GamePanels } from "./profile/game-panels";
+import { panelLanguage } from "./profile/game-panels-copy";
 
 // Entity's profile inside another app's window, for hosts in any frontend:
 // a TSX app places the element, a love game shows it with love.ui. The
 // profile, account and pictures are the same documents the Entity app uses.
 
 export interface HostedProfile {
+  section?: string;
+  edition?: string;
   // The host app's id: its picture choice and its unlocked picture set.
   app: string;
   // The host's language as a code from the shared language registry.
@@ -26,6 +41,20 @@ export interface HostedProfile {
 }
 
 const frameAccounts = startStandaloneAccounts();
+
+export function pumpAccounts(): boolean {
+  const changed = frameAccounts();
+  return pumpGameServices(syncScope()) || changed;
+}
+
+export function records(request: string): string {
+  const session = accountSession();
+  const owner = session === undefined ? undefined : session.owner;
+  const value = profile.value;
+  const origin = value.nodes[value.preferred];
+  return gameProgressService(owner, owner !== undefined && profileSyncReady(owner, origin), request);
+}
+
 
 function token(name: string, value: string): string {
   return "--mui-" + name + ":" + value + ";";
@@ -64,6 +93,8 @@ function languageIndex(code: string): number {
 }
 
 export function profileView(options: HostedProfile): Element | undefined {
+  const gamePanels = options.app === "shovey" || options.section === "dew" || options.section === "leaderboard";
+  if (gamePanels && (!panelLanguage(options.language) || (options.edition !== "direct" && options.edition !== "fdroid" && options.edition !== "gplay"))) return undefined;
   const host = languageIndex(options.language);
   const locale = (): number => {
     const chosen = languageIndex(profileLanguage());
@@ -86,18 +117,25 @@ export function profileView(options: HostedProfile): Element | undefined {
       className={theme.className}
       style={style}
       onFrame={() => {
-        const changed = frameAccounts();
+        const changed = pumpAccounts();
         return recordPictureAppUse(app) || changed;
       }}
       lang={languageCodes[locale()]}
       dir={languageDirections[locale()]}
     >
-      <NativeProfileScreen
+      {gamePanels ? <GamePanels
+        section={options.section ?? "profile"}
+        edition={options.edition ?? ""}
+        app={app}
+        language={options.language}
+        locale={locale}
+        profileScreen={(active) => <NativeProfileScreen active={active} fill={true} locale={locale} pictureApp={() => app} />}
+      /> : <NativeProfileScreen
         active={() => true}
         fill={true}
         locale={locale}
         pictureApp={() => app}
-      />
+      />}
     </main>
   );
 }

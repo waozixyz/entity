@@ -18,6 +18,7 @@
     "ziran/clipboard": "latest",
     "ziran/crypto": "latest",
     "ziran/files": "latest",
+    "ziran/host": "latest",
     "ziran/http": "latest",
     "ziran/i18n": "latest",
     "ziran/json": "latest",
