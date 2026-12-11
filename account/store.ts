@@ -92,7 +92,10 @@ function persisted(
   if (write.conflict()) {
     return { ok: false, error: "changed" };
   }
-  return write.failed() ? { ok: false, error: "write" } : undefined;
+  if (write.failed()) {
+    return { ok: false, error: "write" };
+  }
+  return undefined;
 }
 
 // Entity owns the selection. Hosts supply private documents and key operations;

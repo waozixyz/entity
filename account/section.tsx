@@ -52,7 +52,7 @@ export function AccountSection(props: {
       <p when={props.heading !== false && ready() && accountOwner.value !== ""}>
         {t(props.locale(), "account_local")}
       </p>
-      <p role="alert" when={error() !== "ok" && error() !== "pending"}>
+      <p id="entity-account-error" role="alert" when={error() !== "ok" && error() !== "pending"}>
         {t(
           props.locale(),
           error() === "changed"

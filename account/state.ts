@@ -176,7 +176,7 @@ function pollAccountChange(): boolean {
   } else {
     profileEditable.value = accountStatus.value === "ok";
   }
-  if (result.ok) {
+  if (result.ok || accountAction.value === "create") {
     cancelAccount();
   }
   if (active.finish !== undefined) {
