@@ -7,7 +7,7 @@ export function dew(request: string): string { return dewService(request); }
 export function publications(request: string): string { return publicationService(request); }
 import { accountSession, syncScope } from "./account/state";
 import { profile } from "./profile/state";
-import { profileSyncReady } from "./profile/sync";
+import { profileSyncReady, profileSyncStatus } from "./profile/sync";
 import { gameProgressService } from "./profile/game-progress";
 import type { Element } from "ziran";
 import { createTheme } from "ziran/mui/theme";
@@ -44,7 +44,7 @@ const frameAccounts = startStandaloneAccounts();
 
 export function pumpAccounts(): boolean {
   const changed = frameAccounts();
-  return pumpGameServices(syncScope()) || changed;
+  return pumpGameServices(syncScope(), profileSyncStatus.value === "failed") || changed;
 }
 
 export function records(request: string): string {

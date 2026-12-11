@@ -447,7 +447,7 @@ function pumpShop() {
   }
 }
 
-export function pumpGameServices(selected: ProfileSyncScope | undefined): boolean {
+export function pumpGameServices(selected: ProfileSyncScope | undefined, syncFailed: boolean): boolean {
   const key = selected === undefined ? "" : selected.owner + "\n" + selected.origin;
   if (key !== scopeKey) {
     reset();
@@ -511,6 +511,10 @@ export function pumpGameServices(selected: ProfileSyncScope | undefined): boolea
             maxBytes: 1048544
           })
         );
+      } else if (value === shopJob && (syncFailed || client.state === "error")) {
+        // A failed login leaves no session for this request. Use the normal
+        // shop failure result so the player can retry after reconnecting.
+        value.state = "failed";
       }
     }
     if (reward !== undefined) {
