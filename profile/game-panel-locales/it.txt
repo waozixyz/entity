@@ -1,0 +1,36 @@
+profile_leaderboard_title|Classifica
+profile_friends_title|Amici
+leaderboard_levels|Livelli completati
+leaderboard_refresh_failed|Impossibile aggiornare la classifica.
+profile_dew_title|Saldo Dew
+profile_dew_connect|Collega il tuo account al nodo Waozi per vedere i Dew e aumentare lo spazio.
+profile_dew_loading|Verifica dei Dew…
+profile_dew_error|Impossibile aggiornare i Dew. Il saldo mostrato è l’ultimo confermato.
+profile_dew_plans|Piani di archiviazione
+profile_dew_rates|Pagati in anticipo con Dew. I piani non si rinnovano automaticamente.
+profile_dew_plan_free|Gratuito
+profile_dew_month|1 mese · %s Dew
+profile_dew_year|1 anno · %s Dew
+profile_dew_funds|Dew insufficienti. Ricarica prima il saldo.
+profile_dew_disabled|Gli aumenti di spazio non sono disponibili su questo nodo.
+profile_dew_buy|Acquista Dew
+profile_dew_minimum|Minimo
+profile_dew_confirmations|Conferme
+profile_dew_topup_loading|Recupero del tuo indirizzo Monero…
+profile_dew_topup_error|Impossibile ottenere il tuo indirizzo Monero. Riprova.
+profile_dew_topup_send|Invia Monero a questo indirizzo. I Dew appariranno dopo %d conferme.
+profile_dew_play_comparison|Risparmio per Dew rispetto al pacchetto da 10 Dew.
+profile_dew_play_loading|Caricamento dei prezzi Google Play…
+profile_dew_play_unavailable|Gli acquisti Google Play non sono disponibili al momento.
+profile_dew_play_verifying|Aggiunta dei Dew acquistati su Google Play…
+profile_dew_play_credited|I tuoi Dew sono stati aggiunti.
+profile_dew_play_failed|Google Play ha ricevuto il pagamento, ma i Dew non sono ancora stati aggiunti. Il tentativo verrà ripetuto automaticamente.
+profile_copy_address|Copia indirizzo
+profile_dew_confirm_purchase|Conferma acquisto
+profile_dew_purchase_pending|Un acquisto è in attesa di conferma. Riprova per verificare lo stesso acquisto.
+profile_dew_node_error|Impossibile confermare la risposta del nodo. Aggiorna o riprova.
+profile_dew_full|Lo spazio è esaurito. I dati restano accessibili; i nuovi caricamenti attendono un piano superiore o spazio libero.
+profile_dew_plan_switch|Il tempo pagato rimanente viene convertito al prezzo di questo piano.
+profile_dew_exchange_xmr|%s XMR = %s Dew
+elist_refresh|Aggiorna
+dew_other_coin_button|Acquista con un’altra moneta

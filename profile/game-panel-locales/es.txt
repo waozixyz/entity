@@ -1,0 +1,36 @@
+profile_leaderboard_title|Clasificacion
+profile_friends_title|Amigos
+leaderboard_levels|Niveles
+leaderboard_refresh_failed|No se pudo actualizar la clasificación.
+profile_dew_title|Saldo de Dew
+profile_dew_connect|Conecta tu cuenta al nodo Waozi para ver Dew y ampliar el almacenamiento.
+profile_dew_loading|Consultando Dew…
+profile_dew_error|No se pudo actualizar Dew. El saldo mostrado es el último confirmado.
+profile_dew_plans|Planes de almacenamiento
+profile_dew_rates|Se paga por adelantado con Dew. Los planes nunca se renuevan solos.
+profile_dew_plan_free|Gratis
+profile_dew_month|1 mes · %s Dew
+profile_dew_year|1 año · %s Dew
+profile_dew_funds|No tienes suficiente Dew. Recarga primero.
+profile_dew_disabled|Este nodo no ofrece ampliaciones de almacenamiento.
+profile_dew_buy|Comprar Dew
+profile_dew_minimum|Mínimo
+profile_dew_confirmations|Confirmaciones
+profile_dew_topup_loading|Obteniendo tu dirección de Monero…
+profile_dew_topup_error|No se pudo obtener tu dirección de Monero. Inténtalo de nuevo.
+profile_dew_topup_send|Envía Monero a esta dirección. Dew aparece tras %d confirmaciones.
+profile_dew_play_comparison|Ahorro por Dew respecto al paquete de 10 Dew.
+profile_dew_play_loading|Cargando precios de Google Play…
+profile_dew_play_unavailable|Las compras de Google Play no están disponibles en este momento.
+profile_dew_play_verifying|Añadiendo el Dew de tu compra en Google Play…
+profile_dew_play_credited|Tu Dew se ha añadido.
+profile_dew_play_failed|Google Play recibió el pago, pero el Dew aún no se pudo añadir. Se volverá a intentar automáticamente.
+profile_copy_address|Copiar dirección
+profile_dew_confirm_purchase|Confirmar compra
+profile_dew_purchase_pending|Una compra espera confirmación. Reintentar comprueba la misma compra.
+profile_dew_node_error|No se pudo confirmar la respuesta del nodo. Actualiza o vuelve a intentarlo.
+profile_dew_full|El almacenamiento está lleno. Tus datos siguen accesibles; las nuevas subidas esperan hasta que amplíes el plan o liberes espacio.
+profile_dew_plan_switch|Tu tiempo pagado restante se conserva, convertido al precio de este plan.
+profile_dew_exchange_xmr|%s XMR = %s Dew
+elist_refresh|Actualizar
+dew_other_coin_button|Comprar con otra moneda

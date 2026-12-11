@@ -1,0 +1,36 @@
+profile_leaderboard_title|Bestenliste
+profile_friends_title|Freunde
+leaderboard_levels|Level
+leaderboard_refresh_failed|Die Rangliste konnte nicht aktualisiert werden.
+profile_dew_title|Dew-Guthaben
+profile_dew_connect|Verbinde dein Konto mit dem Waozi-Knoten, um Dew anzusehen und deinen Speicher zu erweitern.
+profile_dew_loading|Dew wird geprüft…
+profile_dew_error|Dew konnte nicht aktualisiert werden. Angezeigt wird das zuletzt bestätigte Guthaben.
+profile_dew_plans|Speichertarife
+profile_dew_rates|Im Voraus mit Dew bezahlt. Tarife verlängern sich nie von selbst.
+profile_dew_plan_free|Kostenlos
+profile_dew_month|1 Monat · %s Dew
+profile_dew_year|1 Jahr · %s Dew
+profile_dew_funds|Nicht genug Dew. Lade zuerst auf.
+profile_dew_disabled|Dieser Knoten bietet keine Speichererweiterungen an.
+profile_dew_buy|Dew kaufen
+profile_dew_minimum|Mindestbetrag
+profile_dew_confirmations|Bestätigungen
+profile_dew_topup_loading|Deine Monero-Adresse wird abgerufen…
+profile_dew_topup_error|Die Monero-Adresse konnte nicht abgerufen werden. Versuche es erneut.
+profile_dew_topup_send|Sende Monero an diese Adresse. Dew erscheint nach %d Bestätigungen.
+profile_dew_play_comparison|Ersparnis pro Dew gegenüber dem Paket mit 10 Dew.
+profile_dew_play_loading|Google-Play-Preise werden geladen…
+profile_dew_play_unavailable|Käufe über Google Play sind gerade nicht verfügbar.
+profile_dew_play_verifying|Das Dew aus deinem Google-Play-Kauf wird gutgeschrieben…
+profile_dew_play_credited|Dein Dew wurde gutgeschrieben.
+profile_dew_play_failed|Google Play hat die Zahlung erhalten, aber das Dew konnte noch nicht gutgeschrieben werden. Es wird automatisch erneut versucht.
+profile_copy_address|Adresse kopieren
+profile_dew_confirm_purchase|Kauf bestätigen
+profile_dew_purchase_pending|Ein Kauf wartet auf Bestätigung. Ein erneuter Versuch prüft denselben Kauf.
+profile_dew_node_error|Die Antwort des Knotens konnte nicht bestätigt werden. Aktualisiere oder versuche es erneut.
+profile_dew_full|Dein Speicher ist voll. Vorhandene Daten bleiben zugänglich; neue Uploads warten, bis du erweiterst oder Speicher freigibst.
+profile_dew_plan_switch|Deine verbleibende bezahlte Zeit wird übernommen und auf den Preis dieses Tarifs umgerechnet.
+profile_dew_exchange_xmr|%s XMR = %s Dew
+elist_refresh|Aktualisieren
+dew_other_coin_button|Mit anderem Coin kaufen

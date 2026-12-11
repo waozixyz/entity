@@ -1,0 +1,36 @@
+profile_leaderboard_title|순위표
+profile_friends_title|친구
+leaderboard_levels|레벨
+leaderboard_refresh_failed|순위표를 새로 고칠 수 없습니다.
+profile_dew_title|Dew 잔액
+profile_dew_connect|계정을 Waozi 노드에 연결하면 Dew 잔액을 확인하고 저장 공간을 늘릴 수 있어요.
+profile_dew_loading|Dew 확인 중…
+profile_dew_error|Dew를 갱신하지 못했어요. 표시된 잔액은 마지막으로 확인된 잔액이에요.
+profile_dew_plans|저장 공간 요금제
+profile_dew_rates|Dew로 미리 결제합니다. 요금제는 자동으로 갱신되지 않습니다.
+profile_dew_plan_free|무료
+profile_dew_month|한 달 · %s Dew
+profile_dew_year|일 년 · %s Dew
+profile_dew_funds|Dew가 부족해요. 먼저 충전하세요.
+profile_dew_disabled|이 노드에서는 저장 공간을 확장할 수 없어요.
+profile_dew_buy|Dew 구매
+profile_dew_minimum|최소 금액
+profile_dew_confirmations|확인 횟수
+profile_dew_topup_loading|Monero 주소를 가져오는 중…
+profile_dew_topup_error|Monero 주소를 가져오지 못했습니다. 다시 시도하세요.
+profile_dew_topup_send|이 주소로 Monero를 보내세요. %d번 확인 후 Dew가 표시됩니다.
+profile_dew_play_comparison|10 Dew 팩과 비교한 Dew당 할인율입니다.
+profile_dew_play_loading|Google Play 가격을 불러오는 중…
+profile_dew_play_unavailable|지금은 Google Play 구매를 사용할 수 없어요.
+profile_dew_play_verifying|Google Play 구매로 받은 Dew를 추가하는 중…
+profile_dew_play_credited|Dew가 추가되었어요.
+profile_dew_play_failed|Google Play에서 결제가 완료되었지만 아직 Dew를 추가하지 못했어요. 자동으로 다시 시도해요.
+profile_copy_address|주소 복사
+profile_dew_confirm_purchase|구매 확인
+profile_dew_purchase_pending|구매 확인을 기다리는 중입니다. 다시 시도하면 같은 구매를 확인합니다.
+profile_dew_node_error|노드의 응답을 확인할 수 없습니다. 새로 고치거나 다시 시도하세요.
+profile_dew_full|저장 공간이 가득 찼어요. 기존 데이터는 계속 이용할 수 있어요. 공간을 늘리거나 비울 때까지 새 업로드는 대기해요.
+profile_dew_plan_switch|남은 유료 기간은 이 요금제 가격에 맞게 환산되어 이어집니다.
+profile_dew_exchange_xmr|%s XMR = %s Dew
+elist_refresh|새로 고침
+dew_other_coin_button|다른 코인으로 구매

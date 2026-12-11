@@ -1,0 +1,36 @@
+profile_leaderboard_title|Zebricek
+profile_friends_title|Pratele
+leaderboard_levels|Úrovně
+leaderboard_refresh_failed|Žebříček se nepodařilo aktualizovat.
+profile_dew_title|Zůstatek Dew
+profile_dew_connect|Připoj účet k uzlu Waozi a zobraz Dew nebo rozšiř úložiště.
+profile_dew_loading|Ověřuji Dew…
+profile_dew_error|Dew se nepodařilo aktualizovat. Zobrazený zůstatek je poslední potvrzený.
+profile_dew_plans|Tarify úložiště
+profile_dew_rates|Platí se předem v Dew. Tarify se samy nikdy neobnovují.
+profile_dew_plan_free|Zdarma
+profile_dew_month|1 měsíc · %s Dew
+profile_dew_year|1 rok · %s Dew
+profile_dew_funds|Nedostatek Dew. Nejprve si dobij.
+profile_dew_disabled|Tento uzel nenabízí rozšíření úložiště.
+profile_dew_buy|Koupit Dew
+profile_dew_minimum|Minimální částka
+profile_dew_confirmations|Potvrzení
+profile_dew_topup_loading|Získávám tvou adresu Monero…
+profile_dew_topup_error|Adresu Monero se nepodařilo získat. Zkus to znovu.
+profile_dew_topup_send|Pošli Monero na tuto adresu. Dew se objeví po %d potvrzeních.
+profile_dew_play_comparison|Úspora na Dew oproti balíčku 10 Dew.
+profile_dew_play_loading|Načítám ceny z Google Play…
+profile_dew_play_unavailable|Nákupy přes Google Play teď nejsou k dispozici.
+profile_dew_play_verifying|Připisuji Dew z tvého nákupu na Google Play…
+profile_dew_play_credited|Dew bylo připsáno.
+profile_dew_play_failed|Google Play platbu přijal, ale Dew zatím nešlo připsat. Zkusí se to znovu automaticky.
+profile_copy_address|Kopírovat adresu
+profile_dew_confirm_purchase|Potvrdit nákup
+profile_dew_purchase_pending|Nákup čeká na potvrzení. Opakování zkontroluje stejný nákup.
+profile_dew_node_error|Odpověď uzlu nelze ověřit. Obnov stránku nebo to zkus znovu.
+profile_dew_full|Úložiště je plné. Stávající data zůstávají dostupná; nové nahrávání počká na rozšíření nebo uvolnění místa.
+profile_dew_plan_switch|Zbývající placený čas se zachová a přepočítá podle ceny tohoto tarifu.
+profile_dew_exchange_xmr|%s XMR = %s Dew
+elist_refresh|Obnovit
+dew_other_coin_button|Koupit jinou kryptoměnou

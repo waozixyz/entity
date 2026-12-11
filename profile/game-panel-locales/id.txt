@@ -1,0 +1,36 @@
+profile_leaderboard_title|Papan peringkat
+profile_friends_title|Teman
+leaderboard_levels|Level selesai
+leaderboard_refresh_failed|Papan peringkat tidak dapat diperbarui.
+profile_dew_title|Saldo Dew
+profile_dew_connect|Hubungkan akun Anda ke node Waozi untuk melihat Dew dan meningkatkan penyimpanan.
+profile_dew_loading|Memeriksa Dew…
+profile_dew_error|Dew tidak dapat diperbarui. Saldo yang ditampilkan adalah saldo terakhir yang dikonfirmasi.
+profile_dew_plans|Paket penyimpanan
+profile_dew_rates|Dibayar di muka dengan Dew. Paket tidak diperpanjang otomatis.
+profile_dew_plan_free|Gratis
+profile_dew_month|1 bulan · %s Dew
+profile_dew_year|1 tahun · %s Dew
+profile_dew_funds|Dew tidak cukup. Isi saldo terlebih dahulu.
+profile_dew_disabled|Peningkatan penyimpanan tidak tersedia di node ini.
+profile_dew_buy|Beli Dew
+profile_dew_minimum|Minimum
+profile_dew_confirmations|Konfirmasi
+profile_dew_topup_loading|Mengambil alamat Monero Anda…
+profile_dew_topup_error|Alamat Monero tidak dapat diperoleh. Coba lagi.
+profile_dew_topup_send|Kirim Monero ke alamat ini. Dew akan muncul setelah %d konfirmasi.
+profile_dew_play_comparison|Penghematan per Dew dibandingkan dengan paket 10 Dew.
+profile_dew_play_loading|Memuat harga Google Play…
+profile_dew_play_unavailable|Pembelian Google Play sedang tidak tersedia.
+profile_dew_play_verifying|Menambahkan Dew dari pembelian Google Play Anda…
+profile_dew_play_credited|Dew Anda telah ditambahkan.
+profile_dew_play_failed|Pembayaran Google Play diterima, tetapi Dew belum dapat ditambahkan. Proses ini akan dicoba lagi otomatis.
+profile_copy_address|Salin alamat
+profile_dew_confirm_purchase|Konfirmasi pembelian
+profile_dew_purchase_pending|Pembelian menunggu konfirmasi. Coba lagi untuk memeriksa pembelian yang sama.
+profile_dew_node_error|Respons node tidak dapat dikonfirmasi. Perbarui atau coba lagi.
+profile_dew_full|Penyimpanan Anda penuh. Data tetap dapat diakses; unggahan baru menunggu hingga Anda meningkatkan paket atau mengosongkan ruang.
+profile_dew_plan_switch|Sisa waktu berbayar dikonversi sesuai harga paket ini.
+profile_dew_exchange_xmr|%s XMR = %s Dew
+elist_refresh|Perbarui
+dew_other_coin_button|Beli dengan koin lain

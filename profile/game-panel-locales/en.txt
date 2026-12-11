@@ -1,0 +1,36 @@
+profile_leaderboard_title|Leaderboard
+profile_friends_title|Friends
+leaderboard_levels|Levels
+leaderboard_refresh_failed|Could not refresh the leaderboard.
+profile_dew_title|Dew balance
+profile_dew_connect|Connect your account to the Waozi node to view Dew and upgrade storage.
+profile_dew_loading|Checking Dew…
+profile_dew_error|Could not refresh Dew. Any balance shown is the last confirmed balance.
+profile_dew_plans|Storage plans
+profile_dew_rates|Paid in advance with Dew. Plans never renew on their own.
+profile_dew_plan_free|Free
+profile_dew_month|1 month · %s Dew
+profile_dew_year|1 year · %s Dew
+profile_dew_funds|Not enough Dew. Top up first.
+profile_dew_disabled|Storage upgrades are not available on this node.
+profile_dew_buy|Buy Dew
+profile_dew_minimum|Minimum
+profile_dew_confirmations|Confirmations
+profile_dew_topup_loading|Getting your Monero address…
+profile_dew_topup_error|Could not get your Monero address. Try again.
+profile_dew_topup_send|Send Monero to this address. Dew appears after %d confirmations.
+profile_dew_play_comparison|Savings per Dew compared with the 10 Dew pack.
+profile_dew_play_loading|Loading Google Play prices…
+profile_dew_play_unavailable|Google Play purchases are not available right now.
+profile_dew_play_verifying|Adding the Dew from your Google Play purchase…
+profile_dew_play_credited|Your Dew has been added.
+profile_dew_play_failed|Google Play took the payment, but the Dew could not be added yet. It tries again automatically.
+profile_copy_address|Copy address
+profile_dew_confirm_purchase|Confirm purchase
+profile_dew_purchase_pending|A purchase is awaiting confirmation. Retry checks the same purchase.
+profile_dew_node_error|Could not confirm the node's response. Refresh or retry.
+profile_dew_full|Your storage allowance is full. Existing data stays accessible; new uploads wait until you upgrade or free space.
+profile_dew_plan_switch|Your remaining paid time carries over, converted to this plan’s price.
+profile_dew_exchange_xmr|%s XMR = %s Dew
+elist_refresh|Refresh
+dew_other_coin_button|Buy with another coin
