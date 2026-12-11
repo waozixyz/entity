@@ -6,6 +6,7 @@ import { languageCodes } from "ziran/i18n/languages";
 import { appearanceDiffers, defaultAppearance } from "../appearance";
 import { abstractCount, setImages } from "../pictures/sets";
 import type { Appearance } from "../appearance";
+import { pictureUnlockMask } from "../pictures/unlocks";
 
 export interface Extension {
   id: string;
@@ -25,6 +26,7 @@ export interface Profile extends Appearance {
   nodes_changed: number;
   language_changed: number;
   pictures: number;
+  picture_unlocks: number;
   theme: number;
   accent: number;
   material: boolean;
@@ -58,6 +60,7 @@ export function defaultProfile(): Profile {
     appearance_changed: 0,
     app_picture_default: true,
     pictures: 268435455,
+    picture_unlocks: 0,
     theme: 0,
     accent: 0,
     material: true,
@@ -168,6 +171,7 @@ export function readProfile(document: string): Profile | undefined {
       ? true
       : undefined;
   result.pictures = number("pictures", 1, 268435455, 268435455);
+  result.picture_unlocks = number("picture_unlocks", 0, pictureUnlockMask, 0);
   result.theme = number("theme", 0, 2);
   result.accent = number("accent", 0, 15);
   result.controls = number("controls", 0, 63);
@@ -186,6 +190,7 @@ export function readProfile(document: string): Profile | undefined {
     result.nodes_changed < 0 ||
     result.language_changed < 0 ||
     result.pictures < 1 ||
+    result.picture_unlocks < 0 ||
     !(result.pictures & (1 << result.picture)) ||
     result.theme < 0 ||
     result.accent < 0 ||
@@ -376,6 +381,7 @@ export function writeProfile(value: Profile): string | undefined {
     value.picture +
     ',"pictures":' +
     value.pictures +
+    (value.picture_unlocks !== 0 ? ',"picture_unlocks":' + value.picture_unlocks : "") +
     ',"theme":' +
     value.theme +
     ',"accent":' +

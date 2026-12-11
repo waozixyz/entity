@@ -205,12 +205,6 @@
   text-align: left;
   overflow-wrap: anywhere;
 }
-.entity-node-badge {
-  margin: 0;
-  color: var(--mui-primary-main);
-  font-size: var(--mui-caption-size);
-  white-space: nowrap;
-}
 .entity-node-actions {
   display: flex;
   gap: 8px;

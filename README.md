@@ -30,7 +30,6 @@ import {
   active={() => screen.value === "profile"}
   locale={locale}
   pictureApp="my-app"
-  unlocked={unlocked}
   actions={
     <ProfileAction
       id="my-app-history"
@@ -180,11 +179,11 @@ asset paths retain their identities. Unknown or unavailable replies return no
 choice. `ProfilePicture` accepts that absence and renders no image, so embedded
 apps can use the same bundled atlases without substituting a local profile.
 
-`pictures/picker.tsx` exports a controlled `PicturePicker`. Callers provide its
-current choice, change action, translated Classic/Abstract labels, column count
-and app-unlock predicate. Bundled assets alone grant no unlock. Collections
-expand independently in the original order. This component does not discover
-installed apps or persist or synchronize unlocks.
+`pictures/picker.tsx` shows an illustrated gallery with Abstract, Classic and
+the available app collections. Each collection opens in the same scroll area.
+The host supplies its own `pictureApp` ID to `ProfileScreen` and passes that
+ID as the second argument to `startStandaloneAccounts` so use is recorded
+while the app runs. Entity handles the account and collection checks.
 
 `appearance.ts` implements the original `entity.profile-appearance.v1` get/put
 protocol, validation, disabled-Classic selection handling, monotonic timestamps,
@@ -193,11 +192,8 @@ network activity. Hosts supply account-scoped storage and authenticated record
 transport. Reading original appearance documents retains their persisted fields;
 unknown or malformed selections are rejected without changing the caller's state.
 
-`pictures/unlocks.ts` ports the original first-use markers and account unlock
-records behind explicit host callbacks; see [picture unlocks](pictures/unlocks.md).
-Its account/revision cache and 2-second refresh window preserve the original
-behavior. The standalone app still needs the real installed-app, marker storage
-and account records providers before these unlocks can be enabled.
+Entity keeps used-app picture sets in account-scoped profile storage and syncs
+them using the released encrypted records. See [picture unlocks](pictures/unlocks.md).
 
 Still required for the complete port: the remaining profile/account screens and
 preferences, account switching, durable records and

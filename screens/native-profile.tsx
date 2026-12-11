@@ -8,7 +8,8 @@ import { AccountIdentity } from "../account/identity-view";
 import { t } from "../locale";
 import { Nodes } from "../nodes/view";
 import { ProfilePicture } from "../pictures/image";
-import { PicturePicker } from "../pictures/picker";
+import { PicturePicker, pictureGallery } from "../pictures/picker";
+import { pictureAppId, pictureUnlockBit } from "../pictures/unlocks";
 import type { PictureChoice } from "../pictures/choice";
 import {
   chooseProfileLanguage,
@@ -58,16 +59,22 @@ export function NativeProfileScreen(props: {
   pictureApp: () => string;
   onBack?: () => void;
   fill?: boolean;
-  unlocked: (app: string) => boolean;
+  unlocked?: (app: string) => boolean;
   actions?: Element;
 }): Element {
   const choosing = signal(false);
+  const choosingOwner = signal("");
+  const pictureGroup = signal(pictureGallery);
   const word = (key: string) => () => t(props.locale(), key);
   const disabled = () => !profileEditable.value || profileWriting.value;
   const picture = () => profilePicture(props.pictureApp());
   const width = () =>
     Math.max(0, Math.min(640, viewport().width - (props.fill === true ? 0 : 32)));
   const dialogWidth = () => Math.max(1, Math.min(440, viewport().width - 32));
+  const unlocked = (app: string) =>
+    app === pictureAppId(props.pictureApp()) ||
+    (profile.value.picture_unlocks & pictureUnlockBit(app)) !== 0 ||
+    (props.unlocked !== undefined && props.unlocked(app));
   const status = (value: string) => () => profileStatus.value === value;
   return buildProfile({
     width,
@@ -134,6 +141,8 @@ export function NativeProfileScreen(props: {
     identity: <AccountIdentity active={props.active} locale={props.locale} />,
     openPicker: () => {
       if (!disabled()) {
+        choosingOwner.value = profile.value.owner_id;
+        pictureGroup.value = pictureGallery;
         choosing.value = true;
       }
     },
@@ -149,9 +158,14 @@ export function NativeProfileScreen(props: {
     pictureDialog: (
       <Dialog
         id="entity-picture-dialog"
-        open={() => choosing.value && props.active()}
+        open={() =>
+          choosing.value &&
+          props.active() &&
+          choosingOwner.value === profile.value.owner_id
+        }
         width={dialogWidth}
         label={word("picture")}
+        closeLabel={word("close")}
         onCancel={() => {
           choosing.value = false;
         }}
@@ -170,8 +184,14 @@ export function NativeProfileScreen(props: {
             allowed={() => profile.value.pictures}
             classicLabel={word("classic")}
             abstractLabel={word("abstract")}
-            columns={() => Math.max(1, Math.floor((dialogWidth() - 48 + 8) / 72))}
-            unlocked={props.unlocked}
+            backLabel={word("back")}
+            group={() => pictureGroup.value}
+            onGroup={(group) => {
+              pictureGroup.value = group;
+            }}
+            width={() => dialogWidth() - 48}
+            height={() => Math.max(56, Math.min(380, viewport().height - 152))}
+            unlocked={unlocked}
           />
         </DialogBody>
       </Dialog>
@@ -184,7 +204,7 @@ export function ProfileScreen(props: {
   locale: () => number;
   pictureApp?: string;
   onBack?: () => void;
-  unlocked: (app: string) => boolean;
+  unlocked?: (app: string) => boolean;
   actions?: Element;
 }): Element {
   return (

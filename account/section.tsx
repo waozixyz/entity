@@ -107,6 +107,7 @@ export function AccountSection(props: {
           accountAction.value === "create" || accountAction.value === "sign-out"
         }
         onCancel={cancelAccount}
+        closeLabel={() => t(props.locale(), "close")}
         width={() => Math.min(440, viewport().width - 32)}
         label={() =>
           t(

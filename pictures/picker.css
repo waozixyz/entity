@@ -1,26 +1,50 @@
-.entity-pictures {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.entity-picture-scroll {
+  min-height: 0;
+  overflow: auto;
 }
 .entity-picture-row {
   display: flex;
+  justify-content: center;
   gap: 8px;
-  margin-top: 8px;
+  padding: 4px 0;
 }
+.entity-picture-category-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.entity-picture-category-heading h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.entity-pictures button.entity-picture-category,
 .entity-pictures button.entity-picture-choice {
   appearance: none;
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  border: 2px solid var(--mui-divider);
+  background: var(--mui-surface-container);
+}
+.entity-pictures button.entity-picture-category {
+  flex-direction: column;
+  gap: 6px;
+  width: 96px;
+  min-width: 0;
+  min-height: 100px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  line-height: 17px;
+  overflow-wrap: anywhere;
+}
+.entity-pictures button.entity-picture-choice {
   width: 64px;
   min-width: 64px;
   height: 64px;
   padding: 0;
   border-radius: 32px;
-  border: 2px solid var(--mui-divider);
-  background: var(--mui-surface-container);
   overflow: hidden;
 }
 .entity-pictures button.entity-picture-choice[aria-pressed="true"] {

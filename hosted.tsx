@@ -3,7 +3,7 @@ import { createTheme } from "ziran/mui/theme";
 import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
 import { NativeProfileScreen } from "./screens/native-profile";
-import { profileLanguage } from "./profile/state";
+import { profileLanguage, recordPictureAppUse } from "./profile/state";
 
 // Entity's profile inside another app's window, for hosts in any frontend:
 // a TSX app places the element, a love game shows it with love.ui. The
@@ -85,7 +85,10 @@ export function profileView(options: HostedProfile): Element | undefined {
     <main
       className={theme.className}
       style={style}
-      onFrame={() => frameAccounts()}
+      onFrame={() => {
+        const changed = frameAccounts();
+        return recordPictureAppUse(app) || changed;
+      }}
       lang={languageCodes[locale()]}
       dir={languageDirections[locale()]}
     >
@@ -94,7 +97,6 @@ export function profileView(options: HostedProfile): Element | undefined {
         fill={true}
         locale={locale}
         pictureApp={() => app}
-        unlocked={(set: string) => set === app}
       />
     </main>
   );

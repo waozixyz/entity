@@ -36,10 +36,12 @@ import {
   sign as signDevice
 } from "ziran/ed25519/keys";
 import { connectProfileSync } from "../profile/sync";
+import { recordPictureAppUse } from "../profile/state";
 
 // Drive the returned function on each host frame, including while storage opens.
 export function startStandaloneAccounts(
-  storage: RemovableDocuments = documents("entity")
+  storage: RemovableDocuments = documents("entity"),
+  pictureApp?: string
 ): () => boolean {
   const keys = { generate, publicKey, sign, verify };
   const transport = { start: startHttp, poll: pollHttp, cancel: cancelHttp },
@@ -108,5 +110,9 @@ export function startStandaloneAccounts(
         )
     }
   });
-  return pollAccounts;
+  return () => {
+    const changed = pollAccounts();
+    const used = pictureApp !== undefined && recordPictureAppUse(pictureApp);
+    return changed || used;
+  };
 }

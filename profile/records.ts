@@ -7,7 +7,10 @@ import type { Profile } from "./model";
 import { readAppearance, refreshAppearance, writeAppearance } from "../appearance";
 
 export const profileKind = "profile";
-export const profileRecordId = "00000000000000000000000000000002";
+// The initial profile port used the same ID as the released Jungle unlock.
+// Read the old profile schema there, and write details under their own ID.
+export const previousProfileRecordId = "00000000000000000000000000000002";
+export const profileRecordId = "00000000000000000000000000000008";
 export const profileSchema = "entity.profile.v1";
 
 const clockLimit = 9007199254740991;

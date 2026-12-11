@@ -68,7 +68,6 @@ export function App() {
         active={() => true}
         locale={locale}
         pictureApp={() => pictureApp.value}
-        unlocked={() => false}
       />
     </main>
   );

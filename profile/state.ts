@@ -6,6 +6,7 @@ import type { Profile } from "./model";
 import type { ProfileStore, ProfileWrite } from "./store";
 import type { PictureChoice } from "../pictures/choice";
 import { appDefaultPicture } from "../pictures/defaults";
+import { pictureUnlockBit } from "../pictures/unlocks";
 import { profileSyncReady } from "./sync";
 
 let store: ProfileStore | undefined;
@@ -134,6 +135,43 @@ function save(edit: (selected: ProfileStore) => ProfileWrite, resetDraft = false
   pending = { write: change.write, resetDraft, retry };
   profileWriting.value = true;
   pollProfile();
+}
+
+let pictureUseOwner = "",
+  pictureUseBit = 0,
+  pictureUseRetry = 0;
+
+export function recordPictureAppUse(app: string): boolean {
+  const current = profile.value;
+  const bit = pictureUnlockBit(app);
+  if (
+    bit === 0 ||
+    current.owner_id === "" ||
+    (current.picture_unlocks & bit) !== 0 ||
+    !profileEditable.value ||
+    profileWriting.value
+  ) {
+    return false;
+  }
+  const now = Date.now();
+  if (
+    current.owner_id === pictureUseOwner &&
+    bit === pictureUseBit &&
+    now < pictureUseRetry &&
+    now >= pictureUseRetry - 2000
+  ) {
+    return false;
+  }
+  pictureUseOwner = current.owner_id;
+  pictureUseBit = bit;
+  pictureUseRetry = now + 2000;
+  save((selected) =>
+    selected.update((value) => {
+      value.picture_unlocks |= bit;
+      return true;
+    })
+  );
+  return true;
 }
 
 export function choosePicture(choice: PictureChoice) {

@@ -169,6 +169,7 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
         open={isOpen}
         width={() => Math.max(1, Math.min(440, viewport().width - 32))}
         label={() => label("nodes")}
+        closeLabel={() => label("close")}
         onCancel={close}
         scrollable={true}
       >
@@ -191,6 +192,11 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
                     id={"entity-node-" + index}
                     className="entity-node-address"
                     aria-pressed={selected.value === origin}
+                    aria-label={
+                      origin === preferred()
+                        ? label("node_default") + ": " + origin
+                        : origin
+                    }
                     disabled={!editable()}
                     onClick={() => {
                       adding.value = false;
@@ -199,9 +205,6 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
                   >
                     {origin}
                   </button>
-                  <p className="entity-node-badge" when={origin === preferred()}>
-                    {label("node_default")}
-                  </p>
                 </div>
                 <div className="entity-node-actions" when={selected.value === origin}>
                   <button

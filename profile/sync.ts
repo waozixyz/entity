@@ -31,10 +31,19 @@ import {
   profileKind,
   profileRecordClock,
   profileRecordId,
+  previousProfileRecordId,
   profileSchema,
   writeAppearanceRecord,
   writeProfileRecord
 } from "./records";
+import { pictureSets } from "../pictures/sets";
+import {
+  pictureUnlockDocument,
+  pictureUnlockMask,
+  pictureUnlockSchema,
+  pictureUnlockSet,
+  readPictureUnlock
+} from "../pictures/unlocks";
 
 export interface ProfileSyncDeps {
   storage: DocumentStorage;
@@ -66,6 +75,8 @@ interface SyncState {
   pulled: boolean;
   appearance: number;
   profile: number;
+  unlocks: number;
+  previouslyPulled?: true;
   registered?: RegistrationHint;
 }
 
@@ -80,8 +91,8 @@ let state: SyncState | undefined;
 let device: DeviceIdentity | undefined;
 let login: { poll: () => LoginResult; cancel: () => LoginResult } | undefined;
 let request: { poll: () => SyncResult; cancel: () => SyncResult } | undefined;
-let uploads = { appearance: -1, profile: -1 };
-let received = { appearance: -1, profile: -1 };
+let uploads = { appearance: -1, profile: -1, unlocks: 0 };
+let received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
 let merging: { write: DocumentWrite; response: Record<string, unknown> } | undefined;
 let nextRound = 0;
 let rounds = 0;
@@ -98,7 +109,15 @@ function stateName(owner: string): string {
 }
 
 function freshState(origin: string): SyncState {
-  return { origin, since: 0, cursor: "", pulled: false, appearance: 0, profile: 0 };
+  return {
+    origin,
+    since: 0,
+    cursor: "",
+    pulled: false,
+    appearance: 0,
+    profile: 0,
+    unlocks: 0
+  };
 }
 
 function number(value: unknown): number {
@@ -123,14 +142,32 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
   if (since < 0 || appearance < 0 || profile < 0 || typeof v.cursor !== "string") {
     return freshState(origin);
   }
+  const unlocks = number(v.unlocks);
+  if (unlocks < 0 || unlocks > pictureUnlockMask) {
+    // Older cursors skipped unlock records and acknowledged the old details ID.
+    // Pull all records once without hiding an already available profile locale.
+    const migrated = freshState(origin);
+    migrated.appearance = appearance;
+    if (v.pulled === true) {
+      migrated.previouslyPulled = true;
+    }
+    if (isObject(v.registered)) {
+      migrated.registered = v.registered as unknown as RegistrationHint;
+    }
+    return migrated;
+  }
   const result: SyncState = {
     origin,
     since,
     cursor: v.cursor,
     pulled: v.pulled === true,
     appearance,
-    profile
+    profile,
+    unlocks
   };
+  if (v.previouslyPulled === true) {
+    result.previouslyPulled = true;
+  }
   if (isObject(v.registered)) {
     result.registered = v.registered as unknown as RegistrationHint;
   }
@@ -239,7 +276,7 @@ function body(
   if (privateKey === undefined) {
     return undefined;
   }
-  uploads = { appearance: -1, profile: -1 };
+  uploads = { appearance: -1, profile: -1, unlocks: 0 };
   let records = "";
   if (current.pulled) {
     if (value.appearance_changed > current.appearance) {
@@ -256,7 +293,7 @@ function body(
               value.appearance_changed
             );
       if (record !== undefined) {
-        records += record;
+        records += (records === "" ? "" : ",") + record;
         uploads.appearance = value.appearance_changed;
       }
     }
@@ -273,6 +310,30 @@ function body(
       if (record !== undefined) {
         records += (records === "" ? "" : ",") + record;
         uploads.profile = clock;
+      }
+    }
+    const pendingUnlocks = value.picture_unlocks & ~current.unlocks;
+    for (let index = 0; index < pictureSets.length; index++) {
+      const set = pictureSets[index];
+      const bit = 1 << index;
+      // Preserve the old details record until those details have been copied.
+      if (
+        (pendingUnlocks & bit) === 0 ||
+        (set.unlockId === previousProfileRecordId && clock > current.profile)
+      ) {
+        continue;
+      }
+      const record = sealed(
+        privateKey,
+        scope.owner,
+        set.unlockId,
+        pictureUnlockSchema,
+        pictureUnlockDocument(set.app),
+        Date.now()
+      );
+      if (record !== undefined) {
+        records += (records === "" ? "" : ",") + record;
+        uploads.unlocks |= bit;
       }
     }
   }
@@ -294,11 +355,17 @@ function body(
   );
 }
 
+interface ProfileRecord {
+  id: string;
+  schema: string;
+  document: string;
+}
+
 function openRecord(
   scope: ProfileSyncScope,
   privateKey: number[],
   record: Record<string, unknown>
-): { id: string; document: string } | undefined {
+): ProfileRecord | undefined {
   const collection = record.collection,
     id = record.id,
     cipher = record.ciphertext;
@@ -306,7 +373,7 @@ function openRecord(
     typeof collection !== "string" ||
     entityRecordKind(collection) !== profileKind ||
     typeof id !== "string" ||
-    (id !== appearanceId && id !== profileRecordId) ||
+    (id !== appearanceId && id !== profileRecordId && pictureUnlockSet(id) < 0) ||
     record.key_id !== "entity-v1" ||
     typeof cipher !== "string" ||
     (record.deleted_at !== undefined && record.deleted_at !== 0)
@@ -324,35 +391,29 @@ function openRecord(
     envelopeText,
     plainLimit
   );
-  if (
-    opened === undefined ||
-    opened.schema !== (id === appearanceId ? appearanceSchema : profileSchema)
-  ) {
+  if (opened === undefined) {
     return undefined;
   }
-  const document = decodeUtf8(opened.plaintext);
-  return document === undefined ? undefined : { id, document };
+  const schema = opened.schema;
+  const matches =
+    (id === appearanceId && schema === appearanceSchema) ||
+    ((id === profileRecordId || id === previousProfileRecordId) &&
+      schema === profileSchema) ||
+    (pictureUnlockSet(id) >= 0 && schema === pictureUnlockSchema);
+  const document = matches ? decodeUtf8(opened.plaintext) : undefined;
+  return document === undefined ? undefined : { id, schema, document };
 }
 
-function receivedClock(id: string, document: string): number {
+function receivedAppearanceClock(document: string): number {
   const parsed = parseJson(document);
-  if (!parsed.ok || !isObject(parsed.value)) {
-    return -1;
-  }
-  const v = parsed.value;
-  if (id === appearanceId) {
-    return number(v.appearance_changed);
-  }
-  return Math.max(
-    number(v.identity_changed),
-    number(v.nodes_changed),
-    number(v.language_changed)
-  );
+  return parsed.ok && isObject(parsed.value)
+    ? number(parsed.value.appearance_changed)
+    : -1;
 }
 
 function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
-  const found: { id: string; document: string }[] = [];
-  received = { appearance: -1, profile: -1 };
+  const found: ProfileRecord[] = [];
+  received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
   const changes = response.changes;
   const list = isObject(changes) ? changes.encrypted_records : undefined;
   if (!Array.isArray(list)) {
@@ -366,14 +427,21 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
     const item = list[i];
     if (isObject(item)) {
       const opened = openRecord(scope, privateKey, item as Record<string, unknown>);
-      if (opened !== undefined) {
-        found.push(opened);
-        const clock = receivedClock(opened.id, opened.document);
-        if (opened.id === appearanceId) {
-          received.appearance = Math.max(received.appearance, clock);
-        } else {
-          received.profile = Math.max(received.profile, clock);
-        }
+      if (opened === undefined) {
+        continue;
+      }
+      if (opened.schema === pictureUnlockSchema) {
+        received.unlocks |= readPictureUnlock(opened.id, opened.document);
+        continue;
+      }
+      found.push(opened);
+      if (opened.id === appearanceId) {
+        received.appearance = Math.max(
+          received.appearance,
+          receivedAppearanceClock(opened.document)
+        );
+      } else if (opened.id === profileRecordId) {
+        received.profile = opened.document;
       }
     }
   }
@@ -388,16 +456,23 @@ function merge(
   response: Record<string, unknown>
 ): ProfileWrite | undefined {
   const records = incoming(scope, response);
-  if (records.length === 0) {
+  if (records.length === 0 && received.unlocks === 0) {
     return undefined;
   }
   let changed = false;
   const write = scope.store.update((value) => {
+    const unlocks = value.picture_unlocks | received.unlocks;
+    changed = value.picture_unlocks !== unlocks;
+    value.picture_unlocks = unlocks;
     for (let i = 0; i < records.length; i++) {
+      const record = records[i];
       const merged =
-        records[i].id === appearanceId
-          ? mergeAppearanceRecord(value, records[i].document)
-          : mergeProfileRecord(value, records[i].document);
+        record.id === appearanceId
+          ? mergeAppearanceRecord(value, record.document)
+          : mergeProfileRecord(value, record.document);
+      if (merged && record.id === previousProfileRecordId) {
+        received.legacyChanged = true;
+      }
       changed = merged || changed;
     }
     return changed;
@@ -426,18 +501,21 @@ function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boo
     ) {
       current.appearance = Math.max(current.appearance, read.value.appearance_changed);
     }
-    const clock = profileRecordClock(read.value);
-    if (received.profile >= 0 && clock <= received.profile) {
-      current.profile = Math.max(current.profile, clock);
+    if (received.profile === writeProfileRecord(read.value)) {
+      current.profile = Math.max(current.profile, profileRecordClock(read.value));
+    } else if (received.legacyChanged) {
+      current.profile = 0;
     }
   }
-  received = { appearance: -1, profile: -1 };
+  current.unlocks |= uploads.unlocks | received.unlocks;
+  received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
   const cursor = response.record_cursor;
   current.cursor = isObject(cursor) ? JSON.stringify(cursor) : "";
   const more = current.cursor !== "";
   if (!more && response.changes_complete !== false) {
     current.since = version;
     current.pulled = true;
+    current.previouslyPulled = undefined;
   }
   if (!saveState(storage, scope.owner, current)) {
     return false;
@@ -452,7 +530,8 @@ function dirty(value: Profile): boolean {
   const current = state as SyncState;
   return (
     value.appearance_changed > current.appearance ||
-    profileRecordClock(value) > current.profile
+    profileRecordClock(value) > current.profile ||
+    (value.picture_unlocks & ~current.unlocks) !== 0
   );
 }
 
@@ -473,7 +552,11 @@ export function profileSyncReady(owner: string, origin: string): boolean {
     return true;
   }
   const d = deps;
-  if (d === undefined || readState(d.storage, owner, origin).pulled !== true) {
+  if (d === undefined) {
+    return false;
+  }
+  const saved = readState(d.storage, owner, origin);
+  if (!saved.pulled && !saved.previouslyPulled) {
     return false;
   }
   profileSynced.value = owner + "\n" + origin;
@@ -569,7 +652,11 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
     nextRound = 0;
     rounds = 0;
     profileSyncStatus.value = scope === undefined ? "idle" : "pending";
-    if (state !== undefined && state.pulled && scope !== undefined) {
+    if (
+      state !== undefined &&
+      (state.pulled || state.previouslyPulled) &&
+      scope !== undefined
+    ) {
       profileSynced.value = key;
     }
   }

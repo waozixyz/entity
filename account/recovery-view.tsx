@@ -86,6 +86,7 @@ export function RecoveryDialog(props: { locale: () => number }) {
       id="entity-recovery"
       open={() => accountAction.value === "backup" || accountAction.value === "restore"}
       label={label}
+      closeLabel={() => t(props.locale(), "close")}
       onCancel={dismissRecovery}
       scrollable={true}
       width={() => Math.max(1, Math.min(440, viewport().width - 32))}
