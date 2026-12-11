@@ -37,6 +37,7 @@ import {
 } from "ziran/ed25519/keys";
 import { connectProfileSync } from "../profile/sync";
 import { recordPictureAppUse } from "../profile/state";
+import { sharedBrowserAccounts } from "./shared-browser";
 
 // Drive the returned function on each host frame, including while storage opens.
 export function startStandaloneAccounts(
@@ -49,7 +50,9 @@ export function startStandaloneAccounts(
     client = clientIdentity(storage, randomId);
   const session: { value?: BoundSession } = {};
   connectKnownAccounts(storage);
-  connectAccounts(accountStore(storage, keys));
+  const accounts = accountStore(storage, keys);
+  connectAccounts(accounts);
+  const pumpSharedAccounts = sharedBrowserAccounts(accounts, keys);
   observeAccounts((owner) => followKnownAccount(owner));
   connectProfileSync({
     storage,
@@ -113,6 +116,7 @@ export function startStandaloneAccounts(
   return () => {
     const changed = pollAccounts();
     const used = pictureApp !== undefined && recordPictureAppUse(pictureApp);
-    return changed || used;
+    const shared = pumpSharedAccounts();
+    return changed || used || shared;
   };
 }

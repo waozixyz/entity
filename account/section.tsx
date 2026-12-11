@@ -18,6 +18,7 @@ import { recoveryAvailable, openRecovery, signOutBackupSaved } from "./recovery-
 import { profileWriting } from "../profile/state";
 import { Snackbar } from "ziran/mui/snackbar";
 import { accountNotice } from "./known";
+import { sharedAccountOwner, sharedAccountName, sharedAccountError, acceptSharedAccount, dismissSharedAccount, retrySharedAccount } from "./shared-browser";
 import "./account.css";
 
 function signedInText(phrase: string, name: string): string {
@@ -61,6 +62,19 @@ export function AccountSection(props: {
               : "account_read_error"
         )}
       </p>
+      <div when={ready() && sharedAccountOwner.value !== ""}>
+        <p>account.waozi.xyz</p>
+        <p>{sharedAccountName.value}</p>
+        <code>{sharedAccountOwner.value}</code>
+        <div className="entity-account-actions">
+          <button disabled={busy()} onClick={acceptSharedAccount}>{t(props.locale(), "sign_in")}</button>
+          <button disabled={busy()} onClick={dismissSharedAccount}>{t(props.locale(), "cancel")}</button>
+        </div>
+      </div>
+      <div when={ready() && sharedAccountError.value}>
+        <p role="alert">{t(props.locale(), "account_write_error")}</p>
+        <button disabled={busy()} onClick={retrySharedAccount}>{t(props.locale(), "save")}</button>
+      </div>
       <div className="entity-account-actions" when={ready()}>
         <button
           when={accountOwner.value === ""}

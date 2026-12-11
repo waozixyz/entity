@@ -101,7 +101,10 @@ static ZxValue profile_screen(ZxRuntime *r, ZxValue self, const ZxValue *args,
   return zx_ui_element(r, "section", props, COUNT(props), children, COUNT(children));
 }
 
+void zx_entity_shared_register(ZxRuntime *r);
+
 void zx_entity_register(ZxRuntime *r, void *host) {
   (void)host;
   zx_register_native(r, "entity.profile", profile_screen);
+  zx_entity_shared_register(r);
 }

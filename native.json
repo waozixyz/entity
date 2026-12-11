@@ -1,4 +1,7 @@
 {
   "register": "zx_entity_register",
-  "sources": ["screens/profile.c"]
+  "sources": [
+    "screens/profile.c",
+    "account/shared-browser.c"
+  ]
 }
