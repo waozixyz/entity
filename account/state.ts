@@ -31,7 +31,7 @@ function syncKeys(accounts: AccountStore, owner: string) {
   return fresh;
 }
 
-function syncScope(): ProfileSyncScope | undefined {
+export function syncScope(): ProfileSyncScope | undefined {
   const session = accountSession();
   if (session === undefined) {
     return undefined;

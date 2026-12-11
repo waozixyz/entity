@@ -1,3 +1,4 @@
+import { connectGameServices } from "./game-services";
 import { parseJson, randomId, signal } from "ziran";
 import { decodeHex } from "ziran/bytes/hex";
 import { isObject } from "ziran/json/json";
@@ -45,6 +46,18 @@ import {
   readPictureUnlock
 } from "../pictures/unlocks";
 
+import {
+  connectGameProgress,
+  gameDocument,
+  gameProgressId,
+  gameProgressKind,
+  gameProgressNames,
+  gameProgressSchema,
+  mergeGameProgress,
+  readGameDocument,
+  readGameProgress
+} from "./game-progress";
+
 export interface ProfileSyncDeps {
   storage: DocumentStorage;
   client: () => ClientId;
@@ -76,6 +89,7 @@ interface SyncState {
   appearance: number;
   profile: number;
   unlocks: number;
+  games: { [id: string]: string };
   previouslyPulled?: true;
   registered?: RegistrationHint;
 }
@@ -94,6 +108,9 @@ let request: { poll: () => SyncResult; cancel: () => SyncResult } | undefined;
 let uploads = { appearance: -1, profile: -1, unlocks: 0 };
 let received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
 let merging: { write: DocumentWrite; response: Record<string, unknown> } | undefined;
+let uploadedGames: { [id: string]: string } = {};
+let receivedGames: { [game: string]: string } = {};
+let gameMerges: DocumentWrite[] = [];
 let nextRound = 0;
 let rounds = 0;
 
@@ -101,6 +118,8 @@ export const profileSynced = signal(""),
   profileSyncStatus = signal("idle");
 
 export function connectProfileSync(value: ProfileSyncDeps) {
+  connectGameProgress(value.storage);
+  connectGameServices(value);
   deps = value;
 }
 
@@ -116,7 +135,8 @@ function freshState(origin: string): SyncState {
     pulled: false,
     appearance: 0,
     profile: 0,
-    unlocks: 0
+    unlocks: 0,
+    games: {}
   };
 }
 
@@ -163,8 +183,29 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
     pulled: v.pulled === true,
     appearance,
     profile,
-    unlocks
+    unlocks,
+    games: {}
   };
+  if (isObject(v.games)) {
+    const ids = Object.keys(v.games);
+    for (let index = 0; index < ids.length; index++) {
+      const id = ids[index],
+        text = v.games[id];
+      if (typeof text === "string") {
+        const game = readGameDocument(text);
+        if (game !== undefined && gameProgressId(game.game) === id) {
+          result.games[id] = gameDocument(game);
+        }
+      }
+    }
+  } else {
+    // Older profile-only cursors skipped game-progress records. Pull them
+    // before acknowledging local earned progress on the shared account.
+    result.since = 0;
+    result.cursor = "";
+    result.previouslyPulled = result.pulled ? true : undefined;
+    result.pulled = false;
+  }
   if (v.previouslyPulled === true) {
     result.previouslyPulled = true;
   }
@@ -238,16 +279,17 @@ function sealed(
   id: string,
   schema: string,
   document: string,
-  changed: number
+  changed: number,
+  kind = profileKind
 ): string | undefined {
-  const collection = entityRecordCollection(profileKind);
+  const collection = entityRecordCollection(kind);
   const bytes = nonce();
   if (collection === undefined || bytes === undefined) {
     return undefined;
   }
   const text = sealEntityRecord(
     privateKey,
-    { account_id: owner, kind: profileKind, id, schema },
+    { account_id: owner, kind, id, schema },
     encodeUtf8(document),
     bytes
   );
@@ -277,7 +319,9 @@ function body(
     return undefined;
   }
   uploads = { appearance: -1, profile: -1, unlocks: 0 };
+  uploadedGames = {};
   let records = "";
+  let recordCount = 0;
   if (current.pulled) {
     if (value.appearance_changed > current.appearance) {
       const document = writeAppearanceRecord(value);
@@ -294,6 +338,7 @@ function body(
             );
       if (record !== undefined) {
         records += (records === "" ? "" : ",") + record;
+        recordCount++;
         uploads.appearance = value.appearance_changed;
       }
     }
@@ -309,6 +354,7 @@ function body(
       );
       if (record !== undefined) {
         records += (records === "" ? "" : ",") + record;
+        recordCount++;
         uploads.profile = clock;
       }
     }
@@ -333,7 +379,37 @@ function body(
       );
       if (record !== undefined) {
         records += (records === "" ? "" : ",") + record;
+        recordCount++;
         uploads.unlocks |= bit;
+      }
+    }
+  }
+  if (current.pulled) {
+    const names = gameProgressNames();
+
+    for (let index = 0; index < names.length && recordCount < 16; index++) {
+      const game = readGameProgress(scope.owner, names[index]);
+      if (game === undefined || (game.unlocked === 1 && game.completed === "")) {
+        continue;
+      }
+      const id = gameProgressId(game.game),
+        text = gameDocument(game);
+      if (current.games[id] === text) {
+        continue;
+      }
+      const record = sealed(
+        privateKey,
+        scope.owner,
+        id,
+        gameProgressSchema,
+        text,
+        game.updated_at,
+        gameProgressKind
+      );
+      if (record !== undefined) {
+        records += (records === "" ? "" : ",") + record;
+        recordCount++;
+        uploadedGames[id] = text;
       }
     }
   }
@@ -371,9 +447,13 @@ function openRecord(
     cipher = record.ciphertext;
   if (
     typeof collection !== "string" ||
-    entityRecordKind(collection) !== profileKind ||
+    (entityRecordKind(collection) !== profileKind &&
+      entityRecordKind(collection) !== gameProgressKind) ||
     typeof id !== "string" ||
-    (id !== appearanceId && id !== profileRecordId && pictureUnlockSet(id) < 0) ||
+    (entityRecordKind(collection) === profileKind &&
+      id !== appearanceId &&
+      id !== profileRecordId &&
+      pictureUnlockSet(id) < 0) ||
     record.key_id !== "entity-v1" ||
     typeof cipher !== "string" ||
     (record.deleted_at !== undefined && record.deleted_at !== 0)
@@ -387,7 +467,12 @@ function openRecord(
   }
   const opened = openEntityRecord(
     privateKey,
-    { account_id: scope.owner, kind: profileKind, id, schema: "" },
+    {
+      account_id: scope.owner,
+      kind: entityRecordKind(collection) as string,
+      id,
+      schema: ""
+    },
     envelopeText,
     plainLimit
   );
@@ -396,10 +481,13 @@ function openRecord(
   }
   const schema = opened.schema;
   const matches =
-    (id === appearanceId && schema === appearanceSchema) ||
-    ((id === profileRecordId || id === previousProfileRecordId) &&
-      schema === profileSchema) ||
-    (pictureUnlockSet(id) >= 0 && schema === pictureUnlockSchema);
+    (entityRecordKind(collection) === gameProgressKind &&
+      schema === gameProgressSchema) ||
+    (entityRecordKind(collection) === profileKind &&
+      ((id === appearanceId && schema === appearanceSchema) ||
+        ((id === profileRecordId || id === previousProfileRecordId) &&
+          schema === profileSchema) ||
+        (pictureUnlockSet(id) >= 0 && schema === pictureUnlockSchema)));
   const document = matches ? decodeUtf8(opened.plaintext) : undefined;
   return document === undefined ? undefined : { id, schema, document };
 }
@@ -414,6 +502,8 @@ function receivedAppearanceClock(document: string): number {
 function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
   const found: ProfileRecord[] = [];
   received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
+  receivedGames = {};
+  gameMerges = [];
   const changes = response.changes;
   const list = isObject(changes) ? changes.encrypted_records : undefined;
   if (!Array.isArray(list)) {
@@ -428,6 +518,18 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
     if (isObject(item)) {
       const opened = openRecord(scope, privateKey, item as Record<string, unknown>);
       if (opened === undefined) {
+        continue;
+      }
+      if (opened.schema === gameProgressSchema) {
+        const game = readGameDocument(opened.document);
+        if (game === undefined || gameProgressId(game.game) !== opened.id) {
+          continue;
+        }
+        const change = mergeGameProgress(scope.owner, game);
+        if (change !== undefined) {
+          gameMerges.push(change);
+          receivedGames[game.game] = gameDocument(game);
+        }
         continue;
       }
       if (opened.schema === pictureUnlockSchema) {
@@ -456,7 +558,7 @@ function merge(
   response: Record<string, unknown>
 ): ProfileWrite | undefined {
   const records = incoming(scope, response);
-  if (records.length === 0 && received.unlocks === 0) {
+  if (records.length === 0 && received.unlocks === 0 && gameMerges.length === 0) {
     return undefined;
   }
   let changed = false;
@@ -477,7 +579,44 @@ function merge(
     }
     return changed;
   });
-  return changed ? write : undefined;
+  const pending = gameMerges;
+  if (changed) {
+    if (!write.ok) {
+      return write;
+    }
+    pending.push(write.write);
+  }
+  if (pending.length === 0) {
+    return undefined;
+  }
+  return {
+    ok: true,
+    write: {
+      done: () => {
+        let done = true;
+        for (let index = 0; index < pending.length; index++) {
+          done = pending[index].done() && done;
+        }
+        return done;
+      },
+      failed: () => {
+        for (let index = 0; index < pending.length; index++) {
+          if (pending[index].failed()) {
+            return true;
+          }
+        }
+        return false;
+      },
+      conflict: () => {
+        for (let index = 0; index < pending.length; index++) {
+          if (pending[index].conflict()) {
+            return true;
+          }
+        }
+        return false;
+      }
+    }
+  };
 }
 
 function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boolean {
@@ -507,6 +646,21 @@ function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boo
       current.profile = 0;
     }
   }
+  const uploadedIds = Object.keys(uploadedGames);
+  for (let index = 0; index < uploadedIds.length; index++) {
+    const id = uploadedIds[index];
+    current.games[id] = uploadedGames[id];
+  }
+  const receivedNames = Object.keys(receivedGames);
+  for (let index = 0; index < receivedNames.length; index++) {
+    const name = receivedNames[index];
+    const game = readGameProgress(scope.owner, name);
+    if (game !== undefined && gameDocument(game) === receivedGames[name]) {
+      current.games[gameProgressId(name)] = receivedGames[name];
+    }
+  }
+  uploadedGames = {};
+  receivedGames = {};
   current.unlocks |= uploads.unlocks | received.unlocks;
   received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
   const cursor = response.record_cursor;
@@ -528,6 +682,17 @@ function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boo
 
 function dirty(value: Profile): boolean {
   const current = state as SyncState;
+  const names = gameProgressNames();
+  for (let index = 0; index < names.length; index++) {
+    const game = readGameProgress(value.owner_id, names[index]);
+    if (
+      game !== undefined &&
+      (game.unlocked > 1 || game.completed !== "") &&
+      current.games[gameProgressId(game.game)] !== gameDocument(game)
+    ) {
+      return true;
+    }
+  }
   return (
     value.appearance_changed > current.appearance ||
     profileRecordClock(value) > current.profile ||
