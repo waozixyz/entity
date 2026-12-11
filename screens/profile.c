@@ -6,8 +6,8 @@ static ZxValue field(ZxRuntime *r, ZxValue object, const char *name) {
   return zx_get(r, object, zx_utf8(r, name));
 }
 
-static ZxValue label(ZxRuntime *r, const char *target, ZxValue text) {
-  ZxUiProperty props[] = {{"for", zx_utf8(r, target)}};
+static ZxValue label(ZxRuntime *r, const char *target, ZxValue text, ZxValue visible) {
+  ZxUiProperty props[] = {{"for", zx_utf8(r, target)}, {"when", visible}};
   return zx_ui_element(r, "label", props, COUNT(props), &text, 1);
 }
 
@@ -39,6 +39,7 @@ static ZxValue top_bar(ZxRuntime *r, ZxValue state) {
 static ZxValue identity(ZxRuntime *r, ZxValue state) {
   ZxValue disabled = field(r, state, "disabled");
   ZxValue picture = field(r, state, "picture");
+  ZxValue show_name = field(r, state, "showName");
   ZxUiProperty picture_props[] = {
       {"id", zx_utf8(r, "entity-picture-open")},
       {"className", zx_utf8(r, "entity-profile-picture")},
@@ -49,6 +50,7 @@ static ZxValue identity(ZxRuntime *r, ZxValue state) {
   };
   ZxUiProperty name_props[] = {
       {"id", zx_utf8(r, "entity-name")},
+      {"when", show_name},
       {"type", zx_utf8(r, "text")},
       {"autocomplete", zx_utf8(r, "nickname")},
       {"value", field(r, state, "name")},
@@ -68,7 +70,7 @@ static ZxValue identity(ZxRuntime *r, ZxValue state) {
   ZxValue children[] = {
       zx_ui_element(r, "div", avatar_props, COUNT(avatar_props), avatar_children,
                     COUNT(avatar_children)),
-      label(r, "entity-name", field(r, state, "nameLabel")),
+      label(r, "entity-name", field(r, state, "nameLabel"), show_name),
       zx_ui_element(r, "input", name_props, COUNT(name_props), NULL, 0),
       zx_ui_element(r, "button", save_props, COUNT(save_props), &save_text, 1),
       field(r, state, "language"),

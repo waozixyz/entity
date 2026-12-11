@@ -59,6 +59,7 @@ export function NativeProfileScreen(props: {
   pictureApp: () => string;
   onBack?: () => void;
   fill?: boolean;
+  requireAccountForName?: boolean;
   unlocked?: (app: string) => boolean;
   actions?: Element;
 }): Element {
@@ -146,6 +147,7 @@ export function NativeProfileScreen(props: {
         choosing.value = true;
       }
     },
+    showName: () => !props.requireAccountForName || profile.value.owner_id !== "",
     nameLabel: word("name"),
     name: () => draftName.value,
     setName: (value: string) => {
