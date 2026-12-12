@@ -34,13 +34,10 @@ profile_dew_plan_switch|Seu tempo pago restante continua valendo, convertido par
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Atualizar
 dew_other_coin_button|Comprar com outra moeda
-referral_title|Minhas indicações
-referral_terms|Convide sem limite. Ganhe 5% em Dew nas compras pagas. Cada amigo recebe 20 Dew imediatamente ao aceitar.
 referral_signin|Entre para aceitar ou convidar
 referral_success|Aceito: seus 20 Dew de boas-vindas foram creditados.
 referral_error|Não foi possível concluir. Confira o código e a conexão e tente novamente. Sua conta só pode ter um indicador.
 referral_copy_code|Copiar código
-referral_share|Copiar link
 referral_earned|Total ganho
 referral_adjustments|Ajustes de reembolso / compensação pendente
 referral_bound|Sua conta já tem um indicador.
@@ -50,7 +47,9 @@ referral_confirm|Aceitar permanentemente o indicador deste código? Ele verá se
 referral_accept|Confirmar indicador e receber 20 Dew
 referral_review|Revisar convite
 referral_accepted|Quem aceitou
-referral_empty|Nenhum convite aceito ainda.
 referral_next|Próxima página
 referral_pending|Convite pendente
 referral_issuer|As indicações exigem o nó https://api.waozi.xyz. Altere o nó da conta no Perfil.
+referral_enter|Código de um amigo
+referral_cycle|Você não pode usar seu próprio código nem o de alguém que convidou.
+panel_loading|Carregando…

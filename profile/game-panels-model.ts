@@ -588,6 +588,11 @@ export function rankingRows(
   if (!Array.isArray(people) || !Array.isArray(scores) || !accountID(owner)) {
     return undefined;
   }
+  const friendsById: { [key: string]: Fields } = {};
+  for (let i = 0; i < people.length && i < 512; i++) {
+    const friend = fields(people[i]);
+    friendsById[rankId(friend)] = friend;
+  }
   const rows: RankRow[] = [],
     seen: { [key: string]: boolean } = {};
   const append = (item: unknown, value: number, own: boolean) => {
@@ -597,17 +602,14 @@ export function rankingRows(
       return;
     }
     seen[id] = true;
-    let icon = amount(row.profile_icon),
+    const friend = fields(friendsById[id]),
+      handle = text(row.alias) || text(friend.alias) || text(friend.username),
+      name = text(friend.display_name) || text(row.display_name) || text(friend.name),
+      icon = amount(row.profile_icon) > 0 ? amount(row.profile_icon) : amount(friend.profile_icon),
       gameIcon = amount(row.game_icon);
-    for (let i = 0; icon <= 0 && i < people.length; i++) {
-      const friend = fields(people[i]);
-      if (rankId(friend) === id) {
-        icon = amount(friend.profile_icon);
-      }
-    }
     rows.push({
       id,
-      name: text(row.alias) !== "" ? "@" + text(row.alias) : id.slice(0, 12),
+      name: name || (handle ? (handle.startsWith("@") ? handle : "@" + handle) : id.slice(0, 12)),
       value,
       icon: icon >= 0 && icon <= 142 ? icon : 0,
       gameIcon: gameIcon >= 1 && gameIcon <= 8 ? gameIcon : 0,

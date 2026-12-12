@@ -12,6 +12,7 @@ import {
   refreshReferrals,
   referralBusy,
   referralError,
+  rejectedInvite,
   referralGift,
   referralOrigin,
   referralOwner,
@@ -132,9 +133,9 @@ export function referralPanel(props: {
   const wrongNode = () =>
     referralOrigin.value !== "" && referralOrigin.value !== DewNode;
   const me = () => referralSummary.value;
-  const emptyList = () => {
-    const listing = referralPage.value;
-    return listing !== undefined && listing.people.length === 0;
+  const invalid = () => {
+    const input = invitationCode(code.value);
+    return input !== "" && (input === me()?.code || input === rejectedInvite.value);
   };
   const bound = () => referralGift.value || (me()?.referrer || "") !== "";
   const eligible = () =>
@@ -147,8 +148,7 @@ export function referralPanel(props: {
     frame,
     view: (
       <section className="entity-game-card">
-        <h2>{word("title")}</h2>
-        <p>{word("terms")}</p>
+        <h2 id="entity-invite-title">{word("code")}</h2>
         {wrongNode() ? (
           <p role="status">{word("issuer")}</p>
         ) : !connected() ? (
@@ -166,6 +166,9 @@ export function referralPanel(props: {
           </div>
         ) : (
           <div>
+            <p role="status" when={me() === undefined && !referralError.value}>
+              {panelText(props.language, "panel_loading")}
+            </p>
             <p id="entity-referrals-gift" role="status" when={referralGift.value}>
               {word("success")}
             </p>
@@ -175,16 +178,10 @@ export function referralPanel(props: {
             <p role="alert" when={writeFailed.value}>
               {t(props.locale(), "save_error")}
             </p>
-            <button
-              id="entity-referrals-refresh"
-              onClick={refreshReferrals}
-              disabled={referralBusy.value}
-            >
-              {panelText(props.language, "elist_refresh")}
-            </button>
             <div when={me() !== undefined}>
-              <p id="entity-referrals-own-code">{me()?.code || ""}</p>
+              <p className="entity-invite-code" id="entity-referrals-own-code">{me()?.code || ""}</p>
               <button
+                className="mui-filled"
                 onClick={() => {
                   const current = me();
                   if (current !== undefined) copy(current.code);
@@ -192,18 +189,7 @@ export function referralPanel(props: {
               >
                 {word("copy_code")}
               </button>
-              <button
-                onClick={() => {
-                  const current = me();
-                  if (current !== undefined)
-                    copy(
-                      current.link + "?platform=" + props.platform + "&app=" + props.app
-                    );
-                }}
-              >
-                {word("share")}
-              </button>
-              <p>
+              <p when={(me()?.earned || 0) > 0}>
                 {word("earned")} {DewFormat(me()?.earned || 0, undefined, "Dew")}
               </p>
               <p when={(me()?.reversed || 0) > 0 || (me()?.offset || 0) > 0}>
@@ -211,21 +197,22 @@ export function referralPanel(props: {
                 / {DewFormat(me()?.offset || 0, undefined, "Dew")}
               </p>
             </div>
-            <p id="entity-referrals-bound" when={bound()}>
+            <p id="entity-referrals-bound" when={bound() && !referralGift.value}>
               {word("bound")}
             </p>
             <p when={!bound() && !allowed}>{word("store")}</p>
-            <div when={eligible()}>
-              <label htmlFor="entity-referrals-invitation">{word("code")}</label>
+            <div className="entity-invite-form" when={eligible()}>
+              <label htmlFor="entity-referrals-invitation">{word("enter")}</label>
               <input
                 id="entity-referrals-invitation"
                 value={code.value}
                 onInput={edit}
                 maxlength={512}
               />
+              <p role="alert" when={invalid()}>{word("cycle")}</p>
               <button
                 id="entity-referrals-review"
-                when={confirmed.value === "" && invitationCode(code.value) !== ""}
+                when={confirmed.value === "" && !invalid() && invitationCode(code.value) !== ""}
                 onClick={() => {
                   confirmed.value = invitationCode(code.value);
                 }}
@@ -233,7 +220,6 @@ export function referralPanel(props: {
                 {word("review")}
               </button>
               <div when={confirmed.value !== ""}>
-                <p>{confirmed.value}</p>
                 <p>{word("confirm")}</p>
                 <button
                   id="entity-referrals-accept"
@@ -251,11 +237,10 @@ export function referralPanel(props: {
                 </button>
               </div>
             </div>
-            <h3>{word("accepted")}</h3>
-            <p when={emptyList()}>{word("empty")}</p>
+            <h3 when={(referralPage.value?.people || []).length > 0}>{word("accepted")}</h3>
             {(referralPage.value?.people || []).map((person) => (
               <div className="entity-game-row" key={person.owner}>
-                <p id={"entity-referrals-accepted-" + person.owner}>{person.name}</p>
+                <p className="entity-game-name" id={"entity-referrals-accepted-" + person.owner}>{person.name}</p>
                 <time id={"entity-referrals-accepted-date-" + person.owner}>{person.date}</time>
               </div>
             ))}

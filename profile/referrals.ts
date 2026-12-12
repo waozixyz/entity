@@ -129,6 +129,7 @@ interface Job {
   owner: string;
   origin: string;
   client: string;
+  parameter: string;
 }
 let deps: ProfileSyncDeps | undefined, scope: ProfileSyncScope | undefined;
 let job: Job | undefined,
@@ -142,6 +143,7 @@ export const referralSummary = signal<Summary | undefined>(undefined),
   referralPage = signal<Page | undefined>(undefined);
 export const referralGift = signal(false),
   referralError = signal(false),
+  rejectedInvite = signal(""),
   referralBusy = signal(false);
 
 export function connectReferrals(value: ProfileSyncDeps): void {
@@ -156,6 +158,7 @@ function reset(): void {
   referralSummary.value = undefined;
   referralPage.value = undefined;
   referralGift.value = false;
+  rejectedInvite.value = "";
   referralError.value = false;
   referralBusy.value = false;
   referralScope.value++;
@@ -217,7 +220,7 @@ function request(kind: Kind, parameter = "", app = ""): boolean {
     },
     { start, poll, cancel }
   );
-  job = { kind, operation, owner: s.owner, origin: s.origin, client: clientId };
+  job = { kind, operation, parameter, owner: s.owner, origin: s.origin, client: clientId };
   referralError.value = false;
   referralBusy.value = true;
   return true;
@@ -247,7 +250,7 @@ export function claimReferral(
     me !== undefined &&
     !me.referrer &&
     !referralGift.value &&
-    code !== "" &&
+    code !== "" && code !== me.code && code !== rejectedInvite.value &&
     request("claim", code, app)
   );
 }
@@ -313,6 +316,11 @@ export function pumpReferrals(next: ProfileSyncScope | undefined): boolean {
       refreshReferrals();
       return true;
     }
+  }
+  if (active.kind === "claim" && reply.state === "ready" && reply.status === 409 &&
+      (reply.body.includes("referral_cycle") || reply.body.includes("self_referral"))) {
+    rejectedInvite.value = active.parameter;
+    return true;
   }
   referralError.value = true;
   return true;

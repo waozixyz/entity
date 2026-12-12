@@ -26,6 +26,8 @@ import { pumpReferrals } from "./profile/referrals";
 // profile, account and pictures are the same documents the Entity app uses.
 
 export interface HostedProfile {
+  // True when the game already calls pumpAccounts on every frame.
+  hostPumpsAccounts?: boolean;
   section?: string;
   invitation?: string;
   edition?: string;
@@ -52,9 +54,10 @@ export function pumpAccounts(): boolean {
   const session = accountSession();
   const levelsChanged = pumpLevelRecords(session === undefined ? "" : session.owner);
   const adoptionChanged = session !== undefined && pumpLevelAdoption(session.owner);
-  const publicationsChanged = pumpLevelPublications(syncScope());
-  const referralsChanged = pumpReferrals(syncScope());
-  const servicesChanged = pumpGameServices(syncScope(), profileSyncStatus.value === "failed");
+  const scope = syncScope();
+  const publicationsChanged = pumpLevelPublications(scope);
+  const referralsChanged = pumpReferrals(scope);
+  const servicesChanged = pumpGameServices(scope, profileSyncStatus.value === "failed");
   const updated = servicesChanged || levelsChanged || adoptionChanged || publicationsChanged || referralsChanged || changed;
   if (updated) hostedRevision++;
   return updated;
@@ -131,14 +134,16 @@ export function profileView(options: HostedProfile): Element | undefined {
   }
   const app = options.app;
   const style = theme.style + hostStyle(options) + (gamePanels ? "height:100%;width:100%;" : "");
+  let panelBack: () => boolean = () => false;
   const content = gamePanels ? <GamePanels
+    registerBack={(back: () => boolean) => { panelBack = back; }}
     section={options.section ?? "profile"}
     edition={options.edition ?? ""}
     app={app}
     invitation={options.invitation ?? ""}
     language={options.language}
     locale={locale}
-    profileScreen={(active) => <NativeProfileScreen active={active} fill={true} locale={locale} pictureApp={() => app} requireAccountForName={true} />}
+    profileScreen={(active, actions) => <NativeProfileScreen actions={actions} active={active} fill={true} locale={locale} pictureApp={() => app} requireAccountForName={true} />}
   /> : <NativeProfileScreen
     active={() => true}
     fill={true}
@@ -150,9 +155,9 @@ export function profileView(options: HostedProfile): Element | undefined {
     <main
       className={theme.className}
       style={style}
+      onKeyDown={(event) => event.key === "Escape" && panelBack()}
       onFrame={() => {
-        pumpAccounts();
-        // The host can process the same services before presenting this view.
+        if (!options.hostPumpsAccounts) pumpAccounts();
         const changed = shownRevision !== hostedRevision;
         shownRevision = hostedRevision;
         return recordPictureAppUse(app) || changed;

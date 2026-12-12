@@ -34,13 +34,10 @@ profile_dew_plan_switch|Sisa waktu berbayar dikonversi sesuai harga paket ini.
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Perbarui
 dew_other_coin_button|Beli dengan koin lain
-referral_title|Referal saya
-referral_terms|Undang teman tanpa batas. Dapatkan 5% dalam Dew dari pembelian berbayar mereka. Setiap teman langsung mendapat 20 Dew saat menerima.
 referral_signin|Masuk untuk menerima atau mengundang
 referral_success|Diterima: hadiah sambutan 20 Dew sudah dikreditkan.
 referral_error|Permintaan gagal. Periksa kode dan koneksi, lalu coba lagi. Akun hanya boleh memiliki satu pengundang.
 referral_copy_code|Salin kode undangan
-referral_share|Salin tautan undangan
 referral_earned|Total diperoleh
 referral_adjustments|Penyesuaian pengembalian / kompensasi tertunda
 referral_bound|Akun Anda sudah memiliki pengundang.
@@ -50,7 +47,9 @@ referral_confirm|Terima pengundang kode ini secara permanen? Mereka akan melihat
 referral_accept|Konfirmasi pengundang dan terima 20 Dew
 referral_review|Tinjau undangan
 referral_accepted|Siapa yang menerima
-referral_empty|Belum ada undangan yang diterima.
 referral_next|Halaman berikutnya
 referral_pending|Undangan tertunda
 referral_issuer|Referal memerlukan node akun https://api.waozi.xyz. Ubah node di Profil.
+referral_enter|Kode teman
+referral_cycle|Kamu tidak bisa memakai kodemu sendiri atau kode orang yang kamu undang.
+panel_loading|Memuat…

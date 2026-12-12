@@ -34,13 +34,10 @@ profile_dew_plan_switch|Оставшееся оплаченное время с�
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Обновить
 dew_other_coin_button|Купить за другую монету
-referral_title|Мои приглашения
-referral_terms|Приглашайте без ограничений. Получайте 5% в Dew с оплаченных покупок друзей. Каждый друг сразу получает 20 Dew при принятии.
 referral_signin|Войдите, чтобы принять или пригласить
 referral_success|Принято: приветственные 20 Dew зачислены.
 referral_error|Запрос не выполнен. Проверьте код и соединение, затем повторите. У аккаунта может быть только один пригласивший.
 referral_copy_code|Скопировать код
-referral_share|Скопировать ссылку
 referral_earned|Всего заработано
 referral_adjustments|Возвраты / ожидающий зачёт
 referral_bound|У вашего аккаунта уже есть пригласивший.
@@ -50,7 +47,9 @@ referral_confirm|Навсегда подтвердить пригласивше�
 referral_accept|Подтвердить и получить 20 Dew
 referral_review|Проверить приглашение
 referral_accepted|Кто принял
-referral_empty|Пока никто не принял приглашение.
 referral_next|Следующая страница
 referral_pending|Ожидающее приглашение
 referral_issuer|Для приглашений нужен узел https://api.waozi.xyz. Измените узел аккаунта в профиле.
+referral_enter|Код друга
+referral_cycle|Нельзя использовать свой код или код приглашённого вами человека.
+panel_loading|Загрузка…

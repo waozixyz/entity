@@ -75,6 +75,12 @@ export function AccountSection(props: {
         <p role="alert">{t(props.locale(), "account_write_error")}</p>
         <button disabled={busy()} onClick={retrySharedAccount}>{t(props.locale(), "save")}</button>
       </div>
+      <div
+        className="entity-account-actions"
+        when={ready() && props.actions !== undefined}
+      >
+        {props.actions}
+      </div>
       <div className="entity-account-actions" when={ready()}>
         <button
           when={accountOwner.value === ""}
@@ -108,12 +114,6 @@ export function AccountSection(props: {
         >
           {t(props.locale(), "account_sign_out")}
         </button>
-      </div>
-      <div
-        className="entity-account-actions"
-        when={ready() && props.actions !== undefined}
-      >
-        {props.actions}
       </div>
       <Dialog
         id="entity-account-confirm"

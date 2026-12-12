@@ -5,20 +5,31 @@
   height: 100%;
   min-height: 0;
 }
-.entity-game-tabs {
+.entity-game-actions {
   display: flex;
-  flex-shrink: 0;
-  gap: 8px;
-  padding: 8px;
-  border-bottom: 1px solid var(--mui-divider);
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  border-radius: 12px;
 }
-.entity-game-tabs button {
-  flex: 1;
-}
-.entity-game-tabs button[aria-pressed="true"] {
+.entity-game-panels .entity-game-actions button {
+  background: var(--mui-surface);
   color: var(--mui-primary-main);
-  background: var(--mui-hover);
+  border-radius: 8px;
+  padding: 0 16px;
+  width: 100%;
+  min-height: 44px;
+}
+.entity-invite-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+}
+.entity-invite-form input,
+.entity-game-card > button {
+  width: 100%;
+  box-sizing: border-box;
 }
 .entity-game-content {
   padding: 16px;
@@ -84,28 +95,37 @@
   background: white;
   max-width: 100%;
 }
-.entity-game-ranking {
-  width: 100%;
-  border-collapse: collapse;
+.entity-game-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
 }
-.entity-game-ranking td,
-.entity-game-ranking th {
-  padding: 10px 6px;
-  text-align: start;
+.entity-game-heading {
+  color: var(--mui-primary-main);
+  font-size: 14px;
 }
-.entity-game-ranking td:last-child,
-.entity-game-ranking th:last-child {
-  text-align: end;
+.entity-game-place {
+  width: 28px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.entity-game-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .entity-game-own {
   background: var(--mui-hover);
   font-weight: 600;
 }
-.entity-game-person {
-  display: flex;
-  gap: 8px;
-  align-items: center;
+.entity-invite-code {
+  font-family: monospace;
   overflow-wrap: anywhere;
+  padding: 12px;
+  background: var(--mui-background);
+  border-radius: 8px;
 }
 .entity-game-storage {
   display: flex;

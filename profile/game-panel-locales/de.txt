@@ -34,13 +34,10 @@ profile_dew_plan_switch|Deine verbleibende bezahlte Zeit wird übernommen und au
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Aktualisieren
 dew_other_coin_button|Mit anderem Coin kaufen
-referral_title|Meine Empfehlungen
-referral_terms|Lade unbegrenzt Freunde ein. Erhalte 5% in Dew auf ihre bezahlten Käufe. Jeder Freund erhält beim Annehmen sofort 20 Dew.
 referral_signin|Zum Annehmen oder Einladen anmelden
 referral_success|Angenommen: Deine 20 Dew Willkommensgutschrift ist da.
 referral_error|Anfrage fehlgeschlagen. Code und Verbindung prüfen und erneut versuchen. Pro Konto ist nur ein Werber möglich.
 referral_copy_code|Einladungscode kopieren
-referral_share|Einladungslink kopieren
 referral_earned|Insgesamt verdient
 referral_adjustments|Erstattungen / ausstehender Ausgleich
 referral_bound|Dein Konto hat bereits einen Werber.
@@ -50,7 +47,9 @@ referral_confirm|Den Werber dieses Codes dauerhaft bestätigen? Er sieht deinen 
 referral_accept|Werber bestätigen und 20 Dew erhalten
 referral_review|Einladung prüfen
 referral_accepted|Wer angenommen hat
-referral_empty|Noch keine angenommenen Einladungen.
 referral_next|Nächste Seite
 referral_pending|Ausstehende Einladung
 referral_issuer|Empfehlungen erfordern den Konto-Knoten https://api.waozi.xyz. Ändere den Knoten im Profil.
+referral_enter|Code eines Freundes
+referral_cycle|Du kannst weder deinen eigenen Code noch den einer von dir eingeladenen Person verwenden.
+panel_loading|Wird geladen…

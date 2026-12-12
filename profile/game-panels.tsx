@@ -50,26 +50,29 @@ function object(raw: unknown): unknown {
 }
 
 export function GamePanels(props: {
+  registerBack: (back: () => boolean) => void;
   section: string;
   edition: string;
   app: string;
   invitation: string;
   language: string;
   locale: () => number;
-  profileScreen: (active: () => boolean) => Element;
+  profileScreen: (active: () => boolean, actions: Element) => Element;
 }) {
   const section = signal(
     props.section === "dew" || props.section === "leaderboard" || props.section === "referrals"
       ? props.section
       : "profile"
   );
+  const dewPage = signal("overview");
+  const buying = () => section.value === "dew" && dewPage.value === "buy";
   const revision = signal(0),
     selected = signal("500"),
     confirming = signal("");
   const storage = documents("entity");
   let owner = "",
     origin = "",
-    snapshot = "",
+    ranksReady = false,
     lastPoll = 0,
     refreshed = false;
   let account: DewAccount | undefined,
@@ -109,6 +112,8 @@ export function GamePanels(props: {
     dewError = false;
     addressError = false;
     refreshed = false;
+    ranksReady = false;
+    dewPage.value = "overview";
     selected.value = "500";
     confirming.value = "";
     copied = false;
@@ -131,7 +136,7 @@ export function GamePanels(props: {
     }
     if (section.value === "dew" && origin === DewNode) {
       panelRequest("dew-account", "", true);
-      if (direct()) {
+      if (buying() && direct()) {
         panelRequest("dew-address", "", true);
         panelRequest("dew-deposits", "", true);
       }
@@ -143,9 +148,22 @@ export function GamePanels(props: {
   };
   const choose = (next: string) => {
     section.value = next;
+    ranksReady = false;
+    dewPage.value = "overview";
     refreshed = false;
     confirming.value = "";
   };
+  const openDew = (page: string) => {
+    dewPage.value = page;
+    confirming.value = "";
+    if (page === "buy") refreshed = false;
+  };
+  props.registerBack(() => {
+    if (section.value === "profile") return false;
+    if (section.value === "dew" && dewPage.value !== "overview") openDew("overview");
+    else choose("profile");
+    return true;
+  });
   const updateQr = (value: string) => {
     if (value === qrValue) {
       return;
@@ -229,10 +247,12 @@ export function GamePanels(props: {
     active: () => section.value === "referrals", profile: () => choose("profile"), resume: () => choose("referrals"),
   });
   const frame = () => {
-    const referralChanged = referrals.frame();
+    let changed = referrals.frame();
+    const previousPurchase = purchaseState, previousPlay = playStatus, previousProducts = playState;
     const now = Date.now();
     if (owner !== accountOwner.value || origin !== currentOrigin()) {
       reset();
+      changed = true;
     }
     if (purchase !== undefined && current()) {
       purchase.pump();
@@ -246,9 +266,10 @@ export function GamePanels(props: {
       const reply = fields(object(timedClipboard('{"command":"status"}')));
       copyPending = reply.state === "pending";
       copied = reply.state === "done";
+      changed = !copyPending || changed;
     }
     if (
-      (section.value === "dew" || section.value === "leaderboard") &&
+      (section.value === "dew" || (section.value === "leaderboard" && !ranksReady)) &&
       current() &&
       (!refreshed || now - lastPoll >= 250)
     ) {
@@ -262,19 +283,21 @@ export function GamePanels(props: {
           response.owner === owner && response.status === "done"
             ? parseAccount(response.body, owner)
             : undefined;
+        const failed = response.status === "failed" || (response.status === "done" && parsed === undefined);
+        changed = changed || failed !== dewError || (parsed !== undefined && JSON.stringify(account) !== JSON.stringify(parsed));
         if (parsed !== undefined) {
           account = parsed;
         }
-        dewError =
-          response.status === "failed" ||
-          (response.status === "done" && parsed === undefined);
-        if (direct()) {
+        dewError = failed;
+        if (buying() && direct()) {
           const address = panelReply(panelRequest("dew-address", "", false));
           const value =
             address.owner === owner && address.status === "done"
               ? parseFunding(address.body, owner)
               : undefined;
+          const previousError = addressError;
           if (value !== undefined) {
+            changed = changed || JSON.stringify(funding) !== JSON.stringify(value);
             funding = value;
           }
           addressError =
@@ -282,8 +305,11 @@ export function GamePanels(props: {
             (address.status === "done" && value === undefined);
           const receipt = panelReply(panelRequest("dew-deposits", "", false));
           if (receipt.status === "done" && receipt.owner === owner) {
-            deposits = parseDeposits(receipt.body);
+            const next = parseDeposits(receipt.body);
+            changed = changed || JSON.stringify(deposits) !== JSON.stringify(next);
+            deposits = next;
           }
+          changed = changed || previousError !== addressError;
         }
       } else if (section.value === "leaderboard") {
         const people = panelReply(panelRequest("friends", "", false)),
@@ -295,6 +321,7 @@ export function GamePanels(props: {
           people.owner === owner &&
           scores.owner === owner
         ) {
+          ranksReady = true;
           ranks = rankingRows(
             people.body,
             scores.body,
@@ -305,43 +332,29 @@ export function GamePanels(props: {
             typeof own.skin === "number" ? own.skin : -1
           );
         }
+        const previousError = rankError;
         rankError =
           people.status === "failed" ||
           scores.status === "failed" ||
           (people.status === "done" && scores.status === "done" && ranks === undefined);
+        ranksReady = ranksReady || rankError;
+        changed = changed || ranksReady || previousError !== rankError;
       }
     }
     play(now);
-    const intent =
-      current() && direct() && funding !== undefined
-        ? topupIntent(funding, typedDew(selected.value), props.language, true)
-        : undefined;
-    if (intent !== undefined && intent.atomic >= funding!.minimumAtomic) {
-      updateQr(intent.monero);
+    if (buying() && current() && direct() && funding !== undefined) {
+      const intent = topupIntent(funding, typedDew(selected.value), props.language, true);
+      if (intent !== undefined && intent.atomic >= funding.minimumAtomic && intent.monero !== qrValue) {
+        updateQr(intent.monero);
+        changed = true;
+      }
     }
-    const next = JSON.stringify({
-      owner,
-      origin,
-      section: section.value,
-      account,
-      funding,
-      deposits,
-      ranks,
-      rankError,
-      dewError,
-      addressError,
-      playState,
-      playStatus,
-      qrPath,
-      copied,
-      purchase: purchase === undefined ? "" : purchase.state()
-    });
-    if (next === snapshot) {
-      return referralChanged;
+    if (changed || previousPurchase !== purchaseState || previousPlay !== playStatus ||
+        (buying() && previousProducts !== playState)) {
+      revision.value++;
+      return true;
     }
-    snapshot = next;
-    revision.value++;
-    return true;
+    return false;
   };
   const buy = (product: string) => {
     if (props.edition !== "gplay" || !current() || playPackSize(product) === 0) {
@@ -371,40 +384,28 @@ export function GamePanels(props: {
     return (
       <section className="entity-game-card">
         <h2>{word("profile_leaderboard_title")}</h2>
-        <p>Shovey</p>
+        {!ranksReady && ranks === undefined && <p role="status">{word("panel_loading")}</p>}
         {rankError && <p role="status">{word("leaderboard_refresh_failed")}</p>}
-        <table className="entity-game-ranking">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>{word("profile_friends_title")}</th>
-              <th>{word("leaderboard_levels")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(ranks === undefined ? [] : ranks).map((row, index) => (
-              <tr key={row.id} className={row.own ? "entity-game-own" : ""}>
-                <td>{index + 1}</td>
-                <td>
-                  <span className="entity-game-person">
-                    <ProfilePicture
-                      choice={() =>
-                        props.app === "shovey" && row.gameIcon >= 1 && row.gameIcon <= 8
-                          ? withSetPicture(defaultPicture(), row.gameIcon - 1)
-                          : pictureFromHost(String(row.icon))
-                      }
-                      size={32}
-                      label={() => row.name}
-                      avatar={true}
-                    />
-                    {row.name}
-                  </span>
-                </td>
-                <td>{row.value}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="entity-game-row entity-game-heading">
+          <span className="entity-game-place">#</span>
+          <span className="entity-game-name">{word("profile_friends_title")}</span>
+          <span>{word("leaderboard_levels")}</span>
+        </div>
+        {(ranks === undefined ? [] : ranks).map((row, index) => (
+          <div key={row.id} className={row.own ? "entity-game-row entity-game-own" : "entity-game-row"}>
+            <span className="entity-game-place">{index + 1}</span>
+            <ProfilePicture
+              choice={() => props.app === "shovey" && row.gameIcon >= 1 && row.gameIcon <= 8
+                ? withSetPicture(defaultPicture(), row.gameIcon - 1)
+                : pictureFromHost(String(row.icon))}
+              size={32}
+              label={() => row.name}
+              avatar={true}
+            />
+            <span className="entity-game-name" id={"entity-rank-name-" + row.id}>{row.name}</span>
+            <strong>{row.value}</strong>
+          </div>
+        ))}
       </section>
     );
   };
@@ -413,16 +414,16 @@ export function GamePanels(props: {
     const plan = account,
       address = funding;
     const intent =
-      direct() && address !== undefined
+      buying() && direct() && address !== undefined
         ? topupIntent(address, typedDew(selected.value), props.language, true)
         : undefined;
     const state = fields(playState),
-      products = playOffers(playState);
+      products = buying() && props.edition === "gplay" ? playOffers(playState) : [];
     const pending = purchase !== undefined && purchase.current() !== undefined;
     const busy = purchase !== undefined && purchase.busy();
     return (
       <section className="entity-game-dew">
-        <div className="entity-game-card">
+        {dewPage.value === "overview" && <div className="entity-game-card">
           <h2>{word("profile_dew_title")}</h2>
           <strong className="entity-game-balance">
             {plan === undefined ? "—" : DewFormat(plan.balance.units)} Dew
@@ -441,8 +442,14 @@ export function GamePanels(props: {
           {plan !== undefined && plan.usedBytes >= plan.limitBytes && (
             <p>{word("profile_dew_full")}</p>
           )}
-        </div>
-        <div className="entity-game-card">
+          <button id="entity-buy-dew" className="mui-filled" onClick={() => openDew("buy")}>
+            {word("profile_dew_buy")}
+          </button>
+          <button id="entity-dew-plans" disabled={plan === undefined} onClick={() => openDew("plans")}>
+            {word("profile_dew_plans")}
+          </button>
+        </div>}
+        {buying() && <div className="entity-game-card">
           <h2>{word("profile_dew_buy")}</h2>
           {props.edition === "gplay" ? (
             <div>
@@ -572,8 +579,8 @@ export function GamePanels(props: {
                 ))}
             </div>
           ) : undefined}
-        </div>
-        {plan !== undefined && (
+        </div>}
+        {dewPage.value === "plans" && plan !== undefined && (
           <div className="entity-game-card">
             <h2>{word("profile_dew_plans")}</h2>
             <p>{word("profile_dew_rates")}</p>
@@ -651,47 +658,34 @@ export function GamePanels(props: {
       </section>
     );
   };
-  const profileContent = props.profileScreen(() => section.value === "profile");
+  const actions = (
+    <div className="entity-game-actions">
+      <button id="entity-dew" onClick={() => choose("dew")}>
+        Dew
+      </button>
+      <button id="entity-leaderboard" onClick={() => choose("leaderboard")}>
+        {word("profile_leaderboard_title")}
+      </button>
+      <button id="entity-invite-code" onClick={() => choose("referrals")}>
+        {word("referral_code")}
+      </button>
+    </div>
+  );
+  const profileContent = props.profileScreen(() => section.value === "profile", actions);
   const referralsContent = <div className="entity-game-content">{referrals.view}</div>;
   return (
     <div className="entity-game-panels" onFrame={frame}>
-      <nav className="entity-game-tabs">
-        <button
-          aria-pressed={section.value === "profile"}
-          onClick={() => choose("profile")}
-        >
-          {t(props.locale(), "profile")}
-        </button>
-        <button aria-pressed={section.value === "dew"} onClick={() => choose("dew")}>
-          Dew
-        </button>
-        <button
-          aria-pressed={section.value === "leaderboard"}
-          onClick={() => choose("leaderboard")}
-        >
-          {word("profile_leaderboard_title")}
-        </button>
-        <button id="entity-referrals-tab" aria-pressed={section.value === "referrals"} onClick={() => choose("referrals")}>
-          {word("referral_title")}
-        </button>
-      </nav>
       {section.value === "profile" ? profileContent : section.value === "referrals" ? referralsContent : (
         <div className="entity-game-content">
-          <button onClick={refresh} disabled={!connected()}>
-            {word("elist_refresh")}
-          </button>
           {!connected() || (section.value === "dew" && currentOrigin() !== DewNode) ? (
             <div className="entity-game-card">
-              <p>{word("profile_dew_connect")}</p>
+              <h2>{section.value === "dew" ? "Dew" : word("profile_leaderboard_title")}</h2>
+              {connected() && <p>{word("profile_dew_connect")}</p>}
               <button onClick={() => choose("profile")}>
-                {t(props.locale(), "sign_in")}
+                {t(props.locale(), connected() ? "profile" : "sign_in")}
               </button>
             </div>
-          ) : section.value === "dew" ? (
-            showDew()
-          ) : (
-            showRanks()
-          )}
+          ) : section.value === "dew" ? showDew() : showRanks()}
         </div>
       )}
     </div>
