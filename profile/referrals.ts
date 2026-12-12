@@ -317,10 +317,13 @@ export function pumpReferrals(next: ProfileSyncScope | undefined): boolean {
       return true;
     }
   }
-  if (active.kind === "claim" && reply.state === "ready" && reply.status === 409 &&
-      (reply.body.includes("referral_cycle") || reply.body.includes("self_referral"))) {
-    rejectedInvite.value = active.parameter;
-    return true;
+  if (active.kind === "claim" && reply.state === "error" && reply.status === 409 && reply.body) {
+    const problem = parseJson(reply.body);
+    const reason = problem.ok ? text(fields(problem.value).error) : "";
+    if (reason === "referral_cycle" || reason === "self_referral") {
+      rejectedInvite.value = active.parameter;
+      return true;
+    }
   }
   referralError.value = true;
   return true;
