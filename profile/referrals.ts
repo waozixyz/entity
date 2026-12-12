@@ -105,7 +105,7 @@ function accepted(value: unknown): Page | undefined {
       !alphabet(date.slice(0, 4) + date.slice(5, 7) + date.slice(8, 10), digits, 8, 8)
     )
       return undefined;
-    people.push({ owner, name: name || owner, date });
+    people.push({ owner, name: name && name !== owner ? name : owner.slice(0, 12), date: date.slice(0, 10) });
   }
   return { people, cursor };
 }

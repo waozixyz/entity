@@ -1,5 +1,6 @@
 profile_leaderboard_title|Bestenliste
 profile_friends_title|Freunde
+leaderboard_you|Du
 leaderboard_levels|Level
 leaderboard_refresh_failed|Die Rangliste konnte nicht aktualisiert werden.
 profile_dew_title|Dew-Guthaben

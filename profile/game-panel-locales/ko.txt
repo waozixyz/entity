@@ -1,5 +1,6 @@
 profile_leaderboard_title|순위표
 profile_friends_title|친구
+leaderboard_you|나
 leaderboard_levels|레벨
 leaderboard_refresh_failed|순위표를 새로 고칠 수 없습니다.
 profile_dew_title|Dew 잔액

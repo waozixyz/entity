@@ -1,5 +1,6 @@
 profile_leaderboard_title|排行榜
 profile_friends_title|好友
+leaderboard_you|你
 leaderboard_levels|关卡
 leaderboard_refresh_failed|无法刷新排行榜。
 profile_dew_title|Dew余额

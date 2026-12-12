@@ -1,5 +1,6 @@
 profile_leaderboard_title|Classement
 profile_friends_title|Amis
+leaderboard_you|Vous
 leaderboard_levels|Niveaux
 leaderboard_refresh_failed|Impossible de mettre à jour le classement.
 profile_dew_title|Solde Dew

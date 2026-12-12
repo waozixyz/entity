@@ -27,9 +27,34 @@
   padding-top: 20px;
 }
 .entity-invite-form input,
+.entity-invite-form button,
+.entity-invite-share button,
 .entity-game-card > button {
   width: 100%;
   box-sizing: border-box;
+}
+.entity-game-card input {
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--mui-background);
+  border: 1px solid var(--mui-primary-main);
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 14px;
+}
+.entity-invite-share {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.entity-game-card h3 {
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 22px;
+}
+.entity-game-row time {
+  font-size: 13px;
+  flex-shrink: 0;
 }
 .entity-game-content {
   padding: 16px;
@@ -118,9 +143,12 @@
 }
 .entity-game-own {
   background: var(--mui-hover);
-  font-weight: 600;
+  color: var(--mui-primary-main);
 }
 .entity-invite-code {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
   font-family: monospace;
   overflow-wrap: anywhere;
   padding: 12px;

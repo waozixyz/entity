@@ -1,5 +1,6 @@
 profile_leaderboard_title|Leaderboard
 profile_friends_title|Friends
+leaderboard_you|You
 leaderboard_levels|Levels
 leaderboard_refresh_failed|Could not refresh the leaderboard.
 profile_dew_title|Dew balance

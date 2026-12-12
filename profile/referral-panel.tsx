@@ -178,7 +178,7 @@ export function referralPanel(props: {
             <p role="alert" when={writeFailed.value}>
               {t(props.locale(), "save_error")}
             </p>
-            <div when={me() !== undefined}>
+            <div className="entity-invite-share" when={me() !== undefined}>
               <p className="entity-invite-code" id="entity-referrals-own-code">{me()?.code || ""}</p>
               <button
                 className="mui-filled"

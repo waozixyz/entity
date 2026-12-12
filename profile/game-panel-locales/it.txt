@@ -1,5 +1,6 @@
 profile_leaderboard_title|Classifica
 profile_friends_title|Amici
+leaderboard_you|Tu
 leaderboard_levels|Livelli completati
 leaderboard_refresh_failed|Impossibile aggiornare la classifica.
 profile_dew_title|Saldo Dew

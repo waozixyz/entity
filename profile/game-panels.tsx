@@ -399,10 +399,12 @@ export function GamePanels(props: {
                 ? withSetPicture(defaultPicture(), row.gameIcon - 1)
                 : pictureFromHost(String(row.icon))}
               size={32}
-              label={() => row.name}
+              label={() => row.own && !accountUsername.value ? word("leaderboard_you") : row.name}
               avatar={true}
             />
-            <span className="entity-game-name" id={"entity-rank-name-" + row.id}>{row.name}</span>
+            <span className="entity-game-name" id={"entity-rank-name-" + row.id}>
+              {row.own && !accountUsername.value ? word("leaderboard_you") : row.name}
+            </span>
             <strong>{row.value}</strong>
           </div>
         ))}

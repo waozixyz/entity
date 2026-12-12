@@ -1,5 +1,6 @@
 profile_leaderboard_title|Рейтинг
 profile_friends_title|Друзья
+leaderboard_you|Вы
 leaderboard_levels|Уровни
 leaderboard_refresh_failed|Не удалось обновить таблицу лидеров.
 profile_dew_title|Баланс Dew

@@ -1,5 +1,6 @@
 profile_leaderboard_title|Zebricek
 profile_friends_title|Pratele
+leaderboard_you|Vy
 leaderboard_levels|Úrovně
 leaderboard_refresh_failed|Žebříček se nepodařilo aktualizovat.
 profile_dew_title|Zůstatek Dew
