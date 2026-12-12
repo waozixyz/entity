@@ -84,6 +84,6 @@ export default (
         : undefined
     }
   >
-    <App />
+    {App()}
   </window>
 );
