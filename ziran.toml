@@ -6,7 +6,7 @@ entry = "entity.tsx"
 id = "entity"
 source = "app.tsx"
 api = 1
-sequence = 1
+sequence = 3
 ui = true
 
 [capabilities]

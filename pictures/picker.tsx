@@ -1,3 +1,4 @@
+import type { Element } from "ziran";
 import { gridRows } from "ziran/ui/grid";
 import { pictureSets, abstractCount } from "./sets";
 import { withPublicIcon, withSetPicture } from "./choice";
@@ -15,7 +16,7 @@ interface PickerProps {
   group: () => number;
   onGroup: (group: number) => void;
   width: () => number;
-  height: () => number;
+  backIcon: Element;
   allowed: () => number;
   disabled: () => boolean;
   unlocked: (app: string) => boolean;
@@ -84,9 +85,13 @@ export function PicturePicker(props: PickerProps) {
     const group = props.group();
     return group < 0 || props.unlocked(pictureSets[group].app) ? group : pictureGallery;
   };
-  const columns = (cell: number) =>
-    Math.max(1, Math.floor((props.width() + 8) / (cell + 8)));
-  const scrollHeight = () => `height:${props.height()}px`;
+  const wide = () => props.width() > 400;
+  const categorySize = () => (wide() ? 156 : 96);
+  const choiceSize = () => (wide() ? 92 : 64);
+  const columns = (cell: number) => {
+    const gap = wide() ? 12 : 8;
+    return Math.max(1, Math.floor((props.width() + gap) / (cell + gap)));
+  };
   const illustration = (group: number) =>
     group === abstractGroup
       ? 8
@@ -95,19 +100,20 @@ export function PicturePicker(props: PickerProps) {
         : 0;
 
   const gallery = () => (
-    <div key="gallery" className="entity-picture-scroll" style={scrollHeight()}>
-      {gridRows(groups(), columns(96)).map((row, index) => (
+    <div key="gallery">
+      {gridRows(groups(), columns(categorySize())).map((row, index) => (
         <div className="entity-picture-row" key={index}>
           {row.map((group) => (
             <button
               id={`${props.id}-category-${group}`}
               key={group}
               className="entity-picture-category"
+              style={`width:${categorySize()}px`}
               onClick={() => props.onGroup(group)}
             >
               <ProfilePicture
                 choice={() => choice(props.value(), group, illustration(group))}
-                size={52}
+                size={wide() ? 84 : 56}
                 label={() => ""}
                 avatar={true}
               />
@@ -119,42 +125,54 @@ export function PicturePicker(props: PickerProps) {
     </div>
   );
   const category = (group: number) => (
-    <div key={group} className="entity-picture-scroll" style={scrollHeight()}>
+    <div key={group}>
       <div className="entity-picture-category-heading">
-        <button id={`${props.id}-back`} onClick={() => props.onGroup(pictureGallery)}>
-          {props.backLabel()}
+        <button
+          id={`${props.id}-back`}
+          className="mui-icon-button"
+          aria-label={props.backLabel()}
+          title={props.backLabel()}
+          onClick={() => props.onGroup(pictureGallery)}
+        >
+          {props.backIcon}
         </button>
         <h3>{title(group)}</h3>
+        <div aria-hidden={true} />
       </div>
-      {gridRows(slots(group, props.allowed()), columns(64)).map((row, rowIndex) => (
-        <div className="entity-picture-row" key={rowIndex}>
-          {row.map((index) => {
-            const label = () => `${title(group)} ${index + 1}`;
-            return (
-              <button
-                id={`${props.id}-picture-${group}-${index}`}
-                key={index}
-                className="entity-picture-choice"
-                aria-label={label()}
-                aria-pressed={selected(props.value(), group, index)}
-                disabled={props.disabled()}
-                onClick={() => {
-                  if (active() === group && !props.disabled()) {
-                    props.onChange(choice(props.value(), group, index));
-                  }
-                }}
-              >
-                <ProfilePicture
-                  choice={() => choice(props.value(), group, index)}
-                  size={selected(props.value(), group, index) ? 58 : 60}
-                  label={() => ""}
-                  avatar={true}
-                />
-              </button>
-            );
-          })}
-        </div>
-      ))}
+      {gridRows(slots(group, props.allowed()), columns(choiceSize())).map(
+        (row, rowIndex) => (
+          <div className="entity-picture-row" key={rowIndex}>
+            {row.map((index) => {
+              const label = () => `${title(group)} ${index + 1}`;
+              return (
+                <button
+                  id={`${props.id}-picture-${group}-${index}`}
+                  key={index}
+                  className="entity-picture-choice"
+                  style={`width:${choiceSize()}px;height:${choiceSize()}px`}
+                  aria-label={label()}
+                  aria-pressed={selected(props.value(), group, index)}
+                  disabled={props.disabled()}
+                  onClick={() => {
+                    if (active() === group && !props.disabled()) {
+                      props.onChange(choice(props.value(), group, index));
+                    }
+                  }}
+                >
+                  <ProfilePicture
+                    choice={() => choice(props.value(), group, index)}
+                    size={
+                      choiceSize() - (selected(props.value(), group, index) ? 6 : 4)
+                    }
+                    label={() => ""}
+                    avatar={true}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        )
+      )}
     </div>
   );
   const contents = () => {

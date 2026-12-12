@@ -22,6 +22,7 @@
   flex: 1;
   min-width: 0;
   margin: 0;
+  text-align: center;
   font-size: var(--mui-font-24);
   font-weight: 700;
   line-height: 32px;
@@ -268,12 +269,27 @@
   font-size: var(--mui-font-16);
   line-height: 22px;
   white-space: normal;
-  text-align: left;
+  text-align: center;
+}
+.entity-profile .entity-setting-icon,
+.entity-profile .mui-setting-chevron {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+}
+.entity-profile .mui-setting-content,
+.entity-profile .mui-setting-detail,
+.entity-account-action > span {
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 .entity-account-action > span {
+  /* Balance the 22px action icon and 14px gap. */
+  margin-inline-end: 36px;
   flex: 1;
   min-width: 0;
-  overflow-wrap: anywhere;
 }
 .entity-profile button.mui-setting-row:enabled:hover,
 .entity-account-actions button.entity-account-action:enabled:hover {
@@ -358,7 +374,6 @@
     gap: 8px;
   }
   .entity-profile-top .entity-profile-title {
-    text-align: center;
     font-size: var(--mui-font-20);
   }
   .entity-profile-body {

@@ -29,7 +29,7 @@ export function ProfileAction(props: ProfileActionProps): Element {
         return true;
       }}
     >
-      <span aria-hidden={true} when={props.icon !== undefined}>
+      <span className="entity-setting-icon" aria-hidden={true}>
         {props.icon}
       </span>
       <span className="mui-setting-content">

@@ -76,8 +76,8 @@ export function App() {
 export default (
   <window
     title="Entity"
-    w={700}
-    h={800}
+    w={1000}
+    h={760}
     bg={
       appearance.result.value.state === "ready"
         ? appearance.result.value.theme.colors.window

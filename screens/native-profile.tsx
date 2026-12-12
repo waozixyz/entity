@@ -69,7 +69,8 @@ export function NativeProfileScreen(props: {
   const word = (key: string) => () => t(props.locale(), key);
   const disabled = () => !profileEditable.value || profileWriting.value;
   const picture = () => profilePicture(props.pictureApp());
-  const dialogWidth = () => Math.max(1, Math.min(440, viewport().width - 32));
+  const dialogWidth = () =>
+    Math.max(1, Math.min(viewport().width > 720 ? 552 : 440, viewport().width - 32));
   const unlocked = (app: string) =>
     app === pictureAppId(props.pictureApp()) ||
     (profile.value.picture_unlocks & pictureUnlockBit(app)) !== 0 ||
@@ -190,7 +191,7 @@ export function NativeProfileScreen(props: {
               pictureGroup.value = group;
             }}
             width={() => dialogWidth() - 48}
-            height={() => Math.max(56, Math.min(380, viewport().height - 152))}
+            backIcon={<BackArrow />}
             unlocked={unlocked}
           />
         </DialogBody>

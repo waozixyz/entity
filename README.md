@@ -9,8 +9,9 @@ profile screen and its account controller through `waozi/entity/profile`.
 The shared profile has a full-width toolbar with the localized title, an optional
 back arrow and the nodes button. On wide screens a centered two-column layout
 places the avatar and account identity beside the settings. At 720 pixels and
-below the identity moves above the form. The avatar opens the picture chooser
-and the username opens the account QR code. Save appears when the name changes.
+below the identity moves above the form. The picture chooser fits its available
+collections and uses larger previews on desktop. Escape dismisses the current
+dialog. The username opens the account QR code. Save appears when the name changes.
 App actions follow the language selector. Guests can create an account or sign
 in, while signed-in users can back up their account or sign out.
 
@@ -54,11 +55,16 @@ there to refresh `ziran.lock` and the project's `modules/` directory. Run the
 following commands from the Ziran checkout.
 
 ```sh
-(cd apps/waozi/entity && ../../../ziran link ziran/mesh ../../../modules/mesh)
+(
+  cd apps/waozi/entity || exit 1
+  for module in mesh mui ui; do
+    ../../../ziran link "ziran/$module" "../../../modules/$module" || exit 1
+  done
+)
 npm run check:entity
 ./ziran run apps/waozi/entity/app.tsx
-./ziran build apps/waozi/entity/app.tsx --target native -o build/entity
-tools/install-app apps/waozi/entity
+./ziran build apps/waozi/entity/app.tsx --target native -o apps/waozi/entity/build/entity
+sh tools/native-env tools/install-app apps/waozi/entity
 tools/open-app entity
 ```
 
