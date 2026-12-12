@@ -26,11 +26,15 @@ static ZxValue top_bar(ZxRuntime *r, ZxValue state) {
       {"when", field(r, state, "hasBack")},
       {"onClick", field(r, state, "back")},
   };
-  ZxUiProperty space_props[] = {{"className", zx_utf8(r, "entity-profile-space")}};
+  ZxValue title = field(r, state, "title");
+  ZxUiProperty title_props[] = {{"className", zx_utf8(r, "entity-profile-title")}};
+  ZxUiProperty slot[] = {{"className", zx_utf8(r, "entity-profile-tool")}};
+  ZxValue back = zx_ui_element(r, "button", back_props, COUNT(back_props), &icon, 1);
+  ZxValue nodes = field(r, state, "nodes");
   ZxValue children[] = {
-      zx_ui_element(r, "button", back_props, COUNT(back_props), &icon, 1),
-      zx_ui_element(r, "div", space_props, COUNT(space_props), NULL, 0),
-      field(r, state, "nodes"),
+      zx_ui_element(r, "div", slot, COUNT(slot), &back, 1),
+      zx_ui_element(r, "h1", title_props, COUNT(title_props), &title, 1),
+      zx_ui_element(r, "div", slot, COUNT(slot), &nodes, 1),
   };
   ZxUiProperty props[] = {{"className", zx_utf8(r, "entity-profile-top")}};
   return zx_ui_element(r, "div", props, COUNT(props), children, COUNT(children));
@@ -67,14 +71,18 @@ static ZxValue identity(ZxRuntime *r, ZxValue state) {
   ZxValue avatar_children[] = {avatar, field(r, state, "identity")};
   ZxUiProperty avatar_props[] = {{"className", zx_utf8(r, "entity-profile-avatar")}};
   ZxValue save_text = field(r, state, "saveLabel");
-  ZxValue children[] = {
-      zx_ui_element(r, "div", avatar_props, COUNT(avatar_props), avatar_children,
-                    COUNT(avatar_children)),
+  ZxValue fields[] = {
       label(r, "entity-name", field(r, state, "nameLabel"), show_name),
       zx_ui_element(r, "input", name_props, COUNT(name_props), NULL, 0),
       zx_ui_element(r, "button", save_props, COUNT(save_props), &save_text, 1),
       field(r, state, "language"),
       field(r, state, "account"),
+  };
+  ZxUiProperty form[] = {{"className", zx_utf8(r, "entity-profile-form")}};
+  ZxValue children[] = {
+      zx_ui_element(r, "div", avatar_props, COUNT(avatar_props), avatar_children,
+                    COUNT(avatar_children)),
+      zx_ui_element(r, "div", form, COUNT(form), fields, COUNT(fields)),
   };
   ZxUiProperty props[] = {{"className", zx_utf8(r, "entity-profile-body")},
                           {"when", field(r, state, "loaded")}};
@@ -96,10 +104,11 @@ static ZxValue profile_screen(ZxRuntime *r, ZxValue self, const ZxValue *args,
       identity(r, state),
       field(r, state, "pictureDialog"),
   };
-  ZxUiProperty props[] = {
-      {"id", zx_utf8(r, "entity-profile")}, {"className", zx_utf8(r, "entity-profile")},
-      {"width", field(r, state, "width")},  {"when", field(r, state, "active")},
-      {"lang", field(r, state, "lang")},    {"dir", field(r, state, "dir")}};
+  ZxUiProperty props[] = {{"id", zx_utf8(r, "entity-profile")},
+                          {"className", zx_utf8(r, "entity-profile")},
+                          {"when", field(r, state, "active")},
+                          {"lang", field(r, state, "lang")},
+                          {"dir", field(r, state, "dir")}};
   return zx_ui_element(r, "section", props, COUNT(props), children, COUNT(children));
 }
 

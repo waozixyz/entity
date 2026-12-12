@@ -4,6 +4,7 @@
     "jsx":"preserve","strict":true,"noEmit":true,"skipLibCheck":false,
     "lib":["ES2022"],"types":[],
     "paths": {
+      "ziran/mesh/account-request": ["../../../modules/mesh/account-request.ts"],
       "ziran/*": ["./modules/ziran/*.zx.d.ts", "./modules/ziran/*"]
     }
   },

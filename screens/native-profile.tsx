@@ -69,8 +69,6 @@ export function NativeProfileScreen(props: {
   const word = (key: string) => () => t(props.locale(), key);
   const disabled = () => !profileEditable.value || profileWriting.value;
   const picture = () => profilePicture(props.pictureApp());
-  const width = () =>
-    Math.max(0, Math.min(640, viewport().width - (props.fill === true ? 0 : 32)));
   const dialogWidth = () => Math.max(1, Math.min(440, viewport().width - 32));
   const unlocked = (app: string) =>
     app === pictureAppId(props.pictureApp()) ||
@@ -78,7 +76,7 @@ export function NativeProfileScreen(props: {
     (props.unlocked !== undefined && props.unlocked(app));
   const status = (value: string) => () => profileStatus.value === value;
   return buildProfile({
-    width,
+    title: word("profile"),
     active: props.active,
     lang: () => languageCodes[props.locale()] || "",
     dir: () => languageDirections[props.locale()],

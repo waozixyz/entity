@@ -18,7 +18,14 @@ import { recoveryAvailable, openRecovery, signOutBackupSaved } from "./recovery-
 import { profileWriting } from "../profile/state";
 import { Snackbar } from "ziran/mui/snackbar";
 import { accountNotice } from "./known";
-import { sharedAccountOwner, sharedAccountName, sharedAccountError, acceptSharedAccount, dismissSharedAccount, retrySharedAccount } from "./shared-browser";
+import {
+  sharedAccountOwner,
+  sharedAccountName,
+  sharedAccountError,
+  acceptSharedAccount,
+  dismissSharedAccount,
+  retrySharedAccount
+} from "./shared-browser";
 import "./account.css";
 
 function signedInText(phrase: string, name: string): string {
@@ -26,6 +33,21 @@ function signedInText(phrase: string, name: string): string {
   return at < 0
     ? phrase + " " + name
     : phrase.slice(0, at) + name + phrase.slice(at + 2);
+}
+
+function ActionIcon(props: { path: string }) {
+  return (
+    <svg width={22} height={22} viewBox="0 0 24 24" aria-hidden={true}>
+      <path
+        d={props.path}
+        fill="none"
+        stroke="currentColor"
+        stroke-width={1.8}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
 }
 
 export function AccountSection(props: {
@@ -52,7 +74,11 @@ export function AccountSection(props: {
       <p when={props.heading !== false && ready() && accountOwner.value !== ""}>
         {t(props.locale(), "account_local")}
       </p>
-      <p id="entity-account-error" role="alert" when={error() !== "ok" && error() !== "pending"}>
+      <p
+        id="entity-account-error"
+        role="alert"
+        when={error() !== "ok" && error() !== "pending"}
+      >
         {t(
           props.locale(),
           error() === "changed"
@@ -67,13 +93,19 @@ export function AccountSection(props: {
         <p>{sharedAccountName.value}</p>
         <code>{sharedAccountOwner.value}</code>
         <div className="entity-account-actions">
-          <button disabled={busy()} onClick={acceptSharedAccount}>{t(props.locale(), "sign_in")}</button>
-          <button disabled={busy()} onClick={dismissSharedAccount}>{t(props.locale(), "cancel")}</button>
+          <button disabled={busy()} onClick={acceptSharedAccount}>
+            {t(props.locale(), "sign_in")}
+          </button>
+          <button disabled={busy()} onClick={dismissSharedAccount}>
+            {t(props.locale(), "cancel")}
+          </button>
         </div>
       </div>
       <div when={ready() && sharedAccountError.value}>
         <p role="alert">{t(props.locale(), "account_write_error")}</p>
-        <button disabled={busy()} onClick={retrySharedAccount}>{t(props.locale(), "save")}</button>
+        <button disabled={busy()} onClick={retrySharedAccount}>
+          {t(props.locale(), "save")}
+        </button>
       </div>
       <div
         className="entity-account-actions"
@@ -84,35 +116,43 @@ export function AccountSection(props: {
       <div className="entity-account-actions" when={ready()}>
         <button
           when={accountOwner.value === ""}
+          className="entity-account-action"
           id="entity-create-account"
           disabled={busy()}
           onClick={() => requestAccount("create")}
         >
-          {t(props.locale(), "account_create")}
+          <ActionIcon path="M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M19 8v6M16 11h6" />
+          <span>{t(props.locale(), "account_create")}</span>
         </button>
         <button
+          className="entity-account-action"
           id="entity-backup-account"
           disabled={busy()}
           when={recoveryAvailable.value && accountOwner.value !== ""}
           onClick={() => openRecovery("backup")}
         >
-          {t(props.locale(), "backup_title")}
+          <ActionIcon path="M6 18a4.5 4.5 0 0 1-.7-8.94A7 7 0 0 1 19 10a4 4 0 0 1-1 8M12 21V11m-4 4 4-4 4 4" />
+          <span>{t(props.locale(), "backup_title")}</span>
         </button>
         <button
+          className="entity-account-action"
           id="entity-restore-account"
           disabled={busy()}
           when={recoveryAvailable.value && accountOwner.value === ""}
           onClick={() => openRecovery("restore")}
         >
-          {t(props.locale(), "sign_in")}
+          <ActionIcon path="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12M10 7l5 5-5 5" />
+          <span>{t(props.locale(), "sign_in")}</span>
         </button>
         <button
+          className="entity-account-action"
           id="entity-sign-out"
           disabled={busy()}
           when={accountOwner.value !== ""}
           onClick={() => requestAccount("sign-out")}
         >
-          {t(props.locale(), "account_sign_out")}
+          <ActionIcon path="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M9 12h12M16 7l5 5-5 5" />
+          <span>{t(props.locale(), "account_sign_out")}</span>
         </button>
       </div>
       <Dialog

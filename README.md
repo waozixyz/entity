@@ -6,13 +6,13 @@ Tao pins this independent Entity repository as a Git submodule. Entity owns
 its profile screen and account state. Habits and Jungle embed the same C
 profile screen and its account controller through `waozi/entity/profile`.
 
-The profile screen has one generic layout for every host. A top bar holds a
-back arrow when the host supplies `onBack`, and a nodes button that opens node
-configuration in a modal dialog. Below it come the profile picture, which opens
-a modal picture chooser when tapped, the name field with a Save button that
-appears once the name changes, and the account actions (Create account and
-Restore account for a guest; backup and sign-out for an account). The picture
-is drawn as a round avatar, and the chooser closes when a picture is chosen.
+The shared profile has a full-width toolbar with the localized title, an optional
+back arrow and the nodes button. On wide screens a centered two-column layout
+places the avatar and account identity beside the settings. At 720 pixels and
+below the identity moves above the form. The avatar opens the picture chooser
+and the username opens the account QR code. Save appears when the name changes.
+App actions follow the language selector. Guests can create an account or sign
+in, while signed-in users can back up their account or sign out.
 
 Hosts can pass optional `actions` TSX to `ProfileScreen` or `AccountSection`.
 `ProfileAction` supplies the shared settings-row appearance and consumes one
@@ -54,6 +54,7 @@ there to refresh `ziran.lock` and the project's `modules/` directory. Run the
 following commands from the Ziran checkout.
 
 ```sh
+(cd apps/waozi/entity && ../../../ziran link ziran/mesh ../../../modules/mesh)
 npm run check:entity
 ./ziran run apps/waozi/entity/app.tsx
 ./ziran build apps/waozi/entity/app.tsx --target native -o build/entity
