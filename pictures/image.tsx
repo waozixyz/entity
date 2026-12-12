@@ -73,15 +73,15 @@ export function ProfilePicture(props: {
     <img
       className="entity-picture-image"
       when={current() !== undefined}
-      src={current()!.image}
-      srcX={current()!.x}
-      srcY={current()!.y}
-      srcWidth={current()!.width}
-      srcHeight={current()!.height}
+      src={current()?.image}
+      srcX={current()?.x}
+      srcY={current()?.y}
+      srcWidth={current()?.width}
+      srcHeight={current()?.height}
       width={props.size ?? 64}
       height={props.size ?? 64}
       alt={props.label()}
-      style={`border-radius:${props.avatar === true || current()!.round ? Math.floor((props.size ?? 64) / 2) : 0}px`}
+      style={`border-radius:${props.avatar === true || current()?.round ? Math.floor((props.size ?? 64) / 2) : 0}px`}
     />
   );
 }
