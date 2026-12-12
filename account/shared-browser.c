@@ -3,8 +3,10 @@
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+EM_JS_DEPS(entity_shared_strings, "$UTF8ToString");
 // The existing hub owns cross-site identity. This adapter keeps its messages
 // separate from Emscripten filesystem mounting and never reloads the game.
+// clang-format off
 EM_JS(char *, shared_browser, (const char *input), {
   const request = JSON.parse(UTF8ToString(input));
   let state = Module.entitySharedAccount;
@@ -55,19 +57,29 @@ EM_JS(char *, shared_browser, (const char *input), {
     } else state.result={ok:false};
   }
   const sink=state.sink;
-  return stringToNewUTF8(JSON.stringify({available:state.available || sink.sharedAccountReady===true, pending:state.pending,
+  const bytes = new TextEncoder().encode(JSON.stringify({available:state.available || sink.sharedAccountReady===true, pending:state.pending,
     result:state.result, key:sink.sharedAccountKey || "", owner:sink.sharedAccountOwner || "",
     signed_out:sink.sharedAccountSignedOut || "", initialized:sink.sharedAccountInitialized===true,
     profile:sink.sharedProfileDocument || ""}));
+  const output = _zx_web_alloc(bytes.length + 1);
+  HEAPU8.set(bytes, output);
+  HEAPU8[output + bytes.length] = 0;
+  return output;
 });
+// clang-format on
 #endif
 
-static ZxValue request_shared(ZxRuntime *r, ZxValue self, const ZxValue *args, size_t count) {
+static ZxValue request_shared(ZxRuntime *r, ZxValue self, const ZxValue *args,
+                              size_t count) {
   (void)self;
-  if (count != 1 || args[0].type != ZX_STRING) zx_error("entity.sharedAccount expects a request");
+  if (count != 1 || args[0].type != ZX_STRING) {
+    zx_error("entity.sharedAccount expects a request");
+  }
 #ifdef __EMSCRIPTEN__
   char *text = shared_browser(zx_to_utf8(r, args[0]));
-  if (!text) return zx_void();
+  if (!text) {
+    return zx_void();
+  }
   ZxValue result = zx_utf8(r, text);
   free(text);
   return result;
