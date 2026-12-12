@@ -30,11 +30,6 @@ import {
 import { now } from "ziran/time/time";
 import { login } from "ziran/mesh/http";
 import { sync } from "ziran/mesh/sync-http";
-import {
-  generate as generateDevice,
-  publicKey as devicePublicKey,
-  sign as signDevice
-} from "ziran/ed25519/keys";
 import { connectProfileSync } from "../profile/sync";
 import { recordPictureAppUse } from "../profile/state";
 import { sharedBrowserAccounts } from "./shared-browser";
@@ -61,7 +56,7 @@ export function startStandaloneAccounts(
     login,
     sync: (options) => sync(options, null),
     keys,
-    device: { generate: generateDevice, publicKey: devicePublicKey, sign: signDevice },
+    device: keys,
     now
   });
   connectBackupManagement({

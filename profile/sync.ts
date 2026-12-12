@@ -21,7 +21,7 @@ import type { ClientId } from "ziran/mesh/client-id";
 import type { RegistrationHint } from "ziran/mesh/records";
 import type { SyncOptions, SyncResult } from "ziran/mesh/sync";
 import { sessionValid } from "ziran/mesh/session";
-import { createDevice, readDeviceSeed } from "ziran/mesh/device";
+import { createDevice, readDevicePrivateKey } from "ziran/mesh/device";
 import type { DeviceIdentity, DeviceProvider } from "ziran/mesh/device";
 import {
   entityRecordCollection,
@@ -230,7 +230,9 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
     for (let i = 0; i < ids.length; i++) {
       const id = ids[i],
         clock = number(v.levels[id]);
-      if (levelRecordId(id) && clock > 0) result.levels[id] = clock;
+      if (levelRecordId(id) && clock > 0) {
+        result.levels[id] = clock;
+      }
     }
   } else {
     result.since = 0;
@@ -261,12 +263,12 @@ function deviceIdentity(storage: DocumentStorage, provider: DeviceProvider) {
   if (device !== undefined) {
     return device;
   }
-  const saved = storage.read("device.key");
+  const saved = storage.read("device.mldsa44.key");
   if (!saved.ok) {
     return undefined;
   }
   if (!saved.missing) {
-    const read = readDeviceSeed(saved.text, provider);
+    const read = readDevicePrivateKey(saved.text, provider);
     if (read.ok) {
       device = read.identity;
       return device;
@@ -277,10 +279,10 @@ function deviceIdentity(storage: DocumentStorage, provider: DeviceProvider) {
   if (!created.ok) {
     return undefined;
   }
-  const seed = created.identity.exportSeed();
+  const privateKey = created.identity.exportPrivateKey();
   if (
-    seed === undefined ||
-    storage.writeIf("device.key", seed, { missing: true }) === undefined
+    privateKey === undefined ||
+    storage.writeIf("device.mldsa44.key", privateKey, { missing: true }) === undefined
   ) {
     created.identity.release();
     return undefined;
@@ -450,9 +452,13 @@ function body(
     const entries = levelRecordEntries(scope.owner);
     for (let i = 0; i < entries.length && recordCount < 16; i++) {
       const entry = entries[i];
-      if (current.levels[entry.id] === entry.changed) continue;
+      if (current.levels[entry.id] === entry.changed) {
+        continue;
+      }
       const value = readLevelRecord(scope.owner, entry.id);
-      if (value === undefined) continue;
+      if (value === undefined) {
+        continue;
+      }
       const record = entry.deleted
         ? JSON.stringify({
             collection: entityRecordCollection(levelRecordKind),
@@ -597,14 +603,16 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
           changed > 0 &&
           changed <= 9007199254740991 &&
           Math.floor(changed) === changed
-        ))
+        )) {
           continue;
+        }
         const deleted = typeof item.deleted_at === "number" && item.deleted_at > 0;
         const opened = deleted
           ? undefined
           : openRecord(scope, privateKey, item as Record<string, unknown>);
-        if (!deleted && (opened === undefined || opened.schema !== levelRecordSchema))
+        if (!deleted && (opened === undefined || opened.schema !== levelRecordSchema)) {
           continue;
+        }
         const change = mergeLevelRecord(scope.owner, {
           id: item.id,
           schema: levelRecordSchema,
@@ -762,14 +770,16 @@ function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boo
     }
   }
   const levelIds = Object.keys(uploadedLevels);
-  for (let i = 0; i < levelIds.length; i++)
+  for (let i = 0; i < levelIds.length; i++) {
     current.levels[levelIds[i]] = uploadedLevels[levelIds[i]];
+  }
   const pulledLevels = Object.keys(receivedLevels);
   for (let i = 0; i < pulledLevels.length; i++) {
     const id = pulledLevels[i],
       value = readLevelRecord(scope.owner, id);
-    if (value !== undefined && value.changed === receivedLevels[id])
+    if (value !== undefined && value.changed === receivedLevels[id]) {
       current.levels[id] = receivedLevels[id];
+    }
   }
   uploadedLevels = {};
   receivedLevels = {};
@@ -797,8 +807,11 @@ function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boo
 function dirty(value: Profile): boolean {
   const current = state as SyncState;
   const entries = levelRecordEntries(value.owner_id);
-  for (let i = 0; i < entries.length; i++)
-    if (current.levels[entries[i].id] !== entries[i].changed) return true;
+  for (let i = 0; i < entries.length; i++) {
+    if (current.levels[entries[i].id] !== entries[i].changed) {
+      return true;
+    }
+  }
   const names = gameProgressNames();
   for (let index = 0; index < names.length; index++) {
     const game = readGameProgress(value.owner_id, names[index]);
