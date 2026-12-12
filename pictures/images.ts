@@ -31,20 +31,28 @@ export function abstractPicture(index: number): SheetPicture {
   };
 }
 
-interface SetSheet {
-  name: string;
-  image: Resource;
-  cell: number;
+// Only a reachable sheet lookup should pull its artwork into a linked app.
+function sheetImage(name: string): Resource | undefined {
+  if (name === "werk") {
+    return werkImage;
+  }
+  if (name === "shovey") {
+    return shoveyImage;
+  }
+  if (name === "jungle") {
+    return jungleImage;
+  }
+  if (name === "wurm") {
+    return wurmImage;
+  }
+  if (name === "breeze") {
+    return breezeImage;
+  }
+  if (name === "habits") {
+    return habitsImage;
+  }
+  return undefined;
 }
-
-const setSheets: SetSheet[] = [
-  { name: "werk", image: werkImage, cell: pictureCell },
-  { name: "shovey", image: shoveyImage, cell: pictureCell },
-  { name: "jungle", image: jungleImage, cell: pictureCell },
-  { name: "wurm", image: wurmImage, cell: pictureCell },
-  { name: "breeze", image: breezeImage, cell: pictureCell },
-  { name: "habits", image: habitsImage, cell: 336 }
-];
 
 export function setSheetPicture(globalIndex: number): SheetPicture | undefined {
   if (Math.floor(globalIndex) !== globalIndex || globalIndex < 0) {
@@ -52,29 +60,23 @@ export function setSheetPicture(globalIndex: number): SheetPicture | undefined {
   }
   for (let s = 0; s < pictureSets.length; s++) {
     const set = pictureSets[s];
-    let index = -1;
-    for (let p = 0; p < set.pictures.length; p++) {
-      if (set.pictures[p] === globalIndex) {
-        index = p;
+    for (let index = 0; index < set.pictures.length; index++) {
+      if (set.pictures[index] !== globalIndex) {
+        continue;
       }
-    }
-    if (index < 0) {
-      continue;
-    }
-    for (let i = 0; i < setSheets.length; i++) {
-      if (setSheets[i].name === set.name) {
-        const columns = set.columns,
-          cell = setSheets[i].cell;
-        return {
-          image: setSheets[i].image,
-          x: (index % columns) * cell,
-          y: Math.floor(index / columns) * cell,
-          width: cell,
-          height: cell
-        };
+      const image = sheetImage(set.name),
+        cell = set.name === "habits" ? 336 : pictureCell;
+      if (image === undefined) {
+        return undefined;
       }
+      return {
+        image,
+        x: (index % set.columns) * cell,
+        y: Math.floor(index / set.columns) * cell,
+        width: cell,
+        height: cell
+      };
     }
-    return undefined;
   }
   return undefined;
 }

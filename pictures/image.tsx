@@ -1,6 +1,6 @@
 import type { PictureChoice } from "./choice";
 import "./image.css";
-import { validPicture } from "./choice";
+import { copyPicture, validPicture } from "./choice";
 import { classicPictures } from "./catalog";
 import {
   classicAtlas,
@@ -48,19 +48,40 @@ export function ProfilePicture(props: {
   label: () => string;
   avatar?: boolean;
 }) {
+  // Bindings read independently. Snapshot the scalar fields so in-place
+  // choice edits also invalidate the cached crop.
+  let previous: PictureChoice | undefined,
+    resolved = pictureImage(undefined);
+  function current() {
+    const choice = props.choice();
+    if (choice === undefined) {
+      return undefined;
+    }
+    if (
+      previous === undefined ||
+      previous.picture_kind !== choice.picture_kind ||
+      previous.picture !== choice.picture ||
+      previous.abstract_picture !== choice.abstract_picture ||
+      previous.set_picture !== choice.set_picture
+    ) {
+      previous = copyPicture(choice);
+      resolved = pictureImage(choice);
+    }
+    return resolved;
+  }
   return (
     <img
       className="entity-picture-image"
-      when={pictureImage(props.choice()) !== undefined}
-      src={pictureImage(props.choice())!.image}
-      srcX={pictureImage(props.choice())!.x}
-      srcY={pictureImage(props.choice())!.y}
-      srcWidth={pictureImage(props.choice())!.width}
-      srcHeight={pictureImage(props.choice())!.height}
+      when={current() !== undefined}
+      src={current()!.image}
+      srcX={current()!.x}
+      srcY={current()!.y}
+      srcWidth={current()!.width}
+      srcHeight={current()!.height}
       width={props.size ?? 64}
       height={props.size ?? 64}
       alt={props.label()}
-      style={`border-radius:${props.avatar === true || pictureImage(props.choice())!.round ? Math.floor((props.size ?? 64) / 2) : 0}px`}
+      style={`border-radius:${props.avatar === true || current()!.round ? Math.floor((props.size ?? 64) / 2) : 0}px`}
     />
   );
 }
