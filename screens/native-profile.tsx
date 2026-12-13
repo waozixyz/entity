@@ -3,6 +3,7 @@ import { viewport } from "ziran";
 import { languageCodes, languageDirections, languageNames } from "ziran/i18n/languages";
 import { Dialog, DialogBody } from "ziran/ui/dialog";
 import { cancelAccount } from "../account/state";
+import { ProfileAchievements, type AchievementRegistry } from "../profile/achievements";
 import { AccountSection } from "../account/section";
 import { AccountIdentity } from "../account/identity-view";
 import { t } from "../locale";
@@ -61,6 +62,7 @@ export function NativeProfileScreen(props: {
   fill?: boolean;
   requireAccountForName?: boolean;
   unlocked?: (app: string) => boolean;
+  achievements?: AchievementRegistry;
   actions?: Element;
 }): Element {
   const choosing = signal(false);
@@ -93,7 +95,24 @@ export function NativeProfileScreen(props: {
     backIcon: <BackArrow />,
     nodes: <Nodes active={props.active} locale={props.locale} />,
     account: (
-      <AccountSection locale={props.locale} heading={false} actions={props.actions} />
+      <AccountSection
+        locale={props.locale}
+        heading={false}
+        actions={
+          props.achievements === undefined ? (
+            props.actions
+          ) : (
+            <div>
+              <ProfileAchievements
+                registry={props.achievements}
+                locale={props.locale}
+                active={props.active}
+              />
+              {props.actions}
+            </div>
+          )
+        }
+      />
     ),
     language: (
       <div className="entity-language">
@@ -206,6 +225,7 @@ export function ProfileScreen(props: {
   pictureApp?: string;
   onBack?: () => void;
   unlocked?: (app: string) => boolean;
+  achievements?: AchievementRegistry;
   actions?: Element;
 }): Element {
   return (
@@ -216,6 +236,7 @@ export function ProfileScreen(props: {
       onBack={props.onBack}
       unlocked={props.unlocked}
       actions={props.actions}
+      achievements={props.achievements}
     />
   );
 }
