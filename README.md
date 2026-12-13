@@ -91,7 +91,9 @@ Apps can query the selected portrait and open the profile through
 `profile/client.ts`. Other apps show the profile in their own window with
 `waozi/entity/hosted`: `profileView` takes the host app's id, its language code and its
 colors and returns the profile element, which a TSX app places and a love game
-shows with `love/ui`. The desktop screen and Habits use the same profile
+shows with `love/ui`. A host that uploads data counted against the account's
+storage allowance, such as Diary and the apps that include it, passes
+`storage: true`; only then does the Dew page show storage use and plans. The desktop screen and Habits use the same profile
 documents, account state and picture catalog. Entity and Habits share the same
 language registry and 109 complete app catalogs.
 The target inventory has 194 languages and variants; the remaining 85 catalogs
