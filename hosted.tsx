@@ -8,6 +8,7 @@ import { pumpGameServices } from "./profile/game-services";
 import {
   leaderboard as leaderboardService,
   completions as completionService,
+  gameCoins as coinService,
   gameShop as shopService,
   dew as dewService,
   publications as publicationService
@@ -19,6 +20,10 @@ export function leaderboard(request: string): string {
 
 export function completions(request: string): string {
   return completionService(request);
+}
+
+export function gameCoins(request: string): string {
+  return coinService(request);
 }
 
 export function gameShop(request: string): string {

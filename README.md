@@ -115,6 +115,12 @@ The controlled screen imports Ziran's optional Material CSS module so its form
 controls and primary Save action share the same theme when embedded in Habits
 or run independently.
 
+`gameCoins("new")` allocates a local history ID. Shovey saves it before submitting
+`gameCoins` with a JSON string containing `owner` and up to 100 `events`.
+Poll with the same batch until `done`. Only a signed-in account can send its
+own history. The node records balance changes for inspection and never awards
+coins from this log.
+
 `profile/model.ts` reads and writes the original version-1 public profile format,
 including node origins, extension declarations, host capabilities and appearance
 preferences. It contains no keys. `profile/store.ts` accepts host-scoped document

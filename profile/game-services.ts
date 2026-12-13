@@ -6,7 +6,7 @@ import {
 } from "./game-completions";
 import { start, poll, cancel } from "ziran/http/text";
 import type { Request, Result } from "ziran/http/text";
-import { parseJson } from "ziran";
+import { parseJson, randomId } from "ziran";
 import { sessionValid } from "ziran/mesh/session";
 import { startAccountRequest } from "ziran/mesh/account-request";
 import type { AccountRequestOperation } from "ziran/mesh/account-request";
@@ -51,6 +51,7 @@ let scopeKey = "",
 let reward: AccountRequestOperation | undefined,
   rewardName = "",
   rewardAnswer = '{"status":"idle"}';
+let coinJob: Job | undefined;
 let shopJob: Job | undefined,
   shopMode = "",
   shopStatus = "idle",
@@ -172,6 +173,7 @@ function reset() {
   reward = undefined;
   rewardName = "";
   rewardAnswer = '{"status":"idle"}';
+  coinJob = undefined;
   shopJob = undefined;
   shopMode = "";
   shopStatus = "idle";
@@ -447,7 +449,10 @@ function pumpShop() {
   }
 }
 
-export function pumpGameServices(selected: ProfileSyncScope | undefined, syncFailed: boolean): boolean {
+export function pumpGameServices(
+  selected: ProfileSyncScope | undefined,
+  syncFailed: boolean
+): boolean {
   const key = selected === undefined ? "" : selected.owner + "\n" + selected.origin;
   if (key !== scopeKey) {
     reset();
@@ -580,6 +585,47 @@ export function pumpGameServices(selected: ProfileSyncScope | undefined, syncFai
   }
   jobs = pendingJobs;
   return false;
+}
+
+// The game owns the durable history. Only acknowledge the exact batch that
+// the selected account's node accepted, including replays after a restart.
+export function gameCoins(request: string): string {
+  if (request === "new") {
+    return randomId();
+  }
+  if (!connected()) {
+    return "unavailable";
+  }
+  const batch = object(request);
+  if (
+    batch === undefined ||
+    batch.owner !== owner() ||
+    !Array.isArray(batch.events) ||
+    batch.events.length === 0 ||
+    batch.events.length > 100
+  ) {
+    return "rejected";
+  }
+  const body = JSON.stringify({ game: "shovey", events: batch.events });
+  const previous = coinJob;
+  if (previous !== undefined) {
+    if (previous.state === "pending") {
+      return "pending";
+    }
+    coinJob = undefined;
+    if (previous.body === body) {
+      const result = previous.answer;
+      return previous.status === 200 &&
+        isObject(result) &&
+        int(result.stored) &&
+        int(result.known) &&
+        result.stored + result.known === batch.events.length
+        ? "done"
+        : "failed";
+    }
+  }
+  coinJob = job("POST", "/api/v1/game-coins", body);
+  return "pending";
 }
 
 export function gameShop(request: string): string {
