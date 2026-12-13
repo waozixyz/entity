@@ -3,7 +3,6 @@ import { viewport, type Element } from "ziran";
 import { Dialog } from "ziran/ui/dialog";
 import {
   accountsAvailable,
-  accountOwner,
   accountStatus,
   accountError,
   accountWriting,
@@ -14,6 +13,7 @@ import {
   cancelAccount
 } from "./state";
 import { RecoveryDialog } from "./recovery-view";
+import { signedInAccount } from "./temporary";
 import { recoveryAvailable, openRecovery, signOutBackupSaved } from "./recovery-state";
 import { profileWriting } from "../profile/state";
 import { Snackbar } from "ziran/mui/snackbar";
@@ -68,10 +68,10 @@ export function AccountSection(props: {
       <h2 className="mui-h6" when={props.heading !== false}>
         {t(props.locale(), "account")}
       </h2>
-      <p when={props.heading !== false && ready() && accountOwner.value === ""}>
+      <p when={props.heading !== false && ready() && signedInAccount.value === ""}>
         {t(props.locale(), "account_guest")}
       </p>
-      <p when={props.heading !== false && ready() && accountOwner.value !== ""}>
+      <p when={props.heading !== false && ready() && signedInAccount.value !== ""}>
         {t(props.locale(), "account_local")}
       </p>
       <p
@@ -115,7 +115,7 @@ export function AccountSection(props: {
       </div>
       <div className="entity-account-actions" when={ready()}>
         <button
-          when={accountOwner.value === ""}
+          when={signedInAccount.value === ""}
           className="entity-account-action"
           id="entity-create-account"
           disabled={busy()}
@@ -128,7 +128,7 @@ export function AccountSection(props: {
           className="entity-account-action"
           id="entity-backup-account"
           disabled={busy()}
-          when={recoveryAvailable.value && accountOwner.value !== ""}
+          when={recoveryAvailable.value && signedInAccount.value !== ""}
           onClick={() => openRecovery("backup")}
         >
           <ActionIcon path="M6 18a4.5 4.5 0 0 1-.7-8.94A7 7 0 0 1 19 10a4 4 0 0 1-1 8M12 21V11m-4 4 4-4 4 4" />
@@ -138,7 +138,7 @@ export function AccountSection(props: {
           className="entity-account-action"
           id="entity-restore-account"
           disabled={busy()}
-          when={recoveryAvailable.value && accountOwner.value === ""}
+          when={recoveryAvailable.value && signedInAccount.value === ""}
           onClick={() => openRecovery("restore")}
         >
           <ActionIcon path="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12M10 7l5 5-5 5" />
@@ -148,7 +148,7 @@ export function AccountSection(props: {
           className="entity-account-action"
           id="entity-sign-out"
           disabled={busy()}
-          when={accountOwner.value !== ""}
+          when={signedInAccount.value !== ""}
           onClick={() => requestAccount("sign-out")}
         >
           <ActionIcon path="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M9 12h12M16 7l5 5-5 5" />

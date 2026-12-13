@@ -4,7 +4,7 @@ import { documents } from "ziran/storage/documents";
 import { timedClipboard } from "ziran/clipboard/timed";
 import { encode } from "ziran/qr/encode";
 import { sha256 } from "ziran/crypto/sha256";
-import { accountOwner } from "../account/state";
+import { signedInAccount } from "../account/temporary";
 import { accountUsername } from "../account/known";
 import { profile } from "./state";
 import { publicIcon, defaultPicture, withSetPicture } from "../pictures/choice";
@@ -116,13 +116,13 @@ export function GamePanels(props: {
   let purchaseState = "";
   const word = (key: string, first = "", second = "") =>
     panelText(props.language, key, first, second);
-  const connected = () => accountOwner.value !== "";
+  const connected = () => signedInAccount.value !== "";
   const currentOrigin = () => profile.value.nodes[profile.value.preferred];
   const direct = () => props.edition === "direct" || props.edition === "fdroid";
   const current = () =>
-    owner !== "" && owner === accountOwner.value && origin === currentOrigin();
+    owner !== "" && owner === signedInAccount.value && origin === currentOrigin();
   const reset = () => {
-    owner = accountOwner.value;
+    owner = signedInAccount.value;
     origin = currentOrigin();
     account = undefined;
     funding = undefined;
@@ -284,7 +284,7 @@ export function GamePanels(props: {
       previousPlay = playStatus,
       previousProducts = playState;
     const now = Date.now();
-    if (owner !== accountOwner.value || origin !== currentOrigin()) {
+    if (owner !== signedInAccount.value || origin !== currentOrigin()) {
       reset();
       changed = true;
     }

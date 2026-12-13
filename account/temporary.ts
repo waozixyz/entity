@@ -1,0 +1,179 @@
+import { parseJson, signal } from "ziran";
+import { isHex } from "ziran/bytes/hex";
+import { isObject } from "ziran/json/json";
+import type {
+  DocumentStorage,
+  DocumentVersion,
+  DocumentWrite
+} from "ziran/storage/documents";
+
+export const signedInAccount = signal(""),
+  accountTemporary = signal(false);
+
+export interface TemporaryJoin {
+  account: string;
+  into: string;
+}
+
+export interface TemporaryAccounts {
+  accounts: string[];
+  joins: TemporaryJoin[];
+  version: DocumentVersion;
+}
+
+const file = "account-temporary.json";
+const limit = 8;
+
+export function readTemporary(storage: DocumentStorage): TemporaryAccounts | undefined {
+  const saved = storage.read(file);
+  if (!saved.ok) {
+    return undefined;
+  }
+  const value: TemporaryAccounts = {
+    accounts: [],
+    joins: [],
+    version: saved.missing ? { missing: true } : { text: saved.text }
+  };
+  if (saved.missing) {
+    return value;
+  }
+  const parsed = parseJson(saved.text);
+  if (
+    !parsed.ok ||
+    !isObject(parsed.value) ||
+    parsed.value.version !== 1 ||
+    !Array.isArray(parsed.value.accounts) ||
+    !Array.isArray(parsed.value.joins)
+  ) {
+    return undefined;
+  }
+  const accounts = parsed.value.accounts,
+    joins = parsed.value.joins;
+  for (let i = 0; i < accounts.length && value.accounts.length < limit; i++) {
+    const id = accounts[i];
+    if (typeof id === "string" && isHex(id, 64)) {
+      value.accounts.push(id);
+    }
+  }
+  for (let i = 0; i < joins.length && value.joins.length < limit; i++) {
+    const item = joins[i];
+    if (
+      isObject(item) &&
+      typeof item.account === "string" &&
+      isHex(item.account, 64) &&
+      typeof item.into === "string" &&
+      isHex(item.into, 64)
+    ) {
+      value.joins.push({ account: item.account, into: item.into });
+    }
+  }
+  return value;
+}
+
+export function isTemporary(saved: TemporaryAccounts, owner: string): boolean {
+  for (let i = 0; i < saved.accounts.length; i++) {
+    if (saved.accounts[i] === owner) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function pendingJoin(saved: TemporaryAccounts, owner: string): string {
+  if (owner === "" || isTemporary(saved, owner)) {
+    return "";
+  }
+  for (let i = 0; i < saved.joins.length; i++) {
+    if (saved.joins[i].into === owner) {
+      return saved.joins[i].account;
+    }
+  }
+  return "";
+}
+
+function write(
+  storage: DocumentStorage,
+  accounts: string[],
+  joins: TemporaryJoin[],
+  version: DocumentVersion
+): DocumentWrite | undefined {
+  return storage.writeIf(
+    file,
+    JSON.stringify({ version: 1, accounts, joins }),
+    version
+  );
+}
+
+export function addTemporary(
+  storage: DocumentStorage,
+  saved: TemporaryAccounts,
+  owner: string
+): DocumentWrite | undefined {
+  const accounts: string[] = [];
+  for (let i = 0; i < saved.accounts.length; i++) {
+    if (saved.accounts[i] !== owner) {
+      accounts.push(saved.accounts[i]);
+    }
+  }
+  while (accounts.length >= limit) {
+    accounts.shift();
+  }
+  accounts.push(owner);
+  return write(storage, accounts, saved.joins, saved.version);
+}
+
+export function addJoin(
+  storage: DocumentStorage,
+  saved: TemporaryAccounts,
+  account: string,
+  into: string
+): DocumentWrite | undefined {
+  const joins: TemporaryJoin[] = [];
+  for (let i = 0; i < saved.joins.length; i++) {
+    const item = saved.joins[i];
+    if (item.account !== account || item.into !== into) {
+      joins.push(item);
+    }
+  }
+  while (joins.length >= limit) {
+    joins.shift();
+  }
+  joins.push({ account, into });
+  return write(storage, saved.accounts, joins, saved.version);
+}
+
+export function keepTemporary(
+  storage: DocumentStorage,
+  saved: TemporaryAccounts,
+  owner: string
+): DocumentWrite | undefined {
+  const accounts: string[] = [],
+    joins: TemporaryJoin[] = [];
+  for (let i = 0; i < saved.accounts.length; i++) {
+    if (saved.accounts[i] !== owner) {
+      accounts.push(saved.accounts[i]);
+    }
+  }
+  for (let i = 0; i < saved.joins.length; i++) {
+    if (saved.joins[i].account !== owner) {
+      joins.push(saved.joins[i]);
+    }
+  }
+  return write(storage, accounts, joins, saved.version);
+}
+
+export function forgetJoin(
+  storage: DocumentStorage,
+  saved: TemporaryAccounts,
+  account: string,
+  into: string
+): DocumentWrite | undefined {
+  const joins: TemporaryJoin[] = [];
+  for (let i = 0; i < saved.joins.length; i++) {
+    const item = saved.joins[i];
+    if (item.account !== account || item.into !== into) {
+      joins.push(item);
+    }
+  }
+  return write(storage, saved.accounts, joins, saved.version);
+}

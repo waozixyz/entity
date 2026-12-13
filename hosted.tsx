@@ -35,7 +35,16 @@ export function publications(request: string): string {
     : publicationService(request);
 }
 
-import { accountSession, syncScope } from "./account/state";
+import {
+  accountSession,
+  allowTemporaryAccounts,
+  joinedTemporary,
+  syncScope,
+  temporaryStatus
+} from "./account/state";
+import { accountTemporary } from "./account/temporary";
+import { isHex } from "ziran/bytes/hex";
+import { isObject } from "ziran/json/json";
 import { profile } from "./profile/state";
 import { profileSyncReady, profileSyncStatus } from "./profile/sync";
 import { gameProgressService } from "./profile/game-progress";
@@ -84,12 +93,16 @@ export interface HostedProfile {
 const frameAccounts = startStandaloneAccounts();
 let hostedRevision = 0;
 
+export function temporaryAccounts(allowed: boolean): void {
+  allowTemporaryAccounts(allowed);
+}
+
 export function pumpAccounts(): boolean {
   const changed = frameAccounts();
   const session = accountSession();
   const levelsChanged = pumpLevelRecords(session === undefined ? "" : session.owner);
   const adoptionChanged = session !== undefined && pumpLevelAdoption(session.owner);
-  const scope = syncScope();
+  const scope = accountTemporary.value ? undefined : syncScope();
   const publicationsChanged = pumpLevelPublications(scope);
   const referralsChanged = pumpReferrals(scope);
   const servicesChanged = pumpGameServices(scope, profileSyncStatus.value === "failed");
@@ -109,12 +122,26 @@ export function pumpAccounts(): boolean {
 export function records(request: string): string {
   const session = accountSession();
   const owner = session === undefined ? undefined : session.owner;
+  const parsed = parseJson(request);
+  if (parsed.ok && isObject(parsed.value) && parsed.value.operation === "joined") {
+    const account = parsed.value.account;
+    if (owner === undefined) {
+      return '{"status":"unavailable"}';
+    }
+    if (typeof account !== "string" || !isHex(account, 64)) {
+      return '{"status":"rejected"}';
+    }
+    return joinedTemporary(owner, account)
+      ? '{"status":"done"}'
+      : '{"status":"failed"}';
+  }
   const value = profile.value;
   const origin = value.nodes[value.preferred];
   return gameProgressService(
     owner,
     owner !== undefined && profileSyncReady(owner, origin),
-    request
+    request,
+    () => temporaryStatus(owner ?? "")
   );
 }
 

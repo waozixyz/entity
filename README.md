@@ -93,7 +93,16 @@ Apps can query the selected portrait and open the profile through
 colors and returns the profile element, which a TSX app places and a love game
 shows with `love/ui`. A host that uploads data counted against the account's
 storage allowance, such as Diary and the apps that include it, passes
-`storage: true`; only then does the Dew page show storage use and plans. The desktop screen and Habits use the same profile
+`storage: true`; only then does the Dew page show storage use and plans. A host
+that calls `temporaryAccounts(true)` at start gets a temporary local account
+while no account is selected. Its records sync, but Entity shows it signed out
+and keeps Dew, the shop, the leaderboard, completions, publications, referrals
+and picture unlocks signed out. `records({"operation":"status"})` reports
+`temporary` and, after a sign-in replaced a temporary account on this device,
+`join` with that account's ID until the host answers
+`{"operation":"joined","account":"<id>"}`. Create account keeps the temporary
+account's keys. Other hosts never get one, and `signedInAccount` and Entity's
+screens treat one made by another app as signed out. The desktop screen and Habits use the same profile
 documents, account state and picture catalog. Entity and Habits share the same
 language registry and 109 complete app catalogs.
 The target inventory has 194 languages and variants; the remaining 85 catalogs

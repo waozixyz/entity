@@ -14,6 +14,7 @@ import type { ProfileStore } from "../profile/store";
 import { pumpProfileSync } from "../profile/sync";
 import type { ProfileSyncScope } from "../profile/sync";
 import type { AccountChange, AccountOperation, AccountStore } from "./store";
+import { accountTemporary, signedInAccount } from "./temporary";
 
 let syncAccount: { owner: string; keys: AccountKeys; store: ProfileStore } | undefined;
 
@@ -69,6 +70,8 @@ let actionOwner = "",
 let profileOwner: string | undefined;
 let nextRefresh = 0;
 const refreshInterval = 250;
+let temporaryAllowed = false,
+  nextTemporary = 0;
 let pending:
   { change: AccountOperation; finish?: (result: AccountChange) => void } | undefined;
 const cancellation: (() => void)[] = [];
@@ -119,6 +122,8 @@ function unreadable(status: string): boolean {
   profileOwner = undefined;
   clearProfile("read-error");
   accountStatus.value = status;
+  accountTemporary.value = false;
+  signedInAccount.value = "";
   notify();
   return true;
 }
@@ -135,10 +140,15 @@ export function refreshAccount(): boolean {
     return unreadable(current.error);
   }
   const owner = current.keys === undefined ? "" : current.keys.accountId;
+  const temporary = store.temporary(owner);
+  if (temporary === undefined) {
+    return unreadable("read");
+  }
   const changed =
     owner !== accountOwner.value ||
     current.context !== context ||
-    accountStatus.value !== "ok";
+    accountStatus.value !== "ok" ||
+    temporary !== accountTemporary.value;
   const needsProfile = profileOwner !== owner || profileStatus.value === "read-error";
   if (needsProfile) {
     if (!selectProfile(store.profile(owner))) {
@@ -152,6 +162,8 @@ export function refreshAccount(): boolean {
   context = current.context;
   accountStatus.value = "ok";
   accountOwner.value = owner;
+  accountTemporary.value = temporary;
+  signedInAccount.value = temporary ? "" : owner;
   profileEditable.value = true;
   if (changed || needsProfile) {
     notify();
@@ -222,8 +234,48 @@ export function pollAccounts(): boolean {
     refreshed = refreshAccount();
     refreshed = followProfile() || refreshed;
   }
+  const created = startTemporaryAccount(time);
   const synced = pumpProfileSync(syncScope());
-  return refreshed || changedAccount || changedProfile || synced;
+  return refreshed || changedAccount || changedProfile || created || synced;
+}
+
+export function allowTemporaryAccounts(allowed: boolean) {
+  temporaryAllowed = allowed;
+}
+
+function startTemporaryAccount(time: number): boolean {
+  const selected = store;
+  if (
+    !temporaryAllowed ||
+    selected === undefined ||
+    accountStatus.value !== "ok" ||
+    accountOwner.value !== "" ||
+    accountAction.value !== "" ||
+    time < nextTemporary
+  ) {
+    return false;
+  }
+  if (!beginAccountChange(() => selected.createTemporary(""))) {
+    return false;
+  }
+  nextTemporary = time + 2000;
+  return true;
+}
+
+export function temporaryStatus(owner: string): { temporary: boolean; join: string } {
+  const selected = store;
+  if (selected === undefined || owner === "") {
+    return { temporary: false, join: "" };
+  }
+  return {
+    temporary: selected.temporary(owner) === true,
+    join: selected.join(owner)
+  };
+}
+
+export function joinedTemporary(owner: string, account: string): boolean {
+  const selected = store;
+  return selected !== undefined && (owner === "" || selected.joined(owner, account));
 }
 
 export function requestAccount(action: string) {
@@ -243,7 +295,11 @@ export function requestAccount(action: string) {
 export function createAccount() {
   const selected = store;
   if (selected !== undefined && accountAction.value === "create") {
-    beginAccountChange(() => selected.create(actionOwner, true));
+    beginAccountChange(() =>
+      actionOwner !== "" && selected.temporary(actionOwner) === true
+        ? selected.keep(actionOwner)
+        : selected.create(actionOwner, true)
+    );
   }
 }
 
@@ -272,6 +328,8 @@ export function connectAccounts(value: AccountStore) {
   clearProfile("pending");
   store = value;
   accountOwner.value = "";
+  accountTemporary.value = false;
+  signedInAccount.value = "";
   accountStatus.value = "pending";
   accountError.value = "";
   nextRefresh = 0;

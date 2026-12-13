@@ -1,7 +1,8 @@
 import { signal, type Element } from "ziran";
 import { timedClipboard } from "ziran/clipboard/timed";
 import { documents, type DocumentWrite } from "ziran/storage/documents";
-import { accountOwner, accountStatus } from "../account/state";
+import { accountStatus } from "../account/state";
+import { signedInAccount } from "../account/temporary";
 import { t } from "../locale";
 import { panelText } from "./game-panels-copy";
 import { DewFormat, DewNode } from "./game-panels-model";
@@ -50,7 +51,9 @@ export function referralPanel(props: {
   let saving: DocumentWrite | undefined;
   const record = () => "referral.pending." + owner + ".txt";
   const load = () => {
-    if (loaded || !storage.ready() || accountStatus.value !== "ok") return;
+    if (loaded || !storage.ready() || accountStatus.value !== "ok") {
+      return;
+    }
     if (owner === "") {
       loaded = true;
       code.value = prefill;
@@ -71,10 +74,12 @@ export function referralPanel(props: {
   };
   const frame = () => {
     let changed = false;
-    const nextOwner = accountStatus.value === "ok" ? accountOwner.value : "";
+    const nextOwner = accountStatus.value === "ok" ? signedInAccount.value : "";
     if (nextOwner !== owner) {
       const afterSignup = signup && owner === "" && nextOwner !== "";
-      if (afterSignup) prefill = invitationCode(code.value) || prefill;
+      if (afterSignup) {
+        prefill = invitationCode(code.value) || prefill;
+      }
       signup = false;
       owner = nextOwner;
       code.value = "";
@@ -83,7 +88,9 @@ export function referralPanel(props: {
       queued = undefined;
       saving = undefined;
       writeFailed.value = false;
-      if (afterSignup) props.resume();
+      if (afterSignup) {
+        props.resume();
+      }
       changed = true;
     }
     if (generation !== referralScope.value) {
@@ -99,7 +106,9 @@ export function referralPanel(props: {
       refreshReferrals();
       wasActive = true;
     }
-    if (active) load();
+    if (active) {
+      load();
+    }
     if (referralGift.value && referralOwner.value === owner && !cleared) {
       cleared = true;
       code.value = "";
@@ -129,7 +138,7 @@ export function referralPanel(props: {
     signup = true;
     props.profile();
   };
-  const connected = () => accountStatus.value === "ok" && accountOwner.value !== "";
+  const connected = () => accountStatus.value === "ok" && signedInAccount.value !== "";
   const wrongNode = () =>
     referralOrigin.value !== "" && referralOrigin.value !== DewNode;
   const me = () => referralSummary.value;
@@ -138,11 +147,14 @@ export function referralPanel(props: {
     return input !== "" && (input === me()?.code || input === rejectedInvite.value);
   };
   const bound = () => referralGift.value || (me()?.referrer || "") !== "";
-  const eligible = () =>
-    allowed && !bound() && me() !== undefined;
+  const eligible = () => allowed && !bound() && me() !== undefined;
   const accept = () => {
-    if (confirmed.value !== invitationCode(code.value)) return;
-    if (claimReferral(owner, confirmed.value, props.app, allowed)) confirmed.value = "";
+    if (confirmed.value !== invitationCode(code.value)) {
+      return;
+    }
+    if (claimReferral(owner, confirmed.value, props.app, allowed)) {
+      confirmed.value = "";
+    }
   };
   return {
     frame,
@@ -179,12 +191,16 @@ export function referralPanel(props: {
               {t(props.locale(), "save_error")}
             </p>
             <div className="entity-invite-share" when={me() !== undefined}>
-              <p className="entity-invite-code" id="entity-referrals-own-code">{me()?.code || ""}</p>
+              <p className="entity-invite-code" id="entity-referrals-own-code">
+                {me()?.code || ""}
+              </p>
               <button
                 className="mui-filled"
                 onClick={() => {
                   const current = me();
-                  if (current !== undefined) copy(current.code);
+                  if (current !== undefined) {
+                    copy(current.code);
+                  }
                 }}
               >
                 {word("copy_code")}
@@ -209,10 +225,16 @@ export function referralPanel(props: {
                 onInput={edit}
                 maxlength={512}
               />
-              <p role="alert" when={invalid()}>{word("cycle")}</p>
+              <p role="alert" when={invalid()}>
+                {word("cycle")}
+              </p>
               <button
                 id="entity-referrals-review"
-                when={confirmed.value === "" && !invalid() && invitationCode(code.value) !== ""}
+                when={
+                  confirmed.value === "" &&
+                  !invalid() &&
+                  invitationCode(code.value) !== ""
+                }
                 onClick={() => {
                   confirmed.value = invitationCode(code.value);
                 }}
@@ -237,11 +259,20 @@ export function referralPanel(props: {
                 </button>
               </div>
             </div>
-            <h3 when={(referralPage.value?.people || []).length > 0}>{word("accepted")}</h3>
+            <h3 when={(referralPage.value?.people || []).length > 0}>
+              {word("accepted")}
+            </h3>
             {(referralPage.value?.people || []).map((person) => (
               <div className="entity-game-row" key={person.owner}>
-                <p className="entity-game-name" id={"entity-referrals-accepted-" + person.owner}>{person.name}</p>
-                <time id={"entity-referrals-accepted-date-" + person.owner}>{person.date}</time>
+                <p
+                  className="entity-game-name"
+                  id={"entity-referrals-accepted-" + person.owner}
+                >
+                  {person.name}
+                </p>
+                <time id={"entity-referrals-accepted-date-" + person.owner}>
+                  {person.date}
+                </time>
               </div>
             ))}
             <button

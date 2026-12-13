@@ -218,7 +218,8 @@ export function mergeGameProgress(
 export function gameProgressService(
   owner: string | undefined,
   synced: boolean,
-  request: string
+  request: string,
+  account?: () => { temporary: boolean; join: string }
 ): string {
   const source = storage;
   if (source === undefined || !source.ready() || owner === undefined) {
@@ -230,13 +231,28 @@ export function gameProgressService(
   }
   const value = parsed.value;
   if (value.operation === "status") {
-    return JSON.stringify({
-      status: "done",
-      game_progress: "account-v1",
-      account: owner,
-      sync: owner === "" ? "local" : synced ? "synced" : "syncing",
-      revision
-    });
+    const sync = owner === "" ? "local" : synced ? "synced" : "syncing",
+      selected = account === undefined ? { temporary: false, join: "" } : account();
+    return JSON.stringify(
+      selected.join === ""
+        ? {
+            status: "done",
+            game_progress: "account-v1",
+            account: owner,
+            sync,
+            revision,
+            temporary: selected.temporary
+          }
+        : {
+            status: "done",
+            game_progress: "account-v1",
+            account: owner,
+            sync,
+            revision,
+            temporary: selected.temporary,
+            join: selected.join
+          }
+    );
   }
   if (value.kind !== gameProgressKind) {
     return '{"status":"rejected"}';

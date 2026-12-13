@@ -7,6 +7,7 @@ import type { ProfileStore, ProfileWrite } from "./store";
 import type { PictureChoice } from "../pictures/choice";
 import { appDefaultPicture } from "../pictures/defaults";
 import { pictureUnlockBit } from "../pictures/unlocks";
+import { signedInAccount } from "../account/temporary";
 import { profileSyncReady } from "./sync";
 
 let store: ProfileStore | undefined;
@@ -147,6 +148,7 @@ export function recordPictureAppUse(app: string): boolean {
   if (
     bit === 0 ||
     current.owner_id === "" ||
+    current.owner_id !== signedInAccount.value ||
     (current.picture_unlocks & bit) !== 0 ||
     !profileEditable.value ||
     profileWriting.value
@@ -249,10 +251,13 @@ export function chooseProfileLanguage(code: string) {
 export function chooseProfileStyle(key: string, setting: number) {
   save((selected) =>
     selected.update((value) => {
-      if (key === "mode") value.theme = setting;
-      else if (key === "accent") value.accent = setting;
-      else if (key === "scale") value.text_scale = setting;
-      else if (key === "contrast" || key === "motion") {
+      if (key === "mode") {
+        value.theme = setting;
+      } else if (key === "accent") {
+        value.accent = setting;
+      } else if (key === "scale") {
+        value.text_scale = setting;
+      } else if (key === "contrast" || key === "motion") {
         const flag = key === "contrast" ? 1 : 2;
         value.theme_flags = setting
           ? value.theme_flags | flag
@@ -262,7 +267,9 @@ export function chooseProfileStyle(key: string, setting: number) {
         value.accent = 0;
         value.text_scale = 100;
         value.theme_flags = 0;
-      } else return false;
+      } else {
+        return false;
+      }
       return true;
     })
   );

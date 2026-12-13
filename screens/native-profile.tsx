@@ -3,6 +3,7 @@ import { viewport } from "ziran";
 import { languageCodes, languageDirections, languageNames } from "ziran/i18n/languages";
 import { Dialog, DialogBody } from "ziran/ui/dialog";
 import { cancelAccount } from "../account/state";
+import { signedInAccount } from "../account/temporary";
 import { ProfileAchievements, type AchievementRegistry } from "../profile/achievements";
 import { AccountSection } from "../account/section";
 import { AccountIdentity } from "../account/identity-view";
@@ -180,7 +181,7 @@ export function NativeProfileScreen(props: {
         choosing.value = true;
       }
     },
-    showName: () => !props.requireAccountForName || profile.value.owner_id !== "",
+    showName: () => !props.requireAccountForName || signedInAccount.value !== "",
     nameLabel: word("name"),
     name: () => draftName.value,
     setName: (value: string) => {

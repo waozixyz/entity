@@ -5,7 +5,8 @@ import { encode } from "ziran/qr/encode";
 import { Dialog } from "ziran/ui/dialog";
 import { t } from "../locale";
 import { accountUsername } from "./known";
-import { accountOwner, accountStatus } from "./state";
+import { accountStatus } from "./state";
+import { signedInAccount } from "./temporary";
 
 export function AccountIdentity(props: {
   active: () => boolean;
@@ -31,7 +32,7 @@ export function AccountIdentity(props: {
     if (state === "pending") {
       return;
     }
-    if (props.active() && copying.value === accountOwner.value) {
+    if (props.active() && copying.value === signedInAccount.value) {
       notice.value = state === "done" ? "copied" : "copy_failed";
     }
     copying.value = "";
@@ -41,8 +42,8 @@ export function AccountIdentity(props: {
       return;
     }
     notice.value = "";
-    copying.value = accountOwner.value;
-    noticeOwner.value = accountOwner.value;
+    copying.value = signedInAccount.value;
+    noticeOwner.value = signedInAccount.value;
     copyResult(
       timedClipboard(
         JSON.stringify({
@@ -56,7 +57,7 @@ export function AccountIdentity(props: {
   const frame = () => {
     const previousNotice = notice.value;
     const previousCopy = copying.value;
-    if (!props.active() || !ready() || noticeOwner.value !== accountOwner.value) {
+    if (!props.active() || !ready() || noticeOwner.value !== signedInAccount.value) {
       notice.value = "";
     }
     if (copying.value !== "") {
@@ -77,7 +78,7 @@ export function AccountIdentity(props: {
     );
     return size.value * scale;
   };
-  const ready = () => accountStatus.value === "ok" && accountOwner.value !== "";
+  const ready = () => accountStatus.value === "ok" && signedInAccount.value !== "";
   const close = () => {
     sharing.value = "";
   };
@@ -85,7 +86,7 @@ export function AccountIdentity(props: {
     if (!ready()) {
       return;
     }
-    const owner = accountOwner.value;
+    const owner = signedInAccount.value;
     const code = encode(owner, "M");
     if (!code.ok) {
       return;
@@ -117,9 +118,9 @@ export function AccountIdentity(props: {
     sharing.value = owner;
   };
   const shortId = () =>
-    accountOwner.value.slice(0, 8) +
+    signedInAccount.value.slice(0, 8) +
     "…" +
-    accountOwner.value.slice(accountOwner.value.length - 8);
+    signedInAccount.value.slice(signedInAccount.value.length - 8);
   const username = () => {
     const value = accountUsername.value;
     let start = 0;
@@ -162,7 +163,7 @@ export function AccountIdentity(props: {
           props.active() &&
           ready() &&
           sharing.value !== "" &&
-          sharing.value === accountOwner.value
+          sharing.value === signedInAccount.value
         }
         width={() => Math.max(1, Math.min(400, viewport().width - 32))}
         label={() => t(props.locale(), "account")}
@@ -217,8 +218,8 @@ export function AccountIdentity(props: {
           open={() =>
             props.active() &&
             ready() &&
-            sharing.value === accountOwner.value &&
-            noticeOwner.value === accountOwner.value &&
+            sharing.value === signedInAccount.value &&
+            noticeOwner.value === signedInAccount.value &&
             notice.value !== ""
           }
           message={() => t(props.locale(), notice.value)}
@@ -233,8 +234,8 @@ export function AccountIdentity(props: {
         open={() =>
           props.active() &&
           ready() &&
-          sharing.value !== accountOwner.value &&
-          noticeOwner.value === accountOwner.value &&
+          sharing.value !== signedInAccount.value &&
+          noticeOwner.value === signedInAccount.value &&
           notice.value !== ""
         }
         message={() => t(props.locale(), notice.value)}

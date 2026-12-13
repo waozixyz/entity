@@ -9,6 +9,15 @@ import type { AccountKeys, KeyProvider } from "ziran/mesh/keys";
 import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import { profileStore } from "../profile/store";
 import type { ProfileStore } from "../profile/store";
+import {
+  addJoin,
+  addTemporary,
+  forgetJoin,
+  isTemporary,
+  keepTemporary,
+  pendingJoin,
+  readTemporary
+} from "./temporary";
 
 export type AccountRead =
   | { ok: true; keys: AccountKeys | undefined; context: string }
@@ -53,6 +62,7 @@ export interface Selection {
   keepProfile: boolean;
   created: boolean;
   context?: string;
+  temporary?: boolean;
 }
 
 export interface AccountStore {
@@ -69,6 +79,11 @@ export interface AccountStore {
   ) => AccountOperation;
   signOut: (expectedOwner: string) => AccountOperation;
   origin: (owner: string) => string;
+  temporary: (owner: string) => boolean | undefined;
+  join: (owner: string) => string;
+  createTemporary: (expectedOwner: string) => AccountOperation;
+  keep: (expectedOwner: string) => AccountOperation;
+  joined: (owner: string, account: string) => boolean;
 }
 
 function originName(owner: string): string {
@@ -213,6 +228,22 @@ export function accountStore(
     ) {
       return rejectedAccount("write");
     }
+    const marks = readTemporary(storage);
+    if (marks === undefined) {
+      return rejectedAccount("read");
+    }
+    const joining =
+      previous !== "" && previous !== owner && isTemporary(marks, previous);
+    let markWrite: DocumentWrite | undefined;
+    if (choice.temporary === true || joining) {
+      markWrite =
+        choice.temporary === true
+          ? addTemporary(storage, marks, owner)
+          : addJoin(storage, marks, previous, owner);
+      if (markWrite === undefined) {
+        return rejectedAccount("write");
+      }
+    }
     // Publish the selection only after its profile and origin writes commit.
     const version = current.version;
     let keyWrite: DocumentWrite | undefined, result: AccountChange | undefined;
@@ -243,6 +274,17 @@ export function accountStore(
             return result;
           }
         }
+        if (markWrite !== undefined) {
+          const marked = persisted(markWrite, owner);
+          if (marked === undefined) {
+            return undefined;
+          }
+          markWrite = undefined;
+          if (!marked.ok) {
+            result = marked;
+            return result;
+          }
+        }
         if (keyWrite === undefined) {
           keyWrite = storage.writeIf("account.key", text, version);
         }
@@ -252,11 +294,62 @@ export function accountStore(
     };
   }
 
-  function create(expectedOwner: string, keepProfile: boolean): AccountOperation {
+  function create(
+    expectedOwner: string,
+    keepProfile: boolean,
+    temporary = false
+  ): AccountOperation {
     const generated = createKeys(provider);
     return generated.ok
-      ? select(generated.keys, { expectedOwner, keepProfile, created: true })
+      ? select(generated.keys, { expectedOwner, keepProfile, created: true, temporary })
       : rejectedAccount(generated.error);
+  }
+
+  function createTemporary(expectedOwner: string): AccountOperation {
+    return create(expectedOwner, true, true);
+  }
+
+  function temporary(owner: string): boolean | undefined {
+    if (owner === "") {
+      return false;
+    }
+    const marks = readTemporary(storage);
+    return marks === undefined ? undefined : isTemporary(marks, owner);
+  }
+
+  function join(owner: string): string {
+    const marks = readTemporary(storage);
+    return marks === undefined ? "" : pendingJoin(marks, owner);
+  }
+
+  function keep(expectedOwner: string): AccountOperation {
+    const current = readSelection();
+    if (!current.ok) {
+      return rejectedAccount(current.error);
+    }
+    const owner = current.keys === undefined ? "" : current.keys.accountId;
+    const marks = readTemporary(storage);
+    if (marks === undefined) {
+      return rejectedAccount("read");
+    }
+    if (owner === "" || owner !== expectedOwner || !isTemporary(marks, owner)) {
+      return rejectedAccount("changed");
+    }
+    const write = keepTemporary(storage, marks, owner);
+    return { poll: () => persisted(write, owner) };
+  }
+
+  function joined(owner: string, account: string): boolean {
+    const marks = readTemporary(storage);
+    if (marks === undefined) {
+      return false;
+    }
+    for (let i = 0; i < marks.joins.length; i++) {
+      if (marks.joins[i].account === account && marks.joins[i].into === owner) {
+        return forgetJoin(storage, marks, account, owner) !== undefined;
+      }
+    }
+    return true;
   }
 
   function restore(
@@ -310,6 +403,11 @@ export function accountStore(
     create,
     restore,
     signOut,
-    origin
+    origin,
+    temporary,
+    join,
+    createTemporary,
+    keep,
+    joined
   };
 }
