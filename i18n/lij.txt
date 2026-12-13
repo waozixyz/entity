@@ -53,3 +53,12 @@ signed_in_as|Intræ comme %s
 copied|Còpiòu
 copy_id|Còpia l'ID pùblico
 copy_failed|No se peu copiâ.
+look_title|Aspetto
+look_system|Scistema
+look_light|Ciæo
+look_dark|Scuo
+look_color|Cô
+look_size|Dimenscion do testo
+look_contrast|Contrasto erto
+look_motion|Ridûxi o movimento
+look_reset|Repiggia o tema

@@ -53,3 +53,12 @@ signed_in_as|A naatii ko %s
 copied|Nataama
 copy_id|Natu ID peñcuɗo
 copy_failed|Horiima nataade.
+look_title|Mbayka
+look_system|Yuɓɓo
+look_light|Jayngol
+look_dark|Niɓɓere
+look_color|Noone
+look_size|Ɓetol binndi
+look_contrast|Ceertugol mawngol
+look_motion|Ustu dillere
+look_reset|Artir mbayka

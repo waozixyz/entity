@@ -53,3 +53,12 @@ signed_in_as|Cunnessu cum'è %s
 copied|Cupiatu
 copy_id|Cupià l'ID publicu
 copy_failed|Ùn si pò cupià.
+look_title|Aspettu
+look_system|Sistema
+look_light|Chjaru
+look_dark|Scuru
+look_color|Culore
+look_size|Dimensione di u testu
+look_contrast|Cuntrastu altu
+look_motion|Riduce u muvimentu
+look_reset|Ristabilisce u tema

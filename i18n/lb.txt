@@ -53,3 +53,12 @@ signed_in_as|Ageloggt als %s
 copied|Kopéiert
 copy_id|Ëffentlech ID kopéieren
 copy_failed|Konnt net kopéieren.
+look_title|Ausgesinn
+look_system|System
+look_light|Hell
+look_dark|Däischter
+look_color|Faarf
+look_size|Textgréisst
+look_contrast|Héije Kontrast
+look_motion|Beweegung reduzéieren
+look_reset|Theema zerécksetzen

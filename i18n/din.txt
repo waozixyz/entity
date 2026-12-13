@@ -53,3 +53,12 @@ signed_in_as|Ca lɔ̈ thïn cit %s
 copied|Acï kɔpi
 copy_id|Kɔpi ID de kɔc ëbën
 copy_failed|Kɔpi acïï looi.
+look_title|Cït ë yen
+look_system|Athör
+look_light|Piɔu
+look_dark|Col
+look_color|Aköl
+look_size|Dït ë gät
+look_contrast|Kë yic kɔ̈k
+look_motion|Nyiɛi guɔ̈ɔ̈t piny
+look_reset|Bɛ̈ɛ̈r cït ë yen

@@ -53,3 +53,12 @@ signed_in_as|Ne'ẽmba ne rérape %s
 copied|Oñekopia
 copy_id|Ekopia ID opavavépe g̃uarã
 copy_failed|Ndaikatúi oñekopia.
+look_title|Jehecha
+look_system|Sistema
+look_light|Hesakã
+look_dark|Pytũ
+look_color|Sa’y
+look_size|Jehaipy tuichakue
+look_contrast|Joavy tuicha
+look_motion|Emboguejy ñemomýi
+look_reset|Emoĩjey téma

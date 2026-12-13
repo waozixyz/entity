@@ -53,3 +53,12 @@ signed_in_as|შესული ხართ როგორც %s
 copied|დაკოპირებულია
 copy_id|საჯარო ID-ის კოპირება
 copy_failed|კოპირება ვერ მოხერხდა.
+look_title|იერსახე
+look_system|სისტემა
+look_light|ღია
+look_dark|მუქი
+look_color|ფერი
+look_size|ტექსტის ზომა
+look_contrast|მაღალი კონტრასტი
+look_motion|მოძრაობის შემცირება
+look_reset|თემის აღდგენა

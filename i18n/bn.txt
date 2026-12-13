@@ -53,3 +53,12 @@ signed_in_as|%s হিসেবে সাইন ইন করা হয়েছ
 copied|কপি করা হয়েছে
 copy_id|সর্বজনীন আইডি কপি করুন
 copy_failed|কপি করা যায়নি।
+look_title|চেহারা
+look_system|সিস্টেম
+look_light|হালকা
+look_dark|গাঢ়
+look_color|রং
+look_size|লেখার আকার
+look_contrast|উচ্চ বৈসাদৃশ্য
+look_motion|গতি কমান
+look_reset|থিম রিসেট করুন

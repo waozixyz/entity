@@ -53,3 +53,12 @@ signed_in_as|Sínithe isteach mar %s
 copied|Cóipeáilte
 copy_id|Cóipeáil an t-aitheantas poiblí
 copy_failed|Níorbh fhéidir cóipeáil.
+look_title|Cuma
+look_system|Córas
+look_light|Geal
+look_dark|Dorcha
+look_color|Dath
+look_size|Méid téacs
+look_contrast|Ardchodarsnacht
+look_motion|Laghdaigh gluaiseacht
+look_reset|Athshocraigh téama

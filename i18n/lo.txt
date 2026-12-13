@@ -53,3 +53,12 @@ signed_in_as|ເຂົ້າສູ່ລະບົບເປັນ %s
 copied|ສຳເນົາແລ້ວ
 copy_id|ສຳເນົາ ID ສາທາລະນະ
 copy_failed|ບໍ່ສາມາດສຳເນົາໄດ້.
+look_title|ຮູບລັກສະນະ
+look_system|ລະບົບ
+look_light|ແຈ້ງ
+look_dark|ມືດ
+look_color|ສີ
+look_size|ຂະໜາດຂໍ້ຄວາມ
+look_contrast|ຄວາມຕ່າງສີສູງ
+look_motion|ຫຼຸດການເຄື່ອນໄຫວ
+look_reset|ຕັ້ງຮູບແບບໃໝ່

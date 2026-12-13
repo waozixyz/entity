@@ -53,3 +53,12 @@ signed_in_as|Kirjauduttu käyttäjänä %s
 copied|Kopioitu
 copy_id|Kopioi julkinen tunniste
 copy_failed|Kopiointi epäonnistui.
+look_title|Ulkoasu
+look_system|Järjestelmä
+look_light|Vaalea
+look_dark|Tumma
+look_color|Väri
+look_size|Tekstin koko
+look_contrast|Suuri kontrasti
+look_motion|Vähennä liikettä
+look_reset|Palauta teema

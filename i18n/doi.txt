@@ -53,3 +53,12 @@ signed_in_as|%s दे रूपै च साइन इन होई गेआ
 copied|कॉपी होई गेआ
 copy_id|सार्वजनिक आईडी कॉपी करो
 copy_failed|कॉपी नेईं होई सकेआ।
+look_title|दिक्ख
+look_system|सिस्टम
+look_light|फिक्का
+look_dark|गूढ़ा
+look_color|रंग
+look_size|लिखत दा आकार
+look_contrast|उच्च कंट्रास्ट
+look_motion|हिलजुल घटाओ
+look_reset|थीम रीसेट करो

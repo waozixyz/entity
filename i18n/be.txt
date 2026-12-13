@@ -53,3 +53,12 @@ signed_in_as|Вы ўвайшлі як %s
 copied|Скапіявана
 copy_id|Скапіяваць публічны ID
 copy_failed|Не ўдалося скапіяваць.
+look_title|Афармленне
+look_system|Сістэма
+look_light|Светлая
+look_dark|Цёмная
+look_color|Колер
+look_size|Памер тэксту
+look_contrast|Высокі кантраст
+look_motion|Паменшыць рух
+look_reset|Скінуць тэму

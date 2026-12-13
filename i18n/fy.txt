@@ -53,3 +53,12 @@ signed_in_as|Oanmeld as %s
 copied|Kopiearre
 copy_id|Iepenbiere ID kopiearje
 copy_failed|Kopiearjen mislearre.
+look_title|Uterlik
+look_system|Systeem
+look_light|Ljocht
+look_dark|Tsjuster
+look_color|Kleur
+look_size|Tekstgrutte
+look_contrast|Heech kontrast
+look_motion|Beweging ferminderje
+look_reset|Tema weromsette

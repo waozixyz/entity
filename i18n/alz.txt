@@ -53,3 +53,12 @@ signed_in_as|Idonjo calu %s
 copied|Okopi
 copy_id|Kopi ID pa lwak
 copy_failed|Pe romo kopi.
+look_title|Kit ma nen
+look_system|Yore
+look_light|Tar
+look_dark|Col
+look_color|Rangi
+look_size|Dit pa ndiko
+look_contrast|Poko ma dit
+look_motion|Dwok miyo piny
+look_reset|Dwok kit ma nen

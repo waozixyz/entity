@@ -53,3 +53,12 @@ signed_in_as|O curu me vaka %s
 copied|Sa lavetaki
 copy_id|Lavetaka na ID raraba
 copy_failed|Sega ni rawa ni lavetaki.
+look_title|Kena irairai
+look_system|iVakarau
+look_light|Rarama
+look_dark|Butobuto
+look_color|Roka
+look_size|Levu ni volavola
+look_contrast|Duidui levu
+look_motion|Vakalailaitaka na yavalati
+look_reset|Vakalesuya na irairai

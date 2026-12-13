@@ -53,3 +53,12 @@ signed_in_as|%s としてサインインしました
 copied|コピーしました
 copy_id|公開IDをコピー
 copy_failed|コピーできませんでした。
+look_title|外観
+look_system|システム
+look_light|ライト
+look_dark|ダーク
+look_color|色
+look_size|文字サイズ
+look_contrast|高コントラスト
+look_motion|動きを減らす
+look_reset|テーマをリセット

@@ -53,3 +53,12 @@ signed_in_as|Ou'n konekte konman %s
 copied|In kopye
 copy_id|Kopye ID piblik
 copy_failed|Pa'n kapab kopye.
+look_title|Laparans
+look_system|Sistenm
+look_light|Kler
+look_dark|Sonm
+look_color|Kouler
+look_size|Groser teks
+look_contrast|Gran kontras
+look_motion|Redwir mouvman
+look_reset|Reinisyaliz tenm

@@ -53,3 +53,12 @@ signed_in_as|%s пек кӗтӗр
 copied|Копиленӗ
 copy_id|Пуриншӗн уҫӑ ID-е копилес
 copy_failed|Копилеме пулмарӗ.
+look_title|Курăм
+look_system|Система
+look_light|Çутă
+look_dark|Тĕттĕм
+look_color|Тĕс
+look_size|Текст виçи
+look_contrast|Çӳллĕ контраст
+look_motion|Хусканăва чакар
+look_reset|Темăна тавăр

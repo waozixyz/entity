@@ -53,3 +53,12 @@ signed_in_as|%s के रूप में साइन इन भइल
 copied|कॉपी हो गइल
 copy_id|सार्वजनिक आईडी कॉपी करीं
 copy_failed|कॉपी ना हो सकल।
+look_title|रूप
+look_system|सिस्टम
+look_light|उजियार
+look_dark|अन्हार
+look_color|रंग
+look_size|लिखाई के आकार
+look_contrast|बेसी अंतर
+look_motion|हलचल कम करीं
+look_reset|थीम फेर सेट करीं

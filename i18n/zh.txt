@@ -53,3 +53,12 @@ signed_in_as|已以 %s 身份登录
 copied|已复制
 copy_id|复制公开 ID
 copy_failed|无法复制。
+look_title|外观
+look_system|跟随系统
+look_light|浅色
+look_dark|深色
+look_color|颜色
+look_size|文字大小
+look_contrast|高对比度
+look_motion|减少动态效果
+look_reset|重置主题

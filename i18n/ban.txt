@@ -53,3 +53,12 @@ signed_in_as|Sampun macelep pinaka %s
 copied|Sampun kasalin
 copy_id|Salin ID publik
 copy_failed|Nenten prasida nyalin.
+look_title|Tampilan
+look_system|Sistem
+look_light|Galang
+look_dark|Peteng
+look_color|Warna
+look_size|Ukuran teks
+look_contrast|Kontras tegeh
+look_motion|Kirangin gerakan
+look_reset|Atur malih téma

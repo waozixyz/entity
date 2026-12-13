@@ -34,6 +34,7 @@ export const registeredAward = knownAward;
 import { createAchievements as registry } from "./achievements";
 
 export type { Achievement, AchievementRegistry, AchievementApp } from "./achievements";
+import { profileTheme as theme } from "./theme";
 import { ProfileAction as Action } from "./action";
 
 export type { PictureChoice } from "../pictures/choice";
@@ -54,6 +55,7 @@ export const pictureFromHost = decodePicture;
 export const ProfilePicture = Picture;
 export const ProfileScreen = Screen;
 export const ProfileAction = Action;
+export const profileTheme = theme;
 export const createAchievements = registry;
 export const profile = current;
 export const profilePicture = picture;

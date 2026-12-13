@@ -53,3 +53,12 @@ signed_in_as|%s семын пурыда
 copied|Копийым ыштыме
 copy_id|Публичный ID-м копироватлаш
 copy_failed|Копироватлен ыш лий.
+look_title|Тӱс
+look_system|Системе
+look_light|Волгыдо
+look_dark|Пычкемыш
+look_color|Тӱс
+look_size|Текстын кугытшо
+look_contrast|Кугу ойыртем
+look_motion|Тарваныжым иземдаш
+look_reset|Темым угыч шындаш

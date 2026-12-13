@@ -53,3 +53,12 @@ signed_in_as|Մուտք եք գործել որպես %s
 copied|Պատճենված է
 copy_id|Պատճենել հանրային ID-ն
 copy_failed|Չհաջողվեց պատճենել։
+look_title|Տեսք
+look_system|Համակարգ
+look_light|Բաց
+look_dark|Մուգ
+look_color|Գույն
+look_size|Տեքստի չափ
+look_contrast|Բարձր հակադրություն
+look_motion|Նվազեցնել շարժումը
+look_reset|Վերակայել թեման

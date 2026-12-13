@@ -53,3 +53,12 @@ signed_in_as|به‌عنوان %s وارد شدید
 copied|کپی شد
 copy_id|کپی شناسهٔ عمومی
 copy_failed|کپی نشد.
+look_title|ظاهر
+look_system|سیستم
+look_light|روشن
+look_dark|تیره
+look_color|رنگ
+look_size|اندازهٔ متن
+look_contrast|کنتراست زیاد
+look_motion|کاهش حرکت
+look_reset|بازنشانی پوسته

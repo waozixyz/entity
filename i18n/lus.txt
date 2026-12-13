@@ -53,3 +53,12 @@ signed_in_as|%s angin i lut a
 copied|Copy a ni ta
 copy_id|Public ID copy rawh
 copy_failed|Copy theih a ni lo.
+look_title|Lan dan
+look_system|System
+look_light|Eng
+look_dark|Thim
+look_color|Rawng
+look_size|Hawrawp len zawng
+look_contrast|Danglamna nasa
+look_motion|Chetna tihtlem
+look_reset|Theme siam ṭhat leh

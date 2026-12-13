@@ -53,3 +53,12 @@ signed_in_as|Aangemeld as %s
 copied|Gekopieer
 copy_id|Kopieer openbare ID
 copy_failed|Kon nie kopieer nie.
+look_title|Voorkoms
+look_system|Stelsel
+look_light|Lig
+look_dark|Donker
+look_color|Kleur
+look_size|Teksgrootte
+look_contrast|Hoë kontras
+look_motion|Verminder beweging
+look_reset|Stel tema terug

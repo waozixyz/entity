@@ -53,3 +53,12 @@ signed_in_as|Signed in as %s
 copied|Copied
 copy_id|Copy public ID
 copy_failed|Could not copy.
+look_title|Appearance
+look_system|System
+look_light|Light
+look_dark|Dark
+look_color|Color
+look_size|Text size
+look_contrast|High contrast
+look_motion|Reduce motion
+look_reset|Reset theme

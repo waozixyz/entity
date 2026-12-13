@@ -53,3 +53,12 @@ signed_in_as|%s kimi daxil olundu
 copied|Kopyalandı
 copy_id|İctimai ID-ni kopyala
 copy_failed|Kopyalamaq mümkün olmadı.
+look_title|Görünüş
+look_system|Sistem
+look_light|Açıq
+look_dark|Tünd
+look_color|Rəng
+look_size|Mətn ölçüsü
+look_contrast|Yüksək kontrast
+look_motion|Hərəkəti azalt
+look_reset|Mövzunu sıfırla

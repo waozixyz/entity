@@ -1,5 +1,5 @@
 import { signal } from "ziran";
-import { systemTheme } from "ziran/mui/system";
+import { profileTheme } from "./profile/theme";
 import { t } from "./locale";
 import {
   languageCodes,
@@ -11,7 +11,7 @@ import { NativeProfileScreen } from "./screens/native-profile";
 import { profileLanguage, profilePicture } from "./profile/state";
 import { copyPicture } from "./pictures/choice";
 
-const appearance = systemTheme();
+const appearance = profileTheme();
 const frameAccounts = startStandaloneAccounts();
 const pictureApp = signal("entity");
 

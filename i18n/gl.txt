@@ -53,3 +53,12 @@ signed_in_as|Sesión iniciada como %s
 copied|Copiado
 copy_id|Copiar o ID público
 copy_failed|Non se puido copiar.
+look_title|Aparencia
+look_system|Sistema
+look_light|Claro
+look_dark|Escuro
+look_color|Cor
+look_size|Tamaño do texto
+look_contrast|Alto contraste
+look_motion|Reducir o movemento
+look_reset|Restablecer o tema

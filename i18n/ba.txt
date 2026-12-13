@@ -53,3 +53,12 @@ signed_in_as|%s булараҡ инелде
 copied|Күсерелде
 copy_id|Асыҡ ID-ны күсерергә
 copy_failed|Күсереп булманы.
+look_title|Күренеш
+look_system|Система
+look_light|Яҡты
+look_dark|Ҡараңғы
+look_color|Төҫ
+look_size|Текст үлсәме
+look_contrast|Юғары контраст
+look_motion|Хәрәкәтте кәметеү
+look_reset|Теманы яңыртыу

@@ -53,3 +53,12 @@ signed_in_as|Ua komo ʻia ma ke ʻano ʻo %s
 copied|Ua kope ʻia
 copy_id|Kope i ka ID lehulehu
 copy_failed|ʻAʻole hiki ke kope.
+look_title|Ka nānā ʻana
+look_system|ʻŌnaehana
+look_light|Mālamalama
+look_dark|Pōʻeleʻele
+look_color|Waihoʻoluʻu
+look_size|Nui o ke kikokikona
+look_contrast|ʻOkoʻa loa
+look_motion|Hoʻēmi i ka neʻe
+look_reset|Hoʻihoʻi i ke kumuhana

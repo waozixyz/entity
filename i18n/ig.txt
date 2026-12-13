@@ -53,3 +53,12 @@ signed_in_as|Abanyela dị ka %s
 copied|Edepụtala
 copy_id|Detuo ID ọha
 copy_failed|Enweghị ike idetuo.
+look_title|Ọdịdị
+look_system|Usoro
+look_light|Ọkụ
+look_dark|Ọchịchịrị
+look_color|Agba
+look_size|Nha ederede
+look_contrast|Ọdịiche dị elu
+look_motion|Belata mmegharị
+look_reset|Tọgharịa isiokwu

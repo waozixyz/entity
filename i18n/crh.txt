@@ -53,3 +53,12 @@ signed_in_as|%s olaraq kirdiñiz
 copied|Kopiyalandı
 copy_id|Açıq ID-ni kopiyala
 copy_failed|Kopiyalamaq mümkün olmadı.
+look_title|Körüniş
+look_system|Sistema
+look_light|Açıq
+look_dark|Qaranlıq
+look_color|Tüs
+look_size|Metin ölçüsi
+look_contrast|Yüksek kontrast
+look_motion|Areketni azalt
+look_reset|Mevzunı sıfırla

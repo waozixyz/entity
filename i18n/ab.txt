@@ -53,3 +53,12 @@ signed_in_as|%s ҳасабла шәнеиуп
 copied|Ахкьыԥхьра ҟаҵоуп
 copy_id|Алырша ID ахкьыԥхьра ҟаҵа
 copy_failed|Ахкьыԥхьра залымшеит.
+look_title|Аԥшра
+look_system|Асистема
+look_light|Лаша
+look_dark|Лашьца
+look_color|Аԥшшә
+look_size|Атекст амҽхак
+look_contrast|Аиԥшымзаара ӷәӷәа
+look_motion|Аиҭаҵра армаҷра
+look_reset|Атема аиҭашьақәыргылара

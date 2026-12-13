@@ -53,3 +53,12 @@ signed_in_as|Nakastrek kas %s
 copied|Nakopia
 copy_id|Kopiaen ti publiko nga ID
 copy_failed|Saan a makopia.
+look_title|Langana
+look_system|Sistema
+look_light|Naraniag
+look_dark|Nasipnget
+look_color|Maris
+look_size|Kadakkel ti teksto
+look_contrast|Nangato a paggidiatan
+look_motion|Kissayan ti garaw
+look_reset|Isubli ti tema

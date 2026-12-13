@@ -53,3 +53,12 @@ signed_in_as|An shiga a matsayin %s
 copied|An kwafa
 copy_id|Kwafa ID na jama'a
 copy_failed|An kasa kwafa.
+look_title|Kamanni
+look_system|Tsari
+look_light|Haske
+look_dark|Duhu
+look_color|Launi
+look_size|Girman rubutu
+look_contrast|Babban bambanci
+look_motion|Rage motsi
+look_reset|Sake saita jigo

@@ -53,3 +53,12 @@ signed_in_as|%s болон ороошоо
 copied|Буулгагдаа
 copy_id|Ниитын ID буулгаха
 copy_failed|Буулгажа шадагдабагүй.
+look_title|Гадаада түхэл
+look_system|Системэ
+look_light|Гэрэлтэй
+look_dark|Харанхы
+look_color|Үнгэ
+look_size|Бэшэгэй хэмжээ
+look_contrast|Ехэ илгаа
+look_motion|Хүдэлсэ багасаха
+look_reset|Темэ һэргээхэ

@@ -53,3 +53,12 @@ signed_in_as|Sisse logitud kui %s
 copied|Kopeeritud
 copy_id|Kopeeri avalik ID
 copy_failed|Kopeerimine nurjus.
+look_title|Välimus
+look_system|Süsteem
+look_light|Hele
+look_dark|Tume
+look_color|Värv
+look_size|Teksti suurus
+look_contrast|Suur kontrast
+look_motion|Vähenda liikumist
+look_reset|Lähtesta kujundus

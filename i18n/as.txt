@@ -53,3 +53,12 @@ signed_in_as|%s হিচাপে ছাইন ইন কৰা হ'ল
 copied|প্ৰতিলিপি কৰা হ’ল
 copy_id|ৰাজহুৱা ID প্ৰতিলিপি কৰক
 copy_failed|প্ৰতিলিপি কৰিব পৰা নগ’ল।
+look_title|ৰূপ
+look_system|চিষ্টেম
+look_light|পাতল
+look_dark|গাঢ়
+look_color|ৰং
+look_size|লিখনিৰ আকাৰ
+look_contrast|উচ্চ বৈপৰীত্য
+look_motion|গতি কমাওক
+look_reset|থীম পুনৰ ছেট কৰক

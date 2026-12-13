@@ -53,3 +53,12 @@ signed_in_as|%s ретінде кірдіңіз
 copied|Көшірілді
 copy_id|Ашық ID-ді көшіру
 copy_failed|Көшіру мүмкін болмады.
+look_title|Көрініс
+look_system|Жүйе
+look_light|Ашық
+look_dark|Күңгірт
+look_color|Түс
+look_size|Мәтін өлшемі
+look_contrast|Жоғары контраст
+look_motion|Қозғалысты азайту
+look_reset|Тақырыпты қалпына келтіру

@@ -53,3 +53,12 @@ signed_in_as|Συνδεθήκατε ως %s
 copied|Αντιγράφηκε
 copy_id|Αντιγραφή δημόσιου ID
 copy_failed|Δεν ήταν δυνατή η αντιγραφή.
+look_title|Εμφάνιση
+look_system|Σύστημα
+look_light|Φωτεινό
+look_dark|Σκούρο
+look_color|Χρώμα
+look_size|Μέγεθος κειμένου
+look_contrast|Υψηλή αντίθεση
+look_motion|Μείωση κίνησης
+look_reset|Επαναφορά θέματος

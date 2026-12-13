@@ -53,3 +53,12 @@ signed_in_as|Konekte kòm %s
 copied|Kopye
 copy_id|Kopye ID piblik la
 copy_failed|Pa t kapab kopye.
+look_title|Aparans
+look_system|Sistèm
+look_light|Klè
+look_dark|Fonse
+look_color|Koulè
+look_size|Gwosè tèks
+look_contrast|Gwo kontras
+look_motion|Diminye mouvman
+look_reset|Reyajiste tèm nan

@@ -53,3 +53,12 @@ signed_in_as|Naka-sign in isip %s
 copied|Nakopya
 copy_id|Kopyaha ang publikong ID
 copy_failed|Dili makopya.
+look_title|Panagway
+look_system|Sistema
+look_light|Hayag
+look_dark|Ngitngit
+look_color|Kolor
+look_size|Gidak-on sa teksto
+look_contrast|Taas nga kalainan
+look_motion|Pakunhori ang lihok
+look_reset|Ibalik ang tema

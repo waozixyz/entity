@@ -53,3 +53,12 @@ signed_in_as|%s ގެ ގޮތުގައި ސައިން އިން ވެވިއްޖެ
 copied|ކޮޕީ ކުރެވިއްޖެ
 copy_id|ޢާންމު އައިޑީ ކޮޕީ ކުރޭ
 copy_failed|ކޮޕީ ނުކުރެވުނު.
+look_title|ފެންނަގޮތް
+look_system|ސިސްޓަމް
+look_light|އަލި
+look_dark|އަނދިރި
+look_color|ކުލަ
+look_size|ލިޔުމުގެ ބޮޑުމިން
+look_contrast|މަތީ ކޮންޓްރާސްޓް
+look_motion|ހަރަކާތް މަދުކުރޭ
+look_reset|ތީމް ރީސެޓް ކުރޭ

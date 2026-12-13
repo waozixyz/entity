@@ -53,3 +53,12 @@ signed_in_as|Air clàradh a-steach mar %s
 copied|Air a chopaigeadh
 copy_id|Dèan lethbhreac dhen ID phoblach
 copy_failed|Cha b’ urrainn lethbhreac a dhèanamh.
+look_title|Coltas
+look_system|Siostam
+look_light|Soilleir
+look_dark|Dorcha
+look_color|Dath
+look_size|Meud an teacsa
+look_contrast|Iomsgaradh mòr
+look_motion|Lùghdaich gluasad
+look_reset|Ath-shuidhich an t-ùrlar

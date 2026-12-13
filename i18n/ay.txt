@@ -53,3 +53,12 @@ signed_in_as|%s ukham mantawayxta
 copied|Copiatäxiwa
 copy_id|Taqinitak ID copiaña
 copy_failed|Janiw copiañjamäkiti.
+look_title|Uñnaqa
+look_system|Sistema
+look_light|Qhana
+look_dark|Chʼamaka
+look_color|Sami
+look_size|Qillqañ jachʼa
+look_contrast|Jachʼa mayjtʼawi
+look_motion|Unxtäwi jukʼaptayaña
+look_reset|Uñnaqa kuttʼayaña

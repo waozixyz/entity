@@ -12,8 +12,22 @@ places the avatar and account identity beside the settings. At 720 pixels and
 below the identity moves above the form. The picture chooser fits its available
 collections and uses larger previews on desktop. Escape dismisses the current
 dialog. The username opens the account QR code. Save appears when the name changes.
-App actions follow the language selector. Guests can create an account or sign
+Appearance and app actions follow the language selector. Guests can create an account or sign
 in, while signed-in users can back up their account or sign out.
+
+Hosts that use `profileTheme()` from `waozi/entity/profile` share a single
+Material theme controller with the profile. Bind `className()` and `style()`
+to the app root and call `frame(time)` in its frame handler. Read the resolved
+mode and motion settings from `result.value` for artwork. Hosts that supply
+fixed colors keep their own styling and omit the Appearance control.
+
+Profile → Appearance offers system, light and dark modes, device colors or
+15 accents, text size, high contrast and reduced motion. Reset theme clears
+the overrides. Device contrast and motion protections remain active. These
+preferences save with the local profile. Signed-in profiles exchange them
+through the existing profile record using a clock independent of the avatar.
+Use `appearanceOptions` on `ProfileScreen` to add host layout settings and
+`onAppearanceReset` to restore their defaults.
 
 Hosts can pass optional `actions` TSX to `ProfileScreen` or `AccountSection`.
 `ProfileAction` supplies the shared settings-row appearance and consumes one

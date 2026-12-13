@@ -53,3 +53,12 @@ signed_in_as|Ensalutinta kiel %s
 copied|Kopiita
 copy_id|Kopii publikan identigilon
 copy_failed|Ne eblis kopii.
+look_title|Aspekto
+look_system|Sistemo
+look_light|Hela
+look_dark|Malhela
+look_color|Koloro
+look_size|Tekstogrando
+look_contrast|Alta kontrasto
+look_motion|Malpliigi movadon
+look_reset|Restarigi etoson

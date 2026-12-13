@@ -53,3 +53,12 @@ signed_in_as|እንደ %s ገብተዋል
 copied|ተቀድቷል
 copy_id|ይፋዊ መለያን ቅዳ
 copy_failed|መቅዳት አልተቻለም።
+look_title|መልክ
+look_system|ስርዓት
+look_light|ብሩህ
+look_dark|ጨለማ
+look_color|ቀለም
+look_size|የጽሑፍ መጠን
+look_contrast|ከፍተኛ ንፅፅር
+look_motion|እንቅስቃሴን ቀንስ
+look_reset|ገጽታውን ዳግም አስጀምር

@@ -53,3 +53,12 @@ signed_in_as|%s in na lut cang
 copied|Kawpi a si cang
 copy_id|Mipi ID kawpi tuah
 copy_failed|Kawpi tuah khawh a si lo.
+look_title|A langning
+look_system|Sistem
+look_light|A ceu
+look_dark|A mui
+look_color|Rong
+look_size|Cafang a ngan ning
+look_contrast|A danglam tukmi
+look_motion|Cawlcanghnak tlawmter
+look_reset|Langning tuah ṭhan

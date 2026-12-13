@@ -29,6 +29,9 @@ export interface Profile extends Appearance {
   picture_unlocks: number;
   theme: number;
   accent: number;
+  text_scale: number;
+  theme_flags: number;
+  theme_changed: number;
   material: boolean;
   host_navigation: boolean;
   controls: number;
@@ -63,6 +66,9 @@ export function defaultProfile(): Profile {
     picture_unlocks: 0,
     theme: 0,
     accent: 0,
+    text_scale: 100,
+    theme_flags: 0,
+    theme_changed: 0,
     material: true,
     host_navigation: false,
     controls: 1 | nodesControl,
@@ -174,6 +180,9 @@ export function readProfile(document: string): Profile | undefined {
   result.picture_unlocks = number("picture_unlocks", 0, pictureUnlockMask, 0);
   result.theme = number("theme", 0, 2);
   result.accent = number("accent", 0, 15);
+  result.text_scale = number("text_scale", 85, 130, 100);
+  result.theme_flags = number("theme_flags", 0, 3, 0);
+  result.theme_changed = number("theme_changed", 0, 9007199254740991, 0);
   result.controls = number("controls", 0, 63);
   result.preferred = number("preferred", 0, nodeLimit - 1);
   result.profile_sections = number("profile_sections", 0, 31, 31);
@@ -194,6 +203,9 @@ export function readProfile(document: string): Profile | undefined {
     !(result.pictures & (1 << result.picture)) ||
     result.theme < 0 ||
     result.accent < 0 ||
+    result.text_scale < 0 ||
+    result.theme_flags < 0 ||
+    result.theme_changed < 0 ||
     result.controls < 0 ||
     result.preferred < 0 ||
     result.profile_sections < 0 ||
@@ -307,21 +319,42 @@ function later(previous: number, now: number): number {
   return now > previous ? now : previous + 1;
 }
 
+// These fields merge independently but share one record on the node. Every
+// local edit must advance the record, even after a clock correction.
+export function profileRecordClock(value: Profile): number {
+  return Math.max(
+    value.identity_changed,
+    value.nodes_changed,
+    value.language_changed,
+    value.theme_changed
+  );
+}
+
 export function stampProfile(previous: Profile, next: Profile, now: number) {
+  const changed = later(profileRecordClock(previous), now);
+  if (
+    next.theme_changed === previous.theme_changed &&
+    (next.theme !== previous.theme ||
+      next.accent !== previous.accent ||
+      next.text_scale !== previous.text_scale ||
+      next.theme_flags !== previous.theme_flags)
+  ) {
+    next.theme_changed = changed;
+  }
   if (
     next.identity_changed === previous.identity_changed &&
     (next.name !== previous.name || next.intention !== previous.intention)
   ) {
-    next.identity_changed = later(previous.identity_changed, now);
+    next.identity_changed = changed;
   }
   if (next.nodes_changed === previous.nodes_changed && !sameNodes(previous, next)) {
-    next.nodes_changed = later(previous.nodes_changed, now);
+    next.nodes_changed = changed;
   }
   if (
     next.language_changed === previous.language_changed &&
     next.language !== previous.language
   ) {
-    next.language_changed = later(previous.language_changed, now);
+    next.language_changed = changed;
   }
 }
 
@@ -370,6 +403,9 @@ export function writeProfile(value: Profile): string | undefined {
     clock("identity_changed", value.identity_changed) +
     clock("nodes_changed", value.nodes_changed) +
     clock("language_changed", value.language_changed) +
+    clock("theme_changed", value.theme_changed) +
+    (value.text_scale !== 100 ? ',"text_scale":' + value.text_scale : "") +
+    (value.theme_flags !== 0 ? ',"theme_flags":' + value.theme_flags : "") +
     (value.app_picture_default === true ? ',"app_picture_default":true' : "") +
     ',"host_navigation":' +
     (value.host_navigation ? 1 : 0) +

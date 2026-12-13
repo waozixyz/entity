@@ -53,3 +53,12 @@ signed_in_as|Wedi mewngofnodi fel %s
 copied|Wedi copïo
 copy_id|Copïo'r ID cyhoeddus
 copy_failed|Methu copïo.
+look_title|Golwg
+look_system|System
+look_light|Golau
+look_dark|Tywyll
+look_color|Lliw
+look_size|Maint testun
+look_contrast|Cyferbyniad uchel
+look_motion|Lleihau symudiad
+look_reset|Ailosod y thema

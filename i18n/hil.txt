@@ -53,3 +53,12 @@ signed_in_as|Naka-sign in subong nga %s
 copied|Nakopya na
 copy_id|Kopyaha ang pampubliko nga ID
 copy_failed|Indi makopya.
+look_title|Hitsura
+look_system|Sistema
+look_light|Masanag
+look_dark|Madulom
+look_color|Kolor
+look_size|Kadakuon sang teksto
+look_contrast|Mataas nga kontrast
+look_motion|Buhini ang paghulag
+look_reset|Ibalik ang tema

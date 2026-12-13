@@ -53,3 +53,12 @@ signed_in_as|Ka tamöng sibagoe %s
 copied|Ka jipeusalèn
 copy_id|Peusalèn ID publik
 copy_failed|Hana jeuet jipeusalèn.
+look_title|Tampilan
+look_system|Sistem
+look_light|Trang
+look_dark|Seupôt
+look_color|Wareuna
+look_size|Ukôran tèks
+look_contrast|Kontras manyang
+look_motion|Peukureuëng gerak
+look_reset|Atô ulang tèma

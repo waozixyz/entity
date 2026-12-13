@@ -53,3 +53,12 @@ signed_in_as|Yu dɔn sayn in as %s
 copied|Dɔn kopi
 copy_id|Kopi di pɔblik ID
 copy_failed|Nɔ ebul fɔ kopi.
+look_title|Aw i luk
+look_system|Sistem
+look_light|Layt
+look_dark|Dak
+look_color|Kɔlɔ
+look_size|Sayz fɔ di raytin
+look_contrast|Bɔku difrɛns
+look_motion|Ridyu̇s di muv
+look_reset|Sɛt di tim bak

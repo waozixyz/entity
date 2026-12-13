@@ -53,3 +53,12 @@ signed_in_as|%s(으)로 로그인됨
 copied|복사됨
 copy_id|공개 ID 복사
 copy_failed|복사할 수 없습니다.
+look_title|화면 설정
+look_system|시스템
+look_light|라이트
+look_dark|다크
+look_color|색상
+look_size|글자 크기
+look_contrast|고대비
+look_motion|동작 줄이기
+look_reset|테마 초기화

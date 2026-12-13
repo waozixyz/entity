@@ -53,3 +53,12 @@ signed_in_as|وەک %s چوویتە ژوورەوە
 copied|کۆپی کرا
 copy_id|ناسنامەی گشتی کۆپی بکە
 copy_failed|کۆپی نەکرا.
+look_title|دەرکەوتن
+look_system|سیستەم
+look_light|ڕووناک
+look_dark|تاریک
+look_color|ڕەنگ
+look_size|قەبارەی دەق
+look_contrast|کۆنتراستی بەرز
+look_motion|کەمکردنەوەی جووڵە
+look_reset|ڕێکخستنەوەی ڕووکار

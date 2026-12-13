@@ -53,3 +53,12 @@ signed_in_as|Has iniciat la sessió com a %s
 copied|Copiat
 copy_id|Copia l'ID públic
 copy_failed|No s'ha pogut copiar.
+look_title|Aparença
+look_system|Sistema
+look_light|Clar
+look_dark|Fosc
+look_color|Color
+look_size|Mida del text
+look_contrast|Contrast alt
+look_motion|Redueix el moviment
+look_reset|Restableix el tema

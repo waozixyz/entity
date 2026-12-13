@@ -53,3 +53,12 @@ signed_in_as|%s gisa saioa hasita
 copied|Kopiatuta
 copy_id|Kopiatu ID publikoa
 copy_failed|Ezin izan da kopiatu.
+look_title|Itxura
+look_system|Sistema
+look_light|Argia
+look_dark|Iluna
+look_color|Kolorea
+look_size|Testuaren tamaina
+look_contrast|Kontraste handia
+look_motion|Murriztu mugimendua
+look_reset|Berrezarri gaia

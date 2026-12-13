@@ -53,3 +53,12 @@ signed_in_as|Nge me kota bonso %s
 copied|Bame sala kopi
 copy_id|Sala kopi ya ID ya bantu nyonso
 copy_failed|Lenda sala kopi ve.
+look_title|Mutindu ya kumonana
+look_system|Sisteme
+look_light|Nsemo
+look_dark|Tombe
+look_color|Mukubu
+look_size|Nene ya masonama
+look_contrast|Luswaswanu mingi
+look_motion|Kitisa kunikana
+look_reset|Vutula mutindu

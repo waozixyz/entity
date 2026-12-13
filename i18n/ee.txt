@@ -53,3 +53,12 @@ signed_in_as|Ège ɖe eme abe %s ene
 copied|Wokɔ eƒe tata
 copy_id|Kɔ amewo katã ƒe ID ƒe tata
 copy_failed|Womete ŋu kɔ eƒe tata o.
+look_title|Nɔnɔme
+look_system|Ðoɖowɔwɔ
+look_light|Kekeli
+look_dark|Viviti
+look_color|Amadede
+look_size|Nuŋɔŋlɔ ƒe lolome
+look_contrast|Vovototo geɖe
+look_motion|Ðe ʋuʋu kpɔtɔ
+look_reset|Gaɖo nɔnɔmea

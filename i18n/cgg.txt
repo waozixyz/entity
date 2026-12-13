@@ -53,3 +53,12 @@ signed_in_as|Waataahamu nka %s
 copied|Yaakopwa
 copy_id|Kopa ID y'abantu boona
 copy_failed|Tikyabaasika kukopa.
+look_title|Enshusha
+look_system|Enkora
+look_light|Omushana
+look_dark|Omwirima
+look_color|Erangi
+look_size|Obuhango bw'ebihandiiko
+look_contrast|Entaaniso mpango
+look_motion|Kendeeza aha kutambura
+look_reset|Garuraho enshusha

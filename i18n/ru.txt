@@ -53,3 +53,12 @@ signed_in_as|Вы вошли как %s
 copied|Скопировано
 copy_id|Копировать публичный ID
 copy_failed|Не удалось скопировать.
+look_title|Оформление
+look_system|Система
+look_light|Светлая
+look_dark|Тёмная
+look_color|Цвет
+look_size|Размер текста
+look_contrast|Высокая контрастность
+look_motion|Уменьшить движение
+look_reset|Сбросить тему

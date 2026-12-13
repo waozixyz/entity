@@ -53,3 +53,12 @@ signed_in_as|%s སྦེ་ནང་བསྐྱོད་འབད་ཡི།
 copied|འདྲ་བཤུས་འབད་ཡི།
 copy_id|སྤྱི་སྤྱོད་ ID འདྲ་བཤུས་འབད།
 copy_failed|འདྲ་བཤུས་འབད་མ་ཚུགས།
+look_title|འཆར་སྣང་།
+look_system|རིམ་ལུགས།
+look_light|དཀར་པོ།
+look_dark|ནག་པོ།
+look_color|ཚོས་གཞི།
+look_size|ཡི་གུའི་ཚད།
+look_contrast|ཁྱད་པར་ཆེ་བ།
+look_motion|བགུལ་བསྐྱོད་མར་ཕབ།
+look_reset|བརྗོད་དོན་བསྐྱར་སྒྲིག

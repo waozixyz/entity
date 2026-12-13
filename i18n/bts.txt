@@ -53,3 +53,12 @@ signed_in_as|Domma masuk songon %s
 copied|Domma isalin
 copy_id|Salin ID publik
 copy_failed|Lang boi isalin.
+look_title|Taridah
+look_system|Sistem
+look_light|Torang
+look_dark|Golap
+look_color|Warna
+look_size|Ukuran ni surat
+look_contrast|Kontras ganjang
+look_motion|Kurangi gerak
+look_reset|Atur use tema

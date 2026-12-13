@@ -53,3 +53,12 @@ signed_in_as|%s ಆಗಿ ಸೈನ್ ಇನ್ ಮಾಡಲಾಗಿದೆ
 copied|ನಕಲಿಸಲಾಗಿದೆ
 copy_id|ಸಾರ್ವಜನಿಕ ID ನಕಲಿಸಿ
 copy_failed|ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.
+look_title|ಗೋಚರತೆ
+look_system|ಸಿಸ್ಟಂ
+look_light|ತಿಳಿ
+look_dark|ಗಾಢ
+look_color|ಬಣ್ಣ
+look_size|ಪಠ್ಯದ ಗಾತ್ರ
+look_contrast|ಹೆಚ್ಚಿನ ಕಾಂಟ್ರಾಸ್ಟ್
+look_motion|ಚಲನೆ ಕಡಿಮೆ ಮಾಡಿ
+look_reset|ಥೀಮ್ ಮರುಹೊಂದಿಸಿ

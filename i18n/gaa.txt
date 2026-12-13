@@ -53,3 +53,12 @@ signed_in_as|Obote mli akɛ %s
 copied|Ekopi
 copy_id|Kopi ID ni amɛ fɛɛ naa
 copy_failed|Ekɛɛ kopi.
+look_title|Nɔ he su
+look_system|Gbɛjianɔtoo
+look_light|La
+look_dark|Dun
+look_color|Klala
+look_size|Ŋmaa lɛ kɛse
+look_contrast|Srɔto kɛse
+look_motion|Hã shihilɛ ayɛ fioo
+look_reset|Kɛ he su lɛ aba ekɔŋŋ

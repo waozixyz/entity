@@ -53,3 +53,12 @@ signed_in_as|מחובר בתור %s
 copied|הועתק
 copy_id|העתקת מזהה ציבורי
 copy_failed|לא ניתן להעתיק.
+look_title|מראה
+look_system|מערכת
+look_light|בהיר
+look_dark|כהה
+look_color|צבע
+look_size|גודל טקסט
+look_contrast|ניגודיות גבוהה
+look_motion|הפחתת תנועה
+look_reset|איפוס ערכת העיצוב

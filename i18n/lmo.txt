@@ -53,3 +53,12 @@ signed_in_as|Intraa 'me %s
 copied|Copiad
 copy_id|Copia l'ID publich
 copy_failed|Se pò minga copià.
+look_title|Aspet
+look_system|Sistema
+look_light|Ciàr
+look_dark|Scür
+look_color|Color
+look_size|Grandezza del test
+look_contrast|Contrast volt
+look_motion|Redüs el moviment
+look_reset|Ripristina el tema

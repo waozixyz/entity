@@ -7,6 +7,8 @@ import { ProfileAchievements, type AchievementRegistry } from "../profile/achiev
 import { AccountSection } from "../account/section";
 import { AccountIdentity } from "../account/identity-view";
 import { t } from "../locale";
+import { DisplaySettings } from "../profile/display";
+import { hasProfileTheme } from "../profile/theme";
 import { Nodes } from "../nodes/view";
 import { ProfilePicture } from "../pictures/image";
 import { PicturePicker, pictureGallery } from "../pictures/picker";
@@ -64,6 +66,8 @@ export function NativeProfileScreen(props: {
   unlocked?: (app: string) => boolean;
   achievements?: AchievementRegistry;
   actions?: Element;
+  appearanceOptions?: Element;
+  onAppearanceReset?: () => void;
 }): Element {
   const choosing = signal(false);
   const choosingOwner = signal("");
@@ -114,6 +118,15 @@ export function NativeProfileScreen(props: {
         }
       />
     ),
+    display: hasProfileTheme() ? (
+      <DisplaySettings
+        active={props.active}
+        locale={props.locale}
+        disabled={disabled}
+        extra={props.appearanceOptions}
+        onReset={props.onAppearanceReset}
+      />
+    ) : undefined,
     language: (
       <div className="entity-language">
         <label htmlFor="entity-language">{t(props.locale(), "language")}</label>
@@ -227,6 +240,8 @@ export function ProfileScreen(props: {
   unlocked?: (app: string) => boolean;
   achievements?: AchievementRegistry;
   actions?: Element;
+  appearanceOptions?: Element;
+  onAppearanceReset?: () => void;
 }): Element {
   return (
     <NativeProfileScreen
@@ -236,6 +251,8 @@ export function ProfileScreen(props: {
       onBack={props.onBack}
       unlocked={props.unlocked}
       actions={props.actions}
+      appearanceOptions={props.appearanceOptions}
+      onAppearanceReset={props.onAppearanceReset}
       achievements={props.achievements}
     />
   );

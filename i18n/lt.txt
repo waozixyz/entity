@@ -53,3 +53,12 @@ signed_in_as|Prisijungta kaip %s
 copied|Nukopijuota
 copy_id|Kopijuoti viešąjį ID
 copy_failed|Nepavyko nukopijuoti.
+look_title|Išvaizda
+look_system|Sistema
+look_light|Šviesi
+look_dark|Tamsi
+look_color|Spalva
+look_size|Teksto dydis
+look_contrast|Didelis kontrastas
+look_motion|Sumažinti judesį
+look_reset|Atkurti temą

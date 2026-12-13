@@ -53,3 +53,12 @@ signed_in_as|Idonyo calo %s
 copied|Gikopo
 copy_id|Kop ID me lwak
 copy_failed|Pe onongo twero kopo.
+look_title|Kit ma nen kwede
+look_system|Yub
+look_light|Tar
+look_dark|Col
+look_color|Rangi
+look_size|Dit pa coc
+look_contrast|Apok matut
+look_motion|Dwok wot piny
+look_reset|Dwok kit ma nen kwede

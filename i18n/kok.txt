@@ -53,3 +53,12 @@ signed_in_as|%s म्हूण सायन इन जालें
 copied|कॉपी केलां
 copy_id|सार्वजनिक आयडी कॉपी करात
 copy_failed|कॉपी करपाक मेळ्ळें ना.
+look_title|दिसप
+look_system|प्रणाली
+look_light|उजवाड
+look_dark|काळोख
+look_color|रंग
+look_size|मजकुराचो आकार
+look_contrast|चड विरोधाभास
+look_motion|हालचाल उणी करात
+look_reset|थीम परत सेट करात

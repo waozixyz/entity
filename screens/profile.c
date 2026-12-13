@@ -76,6 +76,7 @@ static ZxValue identity(ZxRuntime *r, ZxValue state) {
       zx_ui_element(r, "input", name_props, COUNT(name_props), NULL, 0),
       zx_ui_element(r, "button", save_props, COUNT(save_props), &save_text, 1),
       field(r, state, "language"),
+      field(r, state, "display"),
       field(r, state, "account"),
   };
   ZxUiProperty form[] = {{"className", zx_utf8(r, "entity-profile-form")}};

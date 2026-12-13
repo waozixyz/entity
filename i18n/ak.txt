@@ -53,3 +53,12 @@ signed_in_as|Wo akɔ mu sɛ %s
 copied|Wɔayɛ bi
 copy_id|Yɛ ID a obiara hu no bi
 copy_failed|Antumi anyɛ bi.
+look_title|Sɛnea ɛte
+look_system|Nhyehyɛe
+look_light|Hann
+look_dark|Sum
+look_color|Ahosuo
+look_size|Nkyerɛwee kɛse
+look_contrast|Nsonsonoe kɛse
+look_motion|Tew kankyee so
+look_reset|San hyɛ asɛmti no

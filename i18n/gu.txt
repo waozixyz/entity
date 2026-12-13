@@ -53,3 +53,12 @@ signed_in_as|%s તરીકે સાઇન ઇન કર્યું
 copied|કૉપિ થયું
 copy_id|જાહેર ID કૉપિ કરો
 copy_failed|કૉપિ કરી શકાઈ નહીં.
+look_title|દેખાવ
+look_system|સિસ્ટમ
+look_light|આછું
+look_dark|ઘેરું
+look_color|રંગ
+look_size|લખાણનું કદ
+look_contrast|વધુ કોન્ટ્રાસ્ટ
+look_motion|હલનચલન ઘટાડો
+look_reset|થીમ રીસેટ કરો

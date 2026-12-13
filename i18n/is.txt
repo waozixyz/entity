@@ -53,3 +53,12 @@ signed_in_as|Skráð(ur) inn sem %s
 copied|Afritað
 copy_id|Afrita opinbert auðkenni
 copy_failed|Ekki tókst að afrita.
+look_title|Útlit
+look_system|Kerfi
+look_light|Ljóst
+look_dark|Dökkt
+look_color|Litur
+look_size|Textastærð
+look_contrast|Mikil birtuskil
+look_motion|Minnka hreyfingu
+look_reset|Endurstilla þema

@@ -53,3 +53,12 @@ signed_in_as|Okoti lokola %s
 copied|Esalemi kopi
 copy_id|Sala kopi ya ID ya bato nyonso
 copy_failed|Ekoki kosala kopi te.
+look_title|Lolenge
+look_system|Sistɛmi
+look_light|Pole
+look_dark|Molili
+look_color|Langi
+look_size|Bonene ya makomi
+look_contrast|Bokeseni makasi
+look_motion|Kitisa koningana
+look_reset|Zongisa lolenge

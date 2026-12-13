@@ -53,3 +53,12 @@ signed_in_as|Kevreet evel %s
 copied|Eilet
 copy_id|Eilañ an ID foran
 copy_failed|N'eus ket bet gallet eilañ.
+look_title|Neuz
+look_system|Reizhiad
+look_light|Sklaer
+look_dark|Teñval
+look_color|Liv
+look_size|Ment an destenn
+look_contrast|Dargemm kreñv
+look_motion|Digreskiñ ar fiñvoù
+look_reset|Adderaouekaat an neuz

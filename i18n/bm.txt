@@ -53,3 +53,12 @@ signed_in_as|I donna i n'a fɔ ko %s
 copied|A kopira
 copy_id|Foroba ID kopi
 copy_failed|A ma se ka kopi.
+look_title|Cogo
+look_system|Sistɛmu
+look_light|Jɛ
+look_dark|Fin
+look_color|Kolo
+look_size|Sɛbɛn hakɛ
+look_contrast|Danfarali belebele
+look_motion|Yɛlɛma dɔgɔya
+look_reset|Cogo segin a nɔ na

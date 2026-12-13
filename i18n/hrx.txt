@@ -53,3 +53,12 @@ signed_in_as|Ingeloggt als %s
 copied|Kopiert
 copy_id|Effentlicha ID kopiere
 copy_failed|Hot net kopiere kenne.
+look_title|Aussehe
+look_system|System
+look_light|Hell
+look_dark|Dunkel
+look_color|Farb
+look_size|Textgreß
+look_contrast|Hohe Kontrast
+look_motion|Bewegung wenicher mache
+look_reset|Thema zericksetze

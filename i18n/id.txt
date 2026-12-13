@@ -53,3 +53,12 @@ signed_in_as|Masuk sebagai %s
 copied|Disalin
 copy_id|Salin ID publik
 copy_failed|Tidak dapat menyalin.
+look_title|Tampilan
+look_system|Sistem
+look_light|Terang
+look_dark|Gelap
+look_color|Warna
+look_size|Ukuran teks
+look_contrast|Kontras tinggi
+look_motion|Kurangi gerakan
+look_reset|Setel ulang tema

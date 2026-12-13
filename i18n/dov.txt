@@ -53,3 +53,12 @@ signed_in_as|Mwanjila kali %s
 copied|Kopiwa
 copy_id|Kopi ID ya vanu vontsani
 copy_failed|Akukotekanga kukopi.
+look_title|Mbubotu
+look_system|Sisitimu
+look_light|Mumuni
+look_dark|Mubisi
+look_color|Mubala
+look_size|Bupati bwamagwalo
+look_contrast|Kusiyana kupati
+look_motion|Cheya kwenda
+look_reset|Bweza mbubotu

@@ -53,3 +53,12 @@ signed_in_as|Wekî %s ketî hundir
 copied|Hat kopîkirin
 copy_id|Nasnameya giştî kopî bike
 copy_failed|Nehat kopîkirin.
+look_title|Xuyang
+look_system|Pergal
+look_light|Ronî
+look_dark|Tarî
+look_color|Reng
+look_size|Mezinahiya nivîsê
+look_contrast|Kontrasta bilind
+look_motion|Tevgerê kêm bike
+look_reset|Temayê vegerîne

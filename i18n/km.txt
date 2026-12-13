@@ -53,3 +53,12 @@ signed_in_as|បានចូលជា %s
 copied|បានចម្លង
 copy_id|ចម្លងលេខសម្គាល់សាធារណៈ
 copy_failed|មិនអាចចម្លងបានទេ។
+look_title|រូបរាង
+look_system|ប្រព័ន្ធ
+look_light|ភ្លឺ
+look_dark|ងងឹត
+look_color|ពណ៌
+look_size|ទំហំអក្សរ
+look_contrast|កម្រិតពណ៌ខ្ពស់
+look_motion|កាត់បន្ថយចលនា
+look_reset|កំណត់រូបរាងឡើងវិញ

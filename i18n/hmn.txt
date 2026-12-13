@@ -53,3 +53,12 @@ signed_in_as|Nkag mus ua %s
 copied|Luam lawm
 copy_id|Luam tus ID pej xeem
 copy_failed|Luam tsis tau.
+look_title|Tsos
+look_system|Txheej txheem
+look_light|Kaj
+look_dark|Tsaus
+look_color|Xim
+look_size|Ntawv loj me
+look_contrast|Xim sib txawv heev
+look_motion|Txo kev txav
+look_reset|Rov teeb lub ntsiab

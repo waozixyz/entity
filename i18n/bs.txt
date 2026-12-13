@@ -53,3 +53,12 @@ signed_in_as|Prijavljeni ste kao %s
 copied|Kopirano
 copy_id|Kopiraj javni ID
 copy_failed|Kopiranje nije uspjelo.
+look_title|Izgled
+look_system|Sistem
+look_light|Svijetla
+look_dark|Tamna
+look_color|Boja
+look_size|Veličina teksta
+look_contrast|Visok kontrast
+look_motion|Smanji pokret
+look_reset|Vrati temu

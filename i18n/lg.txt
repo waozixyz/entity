@@ -53,3 +53,12 @@ signed_in_as|Oyingidde nga %s
 copied|Kikoppeddwa
 copy_id|Koppa ID ey'olukale
 copy_failed|Tekisobose kukoppa.
+look_title|Endabika
+look_system|Enkola
+look_light|Ekitangaala
+look_dark|Ekizikiza
+look_color|Langi
+look_size|Obunene bw'ebiwandiiko
+look_contrast|Enjawulo ennene
+look_motion|Kendeeza ku ntambula
+look_reset|Zzaawo endabika

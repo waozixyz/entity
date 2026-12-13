@@ -53,3 +53,12 @@ signed_in_as|%s के रूप में साइन इन किया ग�
 copied|कॉपी हो गया
 copy_id|सार्वजनिक आईडी कॉपी करें
 copy_failed|कॉपी नहीं किया जा सका।
+look_title|दिखावट
+look_system|सिस्टम
+look_light|हल्का
+look_dark|गहरा
+look_color|रंग
+look_size|टेक्स्ट का आकार
+look_contrast|अधिक कंट्रास्ट
+look_motion|गति कम करें
+look_reset|थीम रीसेट करें

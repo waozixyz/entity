@@ -53,3 +53,12 @@ signed_in_as|Přihlášeno jako %s
 copied|Zkopírováno
 copy_id|Kopírovat veřejné ID
 copy_failed|Kopírování se nezdařilo.
+look_title|Vzhled
+look_system|Systém
+look_light|Světlý
+look_dark|Tmavý
+look_color|Barva
+look_size|Velikost textu
+look_contrast|Vysoký kontrast
+look_motion|Omezit pohyb
+look_reset|Obnovit motiv

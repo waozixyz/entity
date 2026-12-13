@@ -53,3 +53,12 @@ signed_in_as|Inisti ut %s
 copied|Exscriptum
 copy_id|Identificatorium publicum exscribere
 copy_failed|Exscribere non potuit.
+look_title|Species
+look_system|Systema
+look_light|Clara
+look_dark|Obscura
+look_color|Color
+look_size|Magnitudo litterarum
+look_contrast|Magna distinctio
+look_motion|Motum minue
+look_reset|Speciem restitue

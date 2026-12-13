@@ -53,3 +53,12 @@ signed_in_as|Nunga masuk songon %s
 copied|Nunga disalin
 copy_id|Salin ID publik
 copy_failed|Ndang boi disalin.
+look_title|Rupa
+look_system|Sistem
+look_light|Tiur
+look_dark|Golap
+look_color|Warna
+look_size|Ukuran ni surat
+look_contrast|Kontras timbo
+look_motion|Hurangi gerak
+look_reset|Atur muse tema
