@@ -1,23 +1,52 @@
-import { levelRecordsService, pumpLevelRecords, pumpLevelAdoption } from "./profile/level-records";
+import {
+  levelRecordsService,
+  pumpLevelRecords,
+  pumpLevelAdoption
+} from "./profile/level-records";
 import { levelPublications, pumpLevelPublications } from "./profile/level-publications";
 import { pumpGameServices } from "./profile/game-services";
-import { leaderboard as leaderboardService, completions as completionService, gameShop as shopService, dew as dewService, publications as publicationService } from "./profile/game-services";
-export function leaderboard(request: string): string { return leaderboardService(request); }
-export function completions(request: string): string { return completionService(request); }
-export function gameShop(request: string): string { return shopService(request); }
-export function dew(request: string): string { return dewService(request); }
-export function publications(request: string): string { return request.startsWith("{") ? levelPublications(request) : publicationService(request); }
+import {
+  leaderboard as leaderboardService,
+  completions as completionService,
+  gameShop as shopService,
+  dew as dewService,
+  publications as publicationService
+} from "./profile/game-services";
+
+export function leaderboard(request: string): string {
+  return leaderboardService(request);
+}
+
+export function completions(request: string): string {
+  return completionService(request);
+}
+
+export function gameShop(request: string): string {
+  return shopService(request);
+}
+
+export function dew(request: string): string {
+  return dewService(request);
+}
+
+export function publications(request: string): string {
+  return request.startsWith("{")
+    ? levelPublications(request)
+    : publicationService(request);
+}
+
 import { accountSession, syncScope } from "./account/state";
 import { profile } from "./profile/state";
 import { profileSyncReady, profileSyncStatus } from "./profile/sync";
 import { gameProgressService } from "./profile/game-progress";
-import type { Element } from "ziran";
+import { parseJson, type Element } from "ziran";
+import { createAchievements, type Achievement } from "./profile/achievements";
 import { createTheme } from "ziran/mui/theme";
 import { languageCodes, languageDirections } from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
 import { NativeProfileScreen } from "./screens/native-profile";
 import { profileLanguage, recordPictureAppUse } from "./profile/state";
-import { GamePanels } from "./profile/game-panels";
+import { GameIcon, GamePanels } from "./profile/game-panels";
 import { panelLanguage } from "./profile/game-panels-copy";
 import { pumpReferrals } from "./profile/referrals";
 
@@ -28,6 +57,8 @@ import { pumpReferrals } from "./profile/referrals";
 export interface HostedProfile {
   // True when the game already calls pumpAccounts on every frame.
   hostPumpsAccounts?: boolean;
+  // A host can supply a live, serialized snapshot across the guest boundary.
+  achievements?: { title: string; label: string; read: () => string };
   section?: string;
   invitation?: string;
   edition?: string;
@@ -58,8 +89,16 @@ export function pumpAccounts(): boolean {
   const publicationsChanged = pumpLevelPublications(scope);
   const referralsChanged = pumpReferrals(scope);
   const servicesChanged = pumpGameServices(scope, profileSyncStatus.value === "failed");
-  const updated = servicesChanged || levelsChanged || adoptionChanged || publicationsChanged || referralsChanged || changed;
-  if (updated) hostedRevision++;
+  const updated =
+    servicesChanged ||
+    levelsChanged ||
+    adoptionChanged ||
+    publicationsChanged ||
+    referralsChanged ||
+    changed;
+  if (updated) {
+    hostedRevision++;
+  }
   return updated;
 }
 
@@ -68,15 +107,24 @@ export function records(request: string): string {
   const owner = session === undefined ? undefined : session.owner;
   const value = profile.value;
   const origin = value.nodes[value.preferred];
-  return gameProgressService(owner, owner !== undefined && profileSyncReady(owner, origin), request);
+  return gameProgressService(
+    owner,
+    owner !== undefined && profileSyncReady(owner, origin),
+    request
+  );
 }
 
 export function levelRecords(request: string): string {
-  const session = accountSession(), owner = session === undefined ? undefined : session.owner;
-  const value = profile.value, origin = value.nodes[value.preferred];
-  return levelRecordsService(owner, owner !== undefined && profileSyncReady(owner, origin), request);
+  const session = accountSession(),
+    owner = session === undefined ? undefined : session.owner;
+  const value = profile.value,
+    origin = value.nodes[value.preferred];
+  return levelRecordsService(
+    owner,
+    owner !== undefined && profileSyncReady(owner, origin),
+    request
+  );
 }
-
 
 function token(name: string, value: string): string {
   return "--mui-" + name + ":" + value + ";";
@@ -115,8 +163,19 @@ function languageIndex(code: string): number {
 }
 
 export function profileView(options: HostedProfile): Element | undefined {
-  const gamePanels = options.app === "shovey" || options.section === "dew" || options.section === "leaderboard";
-  if (gamePanels && (!panelLanguage(options.language) || (options.edition !== "direct" && options.edition !== "fdroid" && options.edition !== "gplay"))) return undefined;
+  const gamePanels =
+    options.app === "shovey" ||
+    options.section === "dew" ||
+    options.section === "leaderboard";
+  if (
+    gamePanels &&
+    (!panelLanguage(options.language) ||
+      (options.edition !== "direct" &&
+        options.edition !== "fdroid" &&
+        options.edition !== "gplay"))
+  ) {
+    return undefined;
+  }
   const host = languageIndex(options.language);
   const locale = (): number => {
     const chosen = languageIndex(profileLanguage());
@@ -133,23 +192,64 @@ export function profileView(options: HostedProfile): Element | undefined {
     return undefined;
   }
   const app = options.app;
-  const style = theme.style + hostStyle(options) + (gamePanels ? "height:100%;width:100%;" : "");
+  const awards = options.achievements;
+  const registry = awards ? createAchievements(() => awards.title) : undefined;
+  if (awards && registry) {
+    registry.register({
+      id: app,
+      label: () => awards.label,
+      icon: (path) => (path ? <GameIcon path={path} /> : undefined),
+      read: () => {
+        const revision = awards.read();
+        if (!revision) {
+          return undefined;
+        }
+        const snapshot = parseJson(revision);
+        if (!snapshot.ok) {
+          return undefined;
+        }
+        const data = snapshot.value as { owner: string; achievements: Achievement[] };
+        if (data.owner !== (accountSession()?.owner ?? "")) {
+          return undefined;
+        }
+        return { revision, achievements: data.achievements };
+      }
+    });
+  }
+  const style =
+    theme.style + hostStyle(options) + (gamePanels ? "height:100%;width:100%;" : "");
   let panelBack: () => boolean = () => false;
-  const content = gamePanels ? <GamePanels
-    registerBack={(back: () => boolean) => { panelBack = back; }}
-    section={options.section ?? "profile"}
-    edition={options.edition ?? ""}
-    app={app}
-    invitation={options.invitation ?? ""}
-    language={options.language}
-    locale={locale}
-    profileScreen={(active, actions) => <NativeProfileScreen actions={actions} active={active} fill={true} locale={locale} pictureApp={() => app} requireAccountForName={true} />}
-  /> : <NativeProfileScreen
-    active={() => true}
-    fill={true}
-    locale={locale}
-    pictureApp={() => app}
-  />;
+  const content = gamePanels ? (
+    <GamePanels
+      registerBack={(back: () => boolean) => {
+        panelBack = back;
+      }}
+      section={options.section ?? "profile"}
+      edition={options.edition ?? ""}
+      app={app}
+      invitation={options.invitation ?? ""}
+      language={options.language}
+      locale={locale}
+      profileScreen={(active, actions) => (
+        <NativeProfileScreen
+          achievements={registry}
+          actions={actions}
+          active={active}
+          fill={true}
+          locale={locale}
+          pictureApp={() => app}
+          requireAccountForName={true}
+        />
+      )}
+    />
+  ) : (
+    <NativeProfileScreen
+      active={() => true}
+      fill={true}
+      locale={locale}
+      pictureApp={() => app}
+    />
+  );
   let shownRevision = hostedRevision;
   return (
     <main
@@ -157,7 +257,9 @@ export function profileView(options: HostedProfile): Element | undefined {
       style={style}
       onKeyDown={(event) => event.key === "Escape" && panelBack()}
       onFrame={() => {
-        if (!options.hostPumpsAccounts) pumpAccounts();
+        if (!options.hostPumpsAccounts) {
+          pumpAccounts();
+        }
         const changed = shownRevision !== hostedRevision;
         shownRevision = hostedRevision;
         return recordPictureAppUse(app) || changed;

@@ -36,6 +36,7 @@ import {
   playVerified
 } from "./game-panels-model";
 import type { RankRow, DewAccount, Funding, Deposit } from "./game-panels-model";
+import { ProfileAction } from "./action";
 import { referralPanel } from "./referral-panel";
 import "./game-panels.css";
 
@@ -49,6 +50,21 @@ function object(raw: unknown): unknown {
   return parsed.ok ? parsed.value : undefined;
 }
 
+export function GameIcon(props: { path: string }) {
+  return (
+    <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden={true}>
+      <path
+        d={props.path}
+        fill="none"
+        stroke="currentColor"
+        stroke-width={2}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function GamePanels(props: {
   registerBack: (back: () => boolean) => void;
   section: string;
@@ -60,7 +76,9 @@ export function GamePanels(props: {
   profileScreen: (active: () => boolean, actions: Element) => Element;
 }) {
   const section = signal(
-    props.section === "dew" || props.section === "leaderboard" || props.section === "referrals"
+    props.section === "dew" ||
+      props.section === "leaderboard" ||
+      props.section === "referrals"
       ? props.section
       : "profile"
   );
@@ -156,12 +174,19 @@ export function GamePanels(props: {
   const openDew = (page: string) => {
     dewPage.value = page;
     confirming.value = "";
-    if (page === "buy") refreshed = false;
+    if (page === "buy") {
+      refreshed = false;
+    }
   };
   props.registerBack(() => {
-    if (section.value === "profile") return false;
-    if (section.value === "dew" && dewPage.value !== "overview") openDew("overview");
-    else choose("profile");
+    if (section.value === "profile") {
+      return false;
+    }
+    if (section.value === "dew" && dewPage.value !== "overview") {
+      openDew("overview");
+    } else {
+      choose("profile");
+    }
     return true;
   });
   const updateQr = (value: string) => {
@@ -242,13 +267,20 @@ export function GamePanels(props: {
     }
   };
   const referrals = referralPanel({
-    language: props.language, locale: props.locale, app: props.app,
-    platform: props.edition === "gplay" ? "play" : props.edition, invitation: props.invitation,
-    active: () => section.value === "referrals", profile: () => choose("profile"), resume: () => choose("referrals"),
+    language: props.language,
+    locale: props.locale,
+    app: props.app,
+    platform: props.edition === "gplay" ? "play" : props.edition,
+    invitation: props.invitation,
+    active: () => section.value === "referrals",
+    profile: () => choose("profile"),
+    resume: () => choose("referrals")
   });
   const frame = () => {
     let changed = referrals.frame();
-    const previousPurchase = purchaseState, previousPlay = playStatus, previousProducts = playState;
+    const previousPurchase = purchaseState,
+      previousPlay = playStatus,
+      previousProducts = playState;
     const now = Date.now();
     if (owner !== accountOwner.value || origin !== currentOrigin()) {
       reset();
@@ -283,8 +315,13 @@ export function GamePanels(props: {
           response.owner === owner && response.status === "done"
             ? parseAccount(response.body, owner)
             : undefined;
-        const failed = response.status === "failed" || (response.status === "done" && parsed === undefined);
-        changed = changed || failed !== dewError || (parsed !== undefined && JSON.stringify(account) !== JSON.stringify(parsed));
+        const failed =
+          response.status === "failed" ||
+          (response.status === "done" && parsed === undefined);
+        changed =
+          changed ||
+          failed !== dewError ||
+          (parsed !== undefined && JSON.stringify(account) !== JSON.stringify(parsed));
         if (parsed !== undefined) {
           account = parsed;
         }
@@ -343,14 +380,27 @@ export function GamePanels(props: {
     }
     play(now);
     if (buying() && current() && direct() && funding !== undefined) {
-      const intent = topupIntent(funding, typedDew(selected.value), props.language, true);
-      if (intent !== undefined && intent.atomic >= funding.minimumAtomic && intent.monero !== qrValue) {
+      const intent = topupIntent(
+        funding,
+        typedDew(selected.value),
+        props.language,
+        true
+      );
+      if (
+        intent !== undefined &&
+        intent.atomic >= funding.minimumAtomic &&
+        intent.monero !== qrValue
+      ) {
         updateQr(intent.monero);
         changed = true;
       }
     }
-    if (changed || previousPurchase !== purchaseState || previousPlay !== playStatus ||
-        (buying() && previousProducts !== playState)) {
+    if (
+      changed ||
+      previousPurchase !== purchaseState ||
+      previousPlay !== playStatus ||
+      (buying() && previousProducts !== playState)
+    ) {
       revision.value++;
       return true;
     }
@@ -384,7 +434,9 @@ export function GamePanels(props: {
     return (
       <section className="entity-game-card">
         <h2>{word("profile_leaderboard_title")}</h2>
-        {!ranksReady && ranks === undefined && <p role="status">{word("panel_loading")}</p>}
+        {!ranksReady && ranks === undefined && (
+          <p role="status">{word("panel_loading")}</p>
+        )}
         {rankError && <p role="status">{word("leaderboard_refresh_failed")}</p>}
         <div className="entity-game-row entity-game-heading">
           <span className="entity-game-place">#</span>
@@ -392,14 +444,21 @@ export function GamePanels(props: {
           <span>{word("leaderboard_levels")}</span>
         </div>
         {(ranks === undefined ? [] : ranks).map((row, index) => (
-          <div key={row.id} className={row.own ? "entity-game-row entity-game-own" : "entity-game-row"}>
+          <div
+            key={row.id}
+            className={row.own ? "entity-game-row entity-game-own" : "entity-game-row"}
+          >
             <span className="entity-game-place">{index + 1}</span>
             <ProfilePicture
-              choice={() => props.app === "shovey" && row.gameIcon >= 1 && row.gameIcon <= 8
-                ? withSetPicture(defaultPicture(), row.gameIcon - 1)
-                : pictureFromHost(String(row.icon))}
+              choice={() =>
+                props.app === "shovey" && row.gameIcon >= 1 && row.gameIcon <= 8
+                  ? withSetPicture(defaultPicture(), row.gameIcon - 1)
+                  : pictureFromHost(String(row.icon))
+              }
               size={32}
-              label={() => row.own && !accountUsername.value ? word("leaderboard_you") : row.name}
+              label={() =>
+                row.own && !accountUsername.value ? word("leaderboard_you") : row.name
+              }
               avatar={true}
             />
             <span className="entity-game-name" id={"entity-rank-name-" + row.id}>
@@ -425,163 +484,179 @@ export function GamePanels(props: {
     const busy = purchase !== undefined && purchase.busy();
     return (
       <section className="entity-game-dew">
-        {dewPage.value === "overview" && <div className="entity-game-card">
-          <h2>{word("profile_dew_title")}</h2>
-          <strong className="entity-game-balance">
-            {plan === undefined ? "—" : DewFormat(plan.balance.units)} Dew
-          </strong>
-          {dewError && <p role="status">{word("profile_dew_error")}</p>}
-          {plan === undefined && !dewError && (
-            <p role="status">{word("profile_dew_loading")}</p>
-          )}
-          {plan !== undefined && (
-            <p>
-              {plan.planSize === "" ? word("profile_dew_plan_free") : plan.planSize} ·{" "}
-              {DewFormat(plan.usedBytes, 1000000)} /{" "}
-              {DewFormat(plan.limitBytes, 1000000)} MB
-            </p>
-          )}
-          {plan !== undefined && plan.usedBytes >= plan.limitBytes && (
-            <p>{word("profile_dew_full")}</p>
-          )}
-          <button id="entity-buy-dew" className="mui-filled" onClick={() => openDew("buy")}>
-            {word("profile_dew_buy")}
-          </button>
-          <button id="entity-dew-plans" disabled={plan === undefined} onClick={() => openDew("plans")}>
-            {word("profile_dew_plans")}
-          </button>
-        </div>}
-        {buying() && <div className="entity-game-card">
-          <h2>{word("profile_dew_buy")}</h2>
-          {props.edition === "gplay" ? (
-            <div>
-              <div className="entity-game-packs">
-                {products.map((product) => {
-                  const id = product.id,
-                    savings = playSavings(playState, id);
-                  return (
-                    <button
-                      key={id}
-                      disabled={
-                        !current() || state.ready !== true || playStatus === "verifying"
-                      }
-                      onClick={() => buy(id)}
-                    >
-                      <strong>{playPackSize(id)} Dew</strong>
-                      <span>{product.price}</span>
-                      {savings > 0 && <span>{savings}%</span>}
-                    </button>
-                  );
-                })}
-              </div>
-              {products.length > 0 && <p>{word("profile_dew_play_comparison")}</p>}
-              {(playStatus !== "" || products.length === 0) && (
-                <p role="status">
-                  {word(
-                    "profile_dew_play_" + (playStatus === "" ? "loading" : playStatus)
-                  )}
-                </p>
-              )}
-            </div>
-          ) : direct() ? (
-            <div>
-              <div className="entity-game-packs">
-                {PackSizes.map((size) => (
-                  <button
-                    key={String(size)}
-                    className={
-                      selected.value === String(size) ? "entity-game-selected" : ""
-                    }
-                    onClick={() => {
-                      selected.value = String(size);
-                    }}
-                  >
-                    {size} Dew
-                  </button>
-                ))}
-              </div>
-              <label htmlFor="entity-dew-amount">Dew</label>
-              <input
-                id="entity-dew-amount"
-                inputMode="numeric"
-                value={selected.value}
-                onInput={(value) => {
-                  selected.value = value;
-                }}
-              />
-              {address === undefined ? (
-                <p role="status">
-                  {word(
-                    addressError
-                      ? "profile_dew_topup_error"
-                      : "profile_dew_topup_loading"
-                  )}
-                </p>
-              ) : intent !== undefined && intent.atomic >= address.minimumAtomic ? (
-                <div className="entity-game-payment">
-                  <strong>
-                    {DewFormat(intent.atomic, Piconero)} XMR · {selected.value} Dew
-                  </strong>
-                  <p>{word("profile_dew_topup_send", String(address.confirmations))}</p>
-                  <svg
-                    className="entity-game-qr"
-                    width={224}
-                    height={224}
-                    viewBox={"-4 -4 " + (qrSize + 8) + " " + (qrSize + 8)}
-                    shape-rendering="crispEdges"
-                    role="img"
-                    aria-label={intent.monero}
-                  >
-                    <rect
-                      x={-4}
-                      y={-4}
-                      width={qrSize + 8}
-                      height={qrSize + 8}
-                      fill="#ffffff"
-                    />
-                    <path d={qrPath} fill="#000000" />
-                  </svg>
-                  <p className="entity-game-address" dir="ltr">
-                    {address.address}
+        {dewPage.value === "overview" && (
+          <div className="entity-game-card">
+            <h2>{word("profile_dew_title")}</h2>
+            <strong className="entity-game-balance">
+              {plan === undefined ? "—" : DewFormat(plan.balance.units)} Dew
+            </strong>
+            {dewError && <p role="status">{word("profile_dew_error")}</p>}
+            {plan === undefined && !dewError && (
+              <p role="status">{word("profile_dew_loading")}</p>
+            )}
+            {plan !== undefined && (
+              <p>
+                {plan.planSize === "" ? word("profile_dew_plan_free") : plan.planSize} ·{" "}
+                {DewFormat(plan.usedBytes, 1000000)} /{" "}
+                {DewFormat(plan.limitBytes, 1000000)} MB
+              </p>
+            )}
+            {plan !== undefined && plan.usedBytes >= plan.limitBytes && (
+              <p>{word("profile_dew_full")}</p>
+            )}
+            <button
+              id="entity-buy-dew"
+              className="mui-filled"
+              onClick={() => openDew("buy")}
+            >
+              {word("profile_dew_buy")}
+            </button>
+            <button
+              id="entity-dew-plans"
+              disabled={plan === undefined}
+              onClick={() => openDew("plans")}
+            >
+              {word("profile_dew_plans")}
+            </button>
+          </div>
+        )}
+        {buying() && (
+          <div className="entity-game-card">
+            <h2>{word("profile_dew_buy")}</h2>
+            {props.edition === "gplay" ? (
+              <div>
+                <div className="entity-game-packs">
+                  {products.map((product) => {
+                    const id = product.id,
+                      savings = playSavings(playState, id);
+                    return (
+                      <button
+                        key={id}
+                        disabled={
+                          !current() ||
+                          state.ready !== true ||
+                          playStatus === "verifying"
+                        }
+                        onClick={() => buy(id)}
+                      >
+                        <strong>{playPackSize(id)} Dew</strong>
+                        <span>{product.price}</span>
+                        {savings > 0 && <span>{savings}%</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+                {products.length > 0 && <p>{word("profile_dew_play_comparison")}</p>}
+                {(playStatus !== "" || products.length === 0) && (
+                  <p role="status">
+                    {word(
+                      "profile_dew_play_" + (playStatus === "" ? "loading" : playStatus)
+                    )}
                   </p>
-                  <button onClick={copyAddress}>
-                    {copied
-                      ? t(props.locale(), "copied")
-                      : word("profile_copy_address")}
-                  </button>
-                  <a href={intent.monero}>{DewFormat(intent.atomic, Piconero)} XMR</a>
+                )}
+              </div>
+            ) : direct() ? (
+              <div>
+                <div className="entity-game-packs">
+                  {PackSizes.map((size) => (
+                    <button
+                      key={String(size)}
+                      className={
+                        selected.value === String(size) ? "entity-game-selected" : ""
+                      }
+                      onClick={() => {
+                        selected.value = String(size);
+                      }}
+                    >
+                      {size} Dew
+                    </button>
+                  ))}
+                </div>
+                <label htmlFor="entity-dew-amount">Dew</label>
+                <input
+                  id="entity-dew-amount"
+                  inputMode="numeric"
+                  value={selected.value}
+                  onInput={(value) => {
+                    selected.value = value;
+                  }}
+                />
+                {address === undefined ? (
+                  <p role="status">
+                    {word(
+                      addressError
+                        ? "profile_dew_topup_error"
+                        : "profile_dew_topup_loading"
+                    )}
+                  </p>
+                ) : intent !== undefined && intent.atomic >= address.minimumAtomic ? (
+                  <div className="entity-game-payment">
+                    <strong>
+                      {DewFormat(intent.atomic, Piconero)} XMR · {selected.value} Dew
+                    </strong>
+                    <p>
+                      {word("profile_dew_topup_send", String(address.confirmations))}
+                    </p>
+                    <svg
+                      className="entity-game-qr"
+                      width={224}
+                      height={224}
+                      viewBox={"-4 -4 " + (qrSize + 8) + " " + (qrSize + 8)}
+                      shape-rendering="crispEdges"
+                      role="img"
+                      aria-label={intent.monero}
+                    >
+                      <rect
+                        x={-4}
+                        y={-4}
+                        width={qrSize + 8}
+                        height={qrSize + 8}
+                        fill="#ffffff"
+                      />
+                      <path d={qrPath} fill="#000000" />
+                    </svg>
+                    <p className="entity-game-address" dir="ltr">
+                      {address.address}
+                    </p>
+                    <button onClick={copyAddress}>
+                      {copied
+                        ? t(props.locale(), "copied")
+                        : word("profile_copy_address")}
+                    </button>
+                    <a href={intent.monero}>{DewFormat(intent.atomic, Piconero)} XMR</a>
+                    <p>
+                      {word("profile_dew_minimum")} ·{" "}
+                      {DewFormat(address.minimumAtomic, Piconero)} XMR
+                    </p>
+                    <p>
+                      {word(
+                        "profile_dew_exchange_xmr",
+                        DewFormat(address.rate.atomic, Piconero),
+                        DewFormat(address.rate.units)
+                      )}
+                    </p>
+                    {intent.trocador !== "" && (
+                      <a href={intent.trocador}>{word("dew_other_coin_button")}</a>
+                    )}
+                  </div>
+                ) : (
                   <p>
                     {word("profile_dew_minimum")} ·{" "}
                     {DewFormat(address.minimumAtomic, Piconero)} XMR
                   </p>
-                  <p>
-                    {word(
-                      "profile_dew_exchange_xmr",
-                      DewFormat(address.rate.atomic, Piconero),
-                      DewFormat(address.rate.units)
-                    )}
-                  </p>
-                  {intent.trocador !== "" && (
-                    <a href={intent.trocador}>{word("dew_other_coin_button")}</a>
-                  )}
-                </div>
-              ) : (
-                <p>
-                  {word("profile_dew_minimum")} ·{" "}
-                  {DewFormat(address.minimumAtomic, Piconero)} XMR
-                </p>
-              )}
-              {deposits !== undefined &&
-                deposits.map((deposit, index) => (
-                  <p key={String(index)}>
-                    {deposit.day} · {DewFormat(deposit.atomic, Piconero)} XMR ·{" "}
-                    {DewFormat(deposit.units)} Dew · {word("profile_dew_confirmations")}{" "}
-                    {deposit.confirmations}
-                  </p>
-                ))}
-            </div>
-          ) : undefined}
-        </div>}
+                )}
+                {deposits !== undefined &&
+                  deposits.map((deposit, index) => (
+                    <p key={String(index)}>
+                      {deposit.day} · {DewFormat(deposit.atomic, Piconero)} XMR ·{" "}
+                      {DewFormat(deposit.units)} Dew ·{" "}
+                      {word("profile_dew_confirmations")} {deposit.confirmations}
+                    </p>
+                  ))}
+              </div>
+            ) : undefined}
+          </div>
+        )}
         {dewPage.value === "plans" && plan !== undefined && (
           <div className="entity-game-card">
             <h2>{word("profile_dew_plans")}</h2>
@@ -662,32 +737,58 @@ export function GamePanels(props: {
   };
   const actions = (
     <div className="entity-game-actions">
-      <button id="entity-dew" onClick={() => choose("dew")}>
-        Dew
-      </button>
-      <button id="entity-leaderboard" onClick={() => choose("leaderboard")}>
-        {word("profile_leaderboard_title")}
-      </button>
-      <button id="entity-invite-code" onClick={() => choose("referrals")}>
-        {word("referral_code")}
-      </button>
+      <ProfileAction
+        id="entity-dew"
+        label={() => "Dew"}
+        icon={
+          <GameIcon path="M12 2C10 6 5 10 5 15A7 7 0 0 0 19 15C19 10 14 6 12 2ZM9 15C9 17 10 18 12 18" />
+        }
+        onActivate={() => choose("dew")}
+      />
+      <ProfileAction
+        id="entity-leaderboard"
+        label={() => word("profile_leaderboard_title")}
+        icon={<GameIcon path="M2 20V10H8V20M8 20V4H16V20M16 13H22V20H2" />}
+        onActivate={() => choose("leaderboard")}
+      />
+      <ProfileAction
+        id="entity-invite-code"
+        label={() => word("referral_code")}
+        icon={
+          <GameIcon path="M3 5H21V9A3 3 0 0 0 21 15V19H3V15A3 3 0 0 0 3 9ZM14 5V7M14 11V13M14 17V19" />
+        }
+        onActivate={() => choose("referrals")}
+      />
     </div>
   );
-  const profileContent = props.profileScreen(() => section.value === "profile", actions);
+  const profileContent = props.profileScreen(
+    () => section.value === "profile",
+    actions
+  );
   const referralsContent = <div className="entity-game-content">{referrals.view}</div>;
   return (
     <div className="entity-game-panels" onFrame={frame}>
-      {section.value === "profile" ? profileContent : section.value === "referrals" ? referralsContent : (
+      {section.value === "profile" ? (
+        profileContent
+      ) : section.value === "referrals" ? (
+        referralsContent
+      ) : (
         <div className="entity-game-content">
           {!connected() || (section.value === "dew" && currentOrigin() !== DewNode) ? (
             <div className="entity-game-card">
-              <h2>{section.value === "dew" ? "Dew" : word("profile_leaderboard_title")}</h2>
+              <h2>
+                {section.value === "dew" ? "Dew" : word("profile_leaderboard_title")}
+              </h2>
               {connected() && <p>{word("profile_dew_connect")}</p>}
               <button onClick={() => choose("profile")}>
                 {t(props.locale(), connected() ? "profile" : "sign_in")}
               </button>
             </div>
-          ) : section.value === "dew" ? showDew() : showRanks()}
+          ) : section.value === "dew" ? (
+            showDew()
+          ) : (
+            showRanks()
+          )}
         </div>
       )}
     </div>

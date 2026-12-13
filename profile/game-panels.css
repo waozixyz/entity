@@ -8,17 +8,11 @@
 .entity-game-actions {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   width: 100%;
-  border-radius: 12px;
 }
-.entity-game-panels .entity-game-actions button {
-  background: var(--mui-surface);
-  color: var(--mui-primary-main);
-  border-radius: 8px;
-  padding: 0 16px;
-  width: 100%;
-  min-height: 44px;
+.entity-game-panels button:enabled,
+.entity-game-panels a[href] {
+  cursor: pointer;
 }
 .entity-invite-form {
   display: flex;
