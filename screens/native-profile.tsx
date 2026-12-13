@@ -67,6 +67,7 @@ export function NativeProfileScreen(props: {
   achievements?: AchievementRegistry;
   actions?: Element;
   appearanceOptions?: Element;
+  customAccent?: { active: () => boolean; clear: () => void };
   onAppearanceReset?: () => void;
 }): Element {
   const choosing = signal(false);
@@ -124,6 +125,7 @@ export function NativeProfileScreen(props: {
         locale={props.locale}
         disabled={disabled}
         extra={props.appearanceOptions}
+        customAccent={props.customAccent}
         onReset={props.onAppearanceReset}
       />
     ) : undefined,
@@ -241,6 +243,7 @@ export function ProfileScreen(props: {
   achievements?: AchievementRegistry;
   actions?: Element;
   appearanceOptions?: Element;
+  customAccent?: { active: () => boolean; clear: () => void };
   onAppearanceReset?: () => void;
 }): Element {
   return (
@@ -252,6 +255,7 @@ export function ProfileScreen(props: {
       unlocked={props.unlocked}
       actions={props.actions}
       appearanceOptions={props.appearanceOptions}
+      customAccent={props.customAccent}
       onAppearanceReset={props.onAppearanceReset}
       achievements={props.achievements}
     />

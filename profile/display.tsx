@@ -39,6 +39,7 @@ export function DisplaySettings(props: {
   locale: () => number;
   disabled: () => boolean;
   extra?: Element;
+  customAccent?: { active: () => boolean; clear: () => void };
   onReset?: () => void;
 }) {
   const opened = signal(false);
@@ -104,9 +105,14 @@ export function DisplaySettings(props: {
                       type="button"
                       id={"entity-color-" + String(index)}
                       aria-label={label(index)}
-                      aria-pressed={profile.value.accent === index}
+                      aria-pressed={
+                        !props.customAccent?.active() && profile.value.accent === index
+                      }
                       disabled={props.disabled()}
-                      onClick={() => chooseProfileStyle("accent", index)}
+                      onClick={() => {
+                        props.customAccent?.clear();
+                        chooseProfileStyle("accent", index);
+                      }}
                     >
                       <span
                         className="entity-look-color"
@@ -182,7 +188,9 @@ export function DisplaySettings(props: {
               disabled={props.disabled()}
               onClick={() => {
                 chooseProfileStyle("reset", 0);
-                if (props.onReset !== undefined) props.onReset();
+                if (props.onReset !== undefined) {
+                  props.onReset();
+                }
               }}
             >
               {word("look_reset")}

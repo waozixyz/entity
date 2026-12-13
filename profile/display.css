@@ -25,7 +25,7 @@
 }
 .entity-look-options {
   padding: 3px;
-  border-radius: 24px;
+  border-radius: var(--mui-radius-button);
   background: var(--mui-surface-container);
 }
 .entity-look-options button,
@@ -44,7 +44,7 @@
   text-align: center;
   overflow-wrap: anywhere;
   color: var(--mui-text);
-  border-radius: 24px;
+  border-radius: var(--mui-radius-button);
   border: 0;
   box-shadow: none;
   background: transparent;

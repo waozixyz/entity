@@ -3,6 +3,7 @@ import {
   systemTheme,
   type SystemThemeController
 } from "ziran/mui/system";
+import type { Theme } from "ziran/mui/theme";
 import { mixColor, contrastText } from "ziran/mui/colors";
 import { profile } from "./state";
 
@@ -44,6 +45,7 @@ const dark = [
   "#7BD7E3",
   "#E9CA65"
 ];
+
 export function profileAccent(index: number, night: boolean): string {
   return night ? dark[index] : light[index];
 }
@@ -51,16 +53,30 @@ export function profileAccent(index: number, night: boolean): string {
 // Embedded apps and the shell share one platform reader and one resolved palette.
 // A host that supplies its own fixed colors never registers this controller.
 let shared: SystemThemeController | undefined;
+
 export function hasProfileTheme(): boolean {
   return shared !== undefined;
 }
+
 export function profileNight(): boolean {
-  if (shared === undefined) return false;
+  if (shared === undefined) {
+    return false;
+  }
   const result = shared.result.value;
   return result.state === "ready" && result.theme.mode === "dark";
 }
-export function profileTheme(): SystemThemeController {
-  if (shared !== undefined) return shared;
+// A host may supply Material overrides for the whole process. Embedded views
+// can acquire the controller before the host registers its preferences.
+type Customize = (base: Theme, night: boolean, surface: string) => Theme;
+let customize: Customize | undefined;
+
+export function profileTheme(host?: Customize): SystemThemeController {
+  if (host !== undefined) {
+    customize = host;
+  }
+  if (shared !== undefined) {
+    return shared;
+  }
   const device = systemTheme();
   const result = { value: device.result.value },
     theme = { value: device.theme.value };
@@ -141,13 +157,21 @@ export function profileTheme(): SystemThemeController {
     };
     theme.value = fromSystemTheme(result.value.theme);
   }
+  function displayTheme(): Theme | undefined {
+    const current = result.value;
+    const base = theme.value;
+    if (customize === undefined || base === undefined || current.state !== "ready") {
+      return base;
+    }
+    return customize(base, current.theme.mode === "dark", current.theme.colors.surface);
+  }
   update();
   shared = {
     result,
     theme,
     ready: () => theme.value !== undefined,
-    className: () => theme.value?.className ?? "mui",
-    style: () => theme.value?.style ?? "visibility:hidden",
+    className: () => displayTheme()?.className ?? "mui",
+    style: () => displayTheme()?.style ?? "visibility:hidden",
     frame: (time: number) => {
       const changed = device.frame(time),
         next = profile.value;

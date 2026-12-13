@@ -27,7 +27,9 @@ the overrides. Device contrast and motion protections remain active. These
 preferences save with the local profile. Signed-in profiles exchange them
 through the existing profile record using a clock independent of the avatar.
 Use `appearanceOptions` on `ProfileScreen` to add host layout settings and
-`onAppearanceReset` to restore their defaults.
+`onAppearanceReset` to restore their defaults. A host can pass a theme
+customizer to `profileTheme` to style all embedded views consistently. Pass
+`customAccent` to let the palette clear the host color when a swatch is chosen.
 
 Hosts can pass optional `actions` TSX to `ProfileScreen` or `AccountSection`.
 `ProfileAction` supplies the shared settings-row appearance and consumes one
