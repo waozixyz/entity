@@ -5,6 +5,7 @@ leaderboard_levels|Úrovně
 leaderboard_refresh_failed|Žebříček se nepodařilo aktualizovat.
 profile_dew_title|Zůstatek Dew
 profile_dew_connect|Připoj účet k uzlu Waozi a zobraz Dew nebo rozšiř úložiště.
+profile_dew_connect_balance|Připoj účet k uzlu Waozi a zobraz Dew.
 profile_dew_loading|Ověřuji Dew…
 profile_dew_error|Dew se nepodařilo aktualizovat. Zobrazený zůstatek je poslední potvrzený.
 profile_dew_plans|Tarify úložiště

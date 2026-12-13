@@ -5,6 +5,7 @@ leaderboard_levels|关卡
 leaderboard_refresh_failed|无法刷新排行榜。
 profile_dew_title|Dew余额
 profile_dew_connect|将账户连接到Waozi节点，即可查看Dew并扩充存储空间。
+profile_dew_connect_balance|将账户连接到Waozi节点，即可查看Dew。
 profile_dew_loading|正在查询Dew…
 profile_dew_error|无法刷新Dew。当前显示的是上次确认的余额。
 profile_dew_plans|存储方案

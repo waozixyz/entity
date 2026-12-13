@@ -64,6 +64,10 @@ export interface HostedProfile {
   edition?: string;
   // The host app's id: its picture choice and its unlocked picture set.
   app: string;
+  // True for apps that upload data counted against the account's storage
+  // allowance, such as Diary and the apps that include it. Other apps leave
+  // it out and their Dew page shows no storage use or plans.
+  storage?: boolean;
   // The host's language as a code from the shared language registry.
   language: string;
   // True on touch screens: controls get Material's comfortable size.
@@ -227,6 +231,7 @@ export function profileView(options: HostedProfile): Element | undefined {
       section={options.section ?? "profile"}
       edition={options.edition ?? ""}
       app={app}
+      storage={options.storage === true}
       invitation={options.invitation ?? ""}
       language={options.language}
       locale={locale}

@@ -5,6 +5,7 @@ leaderboard_levels|Livelli completati
 leaderboard_refresh_failed|Impossibile aggiornare la classifica.
 profile_dew_title|Saldo Dew
 profile_dew_connect|Collega il tuo account al nodo Waozi per vedere i Dew e aumentare lo spazio.
+profile_dew_connect_balance|Collega il tuo account al nodo Waozi per vedere i Dew.
 profile_dew_loading|Verifica dei Dew…
 profile_dew_error|Impossibile aggiornare i Dew. Il saldo mostrato è l’ultimo confermato.
 profile_dew_plans|Piani di archiviazione

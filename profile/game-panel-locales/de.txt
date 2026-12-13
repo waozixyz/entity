@@ -5,6 +5,7 @@ leaderboard_levels|Level
 leaderboard_refresh_failed|Die Rangliste konnte nicht aktualisiert werden.
 profile_dew_title|Dew-Guthaben
 profile_dew_connect|Verbinde dein Konto mit dem Waozi-Knoten, um Dew anzusehen und deinen Speicher zu erweitern.
+profile_dew_connect_balance|Verbinde dein Konto mit dem Waozi-Knoten, um Dew anzusehen.
 profile_dew_loading|Dew wird geprüft…
 profile_dew_error|Dew konnte nicht aktualisiert werden. Angezeigt wird das zuletzt bestätigte Guthaben.
 profile_dew_plans|Speichertarife

@@ -70,6 +70,8 @@ export function GamePanels(props: {
   section: string;
   edition: string;
   app: string;
+  // True when the host app uploads data counted against the storage allowance.
+  storage: boolean;
   invitation: string;
   language: string;
   locale: () => number;
@@ -494,16 +496,16 @@ export function GamePanels(props: {
             {plan === undefined && !dewError && (
               <p role="status">{word("profile_dew_loading")}</p>
             )}
-            {plan !== undefined && (
+            {props.storage && plan !== undefined && (
               <p>
                 {plan.planSize === "" ? word("profile_dew_plan_free") : plan.planSize} ·{" "}
                 {DewFormat(plan.usedBytes, 1000000)} /{" "}
                 {DewFormat(plan.limitBytes, 1000000)} MB
               </p>
             )}
-            {plan !== undefined && plan.usedBytes >= plan.limitBytes && (
-              <p>{word("profile_dew_full")}</p>
-            )}
+            {props.storage &&
+              plan !== undefined &&
+              plan.usedBytes >= plan.limitBytes && <p>{word("profile_dew_full")}</p>}
             <button
               id="entity-buy-dew"
               className="mui-filled"
@@ -511,13 +513,15 @@ export function GamePanels(props: {
             >
               {word("profile_dew_buy")}
             </button>
-            <button
-              id="entity-dew-plans"
-              disabled={plan === undefined}
-              onClick={() => openDew("plans")}
-            >
-              {word("profile_dew_plans")}
-            </button>
+            {props.storage && (
+              <button
+                id="entity-dew-plans"
+                disabled={plan === undefined}
+                onClick={() => openDew("plans")}
+              >
+                {word("profile_dew_plans")}
+              </button>
+            )}
           </div>
         )}
         {buying() && (
@@ -657,7 +661,7 @@ export function GamePanels(props: {
             ) : undefined}
           </div>
         )}
-        {dewPage.value === "plans" && plan !== undefined && (
+        {props.storage && dewPage.value === "plans" && plan !== undefined && (
           <div className="entity-game-card">
             <h2>{word("profile_dew_plans")}</h2>
             <p>{word("profile_dew_rates")}</p>
@@ -779,7 +783,15 @@ export function GamePanels(props: {
               <h2>
                 {section.value === "dew" ? "Dew" : word("profile_leaderboard_title")}
               </h2>
-              {connected() && <p>{word("profile_dew_connect")}</p>}
+              {connected() && (
+                <p>
+                  {word(
+                    props.storage
+                      ? "profile_dew_connect"
+                      : "profile_dew_connect_balance"
+                  )}
+                </p>
+              )}
               <button onClick={() => choose("profile")}>
                 {t(props.locale(), connected() ? "profile" : "sign_in")}
               </button>

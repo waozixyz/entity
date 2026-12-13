@@ -5,6 +5,7 @@ leaderboard_levels|Levels
 leaderboard_refresh_failed|Could not refresh the leaderboard.
 profile_dew_title|Dew balance
 profile_dew_connect|Connect your account to the Waozi node to view Dew and upgrade storage.
+profile_dew_connect_balance|Connect your account to the Waozi node to view Dew.
 profile_dew_loading|Checking Dew…
 profile_dew_error|Could not refresh Dew. Any balance shown is the last confirmed balance.
 profile_dew_plans|Storage plans

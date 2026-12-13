@@ -5,6 +5,7 @@ leaderboard_levels|Уровни
 leaderboard_refresh_failed|Не удалось обновить таблицу лидеров.
 profile_dew_title|Баланс Dew
 profile_dew_connect|Подключи аккаунт к узлу Waozi, чтобы видеть Dew и увеличивать хранилище.
+profile_dew_connect_balance|Подключи аккаунт к узлу Waozi, чтобы видеть Dew.
 profile_dew_loading|Проверяем Dew…
 profile_dew_error|Не удалось обновить Dew. Показан последний подтверждённый баланс.
 profile_dew_plans|Тарифы хранилища
