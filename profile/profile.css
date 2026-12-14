@@ -67,6 +67,18 @@
   min-height: 0;
   overflow-y: auto;
 }
+.entity-host-back > .entity-profile {
+  height: 100%;
+  padding-bottom: 0;
+  overflow-y: hidden;
+}
+.entity-host-back .entity-profile-top {
+  flex-shrink: 0;
+}
+.entity-host-back .entity-profile-body {
+  min-height: 0;
+  overflow-y: auto;
+}
 .entity-profile a.entity-account-name {
   font-size: var(--mui-font-22);
   line-height: 28px;

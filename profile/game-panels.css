@@ -50,6 +50,9 @@
   font-size: 13px;
   flex-shrink: 0;
 }
+.entity-host-back > .entity-game-content {
+  margin-top: 56px;
+}
 .entity-game-content {
   padding: 16px;
   overflow-y: auto;

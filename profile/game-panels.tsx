@@ -771,7 +771,14 @@ export function GamePanels(props: {
   );
   const referralsContent = <div className="entity-game-content">{referrals.view}</div>;
   return (
-    <div className="entity-game-panels" onFrame={frame}>
+    <div
+      className={
+        props.app === "shovey"
+          ? "entity-game-panels entity-host-back"
+          : "entity-game-panels"
+      }
+      onFrame={frame}
+    >
       {section.value === "profile" ? (
         profileContent
       ) : section.value === "referrals" ? (
