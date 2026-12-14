@@ -2,6 +2,12 @@
   "register": "zx_entity_register",
   "sources": [
     "screens/profile.c",
-    "account/shared-browser.c"
+    "account/shared-browser.c",
+    "profile/inbe.c",
+    "profile/inbe_sync.c"
+  ],
+  "dependencies": [
+    "mesh",
+    "crypto"
   ]
 }

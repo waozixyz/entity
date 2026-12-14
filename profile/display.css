@@ -58,10 +58,10 @@
   background: transparent;
   color: var(--mui-text);
 }
-.entity-look-saving .entity-look-options button:disabled[aria-pressed="true"],
-.entity-look-options button[aria-pressed="true"] {
-  color: var(--mui-primary-contrast);
-  background: var(--mui-primary-main);
+.entity-look-body .entity-look-options button[aria-pressed="true"],
+.entity-look-saving .entity-look-options button:disabled[aria-pressed="true"] {
+  color: var(--mui-primary-on-container);
+  background: var(--mui-primary-container);
 }
 .entity-look-row button {
   padding: 0;

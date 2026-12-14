@@ -240,3 +240,13 @@ Still required for the complete port: the remaining profile/account screens and
 preferences, account switching, durable records and
 the original extension flows.
 The picture and appearance modules alone do not establish account or app parity.
+
+## Inner Breeze account sync
+
+`profile/inbe_sync.c` runs the released Inbe v6 exchange for an app-owned store behind
+the typed `inbe-sync.ts`. Its caller supplies the active-account guard, identity
+storage, collection predicate and change callback. The app advances it on its
+own frames and stops it on account changes. `inbe.c` implements the v6 request,
+cursor and encrypted record layout behind the typed `inbe-cursor.ts`,
+`inbe-record.ts` and `inbe-wire.ts`. Each store owns its outbox, staged pages,
+durable commits and collection-specific document rules.

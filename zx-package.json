@@ -10,6 +10,22 @@
     "profile": {
       "source": "profile/api.ts",
       "kind": "library"
+    },
+    "inbe-cursor": {
+      "source": "profile/inbe-cursor.ts",
+      "kind": "library"
+    },
+    "inbe-record": {
+      "source": "profile/inbe-record.ts",
+      "kind": "library"
+    },
+    "inbe-sync": {
+      "source": "profile/inbe-sync.ts",
+      "kind": "library"
+    },
+    "inbe-wire": {
+      "source": "profile/inbe-wire.ts",
+      "kind": "library"
     }
   },
   "dependencies": {
@@ -26,7 +42,9 @@
     "ziran/mldsa44": "latest",
     "ziran/mui": "latest",
     "ziran/qr": "latest",
+    "ziran/rpc": "latest",
     "ziran/storage": "latest",
+    "ziran/sync": "latest",
     "ziran/text": "latest",
     "ziran/time": "latest",
     "ziran/ui": "latest"

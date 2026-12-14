@@ -1,3 +1,4 @@
+#include "../profile/inbe.h"
 #include "zx/ui/builder.h"
 
 #define COUNT(items) (sizeof(items) / sizeof((items)[0]))
@@ -119,4 +120,6 @@ void zx_entity_register(ZxRuntime *r, void *host) {
   (void)host;
   zx_register_native(r, "entity.profile", profile_screen);
   zx_entity_shared_register(r);
+  zx_entity_register_inbe(r);
+  zx_entity_register_inbe_sync(r);
 }
