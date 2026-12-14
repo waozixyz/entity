@@ -108,7 +108,7 @@ export function NativeProfileScreen(props: {
           props.achievements === undefined ? (
             props.actions
           ) : (
-            <div>
+            <div className="entity-profile-actions">
               <ProfileAchievements
                 registry={props.achievements}
                 locale={props.locale}
