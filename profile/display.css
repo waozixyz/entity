@@ -49,6 +49,13 @@
   box-shadow: none;
   background: transparent;
 }
+/* Keep palette choices legible and stable while their write is pending. */
+.entity-look-saving .entity-look-options button:disabled,
+.entity-look-saving .entity-look-row button:disabled {
+  background: transparent;
+  color: var(--mui-text);
+}
+.entity-look-saving .entity-look-options button:disabled[aria-pressed="true"],
 .entity-look-options button[aria-pressed="true"] {
   color: var(--mui-primary-contrast);
   background: var(--mui-primary-main);

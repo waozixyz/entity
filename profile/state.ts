@@ -14,6 +14,7 @@ let store: ProfileStore | undefined;
 let pending:
   | {
       write: DocumentWrite;
+      appearance?: Profile;
       resetDraft: boolean;
       retry: (() => ProfileWrite) | undefined;
     }
@@ -103,6 +104,7 @@ export function pollProfile(): boolean {
       if (next.ok) {
         pending = {
           write: next.write,
+          appearance: change.appearance,
           resetDraft: change.resetDraft,
           retry: undefined
         };
@@ -246,9 +248,16 @@ export function chooseProfileLanguage(code: string) {
   );
 }
 
+// Only appearance controls and the palette see the proposed style. The
+// persisted profile remains authoritative for sync and for failed writes.
+export function displayedAppearance(): Profile {
+  return pending?.appearance ?? profile.value;
+}
+
 // Edit only the requested preference against the latest stored profile, including
 // on a write retry. Device accessibility settings still take precedence.
 export function chooseProfileStyle(key: string, setting: number) {
+  let proposed: Profile | undefined;
   save((selected) =>
     selected.update((value) => {
       if (key === "mode") {
@@ -270,9 +279,13 @@ export function chooseProfileStyle(key: string, setting: number) {
       } else {
         return false;
       }
+      proposed = value;
       return true;
     })
   );
+  if (pending !== undefined && proposed !== undefined) {
+    pending.appearance = proposed;
+  }
 }
 
 let migrating = "";

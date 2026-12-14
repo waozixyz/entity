@@ -5,7 +5,7 @@ import {
 } from "ziran/mui/system";
 import type { Theme } from "ziran/mui/theme";
 import { mixColor, contrastText } from "ziran/mui/colors";
-import { profile } from "./state";
+import { chooseProfileStyle, displayedAppearance } from "./state";
 
 // One pair per accent in the Entity v1 range. Each pair stays legible as text
 // as well as a filled button. Index zero uses the platform accent.
@@ -53,6 +53,13 @@ export function profileAccent(index: number, night: boolean): string {
 // Embedded apps and the shell share one platform reader and one resolved palette.
 // A host that supplies its own fixed colors never registers this controller.
 let shared: SystemThemeController | undefined;
+let refreshPalette: (() => void) | undefined;
+
+// Resolve the window color, controls and palette in the same input render.
+export function applyProfileStyle(key: string, setting: number) {
+  chooseProfileStyle(key, setting);
+  refreshPalette?.();
+}
 
 export function hasProfileTheme(): boolean {
   return shared !== undefined;
@@ -80,10 +87,10 @@ export function profileTheme(host?: Customize): SystemThemeController {
   const device = systemTheme();
   const result = { value: device.result.value },
     theme = { value: device.theme.value };
-  let previous = profile.value;
+  let previous = displayedAppearance();
   function update() {
     const raw = device.result.value,
-      p = profile.value;
+      p = displayedAppearance();
     previous = p;
     if (
       raw.state !== "ready" ||
@@ -165,6 +172,7 @@ export function profileTheme(host?: Customize): SystemThemeController {
     }
     return customize(base, current.theme.mode === "dark", current.theme.colors.surface);
   }
+  refreshPalette = update;
   update();
   shared = {
     result,
@@ -174,7 +182,7 @@ export function profileTheme(host?: Customize): SystemThemeController {
     style: () => displayTheme()?.style ?? "visibility:hidden",
     frame: (time: number) => {
       const changed = device.frame(time),
-        next = profile.value;
+        next = displayedAppearance();
       if (
         !changed &&
         (next === previous ||

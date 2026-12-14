@@ -3,8 +3,8 @@ import { Switch } from "ziran/mui/switch";
 import { Dialog, DialogBody } from "ziran/ui/dialog";
 import { t } from "../locale";
 import { ProfileAction } from "./action";
-import { chooseProfileStyle, profile } from "./state";
-import { profileAccent, profileNight } from "./theme";
+import { displayedAppearance, profile } from "./state";
+import { applyProfileStyle, profileAccent, profileNight } from "./theme";
 import "./display.css";
 
 const modes = ["look_system", "look_light", "look_dark"];
@@ -57,9 +57,9 @@ export function DisplaySettings(props: {
         icon={<PaletteIcon />}
         label={() => word("look_title")}
         detail={() =>
-          word(modes[profile.value.theme]) +
+          word(modes[displayedAppearance().theme]) +
           " · " +
-          String(profile.value.text_scale) +
+          String(displayedAppearance().text_scale) +
           "%"
         }
         onActivate={() => {
@@ -80,16 +80,22 @@ export function DisplaySettings(props: {
       >
         <h2>{word("look_title")}</h2>
         <DialogBody>
-          <div className="entity-look-body">
+          <div
+            className={
+              displayedAppearance() !== profile.value
+                ? "entity-look-body entity-look-saving"
+                : "entity-look-body"
+            }
+          >
             <div className="entity-look-options">
               {modes.map((key, index) => (
                 <button
                   type="button"
                   key={key}
                   id={"entity-mode-" + String(index)}
-                  aria-pressed={profile.value.theme === index}
+                  aria-pressed={displayedAppearance().theme === index}
                   disabled={props.disabled()}
-                  onClick={() => chooseProfileStyle("mode", index)}
+                  onClick={() => applyProfileStyle("mode", index)}
                 >
                   {word(key)}
                 </button>
@@ -106,12 +112,13 @@ export function DisplaySettings(props: {
                       id={"entity-color-" + String(index)}
                       aria-label={label(index)}
                       aria-pressed={
-                        !props.customAccent?.active() && profile.value.accent === index
+                        !props.customAccent?.active() &&
+                        displayedAppearance().accent === index
                       }
                       disabled={props.disabled()}
                       onClick={() => {
                         props.customAccent?.clear();
-                        chooseProfileStyle("accent", index);
+                        applyProfileStyle("accent", index);
                       }}
                     >
                       <span
@@ -152,9 +159,9 @@ export function DisplaySettings(props: {
                   key={size}
                   type="button"
                   id={"entity-scale-" + String(size)}
-                  aria-pressed={profile.value.text_scale === size}
+                  aria-pressed={displayedAppearance().text_scale === size}
                   disabled={props.disabled()}
-                  onClick={() => chooseProfileStyle("scale", size)}
+                  onClick={() => applyProfileStyle("scale", size)}
                 >
                   {String(size) + "%"}
                 </button>
@@ -167,8 +174,8 @@ export function DisplaySettings(props: {
                 id="entity-contrast"
                 label={() => word("look_contrast")}
                 disabled={props.disabled}
-                checked={() => (profile.value.theme_flags & 1) !== 0}
-                onChange={(value) => chooseProfileStyle("contrast", value ? 1 : 0)}
+                checked={() => (displayedAppearance().theme_flags & 1) !== 0}
+                onChange={(value) => applyProfileStyle("contrast", value ? 1 : 0)}
               />
             </div>
             <div className="entity-look-toggle">
@@ -177,8 +184,8 @@ export function DisplaySettings(props: {
                 id="entity-motion"
                 label={() => word("look_motion")}
                 disabled={props.disabled}
-                checked={() => (profile.value.theme_flags & 2) !== 0}
-                onChange={(value) => chooseProfileStyle("motion", value ? 1 : 0)}
+                checked={() => (displayedAppearance().theme_flags & 2) !== 0}
+                onChange={(value) => applyProfileStyle("motion", value ? 1 : 0)}
               />
             </div>
             <button
@@ -187,7 +194,7 @@ export function DisplaySettings(props: {
               className="mui-text"
               disabled={props.disabled()}
               onClick={() => {
-                chooseProfileStyle("reset", 0);
+                applyProfileStyle("reset", 0);
                 if (props.onReset !== undefined) {
                   props.onReset();
                 }
