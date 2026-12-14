@@ -11,7 +11,7 @@ import {
   selectProfile
 } from "../profile/state";
 import type { ProfileStore } from "../profile/store";
-import { pumpProfileSync } from "../profile/sync";
+import { profileSyncStatus, pumpProfileSync } from "../profile/sync";
 import type { ProfileSyncScope } from "../profile/sync";
 import type { AccountChange, AccountOperation, AccountStore } from "./store";
 import { accountTemporary, signedInAccount } from "./temporary";
@@ -235,11 +235,21 @@ export function pollAccounts(): boolean {
     refreshed = followProfile() || refreshed;
   }
   const created = startTemporaryAccount(time);
+  const previousSync = profileSyncStatus.value;
   const synced = pumpProfileSync(syncScope());
   if (synced && !accountWriting.value && !profileWriting.value) {
     followProfile();
   }
-  return refreshed || changedAccount || changedProfile || created || synced;
+  // Report the transition once, so an idle host resumes normal frame timing
+  // while the transport advances. Pending polls never request a redraw.
+  return (
+    refreshed ||
+    changedAccount ||
+    changedProfile ||
+    created ||
+    synced ||
+    previousSync !== profileSyncStatus.value
+  );
 }
 
 export function allowTemporaryAccounts(allowed: boolean) {

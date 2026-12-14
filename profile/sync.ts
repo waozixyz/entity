@@ -110,7 +110,7 @@ interface SyncState {
 }
 
 const interval = 60000;
-const delay = 300;
+const delay = 120;
 const retryDelay = 30000;
 const plainLimit = 146432;
 
@@ -490,9 +490,7 @@ function body(
       }
     }
   }
-  for (let i = 0; i < privateKey.length; i++) {
-    privateKey[i] = 0;
-  }
+  privateKey.fill(0);
   return (
     '{"protocol_version":6,"app_id":"entity","user_id_hash":"' +
     scope.owner +
@@ -588,7 +586,7 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
   gameMerges = [];
   const changes = response.changes;
   const list = isObject(changes) ? changes.encrypted_records : undefined;
-  if (!Array.isArray(list)) {
+  if (!Array.isArray(list) || list.length === 0) {
     return found;
   }
   const privateKey = decodeHex(scope.keys.privateKey);
@@ -664,9 +662,7 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
       }
     }
   }
-  for (let i = 0; i < privateKey.length; i++) {
-    privateKey[i] = 0;
-  }
+  privateKey.fill(0);
   return found;
 }
 
@@ -823,8 +819,20 @@ function finish(
   return true;
 }
 
+function profileDirty(value: Profile, current: SyncState): boolean {
+  return (
+    value.appearance_changed > current.appearance ||
+    profileRecordClock(value) > current.profile ||
+    (value.picture_unlocks & ~current.unlocks) !== 0
+  );
+}
+
 function dirty(value: Profile): boolean {
   const current = state as SyncState;
+  return profileDirty(value, current) || progressDirty(value, current);
+}
+
+function progressDirty(value: Profile, current: SyncState): boolean {
   const entries = levelRecordEntries(value.owner_id);
   for (let i = 0; i < entries.length; i++) {
     if (current.levels[entries[i].id] !== entries[i].changed) {
@@ -842,11 +850,7 @@ function dirty(value: Profile): boolean {
       return true;
     }
   }
-  return (
-    value.appearance_changed > current.appearance ||
-    profileRecordClock(value) > current.profile ||
-    (value.picture_unlocks & ~current.unlocks) !== 0
-  );
+  return false;
 }
 
 function stop() {
@@ -1059,7 +1063,7 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
     }
     const response = parsed.value as Record<string, unknown>;
     const write = merge(scope, response);
-    if (write !== undefined && write.ok) {
+    if (write !== undefined && write.ok && !write.write.done()) {
       merging = { write: write.write, response };
       return false;
     }
@@ -1084,12 +1088,18 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
     if (
       state.pulled &&
       nextRound - time > delay &&
-      time >= inspectChanges &&
       profileSyncStatus.value !== "failed"
     ) {
-      inspectChanges = time + 100;
-      if (dirty(scope.value())) {
+      // The in-memory clocks change as soon as a profile write commits.
+      // Only the separate game and level documents need periodic inspection.
+      const value = scope.value();
+      if (profileDirty(value, state)) {
         nextRound = time + delay;
+      } else if (time >= inspectChanges || inspectChanges - time > 100) {
+        inspectChanges = time + 100;
+        if (progressDirty(value, state)) {
+          nextRound = time + delay;
+        }
       }
     }
     return false;
