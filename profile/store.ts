@@ -28,6 +28,30 @@ export interface ProfileStore {
   choose: (choice: PictureChoice, now: number) => ProfileWrite;
 }
 
+// Breeze asks for the same profile through several short-lived stores on every
+// frame. Read storage every time to see external writes, but only parse a new
+// revision once. Callers can edit their snapshot, including its nested arrays.
+let lastRead: { text: string; value: Profile } | undefined;
+
+function readSnapshot(text: string, owner: string): Profile | undefined {
+  if (lastRead === undefined || lastRead.text !== text) {
+    const value = readProfile(text);
+    if (value === undefined || value.owner_id !== owner) {
+      return undefined;
+    }
+    lastRead = { text, value };
+  }
+  const value = lastRead.value;
+  if (value.owner_id !== owner) {
+    return undefined;
+  }
+  return {
+    ...value,
+    nodes: value.nodes.slice(),
+    extensions: value.extensions.map((item) => ({ ...item }))
+  };
+}
+
 // The host supplies a scope. This store never chooses an account, reads keys
 // or copies a guest profile into an account.
 export function profileStore(storage: DocumentStorage, owner = ""): ProfileStore {
@@ -46,8 +70,8 @@ export function profileStore(storage: DocumentStorage, owner = ""): ProfileStore
       value.owner_id = owner;
       return { ok: true, missing: true, value, version: { missing: true } };
     }
-    const value = readProfile(document.text);
-    return value === undefined || value.owner_id !== owner
+    const value = readSnapshot(document.text, owner);
+    return value === undefined
       ? { ok: false }
       : { ok: true, missing: false, value, version: { text: document.text } };
   }
