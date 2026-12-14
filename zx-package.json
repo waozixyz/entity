@@ -50,6 +50,9 @@
     "ziran/ui": "latest"
   },
   "hosts": {
-    "native": "native.json"
+    "native": "native.json",
+    "include": [
+      "profile/inbe.h"
+    ]
   }
 }

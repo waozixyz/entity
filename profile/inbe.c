@@ -1,6 +1,5 @@
 #include "inbe.h"
 #include "ziran_crypto.h"
-#include "../text/ziran_text.h"
 #include "zx/heap.h"
 #include "zx/json.h"
 #include <stdlib.h>
@@ -313,7 +312,7 @@ static ZxValue open_record(ZxRuntime *r, ZxValue key, ZxValue value, ZxValue pol
   free(sealed);
   size_t size = sealed_size - 16;
   ZxValue result = opened(r, 0, zx_void());
-  if (ok && size && plain[0] == '{' && zx_text_utf8_valid(plain, size)) {
+  if (ok && size && plain[0] == '{' && zx_mesh_utf8_valid(plain, size)) {
     ZxValue text = zx_utf8_bytes(r, (const char *)plain, size);
     ZxValue hash = member(r, value, "content_hash");
     char digest[65];
