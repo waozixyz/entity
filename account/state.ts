@@ -236,6 +236,9 @@ export function pollAccounts(): boolean {
   }
   const created = startTemporaryAccount(time);
   const synced = pumpProfileSync(syncScope());
+  if (synced && !accountWriting.value && !profileWriting.value) {
+    followProfile();
+  }
   return refreshed || changedAccount || changedProfile || created || synced;
 }
 

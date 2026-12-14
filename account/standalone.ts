@@ -1,3 +1,4 @@
+import type { ProfileEvents } from "../profile/live";
 import { randomId } from "ziran";
 import { start, poll, cancel } from "ziran/argon2id/derive";
 import {
@@ -37,7 +38,8 @@ import { sharedBrowserAccounts } from "./shared-browser";
 // Drive the returned function on each host frame, including while storage opens.
 export function startStandaloneAccounts(
   storage: RemovableDocuments = documents("entity"),
-  pictureApp?: string
+  pictureApp?: string,
+  events?: ProfileEvents
 ): () => boolean {
   const keys = { generate, publicKey, sign, verify };
   const transport = { start: startHttp, poll: pollHttp, cancel: cancelHttp },
@@ -50,6 +52,7 @@ export function startStandaloneAccounts(
   const pumpSharedAccounts = sharedBrowserAccounts(accounts, keys);
   observeAccounts((owner) => followKnownAccount(owner));
   connectProfileSync({
+    events,
     storage,
     client: client.poll,
     session,

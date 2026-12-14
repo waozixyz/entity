@@ -1,3 +1,5 @@
+import { profileEvents } from "./live";
+import type { ProfileEvents } from "./live";
 import {
   connectLevelRecords,
   levelRecordEntries,
@@ -70,6 +72,7 @@ import {
 } from "./game-progress";
 
 export interface ProfileSyncDeps {
+  events?: ProfileEvents;
   storage: DocumentStorage;
   client: () => ClientId;
   session: { value?: BoundSession };
@@ -107,7 +110,7 @@ interface SyncState {
 }
 
 const interval = 60000;
-const delay = 2000;
+const delay = 300;
 const retryDelay = 30000;
 const plainLimit = 146432;
 
@@ -126,6 +129,8 @@ let uploadedGames: { [id: string]: string } = {};
 let receivedGames: { [game: string]: string } = {};
 let gameMerges: DocumentWrite[] = [];
 let nextRound = 0;
+let inspectChanges = 0;
+let live: ReturnType<typeof profileEvents> | undefined;
 let rounds = 0;
 
 export const profileSynced = signal(""),
@@ -137,6 +142,8 @@ export function connectProfileSync(value: ProfileSyncDeps) {
   connectGameProgress(value.storage);
   connectGameServices(value);
   connectReferrals(value);
+  live?.reset();
+  live = value.events === undefined ? undefined : profileEvents(value.events);
   deps = value;
 }
 
@@ -729,7 +736,11 @@ function merge(
   };
 }
 
-function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boolean {
+function finish(
+  scope: ProfileSyncScope,
+  response: Record<string, unknown>,
+  time: number
+): boolean {
   const current = state as SyncState;
   const storage = (deps as ProfileSyncDeps).storage;
   const version = number(response.server_version);
@@ -801,6 +812,14 @@ function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boo
   if (current.pulled) {
     profileSynced.value = scope.owner + "\n" + scope.origin;
   }
+  // Schedule both read-only responses and completed local merges here. The
+  // stored profile already includes the merge, even before the UI refreshes.
+  const pending = current.cursor !== "" || dirty(read.ok ? read.value : scope.value());
+  profileSyncStatus.value = pending ? "syncing" : "synced";
+  nextRound = pending && rounds < 32 ? 0 : time + interval;
+  if (!pending) {
+    rounds = 0;
+  }
   return true;
 }
 
@@ -831,6 +850,8 @@ function dirty(value: Profile): boolean {
 }
 
 function stop() {
+  live?.reset();
+  inspectChanges = 0;
   if (login !== undefined) {
     login.cancel();
   }
@@ -955,16 +976,31 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
       profileSynced.value = key;
     }
   }
+  const time = Date.now();
   if (scope === undefined || state === undefined || !scope.current()) {
+    live?.poll(undefined, time, d.now, false);
     return false;
   }
-  const time = Date.now();
+  const session = d.session.value;
+  const connected = live?.poll(
+    session !== undefined &&
+      session.accountId === scope.owner &&
+      session.origin === scope.origin
+      ? session
+      : undefined,
+    time,
+    d.now,
+    profileSyncStatus.value === "failed"
+  );
+  if (connected) {
+    nextRound = 0;
+  }
   if (merging !== undefined) {
     const write = merging.write;
     if (write.done()) {
       const response = merging.response;
       merging = undefined;
-      if (!finish(scope, response)) {
+      if (!finish(scope, response, time)) {
         nextRound = time + retryDelay;
         profileSyncStatus.value = "failed";
       }
@@ -1032,28 +1068,30 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
       nextRound = time + retryDelay;
       return false;
     }
-    if (!finish(scope, response)) {
+    if (!finish(scope, response, time)) {
       profileSyncStatus.value = "failed";
       nextRound = time + retryDelay;
       return false;
     }
-    const pending = (state as SyncState).cursor !== "" || dirty(scope.value());
-    profileSyncStatus.value = pending ? "syncing" : "synced";
-    nextRound = pending && rounds < 32 ? 0 : time + interval;
-    if (!pending) {
-      rounds = 0;
-    }
     return true;
   }
-  if (time < nextRound) {
+  // Drain hints only after the last transaction commits. Its own notification
+  // then compares equal, while a later edit schedules one additional pull.
+  if (live?.changed(state.since)) {
+    nextRound = 0;
+  }
+  if (time < nextRound && nextRound - time <= interval) {
     if (
-      !(state as SyncState).pulled ||
-      nextRound - time <= delay ||
-      !dirty(scope.value())
+      state.pulled &&
+      nextRound - time > delay &&
+      time >= inspectChanges &&
+      profileSyncStatus.value !== "failed"
     ) {
-      return false;
+      inspectChanges = time + 100;
+      if (dirty(scope.value())) {
+        nextRound = time + delay;
+      }
     }
-    nextRound = time + delay;
     return false;
   }
   begin(scope, time);
