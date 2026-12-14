@@ -46,11 +46,19 @@ export function startStandaloneAccounts(
     derivation = { start, poll, cancel },
     client = clientIdentity(storage, randomId);
   const session: { value?: BoundSession } = {};
+  // Closing Profile resets the backup dialog. Its session must not own the
+  // live subscription that keeps the home screen and embedded tools in sync.
+  const backupSession: { value?: BoundSession } = {};
   connectKnownAccounts(storage);
   const accounts = accountStore(storage, keys);
   connectAccounts(accounts);
   const pumpSharedAccounts = sharedBrowserAccounts(accounts, keys);
-  observeAccounts((owner) => followKnownAccount(owner));
+  observeAccounts((owner, status) => {
+    if (status !== "ok" || session.value?.accountId !== owner) {
+      session.value = undefined;
+    }
+    followKnownAccount(owner);
+  });
   connectProfileSync({
     events,
     storage,
@@ -72,14 +80,14 @@ export function startStandaloneAccounts(
         now,
         current,
         twoFactor,
-        session
+        session: backupSession
       };
       return method === "GET"
         ? startOnlineBackupStatus(options, transport)
         : startOnlineBackupRemoval(options, transport);
     },
     clearSession: () => {
-      session.value = undefined;
+      backupSession.value = undefined;
     }
   });
   connectRecovery({
@@ -105,7 +113,7 @@ export function startStandaloneAccounts(
             text,
             verifier,
             twoFactor,
-            session
+            session: backupSession
           },
           transport
         )
