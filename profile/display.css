@@ -6,6 +6,9 @@
   width: 100%;
   min-width: 0;
 }
+.entity-look {
+  margin-top: 18px;
+}
 .entity-look-body {
   gap: 8px;
 }
