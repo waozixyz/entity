@@ -136,7 +136,8 @@ export function prepareAccountRestore(
   store: AccountStore,
   expectedOwner: string,
   open: () => BackupOperation,
-  current: () => boolean
+  current: () => boolean,
+  recoveryNode?: string
 ): AccountRestore {
   let operation: BackupOperation | undefined;
   const startOwner = expectedOwner;
@@ -211,6 +212,7 @@ export function prepareAccountRestore(
       expectedOwner: startOwner,
       keepProfile,
       created: false,
+      recoveryNode,
       context: recovered.context
     });
     let final: AccountChange | undefined;

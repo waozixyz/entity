@@ -61,6 +61,7 @@ export interface Selection {
   expectedOwner: string;
   keepProfile: boolean;
   created: boolean;
+  recoveryNode?: string;
   context?: string;
   temporary?: boolean;
 }
@@ -200,6 +201,11 @@ export function accountStore(
         }
         value = local.value;
         value.owner_id = owner;
+      } else if (saved.missing && choice.recoveryNode !== undefined) {
+        // Bootstrap the first pull from the node that supplied the backup.
+        // Leave nodes_changed at zero so the account's synced preference wins.
+        value.nodes = [choice.recoveryNode];
+        value.preferred = 0;
       }
       const write = target.write(value, saved.version);
       if (!write.ok) {

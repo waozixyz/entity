@@ -216,7 +216,8 @@ function startRestore(password: string): boolean {
           selected.store,
           selected.owner,
           () => remote.open(origin, backupAccount.value, password),
-          () => selected.current() && recoveryNode() === origin
+          () => selected.current() && recoveryNode() === origin,
+          origin
         )
       : prepareAccountRestore(
           selected.store,
