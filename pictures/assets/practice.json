@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "sheet": "breeze",
-  "image": "breeze.webp",
+  "sheet": "practice",
+  "image": "practice.webp",
   "icon_count": 8,
   "cell_size": 128,
   "content_size": 112,
@@ -12,7 +12,7 @@
   "icons": [
     {
       "index": 0,
-      "name": "breeze/taichi-embrace-tree",
+      "name": "practice/taichi-embrace-tree",
       "x": 0,
       "y": 0,
       "width": 128,
@@ -20,7 +20,7 @@
     },
     {
       "index": 1,
-      "name": "breeze/single-whip",
+      "name": "practice/single-whip",
       "x": 128,
       "y": 0,
       "width": 128,
@@ -28,7 +28,7 @@
     },
     {
       "index": 2,
-      "name": "breeze/brush-knee",
+      "name": "practice/brush-knee",
       "x": 256,
       "y": 0,
       "width": 128,
@@ -36,7 +36,7 @@
     },
     {
       "index": 3,
-      "name": "breeze/yoga-tree",
+      "name": "practice/yoga-tree",
       "x": 384,
       "y": 0,
       "width": 128,
@@ -44,7 +44,7 @@
     },
     {
       "index": 4,
-      "name": "breeze/warrior-two",
+      "name": "practice/warrior-two",
       "x": 0,
       "y": 128,
       "width": 128,
@@ -52,7 +52,7 @@
     },
     {
       "index": 5,
-      "name": "breeze/meditation-ivory",
+      "name": "practice/meditation-ivory",
       "x": 128,
       "y": 128,
       "width": 128,
@@ -60,7 +60,7 @@
     },
     {
       "index": 6,
-      "name": "breeze/meditation-indigo",
+      "name": "practice/meditation-indigo",
       "x": 256,
       "y": 128,
       "width": 128,
@@ -68,7 +68,7 @@
     },
     {
       "index": 7,
-      "name": "breeze/mindful-breathing",
+      "name": "practice/mindful-breathing",
       "x": 384,
       "y": 128,
       "width": 128,

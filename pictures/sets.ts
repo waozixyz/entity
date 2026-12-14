@@ -52,12 +52,12 @@ export const pictureSets: PictureSet[] = [
     unlockId: "00000000000000000000000000000004"
   },
   {
-    name: "breeze",
-    app: "breeze",
-    title: "Inner Breeze",
+    name: "practice",
+    app: "practice",
+    title: "Practice",
     pictures: [11, 48, 49, 50, 51, 52, 53, 54],
     columns: 4,
-    desktopId: "xyz.waozi.inbe.desktop",
+    desktopId: "xyz.waozi.practice.desktop",
     unlockId: "00000000000000000000000000000005"
   },
   {
@@ -82,7 +82,7 @@ export const setImages: string[] = [
   "jungle/tiger",
   "jungle/toucan",
   "wurm",
-  "breeze/taichi-embrace-tree",
+  "practice/taichi-embrace-tree",
   "werk/0",
   "werk/1",
   "werk/2",
@@ -119,11 +119,11 @@ export const setImages: string[] = [
   "habits/5",
   "habits/6",
   "habits/7",
-  "breeze/single-whip",
-  "breeze/brush-knee",
-  "breeze/yoga-tree",
-  "breeze/warrior-two",
-  "breeze/meditation-ivory",
-  "breeze/meditation-indigo",
-  "breeze/mindful-breathing"
+  "practice/single-whip",
+  "practice/brush-knee",
+  "practice/yoga-tree",
+  "practice/warrior-two",
+  "practice/meditation-ivory",
+  "practice/meditation-indigo",
+  "practice/mindful-breathing"
 ];

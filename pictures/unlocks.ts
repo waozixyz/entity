@@ -6,7 +6,7 @@ export const pictureUnlockSchema = "entity.picture-unlock.v1";
 export const pictureUnlockMask = (1 << pictureSets.length) - 1;
 
 export function pictureAppId(app: string): string {
-  return app === "arcade" ? "shovey" : app === "inbe" ? "breeze" : app;
+  return app === "arcade" ? "shovey" : app;
 }
 
 export function pictureUnlockBit(app: string): number {
@@ -38,5 +38,14 @@ export function readPictureUnlock(id: string, document: string): number {
     return 0;
   }
   const set = pictureUnlockSet(id);
-  return set >= 0 && pictureSets[set].app === parsed.value.app ? 1 << set : 0;
+  if (set < 0) {
+    return 0;
+  }
+  // Older clients published the Practice sheet under the shell's name.
+  const app = pictureSets[set].app;
+  const saved = parsed.value.app;
+  return app === saved ||
+    (app === "practice" && (saved === "breeze" || saved === "inbe"))
+    ? 1 << set
+    : 0;
 }

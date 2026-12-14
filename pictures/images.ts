@@ -4,7 +4,7 @@ import abstractImage from "./assets/abstract.webp";
 import shoveyImage from "./assets/shovey.webp";
 import jungleImage from "./assets/jungle.webp";
 import wurmImage from "./assets/wurm.webp";
-import breezeImage from "./assets/breeze.webp";
+import practiceImage from "./assets/practice.webp";
 import werkImage from "./assets/werk.webp";
 import habitsImage from "./assets/habits.webp";
 import { pictureSets } from "./sets";
@@ -45,8 +45,8 @@ function sheetImage(name: string): Resource | undefined {
   if (name === "wurm") {
     return wurmImage;
   }
-  if (name === "breeze") {
-    return breezeImage;
+  if (name === "practice") {
+    return practiceImage;
   }
   if (name === "habits") {
     return habitsImage;

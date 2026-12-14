@@ -191,15 +191,16 @@ the selected account or node discards the pending challenge and code.
 `pictures/choice.ts` keeps the original public profile numbers, older node
 numbers, deterministic initial choices, and pending-choice adoption rules.
 `pictures/sets.ts` declares the six original app collections, all 48 original persisted
-image indices and seven appended Breeze choices, desktop identities and account unlock record IDs. Rendering a
-saved choice does not require the collection to remain unlocked.
+image indices and seven appended Practice choices, desktop identities and account
+unlock record IDs. Existing Breeze unlock records still open the Practice sheet.
+Rendering a saved choice does not require the collection to remain unlocked.
 
 `pictures/image.tsx` exports `ProfilePicture`, including 28 Classic choices,
 16 abstract pictures, and 55 collection pictures. Each collection and the
 abstract selection are bundled as a WebP sprite sheet with a crop manifest
 (`<sheet>.json`) in the same
 format as the Classic atlas. Rounded portraits use the optional image host;
-they do not require Cairo. Breeze uses a four-column, two-row sheet with eight
+they do not require Cairo. Practice uses a four-column, two-row sheet with eight
 individually padded tai chi, yoga and meditation portraits. Picture 11 now shows
 tai chi embrace tree; the remaining choices retain indices 48–54. Other saved
 collection IDs are unchanged.
