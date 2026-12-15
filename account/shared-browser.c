@@ -1,7 +1,9 @@
 #include "zx/runtime.h"
 #include <stdlib.h>
 
-#ifdef __EMSCRIPTEN__
+// A packaged extension uses its own account store. The cross-site hub loads
+// a remote script and must never be compiled into a Manifest V3 package.
+#if defined(__EMSCRIPTEN__) && !defined(WAOZI_PACKAGED_EXTENSION)
 #include <emscripten.h>
 EM_JS_DEPS(entity_shared_strings, "$UTF8ToString");
 // The existing hub owns cross-site identity. This adapter keeps its messages
@@ -75,7 +77,7 @@ static ZxValue request_shared(ZxRuntime *r, ZxValue self, const ZxValue *args,
   if (count != 1 || args[0].type != ZX_STRING) {
     zx_error("entity.sharedAccount expects a request");
   }
-#ifdef __EMSCRIPTEN__
+#if defined(__EMSCRIPTEN__) && !defined(WAOZI_PACKAGED_EXTENSION)
   char *text = shared_browser(zx_to_utf8(r, args[0]));
   if (!text) {
     return zx_void();
