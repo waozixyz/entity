@@ -1,3 +1,4 @@
+import { localStyle, saveLocalStyle } from "./local-style";
 import { signal } from "ziran";
 import type { DocumentWrite } from "ziran/storage/documents";
 import { byteLength } from "ziran/text/utf8";
@@ -14,7 +15,6 @@ let store: ProfileStore | undefined;
 let pending:
   | {
       write: DocumentWrite;
-      appearance?: Profile;
       resetDraft: boolean;
       retry: (() => ProfileWrite) | undefined;
     }
@@ -104,7 +104,6 @@ export function pollProfile(): boolean {
       if (next.ok) {
         pending = {
           write: next.write,
-          appearance: change.appearance,
           resetDraft: change.resetDraft,
           retry: undefined
         };
@@ -248,43 +247,17 @@ export function chooseProfileLanguage(code: string) {
   );
 }
 
-// Only appearance controls and the palette see the proposed style. The
-// persisted profile remains authoritative for sync and for failed writes.
-export function displayedAppearance(): Profile {
-  return pending?.appearance ?? profile.value;
+export function displayedAppearance() {
+  return localStyle(profile.value.owner_id);
 }
 
-// Edit only the requested preference against the latest stored profile, including
-// on a write retry. Device accessibility settings still take precedence.
 export function chooseProfileStyle(key: string, setting: number) {
-  let proposed: Profile | undefined;
-  save((selected) =>
-    selected.update((value) => {
-      if (key === "mode") {
-        value.theme = setting;
-      } else if (key === "accent") {
-        value.accent = setting;
-      } else if (key === "scale") {
-        value.text_scale = setting;
-      } else if (key === "contrast" || key === "motion") {
-        const flag = key === "contrast" ? 1 : 2;
-        value.theme_flags = setting
-          ? value.theme_flags | flag
-          : value.theme_flags & ~flag;
-      } else if (key === "reset") {
-        value.theme = 0;
-        value.accent = 0;
-        value.text_scale = 100;
-        value.theme_flags = 0;
-      } else {
-        return false;
-      }
-      proposed = value;
-      return true;
-    })
-  );
-  if (pending !== undefined && proposed !== undefined) {
-    pending.appearance = proposed;
+  if (
+    profileEditable.value &&
+    profileStatus.value !== "pending" &&
+    profileStatus.value !== "read-error"
+  ) {
+    saveLocalStyle(profile.value.owner_id, key, setting);
   }
 }
 

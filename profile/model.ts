@@ -322,25 +322,11 @@ function later(previous: number, now: number): number {
 // These fields merge independently but share one record on the node. Every
 // local edit must advance the record, even after a clock correction.
 export function profileRecordClock(value: Profile): number {
-  return Math.max(
-    value.identity_changed,
-    value.nodes_changed,
-    value.language_changed,
-    value.theme_changed
-  );
+  return Math.max(value.identity_changed, value.nodes_changed, value.language_changed);
 }
 
 export function stampProfile(previous: Profile, next: Profile, now: number) {
   const changed = later(profileRecordClock(previous), now);
-  if (
-    next.theme_changed === previous.theme_changed &&
-    (next.theme !== previous.theme ||
-      next.accent !== previous.accent ||
-      next.text_scale !== previous.text_scale ||
-      next.theme_flags !== previous.theme_flags)
-  ) {
-    next.theme_changed = changed;
-  }
   if (
     next.identity_changed === previous.identity_changed &&
     (next.name !== previous.name || next.intention !== previous.intention)

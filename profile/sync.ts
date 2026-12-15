@@ -136,6 +136,10 @@ let rounds = 0;
 export const profileSynced = signal(""),
   profileSyncStatus = signal("idle");
 
+export function profileSyncConnection(): ProfileSyncDeps | undefined {
+  return deps;
+}
+
 export function connectProfileSync(value: ProfileSyncDeps) {
   connectLevelRecords(value.storage);
   connectLevelPublications(value);

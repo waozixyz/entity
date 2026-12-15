@@ -86,9 +86,6 @@ const publicFields = [
   "picture",
   "picture_kind",
   "abstract_picture",
-  "theme",
-  "accent",
-  "material",
   "preferred",
   "nodes"
 ];

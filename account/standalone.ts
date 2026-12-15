@@ -1,3 +1,4 @@
+import { setStyleHost } from "../profile/local-style";
 import type { ProfileEvents } from "../profile/live";
 import { randomId } from "ziran";
 import { start, poll, cancel } from "ziran/argon2id/derive";
@@ -39,8 +40,10 @@ import { sharedBrowserAccounts } from "./shared-browser";
 export function startStandaloneAccounts(
   storage: RemovableDocuments = documents("entity"),
   pictureApp?: string,
-  events?: ProfileEvents
+  events?: ProfileEvents,
+  styleHost = pictureApp ?? "entity"
 ): () => boolean {
+  setStyleHost(styleHost);
   const keys = { generate, publicKey, sign, verify };
   const transport = { start: startHttp, poll: pollHttp, cancel: cancelHttp },
     derivation = { start, poll, cancel },

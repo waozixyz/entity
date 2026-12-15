@@ -24,8 +24,9 @@ fixed colors keep their own styling and omit the Appearance control.
 Profile → Appearance offers system, light and dark modes, device colors or
 15 accents, text size, high contrast and reduced motion. Reset theme clears
 the overrides. Device contrast and motion protections remain active. These
-preferences save with the local profile. Signed-in profiles exchange them
-through the existing profile record using a clock independent of the avatar.
+preferences stay on this device, separately for each app and account. The
+signed-out profile has its own settings. The fourth `startStandaloneAccounts`
+argument identifies the host when it differs from the picture app ID.
 Use `appearanceOptions` on `ProfileScreen` to add host layout settings and
 `onAppearanceReset` to restore their defaults. A host can pass a theme
 customizer to `profileTheme` to style all embedded views consistently. Pass

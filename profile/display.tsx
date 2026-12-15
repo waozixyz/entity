@@ -80,13 +80,7 @@ export function DisplaySettings(props: {
       >
         <h2>{word("look_title")}</h2>
         <DialogBody>
-          <div
-            className={
-              displayedAppearance() !== profile.value
-                ? "entity-look-body entity-look-saving"
-                : "entity-look-body"
-            }
-          >
+          <div className="entity-look-body">
             <div className="entity-look-options">
               {modes.map((key, index) => (
                 <button

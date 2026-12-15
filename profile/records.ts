@@ -42,12 +42,7 @@ export function writeProfileRecord(value: Profile): string {
     preferred: value.preferred,
     nodes_changed: value.nodes_changed,
     language: value.language,
-    language_changed: value.language_changed,
-    theme_changed: value.theme_changed,
-    theme: value.theme,
-    accent: value.accent,
-    text_scale: value.text_scale,
-    theme_flags: value.theme_flags
+    language_changed: value.language_changed
   });
 }
 
@@ -85,32 +80,7 @@ export function mergeProfileRecord(current: Profile, document: string): boolean 
     current.identity_changed = identity;
     changed = true;
   }
-  // The portrait has its own record. A theme update must never move its clock
-  // or overwrite a newer language, account name, or node preference.
-  const themeClock = clock(field("theme_changed"));
-  if (themeClock > current.theme_changed) {
-    const theme = clock(field("theme")),
-      accent = clock(field("accent")),
-      scale = clock(field("text_scale")),
-      flags = clock(field("theme_flags"));
-    if (
-      theme >= 0 &&
-      theme <= 2 &&
-      accent >= 0 &&
-      accent <= 15 &&
-      scale >= 85 &&
-      scale <= 130 &&
-      flags >= 0 &&
-      flags <= 3
-    ) {
-      current.theme = theme;
-      current.accent = accent;
-      current.text_scale = scale;
-      current.theme_flags = flags;
-      current.theme_changed = themeClock;
-      changed = true;
-    }
-  }
+  // Older peers may include display settings. Those belong to this host only.
   const nodesClock = clock(field("nodes_changed")),
     nodes = field("nodes"),
     preferred = clock(field("preferred"));

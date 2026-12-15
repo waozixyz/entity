@@ -66,3 +66,10 @@ export const profileLanguageReady = languageReady;
 export const chooseProfileLanguage = chooseLanguage;
 export const migrateProfileLanguage = migrateLanguage;
 export const profileStore = store;
+import {
+  canTranscribeVoice as voiceReady,
+  transcribeVoice as voiceText
+} from "./voice";
+
+export const canTranscribeVoice = voiceReady;
+export const transcribeVoice = voiceText;
