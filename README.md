@@ -2,7 +2,7 @@
 
 Entity is a separate application, ported from
 [`11a54acb`](https://git.waozi.xyz/waozi/entity/commit/11a54acb9fd80cb3de0db680bc85d0199e8edafd).
-Tao pins this independent Entity repository as a Git submodule. Entity owns
+Entity is an independent Waozi application. It owns
 its profile screen and account state. Habits and Jungle embed the same C
 profile screen and its account controller through `waozi/entity/profile`.
 
@@ -73,15 +73,15 @@ following commands from the Ziran checkout.
 
 ```sh
 (
-  cd apps/waozi/entity || exit 1
+  cd ../waozi/entity || exit 1
   for module in mesh mui ui; do
-    ../../../ziran link "ziran/$module" "../../../modules/$module" || exit 1
+    ../../ziran/ziran link "ziran/$module" "../../ziran/modules/$module" || exit 1
   done
 )
 npm run check:entity
-./ziran run apps/waozi/entity/app.tsx
-./ziran build apps/waozi/entity/app.tsx --target native -o apps/waozi/entity/build/entity
-sh tools/native-env tools/install-app apps/waozi/entity
+./ziran run ../waozi/entity/app.tsx
+./ziran build ../waozi/entity/app.tsx --target native -o ../waozi/entity/build/entity
+sh tools/native-env tools/install-app ../waozi/entity
 tools/open-app entity
 ```
 
@@ -210,7 +210,7 @@ Classic and Abstract use 128-pixel cells. The 28 Classic subjects retain public
 IDs 41–65 and 124–126. Abstract's original eight
 cells retain their pixels and indices; eight new sculptures are appended.
 The preserved PNG masters live in `pictures/assets/source/`. Run
-`python3 apps/waozi/entity/tools/package-pictures.py` from the Ziran root to
+`python3 ../waozi/entity/tools/package-pictures.py` from the Ziran root to
 reproduce both atlases with Pillow. Classic subjects keep their aspect ratio,
 fit inside circular portraits, and use transparent gutters rather than cutting
 through subjects that cross the master's nominal row boundaries.
