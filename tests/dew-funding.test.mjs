@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   bitcoinIntent,
+  cleanSendAtomic,
   dewAtLeast,
   packAtomic,
   parseBitcoinFunding,
@@ -47,11 +48,11 @@ test("funding stays bound to its account, mainnet and currency", () => {
   assert.equal(parseFunding(response, owner), undefined);
 });
 
-test("Bitcoin quotes use exact satoshis and allow an unspecified receiving amount", () => {
+test("Bitcoin send estimates stay consistent and allow an unspecified receiving amount", () => {
   const funding = parseBitcoinFunding(response, owner);
   assert.equal(
     bitcoinIntent(funding, 500).uri,
-    "bitcoin:" + bitcoin + "?amount=0.00019207&label=Dew"
+    "bitcoin:" + bitcoin + "?amount=0.000193&label=Dew"
   );
   for (const dew of [0, 1]) {
     assert.equal(bitcoinIntent(funding, dew).uri, "bitcoin:" + bitcoin);
@@ -66,6 +67,43 @@ test("Bitcoin quotes use exact satoshis and allow an unspecified receiving amoun
   for (const dew of [-1, 0, 0.5, 10000000, Number.NaN]) {
     assert.equal(packAtomic(dew, funding.rate), -1);
   }
+});
+
+test("clean optional send amounts round upward within 1% using the fewest digits", () => {
+  assert.equal(cleanSendAtomic(36769), 37000);
+  assert.equal(cleanSendAtomic(19207), 19300);
+  assert.equal(cleanSendAtomic(10001), 10100);
+  assert.equal(cleanSendAtomic(10000), 10000);
+  assert.equal(cleanSendAtomic(999), 1000);
+  assert.equal(cleanSendAtomic(99), 99);
+  assert.equal(cleanSendAtomic(Number.MAX_SAFE_INTEGER), Number.MAX_SAFE_INTEGER);
+  for (const value of [-1, 0, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+    assert.equal(cleanSendAtomic(value), -1);
+  }
+  for (let digits = 1; digits <= 15; digits++) {
+    for (const coefficient of [10001, 12345, 36769, 99101, 99999]) {
+      const atomic = Math.floor(coefficient * 10 ** (digits - 5));
+      if (!Number.isSafeInteger(atomic) || atomic <= 0) continue;
+      let step = 1n;
+      const exact = BigInt(atomic);
+      while (exact / step >= 100n) step *= 10n;
+      let expected = exact;
+      while (step > 1n) {
+        const rounded = ceiling(exact, step) * step;
+        if (rounded <= maximum && (rounded - exact) * 100n <= exact) {
+          expected = rounded;
+          break;
+        }
+        step /= 10n;
+      }
+      assert.equal(cleanSendAtomic(atomic), Number(expected));
+    }
+  }
+  const funding = parseBitcoinFunding(response, owner);
+  const intent = bitcoinIntent(funding, 500);
+  assert.equal(intent.atomic, 19300);
+  assert.equal(intent.estimatedUnits, Number(19300n * 918734500n / 35291n));
+  assert.equal(bitcoinIntent({ ...funding, minimumAtomic: 19300 }, 500).uri, "bitcoin:" + bitcoin);
 });
 
 test("quote and minimum arithmetic matches exact references without unsafe products", () => {
@@ -115,4 +153,10 @@ test("Monero receiving and the separate generic exchange route retain their unit
   assert.equal(exchange.searchParams.get("ticker_to"), "xmr");
   assert.equal(exchange.searchParams.get("ticker_from"), null);
   assert.equal(exchange.searchParams.get("address"), monero);
+  const uneven = { ...funding, rate: { atomic: 1000000000000, units: 1234567890 } };
+  const intent = topupIntent(uneven, 500, "en", true);
+  assert.equal(intent.atomic, 406000000000);
+  assert.equal(intent.monero, "monero:" + monero + "?tx_amount=0.406&tx_description=Dew");
+  // The separate exchange order keeps its exact promised Dew quote.
+  assert.equal(new URL(intent.trocador).searchParams.get("amount"), "0.405000003686");
 });

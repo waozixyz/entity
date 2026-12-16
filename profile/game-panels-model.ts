@@ -324,7 +324,7 @@ export function parseDeposits(value: unknown): Deposit[] | undefined {
   return result;
 }
 
-function ceilProduct(value: number, scale: number, by: number): number {
+function ceilProduct(value: number, scale: number, by: number, roundUp = true): number {
   if (amount(value) < 0 || amount(scale) < 0 || amount(by) <= 0) {
     return -1;
   }
@@ -365,7 +365,7 @@ function ceilProduct(value: number, scale: number, by: number): number {
       }
     }
   }
-  const rounded = result + (rest > 0 ? 1 : 0);
+  const rounded = result + (roundUp && rest > 0 ? 1 : 0);
   return amount(rounded) >= 0 ? rounded : -1;
 }
 
@@ -402,10 +402,41 @@ export function typedDew(value: string): number {
   return usesAlphabet(value, "0123456789", 1, 7) ? Number(value) : 0;
 }
 
+// Optional receiving estimates only. Keep the exact quote and credit arithmetic
+// separate: choose the fewest significant digits with an upward change <= 1%.
+export function cleanSendAtomic(atomic: number): number {
+  if (amount(atomic) <= 0) {
+    return -1;
+  }
+  let step = 1;
+  while (atomic / step >= 100) {
+    step *= 10;
+  }
+  while (step > 1) {
+    const remainder = atomic % step;
+    const extra = remainder === 0 ? 0 : step - remainder;
+    if (extra <= Math.floor(atomic / 100) && extra <= MaxExact - atomic) {
+      return atomic + extra;
+    }
+    step /= 10;
+  }
+  return atomic;
+}
+
+function sendAtomic(funding: Funding, dew: number): number {
+  const exact = packAtomic(dew, funding.rate);
+  return exact >= funding.minimumAtomic ? cleanSendAtomic(exact) : exact;
+}
+
+function estimatedUnits(atomic: number, rate: Rate): number {
+  return ceilProduct(atomic, rate.units, rate.atomic, false);
+}
+
 export function bitcoinIntent(funding: Funding, dew: number) {
-  const atomic = packAtomic(dew, funding.rate);
+  const atomic = sendAtomic(funding, dew);
   return {
     atomic,
+    estimatedUnits: estimatedUnits(atomic, funding.rate),
     uri:
       "bitcoin:" +
       funding.address +
@@ -420,6 +451,7 @@ export type TopupIntent = {
   rate: Rate;
   confirmations: number;
   atomic: number;
+  estimatedUnits: number;
   minimumDew: number;
   monero: string;
   trocador: string;
@@ -434,19 +466,20 @@ export function topupIntent(
   if (!paymentAllowed || !usesAlphabet(funding.address, lettersAndDigits, 95, 106)) {
     return undefined;
   }
-  const atomic = packAtomic(dew, funding.rate);
+  const exact = packAtomic(dew, funding.rate);
+  const atomic = sendAtomic(funding, dew);
   const minimumDew = otherCoinMinimum(funding.rate);
-  const decimal = DewFormat(atomic, Piconero);
+  const decimal = DewFormat(exact, Piconero);
   const address = funding.address;
   const locale = language === "de" || language === "es" ? language + "/" : "";
   const monero =
     "monero:" +
     address +
     (atomic >= funding.minimumAtomic
-      ? "?tx_amount=" + decimal + "&tx_description=Dew"
+      ? "?tx_amount=" + DewFormat(atomic, Piconero) + "&tx_description=Dew"
       : "");
   const trocador =
-    atomic >= OtherCoinAtomic && minimumDew > 0 && dew >= minimumDew
+    exact >= OtherCoinAtomic && minimumDew > 0 && dew >= minimumDew
       ? "https://trocador.app/" +
         locale +
         "anonpay/?ticker_to=xmr&network_to=Mainnet&address=" +
@@ -462,6 +495,7 @@ export function topupIntent(
     rate: funding.rate,
     confirmations: funding.confirmations,
     atomic,
+    estimatedUnits: estimatedUnits(atomic, funding.rate),
     minimumDew,
     monero,
     trocador

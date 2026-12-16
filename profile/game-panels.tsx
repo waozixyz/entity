@@ -539,6 +539,8 @@ export function GamePanels(props: {
     const divisor = paymentMethod.value === "bitcoin" ? Satoshi : Piconero;
     const ticker = paymentMethod.value === "bitcoin" ? "BTC" : "XMR";
     const atomic = bitcoin !== undefined ? bitcoin.atomic : (intent?.atomic ?? -1);
+    const estimate =
+      bitcoin !== undefined ? bitcoin.estimatedUnits : (intent?.estimatedUnits ?? -1);
     const uri = bitcoin !== undefined ? bitcoin.uri : (intent?.monero ?? "");
     const state = fields(playState),
       products = buying() && props.edition === "gplay" ? playOffers(playState) : [];
@@ -728,7 +730,8 @@ export function GamePanels(props: {
                       </h3>
                       {atomic >= address.minimumAtomic && (
                         <strong>
-                          {DewFormat(atomic, divisor)} {ticker} · {selected.value} Dew
+                          {DewFormat(atomic, divisor)} {ticker} · ≈
+                          {DewFormat(Math.floor(estimate / 10000 + 0.5), 100)} Dew
                         </strong>
                       )}
                       <p>
