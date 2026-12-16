@@ -1,10 +1,20 @@
 import { native, signal, type Element } from "ziran";
 import { viewport } from "ziran";
-import { languageCodes, languageDirections, languageNames } from "ziran/i18n/languages";
+import {
+  languageCodes,
+  languageDirections,
+  languageNames
+} from "ziran/i18n/languages";
 import { Dialog, DialogBody } from "ziran/ui/dialog";
-import { cancelAccount } from "../account/state";
+import { cancelAccount, syncScope } from "../account/state";
 import { signedInAccount } from "../account/temporary";
-import { ProfileAchievements, type AchievementRegistry } from "../profile/achievements";
+import { GamePanels } from "../profile/game-panels";
+import { pumpGameServices } from "../profile/game-services";
+import { profileSyncStatus } from "../profile/sync";
+import {
+  ProfileAchievements,
+  type AchievementRegistry
+} from "../profile/achievements";
 import { AccountSection } from "../account/section";
 import { AccountIdentity } from "../account/identity-view";
 import { t } from "../locale";
@@ -41,6 +51,9 @@ import "ziran/mui/platform.css";
 import "../profile/profile.css";
 
 const buildProfile = native("entity.profile") as (controls: unknown) => Element;
+const buildHeader = native("entity.profileHeader") as (
+  controls: unknown
+) => Element;
 
 function BackArrow(): Element {
   return (
@@ -78,7 +91,10 @@ export function NativeProfileScreen(props: {
   const disabled = () => !profileEditable.value || profileWriting.value;
   const picture = () => profilePicture(props.pictureApp());
   const dialogWidth = () =>
-    Math.max(1, Math.min(viewport().width > 720 ? 552 : 440, viewport().width - 32));
+    Math.max(
+      1,
+      Math.min(viewport().width > 720 ? 552 : 440, viewport().width - 32)
+    );
   const unlocked = (app: string) =>
     app === pictureAppId(props.pictureApp()) ||
     (profile.value.picture_unlocks & pictureUnlockBit(app)) !== 0 ||
@@ -181,7 +197,8 @@ export function NativeProfileScreen(props: {
         choosing.value = true;
       }
     },
-    showName: () => !props.requireAccountForName || signedInAccount.value !== "",
+    showName: () =>
+      !props.requireAccountForName || signedInAccount.value !== "",
     nameLabel: word("name"),
     name: () => draftName.value,
     setName: (value: string) => {
@@ -235,6 +252,15 @@ export function NativeProfileScreen(props: {
   });
 }
 
+// Hosts opt in to the shared Dew account and purchase UI. Keep the screen
+// alive for the duration of a profile visit so its dialogs retain their state.
+export interface ProfileDewOptions {
+  app: string;
+  edition: "direct" | "fdroid" | "gplay";
+  storage?: boolean;
+  registerBack: (back: () => boolean) => void;
+}
+
 export function ProfileScreen(props: {
   active: () => boolean;
   locale: () => number;
@@ -243,22 +269,69 @@ export function ProfileScreen(props: {
   unlocked?: (app: string) => boolean;
   achievements?: AchievementRegistry;
   actions?: Element;
+  dew?: ProfileDewOptions;
   appearanceOptions?: Element;
   customAccent?: { active: () => boolean; clear: () => void };
   onAppearanceReset?: () => void;
 }): Element {
-  return (
+  const screen = (active: () => boolean, actions?: Element) => (
     <NativeProfileScreen
-      active={props.active}
+      active={active}
       locale={props.locale}
       pictureApp={() => props.pictureApp ?? "entity"}
       onBack={props.onBack}
       unlocked={props.unlocked}
-      actions={props.actions}
+      actions={actions}
       appearanceOptions={props.appearanceOptions}
       customAccent={props.customAccent}
       onAppearanceReset={props.onAppearanceReset}
       achievements={props.achievements}
     />
+  );
+  const dew = props.dew;
+  if (dew === undefined) {
+    return screen(props.active, props.actions);
+  }
+  let panelBack = () => false;
+  return (
+    <div
+      onFrame={() =>
+        pumpGameServices(
+          signedInAccount.value === "" ? undefined : syncScope(),
+          profileSyncStatus.value === "failed"
+        )
+      }
+    >
+      <GamePanels
+        registerBack={(back) => {
+          panelBack = back;
+          dew.registerBack(() => props.active() && back());
+        }}
+        section="profile"
+        edition={dew.edition}
+        app={dew.app}
+        storage={dew.storage === true}
+        social={false}
+        invitation=""
+        language={() => languageCodes[props.locale()]}
+        locale={props.locale}
+        panelHeader={buildHeader({
+          title: () => t(props.locale(), "profile"),
+          hasBack: true,
+          back: () => panelBack(),
+          backLabel: () => t(props.locale(), "back"),
+          backIcon: <BackArrow />
+        })}
+        profileScreen={(active, actions) =>
+          screen(
+            () => props.active() && active(),
+            <div>
+              {actions}
+              {props.actions}
+            </div>
+          )
+        }
+      />
+    </div>
   );
 }

@@ -34,12 +34,17 @@ export type {
 export const registeredAward = knownAward;
 import { createAchievements as registry } from "./achievements";
 
-export type { Achievement, AchievementRegistry, AchievementApp } from "./achievements";
+export type {
+  Achievement,
+  AchievementRegistry,
+  AchievementApp
+} from "./achievements";
 import { profileTheme as theme } from "./theme";
 import { ProfileAction as Action } from "./action";
 
 export type { PictureChoice } from "../pictures/choice";
 export type { ProfileActionProps } from "./action";
+export type { ProfileDewOptions } from "../screens/native-profile";
 
 // One compiled library keeps account and profile signals shared by all consumers.
 export const AccountSection = Account;
