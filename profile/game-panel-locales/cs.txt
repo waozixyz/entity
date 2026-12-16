@@ -35,7 +35,6 @@ profile_dew_full|Úložiště je plné. Stávající data zůstávají dostupná
 profile_dew_plan_switch|Zbývající placený čas se zachová a přepočítá podle ceny tohoto tarifu.
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Obnovit
-dew_other_coin_button|Koupit jinou kryptoměnou
 referral_signin|Přihlaste se pro přijetí nebo pozvání
 referral_success|Přijato: uvítacích 20 Dew bylo připsáno.
 referral_error|Požadavek se nezdařil. Zkontrolujte kód a připojení a zkuste to znovu. Účet může mít jen jednoho doporučitele.
@@ -56,3 +55,8 @@ referral_enter|Kód od přítele
 referral_cycle|Nemůžeš použít vlastní kód ani kód někoho, koho jsi pozval.
 panel_loading|Načítání…
 profile_dew_account|Chceš-li používat Dew, vytvoř si účet přímo v aplikaci nebo se přihlas ke svému stávajícímu účtu.
+dew_other_coin_title|Bitcoin (BTC) a další měny
+dew_other_coin_button|Zaplatit Bitcoinem nebo jinou měnou
+dew_other_coin_help|Otevři Trocador, vyber měnu a síť a ze své peněženky odešli přesnou částku na platební adresu, kterou zobrazí. Platí směnné poplatky. Zde nemusíš zadávat BTC adresu ani sdílet odkaz na peněženku.
+dew_other_coin_minimum|Pro použití Trocadoru vyber alespoň %s Dew.
+dew_monero_only|Pouze Monero (XMR) — na tuto adresu neposílej Bitcoin

@@ -35,7 +35,6 @@ profile_dew_full|保存容量の上限に達しました。既存のデータは
 profile_dew_plan_switch|残りの有料期間は、このプランの料金に合わせて換算して引き継がれます。
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|更新
-dew_other_coin_button|他のコインで購入
 referral_signin|ログインして承諾・招待
 referral_success|承諾しました。特典の20 Dewが付与されました。
 referral_error|処理できませんでした。コードと接続を確認して再試行してください。紹介者は1アカウントにつき1人です。
@@ -56,3 +55,8 @@ referral_enter|友達のコード
 referral_cycle|自分のコードや、自分が招待した人のコードは使えません。
 panel_loading|読み込み中…
 profile_dew_account|Dewを使うには、アプリでアカウントを作成するか、既存のアカウントにログインしてください。
+dew_other_coin_title|Bitcoin（BTC）とその他の通貨
+dew_other_coin_button|Bitcoinまたは他の通貨で支払う
+dew_other_coin_help|Trocadorを開き、通貨とネットワークを選んで、表示された支払い先アドレスにウォレットから指定の金額を送金してください。交換手数料がかかります。ここでBTCアドレスを入力したり、ウォレットのリンクを共有したりする必要はありません。
+dew_other_coin_minimum|Trocadorを利用するには%s Dew以上を選んでください。
+dew_monero_only|Monero（XMR）専用 — このアドレスにBitcoinを送金しないでください

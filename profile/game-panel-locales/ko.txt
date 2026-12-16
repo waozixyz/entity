@@ -35,7 +35,6 @@ profile_dew_full|저장 공간이 가득 찼어요. 기존 데이터는 계속 �
 profile_dew_plan_switch|남은 유료 기간은 이 요금제 가격에 맞게 환산되어 이어집니다.
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|새로 고침
-dew_other_coin_button|다른 코인으로 구매
 referral_signin|수락하거나 초대하려면 로그인
 referral_success|수락 완료: 환영 선물 20 Dew가 지급되었습니다.
 referral_error|요청을 완료하지 못했습니다. 코드와 연결을 확인하고 다시 시도하세요. 계정당 추천인은 한 명뿐입니다.
@@ -56,3 +55,8 @@ referral_enter|친구 코드 입력
 referral_cycle|본인이나 내가 초대한 사람의 코드는 사용할 수 없습니다.
 panel_loading|불러오는 중…
 profile_dew_account|Dew를 사용하려면 앱에서 계정을 만들거나 기존 계정으로 로그인하세요.
+dew_other_coin_title|비트코인(BTC) 및 다른 통화
+dew_other_coin_button|비트코인 또는 다른 통화로 결제
+dew_other_coin_help|Trocador를 열어 코인과 네트워크를 선택한 다음, 안내된 결제 주소로 지갑에서 정확한 금액을 보내세요. 환전 수수료가 부과됩니다. 여기에서 BTC 주소를 입력하거나 지갑 링크를 공유할 필요는 없습니다.
+dew_other_coin_minimum|Trocador를 이용하려면 %s Dew 이상을 선택하세요.
+dew_monero_only|모네로(XMR) 전용 — 이 주소로 비트코인을 보내지 마세요

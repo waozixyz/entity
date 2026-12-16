@@ -35,7 +35,6 @@ profile_dew_full|Your storage allowance is full. Existing data stays accessible;
 profile_dew_plan_switch|Your remaining paid time carries over, converted to this plan’s price.
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Refresh
-dew_other_coin_button|Buy with another coin
 referral_signin|Sign in to accept or invite
 referral_success|Accepted — your 20 Dew welcome gift is credited.
 referral_error|Could not complete this request. Check the code and connection, then retry. Your account can have only one referrer.
@@ -56,3 +55,8 @@ referral_enter|Enter a friend’s code
 referral_cycle|You can’t use your own code or one from someone you invited.
 panel_loading|Loading…
 profile_dew_account|Create an account in the app or sign in to your existing account to use Dew.
+dew_other_coin_title|Bitcoin (BTC) and other currencies
+dew_other_coin_button|Pay with Bitcoin or another currency
+dew_other_coin_help|Open Trocador, choose your coin and network, then send the exact amount to the payment address it provides from your wallet. Exchange fees apply. You do not need to enter a BTC address or share your wallet link here.
+dew_other_coin_minimum|Select at least %s Dew to use Trocador.
+dew_monero_only|Monero (XMR) only — do not send Bitcoin to this address

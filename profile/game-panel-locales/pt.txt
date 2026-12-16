@@ -35,7 +35,6 @@ profile_dew_full|Seu armazenamento está cheio. Os dados continuam acessíveis; 
 profile_dew_plan_switch|Seu tempo pago restante continua valendo, convertido para o preço deste plano.
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Atualizar
-dew_other_coin_button|Comprar com outra moeda
 referral_signin|Entre para aceitar ou convidar
 referral_success|Aceito: seus 20 Dew de boas-vindas foram creditados.
 referral_error|Não foi possível concluir. Confira o código e a conexão e tente novamente. Sua conta só pode ter um indicador.
@@ -56,3 +55,8 @@ referral_enter|Código de um amigo
 referral_cycle|Você não pode usar seu próprio código nem o de alguém que convidou.
 panel_loading|Carregando…
 profile_dew_account|Cria uma conta na aplicação ou entra na tua conta existente para usar Dew.
+dew_other_coin_title|Bitcoin (BTC) e outras moedas
+dew_other_coin_button|Pagar com Bitcoin ou outra moeda
+dew_other_coin_help|Abra o Trocador, escolha a moeda e a rede e envie da sua carteira o valor exato para o endereço de pagamento indicado. Há taxas de câmbio. Não é necessário inserir um endereço BTC nem compartilhar o link da sua carteira aqui.
+dew_other_coin_minimum|Selecione pelo menos %s Dew para usar o Trocador.
+dew_monero_only|Somente Monero (XMR) — não envie Bitcoin para este endereço

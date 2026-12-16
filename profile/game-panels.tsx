@@ -591,20 +591,61 @@ export function GamePanels(props: {
                   }}
                 />
                 {address === undefined ? (
-                  <p role="status">
-                    {word(
-                      addressError
-                        ? "profile_dew_topup_error"
-                        : "profile_dew_topup_loading"
+                  <div>
+                    <p role="status">
+                      {word(
+                        addressError
+                          ? "profile_dew_topup_error"
+                          : "profile_dew_topup_loading"
+                      )}
+                    </p>
+                    {addressError && (
+                      <button
+                        id="entity-dew-topup-retry"
+                        onClick={() => {
+                          refreshed = false;
+                        }}
+                      >
+                        {word("elist_refresh")}
+                      </button>
                     )}
-                  </p>
-                ) : intent !== undefined && intent.atomic >= address.minimumAtomic ? (
+                  </div>
+                ) : intent !== undefined &&
+                  intent.atomic >= address.minimumAtomic ? (
                   <div className="entity-game-payment">
+                    <section aria-label={word("dew_other_coin_title")}>
+                      <h3>{word("dew_other_coin_title")}</h3>
+                      <p>{word("dew_other_coin_help")}</p>
+                      {intent.trocador !== "" ? (
+                        <a
+                          id="entity-dew-other-coin"
+                          className="mui-filled"
+                          href={
+                            intent.trocador +
+                            "&ticker_from=btc&network_from=Mainnet"
+                          }
+                        >
+                          {word("dew_other_coin_button")}
+                        </a>
+                      ) : (
+                        <p role="status">
+                          {word(
+                            "dew_other_coin_minimum",
+                            String(intent.minimumDew)
+                          )}
+                        </p>
+                      )}
+                    </section>
+                    <h3>{word("dew_monero_only")}</h3>
                     <strong>
-                      {DewFormat(intent.atomic, Piconero)} XMR · {selected.value} Dew
+                      {DewFormat(intent.atomic, Piconero)} XMR ·{" "}
+                      {selected.value} Dew
                     </strong>
                     <p>
-                      {word("profile_dew_topup_send", String(address.confirmations))}
+                      {word(
+                        "profile_dew_topup_send",
+                        String(address.confirmations)
+                      )}
                     </p>
                     <svg
                       className="entity-game-qr"
@@ -632,7 +673,9 @@ export function GamePanels(props: {
                         ? t(props.locale(), "copied")
                         : word("profile_copy_address")}
                     </button>
-                    <a href={intent.monero}>{DewFormat(intent.atomic, Piconero)} XMR</a>
+                    <a href={intent.monero}>
+                      {DewFormat(intent.atomic, Piconero)} XMR
+                    </a>
                     <p>
                       {word("profile_dew_minimum")} ·{" "}
                       {DewFormat(address.minimumAtomic, Piconero)} XMR
@@ -644,9 +687,6 @@ export function GamePanels(props: {
                         DewFormat(address.rate.units)
                       )}
                     </p>
-                    {intent.trocador !== "" && (
-                      <a href={intent.trocador}>{word("dew_other_coin_button")}</a>
-                    )}
                   </div>
                 ) : (
                   <p>

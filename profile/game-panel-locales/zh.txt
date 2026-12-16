@@ -35,7 +35,6 @@ profile_dew_full|存储空间已满。现有数据仍可访问；升级方案或
 profile_dew_plan_switch|剩余的付费时间会按此方案的价格折算后保留。
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|刷新
-dew_other_coin_button|用其他币购买
 referral_signin|登录以接受或邀请
 referral_success|已接受，20 Dew欢迎礼已到账。
 referral_error|请求未完成。请检查邀请码和网络后重试。每个账户只能有一位推荐人。
@@ -56,3 +55,8 @@ referral_enter|输入好友的邀请码
 referral_cycle|不能使用自己或受你邀请的人的邀请码。
 panel_loading|正在加载…
 profile_dew_account|要使用 Dew，请在应用中创建账户或登录已有账户。
+dew_other_coin_title|比特币（BTC）和其他货币
+dew_other_coin_button|使用比特币或其他货币支付
+dew_other_coin_help|打开 Trocador，选择币种和网络，然后从钱包向其提供的付款地址发送指定金额。兑换会收取手续费。你无需在此输入 BTC 地址或分享钱包链接。
+dew_other_coin_minimum|选择至少 %s Dew 才能使用 Trocador。
+dew_monero_only|仅限门罗币（XMR）— 请勿向此地址发送比特币

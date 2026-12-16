@@ -35,7 +35,6 @@ profile_dew_full|Penyimpanan Anda penuh. Data tetap dapat diakses; unggahan baru
 profile_dew_plan_switch|Sisa waktu berbayar dikonversi sesuai harga paket ini.
 profile_dew_exchange_xmr|%s XMR = %s Dew
 elist_refresh|Perbarui
-dew_other_coin_button|Beli dengan koin lain
 referral_signin|Masuk untuk menerima atau mengundang
 referral_success|Diterima: hadiah sambutan 20 Dew sudah dikreditkan.
 referral_error|Permintaan gagal. Periksa kode dan koneksi, lalu coba lagi. Akun hanya boleh memiliki satu pengundang.
@@ -56,3 +55,8 @@ referral_enter|Kode teman
 referral_cycle|Kamu tidak bisa memakai kodemu sendiri atau kode orang yang kamu undang.
 panel_loading|Memuat…
 profile_dew_account|Buat akun di aplikasi atau masuk ke akun yang sudah ada untuk menggunakan Dew.
+dew_other_coin_title|Bitcoin (BTC) dan mata uang lainnya
+dew_other_coin_button|Bayar dengan Bitcoin atau mata uang lain
+dew_other_coin_help|Buka Trocador, pilih koin dan jaringan, lalu kirim jumlah yang tepat dari dompet Anda ke alamat pembayaran yang diberikan. Ada biaya penukaran. Anda tidak perlu memasukkan alamat BTC atau membagikan tautan dompet di sini.
+dew_other_coin_minimum|Pilih setidaknya %s Dew untuk menggunakan Trocador.
+dew_monero_only|Hanya Monero (XMR) — jangan kirim Bitcoin ke alamat ini
