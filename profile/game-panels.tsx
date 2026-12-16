@@ -768,13 +768,6 @@ export function GamePanels(props: {
                         {word("profile_dew_minimum")} ·{" "}
                         {DewFormat(address.minimumAtomic, divisor)} {ticker}
                       </p>
-                      <p>
-                        {word(
-                          "dew_coin_rate",
-                          DewFormat(address.rate.atomic, divisor) + " " + ticker,
-                          DewFormat(address.rate.units)
-                        )}
-                      </p>
                     </div>
                   )}
                   {deposits !== undefined &&
