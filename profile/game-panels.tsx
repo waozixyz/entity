@@ -5,8 +5,9 @@ import { timedClipboard } from "ziran/clipboard/timed";
 import { encode } from "ziran/qr/encode";
 import { sha256 } from "ziran/crypto/sha256";
 import { signedInAccount } from "../account/temporary";
+import { accountStatus, accountWriting, requestAccount } from "../account/state";
 import { accountUsername } from "../account/known";
-import { profile } from "./state";
+import { profile, profileWriting } from "./state";
 import { publicIcon, defaultPicture, withSetPicture } from "../pictures/choice";
 import { pictureFromHost } from "../pictures/host";
 import { ProfilePicture } from "../pictures/image";
@@ -73,8 +74,9 @@ export function GamePanels(props: {
   // True when the host app uploads data counted against the storage allowance.
   storage: boolean;
   invitation: string;
-  language: string;
+  language: string | (() => string);
   locale: () => number;
+  panelHeader?: Element;
   profileScreen: (active: () => boolean, actions: Element) => Element;
 }) {
   const section = signal(
@@ -114,8 +116,10 @@ export function GamePanels(props: {
     copied = false,
     copyPending = false;
   let purchaseState = "";
+  const language = () =>
+    typeof props.language === "function" ? props.language() : props.language;
   const word = (key: string, first = "", second = "") =>
-    panelText(props.language, key, first, second);
+    panelText(language(), key, first, second);
   const connected = () => signedInAccount.value !== "";
   const currentOrigin = () => profile.value.nodes[profile.value.preferred];
   const direct = () => props.edition === "direct" || props.edition === "fdroid";
@@ -269,7 +273,7 @@ export function GamePanels(props: {
     }
   };
   const referrals = referralPanel({
-    language: props.language,
+    language: language(),
     locale: props.locale,
     app: props.app,
     platform: props.edition === "gplay" ? "play" : props.edition,
@@ -385,7 +389,7 @@ export function GamePanels(props: {
       const intent = topupIntent(
         funding,
         typedDew(selected.value),
-        props.language,
+        language(),
         true
       );
       if (
@@ -478,7 +482,7 @@ export function GamePanels(props: {
       address = funding;
     const intent =
       buying() && direct() && address !== undefined
-        ? topupIntent(address, typedDew(selected.value), props.language, true)
+        ? topupIntent(address, typedDew(selected.value), language(), true)
         : undefined;
     const state = fields(playState),
       products = buying() && props.edition === "gplay" ? playOffers(playState) : [];
@@ -785,11 +789,13 @@ export function GamePanels(props: {
         referralsContent
       ) : (
         <div className="entity-game-content">
+          {props.panelHeader}
           {!connected() || (section.value === "dew" && currentOrigin() !== DewNode) ? (
             <div className="entity-game-card">
               <h2>
                 {section.value === "dew" ? "Dew" : word("profile_leaderboard_title")}
               </h2>
+              {!connected() && <p>{word("profile_dew_account")}</p>}
               {connected() && (
                 <p>
                   {word(
@@ -798,6 +804,23 @@ export function GamePanels(props: {
                       : "profile_dew_connect_balance"
                   )}
                 </p>
+              )}
+              {!connected() && (
+                <button
+                  id="entity-dew-create-account"
+                  className="mui-filled"
+                  disabled={
+                    accountStatus.value !== "ok" ||
+                    accountWriting.value ||
+                    profileWriting.value
+                  }
+                  onClick={() => {
+                    choose("profile");
+                    requestAccount("create");
+                  }}
+                >
+                  {t(props.locale(), "account_create")}
+                </button>
               )}
               <button onClick={() => choose("profile")}>
                 {t(props.locale(), connected() ? "profile" : "sign_in")}

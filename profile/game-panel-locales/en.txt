@@ -55,3 +55,4 @@ referral_issuer|Referrals require the account’s node to be https://api.waozi.x
 referral_enter|Enter a friend’s code
 referral_cycle|You can’t use your own code or one from someone you invited.
 panel_loading|Loading…
+profile_dew_account|Create an account in the app or sign in to your existing account to use Dew.

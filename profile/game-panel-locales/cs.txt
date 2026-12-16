@@ -55,3 +55,4 @@ referral_issuer|Doporučení vyžadují uzel účtu https://api.waozi.xyz. Změ�
 referral_enter|Kód od přítele
 referral_cycle|Nemůžeš použít vlastní kód ani kód někoho, koho jsi pozval.
 panel_loading|Načítání…
+profile_dew_account|Chceš-li používat Dew, vytvoř si účet přímo v aplikaci nebo se přihlas ke svému stávajícímu účtu.

@@ -55,3 +55,4 @@ referral_issuer|Gli inviti richiedono il nodo https://api.waozi.xyz. Cambia il n
 referral_enter|Codice di un amico
 referral_cycle|Non puoi usare il tuo codice o quello di chi hai invitato.
 panel_loading|Caricamento…
+profile_dew_account|Crea un account nell’app o accedi al tuo account esistente per usare Dew.

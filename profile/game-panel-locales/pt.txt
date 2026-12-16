@@ -55,3 +55,4 @@ referral_issuer|As indicações exigem o nó https://api.waozi.xyz. Altere o nó
 referral_enter|Código de um amigo
 referral_cycle|Você não pode usar seu próprio código nem o de alguém que convidou.
 panel_loading|Carregando…
+profile_dew_account|Cria uma conta na aplicação ou entra na tua conta existente para usar Dew.

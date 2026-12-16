@@ -55,3 +55,4 @@ referral_issuer|Le parrainage nécessite le nœud https://api.waozi.xyz. Changez
 referral_enter|Code d’un ami
 referral_cycle|Vous ne pouvez pas utiliser votre code ni celui d’une personne que vous avez invitée.
 panel_loading|Chargement…
+profile_dew_account|Crée un compte dans l’application ou connecte-toi à ton compte existant pour utiliser Dew.

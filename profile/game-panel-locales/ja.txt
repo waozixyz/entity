@@ -55,3 +55,4 @@ referral_issuer|紹介にはアカウントのノード https://api.waozi.xyz �
 referral_enter|友達のコード
 referral_cycle|自分のコードや、自分が招待した人のコードは使えません。
 panel_loading|読み込み中…
+profile_dew_account|Dewを使うには、アプリでアカウントを作成するか、既存のアカウントにログインしてください。

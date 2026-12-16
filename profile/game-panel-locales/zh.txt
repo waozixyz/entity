@@ -55,3 +55,4 @@ referral_issuer|推荐功能要求账户使用 https://api.waozi.xyz 节点。�
 referral_enter|输入好友的邀请码
 referral_cycle|不能使用自己或受你邀请的人的邀请码。
 panel_loading|正在加载…
+profile_dew_account|要使用 Dew，请在应用中创建账户或登录已有账户。
