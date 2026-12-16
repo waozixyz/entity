@@ -18,8 +18,8 @@ profile_dew_disabled|このノードでは保存容量を拡張できません�
 profile_dew_buy|Dewを購入
 profile_dew_minimum|最低額
 profile_dew_confirmations|承認数
-profile_dew_topup_loading|Moneroアドレスを取得しています…
-profile_dew_topup_error|Moneroアドレスを取得できませんでした。もう一度お試しください。
+profile_dew_topup_loading|受取アドレスを準備しています…
+profile_dew_topup_error|受取アドレスを取得できませんでした。もう一度お試しください。
 profile_dew_topup_send|このアドレスにMoneroを送金してください。%d回の承認後にDewが反映されます。
 profile_dew_play_comparison|10 Dew パックと比べた Dew あたりの割引です。
 profile_dew_play_loading|Google Playの価格を読み込んでいます…
@@ -55,8 +55,21 @@ referral_enter|友達のコード
 referral_cycle|自分のコードや、自分が招待した人のコードは使えません。
 panel_loading|読み込み中…
 profile_dew_account|Dewを使うには、アプリでアカウントを作成するか、既存のアカウントにログインしてください。
-dew_other_coin_title|Bitcoin（BTC）とその他の通貨
-dew_other_coin_button|Bitcoinまたは他の通貨で支払う
-dew_other_coin_help|Trocadorを開き、通貨とネットワークを選んで、表示された支払い先アドレスにウォレットから指定の金額を送金してください。交換手数料がかかります。ここでBTCアドレスを入力したり、ウォレットのリンクを共有したりする必要はありません。
+dew_other_coin_title|Trocadorで他の通貨を使う
+dew_other_coin_button|他の通貨で支払う
+dew_other_coin_help|Trocadorを開いて通貨とネットワークを選び、表示された支払い先アドレスにウォレットから指定額を送金してください。両替手数料がかかります。
 dew_other_coin_minimum|Trocadorを利用するには%s Dew以上を選んでください。
-dew_monero_only|Monero（XMR）専用 — このアドレスにBitcoinを送金しないでください
+dew_monero_only|Monero（XMR）のメインネット専用です。
+dew_payment_method|支払い方法
+dew_other_coins|他の通貨
+dew_bitcoin_only|Bitcoin（BTC）のメインネット専用です。Lightningや他のネットワークは使用しないでください。
+dew_direct_topup_help|これはアカウント専用の受取アドレスです。最低額を超える任意の額を送金すると、%s回の承認後にDewが自動で加算されます。選択したDew額は送金額の目安です。
+dew_open_wallet|ウォレットを開く
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|加算済み
+dew_deposit_pending|承認待ち
+dew_deposit_awaiting_rate|現在の為替レートを待機中
+dew_deposit_below_minimum|最低額未満
+dew_deposit_held|保留中：取引を確認しています
+dew_deposit_reversed|加算取り消し
+dew_deposit_missing|ウォレットが取引を報告していません

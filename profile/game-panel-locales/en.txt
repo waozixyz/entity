@@ -18,8 +18,8 @@ profile_dew_disabled|Storage upgrades are not available on this node.
 profile_dew_buy|Buy Dew
 profile_dew_minimum|Minimum
 profile_dew_confirmations|Confirmations
-profile_dew_topup_loading|Getting your Monero address…
-profile_dew_topup_error|Could not get your Monero address. Try again.
+profile_dew_topup_loading|Preparing your receiving address…
+profile_dew_topup_error|Could not get your receiving address. Try again.
 profile_dew_topup_send|Send Monero to this address. Dew appears after %d confirmations.
 profile_dew_play_comparison|Savings per Dew compared with the 10 Dew pack.
 profile_dew_play_loading|Loading Google Play prices…
@@ -55,8 +55,21 @@ referral_enter|Enter a friend’s code
 referral_cycle|You can’t use your own code or one from someone you invited.
 panel_loading|Loading…
 profile_dew_account|Create an account in the app or sign in to your existing account to use Dew.
-dew_other_coin_title|Bitcoin (BTC) and other currencies
-dew_other_coin_button|Pay with Bitcoin or another currency
-dew_other_coin_help|Open Trocador, choose your coin and network, then send the exact amount to the payment address it provides from your wallet. Exchange fees apply. You do not need to enter a BTC address or share your wallet link here.
+dew_other_coin_title|Other coins via Trocador
+dew_other_coin_button|Pay with another coin
+dew_other_coin_help|Open Trocador, choose your coin and network, then send the exact amount from your wallet to the payment address it provides. Exchange fees apply.
 dew_other_coin_minimum|Select at least %s Dew to use Trocador.
-dew_monero_only|Monero (XMR) only — do not send Bitcoin to this address
+dew_monero_only|Monero (XMR) mainnet only.
+dew_payment_method|Payment method
+dew_other_coins|Other coins
+dew_bitcoin_only|Bitcoin (BTC) mainnet only — do not use Lightning or other networks.
+dew_direct_topup_help|This is your account’s receiving address. Send any amount above the minimum; Dew is credited automatically after %s confirmations. The selected Dew amount is a transfer estimate.
+dew_open_wallet|Open wallet
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|Credited
+dew_deposit_pending|Awaiting confirmations
+dew_deposit_awaiting_rate|Awaiting current exchange rate
+dew_deposit_below_minimum|Below minimum
+dew_deposit_held|On hold — checking the transaction
+dew_deposit_reversed|Credit reversed
+dew_deposit_missing|Transaction no longer reported by wallet

@@ -18,8 +18,8 @@ profile_dew_disabled|Peningkatan penyimpanan tidak tersedia di node ini.
 profile_dew_buy|Beli Dew
 profile_dew_minimum|Minimum
 profile_dew_confirmations|Konfirmasi
-profile_dew_topup_loading|Mengambil alamat Monero Anda…
-profile_dew_topup_error|Alamat Monero tidak dapat diperoleh. Coba lagi.
+profile_dew_topup_loading|Menyiapkan alamat penerimaanmu…
+profile_dew_topup_error|Tidak dapat memperoleh alamat penerimaanmu. Coba lagi.
 profile_dew_topup_send|Kirim Monero ke alamat ini. Dew akan muncul setelah %d konfirmasi.
 profile_dew_play_comparison|Penghematan per Dew dibandingkan dengan paket 10 Dew.
 profile_dew_play_loading|Memuat harga Google Play…
@@ -55,8 +55,21 @@ referral_enter|Kode teman
 referral_cycle|Kamu tidak bisa memakai kodemu sendiri atau kode orang yang kamu undang.
 panel_loading|Memuat…
 profile_dew_account|Buat akun di aplikasi atau masuk ke akun yang sudah ada untuk menggunakan Dew.
-dew_other_coin_title|Bitcoin (BTC) dan mata uang lainnya
-dew_other_coin_button|Bayar dengan Bitcoin atau mata uang lain
-dew_other_coin_help|Buka Trocador, pilih koin dan jaringan, lalu kirim jumlah yang tepat dari dompet Anda ke alamat pembayaran yang diberikan. Ada biaya penukaran. Anda tidak perlu memasukkan alamat BTC atau membagikan tautan dompet di sini.
+dew_other_coin_title|Koin lain melalui Trocador
+dew_other_coin_button|Bayar dengan koin lain
+dew_other_coin_help|Buka Trocador, pilih koin dan jaringan, lalu kirim jumlah yang tepat dari dompetmu ke alamat pembayaran yang diberikan. Biaya penukaran berlaku.
 dew_other_coin_minimum|Pilih setidaknya %s Dew untuk menggunakan Trocador.
-dew_monero_only|Hanya Monero (XMR) — jangan kirim Bitcoin ke alamat ini
+dew_monero_only|Hanya jaringan utama Monero (XMR).
+dew_payment_method|Metode pembayaran
+dew_other_coins|Koin lain
+dew_bitcoin_only|Hanya jaringan utama Bitcoin (BTC) — jangan gunakan Lightning atau jaringan lain.
+dew_direct_topup_help|Ini alamat penerimaan akunmu. Kirim berapa pun di atas batas minimum; Dew dikreditkan otomatis setelah %s konfirmasi. Jumlah Dew yang dipilih adalah perkiraan transfer.
+dew_open_wallet|Buka dompet
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|Dikreditkan
+dew_deposit_pending|Menunggu konfirmasi
+dew_deposit_awaiting_rate|Menunggu kurs terkini
+dew_deposit_below_minimum|Di bawah minimum
+dew_deposit_held|Ditahan — memeriksa transaksi
+dew_deposit_reversed|Kredit dibatalkan
+dew_deposit_missing|Dompet tidak lagi melaporkan transaksi

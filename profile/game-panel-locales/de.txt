@@ -18,8 +18,8 @@ profile_dew_disabled|Dieser Knoten bietet keine Speichererweiterungen an.
 profile_dew_buy|Dew kaufen
 profile_dew_minimum|Mindestbetrag
 profile_dew_confirmations|Bestätigungen
-profile_dew_topup_loading|Deine Monero-Adresse wird abgerufen…
-profile_dew_topup_error|Die Monero-Adresse konnte nicht abgerufen werden. Versuche es erneut.
+profile_dew_topup_loading|Empfangsadresse wird vorbereitet…
+profile_dew_topup_error|Die Empfangsadresse konnte nicht geladen werden. Versuche es erneut.
 profile_dew_topup_send|Sende Monero an diese Adresse. Dew erscheint nach %d Bestätigungen.
 profile_dew_play_comparison|Ersparnis pro Dew gegenüber dem Paket mit 10 Dew.
 profile_dew_play_loading|Google-Play-Preise werden geladen…
@@ -55,8 +55,21 @@ referral_enter|Code eines Freundes
 referral_cycle|Du kannst weder deinen eigenen Code noch den einer von dir eingeladenen Person verwenden.
 panel_loading|Wird geladen…
 profile_dew_account|Erstelle ein Konto direkt in der App oder melde dich mit deinem bestehenden Konto an, um Dew zu nutzen.
-dew_other_coin_title|Bitcoin (BTC) und andere Währungen
-dew_other_coin_button|Mit Bitcoin oder einer anderen Währung bezahlen
-dew_other_coin_help|Öffne Trocador, wähle deine Währung und das Netzwerk und sende dann den genauen Betrag aus deiner Wallet an die dort angegebene Zahlungsadresse. Wechselgebühren fallen an. Hier musst du keine BTC-Adresse eingeben oder deinen Wallet-Link teilen.
+dew_other_coin_title|Andere Währungen über Trocador
+dew_other_coin_button|Mit anderer Währung bezahlen
+dew_other_coin_help|Öffne Trocador, wähle Währung und Netzwerk und sende den genauen Betrag aus deiner Wallet an die dort angegebene Zahlungsadresse. Wechselgebühren fallen an.
 dew_other_coin_minimum|Wähle mindestens %s Dew, um Trocador zu nutzen.
-dew_monero_only|Nur Monero (XMR) — kein Bitcoin an diese Adresse senden
+dew_monero_only|Nur Monero (XMR) im Hauptnetz.
+dew_payment_method|Zahlungsmethode
+dew_other_coins|Andere Währungen
+dew_bitcoin_only|Nur Bitcoin (BTC) im Hauptnetz — kein Lightning oder andere Netzwerke verwenden.
+dew_direct_topup_help|Dies ist die Empfangsadresse deines Kontos. Sende einen beliebigen Betrag über dem Minimum; Dew wird nach %s Bestätigungen automatisch gutgeschrieben. Der gewählte Dew-Betrag ist eine Überweisungsschätzung.
+dew_open_wallet|Wallet öffnen
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|Gutgeschrieben
+dew_deposit_pending|Bestätigungen ausstehend
+dew_deposit_awaiting_rate|Aktueller Wechselkurs ausstehend
+dew_deposit_below_minimum|Unter dem Mindestbetrag
+dew_deposit_held|Zurückgehalten — Transaktion wird geprüft
+dew_deposit_reversed|Gutschrift zurückgenommen
+dew_deposit_missing|Wallet meldet die Transaktion nicht mehr

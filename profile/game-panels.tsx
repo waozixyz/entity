@@ -4,6 +4,7 @@ import { documents } from "ziran/storage/documents";
 import { timedClipboard } from "ziran/clipboard/timed";
 import { encode } from "ziran/qr/encode";
 import { sha256 } from "ziran/crypto/sha256";
+import { Tabs, TabPanel } from "ziran/mui/tabs";
 import { signedInAccount } from "../account/temporary";
 import { accountStatus, accountWriting, requestAccount } from "../account/state";
 import { accountUsername } from "../account/known";
@@ -20,12 +21,15 @@ import {
   DewNode,
   DewFormat,
   Piconero,
+  Satoshi,
   PackSizes,
   amount,
   fields,
   text,
   parseAccount,
   parseFunding,
+  parseBitcoinFunding,
+  bitcoinIntent,
   parseDeposits,
   topupIntent,
   typedDew,
@@ -88,6 +92,7 @@ export function GamePanels(props: {
       : "profile"
   );
   const dewPage = signal("overview");
+  const paymentMethod = signal("bitcoin");
   const buying = () => section.value === "dew" && dewPage.value === "buy";
   const revision = signal(0),
     selected = signal("500"),
@@ -97,6 +102,7 @@ export function GamePanels(props: {
     origin = "",
     ranksReady = false,
     lastPoll = 0,
+    fundingRefreshAt = 0,
     refreshed = false;
   let account: DewAccount | undefined,
     funding: Funding | undefined,
@@ -105,6 +111,7 @@ export function GamePanels(props: {
     rankError = false,
     dewError = false,
     addressError = false;
+  fundingRefreshAt = 0;
   let purchase: PlanPurchase | undefined;
   let playState: unknown,
     playStatus = "",
@@ -139,6 +146,7 @@ export function GamePanels(props: {
     refreshed = false;
     ranksReady = false;
     dewPage.value = "overview";
+    paymentMethod.value = "bitcoin";
     selected.value = "500";
     confirming.value = "";
     copied = false;
@@ -162,8 +170,17 @@ export function GamePanels(props: {
     if (section.value === "dew" && origin === DewNode) {
       panelRequest("dew-account", "", true);
       if (buying() && direct()) {
-        panelRequest("dew-address", "", true);
-        panelRequest("dew-deposits", "", true);
+        panelRequest(
+          paymentMethod.value === "bitcoin" ? "dew-bitcoin-address" : "dew-address",
+          "",
+          true
+        );
+        panelRequest(
+          paymentMethod.value === "bitcoin" ? "dew-bitcoin-deposits" : "dew-deposits",
+          "",
+          true
+        );
+        fundingRefreshAt = Date.now() + 15000;
       }
     } else if (section.value === "leaderboard") {
       panelRequest("friends", "", true);
@@ -293,6 +310,9 @@ export function GamePanels(props: {
       reset();
       changed = true;
     }
+    if (buying() && direct() && now >= fundingRefreshAt) {
+      refreshed = false;
+    }
     if (purchase !== undefined && current()) {
       purchase.pump();
       const nextPurchase = purchase.state();
@@ -334,10 +354,13 @@ export function GamePanels(props: {
         }
         dewError = failed;
         if (buying() && direct()) {
-          const address = panelReply(panelRequest("dew-address", "", false));
+          const bitcoin = paymentMethod.value === "bitcoin";
+          const address = panelReply(
+            panelRequest(bitcoin ? "dew-bitcoin-address" : "dew-address", "", false)
+          );
           const value =
             address.owner === owner && address.status === "done"
-              ? parseFunding(address.body, owner)
+              ? (bitcoin ? parseBitcoinFunding : parseFunding)(address.body, owner)
               : undefined;
           const previousError = addressError;
           if (value !== undefined) {
@@ -347,7 +370,13 @@ export function GamePanels(props: {
           addressError =
             address.status === "failed" ||
             (address.status === "done" && value === undefined);
-          const receipt = panelReply(panelRequest("dew-deposits", "", false));
+          if (addressError) {
+            funding = undefined;
+            deposits = undefined;
+          }
+          const receipt = panelReply(
+            panelRequest(bitcoin ? "dew-bitcoin-deposits" : "dew-deposits", "", false)
+          );
           if (receipt.status === "done" && receipt.owner === owner) {
             const next = parseDeposits(receipt.body);
             changed = changed || JSON.stringify(deposits) !== JSON.stringify(next);
@@ -387,18 +416,12 @@ export function GamePanels(props: {
     }
     play(now);
     if (buying() && current() && direct() && funding !== undefined) {
-      const intent = topupIntent(
-        funding,
-        typedDew(selected.value),
-        language(),
-        true
-      );
-      if (
-        intent !== undefined &&
-        intent.atomic >= funding.minimumAtomic &&
-        intent.monero !== qrValue
-      ) {
-        updateQr(intent.monero);
+      const uri =
+        paymentMethod.value === "bitcoin"
+          ? bitcoinIntent(funding, typedDew(selected.value)).uri
+          : topupIntent(funding, typedDew(selected.value), language(), true)?.monero;
+      if (paymentMethod.value !== "other" && uri !== undefined && uri !== qrValue) {
+        updateQr(uri);
         changed = true;
       }
     }
@@ -435,6 +458,30 @@ export function GamePanels(props: {
     copied = answer.state === "done";
     copyPending = answer.state === "pending";
     revision.value++;
+  };
+  const depositStatus = (status: string) => {
+    if (status === "credited" || status === "finalized") {
+      return word("dew_deposit_credited");
+    }
+    if (status === "reversed" || status === "compensated") {
+      return word("dew_deposit_reversed");
+    }
+    if (
+      status === "below_minimum" ||
+      status === "awaiting_rate" ||
+      status === "missing"
+    ) {
+      return word("dew_deposit_" + status);
+    }
+    if (
+      status === "reorg_hold" ||
+      status === "rollback_hold" ||
+      status === "compensation_hold" ||
+      status === "conflict_hold"
+    ) {
+      return word("dew_deposit_held");
+    }
+    return word("dew_deposit_pending");
   };
   const showRanks = () => {
     revision.value;
@@ -482,9 +529,17 @@ export function GamePanels(props: {
     const plan = account,
       address = funding;
     const intent =
-      buying() && direct() && address !== undefined
+      buying() && direct() && paymentMethod.value !== "bitcoin" && address !== undefined
         ? topupIntent(address, typedDew(selected.value), language(), true)
         : undefined;
+    const bitcoin =
+      buying() && direct() && paymentMethod.value === "bitcoin" && address !== undefined
+        ? bitcoinIntent(address, typedDew(selected.value))
+        : undefined;
+    const divisor = paymentMethod.value === "bitcoin" ? Satoshi : Piconero;
+    const ticker = paymentMethod.value === "bitcoin" ? "BTC" : "XMR";
+    const atomic = bitcoin !== undefined ? bitcoin.atomic : (intent?.atomic ?? -1);
+    const uri = bitcoin !== undefined ? bitcoin.uri : (intent?.monero ?? "");
     const state = fields(playState),
       products = buying() && props.edition === "gplay" ? playOffers(playState) : [];
     const pending = purchase !== undefined && purchase.current() !== undefined;
@@ -566,6 +621,30 @@ export function GamePanels(props: {
               </div>
             ) : direct() ? (
               <div>
+                <Tabs
+                  id="entity-dew-method"
+                  label={() => word("dew_payment_method")}
+                  items={() => [
+                    { id: "bitcoin", label: "Bitcoin" },
+                    { id: "monero", label: "Monero" },
+                    { id: "other", label: word("dew_other_coins") }
+                  ]}
+                  value={() => paymentMethod.value}
+                  onChange={(value) => {
+                    if (value === paymentMethod.value) {
+                      return;
+                    }
+                    funding = undefined;
+                    deposits = undefined;
+                    addressError = false;
+                    refreshed = false;
+                    copied = false;
+                    copyPending = false;
+                    qrValue = "";
+                    qrPath = "";
+                    paymentMethod.value = value;
+                  }}
+                />
                 <div className="entity-game-packs">
                   {PackSizes.map((size) => (
                     <button
@@ -590,118 +669,120 @@ export function GamePanels(props: {
                     selected.value = value;
                   }}
                 />
-                {address === undefined ? (
-                  <div>
-                    <p role="status">
-                      {word(
-                        addressError
-                          ? "profile_dew_topup_error"
-                          : "profile_dew_topup_loading"
-                      )}
-                    </p>
-                    {addressError && (
-                      <button
-                        id="entity-dew-topup-retry"
-                        onClick={() => {
-                          refreshed = false;
-                        }}
-                      >
-                        {word("elist_refresh")}
-                      </button>
-                    )}
-                  </div>
-                ) : intent !== undefined &&
-                  intent.atomic >= address.minimumAtomic ? (
-                  <div className="entity-game-payment">
-                    <section aria-label={word("dew_other_coin_title")}>
-                      <h3>{word("dew_other_coin_title")}</h3>
-                      <p>{word("dew_other_coin_help")}</p>
-                      {intent.trocador !== "" ? (
-                        <a
-                          id="entity-dew-other-coin"
-                          className="mui-filled"
-                          href={
-                            intent.trocador +
-                            "&ticker_from=btc&network_from=Mainnet"
-                          }
+                <TabPanel
+                  tabs="entity-dew-method"
+                  value={paymentMethod.value}
+                  selected={() => paymentMethod.value}
+                >
+                  {address === undefined ? (
+                    <div>
+                      <p role="status">
+                        {word(
+                          addressError
+                            ? "profile_dew_topup_error"
+                            : "profile_dew_topup_loading"
+                        )}
+                      </p>
+                      {addressError && (
+                        <button
+                          id="entity-dew-topup-retry"
+                          onClick={() => {
+                            refreshed = false;
+                          }}
                         >
-                          {word("dew_other_coin_button")}
-                        </a>
-                      ) : (
-                        <p role="status">
-                          {word(
-                            "dew_other_coin_minimum",
-                            String(intent.minimumDew)
-                          )}
-                        </p>
+                          {word("elist_refresh")}
+                        </button>
                       )}
-                    </section>
-                    <h3>{word("dew_monero_only")}</h3>
-                    <strong>
-                      {DewFormat(intent.atomic, Piconero)} XMR ·{" "}
-                      {selected.value} Dew
-                    </strong>
-                    <p>
-                      {word(
-                        "profile_dew_topup_send",
-                        String(address.confirmations)
+                    </div>
+                  ) : paymentMethod.value === "other" ? (
+                    <div className="entity-game-payment">
+                      <section aria-label={word("dew_other_coin_title")}>
+                        <h3>{word("dew_other_coin_title")}</h3>
+                        <p>{word("dew_other_coin_help")}</p>
+                        {intent !== undefined && intent.trocador !== "" ? (
+                          <a
+                            id="entity-dew-other-coin"
+                            className="mui-filled"
+                            href={intent.trocador}
+                          >
+                            {word("dew_other_coin_button")}
+                          </a>
+                        ) : (
+                          <p role="status">
+                            {word(
+                              "dew_other_coin_minimum",
+                              String(intent?.minimumDew ?? "")
+                            )}
+                          </p>
+                        )}
+                      </section>
+                    </div>
+                  ) : (
+                    <div className="entity-game-payment">
+                      <h3>
+                        {word(
+                          paymentMethod.value === "bitcoin"
+                            ? "dew_bitcoin_only"
+                            : "dew_monero_only"
+                        )}
+                      </h3>
+                      {atomic >= address.minimumAtomic && (
+                        <strong>
+                          {DewFormat(atomic, divisor)} {ticker} · {selected.value} Dew
+                        </strong>
                       )}
-                    </p>
-                    <svg
-                      className="entity-game-qr"
-                      width={224}
-                      height={224}
-                      viewBox={"-4 -4 " + (qrSize + 8) + " " + (qrSize + 8)}
-                      shape-rendering="crispEdges"
-                      role="img"
-                      aria-label={intent.monero}
-                    >
-                      <rect
-                        x={-4}
-                        y={-4}
-                        width={qrSize + 8}
-                        height={qrSize + 8}
-                        fill="#ffffff"
-                      />
-                      <path d={qrPath} fill="#000000" />
-                    </svg>
-                    <p className="entity-game-address" dir="ltr">
-                      {address.address}
-                    </p>
-                    <button onClick={copyAddress}>
-                      {copied
-                        ? t(props.locale(), "copied")
-                        : word("profile_copy_address")}
-                    </button>
-                    <a href={intent.monero}>
-                      {DewFormat(intent.atomic, Piconero)} XMR
-                    </a>
-                    <p>
-                      {word("profile_dew_minimum")} ·{" "}
-                      {DewFormat(address.minimumAtomic, Piconero)} XMR
-                    </p>
-                    <p>
-                      {word(
-                        "profile_dew_exchange_xmr",
-                        DewFormat(address.rate.atomic, Piconero),
-                        DewFormat(address.rate.units)
-                      )}
-                    </p>
-                  </div>
-                ) : (
-                  <p>
-                    {word("profile_dew_minimum")} ·{" "}
-                    {DewFormat(address.minimumAtomic, Piconero)} XMR
-                  </p>
-                )}
-                {deposits !== undefined &&
-                  deposits.map((deposit, index) => (
-                    <p key={String(index)}>
-                      {deposit.day} · {DewFormat(deposit.atomic, Piconero)} XMR ·{" "}
-                      {DewFormat(deposit.units)} Dew ·{" "}
-                      {word("profile_dew_confirmations")} {deposit.confirmations}
-                    </p>
-                  ))}
+                      <p>
+                        {word("dew_direct_topup_help", String(address.confirmations))}
+                      </p>
+                      <svg
+                        className="entity-game-qr"
+                        width={224}
+                        height={224}
+                        viewBox={"-4 -4 " + (qrSize + 8) + " " + (qrSize + 8)}
+                        shape-rendering="crispEdges"
+                        role="img"
+                        aria-label={uri}
+                      >
+                        <rect
+                          x={-4}
+                          y={-4}
+                          width={qrSize + 8}
+                          height={qrSize + 8}
+                          fill="#ffffff"
+                        />
+                        <path d={qrPath} fill="#000000" />
+                      </svg>
+                      <p className="entity-game-address" dir="ltr">
+                        {address.address}
+                      </p>
+                      <button onClick={copyAddress}>
+                        {copied
+                          ? t(props.locale(), "copied")
+                          : word("profile_copy_address")}
+                      </button>
+                      <a href={uri}>{word("dew_open_wallet")}</a>
+                      <p>
+                        {word("profile_dew_minimum")} ·{" "}
+                        {DewFormat(address.minimumAtomic, divisor)} {ticker}
+                      </p>
+                      <p>
+                        {word(
+                          "dew_coin_rate",
+                          DewFormat(address.rate.atomic, divisor) + " " + ticker,
+                          DewFormat(address.rate.units)
+                        )}
+                      </p>
+                    </div>
+                  )}
+                  {deposits !== undefined &&
+                    deposits.map((deposit, index) => (
+                      <p key={String(index)}>
+                        {deposit.day} · {DewFormat(deposit.atomic, divisor)} {ticker} ·{" "}
+                        {DewFormat(deposit.units)} Dew · {depositStatus(deposit.status)}{" "}
+                        · {word("profile_dew_confirmations")} {deposit.confirmations}
+                      </p>
+                    ))}
+                </TabPanel>
               </div>
             ) : undefined}
           </div>

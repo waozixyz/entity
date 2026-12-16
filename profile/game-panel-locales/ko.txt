@@ -18,8 +18,8 @@ profile_dew_disabled|이 노드에서는 저장 공간을 확장할 수 없어�
 profile_dew_buy|Dew 구매
 profile_dew_minimum|최소 금액
 profile_dew_confirmations|확인 횟수
-profile_dew_topup_loading|Monero 주소를 가져오는 중…
-profile_dew_topup_error|Monero 주소를 가져오지 못했습니다. 다시 시도하세요.
+profile_dew_topup_loading|수신 주소 준비 중…
+profile_dew_topup_error|수신 주소를 가져올 수 없습니다. 다시 시도하세요.
 profile_dew_topup_send|이 주소로 Monero를 보내세요. %d번 확인 후 Dew가 표시됩니다.
 profile_dew_play_comparison|10 Dew 팩과 비교한 Dew당 할인율입니다.
 profile_dew_play_loading|Google Play 가격을 불러오는 중…
@@ -55,8 +55,21 @@ referral_enter|친구 코드 입력
 referral_cycle|본인이나 내가 초대한 사람의 코드는 사용할 수 없습니다.
 panel_loading|불러오는 중…
 profile_dew_account|Dew를 사용하려면 앱에서 계정을 만들거나 기존 계정으로 로그인하세요.
-dew_other_coin_title|비트코인(BTC) 및 다른 통화
-dew_other_coin_button|비트코인 또는 다른 통화로 결제
-dew_other_coin_help|Trocador를 열어 코인과 네트워크를 선택한 다음, 안내된 결제 주소로 지갑에서 정확한 금액을 보내세요. 환전 수수료가 부과됩니다. 여기에서 BTC 주소를 입력하거나 지갑 링크를 공유할 필요는 없습니다.
+dew_other_coin_title|Trocador로 다른 코인 사용
+dew_other_coin_button|다른 코인으로 결제
+dew_other_coin_help|Trocador에서 코인과 네트워크를 선택한 뒤, 안내된 결제 주소로 지갑에서 정확한 금액을 보내세요. 환전 수수료가 적용됩니다.
 dew_other_coin_minimum|Trocador를 이용하려면 %s Dew 이상을 선택하세요.
-dew_monero_only|모네로(XMR) 전용 — 이 주소로 비트코인을 보내지 마세요
+dew_monero_only|Monero(XMR) 메인넷 전용입니다.
+dew_payment_method|결제 방법
+dew_other_coins|다른 코인
+dew_bitcoin_only|Bitcoin(BTC) 메인넷 전용입니다. Lightning이나 다른 네트워크를 사용하지 마세요.
+dew_direct_topup_help|이 주소는 계정의 수신 주소입니다. 최소 금액을 초과하는 금액을 보내면 %s회 확인 후 Dew가 자동 적립됩니다. 선택한 Dew 금액은 송금 예상액입니다.
+dew_open_wallet|지갑 열기
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|적립됨
+dew_deposit_pending|확인 대기 중
+dew_deposit_awaiting_rate|현재 환율 대기 중
+dew_deposit_below_minimum|최소 금액 미만
+dew_deposit_held|보류 중: 거래 확인 중
+dew_deposit_reversed|적립 취소됨
+dew_deposit_missing|지갑에서 더 이상 거래를 보고하지 않음

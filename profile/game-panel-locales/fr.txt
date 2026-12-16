@@ -18,8 +18,8 @@ profile_dew_disabled|Ce nœud ne propose pas d’extension de stockage.
 profile_dew_buy|Acheter des Dew
 profile_dew_minimum|Montant minimum
 profile_dew_confirmations|Confirmations requises
-profile_dew_topup_loading|Récupération de votre adresse Monero…
-profile_dew_topup_error|Impossible de récupérer votre adresse Monero. Réessayez.
+profile_dew_topup_loading|Préparation de ton adresse de réception…
+profile_dew_topup_error|Impossible d’obtenir ton adresse de réception. Réessaie.
 profile_dew_topup_send|Envoyez des Monero à cette adresse. Les Dew apparaissent après %d confirmations.
 profile_dew_play_comparison|Économies par Dew par rapport au lot de 10 Dew.
 profile_dew_play_loading|Chargement des prix Google Play…
@@ -55,8 +55,21 @@ referral_enter|Code d’un ami
 referral_cycle|Vous ne pouvez pas utiliser votre code ni celui d’une personne que vous avez invitée.
 panel_loading|Chargement…
 profile_dew_account|Crée un compte dans l’application ou connecte-toi à ton compte existant pour utiliser Dew.
-dew_other_coin_title|Bitcoin (BTC) et autres monnaies
-dew_other_coin_button|Payer en Bitcoin ou dans une autre monnaie
-dew_other_coin_help|Ouvrez Trocador, choisissez votre monnaie et son réseau, puis envoyez depuis votre portefeuille le montant exact à l’adresse de paiement indiquée. Des frais de change s’appliquent. Vous n’avez pas à saisir d’adresse BTC ni à partager le lien de votre portefeuille ici.
+dew_other_coin_title|Autres monnaies via Trocador
+dew_other_coin_button|Payer avec une autre monnaie
+dew_other_coin_help|Ouvre Trocador, choisis la monnaie et le réseau, puis envoie le montant exact depuis ton portefeuille à l’adresse de paiement indiquée. Des frais de change s’appliquent.
 dew_other_coin_minimum|Sélectionnez au moins %s Dew pour utiliser Trocador.
-dew_monero_only|Monero (XMR) uniquement — n’envoyez pas de Bitcoin à cette adresse
+dew_monero_only|Réseau principal Monero (XMR) uniquement.
+dew_payment_method|Moyen de paiement
+dew_other_coins|Autres monnaies
+dew_bitcoin_only|Réseau principal Bitcoin (BTC) uniquement : n’utilise ni Lightning ni d’autres réseaux.
+dew_direct_topup_help|Voici l’adresse de réception de ton compte. Envoie tout montant supérieur au minimum ; Dew est crédité automatiquement après %s confirmations. Le montant Dew sélectionné est une estimation du transfert.
+dew_open_wallet|Ouvrir le portefeuille
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|Crédité
+dew_deposit_pending|En attente de confirmations
+dew_deposit_awaiting_rate|En attente du taux de change actuel
+dew_deposit_below_minimum|Sous le minimum
+dew_deposit_held|En attente : vérification de la transaction
+dew_deposit_reversed|Crédit annulé
+dew_deposit_missing|La transaction n’est plus signalée par le portefeuille

@@ -18,8 +18,8 @@ profile_dew_disabled|На этом узле расширение хранили�
 profile_dew_buy|Купить Dew
 profile_dew_minimum|Минимум
 profile_dew_confirmations|Подтверждения
-profile_dew_topup_loading|Получаем твой адрес Monero…
-profile_dew_topup_error|Не удалось получить адрес Monero. Попробуй ещё раз.
+profile_dew_topup_loading|Подготовка адреса получения…
+profile_dew_topup_error|Не удалось получить адрес. Попробуй ещё раз.
 profile_dew_topup_send|Отправь Monero на этот адрес. Dew появится после %d подтверждений.
 profile_dew_play_comparison|Экономия на каждом Dew по сравнению с набором из 10 Dew.
 profile_dew_play_loading|Загружаем цены Google Play…
@@ -55,8 +55,21 @@ referral_enter|Код друга
 referral_cycle|Нельзя использовать свой код или код приглашённого вами человека.
 panel_loading|Загрузка…
 profile_dew_account|Чтобы пользоваться Dew, создай аккаунт в приложении или войди в существующий.
-dew_other_coin_title|Биткоин (BTC) и другие валюты
-dew_other_coin_button|Оплатить биткоином или другой валютой
-dew_other_coin_help|Откройте Trocador, выберите монету и сеть, затем отправьте из кошелька точную сумму на указанный платёжный адрес. Взимается комиссия за обмен. Здесь не нужно вводить BTC-адрес или делиться ссылкой на кошелёк.
+dew_other_coin_title|Другие валюты через Trocador
+dew_other_coin_button|Оплатить другой валютой
+dew_other_coin_help|Открой Trocador, выбери валюту и сеть, затем отправь точную сумму из своего кошелька на указанный платёжный адрес. Взимается комиссия за обмен.
 dew_other_coin_minimum|Выберите не менее %s Dew для оплаты через Trocador.
-dew_monero_only|Только Monero (XMR) — не отправляйте биткоин на этот адрес
+dew_monero_only|Только основная сеть Monero (XMR).
+dew_payment_method|Способ оплаты
+dew_other_coins|Другие валюты
+dew_bitcoin_only|Только основная сеть Bitcoin (BTC) — не используй Lightning или другие сети.
+dew_direct_topup_help|Это адрес получения для твоего аккаунта. Отправь любую сумму выше минимума; Dew зачислится автоматически после %s подтверждений. Выбранная сумма Dew — оценка перевода.
+dew_open_wallet|Открыть кошелёк
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|Зачислено
+dew_deposit_pending|Ожидание подтверждений
+dew_deposit_awaiting_rate|Ожидание текущего курса
+dew_deposit_below_minimum|Ниже минимума
+dew_deposit_held|Приостановлено — проверка транзакции
+dew_deposit_reversed|Зачисление отменено
+dew_deposit_missing|Кошелёк больше не сообщает о транзакции

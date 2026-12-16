@@ -2,6 +2,7 @@
 export const DewUnits = 1000000;
 export const DewNode = "https://api.waozi.xyz";
 export const Piconero = 1000000000000;
+export const Satoshi = 100000000;
 export const PackSizes = [10, 100, 500, 1000, 5000];
 const OtherCoinAtomic = 10000000000;
 const MaxExact = 9007199254740991;
@@ -195,12 +196,16 @@ export function parseRates(value: unknown): Rates | undefined {
     : undefined;
 }
 
-export function parseFunding(value: unknown, owner: string): Funding | undefined {
+function parseCoinFunding(
+  value: unknown,
+  owner: string,
+  bitcoin: boolean
+): Funding | undefined {
   const data = fields(value);
   const account = text(data.account_id);
   const address = text(data.address);
   const rate = fields(data.rate);
-  const atomic = amount(rate.xmr_atomic_units);
+  const atomic = amount(bitcoin ? rate.btc_atomic_units : rate.xmr_atomic_units);
   const units = amount(rate.token_units);
   const confirmations = amount(data.confirmations_required);
   const minimumAtomic = amount(data.minimum_atomic_amount);
@@ -209,13 +214,15 @@ export function parseFunding(value: unknown, owner: string): Funding | undefined
     (owner !== "" && account !== owner) ||
     data.asset_id !== "waozi:token" ||
     data.network !== "mainnet" ||
-    (address.charAt(0) !== "4" && address.charAt(0) !== "8") ||
-    !usesAlphabet(
-      address,
-      "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz",
-      95,
-      95
-    ) ||
+    !(bitcoin
+      ? bitcoinAddress(address)
+      : (address.charAt(0) === "4" || address.charAt(0) === "8") &&
+        usesAlphabet(
+          address,
+          "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz",
+          95,
+          95
+        )) ||
     atomic <= 0 ||
     units <= 0 ||
     confirmations <= 0 ||
@@ -233,6 +240,36 @@ export function parseFunding(value: unknown, owner: string): Funding | undefined
     confirmations,
     minimumAtomic
   };
+}
+
+// Mainnet address syntax only; the wallet server validates generated checksums.
+function bitcoinAddress(address: string): boolean {
+  if (address.slice(0, 3) === "bc1") {
+    return (
+      (address.length === 42 || address.length === 62) &&
+      usesAlphabet(address.slice(3), "qpzry9x8gf2tvdw0s3jn54khce6mua7l", 39, 59)
+    );
+  }
+  return (
+    (address.charAt(0) === "1" || address.charAt(0) === "3") &&
+    usesAlphabet(
+      address,
+      "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz",
+      26,
+      35
+    )
+  );
+}
+
+export function parseFunding(value: unknown, owner: string): Funding | undefined {
+  return parseCoinFunding(value, owner, false);
+}
+
+export function parseBitcoinFunding(
+  value: unknown,
+  owner: string
+): Funding | undefined {
+  return parseCoinFunding(value, owner, true);
 }
 
 export type Deposit = {
@@ -287,51 +324,73 @@ export function parseDeposits(value: unknown): Deposit[] | undefined {
   return result;
 }
 
-function divisor(a: number, b: number): number {
-  while (b > 0) {
-    const rest = a % b;
-    a = b;
-    b = rest;
-  }
-  return a;
-}
-
-function ratio(rate: Rate): Rate | undefined {
-  if (amount(rate.atomic) <= 0 || amount(rate.units) <= 0) {
-    return undefined;
-  }
-  const common = divisor(rate.atomic, rate.units);
-  const atomic = (rate.atomic / common) * DewUnits;
-  if (amount(atomic) <= 0) {
-    return undefined;
-  }
-  const units = rate.units / common;
-  const reduced = divisor(atomic, units);
-  return { atomic: atomic / reduced, units: units / reduced };
-}
-
 function ceilProduct(value: number, scale: number, by: number): number {
-  const product = value * scale;
-  if (amount(product) < 0) {
+  if (amount(value) < 0 || amount(scale) < 0 || amount(by) <= 0) {
     return -1;
   }
-  const remainder = product % by;
-  return (product - remainder) / by + (remainder > 0 ? 1 : 0);
+  // Multiply the quotient and remainder separately, keeping every intermediate
+  // exact even when the rate's unreduced product would exceed 2^53 - 1.
+  let remainder = scale % by;
+  let quotient = (scale - remainder) / by;
+  let result = 0,
+    rest = 0;
+  while (value > 0) {
+    const bit = value % 2;
+    if (bit !== 0) {
+      if (result > MaxExact - quotient) {
+        return -1;
+      }
+      result += quotient;
+      if (rest >= by - remainder) {
+        rest -= by - remainder;
+        result++;
+      } else {
+        rest += remainder;
+      }
+      if (amount(result) < 0) {
+        return -1;
+      }
+    }
+    value = (value - bit) / 2;
+    if (value > 0) {
+      quotient += quotient;
+      if (remainder >= by - remainder) {
+        remainder -= by - remainder;
+        quotient++;
+      } else {
+        remainder += remainder;
+      }
+      if (amount(quotient) < 0) {
+        return -1;
+      }
+    }
+  }
+  const rounded = result + (rest > 0 ? 1 : 0);
+  return amount(rounded) >= 0 ? rounded : -1;
 }
 
 export function packAtomic(dew: number, rate: Rate): number {
-  const reduced = ratio(rate);
-  if (!reduced || amount(dew) <= 0 || dew > 9999999) {
+  if (
+    amount(rate.atomic) <= 0 ||
+    amount(rate.units) <= 0 ||
+    amount(dew) <= 0 ||
+    dew > 9999999
+  ) {
     return -1;
   }
-  return ceilProduct(dew, reduced.atomic, reduced.units);
+  return ceilProduct(dew * DewUnits, rate.atomic, rate.units);
 }
 
 export function dewAtLeast(atomic: number, rate: Rate): number {
-  const reduced = ratio(rate);
-  return reduced && amount(atomic) > 0
-    ? ceilProduct(atomic, reduced.units, reduced.atomic)
-    : -1;
+  if (amount(rate.atomic) <= 0 || amount(rate.units) <= 0 || amount(atomic) <= 0) {
+    return -1;
+  }
+  const units = ceilProduct(atomic, rate.units, rate.atomic);
+  if (units < 0) {
+    return -1;
+  }
+  const rest = units % DewUnits;
+  return (units - rest) / DewUnits + (rest > 0 ? 1 : 0);
 }
 
 export function otherCoinMinimum(rate: Rate): number {
@@ -341,6 +400,19 @@ export function otherCoinMinimum(rate: Rate): number {
 
 export function typedDew(value: string): number {
   return usesAlphabet(value, "0123456789", 1, 7) ? Number(value) : 0;
+}
+
+export function bitcoinIntent(funding: Funding, dew: number) {
+  const atomic = packAtomic(dew, funding.rate);
+  return {
+    atomic,
+    uri:
+      "bitcoin:" +
+      funding.address +
+      (atomic >= funding.minimumAtomic
+        ? "?amount=" + DewFormat(atomic, Satoshi) + "&label=Dew"
+        : "")
+  };
 }
 
 export type TopupIntent = {
@@ -370,7 +442,9 @@ export function topupIntent(
   const monero =
     "monero:" +
     address +
-    (atomic > 0 ? "?tx_amount=" + decimal + "&tx_description=Dew" : "");
+    (atomic >= funding.minimumAtomic
+      ? "?tx_amount=" + decimal + "&tx_description=Dew"
+      : "");
   const trocador =
     atomic >= OtherCoinAtomic && minimumDew > 0 && dew >= minimumDew
       ? "https://trocador.app/" +

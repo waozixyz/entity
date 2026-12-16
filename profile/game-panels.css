@@ -107,6 +107,15 @@
 .entity-game-payment p {
   margin: 0;
 }
+#entity-dew-method > .mui-tab {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 8px;
+  white-space: normal;
+}
+.entity-game-dew .mui-tab-panel {
+  padding: 0;
+}
 .entity-game-address {
   overflow-wrap: anywhere;
   max-width: 100%;

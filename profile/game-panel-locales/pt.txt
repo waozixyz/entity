@@ -18,8 +18,8 @@ profile_dew_disabled|Este nó não oferece ampliações de armazenamento.
 profile_dew_buy|Comprar Dew
 profile_dew_minimum|Mínimo
 profile_dew_confirmations|Confirmações
-profile_dew_topup_loading|Obtendo seu endereço Monero…
-profile_dew_topup_error|Não foi possível obter seu endereço Monero. Tente novamente.
+profile_dew_topup_loading|Preparando seu endereço de recebimento…
+profile_dew_topup_error|Não foi possível obter seu endereço de recebimento. Tente novamente.
 profile_dew_topup_send|Envie Monero para este endereço. Dew aparece após %d confirmações.
 profile_dew_play_comparison|Economia por Dew em relação ao pacote de 10 Dew.
 profile_dew_play_loading|Carregando preços do Google Play…
@@ -55,8 +55,21 @@ referral_enter|Código de um amigo
 referral_cycle|Você não pode usar seu próprio código nem o de alguém que convidou.
 panel_loading|Carregando…
 profile_dew_account|Cria uma conta na aplicação ou entra na tua conta existente para usar Dew.
-dew_other_coin_title|Bitcoin (BTC) e outras moedas
-dew_other_coin_button|Pagar com Bitcoin ou outra moeda
-dew_other_coin_help|Abra o Trocador, escolha a moeda e a rede e envie da sua carteira o valor exato para o endereço de pagamento indicado. Há taxas de câmbio. Não é necessário inserir um endereço BTC nem compartilhar o link da sua carteira aqui.
+dew_other_coin_title|Outras moedas pelo Trocador
+dew_other_coin_button|Pagar com outra moeda
+dew_other_coin_help|Abra o Trocador, escolha a moeda e a rede e envie o valor exato da sua carteira ao endereço de pagamento indicado. Há taxas de câmbio.
 dew_other_coin_minimum|Selecione pelo menos %s Dew para usar o Trocador.
-dew_monero_only|Somente Monero (XMR) — não envie Bitcoin para este endereço
+dew_monero_only|Somente a rede principal do Monero (XMR).
+dew_payment_method|Forma de pagamento
+dew_other_coins|Outras moedas
+dew_bitcoin_only|Somente a rede principal do Bitcoin (BTC): não use Lightning nem outras redes.
+dew_direct_topup_help|Este é o endereço de recebimento da sua conta. Envie qualquer valor acima do mínimo; Dew é creditado automaticamente após %s confirmações. O valor Dew selecionado é uma estimativa da transferência.
+dew_open_wallet|Abrir carteira
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|Creditado
+dew_deposit_pending|Aguardando confirmações
+dew_deposit_awaiting_rate|Aguardando a taxa de câmbio atual
+dew_deposit_below_minimum|Abaixo do mínimo
+dew_deposit_held|Em espera: verificando a transação
+dew_deposit_reversed|Crédito revertido
+dew_deposit_missing|A carteira não informa mais a transação

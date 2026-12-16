@@ -18,8 +18,8 @@ profile_dew_disabled|Gli aumenti di spazio non sono disponibili su questo nodo.
 profile_dew_buy|Acquista Dew
 profile_dew_minimum|Minimo
 profile_dew_confirmations|Conferme
-profile_dew_topup_loading|Recupero del tuo indirizzo Monero…
-profile_dew_topup_error|Impossibile ottenere il tuo indirizzo Monero. Riprova.
+profile_dew_topup_loading|Preparazione dell’indirizzo di ricezione…
+profile_dew_topup_error|Impossibile ottenere l’indirizzo di ricezione. Riprova.
 profile_dew_topup_send|Invia Monero a questo indirizzo. I Dew appariranno dopo %d conferme.
 profile_dew_play_comparison|Risparmio per Dew rispetto al pacchetto da 10 Dew.
 profile_dew_play_loading|Caricamento dei prezzi Google Play…
@@ -55,8 +55,21 @@ referral_enter|Codice di un amico
 referral_cycle|Non puoi usare il tuo codice o quello di chi hai invitato.
 panel_loading|Caricamento…
 profile_dew_account|Crea un account nell’app o accedi al tuo account esistente per usare Dew.
-dew_other_coin_title|Bitcoin (BTC) e altre valute
-dew_other_coin_button|Paga con Bitcoin o un’altra valuta
-dew_other_coin_help|Apri Trocador, scegli la valuta e la rete, poi invia dal tuo portafoglio l’importo esatto all’indirizzo di pagamento indicato. Si applicano commissioni di cambio. Qui non devi inserire un indirizzo BTC né condividere il link del portafoglio.
+dew_other_coin_title|Altre monete tramite Trocador
+dew_other_coin_button|Paga con un’altra moneta
+dew_other_coin_help|Apri Trocador, scegli moneta e rete, poi invia l’importo esatto dal tuo portafoglio all’indirizzo di pagamento indicato. Si applicano commissioni di cambio.
 dew_other_coin_minimum|Seleziona almeno %s Dew per usare Trocador.
-dew_monero_only|Solo Monero (XMR) — non inviare Bitcoin a questo indirizzo
+dew_monero_only|Solo rete principale Monero (XMR).
+dew_payment_method|Metodo di pagamento
+dew_other_coins|Altre monete
+dew_bitcoin_only|Solo rete principale Bitcoin (BTC): non usare Lightning o altre reti.
+dew_direct_topup_help|Questo è l’indirizzo di ricezione del tuo account. Invia qualsiasi importo superiore al minimo; Dew viene accreditato automaticamente dopo %s conferme. L’importo Dew selezionato è una stima del trasferimento.
+dew_open_wallet|Apri portafoglio
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|Accreditato
+dew_deposit_pending|In attesa di conferme
+dew_deposit_awaiting_rate|In attesa del tasso di cambio attuale
+dew_deposit_below_minimum|Inferiore al minimo
+dew_deposit_held|In sospeso: verifica della transazione
+dew_deposit_reversed|Accredito annullato
+dew_deposit_missing|Il portafoglio non segnala più la transazione

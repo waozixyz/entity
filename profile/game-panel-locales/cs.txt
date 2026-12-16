@@ -18,8 +18,8 @@ profile_dew_disabled|Tento uzel nenabízí rozšíření úložiště.
 profile_dew_buy|Koupit Dew
 profile_dew_minimum|Minimální částka
 profile_dew_confirmations|Potvrzení
-profile_dew_topup_loading|Získávám tvou adresu Monero…
-profile_dew_topup_error|Adresu Monero se nepodařilo získat. Zkus to znovu.
+profile_dew_topup_loading|Připravuje se přijímací adresa…
+profile_dew_topup_error|Přijímací adresu se nepodařilo získat. Zkus to znovu.
 profile_dew_topup_send|Pošli Monero na tuto adresu. Dew se objeví po %d potvrzeních.
 profile_dew_play_comparison|Úspora na Dew oproti balíčku 10 Dew.
 profile_dew_play_loading|Načítám ceny z Google Play…
@@ -55,8 +55,21 @@ referral_enter|Kód od přítele
 referral_cycle|Nemůžeš použít vlastní kód ani kód někoho, koho jsi pozval.
 panel_loading|Načítání…
 profile_dew_account|Chceš-li používat Dew, vytvoř si účet přímo v aplikaci nebo se přihlas ke svému stávajícímu účtu.
-dew_other_coin_title|Bitcoin (BTC) a další měny
-dew_other_coin_button|Zaplatit Bitcoinem nebo jinou měnou
-dew_other_coin_help|Otevři Trocador, vyber měnu a síť a ze své peněženky odešli přesnou částku na platební adresu, kterou zobrazí. Platí směnné poplatky. Zde nemusíš zadávat BTC adresu ani sdílet odkaz na peněženku.
+dew_other_coin_title|Ostatní měny přes Trocador
+dew_other_coin_button|Zaplatit jinou měnou
+dew_other_coin_help|Otevři Trocador, vyber měnu a síť a pak ze své peněženky odešli přesnou částku na uvedenou platební adresu. Platí směnné poplatky.
 dew_other_coin_minimum|Pro použití Trocadoru vyber alespoň %s Dew.
-dew_monero_only|Pouze Monero (XMR) — na tuto adresu neposílej Bitcoin
+dew_monero_only|Pouze hlavní síť Monero (XMR).
+dew_payment_method|Způsob platby
+dew_other_coins|Ostatní měny
+dew_bitcoin_only|Pouze hlavní síť Bitcoin (BTC) — nepoužívej Lightning ani jiné sítě.
+dew_direct_topup_help|Toto je přijímací adresa tvého účtu. Pošli libovolnou částku nad minimum; Dew se připíše automaticky po %s potvrzeních. Vybraná částka Dew je odhad převodu.
+dew_open_wallet|Otevřít peněženku
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|Připsáno
+dew_deposit_pending|Čeká na potvrzení
+dew_deposit_awaiting_rate|Čeká na aktuální směnný kurz
+dew_deposit_below_minimum|Pod minimem
+dew_deposit_held|Pozastaveno — kontrola transakce
+dew_deposit_reversed|Připsání zrušeno
+dew_deposit_missing|Peněženka již transakci nehlásí

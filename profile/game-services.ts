@@ -1054,6 +1054,10 @@ export function panelRequest(
     path = "/api/v1/tokens/purchases/monero/address";
   } else if (operation === "dew-deposits") {
     path = "/api/v1/tokens/purchases/monero/deposits";
+  } else if (operation === "dew-bitcoin-address") {
+    path = "/api/v1/tokens/purchases/bitcoin/address";
+  } else if (operation === "dew-bitcoin-deposits") {
+    path = "/api/v1/tokens/purchases/bitcoin/deposits";
   } else if (operation === "friends") {
     path = "/api/v1/friends";
   } else if (operation === "shovey-ranks") {

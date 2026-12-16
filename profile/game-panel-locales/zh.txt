@@ -18,8 +18,8 @@ profile_dew_disabled|此节点暂不提供存储扩容。
 profile_dew_buy|购买 Dew
 profile_dew_minimum|最低金额
 profile_dew_confirmations|确认数
-profile_dew_topup_loading|正在获取你的Monero地址…
-profile_dew_topup_error|无法获取你的Monero地址。请重试。
+profile_dew_topup_loading|正在准备收款地址…
+profile_dew_topup_error|无法获取收款地址，请重试。
 profile_dew_topup_send|将Monero发送到此地址。%d次确认后Dew即会到账。
 profile_dew_play_comparison|与 10 Dew 礼包相比，每个 Dew 的价格折扣。
 profile_dew_play_loading|正在加载Google Play价格…
@@ -55,8 +55,21 @@ referral_enter|输入好友的邀请码
 referral_cycle|不能使用自己或受你邀请的人的邀请码。
 panel_loading|正在加载…
 profile_dew_account|要使用 Dew，请在应用中创建账户或登录已有账户。
-dew_other_coin_title|比特币（BTC）和其他货币
-dew_other_coin_button|使用比特币或其他货币支付
-dew_other_coin_help|打开 Trocador，选择币种和网络，然后从钱包向其提供的付款地址发送指定金额。兑换会收取手续费。你无需在此输入 BTC 地址或分享钱包链接。
+dew_other_coin_title|通过Trocador使用其他币种
+dew_other_coin_button|使用其他币种付款
+dew_other_coin_help|打开Trocador，选择币种和网络，然后从钱包向其提供的付款地址发送准确金额。需支付兑换手续费。
 dew_other_coin_minimum|选择至少 %s Dew 才能使用 Trocador。
-dew_monero_only|仅限门罗币（XMR）— 请勿向此地址发送比特币
+dew_monero_only|仅限Monero（XMR）主网。
+dew_payment_method|付款方式
+dew_other_coins|其他币种
+dew_bitcoin_only|仅限Bitcoin（BTC）主网，请勿使用Lightning或其他网络。
+dew_direct_topup_help|这是你的账户专属收款地址。发送任意高于最低限额的金额，%s次确认后将自动记入Dew。所选Dew数量为转账估算值。
+dew_open_wallet|打开钱包
+dew_coin_rate|%s = %s Dew
+dew_deposit_credited|已记入
+dew_deposit_pending|等待确认
+dew_deposit_awaiting_rate|等待当前汇率
+dew_deposit_below_minimum|低于最低限额
+dew_deposit_held|已暂停，正在核查交易
+dew_deposit_reversed|入账已撤销
+dew_deposit_missing|钱包已不再报告此交易
