@@ -16,6 +16,12 @@ import { localDate } from "ziran/time/time";
 import type { DocumentWrite } from "ziran/storage/documents";
 import { isObject } from "ziran/json/json";
 import type { ProfileSyncDeps, ProfileSyncScope } from "./sync";
+import type { Device } from "ziran/mesh/records";
+import {
+  ownerAuthorizationRoute,
+  startOwnerAuthorization
+} from "ziran/mesh/authorization";
+import type { OwnerAuthorizationOperation } from "ziran/mesh/authorization";
 
 function chars(
   value: unknown,
@@ -43,9 +49,12 @@ interface Job {
   status: number;
   answer: unknown;
   raw: string;
+  signedApp?: string;
+  authorization?: OwnerAuthorizationOperation;
 }
 
 let deps: ProfileSyncDeps | undefined, scope: ProfileSyncScope | undefined;
+let signingDevice: (() => Device | undefined) | undefined;
 let scopeKey = "",
   jobs: Job[] = [];
 let reward: AccountRequestOperation | undefined,
@@ -100,8 +109,13 @@ interface GameTransport {
 
 let wire: GameTransport = { start, poll, cancel };
 
-export function connectGameServices(value: ProfileSyncDeps, transport?: GameTransport) {
+export function connectGameServices(
+  value: ProfileSyncDeps,
+  transport?: GameTransport,
+  device?: () => Device | undefined
+) {
   deps = value;
+  signingDevice = device;
   wire = transport === undefined ? { start, poll, cancel } : transport;
 }
 
@@ -162,6 +176,7 @@ function accept(value: Job, result: Result) {
 
 function reset() {
   for (let i = 0; i < jobs.length; i++) {
+    jobs[i].authorization?.cancel();
     if (jobs[i].id > 0) {
       wire.cancel(jobs[i].id);
     }
@@ -499,8 +514,53 @@ export function pumpGameServices(
       if (value.state !== "pending") {
         continue;
       }
-      if (value.id > 0) {
+      if (value.authorization !== undefined) {
+        const response = value.authorization.poll();
+        if (response.state === "ready") {
+          value.state = "done";
+          value.status = response.status;
+          value.raw = response.body;
+          value.answer = object(response.body);
+          value.authorization = undefined;
+          if (response.status === 401) {
+            d.session.value = undefined;
+          }
+        } else if (response.state !== "pending") {
+          value.authorization = undefined;
+          value.state = "failed";
+        }
+      } else if (value.id > 0) {
         accept(value, wire.poll(value.id));
+      } else if (
+        valid &&
+        client.state === "ready" &&
+        session !== undefined &&
+        value.signedApp !== undefined
+      ) {
+        const device = signingDevice?.();
+        if (device === undefined) {
+          value.state = "failed";
+          continue;
+        }
+        value.authorization = startOwnerAuthorization(
+          {
+            origin: s.origin,
+            account: { accountId: s.owner, clientId: client.id },
+            appId: value.signedApp,
+            session,
+            device,
+            sign: (message) => {
+              const signed = d.keys.sign(s.keys.privateKey, message);
+              return signed.ok ? signed.signature : undefined;
+            },
+            now: d.now,
+            random: () => randomId() + randomId(),
+            path: value.path,
+            body: value.body,
+            maxBytes: 65536
+          },
+          wire
+        );
       } else if (valid && session !== undefined) {
         accept(
           value,
@@ -528,7 +588,11 @@ export function pumpGameServices(
         const claim = parseRewardClaim(result.body);
         rewardAnswer =
           claim === undefined
-            ? JSON.stringify({ status: "failed", owner: s.owner, reward: rewardName })
+            ? JSON.stringify({
+                status: "failed",
+                owner: s.owner,
+                reward: rewardName
+              })
             : JSON.stringify({
                 status: "done",
                 owner: s.owner,
@@ -782,7 +846,11 @@ export function dew(request: string): string {
       return '{"status":"busy"}';
     }
     rewardName = name;
-    rewardAnswer = JSON.stringify({ status: "pending", reward: name, owner: s.owner });
+    rewardAnswer = JSON.stringify({
+      status: "pending",
+      reward: name,
+      owner: s.owner
+    });
     reward = startAccountRequest(
       {
         origin: s.origin,
@@ -1037,6 +1105,73 @@ export function leaderboard(request: string): string {
 }
 
 // Fixed Entity panel routes share the current account session; callers never supply a URL.
+// Optional purchase providers share the existing account/session lifecycle.
+// Their URLs, protocol and UI stay inside their separately selected module.
+export function providerRequest(
+  key: string,
+  method: string,
+  path: string,
+  body: string,
+  refresh: boolean
+): string {
+  const identity = { owner: owner(), origin: scope?.origin ?? "" };
+  if (!connected()) {
+    return JSON.stringify({ status: "signin", code: 0, ...identity });
+  }
+  if (
+    !chars(key, "abcdefghijklmnopqrstuvwxyz0123456789-_", 1, 64) ||
+    (method !== "GET" && method !== "POST") ||
+    (!path.startsWith("/api/v1/tokens/purchases/") &&
+      path !== "/api/v1/lumi/telegram/link") ||
+    path.includes("..") ||
+    path.includes("#") ||
+    path.includes("\\") ||
+    path.includes("\r") ||
+    path.includes("\n") ||
+    path.length > 512 ||
+    body.length > 65536 ||
+    (method === "GET" && body !== "")
+  ) {
+    return JSON.stringify({ status: "failed", code: 0, ...identity });
+  }
+  const name = "provider:" + key;
+  const signed = method === "POST" && path.startsWith("/api/v1/tokens/purchases/");
+  const app = signed ? object(body)?.app_id : undefined;
+  if (
+    signed &&
+    (!ownerAuthorizationRoute(path) ||
+      !chars(app, "abcdefghijklmnopqrstuvwxyz0123456789-_", 1, 64))
+  ) {
+    return JSON.stringify({ status: "failed", code: 0, ...identity });
+  }
+  let value = panelJobs[name];
+  if (
+    value !== undefined &&
+    (value.method !== method || value.path !== path || value.body !== body)
+  ) {
+    if (!refresh || value.state === "pending") {
+      return JSON.stringify({ status: "failed", code: 0, ...identity });
+    }
+    value = undefined;
+  }
+  if (value === undefined || (refresh && value.state !== "pending")) {
+    value = job(method as "GET" | "POST", path, body);
+    value.signedApp = signed ? (app as string) : undefined;
+    panelJobs[name] = value;
+  }
+  return JSON.stringify({
+    status:
+      value.state === "pending"
+        ? "pending"
+        : value.state === "done" && value.status >= 200 && value.status < 300
+          ? "done"
+          : "failed",
+    code: value.status,
+    body: value.answer,
+    ...identity
+  });
+}
+
 export function panelRequest(
   operation: string,
   body: string,

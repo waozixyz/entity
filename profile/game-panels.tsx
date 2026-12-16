@@ -43,6 +43,7 @@ import {
 import type { RankRow, DewAccount, Funding, Deposit } from "./game-panels-model";
 import { ProfileAction } from "./action";
 import { referralPanel } from "./referral-panel";
+import { WalletFunding } from "waozi/entity/wallet-funding";
 import "./game-panels.css";
 
 const billing = service("play-billing");
@@ -74,6 +75,8 @@ export function GamePanels(props: {
   registerBack: (back: () => boolean) => void;
   section: string;
   edition: string;
+  waltPay?: boolean;
+  purchaseApp?: string;
   app: string;
   // True when the host app uploads data counted against the storage allowance.
   storage: boolean;
@@ -195,6 +198,19 @@ export function GamePanels(props: {
     refreshed = false;
     confirming.value = "";
   };
+  const walletFunding = (
+    <WalletFunding
+      active={() => buying() && current()}
+      edition={props.edition}
+      enabled={props.waltPay === true}
+      app={props.purchaseApp ?? props.app}
+      language={language}
+      locale={props.locale}
+      onCredited={() => {
+        refreshed = false;
+      }}
+    />
+  );
   const openDew = (page: string) => {
     dewPage.value = page;
     confirming.value = "";
@@ -451,7 +467,11 @@ export function GamePanels(props: {
     const answer = fields(
       object(
         timedClipboard(
-          JSON.stringify({ command: "write", value: funding.address, seconds: 0 })
+          JSON.stringify({
+            command: "write",
+            value: funding.address,
+            seconds: 0
+          })
         )
       )
     );
@@ -783,6 +803,7 @@ export function GamePanels(props: {
             ) : undefined}
           </div>
         )}
+        {dewPage.value === "buy" && walletFunding}
         {props.storage && dewPage.value === "plans" && plan !== undefined && (
           <div className="entity-game-card">
             <h2>{word("profile_dew_plans")}</h2>

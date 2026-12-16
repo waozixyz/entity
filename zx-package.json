@@ -3,6 +3,19 @@
   "name": "waozi/entity",
   "description": "Entity account, profile, and picture contracts for Waozi applications.",
   "entries": {
+    "wallet-funding": {
+      "source": "profile/walt-funding.tsx",
+      "file": "build/wallet-funding.zx",
+      "kind": "library",
+      "capability": "waltPay",
+      "excludedSource": "profile/wallet-funding-disabled.tsx",
+      "excludedFile": "build/wallet-funding-disabled.zx"
+    },
+    "wallet-funding-disabled": {
+      "source": "profile/wallet-funding-disabled.tsx",
+      "file": "build/wallet-funding-disabled.zx",
+      "kind": "library"
+    },
     "hosted": {
       "source": "hosted.tsx",
       "kind": "library"
@@ -51,8 +64,6 @@
   },
   "hosts": {
     "native": "native.json",
-    "include": [
-      "profile/inbe.h"
-    ]
+    "include": ["profile/inbe.h"]
   }
 }

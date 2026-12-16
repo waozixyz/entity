@@ -256,7 +256,9 @@ export function NativeProfileScreen(props: {
 // alive for the duration of a profile visit so its dialogs retain their state.
 export interface ProfileDewOptions {
   app: string;
-  edition: "direct" | "fdroid" | "gplay";
+  edition: "direct" | "fdroid" | "gplay" | "unknown";
+  waltPay?: boolean;
+  purchaseApp?: string;
   storage?: boolean;
   registerBack: (back: () => boolean) => void;
 }
@@ -309,6 +311,8 @@ export function ProfileScreen(props: {
         }}
         section="profile"
         edition={dew.edition}
+        waltPay={dew.waltPay === true}
+        purchaseApp={dew.purchaseApp}
         app={dew.app}
         storage={dew.storage === true}
         social={false}

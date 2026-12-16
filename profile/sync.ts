@@ -144,7 +144,11 @@ export function connectProfileSync(value: ProfileSyncDeps) {
   connectLevelRecords(value.storage);
   connectLevelPublications(value);
   connectGameProgress(value.storage);
-  connectGameServices(value);
+  connectGameServices(
+    value,
+    undefined,
+    () => deviceIdentity(value.storage, value.device)?.device
+  );
   connectReferrals(value);
   live?.reset();
   live = value.events === undefined ? undefined : profileEvents(value.events);

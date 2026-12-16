@@ -1,0 +1,7 @@
+# Changelog
+
+## Unreleased
+
+- Add optional Walt Pay checkout with exact BTC quotes, explicit Telegram account linking and owner-signed purchase intents.
+- Save each payment attempt before sending it, recover the same order after interruption and show credit only after a verified issuer receipt.
+- Keep the payment connector and its translations in a separate capability-selected package entry so excluded distributions omit them.
