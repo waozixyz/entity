@@ -77,6 +77,7 @@ export function GamePanels(props: {
   language: string | (() => string);
   locale: () => number;
   panelHeader?: Element;
+  social?: boolean;
   profileScreen: (active: () => boolean, actions: Element) => Element;
 }) {
   const section = signal(
@@ -753,20 +754,24 @@ export function GamePanels(props: {
         }
         onActivate={() => choose("dew")}
       />
-      <ProfileAction
-        id="entity-leaderboard"
-        label={() => word("profile_leaderboard_title")}
-        icon={<GameIcon path="M2 20V10H8V20M8 20V4H16V20M16 13H22V20H2" />}
-        onActivate={() => choose("leaderboard")}
-      />
-      <ProfileAction
-        id="entity-invite-code"
-        label={() => word("referral_code")}
-        icon={
-          <GameIcon path="M3 5H21V9A3 3 0 0 0 21 15V19H3V15A3 3 0 0 0 3 9ZM14 5V7M14 11V13M14 17V19" />
-        }
-        onActivate={() => choose("referrals")}
-      />
+      {props.social !== false && (
+        <ProfileAction
+          id="entity-leaderboard"
+          label={() => word("profile_leaderboard_title")}
+          icon={<GameIcon path="M2 20V10H8V20M8 20V4H16V20M16 13H22V20H2" />}
+          onActivate={() => choose("leaderboard")}
+        />
+      )}
+      {props.social !== false && (
+        <ProfileAction
+          id="entity-invite-code"
+          label={() => word("referral_code")}
+          icon={
+            <GameIcon path="M3 5H21V9A3 3 0 0 0 21 15V19H3V15A3 3 0 0 0 3 9ZM14 5V7M14 11V13M14 17V19" />
+          }
+          onActivate={() => choose("referrals")}
+        />
+      )}
     </div>
   );
   const profileContent = props.profileScreen(
