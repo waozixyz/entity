@@ -2,6 +2,14 @@
 
 [Back to Entity](../README.md)
 
+## Lumi requests
+
+`askLumi(messages)` and `transcribeVoice(audio)` use the connected account node
+and its existing session. `canUseLumi()` reports whether that connection is
+ready. Requests expose cancellable `poll()` results and discard responses after
+an owner, node or client change. Chat posts to `/api/v1/chat/completions`; voice
+posts to `/api/v1/lumi/transcribe`. Both share the same request controller.
+
 ## Profile and appearance
 
 Entity is a separate application, ported from

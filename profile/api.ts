@@ -9,7 +9,7 @@ import {
   accountStatus as status,
   cancelAccount as cancel,
   observeAccounts as observe,
-  refreshAccount as refresh
+  refreshAccount as refresh,
 } from "../account/state";
 import { pictureFromHost as decodePicture } from "../pictures/host";
 import { ProfilePicture as Picture } from "../pictures/image";
@@ -20,7 +20,7 @@ import {
   profile as current,
   profileLanguage as language,
   profileLanguageReady as languageReady,
-  profilePicture as picture
+  profilePicture as picture,
 } from "./state";
 import { profileStore as store } from "./store";
 import { knownAward } from "./award-ledger";
@@ -29,7 +29,7 @@ export type {
   AwardRule,
   AwardLedger,
   AwardSource,
-  AwardMeasurements
+  AwardMeasurements,
 } from "./award-ledger";
 export const registeredAward = knownAward;
 import { createAchievements as registry } from "./achievements";
@@ -37,7 +37,7 @@ import { createAchievements as registry } from "./achievements";
 export type {
   Achievement,
   AchievementRegistry,
-  AchievementApp
+  AchievementApp,
 } from "./achievements";
 import { profileTheme as theme } from "./theme";
 import { ProfileAction as Action } from "./action";
@@ -72,9 +72,13 @@ export const chooseProfileLanguage = chooseLanguage;
 export const migrateProfileLanguage = migrateLanguage;
 export const profileStore = store;
 import {
+  askLumi as ask,
+  canUseLumi as chatReady,
   canTranscribeVoice as voiceReady,
-  transcribeVoice as voiceText
-} from "./voice";
+  transcribeVoice as voiceText,
+} from "./lumi";
 
+export const askLumi = ask;
+export const canUseLumi = chatReady;
 export const canTranscribeVoice = voiceReady;
 export const transcribeVoice = voiceText;

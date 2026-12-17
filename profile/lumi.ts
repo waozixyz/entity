@@ -33,28 +33,35 @@ function connected() {
     : undefined;
 }
 
-export function canTranscribeVoice() {
+export function canUseLumi() {
   return connected() !== undefined;
 }
+
+export const canTranscribeVoice = canUseLumi;
 
 type Transcript =
   { state: "pending" } | { state: "done"; text: string } | { state: "failed" };
 
-export function transcribeVoice(audio: string) {
+function requestText(
+  path: string,
+  body: string,
+  decode: (value: unknown) => unknown,
+  timeout: number,
+) {
   const account = accountSession();
   const session = connected();
   const request =
-    session && audio.length > 0 && audio.length <= 2560060
+    session && body
       ? start({
           method: "POST",
-          url: session.origin + "/api/v1/lumi/transcribe",
+          url: session.origin + path,
           headers: [
             { name: "Authorization", value: "Bearer " + session.value.token },
-            { name: "Content-Type", value: "application/json" }
+            { name: "Content-Type", value: "application/json" },
           ],
-          body: JSON.stringify({ audio }),
-          timeout: 75000,
-          maxBytes: 65536
+          body,
+          timeout,
+          maxBytes: 65536,
         })
       : undefined;
   let id = request?.state === "started" ? request.id : -1;
@@ -75,12 +82,35 @@ export function transcribeVoice(audio: string) {
     }
     id = -1;
     if (response.state === "done" && response.status === 200) {
-      const value = parseJson(response.body).value;
-      if (isObject(value) && typeof value.text === "string" && value.text.length > 0) {
-        return { state: "done", text: value.text };
+      const text = decode(parseJson(response.body).value);
+      if (typeof text === "string" && text.length > 0) {
+        return { state: "done", text };
       }
     }
     return { state: "failed" };
   }
   return { poll: read, cancel: stop };
+}
+
+export function transcribeVoice(audio: string) {
+  return requestText(
+    "/api/v1/lumi/transcribe",
+    audio.length > 0 && audio.length <= 2560060
+      ? JSON.stringify({ audio })
+      : "",
+    (value) => (isObject(value) ? value.text : undefined),
+    75000,
+  );
+}
+
+export function askLumi(messages: { role: string; content: string }[]) {
+  return requestText(
+    "/api/v1/chat/completions",
+    JSON.stringify({ messages }),
+    (value) =>
+      isObject(value) && isObject(value.message)
+        ? value.message.content
+        : undefined,
+    60000,
+  );
 }

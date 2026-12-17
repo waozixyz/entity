@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Share authenticated Lumi chat and voice requests through the connected account server, with cancellation when the account or node changes.
+
 - Focus the README on profiles, appearance and account management; preserve
   build and integration details in linked documentation.
 - Add optional Walt Pay checkout with exact BTC quotes, explicit Telegram account linking and owner-signed purchase intents.
