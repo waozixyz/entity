@@ -43,7 +43,7 @@ import {
 import type { RankRow, DewAccount, Funding, Deposit } from "./game-panels-model";
 import { ProfileAction } from "./action";
 import { referralPanel } from "./referral-panel";
-import { WalletFunding } from "waozi/entity/wallet-funding";
+import { WalletFunding } from "./wallet-funding-disabled";
 import "./game-panels.css";
 
 const billing = service("play-billing");
