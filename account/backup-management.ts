@@ -1,6 +1,6 @@
 import { signal } from "ziran";
 import { normalizeTwoFactorCode } from "ziran/mesh/auth";
-import type { BackupRequestOperation } from "ziran/mesh/backup-online";
+import type { BackupRequestOperation } from "./encrypted/backup-online";
 import type { AccountKeys } from "ziran/mesh/keys";
 import { now } from "ziran/time/time";
 import { accountSession, onAccountCancel, refreshAccount } from "./state";

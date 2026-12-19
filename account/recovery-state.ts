@@ -1,7 +1,7 @@
 import { signal } from "ziran";
 import { normalizeTwoFactorCode } from "ziran/mesh/auth";
-import type { BackupOperation, Derivation } from "ziran/mesh/backup-operation";
-import type { OnlineSaveOperation } from "ziran/mesh/backup-online";
+import type { BackupOperation, Derivation } from "./encrypted/backup-operation";
+import type { OnlineSaveOperation } from "./encrypted/backup-online";
 import type { AccountKeys, KeyProvider } from "ziran/mesh/keys";
 import type { Picker, Result } from "ziran/files/text";
 import { profile } from "../profile/state";

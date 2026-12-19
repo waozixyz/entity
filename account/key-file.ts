@@ -2,13 +2,13 @@ import { decodeHex, encodeHex } from "ziran/bytes/hex";
 import { open as openChacha } from "ziran/crypto/chacha20-poly1305";
 import { cancel, poll, start } from "ziran/crypto/pbkdf2";
 import { open as openXchacha } from "ziran/crypto/xchacha20-poly1305";
-import { startOpenBackup } from "ziran/mesh/backup-operation";
+import { startOpenBackup } from "./encrypted/backup-operation";
 import type {
   BackupOperation,
   BackupResult,
   Derivation
-} from "ziran/mesh/backup-operation";
-import { parseBackup } from "ziran/mesh/backup";
+} from "./encrypted/backup-operation";
+import { parseBackup } from "./encrypted/backup";
 import type { KeyProvider } from "ziran/mesh/keys";
 import { publicId } from "ziran/mesh/keys";
 import { readRecovery } from "ziran/mesh/recovery";

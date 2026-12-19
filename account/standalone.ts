@@ -21,7 +21,7 @@ import {
   startOnlineBackupSave,
   startOnlineBackupStatus,
   startOnlineBackupRemoval
-} from "ziran/mesh/backup-online";
+} from "./encrypted/backup-online";
 import type { BoundSession } from "ziran/mesh/login";
 import { clientIdentity } from "ziran/mesh/client-id";
 import {

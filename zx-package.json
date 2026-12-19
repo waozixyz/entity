@@ -64,6 +64,6 @@
   },
   "hosts": {
     "native": "native.json",
-    "include": ["profile/inbe.h"]
+    "include": ["profile/inbe.h", "account/encrypted/backup.h", "account/encrypted/LICENSE"]
   }
 }

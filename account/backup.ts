@@ -1,5 +1,5 @@
-import { startSealBackup } from "ziran/mesh/backup-operation";
-import type { BackupOperation, Derivation } from "ziran/mesh/backup-operation";
+import { startSealBackup } from "./encrypted/backup-operation";
+import type { BackupOperation, Derivation } from "./encrypted/backup-operation";
 import type { Recovery } from "ziran/mesh/recovery";
 import { rejectedAccount } from "./store";
 import type { AccountChange, AccountOperation, AccountStore } from "./store";

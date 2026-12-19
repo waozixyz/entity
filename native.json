@@ -4,7 +4,11 @@
     "screens/profile.c",
     "account/shared-browser.c",
     "profile/inbe.c",
-    "profile/inbe_sync.c"
+    "profile/inbe_sync.c",
+    "account/encrypted/backup.c",
+    "account/encrypted/backup_operation.c",
+    "account/encrypted/backup_wire.c",
+    "account/encrypted/passphrase.c"
   ],
   "dependencies": [
     "mesh",

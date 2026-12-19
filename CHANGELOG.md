@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move encrypted account backups, online backup requests and password rules into Entity. Existing v3 files and login proofs keep the same format.
+
 - Share authenticated Lumi chat and voice requests through the connected account server, with cancellation when the account or node changes.
 
 - Focus the README on profiles, appearance and account management; preserve
