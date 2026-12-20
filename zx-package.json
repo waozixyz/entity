@@ -59,9 +59,9 @@
     "ziran/http": "a4c305781a5d0c20161fe2de29ee553c37cddb68",
     "ziran/i18n": "897bee9b9e2d92d88b8a0a5ef804f7a05db50bf5",
     "ziran/json": "7c55733234d76516fc74f875e1f7c96949a54e21",
-    "ziran/mesh": "657f8ed06101edb2d700147bd5d0feef614f9afd",
+    "ziran/mesh": "c4d784a4eb33b73baed4ba8b7a09303eeedb6064",
     "ziran/mldsa44": "5c3d8fd0740e34fa2b59e52af26bb4bb1e92f3f4",
-    "ziran/mui": "8548fc9266e690ab4f9458f7c54244183177f7d5",
+    "ziran/mui": "660d36b83b6068fa38c3d660754d7c87b1fc94fd",
     "ziran/oqs": "4b05185c033cb1f82f5d6d745e054a2d2851a4ce",
     "ziran/qr": "4140e7cefe4d0989cc818bfadcc5a1fb8d367466",
     "ziran/rpc": "241940b310b2eeaceb832d2fe9b2fed2de6f5f09",
@@ -69,7 +69,7 @@
     "ziran/sync": "6035dd58af72d9c04c66469778161ca8006716bc",
     "ziran/text": "d07db29b134316318f6d9aa3f6715bc9a2b42dae",
     "ziran/time": "b9f2de4dd5c3b37fd0d169004af1b0363ef1e65e",
-    "ziran/ui": "ca29635d152ab8a9ff0626220934ef6ede389974",
+    "ziran/ui": "c7d047a05cad2b43850e496b9c91c5a030111c51",
     "ziran/x25519": "f929d60c8cc374a783f961125f78adfc8aabc142"
   },
   "hosts": {
