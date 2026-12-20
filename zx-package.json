@@ -42,28 +42,32 @@
     }
   },
   "dependencies": {
-    "ziran/argon2id": "latest",
-    "ziran/bytes": "latest",
-    "ziran/clipboard": "latest",
-    "ziran/crypto": "latest",
-    "ziran/files": "latest",
-    "ziran/host": "latest",
-    "ziran/http": "latest",
-    "ziran/i18n": "latest",
-    "ziran/json": "latest",
-    "ziran/mesh": "latest",
-    "ziran/mldsa44": "latest",
-    "ziran/mui": "latest",
-    "ziran/qr": "latest",
-    "ziran/rpc": "latest",
-    "ziran/storage": "latest",
-    "ziran/sync": "latest",
-    "ziran/text": "latest",
-    "ziran/time": "latest",
-    "ziran/ui": "latest"
+    "ziran/argon2id": "a6c72f4fe16e2b5b52f0cd417eaab1dd512df257",
+    "ziran/bytes": "088119b7cfea01cd8d94c22e28276c6c62181f70",
+    "ziran/clipboard": "5ded791788c9ded9e2316532e5442b1684451648",
+    "ziran/crypto": "c434f24a69c7367d21681fc9241e748db29a639f",
+    "ziran/files": "0f5de0ee1db044e53917db2b2d848cca82e6bb19",
+    "ziran/host": "4b8ff0335328e3eb10b80df78f8194800eaa1f50",
+    "ziran/http": "36eaada058c19339ccabd8ff7bbf94d9894e44fe",
+    "ziran/i18n": "4da0b39e4f75746bdc8908cbcb9ae10e74f1da17",
+    "ziran/json": "12f293fe81eee7357c384f87f4fb953eb97e6230",
+    "ziran/mesh": "a3a28c4682c7f0d40cffcdb9d895fcb5c9e80a8b",
+    "ziran/mldsa44": "5c3d8fd0740e34fa2b59e52af26bb4bb1e92f3f4",
+    "ziran/mui": "c093b270e54f57453e0bfd356fb8862069eaed7b",
+    "ziran/qr": "4140e7cefe4d0989cc818bfadcc5a1fb8d367466",
+    "ziran/rpc": "241940b310b2eeaceb832d2fe9b2fed2de6f5f09",
+    "ziran/storage": "5a751f3d0a6a11fc064b93f194a1a6cb7b06cab6",
+    "ziran/sync": "6035dd58af72d9c04c66469778161ca8006716bc",
+    "ziran/text": "8ed1ff796124cff35e9a72dad2581802b06ed025",
+    "ziran/time": "e62d0bf31d833fb2c38124b0c1f28206ce1b39a9",
+    "ziran/ui": "d63f7cfeac030c71fc209271740e102b3967baa1"
   },
   "hosts": {
     "native": "native.json",
-    "include": ["profile/inbe.h", "account/encrypted/backup.h", "account/encrypted/LICENSE"]
+    "include": [
+      "profile/inbe.h",
+      "account/encrypted/backup.h",
+      "account/encrypted/LICENSE"
+    ]
   }
 }
