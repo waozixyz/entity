@@ -149,6 +149,7 @@ const node = {
   sessions: {} as { [token: string]: { account: string; client: string } },
   nonces: {} as { [nonce: string]: boolean },
   dropNext: "",
+  down: false,
   time: 1000,
   log: [] as string[]
 };
@@ -376,6 +377,9 @@ function transport() {
   const replies: { status: number; body: string }[] = [];
   return {
     start: (request: Request): Result => {
+      if (node.down) {
+        return { state: "error", error: "network" } as Result;
+      }
       replies.push(handle(request));
       return { state: "started", id: replies.length } as Result;
     },
@@ -658,6 +662,23 @@ function signOutKeepsKey(owner: AccountKeys) {
   check(store.retained(owner.accountId) === undefined, "retained slot cleared");
 }
 
+// Offline sign-out still finishes locally and keeps the key.
+function offlineSignOut(owner: AccountKeys) {
+  check(accountOwner.value === owner.accountId, "signed in before going offline");
+  node.down = true;
+  openSignOut();
+  confirmSignOut();
+  settle();
+  for (let i = 0; i < 100 && notice() === ""; i++) {
+    pollServer();
+  }
+  node.down = false;
+  check(notice() === "signed_out_offline", "offline sign-out notice: " + notice());
+  serverNotice.value = "";
+  check(accountOwner.value === "", "signed out locally");
+  check(store.retained(owner.accountId) !== undefined, "key kept offline");
+}
+
 function oldServer() {
   device();
   node.capability = false;
@@ -857,6 +878,16 @@ export function main(): void {
   changePassword(owner);
   signOutKeepsKey(owner);
   pinFlows(owner);
+  // The lockout removed the key from this device: sign in with the key file.
+  signIn("mira", "Ünïcode pass");
+  check(serverScreen.value === "need-key", "key file needed after lockout");
+  nextOpen = writeRecovery({ keys: owner, context: "" }) as string;
+  nextName = "entity-mira.key";
+  importKey(picker);
+  settle();
+  confirmImport();
+  settle();
+  offlineSignOut(owner);
   oldServer();
   print("PASS Entity account management flows");
 }
