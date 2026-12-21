@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add frozen collection declarations with node grammar validation and fixed encrypted record conformance vectors.
+
 - Move Entity record encryption and seed derivation into the Entity package, preserving existing wire bytes.
 
 - Align the reusable package with Mesh's explicit portable Daochi request wire

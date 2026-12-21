@@ -265,3 +265,19 @@ own frames and stops it on account changes. `inbe.c` implements the v6 request,
 cursor and encrypted record layout behind the typed `inbe-cursor.ts`,
 `inbe-record.ts` and `inbe-wire.ts`. Each store owns its outbox, staged pages,
 durable commits and collection-specific document rules.
+
+## Collection registry
+
+Import `defineCollections` from `waozi/entity/collections` and declare
+`{ app, version, kinds: [{ name, schema, keyId, doc }] }`. The returned frozen
+array and entries preserve declaration order and include `collection` as
+`private.<app>.v<n>.<name>`. Invalid node hierarchy names and duplicates throw
+at declaration time. Input objects are copied before freezing.
+
+`entityCollections` declares profile, game-progress, levels, photos and albums.
+Profile also carries appearance and picture-unlock documents; its primary
+schema is `entity.profile.v1`. These are descriptive declarations: existing
+record APIs still encode, validate, seal and open records. The registry makes
+no migrations or wire changes. Habits keeps its existing seven collection,
+group and schema positions. Fixed synthetic-key vectors exercise the released
+`daochi-record-v1` envelope; they do not change Habits' existing Inbe v6 codec.
