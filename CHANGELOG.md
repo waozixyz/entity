@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Verify two native profile devices against an isolated Mesh node, including offline conflicts, first-pull readiness and restart persistence.
+
 - Pin the current Ziran module cohort, including the Lua-free `host 14319703`, Mesh `640f6d30` and `math` for JSON.
 
 - Manage the account with a server password. One form creates an account or
