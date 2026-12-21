@@ -119,3 +119,18 @@ pin_locked|For mange forkerte pinkoder. Importér din nøglefil for at bruge den
 pin_set|Pinkode angivet
 pin_changed|Pinkode ændret
 pin_off|Pinkode slået fra
+add_device|Tilføj en enhed
+pair_device|Par med en anden enhed
+pair_show_message|Vælg "Par med en anden enhed" på den nye enhed, og scan denne kode.
+pair_scan_message|Vælg "Tilføj en enhed" på din enhed, der er logget ind. Scan dens kode, eller indsæt den her.
+pair_code|Parringskode
+pair_continue|Fortsæt
+pair_compare|Tjek, at begge enheder viser dette tal.
+pair_waiting|Venter på den anden enhed…
+pair_received|Kontoen er modtaget. Bekræft for at bruge den på denne enhed.
+pair_confirm|Bekræft
+pair_sent|Kontoen er sendt til den nye enhed
+pair_camera_denied|Giv kameraet lov til at scanne koden, eller indsæt den.
+camera_settings|Kameraindstillinger
+error_pair_code|Dette er ikke en parringskode til denne server.
+error_pair|Parringen stoppede. Start forfra på begge enheder.

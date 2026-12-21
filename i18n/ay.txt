@@ -119,3 +119,18 @@ pin_locked|Walja jan chiqa PIN-anaka. Llave archivom apantam aka cuenta akan may
 pin_set|PIN uchatawa
 pin_changed|PIN mayjt’ayatawa
 pin_off|PIN jiwt’ayatawa
+add_device|Aparato yapxataña
+pair_device|Yaqha aparatomp mayachaña
+pair_show_message|Machaq aparatona, "Yaqha aparatomp mayachaña" ajllim, ukat aka código escaneam.
+pair_scan_message|Mantat aparatomana, "Aparato yapxataña" ajllim. Códigop escaneam jan ukax akar uchant'am.
+pair_code|Mayachañ código
+pair_continue|Sarantaña
+pair_compare|Pä aparatonakax aka jakhu uñacht'ayatap uñakipam.
+pair_waiting|Yaqha aparato suyaskiwa…
+pair_received|Cuentax katuqatawa. Aka aparaton apnaqañatakix chiqancham.
+pair_confirm|Chiqanchaña
+pair_sent|Cuentax machaq aparatoruw apayatawa
+pair_camera_denied|Camarar código escaneañapatak jaysam, jan ukax código uchant'am.
+camera_settings|Camara wakicht'awinaka
+error_pair_code|Akax janiw aka servidorataki mayachañ códigokiti.
+error_pair|Mayachañax sayt'iwa. Pä aparatonakan mayampi qalltam.

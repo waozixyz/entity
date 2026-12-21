@@ -119,3 +119,18 @@ pin_locked|Kakehan PIN salah. Impor file kuncimu supaya bisa nggunakake akun iki
 pin_set|PIN wis diatur
 pin_changed|PIN wis diganti
 pin_off|PIN wis dipateni
+add_device|Tambah piranti
+pair_device|Sambungake karo piranti liya
+pair_show_message|Ing piranti anyar, pilih "Sambungake karo piranti liya" banjur pindai kode iki.
+pair_scan_message|Ing piranti sing wis mlebu, pilih "Tambah piranti". Pindai kodene utawa tempel ing kene.
+pair_code|Kode sambungan
+pair_continue|Terusake
+pair_compare|Priksa manawa piranti loro-lorone nuduhake angka iki.
+pair_waiting|Ngenteni piranti liyane…
+pair_received|Akun wis ditampa. Konfirmasi kanggo nggunakake ing piranti iki.
+pair_confirm|Konfirmasi
+pair_sent|Akun wis dikirim menyang piranti anyar
+pair_camera_denied|Idini kamera mindai kode, utawa tempel kodene.
+camera_settings|Setelan kamera
+error_pair_code|Iki dudu kode sambungan kanggo server iki.
+error_pair|Sambungan mandheg. Wiwiti maneh ing piranti loro-lorone.

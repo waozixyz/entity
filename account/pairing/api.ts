@@ -28,6 +28,10 @@ export interface PairingOptions {
   keys: KeyProvider;
   now: () => number; // Seconds; non-finite and backward readings fail closed.
   current: () => boolean; // Selected account, physical device and node revision.
+  // Hands a received account to the host instead of selecting it. The host
+  // then selects it itself, as after a key file, so the receiving device may
+  // already have another account selected. Returning false fails the exchange.
+  deliver?: (recovery: Recovery) => boolean;
 }
 export interface PairingSnapshot {
   state:
@@ -256,7 +260,7 @@ export function startPairing(
     }
     role = shows === sends ? "sender" : "receiver";
     if (
-      (role === "receiver" && owner !== "") ||
+      (role === "receiver" && owner !== "" && options.deliver === undefined) ||
       (role === "sender" && owner === "")
     )
       throw new Error("account-state");
@@ -329,6 +333,14 @@ export function startPairing(
         }
         if (state === "received" && pending !== undefined) {
           stop();
+          if (options.deliver !== undefined) {
+            const received = pending;
+            pending = undefined;
+            if (!options.deliver(received)) throw new Error("refused");
+            clear();
+            state = "completed";
+            return;
+          }
           importing = options.store.select(pending.keys, {
             expectedOwner: "",
             keepProfile: true,

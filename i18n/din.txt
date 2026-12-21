@@ -119,3 +119,18 @@ pin_locked|PIN cïï yic aa juëc apɛi. Lɔ̈k fayil de kɛ̈ŋdu thïn ba akɔ
 pin_set|PIN acï tɔ̈u
 pin_changed|PIN acï waar
 pin_off|PIN acï thiɔ̈k
+add_device|Mat kënë
+pair_device|Mat kek kënë dɛ̈t
+pair_show_message|Në kënë yam, kuany "Mat kek kënë dɛ̈t" ku tïŋ kod kënë.
+pair_scan_message|Në kënë cï yïn lɔ̈ thïn, kuany "Mat kënë". Tïŋ kodde ka tɔ̈u ë tɛn.
+pair_code|Kod de mat
+pair_continue|Lɔ tueŋ
+pair_compare|Tïŋ lɔn käŋ kaarou aa nyuɔɔth nämba kënë.
+pair_waiting|Aye kënë dɛ̈t tiit…
+pair_received|Akɔɔn acï yök. Gɛ̈t ba looi ë kënë yic.
+pair_confirm|Gɛ̈t
+pair_sent|Akɔɔn acï tuɔɔc tënë kënë yam
+pair_camera_denied|Pɛ̈l kamera bï kod tïŋ, ka tɔ̈u kod.
+camera_settings|Käk ke kamera
+error_pair_code|Kënë acïï kod de mat tënë server kënë.
+error_pair|Mat acï kɔ̈ɔ̈c. Jɔɔk ëtënë ë käŋ kaarou yiic.

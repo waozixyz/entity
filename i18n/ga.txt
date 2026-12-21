@@ -119,3 +119,18 @@ pin_locked|An iomarca UAPanna míchearta. Iompórtáil do chomhad eochrach chun 
 pin_set|UAP socraithe
 pin_changed|UAP athraithe
 pin_off|UAP múchta
+add_device|Cuir gléas leis
+pair_device|Péireáil le gléas eile
+pair_show_message|Ar an ngléas nua, roghnaigh "Péireáil le gléas eile" agus scan an cód seo.
+pair_scan_message|Ar do ghléas atá sínithe isteach, roghnaigh "Cuir gléas leis". Scan a chód nó greamaigh anseo é.
+pair_code|Cód péireála
+pair_continue|Lean ar aghaidh
+pair_compare|Seiceáil go dtaispeánann an dá ghléas an uimhir seo.
+pair_waiting|Ag fanacht leis an ngléas eile…
+pair_received|Fuarthas an cuntas. Deimhnigh chun é a úsáid ar an ngléas seo.
+pair_confirm|Deimhnigh
+pair_sent|Seoladh an cuntas chuig an ngléas nua
+pair_camera_denied|Lig don cheamara an cód a scanadh, nó greamaigh é.
+camera_settings|Socruithe ceamara
+error_pair_code|Ní cód péireála don fhreastalaí seo é seo.
+error_pair|Stopadh an phéireáil. Tosaigh arís ar an dá ghléas.

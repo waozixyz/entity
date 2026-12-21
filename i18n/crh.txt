@@ -119,3 +119,18 @@ pin_locked|Pek çoq yañlış PIN-kod. Bu esapnı mında kene qullanmaq içün a
 pin_set|PIN-kod belgilendi
 pin_changed|PIN-kod deñiştirildi
 pin_off|PIN-kod söndürildi
+add_device|Cihaz qoş
+pair_device|Başqa cihaz ile bağla
+pair_show_message|Yañı cihazda "Başqa cihaz ile bağla" saylañız ve bu kodnı skanerleñiz.
+pair_scan_message|Kirgen cihazıñızda "Cihaz qoş" saylañız. Onıñ kodunı skanerleñiz ya da mında yapıştırıñız.
+pair_code|Bağlav kodu
+pair_continue|Devam et
+pair_compare|Eki cihaz da bu sayını köstergenini teşkeriñiz.
+pair_waiting|Diger cihaz beklene…
+pair_received|Esap alındı. Onı bu cihazda qullanmaq içün tasdıqlañız.
+pair_confirm|Tasdıqla
+pair_sent|Esap yañı cihazğa yiberildi
+pair_camera_denied|Kamerağa kodnı skanerlemege izin beriñiz ya da kodnı yapıştırıñız.
+camera_settings|Kamera sazlamaları
+error_pair_code|Bu, bu server içün bağlav kodu degil.
+error_pair|Bağlav toqtadı. Eki cihazda da yañıdan başlañız.

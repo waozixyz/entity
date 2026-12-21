@@ -119,3 +119,18 @@ pin_locked|PIN enkyamu nnyingi nnyo. Yingiza fayiro y'ekisumuluzo kyo okukozesa 
 pin_set|PIN eteekeddwawo
 pin_changed|PIN ekyusiddwa
 pin_off|PIN eggyiddwako
+add_device|Yongerako ekyuma
+pair_device|Gatta n'ekyuma ekirala
+pair_show_message|Ku kyuma ekipya, londa "Gatta n'ekyuma ekirala" olwo sikaana koodi eno.
+pair_scan_message|Ku kyuma kyo ekiyingidde, londa "Yongerako ekyuma". Sikaana koodi yaakyo oba giteeke wano.
+pair_code|Koodi y'okugatta
+pair_continue|Weyongereyo
+pair_compare|Kakasa nti ebyuma byombi biraga ennamba eno.
+pair_waiting|Tulindiridde ekyuma ekirala…
+pair_received|Akawunti efuniddwa. Kakasa okugikozesa ku kyuma kino.
+pair_confirm|Kakasa
+pair_sent|Akawunti eweerezeddwa ku kyuma ekipya
+pair_camera_denied|Kkiriza kamera esikaane koodi, oba giteekemu.
+camera_settings|Enteekateeka za kamera
+error_pair_code|Eno si koodi y'okugatta eya seva eno.
+error_pair|Okugatta kuyimiridde. Ddamu otandike ku byuma byombi.

@@ -119,3 +119,18 @@ pin_locked|PIN dik lo a tam lutuk. He account hi hetah hian hman leh turin i key
 pin_set|PIN siam a ni ta
 pin_changed|PIN thlak a ni ta
 pin_off|PIN off a ni ta
+add_device|Device belh rawh
+pair_device|Device dang nen zawm rawh
+pair_show_message|Device thar-ah "Device dang nen zawm rawh" thlang la, he code hi scan rawh.
+pair_scan_message|I lût tawhna device-ah "Device belh rawh" thlang rawh. A code kha scan rawh emaw hetah paste rawh.
+pair_code|Zawmna code
+pair_continue|Chhunzawm rawh
+pair_compare|Device pahnih hian he number hi an lantir tih enfiah rawh.
+pair_waiting|Device dang nghak mek…
+pair_received|Account dawn a ni ta. He device-ah hman turin nemnghet rawh.
+pair_confirm|Nemnghet rawh
+pair_sent|Account chu device thar-ah thawn a ni ta
+pair_camera_denied|Camera-in code a scan theih nan phalna pe rawh, emaw code paste rawh.
+camera_settings|Camera siamrem
+error_pair_code|Hei hi he server tana zawmna code a ni lo.
+error_pair|Zawmna a tâwp ta. Device pahnih-ah tan ṭhar leh rawh.

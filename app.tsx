@@ -7,12 +7,40 @@ import {
   systemLanguage
 } from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
+import { connectPairingScanner } from "./account/server";
+import type { ScanStatus } from "./account/server";
+import * as camera from "ziran/camera/camera";
+import { decodeImage } from "ziran/qr/frame";
+import type { Resource } from "ziran";
 import { NativeProfileScreen } from "./screens/native-profile";
 import { profileLanguage, profilePicture } from "./profile/state";
 import { copyPicture } from "./pictures/choice";
 
 const appearance = profileTheme();
 const frameAccounts = startStandaloneAccounts();
+// Only the Entity app ships the camera; hosts that embed Entity pair by
+// pasting the code.
+function scanStatus(status: camera.Status): ScanStatus {
+  return {
+    state: status.state,
+    reason: status.reason,
+    frame: status.frame,
+    preview: status.preview as Resource | undefined,
+    luma: status.luma
+  };
+}
+connectPairingScanner({
+  open: () => scanStatus(camera.open("back")),
+  poll: () => scanStatus(camera.poll()),
+  close: () => {
+    camera.close();
+  },
+  settings: () => scanStatus(camera.openSettings()),
+  decode: (luma) => {
+    const read = decodeImage(luma);
+    return read.ok ? (read as { ok: true; text: string }).text : "";
+  }
+});
 const pictureApp = signal("entity");
 
 export function EntityService(request: string): string {

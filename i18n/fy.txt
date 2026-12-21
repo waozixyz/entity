@@ -119,3 +119,18 @@ pin_locked|Te folle ferkearde PIN's. Ymportearje dyn kaaitriem om dit account hj
 pin_set|PIN ynsteld
 pin_changed|PIN wizige
 pin_off|PIN útset
+add_device|Apparaat tafoegje
+pair_device|Keppelje mei in oar apparaat
+pair_show_message|Kies op it nije apparaat "Keppelje mei in oar apparaat" en scan dizze koade.
+pair_scan_message|Kies op dyn oanmelde apparaat "Apparaat tafoegje". Scan de koade dêrfan of plak him hjir.
+pair_code|Keppelkoade
+pair_continue|Trochgean
+pair_compare|Kontrolearje dat beide apparaten dit nûmer sjen litte.
+pair_waiting|Wachtsje op it oare apparaat…
+pair_received|Account ûntfongen. Befêstigje om it op dit apparaat te brûken.
+pair_confirm|Befêstigje
+pair_sent|Account nei it nije apparaat stjoerd
+pair_camera_denied|Lit de kamera de koade scanne, of plak him.
+camera_settings|Kamera-ynstellingen
+error_pair_code|Dit is gjin keppelkoade foar dizze tsjinner.
+error_pair|Keppeljen stoppe. Begjin op beide apparaten opnij.

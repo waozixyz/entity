@@ -119,3 +119,18 @@ pin_locked|Bahat tumang PIN salah. Impor ma file kuncimu ase boi igunahon akun o
 pin_set|PIN domma iatur
 pin_changed|PIN domma igantih
 pin_off|PIN domma ipamatei
+add_device|Tambahi perangkat
+pair_device|Sambungkon pakon perangkat na legan
+pair_show_message|I perangkat na baru, pilih ma "Sambungkon pakon perangkat na legan" anjaha pindai kode on.
+pair_scan_message|I perangkat na domma masuk, pilih ma "Tambahi perangkat". Pindai kodeni atap tempel i son.
+pair_code|Kode sambungan
+pair_continue|Lanjutkon
+pair_compare|Pastihon dua perangkat ai patuduhkon angka on.
+pair_waiting|Manatap perangkat na legan…
+pair_received|Akun domma itarima. Konfirmasi ase igunahon i perangkat on.
+pair_confirm|Konfirmasi
+pair_sent|Akun domma ikirim hu perangkat na baru
+pair_camera_denied|Bere ma izin hu kamera mamindai kode, atap tempel kodeni.
+camera_settings|Setelan kamera
+error_pair_code|On lang kode sambungan bani server on.
+error_pair|Sambungan marhenti. Mulai ma use i dua perangkat ai.

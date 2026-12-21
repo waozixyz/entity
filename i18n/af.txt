@@ -119,3 +119,18 @@ pin_locked|Te veel verkeerde PIN'e. Voer jou sleutellêer in om hierdie rekening
 pin_set|PIN gestel
 pin_changed|PIN verander
 pin_off|PIN afgeskakel
+add_device|Voeg 'n toestel by
+pair_device|Koppel met 'n ander toestel
+pair_show_message|Kies "Koppel met 'n ander toestel" op die nuwe toestel en skandeer hierdie kode.
+pair_scan_message|Kies "Voeg 'n toestel by" op jou aangemelde toestel. Skandeer sy kode of plak dit hier.
+pair_code|Koppelkode
+pair_continue|Gaan voort
+pair_compare|Maak seker albei toestelle wys hierdie getal.
+pair_waiting|Wag vir die ander toestel…
+pair_received|Rekening ontvang. Bevestig om dit op hierdie toestel te gebruik.
+pair_confirm|Bevestig
+pair_sent|Rekening na die nuwe toestel gestuur
+pair_camera_denied|Laat die kamera toe om die kode te skandeer, of plak dit.
+camera_settings|Kamera-instellings
+error_pair_code|Dit is nie 'n koppelkode vir hierdie bediener nie.
+error_pair|Koppeling het gestop. Begin weer op albei toestelle.

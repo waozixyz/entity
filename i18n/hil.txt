@@ -119,3 +119,18 @@ pin_locked|Madamo gid nga sala nga PIN. I-import ang imo key file agod magamit l
 pin_set|Nabutang ang PIN
 pin_changed|Nabag-o ang PIN
 pin_off|Napatay ang PIN
+add_device|Magdugang sang device
+pair_device|Ipares sa iban nga device
+pair_show_message|Sa bag-o nga device, pilia ang "Ipares sa iban nga device" kag i-scan ini nga code.
+pair_scan_message|Sa imo device nga naka-sign in, pilia ang "Magdugang sang device". I-scan ang code sini ukon i-paste diri.
+pair_code|Code sang pagpares
+pair_continue|Padayon
+pair_compare|Siguroha nga ang duha ka device nagapakita sini nga numero.
+pair_waiting|Nagahulat sa isa ka device…
+pair_received|Nabaton ang account. Kumpirmaha agod magamit ini sa sini nga device.
+pair_confirm|Kumpirmaha
+pair_sent|Napadala ang account sa bag-o nga device
+pair_camera_denied|Tuguti ang camera nga mag-scan sang code, ukon i-paste ini.
+camera_settings|Mga setting sang camera
+error_pair_code|Indi ini code sang pagpares para sa sini nga server.
+error_pair|Nauntat ang pagpares. Sugod liwat sa duha ka device.

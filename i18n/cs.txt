@@ -119,3 +119,18 @@ pin_locked|Příliš mnoho chybných PIN. Importujte soubor s klíčem, abyste t
 pin_set|PIN nastaven
 pin_changed|PIN změněn
 pin_off|PIN vypnut
+add_device|Přidat zařízení
+pair_device|Spárovat s jiným zařízením
+pair_show_message|Na novém zařízení zvolte „Spárovat s jiným zařízením“ a naskenujte tento kód.
+pair_scan_message|Na přihlášeném zařízení zvolte „Přidat zařízení“. Naskenujte jeho kód nebo ho sem vložte.
+pair_code|Párovací kód
+pair_continue|Pokračovat
+pair_compare|Zkontrolujte, že obě zařízení ukazují toto číslo.
+pair_waiting|Čeká se na druhé zařízení…
+pair_received|Účet přijat. Potvrďte, abyste ho mohli používat na tomto zařízení.
+pair_confirm|Potvrdit
+pair_sent|Účet odeslán do nového zařízení
+pair_camera_denied|Povolte fotoaparátu naskenovat kód, nebo ho vložte.
+camera_settings|Nastavení fotoaparátu
+error_pair_code|Toto není párovací kód pro tento server.
+error_pair|Párování se zastavilo. Začněte znovu na obou zařízeních.

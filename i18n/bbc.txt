@@ -119,3 +119,18 @@ pin_locked|Torop hian PIN sala. Impor ma file kuncim asa boi dipangke akun on di
 pin_set|Nunga diatur PIN
 pin_changed|Nunga diganti PIN
 pin_off|Nunga dipamate PIN
+add_device|Tambai perangkat
+pair_device|Sambungkon tu perangkat na asing
+pair_show_message|Di perangkat na imbaru, pillit ma "Sambungkon tu perangkat na asing" jala pindai kode on.
+pair_scan_message|Di perangkat na nunga masuk, pillit ma "Tambai perangkat". Pindai kodena manang tempel di son.
+pair_code|Kode sambungan
+pair_continue|Lanjuthon
+pair_compare|Pastihon dua perangkat i patudoshon angka on.
+pair_waiting|Paima perangkat na asing…
+pair_received|Nunga dijalo akun. Konfirmasi asa dipangke di perangkat on.
+pair_confirm|Konfirmasi
+pair_sent|Nunga dikirim akun tu perangkat na imbaru
+pair_camera_denied|Lehon ma izin tu kamera mamindai kode, manang tempel kodena.
+camera_settings|Setelan kamera
+error_pair_code|On ndada kode sambungan tu server on.
+error_pair|Mangonjar sambungan. Mulai ma muse di dua perangkat i.

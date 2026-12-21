@@ -13,11 +13,22 @@ import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { now } from "ziran/time/time";
 import { accountStore } from "./account/store";
+import { startPairing } from "./account/pairing/api";
+import type { PairingOperation } from "./account/pairing/api";
+import { boundTransport } from "./account/pairing/bound";
 import type { AccountStore } from "./account/store";
 import { accountOwner, accountStatus, connectAccounts, pollAccounts, syncScope } from "./account/state";
 import {
   confirmImport,
+  confirmPairing,
   confirmSignOut,
+  openAddDevice,
+  openPairDevice,
+  pairCode,
+  pairComparison,
+  pairInput,
+  pairState,
+  submitPairCode,
   connectServer,
   exportKey,
   importKey,
@@ -165,6 +176,27 @@ function settle() {
   throw new Error("flow did not settle at " + serverScreen.value);
 }
 
+// The other device of a pairing runs the pairing API on its own store.
+function pairWith(target: Device, mode: "show" | "scan", code: string): PairingOperation {
+  return startPairing(
+    { mode, code, origin, store: target.store, keys, now, current: () => true },
+    boundTransport(origin, transport) as typeof transport
+  );
+}
+
+function exchange(other: PairingOperation, until: () => boolean, what: string) {
+  const deadline = Date.now() + 30000;
+  while (Date.now() < deadline) {
+    if (until()) {
+      return;
+    }
+    other.poll();
+    pollAccounts();
+    pollServer();
+  }
+  throw new Error(what + ": " + pairState.value + " / " + JSON.stringify(other.snapshot()));
+}
+
 function form(open: () => void, at: string, name: string, password: string) {
   open();
   originText.value = at;
@@ -240,6 +272,42 @@ export function main(): void {
   check(notice() === "signed_out", "online sign-out: " + notice());
   check(accountOwner.value === "" && b.store.retained(owner) !== undefined, "key retained");
   check(token !== "", "had a session");
+  // Pairing through the node's link relay. Device D signs in with the
+  // password and receives the key from device A instead of a file.
+  const d = device();
+  use(d);
+  form(openSignIn, origin, username, "x");
+  submitSignIn();
+  settle();
+  check(serverScreen.value === "need-key", "D needs the key: " + errorText());
+  openPairDevice();
+  const fromA = pairWith(a, "show", "");
+  check(fromA.snapshot().state === "pending", "A shows a code: " + fromA.snapshot().error);
+  pairInput.value = fromA.snapshot().code;
+  submitPairCode();
+  check(errorText() === "" && pairComparison.value.length === 6, "D shows digits: " + errorText());
+  exchange(fromA, () => fromA.snapshot().state === "confirmation-ready", "A digits");
+  check(fromA.snapshot().comparison === pairComparison.value, "same digits on A and D");
+  fromA.confirm();
+  exchange(fromA, () => pairState.value === "received", "D receives");
+  confirmPairing();
+  settle();
+  check(errorText() === "", "D login: " + errorText());
+  check(accountOwner.value === owner && d.session.value !== undefined, "D signed in with A's key");
+  // Device D adds an empty device E through the controller.
+  const e = device();
+  openAddDevice();
+  check(serverScreen.value === "pair-show" && pairCode.value !== "", "D shows a code");
+  const toE = pairWith(e, "scan", pairCode.value);
+  exchange(toE, () => pairState.value === "confirmation-ready", "D digits");
+  check(toE.snapshot().comparison === pairComparison.value, "same digits on D and E");
+  confirmPairing();
+  exchange(toE, () => toE.snapshot().state === "received", "E receives");
+  check(notice() === "pair_sent", "D sent: " + notice());
+  toE.confirm();
+  exchange(toE, () => toE.snapshot().state === "completed", "E imports");
+  const onE = e.store.read();
+  check(onE.ok && onE.keys !== undefined && onE.keys.accountId === owner, "E has the account");
   // An old node keeps local state and offers no password.
   const c = device();
   use(c);

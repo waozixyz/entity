@@ -119,3 +119,18 @@ pin_locked|Tro da malĝustaj PIN-oj. Importu vian ŝlosilan dosieron por denove 
 pin_set|PIN agordita
 pin_changed|PIN ŝanĝita
 pin_off|PIN malŝaltita
+add_device|Aldoni aparaton
+pair_device|Parigi kun alia aparato
+pair_show_message|En la nova aparato elektu „Parigi kun alia aparato“ kaj skanu ĉi tiun kodon.
+pair_scan_message|En via ensalutinta aparato elektu „Aldoni aparaton“. Skanu ĝian kodon aŭ algluu ĝin ĉi tie.
+pair_code|Pariga kodo
+pair_continue|Daŭrigi
+pair_compare|Kontrolu, ke ambaŭ aparatoj montras ĉi tiun nombron.
+pair_waiting|Atendante la alian aparaton…
+pair_received|Konto ricevita. Konfirmu por uzi ĝin en ĉi tiu aparato.
+pair_confirm|Konfirmi
+pair_sent|Konto sendita al la nova aparato
+pair_camera_denied|Permesu al la fotilo skani la kodon, aŭ algluu ĝin.
+camera_settings|Agordoj de fotilo
+error_pair_code|Ĉi tio ne estas pariga kodo por ĉi tiu servilo.
+error_pair|Parigo ĉesis. Rekomencu en ambaŭ aparatoj.

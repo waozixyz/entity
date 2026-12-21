@@ -119,3 +119,18 @@ pin_locked|Adu unay ti biddut a PIN. I-import ti key file-mo tapno mausar manen 
 pin_set|Naikabil ti PIN
 pin_changed|Nabaliwan ti PIN
 pin_off|Naiddep ti PIN
+add_device|Agnayon iti device
+pair_device|Ipares iti sabali a device
+pair_show_message|Iti baro a device, pilien ti "Ipares iti sabali a device" ket i-scan daytoy a kodigo.
+pair_scan_message|Iti device-mo a nakastrek, pilien ti "Agnayon iti device". I-scan ti kodigona wenno i-paste ditoy.
+pair_code|Kodigo ti panagpares
+pair_continue|Ituloy
+pair_compare|Siguraduen nga ipakita ti dua a device daytoy a numero.
+pair_waiting|Ur-urayen ti sabali a device…
+pair_received|Naawat ti account. Patalgedem tapno mausar iti daytoy a device.
+pair_confirm|Patalgeden
+pair_sent|Naipatulod ti account iti baro a device
+pair_camera_denied|Ipalubos iti camera nga i-scan ti kodigo, wenno i-paste daytoy.
+camera_settings|Dagiti setting ti camera
+error_pair_code|Saan a kodigo ti panagpares daytoy para iti daytoy a server.
+error_pair|Nagsardeng ti panagpares. Mangrugi manen iti dua a device.

@@ -119,3 +119,18 @@ pin_locked|Massa PIN incorrectes. Importa el teu fitxer de clau per tornar a fer
 pin_set|PIN definit
 pin_changed|PIN canviat
 pin_off|PIN desactivat
+add_device|Afegeix un dispositiu
+pair_device|Vincula amb un altre dispositiu
+pair_show_message|Al dispositiu nou, tria «Vincula amb un altre dispositiu» i escaneja aquest codi.
+pair_scan_message|Al dispositiu amb la sessió iniciada, tria «Afegeix un dispositiu». Escaneja’n el codi o enganxa’l aquí.
+pair_code|Codi de vinculació
+pair_continue|Continua
+pair_compare|Comprova que tots dos dispositius mostren aquest número.
+pair_waiting|S’està esperant l’altre dispositiu…
+pair_received|Compte rebut. Confirma per fer-lo servir en aquest dispositiu.
+pair_confirm|Confirma
+pair_sent|Compte enviat al dispositiu nou
+pair_camera_denied|Permet que la càmera escanegi el codi, o enganxa’l.
+camera_settings|Configuració de la càmera
+error_pair_code|Aquest no és un codi de vinculació per a aquest servidor.
+error_pair|La vinculació s’ha aturat. Torna a començar als dos dispositius.

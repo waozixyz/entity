@@ -119,3 +119,18 @@ pin_locked|Le that PIN salah. Impor file kunci droeneuh mangat jeuet neungui aku
 pin_set|PIN ka geuatô
 pin_changed|PIN ka meugantoe
 pin_off|PIN ka geupeumaté
+add_device|Tamah perangkat
+pair_device|Sambông ngon perangkat laén
+pair_show_message|Bak perangkat barô, piléh "Sambông ngon perangkat laén" lheuh nyan pindai kode nyoe.
+pair_scan_message|Bak perangkat droeneuh nyang ka tamöng, piléh "Tamah perangkat". Pindai kode jih atawa tempel disinoe.
+pair_code|Kode sambông
+pair_continue|Lanjut
+pair_compare|Pastikan dua-dua perangkat jipeuleumah angka nyoe.
+pair_waiting|Teungoh preh perangkat laén…
+pair_received|Akun ka geuteurimong. Konfirmasi mangat jeuet neungui bak perangkat nyoe.
+pair_confirm|Konfirmasi
+pair_sent|Akun ka geukirém u perangkat barô
+pair_camera_denied|Peuizin kamera jipindai kode, atawa tempel kode jih.
+camera_settings|Atôran kamera
+error_pair_code|Nyoe kon kode sambông keu server nyoe.
+error_pair|Sambông ka meuhenti. Peumulai lom bak dua-dua perangkat.

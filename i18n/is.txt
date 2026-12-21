@@ -119,3 +119,18 @@ pin_locked|Of mörg röng PIN-númer. Flyttu inn lykilskrána þína til að not
 pin_set|PIN-númer stillt
 pin_changed|PIN-númeri breytt
 pin_off|Slökkt á PIN-númeri
+add_device|Bæta við tæki
+pair_device|Para við annað tæki
+pair_show_message|Veldu „Para við annað tæki“ í nýja tækinu og skannaðu þennan kóða.
+pair_scan_message|Veldu „Bæta við tæki“ í innskráða tækinu. Skannaðu kóðann þess eða límdu hann hér.
+pair_code|Pörunarkóði
+pair_continue|Halda áfram
+pair_compare|Gakktu úr skugga um að bæði tækin sýni þessa tölu.
+pair_waiting|Bíður eftir hinu tækinu…
+pair_received|Reikningur móttekinn. Staðfestu til að nota hann í þessu tæki.
+pair_confirm|Staðfesta
+pair_sent|Reikningur sendur í nýja tækið
+pair_camera_denied|Leyfðu myndavélinni að skanna kóðann, eða límdu hann inn.
+camera_settings|Stillingar myndavélar
+error_pair_code|Þetta er ekki pörunarkóði fyrir þennan þjón.
+error_pair|Pörun stöðvaðist. Byrjaðu aftur í báðum tækjum.

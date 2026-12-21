@@ -119,3 +119,18 @@ pin_locked|Zu viele falsche PINs. Importiere deine Schlüsseldatei, um dieses Ko
 pin_set|PIN festgelegt
 pin_changed|PIN geändert
 pin_off|PIN ausgeschaltet
+add_device|Gerät hinzufügen
+pair_device|Mit einem anderen Gerät koppeln
+pair_show_message|Wähle auf dem neuen Gerät „Mit einem anderen Gerät koppeln“ und scanne diesen Code.
+pair_scan_message|Wähle auf deinem angemeldeten Gerät „Gerät hinzufügen“. Scanne den Code dort oder füge ihn hier ein.
+pair_code|Kopplungscode
+pair_continue|Weiter
+pair_compare|Prüfe, dass beide Geräte diese Zahl anzeigen.
+pair_waiting|Warte auf das andere Gerät…
+pair_received|Konto empfangen. Bestätige, um es auf diesem Gerät zu verwenden.
+pair_confirm|Bestätigen
+pair_sent|Konto an das neue Gerät gesendet
+pair_camera_denied|Erlaube der Kamera, den Code zu scannen, oder füge ihn ein.
+camera_settings|Kameraeinstellungen
+error_pair_code|Das ist kein Kopplungscode für diesen Server.
+error_pair|Kopplung abgebrochen. Starte auf beiden Geräten neu.

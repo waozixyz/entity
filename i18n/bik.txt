@@ -119,3 +119,18 @@ pin_locked|Dakol na marhay na salang PIN. I-import an saimong key file tanganing
 pin_set|Nailaag an PIN
 pin_changed|Naribayan an PIN
 pin_off|Nagadan an PIN
+add_device|Magdagdag nin device
+pair_device|Ipares sa ibang device
+pair_show_message|Sa bagong device, pilion an "Ipares sa ibang device" asin i-scan an code na ini.
+pair_scan_message|Sa saimong device na naka-sign in, pilion an "Magdagdag nin device". I-scan an code kaini o i-paste digdi.
+pair_code|Code kan pagpares
+pair_continue|Magpadagos
+pair_compare|Siguraduhon na an duwang device nagpapahiling kan numerong ini.
+pair_waiting|Naghahalat sa ibang device…
+pair_received|Inako an account. Kumpirmaron tanganing magamit ini sa device na ini.
+pair_confirm|Kumpirmaron
+pair_sent|Ipinadara an account sa bagong device
+pair_camera_denied|Togotan an camera na i-scan an code, o i-paste ini.
+camera_settings|Mga setting kan camera
+error_pair_code|Bakong code kan pagpares ini para sa server na ini.
+error_pair|Nagpundo an pagpares. Magpoon giraray sa duwang device.

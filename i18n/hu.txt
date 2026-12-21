@@ -119,3 +119,18 @@ pin_locked|Túl sok hibás PIN-kód. Importáld a kulcsfájlodat, hogy újra has
 pin_set|PIN-kód beállítva
 pin_changed|PIN-kód módosítva
 pin_off|PIN-kód kikapcsolva
+add_device|Eszköz hozzáadása
+pair_device|Párosítás másik eszközzel
+pair_show_message|Az új eszközön válaszd a „Párosítás másik eszközzel” lehetőséget, és olvasd be ezt a kódot.
+pair_scan_message|A bejelentkezett eszközön válaszd az „Eszköz hozzáadása” lehetőséget. Olvasd be a kódját, vagy illeszd be ide.
+pair_code|Párosítási kód
+pair_continue|Tovább
+pair_compare|Ellenőrizd, hogy mindkét eszköz ezt a számot mutatja.
+pair_waiting|Várakozás a másik eszközre…
+pair_received|A fiók megérkezett. Erősítsd meg, hogy ezen az eszközön használd.
+pair_confirm|Megerősítés
+pair_sent|A fiók elküldve az új eszközre
+pair_camera_denied|Engedd, hogy a kamera beolvassa a kódot, vagy illeszd be.
+camera_settings|Kamerabeállítások
+error_pair_code|Ez nem párosítási kód ehhez a szerverhez.
+error_pair|A párosítás leállt. Kezdd újra mindkét eszközön.

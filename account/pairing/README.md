@@ -26,7 +26,11 @@ Snapshots contain only state, role, code, comparison and error, and are copies.
 Received keys remain internal. Import calls `store.select` with `expectedOwner:
 ""`, `keepProfile:true`, `created:false` and recovery context only. It supplies no
 recovery node or sync permission. Hosts must keep sync off and obtain independent
-permission for every node. Import refuses an already selected account.
+permission for every node. Import refuses an already selected account. A host that selects the account
+itself passes `deliver`: the receiver's confirmation then hands it the verified
+recovery instead of calling `store.select`, completes when `deliver` returns
+true and fails with `refused` otherwise. Entity uses this to continue a password
+sign-in exactly as after a key file.
 
 Cancel discards pending received material, cancels outstanding transport work
 and closes the relay mailbox. Continue polling a pending close to drain it.

@@ -119,3 +119,18 @@ pin_locked|Nui loa nā PIN hewa. E hoʻokomo i kāu waihona kī no ka hoʻohana 
 pin_set|Ua hoʻonoho ʻia ka PIN
 pin_changed|Ua hoʻololi ʻia ka PIN
 pin_off|Ua hoʻopio ʻia ka PIN
+add_device|Hoʻohui i hāmeʻa
+pair_device|Hoʻopili me kekahi hāmeʻa ʻē aʻe
+pair_show_message|Ma ka hāmeʻa hou, e koho i "Hoʻopili me kekahi hāmeʻa ʻē aʻe" a e kāpana i kēia helu.
+pair_scan_message|Ma kāu hāmeʻa i komo ʻia, e koho i "Hoʻohui i hāmeʻa". E kāpana i kona helu a i ʻole e hoʻopili ma ʻaneʻi.
+pair_code|Helu hoʻopili
+pair_continue|Hoʻomau
+pair_compare|E nānā i ka hōʻike ʻana o nā hāmeʻa ʻelua i kēia helu.
+pair_waiting|E kali ana i kekahi hāmeʻa…
+pair_received|Ua loaʻa ka moʻokāki. E hōʻoia no ka hoʻohana ʻana ma kēia hāmeʻa.
+pair_confirm|Hōʻoia
+pair_sent|Ua hoʻouna ʻia ka moʻokāki i ka hāmeʻa hou
+pair_camera_denied|E ʻae i ke kāmela e kāpana i ka helu, a i ʻole e hoʻopili iā ia.
+camera_settings|Nā hoʻonohonoho kāmela
+error_pair_code|ʻAʻole kēia he helu hoʻopili no kēia kikowaena.
+error_pair|Ua kū ka hoʻopili ʻana. E hoʻomaka hou ma nā hāmeʻa ʻelua.

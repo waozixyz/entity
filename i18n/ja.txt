@@ -119,3 +119,18 @@ pin_locked|PIN の誤りが多すぎます。ここでこのアカウントを�
 pin_set|PIN を設定しました
 pin_changed|PIN を変更しました
 pin_off|PIN をオフにしました
+add_device|デバイスを追加
+pair_device|別のデバイスとペアリング
+pair_show_message|新しいデバイスで「別のデバイスとペアリング」を選び、このコードをスキャンしてください。
+pair_scan_message|サインイン済みのデバイスで「デバイスを追加」を選んでください。そのコードをスキャンするか、ここに貼り付けます。
+pair_code|ペアリングコード
+pair_continue|続行
+pair_compare|両方のデバイスにこの数字が表示されていることを確認してください。
+pair_waiting|もう一方のデバイスを待っています…
+pair_received|アカウントを受信しました。このデバイスで使うには確認してください。
+pair_confirm|確認
+pair_sent|新しいデバイスにアカウントを送信しました
+pair_camera_denied|カメラでコードをスキャンできるよう許可するか、コードを貼り付けてください。
+camera_settings|カメラの設定
+error_pair_code|このサーバーのペアリングコードではありません。
+error_pair|ペアリングが中断されました。両方のデバイスでやり直してください。

@@ -119,3 +119,18 @@ pin_locked|Terlalu banyak PIN salah. Impor file kunci Anda untuk menggunakan aku
 pin_set|PIN diatur
 pin_changed|PIN diubah
 pin_off|PIN dinonaktifkan
+add_device|Tambahkan perangkat
+pair_device|Sambungkan dengan perangkat lain
+pair_show_message|Di perangkat baru, pilih "Sambungkan dengan perangkat lain" lalu pindai kode ini.
+pair_scan_message|Di perangkat Anda yang sudah masuk, pilih "Tambahkan perangkat". Pindai kodenya atau tempel di sini.
+pair_code|Kode penyambungan
+pair_continue|Lanjutkan
+pair_compare|Pastikan kedua perangkat menampilkan angka ini.
+pair_waiting|Menunggu perangkat lain…
+pair_received|Akun diterima. Konfirmasi untuk menggunakannya di perangkat ini.
+pair_confirm|Konfirmasi
+pair_sent|Akun dikirim ke perangkat baru
+pair_camera_denied|Izinkan kamera memindai kode, atau tempel kodenya.
+camera_settings|Setelan kamera
+error_pair_code|Ini bukan kode penyambungan untuk server ini.
+error_pair|Penyambungan berhenti. Mulai lagi di kedua perangkat.

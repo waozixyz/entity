@@ -119,3 +119,18 @@ pin_locked|PIN ni ejaaa lɛ fa tsɔ. Kɛ o-safi faili lɛ ba koni okɛ akɔntaab
 pin_set|Afɔ PIN shi
 pin_changed|Atsake PIN
 pin_off|Agbe PIN
+add_device|Fa nɔ ko he
+pair_device|Kɛ nɔ kroko atsa
+pair_show_message|Yɛ nɔ hee lɛ nɔ, hala "Kɛ nɔ kroko atsa" ni okwɛ kood nɛɛ.
+pair_scan_message|Yɛ o-nɔ ni obote mli lɛ nɔ, hala "Fa nɔ ko he". Kwɛ ekood lɛ loo owo biɛ.
+pair_code|Kood ni akɛtsaa
+pair_continue|Ya nɔ
+pair_compare|Kwɛmɔ akɛ nɔ enyɔ lɛ fɛɛ tsɔɔ nɔmba nɛɛ.
+pair_waiting|Miimɛ nɔ kroko lɛ…
+pair_received|Ana akɔntaabuu lɛ. Kwɛmɔ koni okɛtsu nii yɛ nɔ nɛɛ nɔ.
+pair_confirm|Kwɛmɔ
+pair_sent|Atsu akɔntaabuu lɛ kɛya nɔ hee lɛ nɔ
+pair_camera_denied|Ŋmɛ kamera lɛ gbɛ ni ekwɛ kood lɛ, loo owo kood lɛ.
+camera_settings|Kamera tsɔɔmɔi
+error_pair_code|Enɛ jeee kood ni akɛtsaa yɛ sɛva nɛɛ nɔ.
+error_pair|Tsaamɔ lɛ edamɔ shi. Je shishi ekoŋŋ yɛ nɔ enyɔ lɛ fɛɛ nɔ.

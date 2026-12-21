@@ -119,3 +119,18 @@ pin_locked|Zu viel falsche PINs. Importier dayn Schlüsseldatei, fer das Konto d
 pin_set|PIN festgeleht
 pin_changed|PIN geännert
 pin_off|PIN ausgeschalt
+add_device|Gerät dezu tun
+pair_device|Mit en annre Gerät koppele
+pair_show_message|Wähl uf dem neie Gerät „Mit en annre Gerät koppele“ un scann den Code.
+pair_scan_message|Wähl uf dayn aangemellte Gerät „Gerät dezu tun“. Scann sein Code orrer klebb ne doo ein.
+pair_code|Koppelcode
+pair_continue|Weiter
+pair_compare|Guck, dass beide Geräte die Zahl zeiche.
+pair_waiting|Waart uf das annre Gerät…
+pair_received|Konto kriet. Bestätich, fer’s uf dem Gerät zu benutze.
+pair_confirm|Bestätiche
+pair_sent|Konto ans neie Gerät geschickt
+pair_camera_denied|Erlaub der Kamera, den Code zu scanne, orrer klebb ne ein.
+camera_settings|Kamera-Einstellunge
+error_pair_code|Das iss ken Koppelcode fer den Server.
+error_pair|Es Koppele hot uffgehört. Fang uf beide Geräte neu aan.

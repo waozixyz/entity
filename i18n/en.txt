@@ -119,3 +119,18 @@ pin_locked|Too many wrong PINs. Import your key file to use this account here ag
 pin_set|PIN set
 pin_changed|PIN changed
 pin_off|PIN turned off
+add_device|Add a device
+pair_device|Pair with another device
+pair_show_message|On the new device, choose Pair with another device and scan this code.
+pair_scan_message|On your signed-in device, choose Add a device. Scan its code or paste it here.
+pair_code|Pairing code
+pair_continue|Continue
+pair_compare|Check that both devices show this number.
+pair_waiting|Waiting for the other device…
+pair_received|Account received. Confirm to use it on this device.
+pair_confirm|Confirm
+pair_sent|Account sent to the new device
+pair_camera_denied|Allow the camera to scan the code, or paste it.
+camera_settings|Camera settings
+error_pair_code|This is not a pairing code for this server.
+error_pair|Pairing stopped. Start again on both devices.

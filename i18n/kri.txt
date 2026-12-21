@@ -119,3 +119,18 @@ pin_locked|Tumɔs rɔng PIN. Impɔt yu ki fayl fɔ yuz dis akɔn ya bak.
 pin_set|PIN dɔn sɛt
 pin_changed|PIN dɔn chenj
 pin_off|PIN dɔn ɔf
+add_device|Ad divays
+pair_device|Kɔnekt to ɔda divays
+pair_show_message|Na di nyu divays, pik "Kɔnekt to ɔda divays" ɛn skan dis kod.
+pair_scan_message|Na yu divays we dɔn sayn in, pik "Ad divays". Skan in kod ɔ pes am ya.
+pair_code|Kɔnɛkshɔn kod
+pair_continue|Kɔntinyu
+pair_compare|Chɛk se di tu divays dɛn de sho dis nɔmba.
+pair_waiting|De wet fɔ di ɔda divays…
+pair_received|Akɔn dɔn kam. Kɔnfam fɔ yuz am na dis divays.
+pair_confirm|Kɔnfam
+pair_sent|Akɔn dɔn go na di nyu divays
+pair_camera_denied|Alaw di kamɛra fɔ skan di kod, ɔ pes di kod.
+camera_settings|Kamɛra sɛtin
+error_pair_code|Dis nɔto kɔnɛkshɔn kod fɔ dis sɔva.
+error_pair|Di kɔnɛkshɔn dɔn stɔp. Bigin bak na di tu divays dɛn.

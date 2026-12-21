@@ -18,6 +18,11 @@
 - Add an optional device PIN backed by the Android Keystore or the Linux Secret
   Service. Five wrong PINs require the key file again, and a forgotten PIN is
   replaced with the key file.
+- Add a device with local pairing. A signed-in device shows a code and six
+  digits; the new device scans it with the camera or pastes it at sign-in or
+  account entry, compares the digits and imports the account. During a password
+  sign-in only the verified account is accepted, then the grant login continues
+  as with a key file.
 - Signing out stops sync, keeps the key on this device and ends this device's
   server session.
 - Remove creating, uploading, checking, removing and restoring server backup

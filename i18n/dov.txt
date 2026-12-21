@@ -119,3 +119,18 @@ pin_locked|PIN zilubide zinji kapati. Leta fayela lya cijaluzyo cako kuti ubeles
 pin_set|PIN yabikkwa
 pin_changed|PIN yacincwa
 pin_off|PIN yazimwa
+add_device|Yungizya cibelesyo
+pair_device|Swaanganya acibelesyo cimbi
+pair_show_message|Mucibelesyo cipya, sala "Swaanganya acibelesyo cimbi" mpoonya ulingaule khodhi eeyi.
+pair_scan_message|Mucibelesyo cako cinjidwe, sala "Yungizya cibelesyo". Lingaula khodhi yaco naa uibikke awa.
+pair_code|Khodhi yakuswaanganya
+pair_continue|Zumanana
+pair_compare|Bona kuti zibelesyo zyobilo zilatondezya mweelwe ooyu.
+pair_waiting|Kulindila cibelesyo cimbi…
+pair_received|Akaunti yatambulwa. Syomezya kuti uibelesye mucibelesyo eeci.
+pair_confirm|Syomezya
+pair_sent|Akaunti yatumwa kucibelesyo cipya
+pair_camera_denied|Zumizya kamera kulingaula khodhi, naa ubikke khodhi.
+camera_settings|Zibikkilwa zya kamera
+error_pair_code|Eeyi tensi khodhi yakuswaanganya ya seva eeyi.
+error_pair|Kuswaanganya kwaleka. Talika alimwi muzibelesyo zyobilo.

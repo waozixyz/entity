@@ -1,4 +1,5 @@
 import { parseJson, signal } from "ziran";
+import type { Resource } from "ziran";
 import { isHex } from "ziran/bytes/hex";
 import { isObject } from "ziran/json/json";
 import type { Picker, Result as FileResult } from "ziran/files/text";
@@ -25,6 +26,10 @@ import type { DocumentStorage } from "ziran/storage/documents";
 import { editNodes, profile } from "../profile/state";
 import type { BackupOperation, Derivation } from "./encrypted/backup-operation";
 import { keyFileKind, keyFileNeedsPassword, openKeyFile } from "./key-file";
+import { startPairing } from "./pairing/api";
+import type { PairingOperation, PairingSnapshot } from "./pairing/api";
+import { boundTransport } from "./pairing/bound";
+import { parseCode } from "./pairing/protocol";
 import { accountUsername, rememberAccount, signedInNotice } from "./known";
 import { validPin } from "./pin";
 import {
@@ -67,6 +72,24 @@ export interface ServerServices {
   vault?: KeyVault;
 }
 
+/** A camera that reads pairing codes. Only a host that ships a camera
+ * service supplies one; without it pairing takes a pasted code. */
+export interface ScanStatus {
+  state: string;
+  reason: string;
+  frame: number;
+  preview: Resource | undefined;
+  luma: { __ziranImage: number } | undefined;
+}
+export interface PairingScanner {
+  open: () => ScanStatus;
+  poll: () => ScanStatus;
+  close: () => void;
+  settings: () => ScanStatus;
+  /** The text of the QR codes in a frame, one per line, or "" for none. */
+  decode: (luma: { __ziranImage: number }) => string;
+}
+
 interface Grant {
   origin: string;
   accountId: string;
@@ -95,7 +118,8 @@ type Result = { state: string; error?: string; [key: string]: unknown };
 
 export const serverAvailable = signal(false);
 /** "", sign-in, sign-up, need-key, key-password, import, two-factor,
- * change-password or sign-out. */
+ * change-password, sign-out, PIN screens, pair-show (this device sends its
+ * account) or pair-scan (this device receives one). */
 export const serverScreen = signal(""),
   serverBusy = signal(false),
   serverError = signal(""),
@@ -120,6 +144,15 @@ export const pinInput = signal(""),
   pinAvailable = signal(false),
   pinEnabled = signal(false),
   pinFailures = signal(0);
+/** Local device pairing: the code to show, the six digits both screens
+ * compare, the exchange state, the pasted code and the camera preview. */
+export const pairCode = signal(""),
+  pairComparison = signal(""),
+  pairState = signal(""),
+  pairInput = signal(""),
+  pairCamera = signal(""),
+  pairCameraReason = signal("");
+export const pairPreview = signal<Resource | undefined>(undefined);
 
 const enrollmentFile = "account-enrollment.json";
 const operationLimit = 600;
@@ -146,6 +179,15 @@ let pinOperation: { change: AccountOperation; done: () => void } | undefined;
 // What continues after a successful PIN entry: "", "grant", "export" or "pin-change".
 let afterUnlock = "",
   exportPicker: Picker | undefined;
+// One pairing exchange at a time; a cancelled one keeps closing its mailbox.
+let scanner: PairingScanner | undefined;
+let pairing: PairingOperation | undefined,
+  pairingClosing: PairingOperation | undefined,
+  closingSteps = 0,
+  paired: Recovery | undefined,
+  pairRefused = false,
+  scanFrame = 0,
+  scanCount = 0;
 
 function clearSecrets() {
   revealedField.value = "";
@@ -160,7 +202,38 @@ function clearSecrets() {
   opened = undefined;
 }
 
+function stopPairing() {
+  const active = pairing;
+  pairing = undefined;
+  paired = undefined;
+  pairRefused = false;
+  if (active !== undefined) {
+    const state = active.cancel().state;
+    if (state === "cancelled") {
+      pairingClosing = active;
+      closingSteps = 0;
+    }
+  }
+  stopScan();
+  pairCode.value = "";
+  pairComparison.value = "";
+  pairState.value = "";
+  pairInput.value = "";
+}
+
+function stopScan() {
+  if (pairCamera.value !== "" && scanner !== undefined) {
+    scanner.close();
+  }
+  pairCamera.value = "";
+  pairCameraReason.value = "";
+  pairPreview.value = undefined;
+  scanFrame = 0;
+  scanCount = 0;
+}
+
 function stopOperation() {
+  stopPairing();
   if (operation !== undefined) {
     operation.cancel();
   }
@@ -196,6 +269,10 @@ function reset() {
 }
 
 onAccountCancel(reset);
+
+export function connectPairingScanner(value: PairingScanner) {
+  scanner = value;
+}
 
 export function connectServer(value: ServerServices) {
   reset();
@@ -1210,6 +1287,16 @@ export function confirmImport() {
   ) {
     return;
   }
+  useKey(key);
+}
+
+// A confirmed key from a file or another device: it continues a password
+// sign-in, or becomes this device's account.
+function useKey(key: Recovery) {
+  const selected = session;
+  if (selected === undefined) {
+    return;
+  }
   if (importFor !== "" && grant !== undefined) {
     startGrantLogin(key);
     return;
@@ -1241,6 +1328,266 @@ export function confirmImport() {
   if (!started) {
     fail("changed");
   }
+}
+
+// ---- Local device pairing ---------------------------------------------------
+// A signed-in device shows a code and sends its account; a new device scans
+// or pastes that code. Both screens show the same six digits before either
+// side confirms. A received key continues exactly like a key file.
+
+/** "Add a device" on a signed-in, unlocked device. */
+export function openAddDevice() {
+  if (services === undefined || pairing !== undefined || fileId) {
+    return;
+  }
+  // As for export, a set PIN is asked again before the key leaves the device.
+  if (pinEnabled.value) {
+    if (open("unlock")) {
+      afterUnlock = "pair";
+    }
+    return;
+  }
+  if (open("pair-show")) {
+    startShow();
+  }
+}
+
+function startShow() {
+  const provider = services,
+    selected = session;
+  if (provider === undefined || selected === undefined) {
+    return;
+  }
+  serverScreen.value = "pair-show";
+  serverError.value = "";
+  const origin = preferredNode();
+  const bound = boundTransport(origin, provider.transport);
+  if (selected.owner === "" || bound === undefined) {
+    serverError.value = "pair";
+    return;
+  }
+  pairing = startPairing(
+    {
+      mode: "show",
+      origin,
+      store: selected.store,
+      keys: provider.keys,
+      now: provider.now,
+      current: selected.current
+    },
+    bound
+  );
+  showPairing(pairing.snapshot());
+}
+
+/** "Pair with another device" from the need-key screen or account entry. */
+export function openPairDevice() {
+  if (services === undefined || pairing !== undefined || fileId || serverBusy.value) {
+    return;
+  }
+  if (serverScreen.value === "need-key" && grant !== undefined) {
+    if (!current()) {
+      return;
+    }
+    importFor = grant.accountId;
+  } else {
+    if (!open("pair-scan")) {
+      return;
+    }
+    importFor = "";
+  }
+  serverScreen.value = "pair-scan";
+  serverError.value = "";
+  pairInput.value = "";
+  startScan();
+}
+
+function startScan() {
+  if (scanner === undefined) {
+    pairCamera.value = "unavailable";
+    return;
+  }
+  const status = scanner.open();
+  pairCamera.value = status.state;
+  pairCameraReason.value = status.reason;
+  pairPreview.value = status.preview;
+  scanFrame = 0;
+  scanCount = 0;
+}
+
+export function openCameraSettings() {
+  if (scanner === undefined) {
+    return;
+  }
+  const status = scanner.settings();
+  pairCamera.value = status.state;
+  pairCameraReason.value = status.reason;
+}
+
+/** The pasted code. */
+export function submitPairCode() {
+  if (
+    !current() ||
+    serverBusy.value ||
+    serverScreen.value !== "pair-scan" ||
+    pairing !== undefined
+  ) {
+    return;
+  }
+  beginReceive(pairInput.value.trim());
+}
+
+function beginReceive(text: string) {
+  const provider = services,
+    selected = session;
+  if (provider === undefined || selected === undefined) {
+    return;
+  }
+  const code = parseCode(text);
+  // A sign-in pairs through its node. Account entry accepts any node this
+  // device already uses, never one only the code names.
+  const known = profile.value.nodes;
+  const origin =
+    importFor !== "" && grant !== undefined
+      ? grant.origin
+      : code !== undefined && known.indexOf(code.server) >= 0
+        ? code.server
+        : preferredNode();
+  const bound = boundTransport(origin, provider.transport);
+  // Only a code from a device that sends its account, for this exact node.
+  if (code === undefined || !code.sends || code.server !== origin || bound === undefined) {
+    serverError.value = "pair-code";
+    return;
+  }
+  stopScan();
+  pairInput.value = "";
+  serverError.value = "";
+  paired = undefined;
+  pairRefused = false;
+  pairing = startPairing(
+    {
+      mode: "scan",
+      code: text,
+      origin,
+      store: selected.store,
+      keys: provider.keys,
+      now: provider.now,
+      current: selected.current,
+      deliver: (recovery: Recovery) => {
+        // Only the verified account's key continues this sign-in.
+        if (importFor !== "" && recovery.keys.accountId !== importFor) {
+          pairRefused = true;
+          return false;
+        }
+        paired = recovery;
+        return true;
+      }
+    },
+    bound
+  );
+  showPairing(pairing.snapshot());
+}
+
+/** Confirm after comparing the six digits: the sender sends, the receiver
+ * accepts the account it received. */
+export function confirmPairing() {
+  const active = pairing;
+  if (active === undefined || !current() || serverBusy.value) {
+    return;
+  }
+  showPairing(active.confirm());
+}
+
+/** Back from pairing to the need-key screen of a sign-in, or to scanning. */
+export function backFromPairing() {
+  if (serverBusy.value) {
+    return;
+  }
+  stopPairing();
+  serverError.value = "";
+  if (importFor !== "" && grant !== undefined) {
+    serverScreen.value = "need-key";
+    return;
+  }
+  cancelAccount();
+}
+
+function showPairing(snapshot: PairingSnapshot): boolean {
+  const changed =
+    pairState.value !== snapshot.state ||
+    pairCode.value !== snapshot.code ||
+    pairComparison.value !== snapshot.comparison;
+  pairCode.value = snapshot.code;
+  pairComparison.value = snapshot.comparison;
+  pairState.value = snapshot.state;
+  if (snapshot.state === "error") {
+    const refused = pairRefused,
+      receiving = serverScreen.value === "pair-scan";
+    pairing = undefined;
+    fail(refused ? "wrong-key" : snapshot.error === "invalid-code" ? "pair-code" : "pair");
+    if (receiving) {
+      if (importFor !== "" && grant !== undefined) {
+        serverScreen.value = "need-key";
+      } else {
+        startScan();
+      }
+    }
+    return true;
+  }
+  if (snapshot.state !== "completed") {
+    return changed;
+  }
+  pairing = undefined;
+  pairCode.value = "";
+  pairComparison.value = "";
+  pairState.value = "";
+  if (snapshot.role === "sender") {
+    serverNotice.value = "pair_sent";
+    finished();
+    return true;
+  }
+  const key = paired;
+  paired = undefined;
+  if (key !== undefined) {
+    opened = key;
+    useKey(key);
+  }
+  return true;
+}
+
+function pollScan(): boolean {
+  const state = pairCamera.value;
+  if (
+    scanner === undefined ||
+    (state !== "permission" && state !== "starting" && state !== "live")
+  ) {
+    return false;
+  }
+  const status = scanner.poll();
+  let changed = status.state !== state || status.reason !== pairCameraReason.value;
+  pairCamera.value = status.state;
+  pairCameraReason.value = status.reason;
+  if (status.state !== "live" || status.luma === undefined || status.frame === scanFrame) {
+    if (status.state !== "live") {
+      pairPreview.value = undefined;
+    }
+    return changed;
+  }
+  scanFrame = status.frame;
+  pairPreview.value = status.preview;
+  changed = true;
+  // A few frames a second: each read may take three decoder passes.
+  if (++scanCount % 3 !== 0) {
+    return changed;
+  }
+  const lines = scanner.decode(status.luma).split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].startsWith("inbe-link:2:")) {
+      beginReceive(lines[i]);
+      break;
+    }
+  }
+  return changed;
 }
 
 export function backToSignIn() {
@@ -1380,6 +1727,12 @@ export function pollServer(): boolean {
       return true;
     }
   }
+  if (pairingClosing !== undefined) {
+    pairingClosing.poll();
+    if (++closingSteps > operationLimit) {
+      pairingClosing = undefined;
+    }
+  }
   const owner = accountOwner.value,
     origin = preferredNode();
   if (owner !== followedOwner || origin !== followedOrigin) {
@@ -1402,6 +1755,12 @@ export function pollServer(): boolean {
   }
   if (pinOperation !== undefined) {
     return pollPin();
+  }
+  if (pairing !== undefined) {
+    return showPairing(pairing.poll());
+  }
+  if (serverScreen.value === "pair-scan" && pollScan()) {
+    return true;
   }
   if (pendingWrite !== undefined) {
     if (!pendingWrite.write()) {
@@ -1576,6 +1935,11 @@ export function submitUnlock() {
           return;
         }
         startGrantLogin(key);
+        return;
+      }
+      if (next === "pair") {
+        afterUnlock = "";
+        startShow();
         return;
       }
       if (next === "export" && exportPicker !== undefined) {

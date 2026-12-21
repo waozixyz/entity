@@ -119,3 +119,18 @@ pin_locked|Per daug neteisingų PIN kodų. Importuokite rakto failą, kad vėl g
 pin_set|PIN kodas nustatytas
 pin_changed|PIN kodas pakeistas
 pin_off|PIN kodas išjungtas
+add_device|Pridėti įrenginį
+pair_device|Susieti su kitu įrenginiu
+pair_show_message|Naujame įrenginyje pasirinkite „Susieti su kitu įrenginiu“ ir nuskaitykite šį kodą.
+pair_scan_message|Įrenginyje, kuriame esate prisijungę, pasirinkite „Pridėti įrenginį“. Nuskaitykite jo kodą arba įklijuokite jį čia.
+pair_code|Susiejimo kodas
+pair_continue|Tęsti
+pair_compare|Patikrinkite, ar abiejuose įrenginiuose rodomas šis skaičius.
+pair_waiting|Laukiama kito įrenginio…
+pair_received|Paskyra gauta. Patvirtinkite, kad galėtumėte ją naudoti šiame įrenginyje.
+pair_confirm|Patvirtinti
+pair_sent|Paskyra išsiųsta į naują įrenginį
+pair_camera_denied|Leiskite kamerai nuskaityti kodą arba jį įklijuokite.
+camera_settings|Kameros nustatymai
+error_pair_code|Tai nėra šio serverio susiejimo kodas.
+error_pair|Susiejimas sustabdytas. Pradėkite iš naujo abiejuose įrenginiuose.

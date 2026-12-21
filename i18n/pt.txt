@@ -119,3 +119,18 @@ pin_locked|Muitos PINs errados. Importe seu arquivo de chave para usar esta cont
 pin_set|PIN definido
 pin_changed|PIN alterado
 pin_off|PIN desativado
+add_device|Adicionar um dispositivo
+pair_device|Parear com outro dispositivo
+pair_show_message|No novo dispositivo, escolha "Parear com outro dispositivo" e escaneie este código.
+pair_scan_message|No seu dispositivo conectado, escolha "Adicionar um dispositivo". Escaneie o código dele ou cole aqui.
+pair_code|Código de pareamento
+pair_continue|Continuar
+pair_compare|Confira se os dois dispositivos mostram este número.
+pair_waiting|Aguardando o outro dispositivo…
+pair_received|Conta recebida. Confirme para usá-la neste dispositivo.
+pair_confirm|Confirmar
+pair_sent|Conta enviada ao novo dispositivo
+pair_camera_denied|Permita que a câmera escaneie o código ou cole-o.
+camera_settings|Configurações da câmera
+error_pair_code|Este não é um código de pareamento para este servidor.
+error_pair|Pareamento interrompido. Comece de novo nos dois dispositivos.

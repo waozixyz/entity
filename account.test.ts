@@ -17,6 +17,9 @@ import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { accountStore } from "./account/store";
+import { editNodes } from "./profile/state";
+import { startPairing } from "./account/pairing/api";
+import type { PairingOperation } from "./account/pairing/api";
 import { keyFileKind, openKeyFile } from "./account/key-file";
 import { keyFormats } from "./tests/key-formats";
 import type { AccountStore } from "./account/store";
@@ -30,8 +33,17 @@ import {
   syncScope
 } from "./account/state";
 import {
+  closeServer,
   codeInput,
   confirmImport,
+  confirmPairing,
+  openAddDevice,
+  openPairDevice,
+  pairCode,
+  pairComparison,
+  pairInput,
+  pairState,
+  submitPairCode,
   disablePin,
   forgotPin,
   openPin,
@@ -148,6 +160,8 @@ const node = {
   },
   sessions: {} as { [token: string]: { account: string; client: string } },
   nonces: {} as { [nonce: string]: boolean },
+  links: {} as { [id: string]: { [slot: string]: string } },
+  closedLinks: {} as { [id: string]: boolean },
   dropNext: "",
   down: false,
   time: 1000,
@@ -361,6 +375,35 @@ function handle(request: Request): { status: number; body: string } {
       }
     }
     return json(200, { status: "ok" });
+  }
+  // The device-link relay: one request and one response slot per link.
+  if (path.startsWith("/api/v1/link/")) {
+    const id = body.id as string;
+    if (typeof id !== "string" || id.length !== 32) {
+      return json(400, { error: "invalid link" });
+    }
+    let link = node.links[id];
+    if (link === undefined) {
+      link = {};
+      node.links[id] = link;
+    }
+    if (path === "/api/v1/link/close") {
+      node.closedLinks[id] = true;
+      return json(200, { status: "ok" });
+    }
+    const slot = body.slot as string;
+    if (node.closedLinks[id] === true || (slot !== "request" && slot !== "response")) {
+      return json(404, { error: "not found" });
+    }
+    if (path === "/api/v1/link/put") {
+      if (link[slot] !== undefined) {
+        return json(409, { error: "slot used" });
+      }
+      link[slot] = body.data as string;
+      return json(200, { status: "ok" });
+    }
+    const data = link[slot];
+    return data === undefined ? json(404, { error: "not found" }) : json(200, { data });
   }
   if (path === "/api/v1/sync/logout") {
     const token = header(request, "Authorization").slice(7);
@@ -868,6 +911,156 @@ function keyFiles() {
   check(keyFileKind("not a key") === "unknown", "unknown text refused");
 }
 
+
+// ---- Local device pairing ---------------------------------------------------
+
+// Another device, outside this harness's controller: its own store and the
+// pairing API directly. Pairing polls the relay once per clock second.
+function otherDevice(owner: AccountKeys | undefined): AccountStore {
+  const other = accountStore(memory(), keys, vault);
+  for (let i = 0; i < 1000 && !other.ready(); i++) {
+    other.read();
+  }
+  if (owner !== undefined) {
+    const selecting = other.select(owner, {
+      expectedOwner: "",
+      keepProfile: false,
+      created: false,
+      context: ""
+    });
+    for (let i = 0; ; i++) {
+      const done = selecting.poll();
+      if (done !== undefined) {
+        check(done.ok, "other device selects its account");
+        break;
+      }
+      check(i < 100000, "other device selection settles");
+    }
+  }
+  return other;
+}
+
+function pairWith(other: AccountStore, mode: "show" | "scan", code: string): PairingOperation {
+  return startPairing(
+    { mode, code, origin, store: other, keys, now: () => node.time, current: () => true },
+    transport()
+  );
+}
+
+// Runs both sides until `until` holds, a second of clock per round.
+function exchange(other: PairingOperation, until: () => boolean, what: string) {
+  for (let i = 0; i < 400; i++) {
+    if (until()) {
+      return;
+    }
+    node.time += 1;
+    other.poll();
+    pollAccounts();
+    pollServer();
+  }
+  throw new Error(what + " did not happen: " + pairState.value + " / " + other.snapshot().state);
+}
+
+function addDevice(owner: AccountKeys) {
+  // This signed-in device sends; a new, empty device scans its code.
+  openAddDevice();
+  check(serverScreen.value === "pair-show" && pairCode.value.startsWith("inbe-link:2:"), "code shown");
+  const fresh = otherDevice(undefined);
+  const receiver = pairWith(fresh, "scan", pairCode.value);
+  check(receiver.snapshot().comparison.length === 6, "receiver shows the digits at once");
+  exchange(receiver, () => pairState.value === "confirmation-ready", "sender comparison");
+  check(pairComparison.value === receiver.snapshot().comparison, "same six digits on both");
+  confirmPairing();
+  exchange(receiver, () => receiver.snapshot().state === "received", "receiver gets the account");
+  check(notice() === "pair_sent" && serverScreen.value === "", "sender done: " + notice());
+  serverNotice.value = "";
+  receiver.confirm();
+  exchange(receiver, () => receiver.snapshot().state === "completed", "receiver import");
+  const read = fresh.read();
+  check(read.ok && read.keys !== undefined && read.keys.accountId === owner.accountId, "new device has the account");
+  check(accountOwner.value === owner.accountId, "sender keeps its account");
+}
+
+function pairDuringSignIn(owner: AccountKeys) {
+  device();
+  signIn("mira", "Ünïcode pass");
+  check(serverScreen.value === "need-key", "sign-in needs the key: " + serverScreen.value + " " + serverError.value);
+  // A mismatched account is refused after the exchange; nothing is selected.
+  const stranger = createKeys(keys);
+  if (stranger.ok) {
+    openPairDevice();
+    check(serverScreen.value === "pair-scan", "scan screen");
+    const sender = pairWith(otherDevice(stranger.keys), "show", "");
+    pairInput.value = sender.snapshot().code;
+    submitPairCode();
+    exchange(sender, () => sender.snapshot().state === "confirmation-ready", "stranger digits");
+    sender.confirm();
+    exchange(sender, () => pairState.value === "received", "stranger account received");
+    confirmPairing();
+    settle();
+    check(serverError.value === "wrong-key" && serverScreen.value === "need-key", "other account refused: " + serverError.value);
+    check(accountOwner.value === "" && session.value === undefined, "selection untouched");
+  }
+  // A code that is not a pairing code, or one for another node, is refused.
+  openPairDevice();
+  pairInput.value = "inbe-link:2:nonsense";
+  submitPairCode();
+  check(serverError.value === "pair-code" && pairState.value === "", "bad code refused");
+  const elsewhere = pairWith(otherDevice(owner), "show", "");
+  const foreign = elsewhere.snapshot().code.replace(origin, "http://127.0.0.1:8931");
+  pairInput.value = foreign;
+  submitPairCode();
+  check(serverError.value === "pair-code", "code for another node refused");
+  elsewhere.cancel();
+  // The owner's other device: the key continues the sign-in like a key file.
+  const sender = pairWith(otherDevice(owner), "show", "");
+  pairInput.value = sender.snapshot().code;
+  submitPairCode();
+  check(serverError.value === "" && pairComparison.value.length === 6, "digits shown");
+  exchange(sender, () => sender.snapshot().state === "confirmation-ready", "sender digits");
+  check(sender.snapshot().comparison === pairComparison.value, "both show the same digits");
+  sender.confirm();
+  exchange(sender, () => pairState.value === "received", "account received");
+  check(accountOwner.value === "", "nothing selected before confirming");
+  confirmPairing();
+  settle();
+  check(serverError.value === "", "signed in after pairing: " + serverError.value);
+  check(accountOwner.value === owner.accountId, "paired key selected after login");
+  check(session.value !== undefined && session.value.clientId !== "", "device session");
+  for (const grant in node.grants) {
+    check(node.grants[grant].used, "grant consumed");
+  }
+}
+
+function pairFromGuest(owner: AccountKeys) {
+  device();
+  // A code for a node this device does not use is refused.
+  openPairDevice();
+  const unknown = pairWith(otherDevice(owner), "show", "");
+  pairInput.value = unknown.snapshot().code;
+  submitPairCode();
+  check(serverError.value === "pair-code", "unknown node refused");
+  unknown.cancel();
+  closeServer();
+  editNodes((value) => {
+    value.nodes.push(origin);
+    return true;
+  });
+  settle();
+  openPairDevice();
+  check(serverScreen.value === "pair-scan", "guest scan screen");
+  const sender = pairWith(otherDevice(owner), "show", "");
+  pairInput.value = sender.snapshot().code;
+  submitPairCode();
+  exchange(sender, () => sender.snapshot().state === "confirmation-ready", "guest digits");
+  sender.confirm();
+  exchange(sender, () => pairState.value === "received", "guest receives");
+  confirmPairing();
+  settle();
+  check(accountOwner.value === owner.accountId, "guest device now has the account");
+  check(session.value === undefined, "no node session without a sign-in");
+}
+
 export function main(): void {
   keyFiles();
   const owner = newAccount();
@@ -875,6 +1068,7 @@ export function main(): void {
   connectExisting();
   signInNewDevice(owner);
   exportRoundTrip(owner);
+  addDevice(owner);
   changePassword(owner);
   signOutKeepsKey(owner);
   pinFlows(owner);
@@ -888,6 +1082,8 @@ export function main(): void {
   confirmImport();
   settle();
   offlineSignOut(owner);
+  pairDuringSignIn(owner);
+  pairFromGuest(owner);
   oldServer();
   print("PASS Entity account management flows");
 }

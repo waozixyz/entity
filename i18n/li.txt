@@ -119,3 +119,18 @@ pin_locked|Te väöl verkeerde PIN's. Importeer dien sleutelbestand om deze reke
 pin_set|PIN ingesjteld
 pin_changed|PIN verangerd
 pin_off|PIN oetgezat
+add_device|Apparaat toevoege
+pair_device|Koppele mit e anger apparaat
+pair_show_message|Kees op 't nuuj apparaat "Koppele mit e anger apparaat" en scan deze code.
+pair_scan_message|Kees op dien aangemelde apparaat "Apparaat toevoege". Scan zien code of plak 'm hie.
+pair_code|Koppelcode
+pair_continue|Wiejer
+pair_compare|Kiek of beide apparate dit getal tuine.
+pair_waiting|Wachte op 't anger apparaat…
+pair_received|Rekening ontvange. Bevestig om 'm op dit apparaat te gebroeke.
+pair_confirm|Bevestige
+pair_sent|Rekening nao 't nuuj apparaat gestuurd
+pair_camera_denied|Laot de camera de code scanne, of plak 'm.
+camera_settings|Camera-insjtellinge
+error_pair_code|Dit is gein koppelcode veur deze server.
+error_pair|Koppele gesjtop. Begin op beide apparate opnuuj.

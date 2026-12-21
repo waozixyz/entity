@@ -119,3 +119,18 @@ pin_locked|Ze vill falsch PINen. Importéier deng Schlësseldatei, fir dëse Kon
 pin_set|PIN festgeluecht
 pin_changed|PIN geännert
 pin_off|PIN ausgeschalt
+add_device|Apparat derbäisetzen
+pair_device|Mat engem aneren Apparat koppelen
+pair_show_message|Wiel um neien Apparat „Mat engem aneren Apparat koppelen“ a scann dëse Code.
+pair_scan_message|Wiel op dengem ageloggten Apparat „Apparat derbäisetzen“. Scann säi Code oder fëg en hei an.
+pair_code|Koppelungscode
+pair_continue|Weider
+pair_compare|Kuck, datt béid Apparater dës Zuel weisen.
+pair_waiting|Waart op deen aneren Apparat…
+pair_received|Kont kritt. Confirméier, fir en op dësem Apparat ze benotzen.
+pair_confirm|Confirméieren
+pair_sent|Kont un den neien Apparat geschéckt
+pair_camera_denied|Erlaab der Kamera, de Code ze scannen, oder fëg en an.
+camera_settings|Kamerastellungen
+error_pair_code|Dat ass kee Koppelungscode fir dëse Server.
+error_pair|Koppelung ofgebrach. Fänk op béiden Apparater nei un.

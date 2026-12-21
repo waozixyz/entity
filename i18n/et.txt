@@ -119,3 +119,18 @@ pin_locked|Liiga palju valesid PIN-koode. Impordi oma võtmefail, et seda kontot
 pin_set|PIN-kood määratud
 pin_changed|PIN-kood muudetud
 pin_off|PIN-kood välja lülitatud
+add_device|Lisa seade
+pair_device|Seo teise seadmega
+pair_show_message|Vali uues seadmes „Seo teise seadmega“ ja skanni see kood.
+pair_scan_message|Vali sisselogitud seadmes „Lisa seade“. Skanni selle kood või kleebi see siia.
+pair_code|Sidumiskood
+pair_continue|Jätka
+pair_compare|Veendu, et mõlemad seadmed näitavad seda numbrit.
+pair_waiting|Ootan teist seadet…
+pair_received|Konto on vastu võetud. Kinnita, et seda selles seadmes kasutada.
+pair_confirm|Kinnita
+pair_sent|Konto saadeti uude seadmesse
+pair_camera_denied|Luba kaameral koodi skannida või kleebi see.
+camera_settings|Kaamera seaded
+error_pair_code|See pole selle serveri sidumiskood.
+error_pair|Sidumine katkes. Alusta mõlemas seadmes uuesti.

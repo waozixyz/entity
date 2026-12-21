@@ -119,3 +119,18 @@ pin_locked|יותר מדי קודי PIN שגויים. ייבא את קובץ ה�
 pin_set|קוד ה-PIN הוגדר
 pin_changed|קוד ה-PIN שונה
 pin_off|קוד ה-PIN כובה
+add_device|הוספת מכשיר
+pair_device|צימוד עם מכשיר אחר
+pair_show_message|במכשיר החדש, בחר „צימוד עם מכשיר אחר” וסרוק את הקוד הזה.
+pair_scan_message|במכשיר שמחובר לחשבון, בחר „הוספת מכשיר”. סרוק את הקוד שלו או הדבק אותו כאן.
+pair_code|קוד צימוד
+pair_continue|המשך
+pair_compare|ודא ששני המכשירים מציגים את המספר הזה.
+pair_waiting|ממתין למכשיר השני…
+pair_received|החשבון התקבל. אשר כדי להשתמש בו במכשיר הזה.
+pair_confirm|אישור
+pair_sent|החשבון נשלח למכשיר החדש
+pair_camera_denied|אפשר למצלמה לסרוק את הקוד, או הדבק אותו.
+camera_settings|הגדרות מצלמה
+error_pair_code|זה אינו קוד צימוד לשרת הזה.
+error_pair|הצימוד הופסק. התחל מחדש בשני המכשירים.

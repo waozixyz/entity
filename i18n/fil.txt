@@ -119,3 +119,18 @@ pin_locked|Masyadong maraming maling PIN. I-import ang iyong key file para magam
 pin_set|Naitakda ang PIN
 pin_changed|Napalitan ang PIN
 pin_off|Naka-off na ang PIN
+add_device|Magdagdag ng device
+pair_device|Ipares sa ibang device
+pair_show_message|Sa bagong device, piliin ang "Ipares sa ibang device" at i-scan ang code na ito.
+pair_scan_message|Sa device na naka-sign in, piliin ang "Magdagdag ng device". I-scan ang code nito o i-paste dito.
+pair_code|Code ng pagpapares
+pair_continue|Magpatuloy
+pair_compare|Tiyaking ipinapakita ng dalawang device ang numerong ito.
+pair_waiting|Hinihintay ang kabilang device…
+pair_received|Natanggap ang account. Kumpirmahin para magamit ito sa device na ito.
+pair_confirm|Kumpirmahin
+pair_sent|Naipadala ang account sa bagong device
+pair_camera_denied|Payagan ang camera na i-scan ang code, o i-paste ito.
+camera_settings|Mga setting ng camera
+error_pair_code|Hindi ito code ng pagpapares para sa server na ito.
+error_pair|Huminto ang pagpapares. Magsimulang muli sa dalawang device.

@@ -119,3 +119,18 @@ pin_locked|Gormod o PINau anghywir. Mewnforiwch eich ffeil allwedd i ddefnyddio'
 pin_set|PIN wedi'i osod
 pin_changed|PIN wedi'i newid
 pin_off|PIN wedi'i ddiffodd
+add_device|Ychwanegu dyfais
+pair_device|Paru â dyfais arall
+pair_show_message|Ar y ddyfais newydd, dewiswch "Paru â dyfais arall" a sganiwch y cod hwn.
+pair_scan_message|Ar eich dyfais sydd wedi mewngofnodi, dewiswch "Ychwanegu dyfais". Sganiwch ei god neu ei ludo yma.
+pair_code|Cod paru
+pair_continue|Parhau
+pair_compare|Gwiriwch fod y ddwy ddyfais yn dangos y rhif hwn.
+pair_waiting|Yn aros am y ddyfais arall…
+pair_received|Cyfrif wedi'i dderbyn. Cadarnhewch i'w ddefnyddio ar y ddyfais hon.
+pair_confirm|Cadarnhau
+pair_sent|Cyfrif wedi'i anfon i'r ddyfais newydd
+pair_camera_denied|Caniatewch i'r camera sganio'r cod, neu ei ludo.
+camera_settings|Gosodiadau camera
+error_pair_code|Nid cod paru ar gyfer y gweinydd hwn yw hwn.
+error_pair|Daeth y paru i ben. Dechreuwch eto ar y ddwy ddyfais.

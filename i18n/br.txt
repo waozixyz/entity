@@ -119,3 +119,18 @@ pin_locked|Re a PINoù fall. Enporzhiit ho restr alc'hwez evit implijout ar gont
 pin_set|PIN termenet
 pin_changed|PIN kemmet
 pin_off|PIN lazhet
+add_device|Ouzhpennañ ur benveg
+pair_device|Koublañ gant ur benveg all
+pair_show_message|War ar benveg nevez, dibabit «Koublañ gant ur benveg all» ha skanit ar c'hod-mañ.
+pair_scan_message|War ho penveg kevreet, dibabit «Ouzhpennañ ur benveg». Skanit e god pe pegit anezhañ amañ.
+pair_code|Kod koublañ
+pair_continue|Kenderc'hel
+pair_compare|Gwiriit e tiskouez an daou venveg an niver-mañ.
+pair_waiting|O c'hortoz ar benveg all…
+pair_received|Kont resevet. Kadarnait evit he implijout war ar benveg-mañ.
+pair_confirm|Kadarnaat
+pair_sent|Kont kaset d'ar benveg nevez
+pair_camera_denied|Aotreit ar c'hamera da skaniñ ar c'hod, pe pegit anezhañ.
+camera_settings|Arventennoù ar c'hamera
+error_pair_code|N'eo ket ur c'hod koublañ evit ar servijer-mañ.
+error_pair|Paouezet eo ar c'houblañ. Adkrogit war an daou venveg.

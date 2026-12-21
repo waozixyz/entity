@@ -119,3 +119,18 @@ pin_locked|Nimis multi PIN falsi. Limam clavis tuam importa ut hac ratione hic i
 pin_set|PIN constitutus
 pin_changed|PIN mutatus
 pin_off|PIN exstinctus
+add_device|Instrumentum adde
+pair_device|Cum alio instrumento coniunge
+pair_show_message|In novo instrumento elige «Cum alio instrumento coniunge» et hunc codicem lege.
+pair_scan_message|In instrumento ubi iniisti elige «Instrumentum adde». Codicem eius lege aut hic insere.
+pair_code|Codex coniunctionis
+pair_continue|Perge
+pair_compare|Inspice utrum utrumque instrumentum hunc numerum ostendat.
+pair_waiting|Alterum instrumentum exspectatur…
+pair_received|Ratio accepta. Confirma ut ea in hoc instrumento utaris.
+pair_confirm|Confirma
+pair_sent|Ratio ad novum instrumentum missa
+pair_camera_denied|Sine camera codicem legere, aut eum insere.
+camera_settings|Optiones camerae
+error_pair_code|Hic non est codex coniunctionis huius ministri.
+error_pair|Coniunctio desiit. In utroque instrumento denuo incipe.

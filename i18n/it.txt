@@ -119,3 +119,18 @@ pin_locked|Troppi PIN errati. Importa il tuo file chiave per usare di nuovo ques
 pin_set|PIN impostato
 pin_changed|PIN cambiato
 pin_off|PIN disattivato
+add_device|Aggiungi un dispositivo
+pair_device|Associa a un altro dispositivo
+pair_show_message|Sul nuovo dispositivo, scegli «Associa a un altro dispositivo» e scansiona questo codice.
+pair_scan_message|Sul dispositivo con accesso effettuato, scegli «Aggiungi un dispositivo». Scansiona il suo codice o incollalo qui.
+pair_code|Codice di associazione
+pair_continue|Continua
+pair_compare|Verifica che entrambi i dispositivi mostrino questo numero.
+pair_waiting|In attesa dell’altro dispositivo…
+pair_received|Account ricevuto. Conferma per usarlo su questo dispositivo.
+pair_confirm|Conferma
+pair_sent|Account inviato al nuovo dispositivo
+pair_camera_denied|Consenti alla fotocamera di scansionare il codice, oppure incollalo.
+camera_settings|Impostazioni fotocamera
+error_pair_code|Questo non è un codice di associazione per questo server.
+error_pair|Associazione interrotta. Ricomincia su entrambi i dispositivi.

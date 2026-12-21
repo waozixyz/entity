@@ -119,3 +119,18 @@ pin_locked|Ba PIN ya mbi me luta. Kotisa fichier ya fungula na nge sambu na kusa
 pin_set|Bo me tula PIN
 pin_changed|Bo me soba PIN
 pin_off|Bo me zima PIN
+add_device|Yika aparele
+pair_device|Kuwakanisa ti aparele yankaka
+pair_show_message|Na aparele ya mpa, pona "Kuwakanisa ti aparele yankaka" ebuna tala kode yai.
+pair_scan_message|Na aparele na nge yina me kota, pona "Yika aparele". Tala kode na yo to tula yo awa.
+pair_code|Kode ya kuwakanisa
+pair_continue|Landa
+pair_compare|Tala nde baparele zole ke monisa ntalu yai.
+pair_waiting|Ke vingila aparele yankaka…
+pair_received|Bo me baka konti. Ndima sambu na kusadila yo na aparele yai.
+pair_confirm|Ndima
+pair_sent|Bo me tinda konti na aparele ya mpa
+pair_camera_denied|Pesa nswa na kamera sambu na kutala kode, to tula kode.
+camera_settings|Bansoba ya kamera
+error_pair_code|Yai kele ve kode ya kuwakanisa sambu na serveur yai.
+error_pair|Kuwakanisa me kanga. Yantika diaka na baparele zole.

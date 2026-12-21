@@ -119,3 +119,18 @@ pin_locked|PIN ezighi ezi dị ukwuu. Bubata faịlụ igodo gị iji jiri aka�
 pin_set|Etọọla PIN
 pin_changed|Agbanwela PIN
 pin_off|Agbanyụla PIN
+add_device|Tinye ngwaọrụ
+pair_device|Jikọọ na ngwaọrụ ọzọ
+pair_show_message|Na ngwaọrụ ọhụrụ, họrọ "Jikọọ na ngwaọrụ ọzọ" ma nyochaa koodu a.
+pair_scan_message|Na ngwaọrụ gị ebanyere, họrọ "Tinye ngwaọrụ". Nyochaa koodu ya ma ọ bụ mado ya ebe a.
+pair_code|Koodu njikọ
+pair_continue|Gaa n'ihu
+pair_compare|Lelee na ngwaọrụ abụọ ahụ na-egosi ọnụọgụ a.
+pair_waiting|Na-echere ngwaọrụ nke ọzọ…
+pair_received|Anatala akaụntụ. Kwado iji ya na ngwaọrụ a.
+pair_confirm|Kwado
+pair_sent|Ezigala akaụntụ na ngwaọrụ ọhụrụ
+pair_camera_denied|Kwe ka igwefoto nyochaa koodu ahụ, ma ọ bụ mado ya.
+camera_settings|Ntọala igwefoto
+error_pair_code|Nke a abụghị koodu njikọ maka sava a.
+error_pair|Njikọ kwụsịrị. Malite ọzọ na ngwaọrụ abụọ ahụ.

@@ -119,3 +119,18 @@ pin_locked|PIN ma ber ngo upong tutwal. Kel fail pa cik peri kara itii ki akaunt
 pin_set|Juketo PIN
 pin_changed|Julokho PIN
 pin_off|Jung'olo PIN
+add_device|Med jamtic
+pair_device|Rib ku jamtic mukune
+pair_show_message|I jamtic manyen, yer "Rib ku jamtic mukune" man inen kod maeni.
+pair_scan_message|I jamtic peri ma idonjo i iye, yer "Med jamtic". Nen kod pare kunoke ket kaeni.
+pair_code|Kod pa ribo
+pair_continue|Medri
+pair_compare|Nen nia jamtic ario je nyutho nambe maeni.
+pair_waiting|Nikuro jamtic mukune…
+pair_received|Junwang'o akaunti. Yik kara itii kude i jamtic maeni.
+pair_confirm|Yik
+pair_sent|Juoro akaunti i jamtic manyen
+pair_camera_denied|Wek kamera unen kod, kunoke ket kod.
+camera_settings|Yubo pa kamera
+error_pair_code|Maeni kod pa ribo ngo pi server maeni.
+error_pair|Ribo ucungo. Cak kendo i jamtic ario je.

@@ -1,10 +1,10 @@
 import { parseJson, signal, viewport } from "ziran";
 import { timedClipboard } from "ziran/clipboard/timed";
 import { Snackbar } from "ziran/mui/snackbar";
-import { encode } from "ziran/qr/encode";
 import { Dialog } from "ziran/ui/dialog";
 import { t } from "../locale";
 import { accountUsername } from "./known";
+import { qrDrawing } from "./qr";
 import { accountStatus } from "./state";
 import { signedInAccount } from "./temporary";
 
@@ -87,34 +87,12 @@ export function AccountIdentity(props: {
       return;
     }
     const owner = signedInAccount.value;
-    const code = encode(owner, "M");
-    if (!code.ok) {
+    const drawing = qrDrawing(owner, "M");
+    if (drawing === undefined) {
       return;
     }
-    let drawing = "";
-    for (let y = 0; y < code.size; y++) {
-      for (let x = 0; x < code.size; x++) {
-        if (code.modules[y * code.size + x] === 0) {
-          continue;
-        }
-        const start = x;
-        while (x + 1 < code.size && code.modules[y * code.size + x + 1] !== 0) {
-          x++;
-        }
-        drawing +=
-          "M" +
-          (start + 4) +
-          " " +
-          (y + 4) +
-          "h" +
-          (x - start + 1) +
-          "v1H" +
-          (start + 4) +
-          "z";
-      }
-    }
-    size.value = code.size + 8;
-    path.value = drawing;
+    size.value = drawing.size;
+    path.value = drawing.path;
     sharing.value = owner;
   };
   const shortId = () =>

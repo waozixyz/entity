@@ -119,3 +119,18 @@ pin_locked|PIN 码错误次数过多。导入你的密钥文件，即可在此�
 pin_set|PIN 码已设置
 pin_changed|PIN 码已更改
 pin_off|PIN 码已关闭
+add_device|添加设备
+pair_device|与其他设备配对
+pair_show_message|在新设备上选择“与其他设备配对”，然后扫描此代码。
+pair_scan_message|在已登录的设备上选择“添加设备”。扫描它的代码，或粘贴到这里。
+pair_code|配对代码
+pair_continue|继续
+pair_compare|请确认两台设备显示相同的数字。
+pair_waiting|正在等待另一台设备…
+pair_received|已收到账户。确认后即可在此设备上使用。
+pair_confirm|确认
+pair_sent|账户已发送到新设备
+pair_camera_denied|请允许相机扫描代码，或直接粘贴。
+camera_settings|相机设置
+error_pair_code|这不是此服务器的配对代码。
+error_pair|配对已中止。请在两台设备上重新开始。

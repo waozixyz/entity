@@ -119,3 +119,18 @@ pin_locked|Demasiados PIN incorrectos. Importa o teu ficheiro de chave para volv
 pin_set|PIN definido
 pin_changed|PIN cambiado
 pin_off|PIN desactivado
+add_device|Engadir un dispositivo
+pair_device|Vincular con outro dispositivo
+pair_show_message|No dispositivo novo, escolle «Vincular con outro dispositivo» e escanea este código.
+pair_scan_message|No dispositivo coa sesión iniciada, escolle «Engadir un dispositivo». Escanea o seu código ou pégao aquí.
+pair_code|Código de vinculación
+pair_continue|Continuar
+pair_compare|Comproba que os dous dispositivos mostran este número.
+pair_waiting|Á espera do outro dispositivo…
+pair_received|Conta recibida. Confirma para usala neste dispositivo.
+pair_confirm|Confirmar
+pair_sent|Conta enviada ao dispositivo novo
+pair_camera_denied|Permite que a cámara escanee o código, ou pégao.
+camera_settings|Configuración da cámara
+error_pair_code|Este non é un código de vinculación para este servidor.
+error_pair|A vinculación detívose. Comeza de novo nos dous dispositivos.

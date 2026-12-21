@@ -119,3 +119,18 @@ pin_locked|Trop de NIP erronés. Importez votre fichier de clé pour utiliser ce
 pin_set|NIP défini
 pin_changed|NIP modifié
 pin_off|NIP désactivé
+add_device|Ajouter un appareil
+pair_device|Jumeler avec un autre appareil
+pair_show_message|Sur le nouvel appareil, choisissez « Jumeler avec un autre appareil » et balayez ce code.
+pair_scan_message|Sur votre appareil connecté, choisissez « Ajouter un appareil ». Balayez son code ou collez-le ici.
+pair_code|Code de jumelage
+pair_continue|Continuer
+pair_compare|Vérifiez que les deux appareils affichent ce nombre.
+pair_waiting|En attente de l'autre appareil…
+pair_received|Compte reçu. Confirmez pour l'utiliser sur cet appareil.
+pair_confirm|Confirmer
+pair_sent|Compte envoyé au nouvel appareil
+pair_camera_denied|Autorisez la caméra à balayer le code, ou collez-le.
+camera_settings|Paramètres de la caméra
+error_pair_code|Ce n'est pas un code de jumelage pour ce serveur.
+error_pair|Jumelage interrompu. Recommencez sur les deux appareils.

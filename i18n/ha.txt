@@ -119,3 +119,18 @@ pin_locked|PIN marasa daidai sun yi yawa. Shigo da fayil ɗin maɓallinka don sa
 pin_set|An saita PIN
 pin_changed|An canza PIN
 pin_off|An kashe PIN
+add_device|Ƙara na'ura
+pair_device|Haɗa da wata na'ura
+pair_show_message|A sabuwar na'ura, zaɓi "Haɗa da wata na'ura" sannan ka duba wannan lambar.
+pair_scan_message|A na'urarka da ka shiga, zaɓi "Ƙara na'ura". Duba lambarta ko liƙa ta a nan.
+pair_code|Lambar haɗawa
+pair_continue|Ci gaba
+pair_compare|Tabbatar duka na'urori biyu suna nuna wannan lambar.
+pair_waiting|Ana jiran ɗayan na'urar…
+pair_received|An karɓi asusu. Tabbatar don amfani da shi a wannan na'urar.
+pair_confirm|Tabbatar
+pair_sent|An aika asusu zuwa sabuwar na'ura
+pair_camera_denied|Bar kyamara ta duba lambar, ko ka liƙa ta.
+camera_settings|Saitunan kyamara
+error_pair_code|Wannan ba lambar haɗawa ce ta wannan sabar ba.
+error_pair|Haɗawa ta tsaya. Sake farawa a duka na'urori biyu.

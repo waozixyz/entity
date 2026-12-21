@@ -119,3 +119,18 @@ pin_locked|PIN oker gehiegi. Inportatu zure gako-fitxategia kontu hau hemen berr
 pin_set|PINa ezarri da
 pin_changed|PINa aldatu da
 pin_off|PINa desaktibatu da
+add_device|Gehitu gailu bat
+pair_device|Parekatu beste gailu batekin
+pair_show_message|Gailu berrian, aukeratu "Parekatu beste gailu batekin" eta eskaneatu kode hau.
+pair_scan_message|Saioa hasita duen gailuan, aukeratu "Gehitu gailu bat". Eskaneatu haren kodea edo itsatsi hemen.
+pair_code|Parekatze-kodea
+pair_continue|Jarraitu
+pair_compare|Egiaztatu bi gailuek zenbaki hau erakusten dutela.
+pair_waiting|Beste gailuaren zain…
+pair_received|Kontua jaso da. Berretsi gailu honetan erabiltzeko.
+pair_confirm|Berretsi
+pair_sent|Kontua gailu berrira bidali da
+pair_camera_denied|Utzi kamerari kodea eskaneatzen, edo itsatsi.
+camera_settings|Kameraren ezarpenak
+error_pair_code|Hau ez da zerbitzari honetako parekatze-kode bat.
+error_pair|Parekatzea gelditu da. Hasi berriro bi gailuetan.

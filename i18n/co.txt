@@ -119,3 +119,18 @@ pin_locked|Troppu PIN sbagliati. Impurtate u vostru schedariu di chjave per impi
 pin_set|PIN definitu
 pin_changed|PIN cambiatu
 pin_off|PIN disattivatu
+add_device|Aghjunghje un apparechju
+pair_device|Accuppià cù un altru apparechju
+pair_show_message|Nant'à u novu apparechju, sceglite «Accuppià cù un altru apparechju» è scannate stu codice.
+pair_scan_message|Nant'à u vostru apparechju cunnessu, sceglite «Aghjunghje un apparechju». Scannate u so codice o incullatelu quì.
+pair_code|Codice d'accuppiamentu
+pair_continue|Cuntinuà
+pair_compare|Verificate chì i dui apparechji mostranu stu numeru.
+pair_waiting|In attesa di l'altru apparechju…
+pair_received|Contu ricevutu. Cunfirmate per impiegallu nant'à stu apparechju.
+pair_confirm|Cunfirmà
+pair_sent|Contu mandatu à u novu apparechju
+pair_camera_denied|Permettite à a camera di scannà u codice, o incullatelu.
+camera_settings|Parametri di a camera
+error_pair_code|Questu ùn hè micca un codice d'accuppiamentu per stu servitore.
+error_pair|Accuppiamentu firmatu. Ripigliate nant'à i dui apparechji.

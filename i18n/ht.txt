@@ -119,3 +119,18 @@ pin_locked|Twòp move PIN. Enpòte fichye kle ou pou sèvi ak kont sa a isit la 
 pin_set|PIN nan mete
 pin_changed|PIN nan chanje
 pin_off|PIN nan dezaktive
+add_device|Ajoute yon aparèy
+pair_device|Konekte ak yon lòt aparèy
+pair_show_message|Sou nouvo aparèy la, chwazi "Konekte ak yon lòt aparèy" epi eskane kòd sa a.
+pair_scan_message|Sou aparèy kote ou konekte a, chwazi "Ajoute yon aparèy". Eskane kòd li a oswa kole l isit la.
+pair_code|Kòd koneksyon
+pair_continue|Kontinye
+pair_compare|Verifye ke tou de aparèy yo montre nimewo sa a.
+pair_waiting|N ap tann lòt aparèy la…
+pair_received|Kont la resevwa. Konfime pou sèvi ak li sou aparèy sa a.
+pair_confirm|Konfime
+pair_sent|Kont la voye bay nouvo aparèy la
+pair_camera_denied|Kite kamera a eskane kòd la, oswa kole l.
+camera_settings|Paramèt kamera
+error_pair_code|Sa a se pa yon kòd koneksyon pou sèvè sa a.
+error_pair|Koneksyon an kanpe. Rekòmanse sou tou de aparèy yo.

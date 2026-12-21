@@ -119,3 +119,18 @@ pin_locked|Tròppi PIN sbagliæ. Importa o teu file da ciave pe adeuviâ torna q
 pin_set|PIN inpostou
 pin_changed|PIN cangiou
 pin_off|PIN dizativou
+add_device|Azonzi un dispoxitivo
+pair_device|Collega a 'n atro dispoxitivo
+pair_show_message|In sciô neuvo dispoxitivo, çerni «Collega a 'n atro dispoxitivo» e scansciona questo còdice.
+pair_scan_message|In sciô teu dispoxitivo conesso, çerni «Azonzi un dispoxitivo». Scansciona o seu còdice ò incòllilo chi.
+pair_code|Còdice de colegamento
+pair_continue|Continoa
+pair_compare|Contròlla che tutti doî i dispoxitivi mostran questo numero.
+pair_waiting|In atesa de l'atro dispoxitivo…
+pair_received|Conto riçevuo. Conferma pe adeuviâlo in sce questo dispoxitivo.
+pair_confirm|Conferma
+pair_sent|Conto mandou a-o neuvo dispoxitivo
+pair_camera_denied|Permetti a-a fotocamera de scanscionâ o còdice, ò incòllilo.
+camera_settings|Inpostaçioin da fotocamera
+error_pair_code|Questo o no l'é un còdice de colegamento pe questo server.
+error_pair|Colegamento fermou. Recomensa in sce tutti doî i dispoxitivi.

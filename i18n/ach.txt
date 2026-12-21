@@ -119,3 +119,18 @@ pin_locked|PIN ma pe atir dong pol tutwal. Kel fail me kii ni wek iti ki akaunti
 pin_set|Ki keto PIN
 pin_changed|Ki loko PIN
 pin_off|Ki juko PIN
+add_device|Med jami
+pair_device|Rib ki jami mukene
+pair_show_message|I jami manyen, yer "Rib ki jami mukene" ka i nen kod man.
+pair_scan_message|I jami ni ma idonyo iye, yer "Med jami". Nen kod ne onyo ket kany.
+pair_code|Kod me ribo
+pair_continue|Mede
+pair_compare|Nen ni jami ariyo ducu nyuto namba man.
+pair_waiting|Tye ka kuro jami mukene…
+pair_received|Ki nongo akaunti. Moki wek iti kwede i jami man.
+pair_confirm|Moki
+pair_sent|Ki cwalo akaunti i jami manyen
+pair_camera_denied|Wek kamera onen kod, onyo ket kod.
+camera_settings|Yub me kamera
+error_pair_code|Man pe kod me ribo pi server man.
+error_pair|Ribo ocung. Cak odoco i jami ariyo ducu.

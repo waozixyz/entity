@@ -119,3 +119,18 @@ pin_locked|Pir PIN-ên şaş. Ji bo ku vî hesabî li vir dîsa bikar bînî, pe
 pin_set|PIN hate sazkirin
 pin_changed|PIN hate guhertin
 pin_off|PIN hate girtin
+add_device|Cîhazekê zêde bike
+pair_device|Bi cîhazeke din re girê bide
+pair_show_message|Li ser cîhaza nû "Bi cîhazeke din re girê bide" hilbijêre û vê kodê bişopîne.
+pair_scan_message|Li ser cîhaza xwe ya têketî "Cîhazekê zêde bike" hilbijêre. Koda wê bişopîne an li vir bipêçe.
+pair_code|Koda girêdanê
+pair_continue|Bidomîne
+pair_compare|Kontrol bike ku her du cîhaz vê hejmarê nîşan didin.
+pair_waiting|Li benda cîhaza din…
+pair_received|Hesab hate wergirtin. Ji bo bikaranîna li ser vê cîhazê piştrast bike.
+pair_confirm|Piştrast bike
+pair_sent|Hesab ji cîhaza nû re hate şandin
+pair_camera_denied|Destûrê bide kamerayê ku kodê bişopîne, an kodê bipêçe.
+camera_settings|Mîhengên kamerayê
+error_pair_code|Ev ne koda girêdanê ya vê serverê ye.
+error_pair|Girêdan sekinî. Li ser her du cîhazan ji nû ve dest pê bike.

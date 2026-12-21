@@ -119,3 +119,18 @@ pin_locked|PIN ɗe moƴƴaani ɗuuɗii no feewi. Naatnu fiilde coktirgal maa nga
 pin_set|PIN teeltinaama
 pin_changed|PIN waylaama
 pin_off|PIN ñifaama
+add_device|Ɓeydu kaɓirgol
+pair_device|Jokkondir e kaɓirgol goɗngol
+pair_show_message|E kaɓirgol kesol, suɓo "Jokkondir e kaɓirgol goɗngol" ngol ƴeewto kod ngoo.
+pair_scan_message|E kaɓirgol maa naatngol, suɓo "Ɓeydu kaɓirgol". Ƴeewto kod mayre walla wattu ɗoo.
+pair_code|Kod jokkondiral
+pair_continue|Jokku
+pair_compare|Ƴeewto so kaɓirɗe ɗiɗi ɗee ina holla ngal limoore.
+pair_waiting|Ina sabboo kaɓirgol goɗngol…
+pair_received|Konte heɓaama. Teeŋtin ngam huutoraade e ndee kaɓirgol.
+pair_confirm|Teeŋtin
+pair_sent|Konte nelaama e kaɓirgol kesol
+pair_camera_denied|Accu kamera ƴeewta kod, walla wattu kod.
+camera_settings|Teelte kamera
+error_pair_code|Ɗum wonaa kod jokkondiral ndee sarwoor.
+error_pair|Jokkondiral darii. Fuɗɗito e kaɓirɗe ɗiɗi ɗee.

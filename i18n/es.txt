@@ -119,3 +119,18 @@ pin_locked|Demasiados PIN incorrectos. Importa tu archivo de clave para volver a
 pin_set|PIN configurado
 pin_changed|PIN cambiado
 pin_off|PIN desactivado
+add_device|Añadir un dispositivo
+pair_device|Vincular con otro dispositivo
+pair_show_message|En el dispositivo nuevo, elige «Vincular con otro dispositivo» y escanea este código.
+pair_scan_message|En tu dispositivo con sesión iniciada, elige «Añadir un dispositivo». Escanea su código o pégalo aquí.
+pair_code|Código de vinculación
+pair_continue|Continuar
+pair_compare|Comprueba que ambos dispositivos muestran este número.
+pair_waiting|Esperando al otro dispositivo…
+pair_received|Cuenta recibida. Confirma para usarla en este dispositivo.
+pair_confirm|Confirmar
+pair_sent|Cuenta enviada al nuevo dispositivo
+pair_camera_denied|Permite que la cámara escanee el código o pégalo.
+camera_settings|Ajustes de la cámara
+error_pair_code|Este no es un código de vinculación para este servidor.
+error_pair|Vinculación detenida. Empieza de nuevo en ambos dispositivos.

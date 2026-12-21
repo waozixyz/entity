@@ -119,3 +119,18 @@ pin_locked|Liian monta väärää PIN-koodia. Tuo avaintiedostosi, jotta voit ta
 pin_set|PIN-koodi asetettu
 pin_changed|PIN-koodi vaihdettu
 pin_off|PIN-koodi poistettu käytöstä
+add_device|Lisää laite
+pair_device|Muodosta pari toisen laitteen kanssa
+pair_show_message|Valitse uudella laitteella ”Muodosta pari toisen laitteen kanssa” ja skannaa tämä koodi.
+pair_scan_message|Valitse kirjautuneella laitteellasi ”Lisää laite”. Skannaa sen koodi tai liitä se tähän.
+pair_code|Parinmuodostuskoodi
+pair_continue|Jatka
+pair_compare|Varmista, että molemmat laitteet näyttävät tämän luvun.
+pair_waiting|Odotetaan toista laitetta…
+pair_received|Tili vastaanotettu. Vahvista, niin voit käyttää sitä tällä laitteella.
+pair_confirm|Vahvista
+pair_sent|Tili lähetetty uudelle laitteelle
+pair_camera_denied|Salli kameran skannata koodi tai liitä se.
+camera_settings|Kameran asetukset
+error_pair_code|Tämä ei ole tämän palvelimen parinmuodostuskoodi.
+error_pair|Parinmuodostus keskeytyi. Aloita alusta molemmilla laitteilla.

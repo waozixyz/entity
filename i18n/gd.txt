@@ -119,3 +119,18 @@ pin_locked|Cus PINichean ceàrr. Ion-phortaich am faidhle iuchrach agad gus an c
 pin_set|Chaidh am PIN a shuidheachadh
 pin_changed|Chaidh am PIN atharrachadh
 pin_off|Chaidh am PIN a chur dheth
+add_device|Cuir uidheam ris
+pair_device|Paidhrich ri uidheam eile
+pair_show_message|Air an uidheam ùr, tagh "Paidhrich ri uidheam eile" agus sganaich an còd seo.
+pair_scan_message|Air an uidheam agad a tha clàraichte a-steach, tagh "Cuir uidheam ris". Sganaich an còd aige no cuir a-steach an seo e.
+pair_code|Còd paidhreachaidh
+pair_continue|Lean air adhart
+pair_compare|Dèan cinnteach gu bheil an aon àireamh air an dà uidheam.
+pair_waiting|A' feitheamh ris an uidheam eile…
+pair_received|Fhuaras an cunntas. Dearbhaich gus a chleachdadh air an uidheam seo.
+pair_confirm|Dearbhaich
+pair_sent|Chaidh an cunntas a chur dhan uidheam ùr
+pair_camera_denied|Leig leis a' chamara an còd a sganadh, no cuir a-steach e.
+camera_settings|Roghainnean a' chamara
+error_pair_code|Chan e còd paidhreachaidh airson an fhrithealaiche seo a tha seo.
+error_pair|Stad am paidhreachadh. Tòisich a-rithist air an dà uidheam.

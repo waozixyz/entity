@@ -119,3 +119,18 @@ pin_locked|PIN tsis raug ntau zaus dhau. Muab koj cov ntaub ntawv yuam sij los s
 pin_set|Tau teeb PIN
 pin_changed|Tau hloov PIN
 pin_off|Tau kaw PIN
+add_device|Ntxiv ib lub cuab yeej
+pair_device|Txuas nrog lwm lub cuab yeej
+pair_show_message|Ntawm lub cuab yeej tshiab, xaiv "Txuas nrog lwm lub cuab yeej" thiab luam theej tus lej no.
+pair_scan_message|Ntawm koj lub cuab yeej uas nkag lawm, xaiv "Ntxiv ib lub cuab yeej". Luam theej nws tus lej los yog muab tso rau ntawm no.
+pair_code|Tus lej txuas
+pair_continue|Mus ntxiv
+pair_compare|Saib kom ob lub cuab yeej qhia tib tus lej no.
+pair_waiting|Tos lwm lub cuab yeej…
+pair_received|Tau txais tus account lawm. Lees paub kom siv tau hauv lub cuab yeej no.
+pair_confirm|Lees paub
+pair_sent|Tau xa tus account mus rau lub cuab yeej tshiab
+pair_camera_denied|Cia lub koob yees duab luam theej tus lej, los yog muab tus lej tso rau.
+camera_settings|Kev teeb tsa lub koob yees duab
+error_pair_code|Qhov no tsis yog tus lej txuas rau lub server no.
+error_pair|Kev txuas nres lawm. Pib dua ntawm ob lub cuab yeej.

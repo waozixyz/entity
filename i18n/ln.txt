@@ -119,3 +119,18 @@ pin_locked|Ba PIN ya mabe ebele mingi. Kotisa fichier ya fungola na yo mpo na ko
 pin_set|PIN etiami
 pin_changed|PIN ebongwani
 pin_off|PIN ekangami
+add_device|Bakisa appareil
+pair_device|Kangisa na appareil mosusu
+pair_show_message|Na appareil ya sika, pona "Kangisa na appareil mosusu" mpe tanga code oyo.
+pair_scan_message|Na appareil na yo oyo okoti, pona "Bakisa appareil". Tanga code na yango to tia yango awa.
+pair_code|Code ya kokangisa
+pair_continue|Kokoba
+pair_compare|Tala ete ba appareils mibale ezali kolakisa motuya oyo.
+pair_waiting|Ezali kozela appareil mosusu…
+pair_received|Compte ezwami. Ndima mpo na kosalela yango na appareil oyo.
+pair_confirm|Ndima
+pair_sent|Compte etindami na appareil ya sika
+pair_camera_denied|Pesa kamera nzela ya kotanga code, to tia code.
+camera_settings|Mibongiseli ya kamera
+error_pair_code|Oyo ezali code ya kokangisa ya serveur oyo te.
+error_pair|Kokangisa etelemi. Banda lisusu na ba appareils mibale.

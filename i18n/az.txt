@@ -119,3 +119,18 @@ pin_locked|Çox sayda yanlış PIN. Bu hesabdan burada yenidən istifadə etmək
 pin_set|PIN təyin edildi
 pin_changed|PIN dəyişdirildi
 pin_off|PIN söndürüldü
+add_device|Cihaz əlavə et
+pair_device|Başqa cihazla qoşalaşdır
+pair_show_message|Yeni cihazda "Başqa cihazla qoşalaşdır" seçin və bu kodu skan edin.
+pair_scan_message|Daxil olduğunuz cihazda "Cihaz əlavə et" seçin. Onun kodunu skan edin və ya bura yapışdırın.
+pair_code|Qoşalaşdırma kodu
+pair_continue|Davam et
+pair_compare|Hər iki cihazın bu rəqəmi göstərdiyini yoxlayın.
+pair_waiting|Digər cihaz gözlənilir…
+pair_received|Hesab alındı. Bu cihazda istifadə etmək üçün təsdiqləyin.
+pair_confirm|Təsdiqlə
+pair_sent|Hesab yeni cihaza göndərildi
+pair_camera_denied|Kameraya kodu skan etməyə icazə verin və ya kodu yapışdırın.
+camera_settings|Kamera ayarları
+error_pair_code|Bu, bu server üçün qoşalaşdırma kodu deyil.
+error_pair|Qoşalaşdırma dayandı. Hər iki cihazda yenidən başlayın.

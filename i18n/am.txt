@@ -119,3 +119,18 @@ pin_locked|በጣም ብዙ የተሳሳቱ ፒኖች። ይህን መለያ እ
 pin_set|ፒን ተዘጋጅቷል
 pin_changed|ፒን ተቀይሯል
 pin_off|ፒን ጠፍቷል
+add_device|መሣሪያ አክል
+pair_device|ከሌላ መሣሪያ ጋር አጣምር
+pair_show_message|በአዲሱ መሣሪያ ላይ "ከሌላ መሣሪያ ጋር አጣምር"ን ይምረጡ እና ይህን ኮድ ይቃኙ።
+pair_scan_message|በገቡበት መሣሪያ ላይ "መሣሪያ አክል"ን ይምረጡ። ኮዱን ይቃኙ ወይም እዚህ ይለጥፉ።
+pair_code|የማጣመሪያ ኮድ
+pair_continue|ቀጥል
+pair_compare|ሁለቱም መሣሪያዎች ይህን ቁጥር እንደሚያሳዩ ያረጋግጡ።
+pair_waiting|ሌላውን መሣሪያ በመጠበቅ ላይ…
+pair_received|መለያው ደርሷል። በዚህ መሣሪያ ላይ ለመጠቀም ያረጋግጡ።
+pair_confirm|አረጋግጥ
+pair_sent|መለያው ወደ አዲሱ መሣሪያ ተልኳል
+pair_camera_denied|ካሜራው ኮዱን እንዲቃኝ ይፍቀዱ፣ ወይም ኮዱን ይለጥፉ።
+camera_settings|የካሜራ ቅንብሮች
+error_pair_code|ይህ ለዚህ አገልጋይ የማጣመሪያ ኮድ አይደለም።
+error_pair|ማጣመሩ ቆሟል። በሁለቱም መሣሪያዎች ላይ እንደገና ይጀምሩ።

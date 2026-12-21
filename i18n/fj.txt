@@ -119,3 +119,18 @@ pin_locked|Levu sara na PIN cala. Kauta mai na nomu faile ni ki mo vakayagataka 
 pin_set|Sa tuvanaki na PIN
 pin_changed|Sa veisau na PIN
 pin_off|Sa bokoci na PIN
+add_device|Vakuria e dua na misini
+pair_device|Semata vua e dua tale na misini
+pair_show_message|Ena misini vou, digitaka na "Semata vua e dua tale na misini" ka sikeni na naba oqo.
+pair_scan_message|Ena nomu misini sa curu tiko, digitaka na "Vakuria e dua na misini". Sikenitaka na kena naba se vakacuruma eke.
+pair_code|Naba ni semati
+pair_continue|Toso
+pair_compare|Raica ni rau vakaraitaka na misini ruarua na naba oqo.
+pair_waiting|Waraka tiko na misini kadua…
+pair_received|Sa ciqomi na akaude. Vakadeitaka mo vakayagataka ena misini oqo.
+pair_confirm|Vakadeitaka
+pair_sent|Sa vakau na akaude ki na misini vou
+pair_camera_denied|Vakadonuya na kemera me sikenitaka na naba, se vakacuruma.
+camera_settings|Ituvatuva ni kemera
+error_pair_code|Oqo e sega ni naba ni semati ni seva oqo.
+error_pair|Sa tarovi na semati. Tekivu tale ena misini ruarua.

@@ -3,9 +3,22 @@ import type { Picker } from "ziran/files/text";
 import { Snackbar } from "ziran/mui/snackbar";
 import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { t } from "../locale";
+import { qrDrawing } from "./qr";
 import { accountAction, accountWriting } from "./state";
 import {
+  backFromPairing,
   backToSignIn,
+  confirmPairing,
+  openCameraSettings,
+  openPairDevice,
+  pairCamera,
+  pairCameraReason,
+  pairCode,
+  pairComparison,
+  pairInput,
+  pairPreview,
+  pairState,
+  submitPairCode,
   closeServer,
   codeInput,
   disablePin,
@@ -67,7 +80,9 @@ const errorKeys: { [error: string]: string } = {
   "pin-format": "error_pin_format",
   "pin-mismatch": "error_pin_mismatch",
   device: "error_device",
-  locked: "locked_message"
+  locked: "locked_message",
+  "pair-code": "error_pair_code",
+  pair: "error_pair"
 };
 
 function errorText(locale: number, error: string): string {
@@ -169,10 +184,67 @@ function title(locale: number): string {
     "pin-setup": "pin_setup_title",
     "pin-change": "pin_change_title",
     unlock: "unlock_title",
-    "pin-recovery": "pin_recovery_title"
+    "pin-recovery": "pin_recovery_title",
+    "pair-show": "add_device",
+    "pair-scan": "pair_device"
   };
   const key = keys[screen];
   return t(locale, key !== undefined ? key : "account");
+}
+
+// The six comparison digits, split in two groups for reading aloud.
+function digits(value: string): string {
+  return value.length === 6 ? value.slice(0, 3) + " " + value.slice(3) : value;
+}
+
+function PairingCode(props: { locale: () => number }) {
+  const qrPixels = () => {
+    const drawing = qrDrawing(pairCode.value, "M");
+    const size = drawing === undefined ? 1 : drawing.size;
+    const available = Math.max(
+      1,
+      Math.min(Math.min(440, viewport().width - 32) - 74, viewport().height - 300)
+    );
+    return size * Math.max(1, Math.floor(Math.min(288, available) / (size * 2)) * 2);
+  };
+  const drawing = () => qrDrawing(pairCode.value, "M");
+  const size = () => {
+    const value = drawing();
+    return value === undefined ? 1 : value.size;
+  };
+  const path = () => {
+    const value = drawing();
+    return value === undefined ? "" : value.path;
+  };
+  return (
+    <div className="entity-pair-code" when={pairCode.value !== "" && pairState.value === "pending" && pairComparison.value === ""}>
+      <div className="entity-account-qr" style={"width:" + (qrPixels() + 26) + "px"}>
+        <svg
+          id="entity-pair-qr"
+          width={qrPixels()}
+          height={qrPixels()}
+          shape-rendering="crispEdges"
+          viewBox={"0 0 " + size() + " " + size()}
+          role="img"
+          aria-label={t(props.locale(), "pair_code")}
+        >
+          <rect width={size()} height={size()} fill="#ffffff" />
+          <path d={path()} fill="#000000" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function Comparison(props: { locale: () => number }) {
+  return (
+    <div className="entity-pair-compare" when={pairComparison.value !== ""}>
+      <p>{t(props.locale(), "pair_compare")}</p>
+      <p id="entity-pair-digits" className="entity-pair-digits" dir="ltr">
+        {digits(pairComparison.value)}
+      </p>
+    </div>
+  );
 }
 
 export function ServerDialog(props: { locale: () => number }) {
@@ -419,6 +491,82 @@ export function ServerDialog(props: { locale: () => number }) {
             />
           </div>
           <p when={screen("pin-recovery")()}>{t(props.locale(), "pin_recovery_message")}</p>
+          <div className="entity-pair" when={screen("pair-show")()}>
+            <p when={pairState.value === "pending" && pairComparison.value === ""}>
+              {t(props.locale(), "pair_show_message")}
+            </p>
+            <PairingCode locale={props.locale} />
+            <div
+              className="entity-server-form"
+              when={pairCode.value !== "" && pairState.value === "pending" && pairComparison.value === ""}
+            >
+              <TextField
+                id="entity-pair-text"
+                label={() => t(props.locale(), "pair_code")}
+                value={() => pairCode.value}
+                onInput={() => undefined}
+                readonly={() => true}
+                autocomplete="off"
+                maxlength={640}
+              />
+            </div>
+            <Comparison locale={props.locale} />
+            <p
+              id="entity-pair-waiting"
+              role="status"
+              when={pairState.value === "pending" && pairComparison.value !== ""}
+            >
+              {t(props.locale(), "pair_waiting")}
+            </p>
+          </div>
+          <div className="entity-pair" when={screen("pair-scan")()}>
+            <p when={pairState.value === ""}>{t(props.locale(), "pair_scan_message")}</p>
+            <img
+              id="entity-pair-preview"
+              className="entity-pair-preview"
+              when={pairState.value === "" && pairPreview.value !== undefined}
+              src={pairPreview.value}
+              alt={t(props.locale(), "pair_code")}
+            />
+            <p when={pairState.value === "" && pairCamera.value === "denied"}>
+              {t(props.locale(), "pair_camera_denied")}
+            </p>
+            <button
+              id="entity-pair-camera-settings"
+              className="entity-dialog-wide"
+              when={
+                pairState.value === "" &&
+                pairCamera.value === "denied" &&
+                pairCameraReason.value === "blocked"
+              }
+              onClick={openCameraSettings}
+            >
+              {t(props.locale(), "camera_settings")}
+            </button>
+            <div className="entity-server-form" when={pairState.value === ""}>
+              <TextField
+                id="entity-pair-input"
+                label={() => t(props.locale(), "pair_code")}
+                value={() => pairInput.value}
+                onInput={(value) => {
+                  pairInput.value = value;
+                }}
+                autocomplete="off"
+                maxlength={640}
+              />
+            </div>
+            <Comparison locale={props.locale} />
+            <p
+              id="entity-pair-waiting"
+              role="status"
+              when={pairState.value === "pending" || pairState.value === "confirmation-ready"}
+            >
+              {t(props.locale(), "pair_waiting")}
+            </p>
+            <p id="entity-pair-received" when={pairState.value === "received"}>
+              {t(props.locale(), "pair_received")}
+            </p>
+          </div>
           <p id="entity-server-busy" role="status" when={busy()}>
             {t(props.locale(), "backup_working")}
           </p>
@@ -427,7 +575,7 @@ export function ServerDialog(props: { locale: () => number }) {
           <button
             id="entity-server-cancel"
             disabled={accountWriting.value}
-            when={!screen("need-key")()}
+            when={!screen("need-key")() && !screen("pair-scan")()}
             onClick={closeServer}
           >
             {t(props.locale(), "cancel")}
@@ -439,6 +587,43 @@ export function ServerDialog(props: { locale: () => number }) {
             onClick={backToSignIn}
           >
             {t(props.locale(), "back_to_sign_in")}
+          </button>
+          <button
+            id="entity-pair-back"
+            disabled={busy()}
+            when={screen("pair-scan")()}
+            onClick={backFromPairing}
+          >
+            {t(props.locale(), "back")}
+          </button>
+          <button
+            id="entity-server-pair"
+            disabled={busy()}
+            when={screen("need-key")()}
+            onClick={openPairDevice}
+          >
+            {t(props.locale(), "pair_device")}
+          </button>
+          <button
+            id="entity-pair-continue"
+            className="mui-filled"
+            when={screen("pair-scan")() && pairState.value === ""}
+            disabled={busy() || pairInput.value.trim() === ""}
+            onClick={submitPairCode}
+          >
+            {t(props.locale(), "pair_continue")}
+          </button>
+          <button
+            id="entity-pair-confirm"
+            className="mui-filled"
+            when={
+              (screen("pair-show")() && pairState.value === "confirmation-ready") ||
+              (screen("pair-scan")() && pairState.value === "received")
+            }
+            disabled={busy()}
+            onClick={confirmPairing}
+          >
+            {t(props.locale(), "pair_confirm")}
           </button>
           <button
             id="entity-server-import"

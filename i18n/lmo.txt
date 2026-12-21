@@ -119,3 +119,18 @@ pin_locked|Tròpp PIN sbagliaa. Importa el tò file de la ciav per doperà anmò
 pin_set|PIN impostaa
 pin_changed|PIN cambiaa
 pin_off|PIN disativaa
+add_device|Giunta un dispositiv
+pair_device|Colega cont un alter dispositiv
+pair_show_message|Sul dispositiv noeuv, sielg «Colega cont un alter dispositiv» e scansiona quell codes chì.
+pair_scan_message|Sul tò dispositiv conettuu, sielg «Giunta un dispositiv». Scansiona el sò codes o incolel chì.
+pair_code|Codes de colegament
+pair_continue|Va inanz
+pair_compare|Varda che tucc i duu dispositiv fann vedè quell numer chì.
+pair_waiting|Speciand l'alter dispositiv…
+pair_received|Cunt ricevuu. Conferma per doperàll su quell dispositiv chì.
+pair_confirm|Conferma
+pair_sent|Cunt mandaa al dispositiv noeuv
+pair_camera_denied|Lassa che la fotocamera la scansiona el codes, o incolel.
+camera_settings|Impostazion de la fotocamera
+error_pair_code|Quell chì l'è minga un codes de colegament per quell server chì.
+error_pair|Colegament fermaa. Comincia de noeuv su tucc i duu dispositiv.

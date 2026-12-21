@@ -119,3 +119,18 @@ pin_locked|Tro bokou move PIN. Enport ou fiser lakle pour servi sa kont isi anko
 pin_set|PIN in ganny mete
 pin_changed|PIN in sanze
 pin_off|PIN in ganny dezaktive
+add_device|Azout en aparey
+pair_device|Konekte avek en lot aparey
+pair_show_message|Lo nouvo aparey, swazir "Konekte avek en lot aparey" e eskann sa kod.
+pair_scan_message|Lo ou aparey ki'n konekte, swazir "Azout en aparey". Eskann son kod oubyen kol li isi.
+pair_code|Kod koneksyon
+pair_continue|Kontinyen
+pair_compare|Verifye ki toulede aparey i montre sa nimero.
+pair_waiting|Pe esper lot aparey…
+pair_received|Kont in ganny resevwar. Konfirmen pour servi li lo sa aparey.
+pair_confirm|Konfirmen
+pair_sent|Kont in ganny avoye lo nouvo aparey
+pair_camera_denied|Les kamera eskann kod, oubyen kol kod.
+camera_settings|Paramet kamera
+error_pair_code|Sa pa en kod koneksyon pour sa server.
+error_pair|Koneksyon in aret. Rekonmans lo toulede aparey.

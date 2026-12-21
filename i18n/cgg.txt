@@ -119,3 +119,18 @@ pin_locked|PIN ezitahikire zaingwa munonga. Reeta fairo y'ekisumuruzo kyawe okuk
 pin_set|PIN yateerwaho
 pin_changed|PIN yahindurwa
 pin_off|PIN yazimwa
+add_device|Yongyeraho ekyoma
+pair_device|Gatta n'ekyoma ekindi
+pair_show_message|Aha kyoma ekisya, toorana "Gatta n'ekyoma ekindi" kandi oshome koodi egi.
+pair_scan_message|Aha kyoma kyawe ekitaahiremu, toorana "Yongyeraho ekyoma". Shoma koodi yaakyo nari ogitekemu hanu.
+pair_code|Koodi y'okugatta
+pair_continue|Gumizamu
+pair_compare|Hamya ngu ebyoma byombi nibyoreka enamba egi.
+pair_waiting|Nitutegyereza ekyoma ekindi…
+pair_received|Akawunti yaatungwa. Hamya okugikozesa aha kyoma eki.
+pair_confirm|Hamya
+pair_sent|Akawunti yaatwarwa aha kyoma ekisya
+pair_camera_denied|Ikiriza kamera eshome koodi, nari ogitekemu.
+camera_settings|Enteekateeka za kamera
+error_pair_code|Egi ti koodi y'okugatta ya seva egi.
+error_pair|Okugatta kwahagarara. Ongyera otandike aha byoma byombi.

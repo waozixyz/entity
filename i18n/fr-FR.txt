@@ -119,3 +119,18 @@ pin_locked|Trop de codes PIN erronés. Importez votre fichier de clé pour utili
 pin_set|Code PIN défini
 pin_changed|Code PIN changé
 pin_off|Code PIN désactivé
+add_device|Ajouter un appareil
+pair_device|Associer à un autre appareil
+pair_show_message|Sur le nouvel appareil, choisissez « Associer à un autre appareil » et scannez ce code.
+pair_scan_message|Sur votre appareil connecté, choisissez « Ajouter un appareil ». Scannez son code ou collez-le ici.
+pair_code|Code d'association
+pair_continue|Continuer
+pair_compare|Vérifiez que les deux appareils affichent ce nombre.
+pair_waiting|En attente de l'autre appareil…
+pair_received|Compte reçu. Confirmez pour l'utiliser sur cet appareil.
+pair_confirm|Confirmer
+pair_sent|Compte envoyé au nouvel appareil
+pair_camera_denied|Autorisez la caméra à scanner le code, ou collez-le.
+camera_settings|Réglages de la caméra
+error_pair_code|Ce n'est pas un code d'association pour ce serveur.
+error_pair|Association interrompue. Recommencez sur les deux appareils.

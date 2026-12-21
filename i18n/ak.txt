@@ -119,3 +119,18 @@ pin_locked|PIN a ɛnteɛ adɔɔso dodo. Fa wo safe fael bra mu na wode saa akont
 pin_set|Wɔahyɛ PIN
 pin_changed|Wɔasesa PIN
 pin_off|Wɔadum PIN
+add_device|Fa afiri ka ho
+pair_device|Fa afiri foforo bɔ ho
+pair_show_message|Wɔ afiri foforo no so, paw "Fa afiri foforo bɔ ho" na hwɛ koodu yi.
+pair_scan_message|Wɔ wo afiri a woawura mu so, paw "Fa afiri ka ho". Hwɛ ne koodu anaa fa hyɛ ha.
+pair_code|Koodu a wɔde bɔ ho
+pair_continue|Toa so
+pair_compare|Hwɛ sɛ afiri abien no nyinaa kyerɛ saa nɔma yi.
+pair_waiting|Retwɛn afiri foforo no…
+pair_received|Wɔanya akontaabu no. Si so dua na wode adi dwuma wɔ afiri yi so.
+pair_confirm|Si so dua
+pair_sent|Wɔde akontaabu no akɔma afiri foforo no
+pair_camera_denied|Ma kamera no kwan na ɛnhwɛ koodu no, anaa fa koodu no hyɛ mu.
+camera_settings|Kamera nhyehyɛe
+error_pair_code|Eyi nyɛ koodu a wɔde bɔ ho ma saa sɛva yi.
+error_pair|Ɛbɔ ho no agyae. Fi ase bio wɔ afiri abien no nyinaa so.

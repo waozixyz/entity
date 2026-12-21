@@ -177,6 +177,18 @@ device vault every entry there is sealed under the device key.
   key for that account, or asks for its key file, accepting only a file with the
   verified public ID. The signed login carries the grant and any 2FA code. The
   key is selected afterwards, and the first sync pulls before publishing.
+- **Pair a device.** A signed-in, unlocked device offers "Add a device": it shows
+  the `account/pairing` code as a QR code and as read-only text to copy, relayed only
+  through its preferred node. The new device chooses "Pair with another device"
+  on the need-key screen or at account entry, then scans the code where the app
+  has a camera, or pastes it. Embedding hosts get no camera, only paste. Both
+  screens show the same six digits; the sender confirms, then the receiver. A set
+  PIN is asked again before the account leaves the device. The received key
+  continues like a key file: during a password sign-in only the verified account
+  is accepted and the grant login follows; at account entry it is selected with
+  the preferred node. The code must name the sign-in's node, or at account entry a
+  node this device already uses. `account/pairing/bound.ts` limits the relay
+  transport to that origin.
 - **Key import and export.** Export opens the native save picker directly
   with the released unencrypted `account-key-v1` recovery document. Import reads
   every format `account/key-file.ts` knows: plain `account-key-v1` and

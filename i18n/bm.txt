@@ -119,3 +119,18 @@ pin_locked|PIN filanenw ka ca kosɛbɛ. I ka kile fisiye don walasa ka nin jateb
 pin_set|PIN sigira
 pin_changed|PIN yɛlɛmana
 pin_off|PIN fagara
+add_device|Minɛn fara a kan
+pair_device|A ni minɛn wɛrɛ ɲɔgɔn sɔrɔ
+pair_show_message|Minɛn kura kan, "A ni minɛn wɛrɛ ɲɔgɔn sɔrɔ" sugandi ka nin kode lajɛ.
+pair_scan_message|I ka minɛn min donna, "Minɛn fara a kan" sugandi. A ka kode lajɛ walima a don yan.
+pair_code|Ɲɔgɔn sɔrɔli kode
+pair_continue|Taa ɲɛ
+pair_compare|A lajɛ ko minɛn fila bɛɛ bɛ nin jateden jira.
+pair_waiting|Minɛn wɛrɛ makɔnɔni…
+pair_received|Jatebɔsɛbɛn sɔrɔla. A sɛgɛsɛgɛ walasa ka a baara nin minɛn kan.
+pair_confirm|A sɛgɛsɛgɛ
+pair_sent|Jatebɔsɛbɛn cira minɛn kura ma
+pair_camera_denied|Kamera to a ka kode lajɛ, walima kode don.
+camera_settings|Kamera labɛnw
+error_pair_code|Nin tɛ ɲɔgɔn sɔrɔli kode ye nin sɛriwɛri ye.
+error_pair|Ɲɔgɔn sɔrɔli jɔra. A daminɛ tugun minɛn fila bɛɛ kan.

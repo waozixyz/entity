@@ -119,3 +119,18 @@ pin_locked|Heta eterei PIN vai. Egueru ne ñemboty marandurenda eipuru jey hag̃
 pin_set|PIN oñemoĩma
 pin_changed|PIN oñemoambuéma
 pin_off|PIN oñemboguéma
+add_device|Embojoapy mba’e’oka
+pair_device|Embojoaju ambue mba’e’oka ndive
+pair_show_message|Mba’e’oka pyahúpe, eiporavo "Embojoaju ambue mba’e’oka ndive" ha ehecha ko código.
+pair_scan_message|Mba’e’oka reikehápe, eiporavo "Embojoapy mba’e’oka". Ehecha ichódigo térã emboja ko’ápe.
+pair_code|Ñembojoaju código
+pair_continue|Eho tenonde
+pair_compare|Ehechajey mokõivéva mba’e’oka ohechaukaha ko papapy.
+pair_waiting|Oñeha’arõ ambue mba’e’oka…
+pair_received|Cuenta oñerresivíma. Emoneĩ eipuru hag̃ua ko mba’e’okápe.
+pair_confirm|Emoneĩ
+pair_sent|Cuenta oñemondóma mba’e’oka pyahúpe
+pair_camera_denied|Eheja cámara ohecha código, térã emboja código.
+camera_settings|Cámara ñemboheko
+error_pair_code|Kóva ndaha’éi ñembojoaju código ko servidor-pe g̃uarã.
+error_pair|Ñembojoaju opyta. Eñepyrũ jey mokõivéva mba’e’okápe.

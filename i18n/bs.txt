@@ -119,3 +119,18 @@ pin_locked|Previše pogrešnih PIN-ova. Uvezite datoteku ključa da ponovo koris
 pin_set|PIN je postavljen
 pin_changed|PIN je promijenjen
 pin_off|PIN je isključen
+add_device|Dodaj uređaj
+pair_device|Upari s drugim uređajem
+pair_show_message|Na novom uređaju odaberite „Upari s drugim uređajem” i skenirajte ovaj kod.
+pair_scan_message|Na uređaju na kojem ste prijavljeni odaberite „Dodaj uređaj”. Skenirajte njegov kod ili ga zalijepite ovdje.
+pair_code|Kod za uparivanje
+pair_continue|Nastavi
+pair_compare|Provjerite da oba uređaja prikazuju ovaj broj.
+pair_waiting|Čeka se drugi uređaj…
+pair_received|Račun je primljen. Potvrdite da ga koristite na ovom uređaju.
+pair_confirm|Potvrdi
+pair_sent|Račun je poslan na novi uređaj
+pair_camera_denied|Dozvolite kameri da skenira kod ili ga zalijepite.
+camera_settings|Postavke kamere
+error_pair_code|Ovo nije kod za uparivanje za ovaj server.
+error_pair|Uparivanje je zaustavljeno. Počnite ponovo na oba uređaja.
