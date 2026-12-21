@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align JSON's native host-codec integration with HTTP and Mesh in both the standalone app and reusable package.
+
 - Verify two native profile devices against an isolated Mesh node, including offline conflicts, first-pull readiness and restart persistence.
 
 - Pin the current Ziran module cohort, including the Lua-free `host 14319703`, Mesh `640f6d30` and `math` for JSON.
