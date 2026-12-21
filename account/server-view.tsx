@@ -283,7 +283,14 @@ export function ServerDialog(props: { locale: () => number }) {
           <p id="entity-server-error" role="alert" when={serverError.value !== ""}>
             {errorText(props.locale(), serverError.value)}
           </p>
-          <div className="entity-server-form" when={screen("sign-in")()}>
+          <form
+            id="entity-password-sign-in"
+            className="entity-server-form"
+            when={screen("sign-in")()}
+            onSubmit={(event: { submitted: () => void }) =>
+              submitSignIn(event.submitted)
+            }
+          >
             <TextField
               id="entity-server-origin"
               label={() => t(props.locale(), "server")}
@@ -314,7 +321,7 @@ export function ServerDialog(props: { locale: () => number }) {
               }}
               autocomplete="current-password"
             />
-          </div>
+          </form>
           <div className="entity-server-form" when={screen("sign-up")()}>
             <TextField
               id="entity-server-origin-new"
@@ -642,7 +649,8 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-filled"
             when={screen("sign-in")()}
             disabled={busy() || nameText.value === "" || passwordInput.value === ""}
-            onClick={submitSignIn}
+            type="submit"
+            form="entity-password-sign-in"
           >
             {t(props.locale(), "sign_in")}
           </button>

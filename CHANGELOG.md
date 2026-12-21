@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Signal successful password sign-in through the portable form submission hook for platform credential saving.
+
 - Read and write native JSON through the `ziran/json` host codec and Mesh's wire writer, now that the runtime JSON parser is gone.
 - Align the native provider and React/MUI dependency graph with the settled SDK cohort, preserving standalone-only camera support.
 

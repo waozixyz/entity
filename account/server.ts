@@ -179,6 +179,7 @@ let pinOperation: { change: AccountOperation; done: () => void } | undefined;
 // What continues after a successful PIN entry: "", "grant", "export" or "pin-change".
 let afterUnlock = "",
   exportPicker: Picker | undefined;
+let signInSubmitted: (() => void) | undefined;
 // One pairing exchange at a time; a cancelled one keeps closing its mailbox.
 let scanner: PairingScanner | undefined;
 let pairing: PairingOperation | undefined,
@@ -248,6 +249,7 @@ function stopOperation() {
 }
 
 function reset() {
+  signInSubmitted = undefined;
   stopOperation();
   clearSecrets();
   grant = undefined;
@@ -498,7 +500,7 @@ function checkCapability(origin: string, then: string) {
 
 // Sign-in: password check, then the key, then the signed login with 2FA.
 
-export function submitSignIn() {
+export function submitSignIn(submitted?: () => void) {
   if (!current() || serverBusy.value || serverScreen.value !== "sign-in") {
     return;
   }
@@ -516,6 +518,7 @@ export function submitSignIn() {
     return;
   }
   grant = undefined;
+  signInSubmitted = submitted;
   checkCapability(origin, "verify");
 }
 
@@ -644,6 +647,7 @@ function loggedIn(bound: BoundSession) {
   ) {
     return;
   }
+  const submitted = signInSubmitted;
   const finish = (changed: AccountChange) => {
     if (!changed.ok) {
       fail(changed.error === "changed" ? "changed" : "write");
@@ -657,6 +661,10 @@ function loggedIn(bound: BoundSession) {
     rememberAccount(pending.accountId, alias);
     signedInNotice(pending.accountId, alias);
     markEnrolled(pending.accountId, pending.origin);
+    signInSubmitted = undefined;
+    if (submitted !== undefined) {
+      submitted();
+    }
     finished();
   };
   if (selected.owner === pending.accountId) {

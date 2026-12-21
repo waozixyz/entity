@@ -538,13 +538,17 @@ function signUp(name: string, password: string) {
   settle();
 }
 
+let formSubmissions = 0;
+
 function signIn(name: string, password: string) {
   openSignIn();
   check(serverScreen.value === "sign-in", "sign-in opens");
   originText.value = origin;
   nameText.value = name;
   passwordInput.value = password;
-  submitSignIn();
+  submitSignIn(() => {
+    formSubmissions++;
+  });
   settle();
 }
 
@@ -624,11 +628,20 @@ function connectExisting() {
 }
 
 function signInNewDevice(owner: AccountKeys) {
+  const submissionsBefore = formSubmissions;
   device();
   signIn("mira", "wrong");
   check(serverError.value === "password", "wrong password: " + serverError.value);
+  check(
+    formSubmissions === submissionsBefore,
+    "failed sign-in does not submit the form"
+  );
   signIn("@Mira", " short ");
   check(serverScreen.value === "need-key", "needs the key");
+  check(
+    formSubmissions === submissionsBefore,
+    "password grant alone does not submit the form"
+  );
   // The grant alone selects nothing and starts no sync.
   check(accountOwner.value === "" && session.value === undefined, "no key, no session");
   check(syncScope() === undefined, "no sync scope");
@@ -651,6 +664,10 @@ function signInNewDevice(owner: AccountKeys) {
   settle();
   check(serverError.value === "", "signed in: " + serverError.value);
   check(accountOwner.value === owner.accountId, "key selected after login");
+  check(
+    formSubmissions === submissionsBefore + 1,
+    "successful sign-in submits the form once"
+  );
   check(session.value !== undefined && session.value.clientId !== "", "device session");
   // The used grant cannot be replayed.
   for (const grant in node.grants) {
