@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align the native provider and React/MUI dependency graph with the settled SDK cohort, preserving standalone-only camera support.
+
 - Keep Appearance and picture dialogs open in the standalone app.
 
 - Align JSON's native host-codec integration with HTTP and Mesh in both the standalone app and reusable package.
