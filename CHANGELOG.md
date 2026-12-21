@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep Appearance and picture dialogs open in the standalone app.
+
 - Align JSON's native host-codec integration with HTTP and Mesh in both the standalone app and reusable package.
 
 - Verify two native profile devices against an isolated Mesh node, including offline conflicts, first-pull readiness and restart persistence.

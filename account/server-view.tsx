@@ -199,6 +199,10 @@ function digits(value: string): string {
 
 function PairingCode(props: { locale: () => number }) {
   const qrPixels = () => {
+    // Nothing is drawn before a code exists; the viewport may not exist yet.
+    if (pairCode.value === "") {
+      return 1;
+    }
     const drawing = qrDrawing(pairCode.value, "M");
     const size = drawing === undefined ? 1 : drawing.size;
     const available = Math.max(

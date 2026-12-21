@@ -66,6 +66,10 @@ export function AccountIdentity(props: {
     return notice.value !== previousNotice || copying.value !== previousCopy;
   };
   const qrPixels = () => {
+    // Nothing is drawn while the dialog is closed; the viewport may not exist yet.
+    if (sharing.value === "") {
+      return 1;
+    }
     // Reserve the dialog header, scan frame, and full-ID control. Even module
     // scales keep the centered square on whole pixels at even viewport sizes.
     const available = Math.max(
