@@ -74,6 +74,7 @@ let owned = 0,
   stagedPacks = 0;
 let price = 0,
   grant = "",
+  grantOrigin = "",
   expiry = 0,
   grantStatus = "idle",
   purchase = "";
@@ -202,6 +203,7 @@ function reset() {
   stagedPacks = 0;
   price = 0;
   grant = "";
+  grantOrigin = "";
   expiry = 0;
   grantStatus = "idle";
   purchase = "";
@@ -303,26 +305,13 @@ function restore() {
   ledger();
 }
 
-function grantRead(answer: Record<string, unknown>): boolean {
-  const token = answer.grant,
-    until = answer.expires_at,
-    now = Math.floor(Date.now() / 1000);
-  if (
-    typeof token !== "string" ||
-    !int(until, now + 1, now + 3600) ||
-    token.length < 88 ||
-    token.length >= 512
-  ) {
-    return false;
-  }
-  // The package node verifies the signature. Bind its canonical opaque payload here.
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",
-    payload = "daochi-pack-grant-v1\nshovey.island\n" + until;
+function base64url(text: string): string {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
   let encoded = "",
     accumulator = 0,
     bits = 0;
-  for (let i = 0; i < payload.length; i++) {
-    accumulator = (accumulator << 8) | payload.charCodeAt(i);
+  for (let i = 0; i < text.length; i++) {
+    accumulator = (accumulator << 8) | text.charCodeAt(i);
     bits += 8;
     while (bits >= 6) {
       bits -= 6;
@@ -332,17 +321,41 @@ function grantRead(answer: Record<string, unknown>): boolean {
   if (bits > 0) {
     encoded += alphabet[(accumulator << (6 - bits)) & 63];
   }
-  const prefix = encoded + ".";
+  return encoded;
+}
+
+function grantRead(answer: Record<string, unknown>): boolean {
+  const token = answer.grant,
+    until = answer.expires_at,
+    now = Math.floor(Date.now() / 1000);
   if (
-    !token.startsWith(prefix) ||
-    token.length !== prefix.length + 86 ||
-    !chars(token.slice(prefix.length), alphabet, 86, 86)
+    typeof token !== "string" ||
+    !int(until, now + 1, now + 3600) ||
+    token.length < 88 ||
+    token.length >= 512 ||
+    scope === undefined
   ) {
     return false;
   }
-  grant = token;
-  expiry = until;
-  return true;
+  // The package node verifies the signature. Bind its canonical opaque
+  // payload here: the node signs mesh-pack-grant-v1, and accepted the
+  // retired daochi-pack-grant-v1 domain while older nodes still issue it.
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  const domains = ["mesh-pack-grant-v1", "daochi-pack-grant-v1"];
+  for (let i = 0; i < domains.length; i++) {
+    const prefix = base64url(domains[i] + "\nshovey.island\n" + until) + ".";
+    if (
+      token.startsWith(prefix) &&
+      token.length === prefix.length + 86 &&
+      chars(token.slice(prefix.length), alphabet, 86, 86)
+    ) {
+      grant = token;
+      grantOrigin = scope.origin;
+      expiry = until;
+      return true;
+    }
+  }
+  return false;
 }
 
 function pumpShop() {
@@ -635,6 +648,7 @@ export function pumpGameServices(
   }
   if (expiry > 0 && Math.floor(Date.now() / 1000) >= expiry) {
     grant = "";
+    grantOrigin = "";
     expiry = 0;
     grantStatus = "expired";
   }
@@ -715,7 +729,8 @@ export function gameShop(request: string): string {
       owner: owner(),
       product: "shovey.island",
       grant,
-      expires_at: expiry
+      expires_at: expiry,
+      origin: grantOrigin
     });
   }
   if (!busy) {

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Accept Shovey Island grants signed in Mesh's current pack-grant domain, and report the node that issued each grant so Shovey downloads Island from it.
+
 - Add frozen collection declarations with node grammar validation and fixed encrypted record conformance vectors.
 
 - Move Entity record encryption and seed derivation into the Entity package, preserving existing wire bytes.
