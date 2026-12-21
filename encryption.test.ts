@@ -1,0 +1,6 @@
+import { main as record } from "./tests/record-wire";
+import { main as entity } from "./tests/encryption-entity";
+import { main as seed } from "./tests/encryption-seed";
+import { main as pairing } from "./tests/pairing-native";
+import { main as fixtures } from "./tests/seed-fixtures";
+export function main() { record(); entity(); seed(); fixtures(); pairing(); }

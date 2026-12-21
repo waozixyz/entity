@@ -32,7 +32,7 @@ import {
   entityRecordNonceText,
   openEntityRecord,
   sealEntityRecord
-} from "ziran/mesh/entity";
+} from "../account/encrypted/entity";
 import { decodeUtf8, encodeUtf8 } from "ziran/text/utf8";
 import { formatUtc, parseUtc } from "ziran/time/utc";
 import { appearanceId, appearanceSchema } from "../appearance";

@@ -1,0 +1,10 @@
+#ifndef WAOZI_ENTITY_ENCRYPTION_H
+#define WAOZI_ENTITY_ENCRYPTION_H
+#include "ziran_mesh.h"
+int zx_entity_record_label(ZxValue, size_t);
+ZxValue zx_entity_record_aad(ZxRuntime *, ZxValue);
+ZxValue zx_entity_seal_record_v1(ZxRuntime *, ZxValue, ZxValue, ZxValue, ZxValue);
+void zx_entity_register_record(ZxRuntime *);
+void zx_entity_register_entity(ZxRuntime *);
+void zx_entity_register_seed(ZxRuntime *);
+#endif

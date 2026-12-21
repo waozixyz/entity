@@ -1,4 +1,5 @@
 #include "../account/encrypted/backup.h"
+#include "../account/encrypted/encryption.h"
 #include "../profile/inbe.h"
 #include "zx/ui/builder.h"
 
@@ -131,6 +132,9 @@ void zx_entity_register(ZxRuntime *r, void *host) {
   zx_register_native(r, "entity.profile", profile_screen);
   zx_register_native(r, "entity.profileHeader", profile_header);
   zx_entity_shared_register(r);
+  zx_entity_register_record(r);
+  zx_entity_register_entity(r);
+  zx_entity_register_seed(r);
   zx_entity_register_passphrase(r);
   zx_entity_register_backup(r);
   zx_entity_register_backup_operation(r);

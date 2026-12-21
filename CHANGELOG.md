@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move Entity record encryption and seed derivation into the Entity package, preserving existing wire bytes.
+
 - Align the reusable package with Mesh's explicit portable Daochi request wire
   and the MUI dependency cohort that agrees with its shared text, time and UI pins.
 
