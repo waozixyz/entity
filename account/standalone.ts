@@ -13,7 +13,7 @@ import type { RemovableDocuments } from "ziran/storage/documents";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import { accountStore } from "./store";
 import { deviceKey } from "./device-key";
-import { connectAccounts, observeAccounts, pollAccounts } from "./state";
+import { accountOwner, connectAccounts, observeAccounts, pollAccounts } from "./state";
 import { connectServer, followServer, pollServer } from "./server";
 import { connectKnownAccounts, followKnownAccount } from "./known";
 import type { BoundSession } from "ziran/mesh/login";
@@ -90,6 +90,10 @@ export function startStandaloneAccounts(
       }
     }
     const keystore = vault.poll();
+    // The keystore answers on a later frame; only then can a PIN be offered.
+    if (keystore) {
+      followServer(accountOwner.value);
+    }
     const changed = pollAccounts();
     const managed = pollServer();
     const used = pictureApp !== undefined && recordPictureAppUse(pictureApp);
