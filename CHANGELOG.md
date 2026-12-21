@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Align the reusable package with Mesh's explicit portable Daochi request wire
+  and the MUI dependency cohort that agrees with its shared text, time and UI pins.
+
 - Align exact dependency pins and the lockfile with Photos local transports and the shared React, UI, MUI and Icons graph.
 
 - Move encrypted account backups, online backup requests and password rules into Entity. Existing v3 files and login proofs keep the same format.
