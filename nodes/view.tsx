@@ -1,4 +1,5 @@
 import { signal, viewport } from "ziran";
+import { Snackbar } from "ziran/mui/snackbar";
 import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { nodeOrigin } from "ziran/mesh/origin";
 import { byteLength } from "ziran/text/utf8";
@@ -175,9 +176,6 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
       >
         <h2>{label("nodes")}</h2>
         <DialogBody>
-          <p role="alert" when={profileStatus.value === "write-error"}>
-            {label("save_error")}
-          </p>
           <div className="entity-nodes-list" role="list">
             {profile.value.nodes.map((origin, index) => (
               <div key={origin} className="entity-node-row" role="listitem">
@@ -285,6 +283,13 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
           </button>
         </DialogActions>
       </Dialog>
+      <Snackbar
+        id="entity-nodes-error"
+        open={() => isOpen() && profileStatus.value === "write-error"}
+        message={() => label("save_error")}
+        closeLabel={() => label("close")}
+        autoHideDuration={8000}
+      />
     </section>
   );
 }

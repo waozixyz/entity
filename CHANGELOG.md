@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show account, pairing, node, Dew, referral and wallet statuses as dismissible toasts at the top right. Remove those messages and the loading text from page content; hints that belong to one field stay under it.
+
 - Signal successful password sign-in through the portable form submission hook for platform credential saving.
 
 - Read and write native JSON through the `ziran/json` host codec and Mesh's wire writer, now that the runtime JSON parser is gone.

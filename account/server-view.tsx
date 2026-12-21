@@ -254,6 +254,19 @@ function Comparison(props: { locale: () => number }) {
 export function ServerDialog(props: { locale: () => number }) {
   const screen = (name: string) => () => serverScreen.value === name;
   const busy = () => serverBusy.value || accountWriting.value;
+  const shown = () => accountAction.value === "server" && serverScreen.value !== "";
+  const pairNotice = () => {
+    const sending = screen("pair-show")(),
+      receiving = screen("pair-scan")();
+    if (receiving && pairState.value === "received") {
+      return "pair_received";
+    }
+    return (sending && pairState.value === "pending" && pairComparison.value !== "") ||
+      (receiving &&
+        (pairState.value === "pending" || pairState.value === "confirmation-ready"))
+      ? "pair_waiting"
+      : "";
+  };
   const origin = () => {
     const text = originText.value;
     const at = text.indexOf("://");
@@ -263,7 +276,7 @@ export function ServerDialog(props: { locale: () => number }) {
     <div>
       <Dialog
         id="entity-server"
-        open={() => accountAction.value === "server" && serverScreen.value !== ""}
+        open={shown}
         label={() => title(props.locale())}
         closeLabel={() => t(props.locale(), "close")}
         onCancel={closeServer}
@@ -280,9 +293,6 @@ export function ServerDialog(props: { locale: () => number }) {
           {origin()}
         </p>
         <DialogBody>
-          <p id="entity-server-error" role="alert" when={serverError.value !== ""}>
-            {errorText(props.locale(), serverError.value)}
-          </p>
           <form
             id="entity-password-sign-in"
             className="entity-server-form"
@@ -522,13 +532,6 @@ export function ServerDialog(props: { locale: () => number }) {
               />
             </div>
             <Comparison locale={props.locale} />
-            <p
-              id="entity-pair-waiting"
-              role="status"
-              when={pairState.value === "pending" && pairComparison.value !== ""}
-            >
-              {t(props.locale(), "pair_waiting")}
-            </p>
           </div>
           <div className="entity-pair" when={screen("pair-scan")()}>
             <p when={pairState.value === ""}>{t(props.locale(), "pair_scan_message")}</p>
@@ -539,21 +542,6 @@ export function ServerDialog(props: { locale: () => number }) {
               src={pairPreview.value}
               alt={t(props.locale(), "pair_code")}
             />
-            <p when={pairState.value === "" && pairCamera.value === "denied"}>
-              {t(props.locale(), "pair_camera_denied")}
-            </p>
-            <button
-              id="entity-pair-camera-settings"
-              className="entity-dialog-wide"
-              when={
-                pairState.value === "" &&
-                pairCamera.value === "denied" &&
-                pairCameraReason.value === "blocked"
-              }
-              onClick={openCameraSettings}
-            >
-              {t(props.locale(), "camera_settings")}
-            </button>
             <div className="entity-server-form" when={pairState.value === ""}>
               <TextField
                 id="entity-pair-input"
@@ -567,20 +555,7 @@ export function ServerDialog(props: { locale: () => number }) {
               />
             </div>
             <Comparison locale={props.locale} />
-            <p
-              id="entity-pair-waiting"
-              role="status"
-              when={pairState.value === "pending" || pairState.value === "confirmation-ready"}
-            >
-              {t(props.locale(), "pair_waiting")}
-            </p>
-            <p id="entity-pair-received" when={pairState.value === "received"}>
-              {t(props.locale(), "pair_received")}
-            </p>
           </div>
-          <p id="entity-server-busy" role="status" when={busy()}>
-            {t(props.locale(), "backup_working")}
-          </p>
         </DialogBody>
         <DialogActions>
           <button
@@ -776,9 +751,50 @@ export function ServerDialog(props: { locale: () => number }) {
         message={() =>
           serverNotice.value === "" ? "" : t(props.locale(), serverNotice.value)
         }
-        action={() => t(props.locale(), "close")}
-        autoHideDuration={4000}
+        closeLabel={() => t(props.locale(), "close")}
         onClose={dismissNotice}
+      />
+      <Snackbar
+        id="entity-server-error"
+        open={() => shown() && serverError.value !== ""}
+        message={() => errorText(props.locale(), serverError.value)}
+        closeLabel={() => t(props.locale(), "close")}
+        autoHideDuration={8000}
+        onClose={() => {
+          serverError.value = "";
+        }}
+      />
+      <Snackbar
+        id="entity-server-busy"
+        open={() => shown() && busy()}
+        message={() => t(props.locale(), "backup_working")}
+        closeLabel={() => t(props.locale(), "close")}
+        autoHideDuration={0}
+      />
+      <Snackbar
+        id="entity-pair-status"
+        open={() => shown() && pairNotice() !== ""}
+        message={() => (pairNotice() === "" ? "" : t(props.locale(), pairNotice()))}
+        closeLabel={() => t(props.locale(), "close")}
+        autoHideDuration={0}
+      />
+      <Snackbar
+        id="entity-pair-camera"
+        open={() =>
+          shown() &&
+          screen("pair-scan")() &&
+          pairState.value === "" &&
+          pairCamera.value === "denied"
+        }
+        message={() => t(props.locale(), "pair_camera_denied")}
+        closeLabel={() => t(props.locale(), "close")}
+        action={() =>
+          pairCameraReason.value === "blocked"
+            ? t(props.locale(), "camera_settings")
+            : ""
+        }
+        onAction={openCameraSettings}
+        autoHideDuration={0}
       />
     </div>
   );

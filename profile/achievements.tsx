@@ -211,9 +211,6 @@ export function ProfileAchievements(props: {
             role="tabpanel"
             aria-label={selected()?.label(props.locale()) ?? ""}
           >
-            <p role="status" when={book.loading.value}>
-              …
-            </p>
             {book.rows.value.map((item) => (
               <article
                 className={

@@ -195,32 +195,17 @@ export function AccountIdentity(props: {
             <span className="entity-account-share-value">{sharing.value}</span>
           </button>
         </div>
-        <Snackbar
-          id="entity-account-share-copy-notice"
-          open={() =>
-            props.active() &&
-            ready() &&
-            sharing.value === signedInAccount.value &&
-            noticeOwner.value === signedInAccount.value &&
-            notice.value !== ""
-          }
-          message={() => t(props.locale(), notice.value)}
-          autoHideDuration={3000}
-          onClose={() => {
-            notice.value = "";
-          }}
-        />
       </Dialog>
       <Snackbar
         id="entity-account-copy-notice"
         open={() =>
           props.active() &&
           ready() &&
-          sharing.value !== signedInAccount.value &&
           noticeOwner.value === signedInAccount.value &&
           notice.value !== ""
         }
         message={() => t(props.locale(), notice.value)}
+        closeLabel={() => t(props.locale(), "close")}
         autoHideDuration={3000}
         onClose={() => {
           notice.value = "";

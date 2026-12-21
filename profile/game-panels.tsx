@@ -4,6 +4,7 @@ import { documents } from "ziran/storage/documents";
 import { timedClipboard } from "ziran/clipboard/timed";
 import { encode } from "ziran/qr/encode";
 import { sha256 } from "ziran/crypto/sha256";
+import { Snackbar } from "ziran/mui/snackbar";
 import { Tabs, TabPanel } from "ziran/mui/tabs";
 import { signedInAccount } from "../account/temporary";
 import { accountStatus, accountWriting } from "../account/state";
@@ -509,10 +510,13 @@ export function GamePanels(props: {
     return (
       <section className="entity-game-card">
         <h2>{word("profile_leaderboard_title")}</h2>
-        {!ranksReady && ranks === undefined && (
-          <p role="status">{word("panel_loading")}</p>
-        )}
-        {rankError && <p role="status">{word("leaderboard_refresh_failed")}</p>}
+        <Snackbar
+          id="entity-ranks-error"
+          open={() => rankError}
+          message={() => word("leaderboard_refresh_failed")}
+          closeLabel={() => t(props.locale(), "close")}
+          autoHideDuration={8000}
+        />
         <div className="entity-game-row entity-game-heading">
           <span className="entity-game-place">#</span>
           <span className="entity-game-name">{word("profile_friends_title")}</span>
@@ -575,10 +579,13 @@ export function GamePanels(props: {
             <strong className="entity-game-balance">
               {plan === undefined ? "—" : DewFormat(plan.balance.units)} Dew
             </strong>
-            {dewError && <p role="status">{word("profile_dew_error")}</p>}
-            {plan === undefined && !dewError && (
-              <p role="status">{word("profile_dew_loading")}</p>
-            )}
+            <Snackbar
+              id="entity-dew-error"
+              open={() => dewError}
+              message={() => word("profile_dew_error")}
+              closeLabel={() => t(props.locale(), "close")}
+              autoHideDuration={8000}
+            />
             {props.storage && plan !== undefined && (
               <p>
                 {plan.planSize === "" ? word("profile_dew_plan_free") : plan.planSize} ·{" "}
@@ -634,13 +641,13 @@ export function GamePanels(props: {
                   })}
                 </div>
                 {products.length > 0 && <p>{word("profile_dew_play_comparison")}</p>}
-                {(playStatus !== "" || products.length === 0) && (
-                  <p role="status">
-                    {word(
-                      "profile_dew_play_" + (playStatus === "" ? "loading" : playStatus)
-                    )}
-                  </p>
-                )}
+                <Snackbar
+                  id="entity-dew-play-status"
+                  open={() => playStatus !== ""}
+                  message={() => word("profile_dew_play_" + playStatus)}
+                  closeLabel={() => t(props.locale(), "close")}
+                  autoHideDuration={playStatus === "credited" ? 4000 : 0}
+                />
               </div>
             ) : direct() ? (
               <div>
@@ -698,25 +705,17 @@ export function GamePanels(props: {
                   selected={() => paymentMethod.value}
                 >
                   {address === undefined ? (
-                    <div>
-                      <p role="status">
-                        {word(
-                          addressError
-                            ? "profile_dew_topup_error"
-                            : "profile_dew_topup_loading"
-                        )}
-                      </p>
-                      {addressError && (
-                        <button
-                          id="entity-dew-topup-retry"
-                          onClick={() => {
-                            refreshed = false;
-                          }}
-                        >
-                          {word("elist_refresh")}
-                        </button>
-                      )}
-                    </div>
+                    <Snackbar
+                      id="entity-dew-topup-error"
+                      open={() => addressError}
+                      message={() => word("profile_dew_topup_error")}
+                      closeLabel={() => t(props.locale(), "close")}
+                      action={() => word("elist_refresh")}
+                      onAction={() => {
+                        refreshed = false;
+                      }}
+                      autoHideDuration={0}
+                    />
                   ) : paymentMethod.value === "other" ? (
                     <div className="entity-game-payment">
                       <section aria-label={word("dew_other_coin_title")}>
@@ -731,7 +730,7 @@ export function GamePanels(props: {
                             {word("dew_other_coin_button")}
                           </a>
                         ) : (
-                          <p role="status">
+                          <p>
                             {word(
                               "dew_other_coin_minimum",
                               String(intent?.minimumDew ?? "")
@@ -810,26 +809,35 @@ export function GamePanels(props: {
             <h2>{word("profile_dew_plans")}</h2>
             <p>{word("profile_dew_rates")}</p>
             <p>{word("profile_dew_plan_switch")}</p>
+            <Snackbar
+              id="entity-dew-purchase-pending"
+              open={() => pending}
+              message={() => word("profile_dew_purchase_pending")}
+              closeLabel={() => t(props.locale(), "close")}
+              autoHideDuration={0}
+            />
             {pending && (
-              <div>
-                <p role="status">{word("profile_dew_purchase_pending")}</p>
-                <button
-                  disabled={busy}
-                  onClick={() => {
-                    if (purchase !== undefined) {
-                      purchase.retry();
-                    }
-                  }}
-                >
-                  {word("elist_refresh")}
-                </button>
-              </div>
+              <button
+                disabled={busy}
+                onClick={() => {
+                  if (purchase !== undefined) {
+                    purchase.retry();
+                  }
+                }}
+              >
+                {word("elist_refresh")}
+              </button>
             )}
-            {purchase !== undefined &&
-              (purchase.state() === "failed" ||
-                purchase.state() === "storage-error") && (
-                <p role="status">{word("profile_dew_node_error")}</p>
-              )}
+            <Snackbar
+              id="entity-dew-purchase-error"
+              open={() =>
+                purchase !== undefined &&
+                (purchase.state() === "failed" || purchase.state() === "storage-error")
+              }
+              message={() => word("profile_dew_node_error")}
+              closeLabel={() => t(props.locale(), "close")}
+              autoHideDuration={8000}
+            />
             {!plan.storageEnabled && <p>{word("profile_dew_disabled")}</p>}
             {plan.storageEnabled &&
               plan.plans.map((offer) => (

@@ -1,5 +1,6 @@
 import { signal, type Element } from "ziran";
 import { timedClipboard } from "ziran/clipboard/timed";
+import { Snackbar } from "ziran/mui/snackbar";
 import { documents, type DocumentWrite } from "ziran/storage/documents";
 import { accountStatus } from "../account/state";
 import { signedInAccount } from "../account/temporary";
@@ -141,6 +142,7 @@ export function referralPanel(props: {
   const connected = () => accountStatus.value === "ok" && signedInAccount.value !== "";
   const wrongNode = () =>
     referralOrigin.value !== "" && referralOrigin.value !== DewNode;
+  const joined = () => props.active() && connected() && !wrongNode();
   const me = () => referralSummary.value;
   const invalid = () => {
     const input = invitationCode(code.value);
@@ -162,7 +164,7 @@ export function referralPanel(props: {
       <section className="entity-game-card">
         <h2 id="entity-invite-title">{word("code")}</h2>
         {wrongNode() ? (
-          <p role="status">{word("issuer")}</p>
+          <p>{word("issuer")}</p>
         ) : !connected() ? (
           <div>
             <p when={code.value !== ""}>
@@ -178,18 +180,6 @@ export function referralPanel(props: {
           </div>
         ) : (
           <div>
-            <p role="status" when={me() === undefined && !referralError.value}>
-              {panelText(props.language, "panel_loading")}
-            </p>
-            <p id="entity-referrals-gift" role="status" when={referralGift.value}>
-              {word("success")}
-            </p>
-            <p role="alert" when={referralError.value}>
-              {word("error")}
-            </p>
-            <p role="alert" when={writeFailed.value}>
-              {t(props.locale(), "save_error")}
-            </p>
             <div className="entity-invite-share" when={me() !== undefined}>
               <p className="entity-invite-code" id="entity-referrals-own-code">
                 {me()?.code || ""}
@@ -284,6 +274,26 @@ export function referralPanel(props: {
             </button>
           </div>
         )}
+        <Snackbar
+          id="entity-referrals-gift"
+          open={() => joined() && referralGift.value}
+          message={() => word("success")}
+          closeLabel={() => t(props.locale(), "close")}
+        />
+        <Snackbar
+          id="entity-referrals-error"
+          open={() => joined() && referralError.value}
+          message={() => word("error")}
+          closeLabel={() => t(props.locale(), "close")}
+          autoHideDuration={8000}
+        />
+        <Snackbar
+          id="entity-referrals-save-error"
+          open={() => joined() && writeFailed.value}
+          message={() => t(props.locale(), "save_error")}
+          closeLabel={() => t(props.locale(), "close")}
+          autoHideDuration={8000}
+        />
       </section>
     )
   };

@@ -1,7 +1,9 @@
 import { parseJson, randomId, signal, type Element } from "ziran";
+import { Snackbar } from "ziran/mui/snackbar";
 import { documents } from "ziran/storage/documents";
 import { sha256 } from "ziran/crypto/sha256";
 import { signedInAccount } from "../account/temporary";
+import { t } from "../locale";
 import { profile } from "./state";
 import { providerRequest } from "./game-services";
 import { panelText } from "./game-panels-copy";
@@ -201,12 +203,31 @@ export function WalletFunding(props: {
     const offer =
       capabilities?.products.find((item) => item.product_id === selected.value) ??
       capabilities?.products[0];
+    // Polling alternates between phases, so follow the order instead of them.
+    const notice =
+      phase === "storage-error"
+        ? word("saved")
+        : pending === undefined
+          ? ""
+          : phase === "quote-changed"
+            ? word("changed")
+            : phase === "retry"
+              ? common("profile_dew_node_error")
+              : order?.status === "credited"
+                ? common("profile_dew_play_credited")
+                : order?.status === "expired" || order?.status === "cancelled"
+                  ? word(order.status)
+                  : word(pending.order === undefined ? "checking" : "waiting");
     return (
       <section className="entity-game-card">
         <h2>Walt Pay</h2>
-        {phase === "storage-error" && pending === undefined && (
-          <p role="status">{word("saved")}</p>
-        )}
+        <Snackbar
+          id="entity-walt-status"
+          open={() => notice !== ""}
+          message={() => notice}
+          closeLabel={() => t(props.locale(), "close")}
+          autoHideDuration={0}
+        />
         {capabilities?.reason === "telegram_link_required" && pending === undefined ? (
           <div>
             <p>{word("link")}</p>
@@ -280,34 +301,20 @@ export function WalletFunding(props: {
               {waltAmount(pending.offer.token_units, 6)} Dew ·{" "}
               {waltAmount(pending.offer.amount_atoms, 8)} BTC
             </p>
-            {phase === "storage-error" ? (
-              <p role="status">{word("saved")}</p>
-            ) : phase === "quote-changed" ? (
-              <div>
-                <p role="status">{word("changed")}</p>
-                <button
-                  onClick={() => {
-                    purchase?.finish();
-                    capabilitiesAt = 0;
-                  }}
-                >
-                  {word("review")}
-                </button>
-              </div>
-            ) : phase === "retry" ? (
-              <p role="status">{common("profile_dew_node_error")}</p>
+            {phase === "quote-changed" ? (
+              <button
+                onClick={() => {
+                  purchase?.finish();
+                  capabilitiesAt = 0;
+                }}
+              >
+                {word("review")}
+              </button>
             ) : order?.status === "credited" ? (
-              <div>
-                <p role="status">{common("profile_dew_play_credited")}</p>
-                <p>
-                  {word("receipt")}: {order.receipt_id}
-                </p>
-              </div>
-            ) : order?.status === "expired" || order?.status === "cancelled" ? (
-              <p role="status">{word(order.status)}</p>
-            ) : (
-              <p role="status">{word(busy ? "checking" : "waiting")}</p>
-            )}
+              <p>
+                {word("receipt")}: {order.receipt_id}
+              </p>
+            ) : undefined}
             {order !== undefined && (
               <p>
                 {word("order")}: {order.id}

@@ -107,20 +107,6 @@ export function AccountSection(props: {
       <p when={props.heading !== false && signed()}>
         {t(props.locale(), "account_local")}
       </p>
-      <p
-        id="entity-account-error"
-        role="alert"
-        when={error() !== "ok" && error() !== "pending"}
-      >
-        {t(
-          props.locale(),
-          error() === "changed"
-            ? "account_changed"
-            : error() === "write"
-              ? "account_write_error"
-              : "account_read_error"
-        )}
-      </p>
       <div when={ready() && sharedAccountOwner.value !== ""}>
         <p>account.waozi.xyz</p>
         <p>{sharedAccountName.value}</p>
@@ -133,12 +119,6 @@ export function AccountSection(props: {
             {t(props.locale(), "cancel")}
           </button>
         </div>
-      </div>
-      <div when={ready() && sharedAccountError.value}>
-        <p role="alert">{t(props.locale(), "account_write_error")}</p>
-        <button disabled={busy()} onClick={retrySharedAccount}>
-          {t(props.locale(), "save")}
-        </button>
       </div>
       <div
         className="entity-account-actions"
@@ -297,11 +277,35 @@ export function AccountSection(props: {
         message={() =>
           signedInText(t(props.locale(), "signed_in_as"), accountNotice.value)
         }
-        action={() => t(props.locale(), "close")}
-        autoHideDuration={4000}
+        closeLabel={() => t(props.locale(), "close")}
         onClose={() => {
           accountNotice.value = "";
         }}
+      />
+      <Snackbar
+        id="entity-account-error"
+        open={() => error() !== "ok" && error() !== "pending"}
+        message={() =>
+          t(
+            props.locale(),
+            error() === "changed"
+              ? "account_changed"
+              : error() === "write"
+                ? "account_write_error"
+                : "account_read_error"
+          )
+        }
+        closeLabel={() => t(props.locale(), "close")}
+        autoHideDuration={8000}
+      />
+      <Snackbar
+        id="entity-shared-account-error"
+        open={() => ready() && sharedAccountError.value}
+        message={() => t(props.locale(), "account_write_error")}
+        closeLabel={() => t(props.locale(), "close")}
+        action={() => t(props.locale(), "save")}
+        onAction={retrySharedAccount}
+        autoHideDuration={0}
       />
     </section>
   );
