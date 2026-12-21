@@ -578,3 +578,20 @@ test("synthetic version2 wire opens in independent legacy-layout decoder and rej
   protocol.forget(r);
   assert.ok(r.kemSecret.every((v) => v === 0));
 });
+
+test("replaying a received response after completion never imports the account twice", () => {
+  const f = fixture();
+  f.until(f.a, "confirmation-ready");
+  f.a.confirm();
+  f.until(f.b, "received");
+  const response = f.slots.response;
+  f.b.confirm();
+  f.until(f.b, "completed");
+  for (let i = 0; i < 3; i++) {
+    f.slots.response = response;
+    f.b.poll();
+    f.b.confirm();
+  }
+  assert.equal(f.b.snapshot().state, "completed");
+  assert.equal(f.receiver.selections.length, 1);
+});
