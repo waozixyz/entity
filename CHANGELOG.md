@@ -4,6 +4,8 @@
 
 - Show account, pairing, node, Dew, referral and wallet statuses as dismissible toasts at the top right. Remove those messages and the loading text from page content; hints that belong to one field stay under it.
 
+- Pin the settled SDK cohort: `ui a7e1001` keeps the caret when a rich editor's text changes, `mui dba848d` carries the shared toast, and `device-secret 474eb47` builds with the runtime that has no JSON parser.
+
 - Signal successful password sign-in through the portable form submission hook for platform credential saving.
 
 - Read and write native JSON through the `ziran/json` host codec and Mesh's wire writer, now that the runtime JSON parser is gone.
