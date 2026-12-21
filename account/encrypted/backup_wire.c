@@ -1,4 +1,5 @@
 #include "backup.h"
+#include "json-wire.h"
 #include "zx/json.h"
 
 static int lower_hex(ZxValue value, size_t count) {
@@ -48,13 +49,13 @@ static ZxValue account_reference(ZxRuntime *r, ZxValue value) {
 }
 
 static ZxValue response(ZxRuntime *r, ZxValue body) {
-  ZxValue value = zx_mesh_field(r, zx_json_parse(r, body, 1), "value");
-  return value.type == ZX_OBJECT ? value : zx_void();
+  ZiranJsonHostResult read = ziran_json_host_read(r, body);
+  return !read.error && read.value.type == ZX_OBJECT ? read.value : zx_void();
 }
 
 static ZxValue request_body(ZxRuntime *r, const char *const *names,
                             const ZxValue *values, size_t count) {
-  return zx_json_stringify(r, zx_mesh_object(r, names, values, count));
+  return zx_mesh_json_write(r, zx_mesh_object(r, names, values, count));
 }
 
 static ZxValue status_error(ZxRuntime *r, const char *message) {

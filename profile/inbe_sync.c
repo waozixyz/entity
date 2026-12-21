@@ -1,4 +1,5 @@
 #include "inbe.h"
+#include "json-wire.h"
 #include "zx/json.h"
 
 enum { RANDOM_ID = 26, DATE_NOW = 18, RETRY_DELAY = 5000, IDLE_DELAY = 15000 };
@@ -417,7 +418,8 @@ static void poll_page(ZxRuntime *r, ZxValue state, double at) {
   if (staged && more && progress.type != ZX_VOID) {
     /* Only report a validated cursor, relative to this replica's starting
      * version. Completion is signalled after the durable write, never earlier. */
-    ZxValue position = get(r, zx_json_parse(r, cursor, 1), "value");
+    ZiranJsonHostResult read = ziran_json_host_read(r, cursor);
+    ZxValue position = read.error ? zx_void() : read.value;
     double through = get(r, position, "version").number;
     double since = get(r, state, "since").number;
     double end = get(r, page, "version").number;

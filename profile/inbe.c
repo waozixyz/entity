@@ -1,6 +1,7 @@
 #include "inbe.h"
 #include "ziran_crypto.h"
 #include "zx/heap.h"
+#include "json-wire.h"
 #include "zx/json.h"
 #include <stdlib.h>
 
@@ -53,14 +54,15 @@ static int valid_id(ZxValue id) {
   return 1;
 }
 
+/* The JSON value of text, or nothing when it is malformed. */
 static ZxValue parse(ZxRuntime *r, ZxValue text) {
-  return zx_json_parse(r, text, 1);
+  ZiranJsonHostResult read = ziran_json_host_read(r, text);
+  return read.error ? zx_void() : read.value;
 }
 
-static ZxValue parsed_object(ZxRuntime *r, ZxValue parsed) {
-  ZxValue value = member(r, parsed, "value");
-  return zx_truth(member(r, parsed, "ok")) && value.type == ZX_OBJECT ? value
-                                                                      : zx_void();
+static ZxValue parsed_object(ZxRuntime *r, ZxValue value) {
+  (void)r;
+  return value.type == ZX_OBJECT ? value : zx_void();
 }
 
 static int valid_cursor(ZxRuntime *r, ZxValue cursor, ZxValue since) {
@@ -377,7 +379,7 @@ ZxValue zx_entity_inbe_seal_request(ZxRuntime *r, const ZxValue *a,
   ZxValue held[] = {zx_mesh_object(r, keys, values, 8), zx_array(r, NULL, 0),
                     zx_void()};
   if (resumed) {
-    put(r, held[0], "record_cursor", member(r, parse(r, cursor), "value"));
+    put(r, held[0], "record_cursor", parse(r, cursor));
   }
   ZxRoots root = {r->roots, held, sizeof held / sizeof *held};
   r->roots = &root;
@@ -396,7 +398,7 @@ ZxValue zx_entity_inbe_seal_request(ZxRuntime *r, const ZxValue *a,
     zx_method(r, held[1], zx_utf8(r, "push"), &sealed, 1);
   }
   put(r, held[0], "encrypted_records", held[1]);
-  ZxValue text = zx_json_stringify(r, held[0]);
+  ZxValue text = zx_mesh_json_write(r, held[0]);
   if (zx_mesh_byte_length(text) <= 1000000) {
     result = text;
   }
@@ -431,7 +433,7 @@ ZxValue zx_entity_inbe_open_page(ZxRuntime *r, ZxValue reply, ZxValue key, ZxVal
     if (!same(r, complete, zx_boolean(0))) {
       return zx_void();
     }
-    cursor = zx_json_stringify(r, position);
+    cursor = zx_mesh_json_write(r, position);
     if (!valid_cursor(r, cursor, zx_number(0))) {
       return zx_void();
     }

@@ -1,5 +1,6 @@
 #include "encryption.h"
 #include "zx/heap.h"
+#include "json-wire.h"
 #include "zx/json.h"
 #include <stdio.h>
 
@@ -183,8 +184,11 @@ static ZxValue member(ZxRuntime *r, ZxValue members, const char *name) {
 
 static ZxValue field(ZxRuntime *r, ZxValue members, const char *name) {
   ZxValue raw = member(r, members, name);
-  return raw.type == ZX_STRING ? zx_mesh_field(r, zx_json_parse(r, raw, 1), "value")
-                               : zx_void();
+  if (raw.type != ZX_STRING) {
+    return zx_void();
+  }
+  ZiranJsonHostResult read = ziran_json_host_read(r, raw);
+  return read.error ? zx_void() : read.value;
 }
 
 static ZxValue encoded_field(ZxRuntime *r, ZxValue members, const char *name) {

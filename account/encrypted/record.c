@@ -1,6 +1,7 @@
 #include "encryption.h"
 #include "record_wire.h"
 #include "zx/heap.h"
+#include "json-wire.h"
 #include "zx/json.h"
 #include <stdlib.h>
 
@@ -242,7 +243,11 @@ static ZxValue open_v1(ZxRuntime *r, ZxValue self, const ZxValue *args, size_t n
     return zx_void();
   }
   for (size_t i = 1; i < 6; i++) {
-    fields[i] = zx_json_parse(r, fields[i], 0);
+    ZiranJsonHostResult read = ziran_json_host_read(r, fields[i]);
+    if (read.error) {
+      return zx_void();
+    }
+    fields[i] = read.value;
   }
   header.key = fields[3];
   if (!zx_mesh_text_is(fields[1], record_algorithm) ||
