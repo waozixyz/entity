@@ -16,22 +16,12 @@ account_guest|Tewali akawunti ku kyuma kino
 account_local|Akawunti eterekeddwa ku kyuma kino
 account_create|Tonda akawunti
 account_sign_out|Omukono okuvaayo
-account_create_message|Okukola akawunti empya?
-account_sign_out_message|Sooka otereke ekisumuluzo kyo. Awatali backup oba ekyuma ekirala ekiyingidde tosobola kuddamu kuyingira.
 account_changed|Akawunti erongooseddwa yakyuka. Ddamu ggulawo screen eno nga tonnagenda mu maaso.
 account_read_error|Teyasobodde kusoma oba kukakasa akawunti eterekeddwa. Fayiro zaayo zikuumiddwa.
 account_write_error|Teyasobodde kutereka nkyukakyuka ya akawunti.
 cancel|Okusazaamu
-backup_title|Akawunti ya Back up
 backup_password|Ekigambo ky’okuyita
-backup_repeat|Ddamu ekigambo ky’okuyingira
-backup_policy|Kozesa ennukuta ezitakka wansi wa 8, ennukuta entono n’ennamba.
-backup_prepare|Tegeka backup
-backup_confirm|Okuzzaawo akawunti eno?
-backup_ready|Mwetegefu okutereka
-backup_saved|Backup eterekeddwa
 backup_working|Okukola...
-backup_error|Teyasobodde kumaliriza kulongoosa. Kebera fayiro ne password, olwo ogezeeko nate.
 nodes|Node
 node_add|Yongerako node
 node_address|Endagiriro ya node
@@ -39,10 +29,6 @@ node_default|Node esookerwako
 node_make_default|Gifuule esookerwako
 node_remove|Ggyawo node
 node_invalid|Endagiriro ya node si ntuufu
-backup_online_absent|Tewali kopi ya kutereka ku mutimbagano
-backup_online_check|Kebera kopi ya kutereka ku mutimbagano
-backup_online_remove|Sangula kopi ya kutereka ku mutimbagano
-backup_status_error|Kopi ya kutereka ku mutimbagano teyakeberebwa.
 backup_code_invalid|Koodi nkyamu.
 backup_code_wait|Ogezezzaako emirundi mingi nnyo. Gezaako nate oluvannyuma.
 sign_in|Yingira
@@ -62,3 +48,74 @@ look_size|Obunene bw'ebiwandiiko
 look_contrast|Enjawulo ennene
 look_motion|Kendeeza ku ntambula
 look_reset|Zzaawo endabika
+server|Seva
+name_or_id|Erinnya ly'omukozesa oba ID ya akawunti
+show|Laga
+hide|Kweka
+show_password|Laga ekigambo ky'okuyita
+hide_password|Kweka ekigambo ky'okuyita
+need_key_title|Leeta ekisumuluzo kyo eky'ekyama
+need_key_message|Ekigambo ky'okuyita kikkiriziddwa. Yingiza ekisumuluzo kyo okuggulawo data yo ku kyuma kino.
+back_to_sign_in|Ddayo ku kuyingira
+import_choose|Londa fayiro y'ekisumuluzo kyo eya Entity.
+import_file|Fayiro elondeddwa
+import_confirm|Kozesa ekisumuluzo kino
+key_file_password|Ekigambo ky'okuyita ekya fayiro
+export_key|Fulumya ekisumuluzo eky'ekyama
+export_note|Omuntu yenna alina fayiro eno asobola okukozesa endagamuntu yo.
+change_password|Kyusa ekigambo ky'okuyita
+current_password|Ekigambo ky'okuyita ekiriwo
+new_password|Ekigambo ky'okuyita ekipya
+save_password|Tereka ekigambo ky'okuyita
+two_factor_title|Kakasa okuyingira
+two_factor_code|Koodi y'okukakasa oba koodi y'okuzzaawo
+verify|Kakasa
+sign_out_title|Fuluma?
+sign_out_kept|Okukwataganya kuyimirira ku kyuma kino. Ekisumuluzo kyo kisigala wano, nga kikuumiddwa.
+device_group|Ku kyuma kino
+error_origin|Yingiza endagiriro ya seva, nga https://api.waozi.xyz.
+error_name|Kozesa ennukuta, ennamba oba obusazeko wansi 4 okutuuka ku 32, oba ID ya akawunti ey'ennukuta 64.
+error_password_text|Kozesa ekigambo ky'okuyita ekitasukka bytes 1024.
+error_password|Erinnya ly'omukozesa oba ekigambo ky'okuyita si kituufu.
+error_file_password|Ekigambo ky'okuyita ekya fayiro si kituufu.
+error_unavailable|Seva eno tennaba kuwa kuyingira na kigambo kya kuyita. Tewali kyakyuse ku kyuma kino.
+error_username_taken|Erinnya ly'omukozesa eryo teririiwo.
+error_username_premium|Erinnya ly'omukozesa eryo ligulibwa lyokka. Londa endala.
+error_username_mismatch|Akawunti eno erina dda erinnya ly'omukozesa eddala.
+error_password_exists|Akawunti eno erina dda ekigambo ky'okuyita ku seva eno. Yingira mu kifo ky'ekyo.
+error_no_password|Akawunti eno tennaba kubeera na kigambo kya kuyita ku seva eno. Sooka okole kimu.
+error_wrong_key|Ekisumuluzo kino kya akawunti endala.
+error_expired|Okuyingira kwatwala obudde bungi nnyo. Ddamu oyingize ekigambo kyo eky'okuyita.
+error_format|Fayiro eno si kisumuluzo kya Entity.
+error_node|Seva tesobose kutuukibwako. Gezaako nate.
+key_saved|Ekisumuluzo kiterekeddwa
+password_changed|Ekigambo ky'okuyita kikyusiddwa. Ebyuma ebirala bifulumiziddwa.
+signed_out|Ofulumye
+signed_out_offline|Ofulumye ku kyuma kino. Seva tesobose kutuukibwako okumaliriza olutuula.
+device_pin|PIN y'ekyuma
+pin_on|Ekola
+pin_off_state|Tekola
+pin_setup_title|Teekawo PIN y'ekyuma
+pin_change_title|Kyusa PIN y'ekyuma
+unlock_title|Ggulawo Entity
+pin_intro|Eggulawo Entity ku kyuma kino. Oluvannyuma lwa PIN enkyamu 5, ekyuma kino kijja kwetaaga nate fayiro y'ekisumuluzo kyo.
+pin|PIN
+pin_confirm|Kakasa PIN
+pin_current|PIN eriwo
+pin_new|PIN empya
+set_pin|Teekawo PIN
+save_pin|Tereka PIN
+turn_off_pin|Ggyako PIN
+unlock|Ggulawo
+forgot_pin|Weerabidde PIN?
+pin_recovery_title|PIN y'ekyuma yeerabiddwa
+pin_recovery_message|Yingiza fayiro y'ekisumuluzo kyo okukozesa nate akawunti eno wano. Oluvannyuma PIN ejja kuggyibwako.
+locked_message|Yingiza PIN y'ekyuma okukozesa akawunti eno.
+error_pin|PIN nkyamu. Okugezaako okusigaddeyo: %s
+error_pin_format|Kozesa ennamba 4 okutuuka ku 12.
+error_pin_mismatch|PIN tezikwatagana.
+error_device|Ekyuma kino tekisobola kukuuma PIN kati. Gezaako nate.
+pin_locked|PIN enkyamu nnyingi nnyo. Yingiza fayiro y'ekisumuluzo kyo okukozesa nate akawunti eno wano.
+pin_set|PIN eteekeddwawo
+pin_changed|PIN ekyusiddwa
+pin_off|PIN eggyiddwako

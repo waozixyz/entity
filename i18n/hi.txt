@@ -16,22 +16,12 @@ account_guest|इस डिवाइस पर कोई खाता नही�
 account_local|खाता इस डिवाइस पर सहेजा गया
 account_create|खाता बनाएं
 account_sign_out|साइन आउट करें
-account_create_message|एक नया खाता बनाएं?
-account_sign_out_message|पहले अपनी कुंजी का बैकअप लें। बैकअप या किसी अन्य साइन-इन डिवाइस के बिना आप वापस साइन इन नहीं कर सकते।
 account_changed|चयनित खाता बदल गया. जारी रखने से पहले इस स्क्रीन को दोबारा खोलें.
 account_read_error|सहेजे गए खाते को पढ़ा या सत्यापित नहीं किया जा सका। इसकी फाइलें रखी हुई हैं।
 account_write_error|खाता परिवर्तन सहेजा नहीं जा सका.
 cancel|रद्द करें
-backup_title|खाते का बैकअप लें
 backup_password|पासवर्ड
-backup_repeat|पासवर्ड दोहराएं
-backup_policy|कम से कम 8 अक्षर, एक छोटा अक्षर और एक संख्या का प्रयोग करें।
-backup_prepare|बैकअप तैयार करें
-backup_confirm|इस खाते को पुनर्स्थापित करें?
-backup_ready|बचाने के लिए तैयार
-backup_saved|बैकअप सहेजा गया
 backup_working|काम करना...
-backup_error|ऑपरेशन पूरा नहीं हो सका। फ़ाइल और पासवर्ड जांचें, फिर पुनः प्रयास करें।
 nodes|नोड
 node_add|नोड जोड़ें
 node_address|नोड का पता
@@ -39,10 +29,6 @@ node_default|डिफ़ॉल्ट नोड
 node_make_default|डिफ़ॉल्ट बनाएँ
 node_remove|नोड हटाएँ
 node_invalid|नोड का पता अमान्य है
-backup_online_absent|कोई ऑनलाइन बैकअप नहीं है
-backup_online_check|ऑनलाइन बैकअप जाँचें
-backup_online_remove|ऑनलाइन बैकअप हटाएँ
-backup_status_error|ऑनलाइन बैकअप की जाँच नहीं हो सकी।
 backup_code_invalid|कोड मान्य नहीं है।
 backup_code_wait|बहुत बार कोशिश की गई। बाद में फिर से कोशिश करें।
 sign_in|साइन इन करें
@@ -62,3 +48,74 @@ look_size|टेक्स्ट का आकार
 look_contrast|अधिक कंट्रास्ट
 look_motion|गति कम करें
 look_reset|थीम रीसेट करें
+server|सर्वर
+name_or_id|उपयोगकर्ता नाम या खाता आईडी
+show|दिखाएं
+hide|छिपाएं
+show_password|पासवर्ड दिखाएं
+hide_password|पासवर्ड छिपाएं
+need_key_title|अपनी निजी कुंजी लाएं
+need_key_message|पासवर्ड स्वीकार हुआ। इस डिवाइस पर अपना डेटा खोलने के लिए अपनी कुंजी आयात करें।
+back_to_sign_in|साइन इन पर वापस जाएं
+import_choose|अपनी Entity कुंजी फ़ाइल चुनें।
+import_file|चुनी गई फ़ाइल
+import_confirm|यह कुंजी इस्तेमाल करें
+key_file_password|फ़ाइल पासवर्ड
+export_key|निजी कुंजी निर्यात करें
+export_note|जिसके पास भी यह फ़ाइल है, वह आपकी पहचान इस्तेमाल कर सकता है।
+change_password|पासवर्ड बदलें
+current_password|मौजूदा पासवर्ड
+new_password|नया पासवर्ड
+save_password|पासवर्ड सहेजें
+two_factor_title|साइन इन सत्यापित करें
+two_factor_code|ऑथेंटिकेटर या रिकवरी कोड
+verify|सत्यापित करें
+sign_out_title|साइन आउट करें?
+sign_out_kept|इस डिवाइस पर सिंक रुक जाएगा। आपकी कुंजी यहीं सुरक्षित रहेगी।
+device_group|इस डिवाइस पर
+error_origin|सर्वर पता दर्ज करें, जैसे https://api.waozi.xyz.
+error_name|4 से 32 अक्षर, अंक या अंडरस्कोर, या 64 वर्णों की खाता आईडी इस्तेमाल करें।
+error_password_text|अधिकतम 1024 बाइट का पासवर्ड इस्तेमाल करें।
+error_password|उपयोगकर्ता नाम या पासवर्ड सही नहीं है।
+error_file_password|फ़ाइल पासवर्ड सही नहीं है।
+error_unavailable|यह सर्वर अभी पासवर्ड से साइन इन की सुविधा नहीं देता। इस डिवाइस पर कुछ नहीं बदला।
+error_username_taken|यह उपयोगकर्ता नाम उपलब्ध नहीं है।
+error_username_premium|यह उपयोगकर्ता नाम अलग से खरीदना होगा। कोई दूसरा चुनें।
+error_username_mismatch|इस खाते का पहले से कोई दूसरा उपयोगकर्ता नाम है।
+error_password_exists|इस खाते का इस सर्वर पर पहले से पासवर्ड है। इसके बजाय साइन इन करें।
+error_no_password|इस खाते का इस सर्वर पर अभी कोई पासवर्ड नहीं है। पहले एक बनाएं।
+error_wrong_key|यह कुंजी किसी दूसरे खाते की है।
+error_expired|साइन इन में बहुत समय लगा। अपना पासवर्ड फिर से दर्ज करें।
+error_format|यह फ़ाइल Entity कुंजी नहीं है।
+error_node|सर्वर से संपर्क नहीं हो सका। फिर से कोशिश करें।
+key_saved|कुंजी सहेजी गई
+password_changed|पासवर्ड बदल गया। दूसरे डिवाइस साइन आउट हो गए।
+signed_out|साइन आउट हो गया
+signed_out_offline|इस डिवाइस पर साइन आउट हो गया। सत्र खत्म करने के लिए सर्वर से संपर्क नहीं हो सका।
+device_pin|डिवाइस पिन
+pin_on|चालू
+pin_off_state|बंद
+pin_setup_title|डिवाइस पिन सेट करें
+pin_change_title|डिवाइस पिन बदलें
+unlock_title|Entity अनलॉक करें
+pin_intro|इस डिवाइस पर Entity अनलॉक करता है। 5 गलत पिन के बाद इस डिवाइस को फिर से आपकी कुंजी फ़ाइल चाहिए होगी।
+pin|पिन
+pin_confirm|पिन की पुष्टि करें
+pin_current|मौजूदा पिन
+pin_new|नया पिन
+set_pin|पिन सेट करें
+save_pin|पिन सहेजें
+turn_off_pin|पिन बंद करें
+unlock|अनलॉक करें
+forgot_pin|पिन भूल गए?
+pin_recovery_title|डिवाइस पिन भूल गए
+pin_recovery_message|यहां यह खाता फिर से इस्तेमाल करने के लिए अपनी कुंजी फ़ाइल आयात करें। इसके बाद पिन बंद हो जाएगा।
+locked_message|यह खाता इस्तेमाल करने के लिए अपना डिवाइस पिन दर्ज करें।
+error_pin|गलत पिन। बचे हुए प्रयास: %s
+error_pin_format|4 से 12 अंक इस्तेमाल करें।
+error_pin_mismatch|पिन मेल नहीं खाते।
+error_device|यह डिवाइस अभी पिन नहीं रख सकता। फिर से कोशिश करें।
+pin_locked|बहुत सारे गलत पिन। यहां यह खाता फिर से इस्तेमाल करने के लिए अपनी कुंजी फ़ाइल आयात करें।
+pin_set|पिन सेट हो गया
+pin_changed|पिन बदल गया
+pin_off|पिन बंद हो गया

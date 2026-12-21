@@ -16,22 +16,12 @@ account_guest|एह डिवाइस पर कवनो खाता नइ�
 account_local|एह डिवाइस पर सेव कइल गइल खाता
 account_create|खाता बनावे के बा
 account_sign_out|साइन आउट करे के बा
-account_create_message|नया खाता बनावे के बा?
-account_sign_out_message|पहिले आपन कुंजी के बैकअप लीं। बिना बैकअप भा कवनो दोसर साइन इन डिवाइस के रउरा वापस साइन इन ना कर सकीं.
 account_changed|चुनल खाता बदल गइल। आगे बढ़े से पहिले एह स्क्रीन के फेर से खोलीं.
 account_read_error|सहेजल खाता के पढ़ल भा मान्य ना कर सकल। एकर फाइल राखल गइल बा.
 account_write_error|खाता बदलाव के सहेजल ना जा सकल।
 cancel|रद्द कर दिहल जाला
-backup_title|खाता के बैकअप लेवे के बा
 backup_password|पासवर्ड के बा
-backup_repeat|पासवर्ड दोहरावल जाला
-backup_policy|कम से कम 8 गो अक्षर, एगो छोट अक्षर आ एगो नंबर के इस्तेमाल करीं।
-backup_prepare|बैकअप के तइयारी कइल जाला
-backup_confirm|एह खाता के बहाल कइल जाव?
-backup_ready|बचावे खातिर तइयार बा
-backup_saved|बैकअप सेव हो गइल
 backup_working|काम करत बानी...
-backup_error|ऑपरेशन पूरा ना हो पावल। फाइल आ पासवर्ड के जांच करीं, ओकरा बाद फेर से कोशिश करीं.
 nodes|नोड
 node_add|नोड जोड़ीं
 node_address|नोड के पता
@@ -39,10 +29,6 @@ node_default|डिफ़ॉल्ट नोड
 node_make_default|डिफ़ॉल्ट बनाईं
 node_remove|नोड हटाईं
 node_invalid|नोड के पता गलत बा
-backup_online_absent|ऑनलाइन बैकअप नइखे
-backup_online_check|ऑनलाइन बैकअप जाँचीं
-backup_online_remove|ऑनलाइन बैकअप हटाईं
-backup_status_error|ऑनलाइन बैकअप के जाँच ना हो सकल।
 backup_code_invalid|कोड गलत बा।
 backup_code_wait|बहुत बेर कोसिस हो गइल। बाद में फेरु कोसिस करीं।
 sign_in|साइन इन करीं
@@ -62,3 +48,74 @@ look_size|लिखाई के आकार
 look_contrast|बेसी अंतर
 look_motion|हलचल कम करीं
 look_reset|थीम फेर सेट करीं
+server|सर्वर
+name_or_id|यूजरनेम भा खाता आईडी
+show|देखाईं
+hide|लुकाईं
+show_password|पासवर्ड देखाईं
+hide_password|पासवर्ड लुकाईं
+need_key_title|आपन निजी चाभी ले आईं
+need_key_message|पासवर्ड मान लिहल गइल। एह डिवाइस पर आपन डेटा खोले खातिर आपन चाभी आयात करीं।
+back_to_sign_in|साइन इन पर वापस जाईं
+import_choose|आपन Entity चाभी फाइल चुनीं।
+import_file|चुनल फाइल
+import_confirm|ई चाभी इस्तेमाल करीं
+key_file_password|फाइल पासवर्ड
+export_key|निजी चाभी निर्यात करीं
+export_note|जेकरा लगे ई फाइल बा, ऊ राउर पहचान इस्तेमाल कर सकेला।
+change_password|पासवर्ड बदलीं
+current_password|अबहीं के पासवर्ड
+new_password|नया पासवर्ड
+save_password|पासवर्ड बचाईं
+two_factor_title|साइन इन जाँचीं
+two_factor_code|ऑथेंटिकेटर भा रिकवरी कोड
+verify|जाँचीं
+sign_out_title|साइन आउट करीं?
+sign_out_kept|एह डिवाइस पर सिंक रुक जाई। राउर चाभी इहें सुरक्षित रही।
+device_group|एह डिवाइस पर
+error_origin|सर्वर के पता डालीं, जइसे https://api.waozi.xyz.
+error_name|4 से 32 अक्षर, अंक भा अंडरस्कोर, भा 64 अक्षर के खाता आईडी इस्तेमाल करीं।
+error_password_text|ज्यादा से ज्यादा 1024 बाइट के पासवर्ड इस्तेमाल करीं।
+error_password|यूजरनेम भा पासवर्ड सही नइखे।
+error_file_password|फाइल पासवर्ड सही नइखे।
+error_unavailable|ई सर्वर अबहीं पासवर्ड से साइन इन ना देला। एह डिवाइस पर कुछुओ ना बदलल।
+error_username_taken|ई यूजरनेम उपलब्ध नइखे।
+error_username_premium|ई यूजरनेम अलग से खरीदे के पड़ी। कवनो दोसर चुनीं।
+error_username_mismatch|एह खाता के पहिले से दोसर यूजरनेम बा।
+error_password_exists|एह खाता के एह सर्वर पर पहिले से पासवर्ड बा। एकरा बदले साइन इन करीं।
+error_no_password|एह खाता के एह सर्वर पर अबहीं कवनो पासवर्ड नइखे। पहिले एगो बनाईं।
+error_wrong_key|ई चाभी कवनो दोसर खाता के ह।
+error_expired|साइन इन में बहुत देर लाग गइल। आपन पासवर्ड फेर से डालीं।
+error_format|ई फाइल Entity चाभी ना ह।
+error_node|सर्वर तक ना पहुँचल जा सकल। फेर से कोसिस करीं।
+key_saved|चाभी बचा लिहल गइल
+password_changed|पासवर्ड बदल गइल। दोसर डिवाइस साइन आउट हो गइलें।
+signed_out|साइन आउट हो गइल
+signed_out_offline|एह डिवाइस पर साइन आउट हो गइल। सत्र खतम करे खातिर सर्वर तक ना पहुँचल जा सकल।
+device_pin|डिवाइस पिन
+pin_on|चालू
+pin_off_state|बंद
+pin_setup_title|डिवाइस पिन सेट करीं
+pin_change_title|डिवाइस पिन बदलीं
+unlock_title|Entity अनलॉक करीं
+pin_intro|एह डिवाइस पर Entity अनलॉक करेला। 5 गलत पिन के बाद एह डिवाइस के फेर से राउर चाभी फाइल चाहीं।
+pin|पिन
+pin_confirm|पिन पक्का करीं
+pin_current|अबहीं के पिन
+pin_new|नया पिन
+set_pin|पिन सेट करीं
+save_pin|पिन बचाईं
+turn_off_pin|पिन बंद करीं
+unlock|अनलॉक करीं
+forgot_pin|पिन भुला गइलीं?
+pin_recovery_title|डिवाइस पिन भुला गइल
+pin_recovery_message|इहाँ ई खाता फेर से इस्तेमाल करे खातिर आपन चाभी फाइल आयात करीं। ओकरा बाद पिन बंद हो जाई।
+locked_message|ई खाता इस्तेमाल करे खातिर आपन डिवाइस पिन डालीं।
+error_pin|गलत पिन। बाकी कोसिस: %s
+error_pin_format|4 से 12 अंक इस्तेमाल करीं।
+error_pin_mismatch|पिन मेल नइखे खात।
+error_device|ई डिवाइस अबहीं पिन ना रख सकेला। फेर से कोसिस करीं।
+pin_locked|बहुत ज्यादा गलत पिन। इहाँ ई खाता फेर से इस्तेमाल करे खातिर आपन चाभी फाइल आयात करीं।
+pin_set|पिन सेट हो गइल
+pin_changed|पिन बदल गइल
+pin_off|पिन बंद हो गइल

@@ -16,22 +16,12 @@ account_guest|No hi ha cap compte en aquest dispositiu
 account_local|Compte desat en aquest dispositiu
 account_create|Crear compte
 account_sign_out|Tancar la sessió
-account_create_message|Voleu crear un compte nou?
-account_sign_out_message|Feu una còpia de seguretat de la vostra clau primer. Sense una còpia de seguretat o un altre dispositiu amb la sessió iniciada, no podeu tornar a iniciar la sessió.
 account_changed|El compte seleccionat ha canviat. Torneu a obrir aquesta pantalla abans de continuar.
 account_read_error|No s'ha pogut llegir ni validar el compte desat. Els seus fitxers s'han conservat.
 account_write_error|No s'ha pogut desar el canvi de compte.
 cancel|Cancel·lar
-backup_title|Còpia de seguretat del compte
 backup_password|Contrasenya
-backup_repeat|Repetiu la contrasenya
-backup_policy|Utilitzeu almenys 8 caràcters, una lletra minúscula i un número.
-backup_prepare|Prepara la còpia de seguretat
-backup_confirm|Voleu restaurar aquest compte?
-backup_ready|A punt per desar
-backup_saved|S'ha desat la còpia de seguretat
 backup_working|Treballant...
-backup_error|No s'ha pogut completar l'operació. Comproveu el fitxer i la contrasenya i torneu-ho a provar.
 nodes|Nodes
 node_add|Afegeix un node
 node_address|Adreça del node
@@ -39,10 +29,6 @@ node_default|Node predeterminat
 node_make_default|Defineix com a predeterminat
 node_remove|Suprimeix el node
 node_invalid|Adreça del node no vàlida
-backup_online_absent|No hi ha cap còpia de seguretat en línia
-backup_online_check|Comprova la còpia de seguretat en línia
-backup_online_remove|Suprimeix la còpia de seguretat en línia
-backup_status_error|No s’ha pogut comprovar la còpia de seguretat en línia.
 backup_code_invalid|Codi no vàlid.
 backup_code_wait|Massa intents. Torneu-ho a provar més tard.
 sign_in|Inicia la sessió
@@ -62,3 +48,74 @@ look_size|Mida del text
 look_contrast|Contrast alt
 look_motion|Redueix el moviment
 look_reset|Restableix el tema
+server|Servidor
+name_or_id|Nom d'usuari o ID del compte
+show|Mostra
+hide|Amaga
+show_password|Mostra la contrasenya
+hide_password|Amaga la contrasenya
+need_key_title|Porta la teva clau privada
+need_key_message|Contrasenya acceptada. Importa la teva clau per obrir les teves dades en aquest dispositiu.
+back_to_sign_in|Torna a l'inici de sessió
+import_choose|Tria el teu fitxer de clau d'Entity.
+import_file|Fitxer seleccionat
+import_confirm|Fes servir aquesta clau
+key_file_password|Contrasenya del fitxer
+export_key|Exporta la clau privada
+export_note|Qualsevol persona que tingui el fitxer pot fer servir la teva identitat.
+change_password|Canvia la contrasenya
+current_password|Contrasenya actual
+new_password|Contrasenya nova
+save_password|Desa la contrasenya
+two_factor_title|Verifica l'inici de sessió
+two_factor_code|Codi de l'autenticador o de recuperació
+verify|Verifica
+sign_out_title|Vols tancar la sessió?
+sign_out_kept|La sincronització s'atura en aquest dispositiu. La teva clau es queda aquí, protegida.
+device_group|En aquest dispositiu
+error_origin|Introdueix una adreça de servidor, com ara https://api.waozi.xyz.
+error_name|Fes servir de 4 a 32 lletres, dígits o guions baixos, o un ID de compte de 64 caràcters.
+error_password_text|Fes servir una contrasenya de 1024 bytes com a màxim.
+error_password|El nom d'usuari o la contrasenya no són correctes.
+error_file_password|La contrasenya del fitxer no és correcta.
+error_unavailable|Aquest servidor encara no ofereix l'inici de sessió amb contrasenya. No ha canviat res en aquest dispositiu.
+error_username_taken|Aquest nom d'usuari no està disponible.
+error_username_premium|Aquest nom d'usuari s'ha de comprar a part. Tria'n un altre.
+error_username_mismatch|Aquest compte ja té un altre nom d'usuari.
+error_password_exists|Aquest compte ja té una contrasenya en aquest servidor. Inicia la sessió.
+error_no_password|Aquest compte encara no té contrasenya en aquest servidor. Crea'n una primer.
+error_wrong_key|Aquesta clau pertany a un altre compte.
+error_expired|L'inici de sessió ha trigat massa. Torna a introduir la contrasenya.
+error_format|Aquest fitxer no és una clau d'Entity.
+error_node|No s'ha pogut contactar amb el servidor. Torna-ho a provar.
+key_saved|Clau desada
+password_changed|Contrasenya canviada. S'ha tancat la sessió als altres dispositius.
+signed_out|Sessió tancada
+signed_out_offline|Sessió tancada en aquest dispositiu. No s'ha pogut contactar amb el servidor per acabar la sessió.
+device_pin|PIN del dispositiu
+pin_on|Activat
+pin_off_state|Desactivat
+pin_setup_title|Defineix el PIN del dispositiu
+pin_change_title|Canvia el PIN del dispositiu
+unlock_title|Desbloqueja Entity
+pin_intro|Desbloqueja Entity en aquest dispositiu. Després de 5 PIN incorrectes, aquest dispositiu tornarà a necessitar el teu fitxer de clau.
+pin|PIN
+pin_confirm|Confirma el PIN
+pin_current|PIN actual
+pin_new|PIN nou
+set_pin|Defineix el PIN
+save_pin|Desa el PIN
+turn_off_pin|Desactiva el PIN
+unlock|Desbloqueja
+forgot_pin|Has oblidat el PIN?
+pin_recovery_title|PIN del dispositiu oblidat
+pin_recovery_message|Importa el teu fitxer de clau per tornar a fer servir aquest compte aquí. Després es desactivarà el PIN.
+locked_message|Introdueix el PIN del dispositiu per fer servir aquest compte.
+error_pin|PIN incorrecte. Intents restants: %s
+error_pin_format|Fes servir de 4 a 12 dígits.
+error_pin_mismatch|Els PIN no coincideixen.
+error_device|Aquest dispositiu no pot guardar un PIN ara mateix. Torna-ho a provar.
+pin_locked|Massa PIN incorrectes. Importa el teu fitxer de clau per tornar a fer servir aquest compte aquí.
+pin_set|PIN definit
+pin_changed|PIN canviat
+pin_off|PIN desactivat

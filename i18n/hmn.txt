@@ -16,22 +16,12 @@ account_guest|Tsis muaj tus account ntawm lub cuab yeej no
 account_local|Tus account khaws tseg ntawm lub cuab yeej no
 account_create|Tsim tus account
 account_sign_out|§ 18 ZPO
-account_create_message|Tsim ib tug account tshiab?
-account_sign_out_message|Rov qab koj tus yuam sij ua ntej. Yog tsis muaj thaub qab lossis lwm lub cuab yeej kos npe koj tsis tuaj yeem kos npe rov qab.
 account_changed|Tus lej xaiv tau hloov pauv. Rov qhib qhov screen no ua ntej txuas ntxiv.
 account_read_error|Tsis tuaj yeem nyeem lossis siv tau tus lej khaws cia. Nws cov ntaub ntawv tau khaws cia.
 account_write_error|Tsis tuaj yeem khaws cov nyiaj hloov pauv.
 cancel|Ncua tseg
-backup_title|Thaub qab account
 backup_password|Tus password
-backup_repeat|Rov ua dua tus password
-backup_policy|Siv tsawg kawg yog 8 tus cim, ib tsab ntawv me thiab tus lej.
-backup_prepare|Npaj thaub qab
-backup_confirm|Rov qab kho tus account no?
-backup_ready|Npaj kom txuag
-backup_saved|Thaub qab khaws tseg
 backup_working|Ua haujlwm…
-backup_error|Tsis tuaj yeem ua tiav qhov haujlwm. Xyuas cov ntaub ntawv thiab tus password, tom qab ntawd sim dua.
 nodes|Cov node
 node_add|Ntxiv node
 node_address|Chaw nyob ntawm node
@@ -39,10 +29,6 @@ node_default|Node qub
 node_make_default|Teem ua qhov qub
 node_remove|Tshem node
 node_invalid|Chaw nyob ntawm node tsis raug
-backup_online_absent|Tsis muaj daim thaub qab hauv is taws nem
-backup_online_check|Xyuas daim thaub qab hauv is taws nem
-backup_online_remove|Rho tawm daim thaub qab hauv is taws nem
-backup_status_error|Xyuas tsis tau daim thaub qab hauv is taws nem.
 backup_code_invalid|Tus lej tsis raug.
 backup_code_wait|Sim ntau dhau lawm. Rov sim dua tom qab.
 sign_in|Nkag mus
@@ -62,3 +48,74 @@ look_size|Ntawv loj me
 look_contrast|Xim sib txawv heev
 look_motion|Txo kev txav
 look_reset|Rov teeb lub ntsiab
+server|Server
+name_or_id|Lub npe siv los yog tus account ID
+show|Qhia
+hide|Zais
+show_password|Qhia tus password
+hide_password|Zais tus password
+need_key_title|Coj koj tus yuam sij ntiag tug tuaj
+need_key_message|Tau txais tus password lawm. Muab koj tus yuam sij los qhib koj cov ntaub ntawv hauv lub cuab yeej no.
+back_to_sign_in|Rov qab mus nkag
+import_choose|Xaiv koj cov ntaub ntawv yuam sij Entity.
+import_file|Cov ntaub ntawv xaiv
+import_confirm|Siv tus yuam sij no
+key_file_password|Password ntawm cov ntaub ntawv
+export_key|Xa tus yuam sij ntiag tug tawm
+export_note|Leej twg muaj cov ntaub ntawv no siv tau koj tus kheej.
+change_password|Hloov tus password
+current_password|Tus password tam sim no
+new_password|Tus password tshiab
+save_password|Khaws tus password
+two_factor_title|Txheeb xyuas kev nkag
+two_factor_code|Tus lej authenticator los yog tus lej rov qab
+verify|Txheeb xyuas
+sign_out_title|Tawm?
+sign_out_kept|Kev sib dhos yuav nres hauv lub cuab yeej no. Koj tus yuam sij tseem nyob ntawm no, muaj kev tiv thaiv.
+device_group|Hauv lub cuab yeej no
+error_origin|Ntaus ib qho chaw nyob server, xws li https://api.waozi.xyz.
+error_name|Siv 4 txog 32 tsab ntawv, tus lej los yog kab hauv qab, los yog ib tus account ID 64 tus cim.
+error_password_text|Siv tus password tsis pub tshaj 1024 bytes.
+error_password|Lub npe siv los yog tus password tsis raug.
+error_file_password|Tus password ntawm cov ntaub ntawv tsis raug.
+error_unavailable|Lub server no tseem tsis tau muaj kev nkag nrog password. Tsis muaj dab tsi hloov hauv lub cuab yeej no.
+error_username_taken|Lub npe siv ntawd tsis muaj lawm.
+error_username_premium|Lub npe siv ntawd yuav tsum yuav cais. Xaiv lwm lub.
+error_username_mismatch|Tus account no twb muaj lwm lub npe siv lawm.
+error_password_exists|Tus account no twb muaj password hauv lub server no lawm. Nkag mus hloov.
+error_no_password|Tus account no tseem tsis tau muaj password hauv lub server no. Tsim ib tus ua ntej.
+error_wrong_key|Tus yuam sij no yog lwm tus account li.
+error_expired|Kev nkag siv sij hawm ntev dhau. Ntaus koj tus password dua.
+error_format|Cov ntaub ntawv no tsis yog tus yuam sij Entity.
+error_node|Tsis tuaj yeem txuas rau lub server. Sim dua.
+key_saved|Tau khaws tus yuam sij
+password_changed|Tau hloov tus password. Lwm lub cuab yeej raug tawm lawm.
+signed_out|Tau tawm lawm
+signed_out_offline|Tau tawm hauv lub cuab yeej no. Tsis tuaj yeem txuas rau lub server los xaus qhov kev nkag.
+device_pin|PIN ntawm lub cuab yeej
+pin_on|Qhib
+pin_off_state|Kaw
+pin_setup_title|Teeb PIN ntawm lub cuab yeej
+pin_change_title|Hloov PIN ntawm lub cuab yeej
+unlock_title|Qhib Entity
+pin_intro|Qhib Entity hauv lub cuab yeej no. Tom qab 5 zaug PIN tsis raug, lub cuab yeej no yuav xav tau koj cov ntaub ntawv yuam sij dua.
+pin|PIN
+pin_confirm|Lees paub PIN
+pin_current|PIN tam sim no
+pin_new|PIN tshiab
+set_pin|Teeb PIN
+save_pin|Khaws PIN
+turn_off_pin|Kaw PIN
+unlock|Qhib
+forgot_pin|Hnov qab PIN?
+pin_recovery_title|Hnov qab PIN ntawm lub cuab yeej
+pin_recovery_message|Muab koj cov ntaub ntawv yuam sij los siv tus account no ntawm no dua. Tom qab ntawd PIN yuav raug kaw.
+locked_message|Ntaus PIN ntawm lub cuab yeej los siv tus account no.
+error_pin|PIN tsis raug. Tseem tshuav sim: %s
+error_pin_format|Siv 4 txog 12 tus lej.
+error_pin_mismatch|Cov PIN tsis zoo ib yam.
+error_device|Lub cuab yeej no tam sim no khaws tsis tau PIN. Sim dua.
+pin_locked|PIN tsis raug ntau zaus dhau. Muab koj cov ntaub ntawv yuam sij los siv tus account no ntawm no dua.
+pin_set|Tau teeb PIN
+pin_changed|Tau hloov PIN
+pin_off|Tau kaw PIN

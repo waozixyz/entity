@@ -12,7 +12,7 @@ app and inside Waozi apps such as Inner Breeze, Diary and Habits.
 
 - **Express yourself.** Pick a Classic, Abstract or available app portrait, and add your name and intention.
 - **Feel at home.** Choose your language, light or dark mode, accent color and text size, with high contrast and reduced motion options.
-- **Keep access to your account.** Create an account, sign in, and save an encrypted backup or restore from a key file.
+- **Keep access to your account.** Create an account with a username and password, sign in on another device with your key file, export or import your private key, and set an optional device PIN.
 - **Choose your connection.** Manage your account’s nodes and select the one you prefer.
 - **Share your identity.** Open your account QR code or copy your public ID from your profile.
 

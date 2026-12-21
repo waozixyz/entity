@@ -16,22 +16,12 @@ account_guest|Mayo nin account sa aparatong ini
 account_local|An account na-save sa aparatong ini
 account_create|Magmukna nin account
 account_sign_out|Magluwas
-account_create_message|Magmukna nin bagong account?
-account_sign_out_message|I-back up nguna an saimong susi. Kun mayo nin backup o ibang naka-sign-in na aparato dai ka makaka-sign in giraray.
 account_changed|An piniling account nagbago. Buksan giraray an screen na ini bago magpadagos.
 account_read_error|Dai nabasa o na-validate an na-save na account. An mga file kaini itinago.
 account_write_error|Dai na-save an pagbabago kan account.
 cancel|Kanselaron
-backup_title|I-back up an account
 backup_password|Password
-backup_repeat|Utrohon an sekretong panlaog
-backup_policy|Maggamit nin dai mababa sa 8 karakter, sarong sadit na letra asin sarong numero.
-backup_prepare|Mag-andam nin backup
-backup_confirm|Ibalik an account na ini?
-backup_ready|Handa nang magtipid
-backup_saved|Na-save an backup
 backup_working|Nagtatrabaho...
-backup_error|Dai natapos an operasyon. Hilingon an sagunson asin sekretong panlaog, dangan probaran giraray.
 nodes|Mga node
 node_add|Magdugang nin node
 node_address|Direksiyon kan node
@@ -39,10 +29,6 @@ node_default|Panginot na node
 node_make_default|Gibuhon na panginot
 node_remove|Halion an node
 node_invalid|Sala an direksiyon kan node
-backup_online_absent|Mayong online na backup
-backup_online_check|Siyasaton an online na backup
-backup_online_remove|Halea an online na backup
-backup_status_error|Dai nasiyasat an online na backup.
 backup_code_invalid|Salâ an kodigo.
 backup_code_wait|Dakul nang pagsubok. Subukan giraray sa ibang oras.
 sign_in|Mag-sign in
@@ -62,3 +48,74 @@ look_size|Sukol kan teksto
 look_contrast|Halangkaw na kontrast
 look_motion|Bawasan an paghiro
 look_reset|Ibalik an tema
+server|Server
+name_or_id|Username o account ID
+show|Ipahiling
+hide|Itago
+show_password|Ipahiling an password
+hide_password|Itago an password
+need_key_title|Darahon an saimong private key
+need_key_message|Inako an password. I-import an saimong key tanganing mabukas an saimong data sa device na ini.
+back_to_sign_in|Magbalik sa pag-sign in
+import_choose|Pilion an saimong Entity key file.
+import_file|Piniling file
+import_confirm|Gamiton an key na ini
+key_file_password|Password kan file
+export_key|I-export an private key
+export_note|Siisay man na igwa kan file puwedeng maggamit kan saimong pagkatawo.
+change_password|Ribayan an password
+current_password|Presenteng password
+new_password|Bagong password
+save_password|I-save an password
+two_factor_title|I-verify an pag-sign in
+two_factor_code|Code kan authenticator o recovery code
+verify|I-verify
+sign_out_title|Magluwas?
+sign_out_kept|Mapundo an sync sa device na ini. An saimong key magdadanay digdi, protektado.
+device_group|Sa device na ini
+error_origin|Ilaag an address kan server, arog kan https://api.waozi.xyz.
+error_name|Gamiton an 4 sagkod 32 na letra, numero o underscore, o account ID na may 64 na karakter.
+error_password_text|Gamiton an password na dai malampas sa 1024 bytes.
+error_password|Salâ an username o password.
+error_file_password|Salâ an password kan file.
+error_unavailable|An server na ini dai pa nagtatao nin pag-sign in gamit an password. Mayong nagbago sa device na ini.
+error_username_taken|Dai available an username na iyan.
+error_username_premium|Kaipuhan bakalon nin hiwalay an username na iyan. Magpili nin iba.
+error_username_mismatch|An account na ini igwa na nin ibang username.
+error_password_exists|An account na ini igwa na nin password sa server na ini. Mag-sign in na sana.
+error_no_password|An account na ini mayo pang password sa server na ini. Maggibo muna nin saro.
+error_wrong_key|An key na ini sa ibang account.
+error_expired|Haloy na marhay an pag-sign in. Ilaag giraray an saimong password.
+error_format|An file na ini bakong Entity key.
+error_node|Dai maabot an server. Probaran giraray.
+key_saved|Na-save an key
+password_changed|Naribayan an password. Na-sign out an ibang mga device.
+signed_out|Nakaluwas na
+signed_out_offline|Nakaluwas na sa device na ini. Dai naabot an server tanganing tapuson an session.
+device_pin|PIN kan device
+pin_on|Bukas
+pin_off_state|Sarado
+pin_setup_title|Ilaag an PIN kan device
+pin_change_title|Ribayan an PIN kan device
+unlock_title|I-unlock an Entity
+pin_intro|Ina-unlock an Entity sa device na ini. Pagkatapos kan 5 salang PIN, kaipuhan giraray kan device na ini an saimong key file.
+pin|PIN
+pin_confirm|Kumpirmaron an PIN
+pin_current|Presenteng PIN
+pin_new|Bagong PIN
+set_pin|Ilaag an PIN
+save_pin|I-save an PIN
+turn_off_pin|Gadanon an PIN
+unlock|I-unlock
+forgot_pin|Nalingawan an PIN?
+pin_recovery_title|Nalingawan an PIN kan device
+pin_recovery_message|I-import an saimong key file tanganing magamit giraray digdi an account na ini. Dangan magagadan an PIN.
+locked_message|Ilaag an PIN kan device tanganing magamit an account na ini.
+error_pin|Salang PIN. Natatadang probar: %s
+error_pin_format|Gamiton an 4 sagkod 12 na numero.
+error_pin_mismatch|Dai magkaagid an mga PIN.
+error_device|Dai makatago nin PIN an device na ini ngonyan. Probaran giraray.
+pin_locked|Dakol na marhay na salang PIN. I-import an saimong key file tanganing magamit giraray digdi an account na ini.
+pin_set|Nailaag an PIN
+pin_changed|Naribayan an PIN
+pin_off|Nagadan an PIN

@@ -16,22 +16,12 @@ account_guest|Li ser vê cîhazê hesab tune
 account_local|Hesabê li ser vê cîhazê hatî tomarkirin
 account_create|Hesab biafirîne
 account_sign_out|Derkeve
-account_create_message|Hesabek nû biafirîne?
-account_sign_out_message|Pêşî mifteya xwe paşde hilde. Bêyî hilanînê yan jî amûreke din a têketinê hûn nikarin dîsa têkevinê.
 account_changed|Hesabê hilbijartî guherî. Berî ku dom bike vê ekranê ji nû ve veke.
 account_read_error|Nikaribû hesabê tomarkirî bixwîne an rast bike. Dosyayên wê hatine parastin.
 account_write_error|Guherîna hesabê nehat tomarkirin.
 cancel|Betal bike
-backup_title|Hesabê paşvekişandinê
 backup_password|Şîfre
-backup_repeat|Şîfreya dubare bike
-backup_policy|Bi kêmanî 8 tîp, tîpek piçûk û hejmarek bikar bînin.
-backup_prepare|Piştgiriyê amade bikin
-backup_confirm|Vî hesabî vegere?
-backup_ready|Ji bo xilaskirinê amade ye
-backup_saved|Piştgir hate tomarkirin
 backup_working|Xebat…
-backup_error|Nekarî operasyonê temam bike. Pelê û şîfreyê kontrol bikin, paşê dîsa biceribînin.
 nodes|Girê
 node_add|Girê lê zêde bike
 node_address|Navnîşana girê
@@ -39,10 +29,6 @@ node_default|Girê standard
 node_make_default|Wek standard saz bike
 node_remove|Girê rake
 node_invalid|Navnîşana girê nederbasdar e
-backup_online_absent|Kopiya ewlehiyê ya serhêl tune ye
-backup_online_check|Kopiya ewlehiyê ya serhêl kontrol bike
-backup_online_remove|Kopiya ewlehiyê ya serhêl jê bibe
-backup_status_error|Kopiya ewlehiyê ya serhêl nehat kontrolkirin.
 backup_code_invalid|Kod nederbasdar e.
 backup_code_wait|Gelek caran hate ceribandin. Paşê dîsa biceribîne.
 sign_in|Têkeve
@@ -62,3 +48,74 @@ look_size|Mezinahiya nivîsê
 look_contrast|Kontrasta bilind
 look_motion|Tevgerê kêm bike
 look_reset|Temayê vegerîne
+server|Server
+name_or_id|Navê bikarhêner an nasnameya hesabê
+show|Nîşan bide
+hide|Veşêre
+show_password|Şîfreyê nîşan bide
+hide_password|Şîfreyê veşêre
+need_key_title|Mifteya xwe ya taybet bîne
+need_key_message|Şîfre hate qebûlkirin. Ji bo ku daneyên xwe li ser vê cîhazê vekî, mifteya xwe têxe.
+back_to_sign_in|Vegere têketinê
+import_choose|Pelê mifteya xwe ya Entity hilbijêre.
+import_file|Pelê hilbijartî
+import_confirm|Vê mifteyê bikar bîne
+key_file_password|Şîfreya pelê
+export_key|Mifteya taybet derxe
+export_note|Her kesê ku pel bi dest wî/wê ve be dikare nasnameya te bikar bîne.
+change_password|Şîfreyê biguherîne
+current_password|Şîfreya niha
+new_password|Şîfreya nû
+save_password|Şîfreyê tomar bike
+two_factor_title|Têketinê piştrast bike
+two_factor_code|Koda piştrastkirinê an koda vegerandinê
+verify|Piştrast bike
+sign_out_title|Derkevî?
+sign_out_kept|Hevdemkirin li ser vê cîhazê disekine. Mifteya te li vir dimîne, parastî.
+device_group|Li ser vê cîhazê
+error_origin|Navnîşaneke serverê binivîse, wek https://api.waozi.xyz.
+error_name|4 heta 32 tîp, hejmar an xêzên jêrîn, an nasnameyeke hesabê ya 64 tîpî bikar bîne.
+error_password_text|Şîfreyeke herî zêde 1024 baytî bikar bîne.
+error_password|Navê bikarhêner an şîfre ne rast e.
+error_file_password|Şîfreya pelê ne rast e.
+error_unavailable|Ev server hîn têketina bi şîfreyê pêşkêş nake. Li ser vê cîhazê tiştek neguheriye.
+error_username_taken|Ev navê bikarhêner ne berdest e.
+error_username_premium|Divê ev navê bikarhêner cuda were kirîn. Yekî din hilbijêre.
+error_username_mismatch|Vî hesabî jixwe navekî bikarhêner ê din heye.
+error_password_exists|Vî hesabî jixwe li ser vê serverê şîfreyek heye. Li şûna wê têkeve.
+error_no_password|Vî hesabî hîn li ser vê serverê şîfre tune. Pêşî yekê çêke.
+error_wrong_key|Ev mifte aîdî hesabekî din e.
+error_expired|Têketin pir dirêj kişand. Şîfreya xwe dîsa binivîse.
+error_format|Ev pel ne mifteya Entity ye.
+error_node|Gihîştina serverê nebû. Dîsa biceribîne.
+key_saved|Mifte hate tomarkirin
+password_changed|Şîfre hate guhertin. Cîhazên din hatin derxistin.
+signed_out|Tu derketî
+signed_out_offline|Tu li ser vê cîhazê derketî. Ji bo bidawîkirina danişînê gihîştina serverê nebû.
+device_pin|PIN-a cîhazê
+pin_on|Vekirî
+pin_off_state|Girtî
+pin_setup_title|PIN-a cîhazê saz bike
+pin_change_title|PIN-a cîhazê biguherîne
+unlock_title|Kilîta Entity veke
+pin_intro|Kilîta Entity li ser vê cîhazê vedike. Piştî 5 PIN-ên şaş, ev cîhaz dîsa pelê mifteya te hewce dike.
+pin|PIN
+pin_confirm|PIN-ê piştrast bike
+pin_current|PIN-a niha
+pin_new|PIN-a nû
+set_pin|PIN saz bike
+save_pin|PIN-ê tomar bike
+turn_off_pin|PIN-ê bigire
+unlock|Kilîtê veke
+forgot_pin|PIN ji bîr kir?
+pin_recovery_title|PIN-a cîhazê ji bîr bû
+pin_recovery_message|Ji bo ku vî hesabî li vir dîsa bikar bînî, pelê mifteya xwe têxe. Paşê PIN tê girtin.
+locked_message|Ji bo bikaranîna vî hesabî PIN-a cîhazê binivîse.
+error_pin|PIN şaş e. Hewldanên mayî: %s
+error_pin_format|4 heta 12 hejmaran bikar bîne.
+error_pin_mismatch|PIN li hev nayên.
+error_device|Ev cîhaz niha nikare PIN-ê bihewîne. Dîsa biceribîne.
+pin_locked|Pir PIN-ên şaş. Ji bo ku vî hesabî li vir dîsa bikar bînî, pelê mifteya xwe têxe.
+pin_set|PIN hate sazkirin
+pin_changed|PIN hate guhertin
+pin_off|PIN hate girtin

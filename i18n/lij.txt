@@ -16,22 +16,12 @@ account_guest|Nisciun conto in sce sto dispoxitivo
 account_local|Conto sarvou in sce sto dispoxitivo
 account_create|Creâ un conto
 account_sign_out|Desconnectâse
-account_create_message|Creâ un neuvo conto?
-account_sign_out_message|Fæ primma un backup da vòstra clave. Sensa un backup ò un atro dispoxitivo con l'accesso no peu fâ l'accesso torna.
 account_changed|O conto seleçionou o l'é cangiou. Arvî torna sto schermo avanti de anâ avanti.
 account_read_error|No l'é stæto poscibile leze ò validâ o conto sarvou. I seu file son stæti conservæ.
 account_write_error|No l'é stæto poscibile sarvâ o cangiamento do conto.
 cancel|Annulla
-backup_title|Conto de backup
 backup_password|Password .
-backup_repeat|Repetî a password .
-backup_policy|Utilizzâ a-o manco 8 caratteri, unna lettia minuscola e un numero.
-backup_prepare|Preparâ o backup .
-backup_confirm|Restaurâ sto conto?
-backup_ready|Pronti pe sarvâ .
-backup_saved|O backup sarvou
 backup_working|Travaggiâ...
-backup_error|No l'é stæto poscibile completâ l'operaçion. Controllâ o file e a password, e dapeu provâ torna.
 nodes|Neudi
 node_add|Azonzi un neudo
 node_address|Indirisso do neudo
@@ -39,10 +29,6 @@ node_default|Neudo predefinio
 node_make_default|Metti comme predefinio
 node_remove|Scancella o neudo
 node_invalid|Indirisso do neudo no valido
-backup_online_absent|Nisciunn-a còpia de seguessa in linia
-backup_online_check|Contròlla a còpia de seguessa in linia
-backup_online_remove|Scancella a còpia de seguessa in linia
-backup_status_error|No s’é posciuo controllâ a còpia de seguessa in linia.
 backup_code_invalid|Còdice no valido.
 backup_code_wait|Tròppi tentativi. Preuva torna ciù tardi.
 sign_in|Intra
@@ -62,3 +48,74 @@ look_size|Dimenscion do testo
 look_contrast|Contrasto erto
 look_motion|Ridûxi o movimento
 look_reset|Repiggia o tema
+server|Server
+name_or_id|Nomme d'utente ò ID do conto
+show|Mostra
+hide|Ascondi
+show_password|Mostra a password
+hide_password|Ascondi a password
+need_key_title|Pòrta a teu ciave privâ
+need_key_message|Password acetâ. Importa a teu ciave pe arvî i teu dæti in sce questo dispoxitivo.
+back_to_sign_in|Torna à l'intrâ
+import_choose|Çerni o teu file da ciave de Entity.
+import_file|File çernûo
+import_confirm|Adeuvia questa ciave
+key_file_password|Password do file
+export_key|Espòrta a ciave privâ
+export_note|Chi l'à o file o peu adeuviâ a teu identitæ.
+change_password|Cangia a password
+current_password|Password d'aoa
+new_password|Neuva password
+save_password|Sarva a password
+two_factor_title|Verifica l'intrâ
+two_factor_code|Còdice de l'autenticatô ò de recupero
+verify|Verifica
+sign_out_title|Sciortî?
+sign_out_kept|A scincronizzaçion a se ferma in sce questo dispoxitivo. A teu ciave a resta chi, protezûa.
+device_group|In sce questo dispoxitivo
+error_origin|Inserisci l'indirisso de 'n server, comme https://api.waozi.xyz.
+error_name|Adeuvia da 4 à 32 lettie, cifre ò trattin basci, ò 'n ID de conto de 64 caratteri.
+error_password_text|Adeuvia 'na password de 1024 byte a-o ciù.
+error_password|O nomme d'utente ò a password no son giusti.
+error_file_password|A password do file a no l'é giusta.
+error_unavailable|Questo server o no l'òfre ancon l'intrâ con password. In sce questo dispoxitivo no l'é cangiou ninte.
+error_username_taken|Quello nomme d'utente o no l'é disponibile.
+error_username_premium|Quello nomme d'utente o se deve accatâ a parte. Çernine un atro.
+error_username_mismatch|Questo conto o l'à za 'n atro nomme d'utente.
+error_password_exists|Questo conto o l'à za 'na password in sce questo server. Intra pitòsto.
+error_no_password|Questo conto o no l'à ancon 'na password in sce questo server. Creine unna primma.
+error_wrong_key|Questa ciave a l'é de 'n atro conto.
+error_expired|L'intrâ a l'à misso tròppo tempo. Inserisci torna a teu password.
+error_format|Questo file o no l'é 'na ciave de Entity.
+error_node|No s'é posciuo arrivâ a-o server. Preuva torna.
+key_saved|Ciave sarvâ
+password_changed|Password cangiâ. I atri dispoxitivi son stæti desconnessi.
+signed_out|Desconnesso
+signed_out_offline|Desconnesso in sce questo dispoxitivo. No s'é posciuo arrivâ a-o server pe serrâ a sescion.
+device_pin|PIN do dispoxitivo
+pin_on|Ativo
+pin_off_state|Dizativo
+pin_setup_title|Inpòsta o PIN do dispoxitivo
+pin_change_title|Cangia o PIN do dispoxitivo
+unlock_title|Sblòcca Entity
+pin_intro|O sblòcca Entity in sce questo dispoxitivo. Dòppo 5 PIN sbagliæ, questo dispoxitivo o l'avià torna bezeugno do teu file da ciave.
+pin|PIN
+pin_confirm|Confermâ o PIN
+pin_current|PIN d'aoa
+pin_new|Neuvo PIN
+set_pin|Inpòsta o PIN
+save_pin|Sarva o PIN
+turn_off_pin|Dizativa o PIN
+unlock|Sblòcca
+forgot_pin|T'æ ascordou o PIN?
+pin_recovery_title|PIN do dispoxitivo ascordou
+pin_recovery_message|Importa o teu file da ciave pe adeuviâ torna questo conto chi. Pöi o PIN o vegne dizativou.
+locked_message|Inserisci o PIN do dispoxitivo pe adeuviâ questo conto.
+error_pin|PIN sbagliou. Tentativi che restan: %s
+error_pin_format|Adeuvia da 4 à 12 cifre.
+error_pin_mismatch|I PIN no corrispòndan.
+error_device|Questo dispoxitivo o no peu tegnî 'n PIN aoa. Preuva torna.
+pin_locked|Tròppi PIN sbagliæ. Importa o teu file da ciave pe adeuviâ torna questo conto chi.
+pin_set|PIN inpostou
+pin_changed|PIN cangiou
+pin_off|PIN dizativou

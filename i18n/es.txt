@@ -16,22 +16,12 @@ account_guest|No hay ninguna cuenta en este dispositivo
 account_local|Cuenta guardada en este dispositivo
 account_create|Crear cuenta
 account_sign_out|Cerrar sesión
-account_create_message|¿Crear una cuenta nueva?
-account_sign_out_message|Primero haz una copia de tu clave. Sin ella u otro dispositivo con la sesión iniciada, no podrás volver a entrar.
 account_changed|La cuenta seleccionada ha cambiado. Vuelve a abrir esta pantalla antes de continuar.
 account_read_error|No se pudo leer o validar la cuenta guardada. Se han conservado sus archivos.
 account_write_error|No se pudo guardar el cambio de cuenta.
 cancel|Cancelar
-backup_title|Crear copia de seguridad de la cuenta
 backup_password|Contraseña
-backup_repeat|Repetir contraseña
-backup_policy|Utilice al menos 8 caracteres, una letra minúscula y un número.
-backup_prepare|Preparar copia de seguridad
-backup_confirm|¿Restaurar esta cuenta?
-backup_ready|Listo para guardar
-backup_saved|Copia de seguridad guardada
 backup_working|Procesando…
-backup_error|No se pudo completar la operación. Verifique el archivo y la contraseña y vuelva a intentarlo.
 nodes|Nodos
 node_add|Añadir nodo
 node_address|Dirección del nodo
@@ -39,10 +29,6 @@ node_default|Nodo predeterminado
 node_make_default|Establecer como predeterminado
 node_remove|Eliminar nodo
 node_invalid|Dirección del nodo no válida
-backup_online_absent|No hay copia de seguridad en línea
-backup_online_check|Comprobar copia de seguridad en línea
-backup_online_remove|Eliminar copia de seguridad en línea
-backup_status_error|No se pudo comprobar la copia de seguridad en línea.
 backup_code_invalid|Código no válido.
 backup_code_wait|Demasiados intentos. Vuelve a intentarlo más tarde.
 sign_in|Iniciar sesión
@@ -62,3 +48,74 @@ look_size|Tamaño del texto
 look_contrast|Alto contraste
 look_motion|Reducir movimiento
 look_reset|Restablecer tema
+server|Servidor
+name_or_id|Nombre de usuario o ID de cuenta
+show|Mostrar
+hide|Ocultar
+show_password|Mostrar contraseña
+hide_password|Ocultar contraseña
+need_key_title|Trae tu clave privada
+need_key_message|Contraseña aceptada. Importa tu clave para abrir tus datos en este dispositivo.
+back_to_sign_in|Volver a iniciar sesión
+import_choose|Elige tu archivo de clave de Entity.
+import_file|Archivo seleccionado
+import_confirm|Usar esta clave
+key_file_password|Contraseña del archivo
+export_key|Exportar clave privada
+export_note|Cualquiera que tenga el archivo puede usar tu identidad.
+change_password|Cambiar contraseña
+current_password|Contraseña actual
+new_password|Nueva contraseña
+save_password|Guardar contraseña
+two_factor_title|Verificar inicio de sesión
+two_factor_code|Código de autenticador o de recuperación
+verify|Verificar
+sign_out_title|¿Cerrar sesión?
+sign_out_kept|La sincronización se detiene en este dispositivo. Tu clave se queda aquí, protegida.
+device_group|En este dispositivo
+error_origin|Introduce una dirección de servidor, como https://api.waozi.xyz.
+error_name|Usa de 4 a 32 letras, dígitos o guiones bajos, o un ID de cuenta de 64 caracteres.
+error_password_text|Usa una contraseña de 1024 bytes como máximo.
+error_password|El nombre de usuario o la contraseña no son correctos.
+error_file_password|La contraseña del archivo no es correcta.
+error_unavailable|Este servidor aún no ofrece inicio de sesión con contraseña. No ha cambiado nada en este dispositivo.
+error_username_taken|Ese nombre de usuario no está disponible.
+error_username_premium|Ese nombre de usuario se compra por separado. Elige otro.
+error_username_mismatch|Esta cuenta ya tiene otro nombre de usuario.
+error_password_exists|Esta cuenta ya tiene contraseña en este servidor. Inicia sesión en su lugar.
+error_no_password|Esta cuenta aún no tiene contraseña en este servidor. Crea una primero.
+error_wrong_key|Esta clave pertenece a otra cuenta.
+error_expired|El inicio de sesión tardó demasiado. Vuelve a introducir tu contraseña.
+error_format|Este archivo no es una clave de Entity.
+error_node|No se pudo conectar con el servidor. Inténtalo de nuevo.
+key_saved|Clave guardada
+password_changed|Contraseña cambiada. Se cerró la sesión en los demás dispositivos.
+signed_out|Sesión cerrada
+signed_out_offline|Sesión cerrada en este dispositivo. No se pudo contactar con el servidor para terminar la sesión.
+device_pin|PIN del dispositivo
+pin_on|Activado
+pin_off_state|Desactivado
+pin_setup_title|Configurar PIN del dispositivo
+pin_change_title|Cambiar PIN del dispositivo
+unlock_title|Desbloquear Entity
+pin_intro|Desbloquea Entity en este dispositivo. Tras 5 PIN incorrectos, este dispositivo volverá a necesitar tu archivo de clave.
+pin|PIN
+pin_confirm|Confirmar PIN
+pin_current|PIN actual
+pin_new|Nuevo PIN
+set_pin|Configurar PIN
+save_pin|Guardar PIN
+turn_off_pin|Desactivar PIN
+unlock|Desbloquear
+forgot_pin|¿Olvidaste el PIN?
+pin_recovery_title|PIN del dispositivo olvidado
+pin_recovery_message|Importa tu archivo de clave para volver a usar esta cuenta aquí. Después se desactivará el PIN.
+locked_message|Introduce el PIN del dispositivo para usar esta cuenta.
+error_pin|PIN incorrecto. Intentos restantes: %s
+error_pin_format|Usa de 4 a 12 dígitos.
+error_pin_mismatch|Los PIN no coinciden.
+error_device|Este dispositivo no puede guardar un PIN ahora. Inténtalo de nuevo.
+pin_locked|Demasiados PIN incorrectos. Importa tu archivo de clave para volver a usar esta cuenta aquí.
+pin_set|PIN configurado
+pin_changed|PIN cambiado
+pin_off|PIN desactivado

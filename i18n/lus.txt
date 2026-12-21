@@ -16,22 +16,12 @@ account_guest|He device-ah hian account a awm lo
 account_local|He device ah hian account save a ni
 account_create|Account siam rawh
 account_sign_out|Sign out rawh
-account_create_message|Account thar siam tur em ni?
-account_sign_out_message|I key kha back up hmasa phawt ang che. Backup emaw signed-in device dang emaw tel lo chuan i sign in leh thei lo.
 account_changed|Account thlan chu a danglam ta. I chhunzawm hmain he screen hi hawng leh rawh.
 account_read_error|Saved account chu a chhiar thei lo va, a validate thei lo bawk. A file te chu dahkhawm a ni tawh.
 account_write_error|Account thlak danglamna chu a save thei lo.
 cancel|Cancel theih a ni
-backup_title|Account chu back up rawh
 backup_password|Password hmanga thumal hman dan
-backup_repeat|Password tih leh rawh
-backup_policy|Character 8 tal hmang la, letter te tak te leh number pakhat hmang ang che.
-backup_prepare|Backup buatsaih rawh
-backup_confirm|He account hi siam that leh rawh?
-backup_ready|Chhandam turin a inpeih tawh
-backup_saved|Backup a save tawh
 backup_working|Hnathawh...
-backup_error|Operation a zo thei lo. File leh password kha check la, ti leh rawh.
 nodes|Node te
 node_add|Node belh rawh
 node_address|Node awmna
@@ -39,10 +29,6 @@ node_default|Default node
 node_make_default|Default atan ruat rawh
 node_remove|Node paih rawh
 node_invalid|Node awmna a dik lo
-backup_online_absent|Online backup a awm lo
-backup_online_check|Online backup en fiah rawh
-backup_online_remove|Online backup paih rawh
-backup_status_error|Online backup enfiah theih a ni lo.
 backup_code_invalid|Code a dik lo.
 backup_code_wait|I tum vawi tam lutuk. Hnuah i tum leh rawh.
 sign_in|Lût rawh
@@ -62,3 +48,74 @@ look_size|Hawrawp len zawng
 look_contrast|Danglamna nasa
 look_motion|Chetna tihtlem
 look_reset|Theme siam ṭhat leh
+server|Server
+name_or_id|Hmangtu hming emaw account ID
+show|Tilang rawh
+hide|Thup rawh
+show_password|Password tilang rawh
+hide_password|Password thup rawh
+need_key_title|I key thup kha rawn keng rawh
+need_key_message|Password pawm a ni. He device-ah hian i data hawn turin i key kha lak lût rawh.
+back_to_sign_in|Lût lehna-ah kîr leh rawh
+import_choose|I Entity key file thlang rawh.
+import_file|File thlan
+import_confirm|He key hi hmang rawh
+key_file_password|File hawnna password
+export_key|Key thup kha chhuah rawh
+export_note|He file nei apiang chuan i identity an hmang thei ang.
+change_password|Password thlak rawh
+current_password|Tûna password
+new_password|Password thar
+save_password|Password save rawh
+two_factor_title|Lûtna finfiah rawh
+two_factor_code|Authenticator code emaw recovery code
+verify|Finfiah rawh
+sign_out_title|Chhuak dawn em?
+sign_out_kept|He device-ah hian sync a tâwp ang. I key chu hetah hian vênhim takin a awm reng ang.
+device_group|He device-ah hian
+error_origin|Server address ziak rawh, entirnan https://api.waozi.xyz.
+error_name|Hawrawp, number emaw underscore 4 aṭanga 32 thleng, emaw hawrawp 64 nei account ID hmang rawh.
+error_password_text|Byte 1024 aia tam lo password hmang rawh.
+error_password|Hmangtu hming emaw password a dik lo.
+error_file_password|File password a dik lo.
+error_unavailable|He server hian password hmanga lûtna a la pe lo. He device-ah hian engmah a danglam lo.
+error_username_taken|Chu hmangtu hming chu a awm lo.
+error_username_premium|Chu hmangtu hming chu hrang taka lei a ngai. A dang thlang rawh.
+error_username_mismatch|He account hian hmangtu hming dang a nei tawh.
+error_password_exists|He account hian he server-ah hian password a nei tawh. A aiah lût mai rawh.
+error_no_password|He account hian he server-ah hian password a la nei lo. A hmasain pakhat siam rawh.
+error_wrong_key|He key hi account dang ta a ni.
+error_expired|Lûtna hian hun a rei lutuk. I password ziak leh rawh.
+error_format|He file hi Entity key a ni lo.
+error_node|Server a pan theih loh. Ti leh rawh.
+key_saved|Key save a ni ta
+password_changed|Password thlak a ni ta. Device dangte chu chhuah tîr an ni ta.
+signed_out|I chhuak ta
+signed_out_offline|He device-ah hian i chhuak ta. Session tihtawp nan server a pan theih loh.
+device_pin|Device hawnna PIN
+pin_on|On
+pin_off_state|Off
+pin_setup_title|Device PIN siam rawh
+pin_change_title|Device PIN thlak rawh
+unlock_title|Entity hawng rawh
+pin_intro|He device-ah hian Entity a hawng thin. PIN dik lo 5 hnuah chuan he device hian i key file a mamawh leh ang.
+pin|PIN
+pin_confirm|PIN nemnghet rawh
+pin_current|Tûna PIN
+pin_new|PIN thar
+set_pin|PIN siam rawh
+save_pin|PIN save rawh
+turn_off_pin|PIN off rawh
+unlock|Hawng rawh
+forgot_pin|PIN i theihnghilh em?
+pin_recovery_title|Device PIN theihnghilh
+pin_recovery_message|He account hi hetah hian hman leh turin i key file lak lût rawh. Chumi hnuah PIN chu off a ni ang.
+locked_message|He account hman turin device PIN ziak rawh.
+error_pin|PIN a dik lo. Tum theih la bang: %s
+error_pin_format|Number 4 aṭanga 12 thleng hmang rawh.
+error_pin_mismatch|PIN-te an inmil lo.
+error_device|He device hian tûnah PIN a vawng thei lo. Ti leh rawh.
+pin_locked|PIN dik lo a tam lutuk. He account hi hetah hian hman leh turin i key file lak lût rawh.
+pin_set|PIN siam a ni ta
+pin_changed|PIN thlak a ni ta
+pin_off|PIN off a ni ta

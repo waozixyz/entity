@@ -16,22 +16,12 @@ account_guest|No account on this device
 account_local|Account saved on this device
 account_create|Create account
 account_sign_out|Sign out
-account_create_message|Create a new account?
-account_sign_out_message|Back up your key first. Without a backup or another signed-in device you cannot sign back in.
 account_changed|The selected account changed. Reopen this screen before continuing.
 account_read_error|Could not read or validate the saved account. Its files have been kept.
 account_write_error|Could not save the account change.
 cancel|Cancel
-backup_title|Back up account
 backup_password|Password
-backup_repeat|Repeat password
-backup_policy|Use at least 8 characters, a lowercase letter and a number.
-backup_prepare|Prepare backup
-backup_confirm|Restore this account?
-backup_ready|Ready to save
-backup_saved|Backup saved
 backup_working|Working…
-backup_error|Could not complete the operation. Check the file and password, then try again.
 nodes|Nodes
 node_add|Add node
 node_address|Node address
@@ -39,10 +29,6 @@ node_default|Default node
 node_make_default|Make default
 node_remove|Remove node
 node_invalid|Invalid node address
-backup_online_absent|No online backup
-backup_online_check|Check online backup
-backup_online_remove|Remove online backup
-backup_status_error|Could not check online backup.
 backup_code_invalid|Invalid code.
 backup_code_wait|Too many attempts. Try again later.
 sign_in|Sign in
@@ -62,3 +48,74 @@ look_size|Text size
 look_contrast|High contrast
 look_motion|Reduce motion
 look_reset|Reset theme
+server|Server
+name_or_id|Username or account ID
+show|Show
+hide|Hide
+show_password|Show password
+hide_password|Hide password
+need_key_title|Bring your private key
+need_key_message|Password accepted. Import your key to open your data on this device.
+back_to_sign_in|Back to sign-in
+import_choose|Choose your Entity key file.
+import_file|Selected file
+import_confirm|Use this key
+key_file_password|File password
+export_key|Export private key
+export_note|Anyone with the file can use your identity.
+change_password|Change password
+current_password|Current password
+new_password|New password
+save_password|Save password
+two_factor_title|Verify sign-in
+two_factor_code|Authenticator or recovery code
+verify|Verify
+sign_out_title|Sign out?
+sign_out_kept|Sync stops on this device. Your key stays here, protected.
+device_group|On this device
+error_origin|Enter a server address such as https://api.waozi.xyz.
+error_name|Use 4 to 32 letters, digits or underscores, or a 64-character account ID.
+error_password_text|Use a password of up to 1024 bytes.
+error_password|The username or password is not correct.
+error_file_password|The file password is not correct.
+error_unavailable|This server does not offer password sign-in yet. Nothing on this device changed.
+error_username_taken|That username is not available.
+error_username_premium|That username has to be bought separately. Choose another one.
+error_username_mismatch|This account already has a different username.
+error_password_exists|This account already has a password on this server. Sign in instead.
+error_no_password|This account has no password on this server yet. Create one first.
+error_wrong_key|This key belongs to a different account.
+error_expired|The sign-in took too long. Enter your password again.
+error_format|This file is not an Entity key.
+error_node|The server could not be reached. Try again.
+key_saved|Key saved
+password_changed|Password changed. Other devices were signed out.
+signed_out|Signed out
+signed_out_offline|Signed out on this device. The server could not be reached to end the session.
+device_pin|Device PIN
+pin_on|On
+pin_off_state|Off
+pin_setup_title|Set device PIN
+pin_change_title|Change device PIN
+unlock_title|Unlock Entity
+pin_intro|Unlocks Entity on this device. After 5 wrong PINs, this device needs your key file again.
+pin|PIN
+pin_confirm|Confirm PIN
+pin_current|Current PIN
+pin_new|New PIN
+set_pin|Set PIN
+save_pin|Save PIN
+turn_off_pin|Turn off PIN
+unlock|Unlock
+forgot_pin|Forgot PIN?
+pin_recovery_title|Forgot device PIN
+pin_recovery_message|Import your key file to use this account here again. The PIN is then turned off.
+locked_message|Enter your device PIN to use this account.
+error_pin|Wrong PIN. Attempts left: %s
+error_pin_format|Use 4 to 12 digits.
+error_pin_mismatch|The PINs do not match.
+error_device|This device cannot keep a PIN right now. Try again.
+pin_locked|Too many wrong PINs. Import your key file to use this account here again.
+pin_set|PIN set
+pin_changed|PIN changed
+pin_off|PIN turned off

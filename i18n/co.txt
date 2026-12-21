@@ -16,22 +16,12 @@ account_guest|Nisun contu nant'à stu dispusitivu
 account_local|Account salvatu nant'à stu dispusitivu
 account_create|Crea contu
 account_sign_out|Sign out
-account_create_message|Crea un novu contu?
-account_sign_out_message|Salvà a vostra chjave prima. Senza una copia di salvezza o un altru dispositivu firmatu ùn pudete micca firmà torna.
 account_changed|U contu sceltu cambiatu. Riapre sta schermu prima di cuntinuà.
 account_read_error|Ùn pudia leghje o cunvalidà u contu salvatu. I so schedari sò stati guardati.
 account_write_error|Ùn pudia salvà u cambiamentu contu.
 cancel|Cancella
-backup_title|Salvà u contu
 backup_password|Password
-backup_repeat|Repetite a password
-backup_policy|Aduprate almenu 8 caratteri, una lettera minuscula è un numeru.
-backup_prepare|Preparate una copia di salvezza
-backup_confirm|Risturà stu contu ?
-backup_ready|Pronta à salvà
-backup_saved|Backup salvatu
 backup_working|U travagliu ...
-backup_error|Ùn puderia micca cumpletà l'operazione. Verificate u schedariu è a password, dopu pruvate di novu.
 nodes|Nodi
 node_add|Aghjunghje un nodu
 node_address|Indirizzu di u nodu
@@ -39,10 +29,6 @@ node_default|Nodu predefinitu
 node_make_default|Impostà cum’è predefinitu
 node_remove|Caccià u nodu
 node_invalid|Indirizzu di u nodu micca validu
-backup_online_absent|Nisuna copia di salvezza in linea
-backup_online_check|Verificà a copia di salvezza in linea
-backup_online_remove|Sguassà a copia di salvezza in linea
-backup_status_error|Ùn si hè pussutu verificà a copia di salvezza in linea.
 backup_code_invalid|Codice micca validu.
 backup_code_wait|Troppi tentativi. Pruvate torna più tardi.
 sign_in|Cunnettesi
@@ -62,3 +48,74 @@ look_size|Dimensione di u testu
 look_contrast|Cuntrastu altu
 look_motion|Riduce u muvimentu
 look_reset|Ristabilisce u tema
+server|Servitore
+name_or_id|Nome d'utilizatore o ID di u contu
+show|Mustrà
+hide|Piattà
+show_password|Mustrà a parolla d'intesa
+hide_password|Piattà a parolla d'intesa
+need_key_title|Purtate a vostra chjave privata
+need_key_message|Parolla d'intesa accettata. Impurtate a vostra chjave per apre i vostri dati nant'à stu apparechju.
+back_to_sign_in|Ritornu à a cunnessione
+import_choose|Sceglite u vostru schedariu di chjave Entity.
+import_file|Schedariu sceltu
+import_confirm|Impiegà sta chjave
+key_file_password|Parolla d'intesa di u schedariu
+export_key|Espurtà a chjave privata
+export_note|Quellu chì hà u schedariu pò impiegà a vostra identità.
+change_password|Cambià a parolla d'intesa
+current_password|Parolla d'intesa attuale
+new_password|Parolla d'intesa nova
+save_password|Salvà a parolla d'intesa
+two_factor_title|Verificà a cunnessione
+two_factor_code|Codice d'autenticazione o di ricuperu
+verify|Verificà
+sign_out_title|Scunnettesi?
+sign_out_kept|A sincrunizazione si ferma nant'à stu apparechju. A vostra chjave ferma quì, prutetta.
+device_group|Nant'à stu apparechju
+error_origin|Scrivite un indirizzu di servitore, cum'è https://api.waozi.xyz.
+error_name|Impiegate da 4 à 32 lettere, cifre o trattini bassi, o un ID di contu di 64 caratteri.
+error_password_text|Impiegate una parolla d'intesa di 1024 ottetti à u più.
+error_password|U nome d'utilizatore o a parolla d'intesa ùn hè micca currettu.
+error_file_password|A parolla d'intesa di u schedariu ùn hè micca curretta.
+error_unavailable|Stu servitore ùn prupone ancu a cunnessione cù parolla d'intesa. Nunda ùn hè cambiatu nant'à stu apparechju.
+error_username_taken|Stu nome d'utilizatore ùn hè micca dispunibule.
+error_username_premium|Stu nome d'utilizatore si compra à parte. Sceglite ne un altru.
+error_username_mismatch|Stu contu hà dighjà un altru nome d'utilizatore.
+error_password_exists|Stu contu hà dighjà una parolla d'intesa nant'à stu servitore. Cunnettitevi piuttostu.
+error_no_password|Stu contu ùn hà ancu parolla d'intesa nant'à stu servitore. Createne una prima.
+error_wrong_key|Sta chjave appartene à un altru contu.
+error_expired|A cunnessione hà duratu troppu. Scrivite torna a vostra parolla d'intesa.
+error_format|Stu schedariu ùn hè micca una chjave Entity.
+error_node|Impussibule di ghjunghje u servitore. Pruvate torna.
+key_saved|Chjave salvata
+password_changed|Parolla d'intesa cambiata. L'altri apparechji sò stati scunnettati.
+signed_out|Scunnettatu
+signed_out_offline|Scunnettatu nant'à stu apparechju. Impussibule di ghjunghje u servitore per compie a sessione.
+device_pin|PIN di l'apparechju
+pin_on|Attivu
+pin_off_state|Disattivu
+pin_setup_title|Definisce u PIN di l'apparechju
+pin_change_title|Cambià u PIN di l'apparechju
+unlock_title|Sbluccà Entity
+pin_intro|Sblocca Entity nant'à stu apparechju. Dopu à 5 PIN sbagliati, st'apparechju hà torna bisognu di u vostru schedariu di chjave.
+pin|PIN
+pin_confirm|Cunfirmà u PIN
+pin_current|PIN attuale
+pin_new|PIN novu
+set_pin|Definisce u PIN
+save_pin|Salvà u PIN
+turn_off_pin|Disattivà u PIN
+unlock|Sbluccà
+forgot_pin|PIN scurdatu?
+pin_recovery_title|PIN di l'apparechju scurdatu
+pin_recovery_message|Impurtate u vostru schedariu di chjave per impiegà torna stu contu quì. U PIN serà dopu disattivatu.
+locked_message|Scrivite u PIN di l'apparechju per impiegà stu contu.
+error_pin|PIN sbagliatu. Prove chì fermanu: %s
+error_pin_format|Impiegate da 4 à 12 cifre.
+error_pin_mismatch|I PIN ùn currispondenu micca.
+error_device|St'apparechju ùn pò micca tene un PIN avà. Pruvate torna.
+pin_locked|Troppu PIN sbagliati. Impurtate u vostru schedariu di chjave per impiegà torna stu contu quì.
+pin_set|PIN definitu
+pin_changed|PIN cambiatu
+pin_off|PIN disattivatu

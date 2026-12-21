@@ -6,7 +6,8 @@ import { encode } from "ziran/qr/encode";
 import { sha256 } from "ziran/crypto/sha256";
 import { Tabs, TabPanel } from "ziran/mui/tabs";
 import { signedInAccount } from "../account/temporary";
-import { accountStatus, accountWriting, requestAccount } from "../account/state";
+import { accountStatus, accountWriting } from "../account/state";
+import { openSignUp } from "../account/server";
 import { accountUsername } from "../account/known";
 import { profile, profileWriting } from "./state";
 import { publicIcon, defaultPicture, withSetPicture } from "../pictures/choice";
@@ -959,7 +960,7 @@ export function GamePanels(props: {
                   }
                   onClick={() => {
                     choose("profile");
-                    requestAccount("create");
+                    openSignUp();
                   }}
                 >
                   {t(props.locale(), "account_create")}

@@ -16,22 +16,12 @@ account_guest|Bu cihazda hesab yoxdur
 account_local|Bu cihazda saxlanılan hesab
 account_create|Hesab yaradın
 account_sign_out|Çıxın
-account_create_message|Yeni hesab yaradın?
-account_sign_out_message|Əvvəlcə açarınızın ehtiyat nüsxəsini çıxarın. Yedəkləmə və ya daxil olduğunuz başqa cihaz olmadan yenidən daxil ola bilməzsiniz.
 account_changed|Seçilmiş hesab dəyişdi. Davam etməzdən əvvəl bu ekranı yenidən açın.
 account_read_error|Saxlanmış hesabı oxumaq və ya təsdiqləmək mümkün olmadı. Onun sənədləri saxlanılıb.
 account_write_error|Hesab dəyişikliyini saxlamaq mümkün olmadı.
 cancel|Ləğv et
-backup_title|Hesabın ehtiyat nüsxəsini çıxarın
 backup_password|Şifrə
-backup_repeat|Şifrəni təkrarlayın
-backup_policy|Ən azı 8 simvol, kiçik hərf və rəqəmdən istifadə edin.
-backup_prepare|Yedək nüsxəsini hazırlayın
-backup_confirm|Bu hesab bərpa edilsin?
-backup_ready|Saxlamağa hazırdır
-backup_saved|Yedək saxlandı
 backup_working|İşləyir...
-backup_error|Əməliyyatı tamamlamaq mümkün olmadı. Faylı və parolu yoxlayın, sonra yenidən cəhd edin.
 nodes|Qovşaqlar
 node_add|Qovşaq əlavə et
 node_address|Qovşaq ünvanı
@@ -39,10 +29,6 @@ node_default|Standart qovşaq
 node_make_default|Standart olaraq təyin et
 node_remove|Qovşağı sil
 node_invalid|Qovşaq ünvanı yanlışdır
-backup_online_absent|Onlayn ehtiyat nüsxə yoxdur
-backup_online_check|Onlayn ehtiyat nüsxəni yoxla
-backup_online_remove|Onlayn ehtiyat nüsxəni sil
-backup_status_error|Onlayn ehtiyat nüsxəni yoxlamaq mümkün olmadı.
 backup_code_invalid|Kod yanlışdır.
 backup_code_wait|Həddən çox cəhd edilib. Sonra yenidən cəhd edin.
 sign_in|Daxil ol
@@ -62,3 +48,74 @@ look_size|Mətn ölçüsü
 look_contrast|Yüksək kontrast
 look_motion|Hərəkəti azalt
 look_reset|Mövzunu sıfırla
+server|Server
+name_or_id|İstifadəçi adı və ya hesab ID-si
+show|Göstər
+hide|Gizlət
+show_password|Şifrəni göstər
+hide_password|Şifrəni gizlət
+need_key_title|Şəxsi açarınızı gətirin
+need_key_message|Şifrə qəbul edildi. Bu cihazda məlumatlarınızı açmaq üçün açarınızı idxal edin.
+back_to_sign_in|Girişə qayıt
+import_choose|Entity açar faylınızı seçin.
+import_file|Seçilmiş fayl
+import_confirm|Bu açardan istifadə et
+key_file_password|Fayl şifrəsi
+export_key|Şəxsi açarı ixrac et
+export_note|Faylı olan hər kəs kimliyinizdən istifadə edə bilər.
+change_password|Şifrəni dəyiş
+current_password|Cari şifrə
+new_password|Yeni şifrə
+save_password|Şifrəni saxla
+two_factor_title|Girişi təsdiqləyin
+two_factor_code|Autentifikator və ya bərpa kodu
+verify|Təsdiqlə
+sign_out_title|Çıxılsın?
+sign_out_kept|Bu cihazda sinxronizasiya dayanır. Açarınız burada qorunur.
+device_group|Bu cihazda
+error_origin|Server ünvanı daxil edin, məsələn https://api.waozi.xyz.
+error_name|4-dən 32-yə qədər hərf, rəqəm və ya alt xətt, yaxud 64 simvollu hesab ID-si istifadə edin.
+error_password_text|Ən çoxu 1024 baytlıq şifrə istifadə edin.
+error_password|İstifadəçi adı və ya şifrə yanlışdır.
+error_file_password|Fayl şifrəsi yanlışdır.
+error_unavailable|Bu server hələ şifrə ilə giriş təklif etmir. Bu cihazda heç nə dəyişmədi.
+error_username_taken|Bu istifadəçi adı mövcud deyil.
+error_username_premium|Bu istifadəçi adı ayrıca alınmalıdır. Başqasını seçin.
+error_username_mismatch|Bu hesabın artıq başqa istifadəçi adı var.
+error_password_exists|Bu hesabın bu serverdə artıq şifrəsi var. Bunun əvəzinə daxil olun.
+error_no_password|Bu hesabın bu serverdə hələ şifrəsi yoxdur. Əvvəlcə birini yaradın.
+error_wrong_key|Bu açar başqa hesaba aiddir.
+error_expired|Giriş çox uzun çəkdi. Şifrənizi yenidən daxil edin.
+error_format|Bu fayl Entity açarı deyil.
+error_node|Serverə qoşulmaq mümkün olmadı. Yenidən cəhd edin.
+key_saved|Açar saxlanıldı
+password_changed|Şifrə dəyişdirildi. Digər cihazlardan çıxış edildi.
+signed_out|Çıxış edildi
+signed_out_offline|Bu cihazda çıxış edildi. Sessiyanı bitirmək üçün serverə qoşulmaq mümkün olmadı.
+device_pin|Cihaz PIN-i
+pin_on|Aktiv
+pin_off_state|Deaktiv
+pin_setup_title|Cihaz PIN-ini təyin et
+pin_change_title|Cihaz PIN-ini dəyiş
+unlock_title|Entity-ni kilidini aç
+pin_intro|Bu cihazda Entity-nin kilidini açır. 5 yanlış PIN-dən sonra bu cihaza yenidən açar faylınız lazım olacaq.
+pin|PIN
+pin_confirm|PIN-i təsdiqləyin
+pin_current|Cari PIN
+pin_new|Yeni PIN
+set_pin|PIN təyin et
+save_pin|PIN-i saxla
+turn_off_pin|PIN-i söndür
+unlock|Kilidi aç
+forgot_pin|PIN-i unutmusunuz?
+pin_recovery_title|Cihaz PIN-i unudulub
+pin_recovery_message|Bu hesabdan burada yenidən istifadə etmək üçün açar faylınızı idxal edin. Sonra PIN söndürüləcək.
+locked_message|Bu hesabdan istifadə etmək üçün cihaz PIN-ini daxil edin.
+error_pin|Yanlış PIN. Qalan cəhdlər: %s
+error_pin_format|4-dən 12-yə qədər rəqəm istifadə edin.
+error_pin_mismatch|PIN-lər uyğun gəlmir.
+error_device|Bu cihaz hazırda PIN saxlaya bilmir. Yenidən cəhd edin.
+pin_locked|Çox sayda yanlış PIN. Bu hesabdan burada yenidən istifadə etmək üçün açar faylınızı idxal edin.
+pin_set|PIN təyin edildi
+pin_changed|PIN dəyişdirildi
+pin_off|PIN söndürüldü

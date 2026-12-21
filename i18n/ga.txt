@@ -16,22 +16,12 @@ account_guest|Níl aon chuntas ar an ngléas seo
 account_local|Cuntas sábháilte ar an ngléas seo
 account_create|Cruthaigh cuntas
 account_sign_out|Sínigh amach
-account_create_message|Cruthaigh cuntas nua?
-account_sign_out_message|Cúltaca d'eochair ar dtús. Gan cúltaca nó gléas sínithe isteach eile ní féidir leat síniú isteach arís.
 account_changed|Athraíodh an cuntas roghnaithe. Athoscail an scáileán seo sula leanann tú ar aghaidh.
 account_read_error|Níorbh fhéidir an cuntas sábháilte a léamh ná a bhailíochtú. Coinníodh a comhaid.
 account_write_error|Níorbh fhéidir an t-athrú cuntais a shábháil.
 cancel|Cealaigh
-backup_title|Cuntas cúltaca
 backup_password|Pasfhocal
-backup_repeat|Déan pasfhocal arís
-backup_policy|Bain úsáid as 8 gcarachtar ar a laghad, as litir bheag agus as uimhir.
-backup_prepare|Ullmhaigh cúltaca
-backup_confirm|Athchóirigh an cuntas seo?
-backup_ready|Réidh le sábháil
-backup_saved|Cúltaca sábháilte
 backup_working|Ag obair…
-backup_error|Níorbh fhéidir an oibríocht a chríochnú. Seiceáil an comhad agus an pasfhocal, ansin bain triail eile as.
 nodes|Nóid
 node_add|Cuir nód leis
 node_address|Seoladh an nóid
@@ -39,10 +29,6 @@ node_default|Nód réamhshocraithe
 node_make_default|Socraigh mar réamhshocrú
 node_remove|Bain an nód
 node_invalid|Seoladh neamhbhailí don nód
-backup_online_absent|Níl cóip chúltaca ar líne ann
-backup_online_check|Seiceáil an chóip chúltaca ar líne
-backup_online_remove|Scrios an chóip chúltaca ar líne
-backup_status_error|Níorbh fhéidir an chóip chúltaca ar líne a sheiceáil.
 backup_code_invalid|Cód neamhbhailí.
 backup_code_wait|An iomarca iarrachtaí. Bain triail eile as ar ball.
 sign_in|Sínigh isteach
@@ -62,3 +48,74 @@ look_size|Méid téacs
 look_contrast|Ardchodarsnacht
 look_motion|Laghdaigh gluaiseacht
 look_reset|Athshocraigh téama
+server|Freastalaí
+name_or_id|Ainm úsáideora nó aitheantas cuntais
+show|Taispeáin
+hide|Folaigh
+show_password|Taispeáin an pasfhocal
+hide_password|Folaigh an pasfhocal
+need_key_title|Tabhair leat d'eochair phríobháideach
+need_key_message|Glacadh leis an bpasfhocal. Iompórtáil d'eochair chun do shonraí a oscailt ar an ngléas seo.
+back_to_sign_in|Ar ais chuig síniú isteach
+import_choose|Roghnaigh do chomhad eochrach Entity.
+import_file|Comhad roghnaithe
+import_confirm|Úsáid an eochair seo
+key_file_password|Pasfhocal an chomhaid
+export_key|Easpórtáil an eochair phríobháideach
+export_note|Is féidir le duine ar bith a bhfuil an comhad aige d'aitheantas a úsáid.
+change_password|Athraigh an pasfhocal
+current_password|Pasfhocal reatha
+new_password|Pasfhocal nua
+save_password|Sábháil an pasfhocal
+two_factor_title|Fíoraigh an síniú isteach
+two_factor_code|Cód fíordheimhnitheora nó cód athshlánaithe
+verify|Fíoraigh
+sign_out_title|Sínigh amach?
+sign_out_kept|Stopann an sioncrónú ar an ngléas seo. Fanann d'eochair anseo, cosanta.
+device_group|Ar an ngléas seo
+error_origin|Cuir isteach seoladh freastalaí, mar shampla https://api.waozi.xyz.
+error_name|Úsáid 4 go 32 litir, digit nó fostríoc, nó aitheantas cuntais 64 carachtar.
+error_password_text|Úsáid pasfhocal nach mó ná 1024 beart.
+error_password|Níl an t-ainm úsáideora nó an pasfhocal ceart.
+error_file_password|Níl pasfhocal an chomhaid ceart.
+error_unavailable|Ní thairgeann an freastalaí seo síniú isteach le pasfhocal fós. Níor athraíodh aon rud ar an ngléas seo.
+error_username_taken|Níl an t-ainm úsáideora sin ar fáil.
+error_username_premium|Caithfear an t-ainm úsáideora sin a cheannach ar leith. Roghnaigh ceann eile.
+error_username_mismatch|Tá ainm úsáideora eile ag an gcuntas seo cheana.
+error_password_exists|Tá pasfhocal ag an gcuntas seo ar an bhfreastalaí seo cheana. Sínigh isteach ina ionad sin.
+error_no_password|Níl pasfhocal ag an gcuntas seo ar an bhfreastalaí seo fós. Cruthaigh ceann ar dtús.
+error_wrong_key|Baineann an eochair seo le cuntas eile.
+error_expired|Thóg an síniú isteach rófhada. Cuir isteach do phasfhocal arís.
+error_format|Ní eochair Entity é an comhad seo.
+error_node|Níorbh fhéidir teagmháil a dhéanamh leis an bhfreastalaí. Bain triail eile as.
+key_saved|Eochair sábháilte
+password_changed|Athraíodh an pasfhocal. Síníodh gléasanna eile amach.
+signed_out|Sínithe amach
+signed_out_offline|Sínithe amach ar an ngléas seo. Níorbh fhéidir teagmháil a dhéanamh leis an bhfreastalaí chun an seisiún a chríochnú.
+device_pin|UAP an ghléis
+pin_on|Ar siúl
+pin_off_state|As
+pin_setup_title|Socraigh UAP an ghléis
+pin_change_title|Athraigh UAP an ghléis
+unlock_title|Díghlasáil Entity
+pin_intro|Díghlasálann sé Entity ar an ngléas seo. Tar éis 5 UAP mhícheart, beidh do chomhad eochrach ag teastáil ón ngléas seo arís.
+pin|UAP
+pin_confirm|Deimhnigh an UAP
+pin_current|UAP reatha
+pin_new|UAP nua
+set_pin|Socraigh UAP
+save_pin|Sábháil an UAP
+turn_off_pin|Múch an UAP
+unlock|Díghlasáil
+forgot_pin|Ar dhearmad tú an UAP?
+pin_recovery_title|Dearmadadh UAP an ghléis
+pin_recovery_message|Iompórtáil do chomhad eochrach chun an cuntas seo a úsáid anseo arís. Ansin múchfar an UAP.
+locked_message|Cuir isteach UAP an ghléis chun an cuntas seo a úsáid.
+error_pin|UAP mícheart. Iarrachtaí fágtha: %s
+error_pin_format|Úsáid 4 go 12 dhigit.
+error_pin_mismatch|Ní hionann na UAPanna.
+error_device|Ní féidir leis an ngléas seo UAP a choinneáil faoi láthair. Bain triail eile as.
+pin_locked|An iomarca UAPanna míchearta. Iompórtáil do chomhad eochrach chun an cuntas seo a úsáid anseo arís.
+pin_set|UAP socraithe
+pin_changed|UAP athraithe
+pin_off|UAP múchta

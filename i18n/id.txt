@@ -16,22 +16,12 @@ account_guest|Tidak ada akun di perangkat ini
 account_local|Akun disimpan di perangkat ini
 account_create|Buat akun
 account_sign_out|Keluar
-account_create_message|Buat akun baru?
-account_sign_out_message|Cadangkan kunci Anda terlebih dahulu. Tanpa cadangan atau perangkat lain yang digunakan untuk masuk, Anda tidak dapat masuk kembali.
 account_changed|Akun yang dipilih berubah. Buka kembali layar ini sebelum melanjutkan.
 account_read_error|Tidak dapat membaca atau memvalidasi akun yang disimpan. File-filenya telah disimpan.
 account_write_error|Tidak dapat menyimpan perubahan akun.
 cancel|Batal
-backup_title|Cadangkan akun
 backup_password|Kata sandi
-backup_repeat|Ulangi kata sandi
-backup_policy|Gunakan minimal 8 karakter, huruf kecil dan angka.
-backup_prepare|Siapkan cadangan
-backup_confirm|Pulihkan akun ini?
-backup_ready|Siap menyimpan
-backup_saved|Cadangan disimpan
 backup_working|Bekerja…
-backup_error|Tidak dapat menyelesaikan operasi. Periksa file dan kata sandinya, lalu coba lagi.
 nodes|Simpul
 node_add|Tambahkan simpul
 node_address|Alamat simpul
@@ -39,10 +29,6 @@ node_default|Simpul bawaan
 node_make_default|Jadikan bawaan
 node_remove|Hapus simpul
 node_invalid|Alamat simpul tidak valid
-backup_online_absent|Tidak ada cadangan daring
-backup_online_check|Periksa cadangan daring
-backup_online_remove|Hapus cadangan daring
-backup_status_error|Cadangan daring tidak dapat diperiksa.
 backup_code_invalid|Kode tidak valid.
 backup_code_wait|Terlalu banyak percobaan. Coba lagi nanti.
 sign_in|Masuk
@@ -62,3 +48,74 @@ look_size|Ukuran teks
 look_contrast|Kontras tinggi
 look_motion|Kurangi gerakan
 look_reset|Setel ulang tema
+server|Server
+name_or_id|Nama pengguna atau ID akun
+show|Tampilkan
+hide|Sembunyikan
+show_password|Tampilkan kata sandi
+hide_password|Sembunyikan kata sandi
+need_key_title|Bawa kunci pribadi Anda
+need_key_message|Kata sandi diterima. Impor kunci Anda untuk membuka data Anda di perangkat ini.
+back_to_sign_in|Kembali ke halaman masuk
+import_choose|Pilih file kunci Entity Anda.
+import_file|File yang dipilih
+import_confirm|Gunakan kunci ini
+key_file_password|Kata sandi file
+export_key|Ekspor kunci pribadi
+export_note|Siapa pun yang memiliki file ini dapat menggunakan identitas Anda.
+change_password|Ubah kata sandi
+current_password|Kata sandi saat ini
+new_password|Kata sandi baru
+save_password|Simpan kata sandi
+two_factor_title|Verifikasi masuk
+two_factor_code|Kode autentikator atau kode pemulihan
+verify|Verifikasi
+sign_out_title|Keluar?
+sign_out_kept|Sinkronisasi berhenti di perangkat ini. Kunci Anda tetap di sini, terlindungi.
+device_group|Di perangkat ini
+error_origin|Masukkan alamat server, misalnya https://api.waozi.xyz.
+error_name|Gunakan 4 sampai 32 huruf, angka, atau garis bawah, atau ID akun 64 karakter.
+error_password_text|Gunakan kata sandi maksimal 1024 byte.
+error_password|Nama pengguna atau kata sandi salah.
+error_file_password|Kata sandi file salah.
+error_unavailable|Server ini belum mendukung masuk dengan kata sandi. Tidak ada yang berubah di perangkat ini.
+error_username_taken|Nama pengguna itu tidak tersedia.
+error_username_premium|Nama pengguna itu harus dibeli terpisah. Pilih yang lain.
+error_username_mismatch|Akun ini sudah memiliki nama pengguna lain.
+error_password_exists|Akun ini sudah memiliki kata sandi di server ini. Masuk saja.
+error_no_password|Akun ini belum memiliki kata sandi di server ini. Buat dulu.
+error_wrong_key|Kunci ini milik akun lain.
+error_expired|Proses masuk terlalu lama. Masukkan kata sandi Anda lagi.
+error_format|File ini bukan kunci Entity.
+error_node|Server tidak dapat dijangkau. Coba lagi.
+key_saved|Kunci disimpan
+password_changed|Kata sandi diubah. Perangkat lain telah dikeluarkan.
+signed_out|Sudah keluar
+signed_out_offline|Sudah keluar di perangkat ini. Server tidak dapat dijangkau untuk mengakhiri sesi.
+device_pin|PIN perangkat
+pin_on|Aktif
+pin_off_state|Nonaktif
+pin_setup_title|Atur PIN perangkat
+pin_change_title|Ubah PIN perangkat
+unlock_title|Buka kunci Entity
+pin_intro|Membuka kunci Entity di perangkat ini. Setelah 5 kali PIN salah, perangkat ini memerlukan file kunci Anda lagi.
+pin|PIN
+pin_confirm|Konfirmasi PIN
+pin_current|PIN saat ini
+pin_new|PIN baru
+set_pin|Atur PIN
+save_pin|Simpan PIN
+turn_off_pin|Nonaktifkan PIN
+unlock|Buka kunci
+forgot_pin|Lupa PIN?
+pin_recovery_title|Lupa PIN perangkat
+pin_recovery_message|Impor file kunci Anda untuk menggunakan akun ini di sini lagi. Setelah itu PIN dinonaktifkan.
+locked_message|Masukkan PIN perangkat untuk menggunakan akun ini.
+error_pin|PIN salah. Sisa percobaan: %s
+error_pin_format|Gunakan 4 sampai 12 angka.
+error_pin_mismatch|PIN tidak cocok.
+error_device|Perangkat ini tidak dapat menyimpan PIN sekarang. Coba lagi.
+pin_locked|Terlalu banyak PIN salah. Impor file kunci Anda untuk menggunakan akun ini di sini lagi.
+pin_set|PIN diatur
+pin_changed|PIN diubah
+pin_off|PIN dinonaktifkan

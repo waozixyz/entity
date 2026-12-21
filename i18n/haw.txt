@@ -16,22 +16,12 @@ account_guest|ʻAʻohe moʻokāki ma kēia mea hana
 account_local|Mālama ʻia ka moʻokāki ma kēia hāmeʻa
 account_create|Hana i ka mooolelo
 account_sign_out|Haʻalele
-account_create_message|Hana i mooolelo hou?
-account_sign_out_message|E hoʻihoʻi mua i kāu kī. Me ka ʻole o kahi hoʻihoʻi a i ʻole kahi mea i hoʻopaʻa inoa ʻia ʻaʻole hiki iā ʻoe ke hoʻopaʻa inoa hou.
 account_changed|Ua hoololiia ka mooolelo i kohoia. E wehe hou i kēia pale ma mua o ka hoʻomau.
 account_read_error|ʻAʻole hiki ke heluhelu a hōʻoia i ka moʻokāki i mālama ʻia. Ua mālama ʻia kāna mau faila.
 account_write_error|ʻAʻole hiki ke mālama i ka hoʻololi moʻokāki.
 cancel|Hoopau
-backup_title|Hoʻihoʻi i ka moʻokāki
 backup_password|ʻŌlelo huna
-backup_repeat|E hana hou i ka ʻōlelo huna
-backup_policy|E hoʻohana ma ka liʻiliʻi he 8 mau huaʻōlelo, kahi leka liʻiliʻi a me kahi helu.
-backup_prepare|E hoʻomākaukau i ke kākoʻo
-backup_confirm|Hoʻihoʻi hou i kēia moʻolelo?
-backup_ready|Mākaukau e mālama
-backup_saved|Mālama ʻia ka waihona
 backup_working|Ke hana nei…
-backup_error|ʻAʻole hiki ke hoʻopau i ka hana. E nānā i ka faila a me ka ʻōlelo huna, a laila e hoʻāʻo hou.
 nodes|Nā node
 node_add|Hoʻohui i node
 node_address|Helu wahi o ka node
@@ -39,10 +29,6 @@ node_default|Node paʻamau
 node_make_default|Hoʻonoho ma ke ʻano he paʻamau
 node_remove|Wehe i ka node
 node_invalid|Hewa ka helu wahi o ka node
-backup_online_absent|ʻAʻohe kope papaʻa ma ka pūnaewele
-backup_online_check|E nānā i ke kope papaʻa ma ka pūnaewele
-backup_online_remove|E holoi i ke kope papaʻa ma ka pūnaewele
-backup_status_error|ʻAʻole i hiki ke nānā i ke kope papaʻa ma ka pūnaewele.
 backup_code_invalid|Helu kuhi kūpono ʻole.
 backup_code_wait|Ua nui loa nā hoʻāʻo. E hoʻāʻo hou ma hope.
 sign_in|E komo
@@ -62,3 +48,74 @@ look_size|Nui o ke kikokikona
 look_contrast|ʻOkoʻa loa
 look_motion|Hoʻēmi i ka neʻe
 look_reset|Hoʻihoʻi i ke kumuhana
+server|Kikowaena
+name_or_id|Inoa mea hoʻohana a i ʻole ID moʻokāki
+show|Hōʻike
+hide|Hūnā
+show_password|Hōʻike i ka ʻōlelo huna
+hide_password|Hūnā i ka ʻōlelo huna
+need_key_title|E lawe mai i kāu kī pilikino
+need_key_message|Ua ʻae ʻia ka ʻōlelo huna. E hoʻokomo i kāu kī no ka wehe ʻana i kāu ʻikepili ma kēia hāmeʻa.
+back_to_sign_in|Hoʻi i ke komo ʻana
+import_choose|E koho i kāu waihona kī Entity.
+import_file|Waihona i koho ʻia
+import_confirm|E hoʻohana i kēia kī
+key_file_password|ʻŌlelo huna o ka waihona
+export_key|Hoʻopuka i ke kī pilikino
+export_note|Hiki i ka mea nona ka waihona ke hoʻohana i kou ʻano.
+change_password|Hoʻololi i ka ʻōlelo huna
+current_password|ʻŌlelo huna o kēia manawa
+new_password|ʻŌlelo huna hou
+save_password|Mālama i ka ʻōlelo huna
+two_factor_title|Hōʻoia i ke komo ʻana
+two_factor_code|Helu hōʻoia a i ʻole helu hoʻihoʻi
+verify|Hōʻoia
+sign_out_title|Haʻalele?
+sign_out_kept|Kū ka hoʻonohonoho like ma kēia hāmeʻa. Noho kāu kī ma ʻaneʻi, palekana.
+device_group|Ma kēia hāmeʻa
+error_origin|E kākau i kahi helu wahi kikowaena, e like me https://api.waozi.xyz.
+error_name|E hoʻohana i 4 a 32 hua palapala, helu a i ʻole kaha lalo, a i ʻole ID moʻokāki 64 hua.
+error_password_text|E hoʻohana i ka ʻōlelo huna ʻaʻole ʻoi aku ma mua o 1024 byte.
+error_password|ʻAʻole pololei ka inoa mea hoʻohana a i ʻole ka ʻōlelo huna.
+error_file_password|ʻAʻole pololei ka ʻōlelo huna o ka waihona.
+error_unavailable|ʻAʻole i hāʻawi kēia kikowaena i ke komo ʻana me ka ʻōlelo huna i kēia manawa. ʻAʻohe mea i loli ma kēia hāmeʻa.
+error_username_taken|ʻAʻole loaʻa kēlā inoa mea hoʻohana.
+error_username_premium|Pono e kūʻai ʻokoʻa ʻia kēlā inoa mea hoʻohana. E koho i kekahi ʻē aʻe.
+error_username_mismatch|He inoa mea hoʻohana ʻokoʻa ko kēia moʻokāki.
+error_password_exists|He ʻōlelo huna ko kēia moʻokāki ma kēia kikowaena. E komo ma kahi o ia.
+error_no_password|ʻAʻohe ʻōlelo huna o kēia moʻokāki ma kēia kikowaena. E hana mua i hoʻokahi.
+error_wrong_key|No kekahi moʻokāki ʻē aʻe kēia kī.
+error_expired|Ua lōʻihi loa ke komo ʻana. E kākau hou i kāu ʻōlelo huna.
+error_format|ʻAʻole he kī Entity kēia waihona.
+error_node|ʻAʻole i hiki ke hōʻea i ke kikowaena. E hoʻāʻo hou.
+key_saved|Ua mālama ʻia ke kī
+password_changed|Ua hoʻololi ʻia ka ʻōlelo huna. Ua haʻalele nā hāmeʻa ʻē aʻe.
+signed_out|Ua haʻalele
+signed_out_offline|Ua haʻalele ma kēia hāmeʻa. ʻAʻole i hiki ke hōʻea i ke kikowaena e hoʻopau i ka hālāwai.
+device_pin|PIN hāmeʻa
+pin_on|Hoʻā ʻia
+pin_off_state|Pio
+pin_setup_title|Hoʻonoho i ka PIN hāmeʻa
+pin_change_title|Hoʻololi i ka PIN hāmeʻa
+unlock_title|Wehe i ka laka o Entity
+pin_intro|Wehe i ka laka o Entity ma kēia hāmeʻa. Ma hope o 5 PIN hewa, pono kēia hāmeʻa i kāu waihona kī hou.
+pin|PIN
+pin_confirm|Hōʻoia i ka PIN
+pin_current|PIN o kēia manawa
+pin_new|PIN hou
+set_pin|Hoʻonoho i ka PIN
+save_pin|Mālama i ka PIN
+turn_off_pin|Hoʻopio i ka PIN
+unlock|Wehe i ka laka
+forgot_pin|Poina ka PIN?
+pin_recovery_title|Poina ka PIN hāmeʻa
+pin_recovery_message|E hoʻokomo i kāu waihona kī no ka hoʻohana hou ʻana i kēia moʻokāki ma ʻaneʻi. A laila e hoʻopio ʻia ka PIN.
+locked_message|E kākau i ka PIN hāmeʻa no ka hoʻohana ʻana i kēia moʻokāki.
+error_pin|PIN hewa. Nā hoʻāʻo i koe: %s
+error_pin_format|E hoʻohana i 4 a 12 helu.
+error_pin_mismatch|ʻAʻole like nā PIN.
+error_device|ʻAʻole hiki i kēia hāmeʻa ke mālama i ka PIN i kēia manawa. E hoʻāʻo hou.
+pin_locked|Nui loa nā PIN hewa. E hoʻokomo i kāu waihona kī no ka hoʻohana hou ʻana i kēia moʻokāki ma ʻaneʻi.
+pin_set|Ua hoʻonoho ʻia ka PIN
+pin_changed|Ua hoʻololi ʻia ka PIN
+pin_off|Ua hoʻopio ʻia ka PIN

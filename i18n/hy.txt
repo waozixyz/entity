@@ -16,22 +16,12 @@ account_guest|Այս սարքում հաշիվ չկա
 account_local|Հաշիվը պահված է այս սարքում
 account_create|Ստեղծել հաշիվ
 account_sign_out|Դուրս գալ
-account_create_message|Ստեղծե՞լ նոր հաշիվ:
-account_sign_out_message|Նախ պահուստավորեք ձեր բանալին: Առանց կրկնօրինակի կամ մուտք գործած այլ սարքի դուք չեք կարող նորից մուտք գործել:
 account_changed|Ընտրված հաշիվը փոխվել է: Շարունակելուց առաջ նորից բացեք այս էկրանը:
 account_read_error|Չհաջողվեց կարդալ կամ վավերացնել պահված հաշիվը: Նրա ֆայլերը պահվել են։
 account_write_error|Չհաջողվեց պահպանել հաշվի փոփոխությունը:
 cancel|Չեղարկել
-backup_title|Կրկնօրինակեք հաշիվը
 backup_password|Գաղտնաբառ
-backup_repeat|Կրկնել գաղտնաբառը
-backup_policy|Օգտագործեք առնվազն 8 նիշ, փոքրատառ և թիվ։
-backup_prepare|Պատրաստեք կրկնօրինակում
-backup_confirm|Վերականգնե՞լ այս հաշիվը:
-backup_ready|Պատրաստ է փրկել
-backup_saved|Պահուստավորումը պահված է
 backup_working|Աշխատանքային…
-backup_error|Չհաջողվեց ավարտել գործողությունը: Ստուգեք ֆայլը և գաղտնաբառը, ապա նորից փորձեք:
 nodes|Հանգույցներ
 node_add|Ավելացնել հանգույց
 node_address|Հանգույցի հասցե
@@ -39,10 +29,6 @@ node_default|Լռելյայն հանգույց
 node_make_default|Դարձնել լռելյայն
 node_remove|Հեռացնել հանգույցը
 node_invalid|Հանգույցի հասցեն անվավեր է
-backup_online_absent|Առցանց պահուստային պատճեն չկա
-backup_online_check|Ստուգել առցանց պահուստային պատճենը
-backup_online_remove|Ջնջել առցանց պահուստային պատճենը
-backup_status_error|Չհաջողվեց ստուգել առցանց պահուստային պատճենը։
 backup_code_invalid|Կոդն անվավեր է։
 backup_code_wait|Չափազանց շատ փորձեր։ Ավելի ուշ նորից փորձեք։
 sign_in|Մուտք գործել
@@ -62,3 +48,74 @@ look_size|Տեքստի չափ
 look_contrast|Բարձր հակադրություն
 look_motion|Նվազեցնել շարժումը
 look_reset|Վերակայել թեման
+server|Սերվեր
+name_or_id|Օգտանուն կամ հաշվի ID
+show|Ցույց տալ
+hide|Թաքցնել
+show_password|Ցույց տալ գաղտնաբառը
+hide_password|Թաքցնել գաղտնաբառը
+need_key_title|Բերեք ձեր անձնական բանալին
+need_key_message|Գաղտնաբառն ընդունված է։ Ներմուծեք ձեր բանալին՝ այս սարքում ձեր տվյալները բացելու համար։
+back_to_sign_in|Վերադառնալ մուտքին
+import_choose|Ընտրեք ձեր Entity բանալու ֆայլը։
+import_file|Ընտրված ֆայլ
+import_confirm|Օգտագործել այս բանալին
+key_file_password|Ֆայլի գաղտնաբառ
+export_key|Արտահանել անձնական բանալին
+export_note|Ֆայլն ունեցող ցանկացած ոք կարող է օգտագործել ձեր ինքնությունը։
+change_password|Փոխել գաղտնաբառը
+current_password|Ընթացիկ գաղտնաբառ
+new_password|Նոր գաղտնաբառ
+save_password|Պահպանել գաղտնաբառը
+two_factor_title|Հաստատել մուտքը
+two_factor_code|Նույնականացման հավելվածի կամ վերականգնման կոդ
+verify|Հաստատել
+sign_out_title|Դուրս գա՞լ
+sign_out_kept|Համաժամեցումը դադարում է այս սարքում։ Ձեր բանալին մնում է այստեղ՝ պաշտպանված։
+device_group|Այս սարքում
+error_origin|Մուտքագրեք սերվերի հասցե, օրինակ՝ https://api.waozi.xyz։
+error_name|Օգտագործեք 4-ից 32 տառ, թվանշան կամ ընդգծում, կամ 64 նիշանոց հաշվի ID։
+error_password_text|Օգտագործեք առավելագույնը 1024 բայթ գաղտնաբառ։
+error_password|Օգտանունը կամ գաղտնաբառը սխալ է։
+error_file_password|Ֆայլի գաղտնաբառը սխալ է։
+error_unavailable|Այս սերվերը դեռ չի առաջարկում գաղտնաբառով մուտք։ Այս սարքում ոչինչ չի փոխվել։
+error_username_taken|Այդ օգտանունը հասանելի չէ։
+error_username_premium|Այդ օգտանունը պետք է առանձին գնել։ Ընտրեք այլ անուն։
+error_username_mismatch|Այս հաշիվն արդեն ունի այլ օգտանուն։
+error_password_exists|Այս հաշիվն արդեն ունի գաղտնաբառ այս սերվերում։ Փոխարենը մուտք գործեք։
+error_no_password|Այս հաշիվը դեռ գաղտնաբառ չունի այս սերվերում։ Նախ ստեղծեք այն։
+error_wrong_key|Այս բանալին պատկանում է այլ հաշվի։
+error_expired|Մուտքը չափազանց երկար տևեց։ Կրկին մուտքագրեք գաղտնաբառը։
+error_format|Այս ֆայլը Entity բանալի չէ։
+error_node|Չհաջողվեց կապվել սերվերի հետ։ Կրկին փորձեք։
+key_saved|Բանալին պահպանված է
+password_changed|Գաղտնաբառը փոխված է։ Մյուս սարքերը դուրս են եկել հաշվից։
+signed_out|Դուք դուրս եկաք
+signed_out_offline|Դուք դուրս եկաք այս սարքում։ Չհաջողվեց կապվել սերվերի հետ՝ աշխատաշրջանն ավարտելու համար։
+device_pin|Սարքի PIN կոդ
+pin_on|Միացված
+pin_off_state|Անջատված
+pin_setup_title|Սահմանել սարքի PIN կոդը
+pin_change_title|Փոխել սարքի PIN կոդը
+unlock_title|Ապակողպել Entity-ն
+pin_intro|Ապակողպում է Entity-ն այս սարքում։ 5 սխալ PIN կոդից հետո այս սարքին կրկին պետք կլինի ձեր բանալու ֆայլը։
+pin|PIN կոդ
+pin_confirm|Հաստատել PIN կոդը
+pin_current|Ընթացիկ PIN կոդ
+pin_new|Նոր PIN կոդ
+set_pin|Սահմանել PIN կոդ
+save_pin|Պահպանել PIN կոդը
+turn_off_pin|Անջատել PIN կոդը
+unlock|Ապակողպել
+forgot_pin|Մոռացե՞լ եք PIN կոդը
+pin_recovery_title|Սարքի PIN կոդը մոռացված է
+pin_recovery_message|Ներմուծեք ձեր բանալու ֆայլը՝ այս հաշիվն այստեղ կրկին օգտագործելու համար։ Դրանից հետո PIN կոդը կանջատվի։
+locked_message|Մուտքագրեք սարքի PIN կոդը՝ այս հաշիվն օգտագործելու համար։
+error_pin|Սխալ PIN կոդ։ Մնացած փորձեր՝ %s
+error_pin_format|Օգտագործեք 4-ից 12 թվանշան։
+error_pin_mismatch|PIN կոդերը չեն համընկնում։
+error_device|Այս սարքը հիմա չի կարող պահել PIN կոդ։ Կրկին փորձեք։
+pin_locked|Չափազանց շատ սխալ PIN կոդեր։ Ներմուծեք ձեր բանալու ֆայլը՝ այս հաշիվն այստեղ կրկին օգտագործելու համար։
+pin_set|PIN կոդը սահմանված է
+pin_changed|PIN կոդը փոխված է
+pin_off|PIN կոդն անջատված է

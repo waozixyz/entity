@@ -16,22 +16,12 @@ account_guest|אין חשבון במכשיר זה
 account_local|החשבון נשמר במכשיר זה
 account_create|צור חשבון
 account_sign_out|צא
-account_create_message|ליצור חשבון חדש?
-account_sign_out_message|גבה תחילה את המפתח שלך. ללא גיבוי או מכשיר אחר מחובר לא ניתן להיכנס חזרה.
 account_changed|החשבון שנבחר השתנה. פתח מחדש את המסך הזה לפני שתמשיך.
 account_read_error|לא ניתן היה לקרוא או לאמת את החשבון השמור. התיקים שלה נשמרו.
 account_write_error|לא ניתן לשמור את שינוי החשבון.
 cancel|בטל
-backup_title|גיבוי חשבון
 backup_password|סיסמה
-backup_repeat|חזור על הסיסמה
-backup_policy|השתמש ב-8 תווים לפחות, באות קטנה ומספר.
-backup_prepare|הכן גיבוי
-backup_confirm|לשחזר את החשבון הזה?
-backup_ready|מוכן לשמור
-backup_saved|הגיבוי נשמר
 backup_working|עובד...
-backup_error|לא ניתן להשלים את הפעולה. בדוק את הקובץ והסיסמה ולאחר מכן נסה שוב.
 nodes|צמתים
 node_add|הוספת צומת
 node_address|כתובת הצומת
@@ -39,10 +29,6 @@ node_default|צומת ברירת מחדל
 node_make_default|הגדרה כברירת מחדל
 node_remove|הסרת צומת
 node_invalid|כתובת הצומת אינה תקינה
-backup_online_absent|אין גיבוי מקוון
-backup_online_check|בדיקת הגיבוי המקוון
-backup_online_remove|מחיקת הגיבוי המקוון
-backup_status_error|לא ניתן לבדוק את הגיבוי המקוון.
 backup_code_invalid|הקוד שגוי.
 backup_code_wait|יותר מדי ניסיונות. יש לנסות שוב מאוחר יותר.
 sign_in|התחברות
@@ -62,3 +48,74 @@ look_size|גודל טקסט
 look_contrast|ניגודיות גבוהה
 look_motion|הפחתת תנועה
 look_reset|איפוס ערכת העיצוב
+server|שרת
+name_or_id|שם משתמש או מזהה חשבון
+show|הצג
+hide|הסתר
+show_password|הצג סיסמה
+hide_password|הסתר סיסמה
+need_key_title|הבא את המפתח הפרטי שלך
+need_key_message|הסיסמה התקבלה. ייבא את המפתח שלך כדי לפתוח את הנתונים שלך במכשיר הזה.
+back_to_sign_in|חזרה להתחברות
+import_choose|בחר את קובץ המפתח של Entity.
+import_file|הקובץ שנבחר
+import_confirm|השתמש במפתח הזה
+key_file_password|סיסמת הקובץ
+export_key|ייצוא מפתח פרטי
+export_note|כל מי שמחזיק בקובץ יכול להשתמש בזהות שלך.
+change_password|שינוי סיסמה
+current_password|סיסמה נוכחית
+new_password|סיסמה חדשה
+save_password|שמור סיסמה
+two_factor_title|אימות התחברות
+two_factor_code|קוד מאפליקציית אימות או קוד שחזור
+verify|אמת
+sign_out_title|להתנתק?
+sign_out_kept|הסנכרון במכשיר הזה ייעצר. המפתח שלך נשאר כאן, מוגן.
+device_group|במכשיר הזה
+error_origin|הזן כתובת שרת, למשל https://api.waozi.xyz.
+error_name|השתמש ב-4 עד 32 אותיות, ספרות או קווים תחתונים, או במזהה חשבון בן 64 תווים.
+error_password_text|השתמש בסיסמה של עד 1024 בתים.
+error_password|שם המשתמש או הסיסמה שגויים.
+error_file_password|סיסמת הקובץ שגויה.
+error_unavailable|השרת הזה עדיין לא תומך בהתחברות עם סיסמה. דבר לא השתנה במכשיר הזה.
+error_username_taken|שם המשתמש הזה אינו זמין.
+error_username_premium|את שם המשתמש הזה יש לקנות בנפרד. בחר שם אחר.
+error_username_mismatch|לחשבון הזה כבר יש שם משתמש אחר.
+error_password_exists|לחשבון הזה כבר יש סיסמה בשרת הזה. התחבר במקום זאת.
+error_no_password|לחשבון הזה עדיין אין סיסמה בשרת הזה. צור סיסמה קודם.
+error_wrong_key|המפתח הזה שייך לחשבון אחר.
+error_expired|ההתחברות נמשכה זמן רב מדי. הזן שוב את הסיסמה.
+error_format|הקובץ הזה אינו מפתח של Entity.
+error_node|לא ניתן להגיע לשרת. נסה שוב.
+key_saved|המפתח נשמר
+password_changed|הסיסמה שונתה. מכשירים אחרים נותקו.
+signed_out|התנתקת
+signed_out_offline|התנתקת במכשיר הזה. לא ניתן היה להגיע לשרת כדי לסיים את ההפעלה.
+device_pin|קוד PIN של המכשיר
+pin_on|פועל
+pin_off_state|כבוי
+pin_setup_title|הגדרת קוד PIN למכשיר
+pin_change_title|שינוי קוד PIN של המכשיר
+unlock_title|ביטול נעילה של Entity
+pin_intro|מבטל את נעילת Entity במכשיר הזה. אחרי 5 קודי PIN שגויים, המכשיר יזדקק שוב לקובץ המפתח שלך.
+pin|קוד PIN
+pin_confirm|אישור קוד PIN
+pin_current|קוד PIN נוכחי
+pin_new|קוד PIN חדש
+set_pin|הגדר קוד PIN
+save_pin|שמור קוד PIN
+turn_off_pin|כבה קוד PIN
+unlock|בטל נעילה
+forgot_pin|שכחת את קוד ה-PIN?
+pin_recovery_title|שכחתי את קוד ה-PIN של המכשיר
+pin_recovery_message|ייבא את קובץ המפתח שלך כדי להשתמש שוב בחשבון הזה כאן. לאחר מכן קוד ה-PIN יכובה.
+locked_message|הזן את קוד ה-PIN של המכשיר כדי להשתמש בחשבון הזה.
+error_pin|קוד PIN שגוי. ניסיונות שנותרו: %s
+error_pin_format|השתמש ב-4 עד 12 ספרות.
+error_pin_mismatch|קודי ה-PIN אינם תואמים.
+error_device|המכשיר הזה לא יכול לשמור קוד PIN כרגע. נסה שוב.
+pin_locked|יותר מדי קודי PIN שגויים. ייבא את קובץ המפתח שלך כדי להשתמש שוב בחשבון הזה כאן.
+pin_set|קוד ה-PIN הוגדר
+pin_changed|קוד ה-PIN שונה
+pin_off|קוד ה-PIN כובה

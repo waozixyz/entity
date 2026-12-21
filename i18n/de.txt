@@ -16,22 +16,12 @@ account_guest|Kein Konto auf diesem Gerät
 account_local|Konto auf diesem Gerät gespeichert
 account_create|Konto erstellen
 account_sign_out|Abmelden
-account_create_message|Neues Konto erstellen?
-account_sign_out_message|Sichere zuerst deinen Schlüssel. Ohne Sicherung oder ein anderes angemeldetes Gerät kannst du dich nicht erneut anmelden.
 account_changed|Das ausgewählte Konto wurde geändert. Öffne diese Ansicht erneut, bevor du fortfährst.
 account_read_error|Das gespeicherte Konto konnte nicht gelesen oder geprüft werden. Seine Dateien wurden beibehalten.
 account_write_error|Die Kontoänderung konnte nicht gespeichert werden.
 cancel|Abbrechen
-backup_title|Konto sichern
 backup_password|Passwort
-backup_repeat|Passwort wiederholen
-backup_policy|Verwenden Sie mindestens 8 Zeichen, einen Kleinbuchstaben und eine Zahl.
-backup_prepare|Backup vorbereiten
-backup_confirm|Dieses Konto wiederherstellen?
-backup_ready|Bereit zum Speichern
-backup_saved|Sicherung gespeichert
 backup_working|Wird verarbeitet…
-backup_error|Der Vorgang konnte nicht abgeschlossen werden. Überprüfen Sie die Datei und das Passwort und versuchen Sie es dann erneut.
 nodes|Knoten
 node_add|Knoten hinzufügen
 node_address|Knotenadresse
@@ -39,10 +29,6 @@ node_default|Standardknoten
 node_make_default|Als Standard festlegen
 node_remove|Knoten entfernen
 node_invalid|Ungültige Knotenadresse
-backup_online_absent|Keine Online-Sicherung
-backup_online_check|Online-Sicherung prüfen
-backup_online_remove|Online-Sicherung löschen
-backup_status_error|Die Online-Sicherung konnte nicht geprüft werden.
 backup_code_invalid|Ungültiger Code.
 backup_code_wait|Zu viele Versuche. Versuche es später erneut.
 sign_in|Anmelden
@@ -62,3 +48,74 @@ look_size|Textgröße
 look_contrast|Hoher Kontrast
 look_motion|Bewegung reduzieren
 look_reset|Design zurücksetzen
+server|Server
+name_or_id|Benutzername oder Konto-ID
+show|Anzeigen
+hide|Ausblenden
+show_password|Passwort anzeigen
+hide_password|Passwort ausblenden
+need_key_title|Bring deinen privaten Schlüssel mit
+need_key_message|Passwort akzeptiert. Importiere deinen Schlüssel, um deine Daten auf diesem Gerät zu öffnen.
+back_to_sign_in|Zurück zur Anmeldung
+import_choose|Wähle deine Entity-Schlüsseldatei.
+import_file|Ausgewählte Datei
+import_confirm|Diesen Schlüssel verwenden
+key_file_password|Dateipasswort
+export_key|Privaten Schlüssel exportieren
+export_note|Wer die Datei hat, kann deine Identität verwenden.
+change_password|Passwort ändern
+current_password|Aktuelles Passwort
+new_password|Neues Passwort
+save_password|Passwort speichern
+two_factor_title|Anmeldung bestätigen
+two_factor_code|Authenticator- oder Wiederherstellungscode
+verify|Bestätigen
+sign_out_title|Abmelden?
+sign_out_kept|Die Synchronisierung auf diesem Gerät endet. Dein Schlüssel bleibt geschützt hier.
+device_group|Auf diesem Gerät
+error_origin|Gib eine Serveradresse ein, zum Beispiel https://api.waozi.xyz.
+error_name|Verwende 4 bis 32 Buchstaben, Ziffern oder Unterstriche oder eine 64-stellige Konto-ID.
+error_password_text|Verwende ein Passwort mit höchstens 1024 Bytes.
+error_password|Benutzername oder Passwort ist falsch.
+error_file_password|Das Dateipasswort ist falsch.
+error_unavailable|Dieser Server bietet noch keine Anmeldung mit Passwort an. Auf diesem Gerät wurde nichts geändert.
+error_username_taken|Dieser Benutzername ist nicht verfügbar.
+error_username_premium|Dieser Benutzername muss separat gekauft werden. Wähle einen anderen.
+error_username_mismatch|Dieses Konto hat bereits einen anderen Benutzernamen.
+error_password_exists|Dieses Konto hat auf diesem Server bereits ein Passwort. Melde dich stattdessen an.
+error_no_password|Dieses Konto hat auf diesem Server noch kein Passwort. Erstelle zuerst eines.
+error_wrong_key|Dieser Schlüssel gehört zu einem anderen Konto.
+error_expired|Die Anmeldung hat zu lange gedauert. Gib dein Passwort erneut ein.
+error_format|Diese Datei ist kein Entity-Schlüssel.
+error_node|Der Server ist nicht erreichbar. Versuche es erneut.
+key_saved|Schlüssel gespeichert
+password_changed|Passwort geändert. Andere Geräte wurden abgemeldet.
+signed_out|Abgemeldet
+signed_out_offline|Auf diesem Gerät abgemeldet. Der Server war nicht erreichbar, um die Sitzung zu beenden.
+device_pin|Geräte-PIN
+pin_on|An
+pin_off_state|Aus
+pin_setup_title|Geräte-PIN festlegen
+pin_change_title|Geräte-PIN ändern
+unlock_title|Entity entsperren
+pin_intro|Entsperrt Entity auf diesem Gerät. Nach 5 falschen PINs braucht dieses Gerät wieder deine Schlüsseldatei.
+pin|PIN
+pin_confirm|PIN bestätigen
+pin_current|Aktuelle PIN
+pin_new|Neue PIN
+set_pin|PIN festlegen
+save_pin|PIN speichern
+turn_off_pin|PIN ausschalten
+unlock|Entsperren
+forgot_pin|PIN vergessen?
+pin_recovery_title|Geräte-PIN vergessen
+pin_recovery_message|Importiere deine Schlüsseldatei, um dieses Konto hier wieder zu verwenden. Die PIN wird dann ausgeschaltet.
+locked_message|Gib deine Geräte-PIN ein, um dieses Konto zu verwenden.
+error_pin|Falsche PIN. Verbleibende Versuche: %s
+error_pin_format|Verwende 4 bis 12 Ziffern.
+error_pin_mismatch|Die PINs stimmen nicht überein.
+error_device|Dieses Gerät kann gerade keine PIN speichern. Versuche es erneut.
+pin_locked|Zu viele falsche PINs. Importiere deine Schlüsseldatei, um dieses Konto hier wieder zu verwenden.
+pin_set|PIN festgelegt
+pin_changed|PIN geändert
+pin_off|PIN ausgeschaltet

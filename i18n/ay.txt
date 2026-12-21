@@ -16,22 +16,12 @@ account_guest|Aka dispositivonx janiw kuna cuentas utjkiti
 account_local|Cuenta ukax aka dispositivo ukan imatäxiwa
 account_create|Cuenta luraña
 account_sign_out|Uñt’ayasiñataki
-account_create_message|¿Machaq cuenta luraña?
-account_sign_out_message|Nayraqatax llave ukarux copia de seguridad lurañamawa. Jan mä copia de seguridad jan ukax yaqha dispositivo ukar mantañax utjkchi ukhax janiw wasitat mantañjamäkiti.
 account_changed|Ajllit cuentax mayjt’ayatawa. Aka pantallaxa mayampi jist’arañawa janïra sarantkasaxa.
 account_read_error|Janiw qhispiyat cuenta liyt’añjamäkiti jan ukax chiqapar uñjañjamäkiti. Ukan archivonakapajj imatäjjewa.
 account_write_error|Janiw cuenta mayjt’ayañax qhispiyañjamäkiti.
 cancel|Cancelar sañ muni
-backup_title|Cuenta de respaldo ukax mä juk’a pachanakanwa
 backup_password|Contraseña ukat juk’ampinaka
-backup_repeat|Ukhamaraki, contraseña
-backup_policy|8 chimpunak apnaqaña, mä jisk’a qillqa ukat mä jakhüwi.
-backup_prepare|Mä copia de seguridad wakicht’aña
-backup_confirm|¿Aka cuenta kutt’ayaña?
-backup_ready|Qhispiyañataki wakicht’ata
-backup_saved|Backup ukax qhispiyatawa
 backup_working|Irnaqaña...
-backup_error|Janiw operación tukuyañjamäkiti. Archivo ukat contraseña uñakipt’aña, ukatx mayamp yant’aña.
 nodes|Nodunakapa
 node_add|Nodu yapxataña
 node_address|Nodun utjawi
@@ -39,10 +29,6 @@ node_default|Nayrïr nodu
 node_make_default|Nayrïr nodur tukuyaña
 node_remove|Nodu apsuña
 node_invalid|Nodun utjawipax janiw chiqäkiti
-backup_online_absent|Internetan imata qillqatax janiw utjkiti
-backup_online_check|Internetan imata qillqat uñakipaña
-backup_online_remove|Internetan imata qillqat chhaqtayaña
-backup_status_error|Internetan imata qillqatax janiw uñakipasiñ puedkiti.
 backup_code_invalid|Kodigox janiw chiqäkiti.
 backup_code_wait|Walja kutiw yant'ata. Qhipat wasitat yant'am.
 sign_in|Mantaña
@@ -62,3 +48,74 @@ look_size|Qillqañ jachʼa
 look_contrast|Jachʼa mayjtʼawi
 look_motion|Unxtäwi jukʼaptayaña
 look_reset|Uñnaqa kuttʼayaña
+server|Servidor
+name_or_id|Apnaqiri suti jan ukax cuenta ID
+show|Uñacht’ayaña
+hide|Imaña
+show_password|Contraseña uñacht’ayaña
+hide_password|Contraseña imaña
+need_key_title|Jumankir sapa llavema apanim
+need_key_message|Contraseñax katuqatawa. Llavem apantam aka aparatona datonakam jist’arañataki.
+back_to_sign_in|Mantañaru kutt’aña
+import_choose|Entity llave archivom ajllim.
+import_file|Ajllit archivo
+import_confirm|Aka llave apnaqaña
+key_file_password|Archivon contraseñapa
+export_key|Sapa llave apsuña
+export_note|Khititix aka archivo katuski ukax jumankir sutimampiw apnaqaspa.
+change_password|Contraseña mayjt’ayaña
+current_password|Jichha contraseña
+new_password|Machaq contraseña
+save_password|Contraseña imaña
+two_factor_title|Mantañ chiqanchaña
+two_factor_code|Autenticador código jan ukax kutt’ayañ código
+verify|Chiqanchaña
+sign_out_title|Mistuñati?
+sign_out_kept|Aka aparatonx sincronizacionax sayt’aniwa. Llavemax akankaskiniwa, jark’ata.
+device_group|Aka aparatona
+error_origin|Mä servidor direccion qillqt’am, sañäni https://api.waozi.xyz.
+error_name|4 ukat 32 kama letranaka, jakhunaka jan ukax manqha siqi apnaqam, jan ukax 64 letrani cuenta ID.
+error_password_text|Jan 1024 byte sipans jilïri contraseña apnaqam.
+error_password|Apnaqiri sutix jan ukax contraseñax janiw chiqäkiti.
+error_file_password|Archivon contraseñapax janiw chiqäkiti.
+error_unavailable|Aka servidorax janiw contraseñamp mantañ churkiti. Aka aparatonx janiw kunas mayjt’kiti.
+error_username_taken|Uka apnaqiri sutix janiw utjkiti.
+error_username_premium|Uka apnaqiri sutix sapa alañawa. Yaqha ajllim.
+error_username_mismatch|Aka cuentax yaqha apnaqiri sutiniwa.
+error_password_exists|Aka cuentax aka servidoran contraseñaniwa. Ukhamax mantam.
+error_no_password|Aka cuentax janiw aka servidoran contraseñanïkiti. Nayraqat maya luram.
+error_wrong_key|Aka llavex yaqha cuentankiwa.
+error_expired|Mantañax walja pachaw apasi. Contraseñam mayampi qillqt’am.
+error_format|Aka archivox janiw Entity llavekiti.
+error_node|Servidorar janiw puriñjamäkiti. Mayampi yant’am.
+key_saved|Llavex imatawa
+password_changed|Contraseñax mayjt’ayatawa. Yaqha aparatonakax mistuyatawa.
+signed_out|Mistxtawa
+signed_out_offline|Aka aparatot mistxtawa. Sesión tukuyañatakix janiw servidorar puriñjamäkänti.
+device_pin|Aparaton PIN
+pin_on|Naktayata
+pin_off_state|Jiwt’ayata
+pin_setup_title|Aparaton PIN uchaña
+pin_change_title|Aparaton PIN mayjt’ayaña
+unlock_title|Entity jist’araña
+pin_intro|Aka aparatonx Entity jist’arawayi. 5 jan chiqa PIN qhipatxa, aka aparatox llave archivom mayampiw munani.
+pin|PIN
+pin_confirm|PIN chiqanchaña
+pin_current|Jichha PIN
+pin_new|Machaq PIN
+set_pin|PIN uchaña
+save_pin|PIN imaña
+turn_off_pin|PIN jiwt’ayaña
+unlock|Jist’araña
+forgot_pin|PIN armasta?
+pin_recovery_title|Aparaton PIN armata
+pin_recovery_message|Llave archivom apantam aka cuenta akan mayampi apnaqañataki. Ukatx PIN jiwt’ayatäniwa.
+locked_message|Aparaton PIN qillqt’am aka cuenta apnaqañataki.
+error_pin|Jan chiqa PIN. Qhipharki yant’awinaka: %s
+error_pin_format|4 ukat 12 kama jakhunak apnaqam.
+error_pin_mismatch|PIN-anakax janiw kikipäkiti.
+error_device|Aka aparatox jichhax janiw PIN imañjamäkiti. Mayampi yant’am.
+pin_locked|Walja jan chiqa PIN-anaka. Llave archivom apantam aka cuenta akan mayampi apnaqañataki.
+pin_set|PIN uchatawa
+pin_changed|PIN mayjt’ayatawa
+pin_off|PIN jiwt’ayatawa

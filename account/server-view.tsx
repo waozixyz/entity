@@ -1,0 +1,589 @@
+import { viewport } from "ziran";
+import type { Picker } from "ziran/files/text";
+import { Snackbar } from "ziran/mui/snackbar";
+import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
+import { t } from "../locale";
+import { accountAction, accountWriting } from "./state";
+import {
+  backToSignIn,
+  closeServer,
+  codeInput,
+  disablePin,
+  forgotPin,
+  pinConfirmInput,
+  pinFailures,
+  pinInput,
+  pinNewInput,
+  submitPinChange,
+  submitPinSetup,
+  submitUnlock,
+  confirmImport,
+  confirmSignOut,
+  dismissNotice,
+  importedId,
+  importKey,
+  keyFileName,
+  keyPasswordInput,
+  nameText,
+  newPasswordInput,
+  originText,
+  passwordInput,
+  revealedField,
+  serverBusy,
+  serverError,
+  serverNotice,
+  serverScreen,
+  submitChangePassword,
+  submitCode,
+  submitKeyPassword,
+  submitSignIn,
+  submitSignUp,
+  usernameLocked
+} from "./server";
+
+const errorKeys: { [error: string]: string } = {
+  origin: "error_origin",
+  name: "error_name",
+  "username-invalid": "error_name",
+  "password-text": "error_password_text",
+  password: "error_password",
+  "rate-limit": "backup_code_wait",
+  "two-factor-rate-limit": "backup_code_wait",
+  "two-factor-invalid": "backup_code_invalid",
+  unavailable: "error_unavailable",
+  "username-taken": "error_username_taken",
+  "username-reserved": "error_username_taken",
+  "username-premium": "error_username_premium",
+  "username-mismatch": "error_username_mismatch",
+  "password-exists": "error_password_exists",
+  "no-password": "error_no_password",
+  "wrong-key": "error_wrong_key",
+  expired: "error_expired",
+  format: "error_format",
+  "file-password": "error_file_password",
+  changed: "account_changed",
+  write: "account_write_error",
+  read: "account_read_error",
+  "pin-format": "error_pin_format",
+  "pin-mismatch": "error_pin_mismatch",
+  device: "error_device",
+  locked: "locked_message"
+};
+
+function errorText(locale: number, error: string): string {
+  if (error === "pin") {
+    const phrase = t(locale, "error_pin");
+    const left = String(Math.max(0, 5 - pinFailures.value));
+    const at = phrase.indexOf("%s");
+    return at < 0 ? phrase : phrase.slice(0, at) + left + phrase.slice(at + 2);
+  }
+  const key = errorKeys[error];
+  return t(locale, key !== undefined ? key : "error_node");
+}
+
+export function keyPicker(locale: number, save: boolean): Picker {
+  return {
+    title: t(locale, save ? "export_key" : "key_import"),
+    confirm: t(locale, save ? "save" : "key_import"),
+    cancel: t(locale, "cancel"),
+    types: ["application/octet-stream", "application/json", "text/plain"]
+  };
+}
+
+function PasswordField(props: {
+  id: string;
+  label: () => string;
+  locale: () => number;
+  value: () => string;
+  onInput: (value: string) => void;
+  autocomplete: string;
+  numeric?: boolean;
+}) {
+  return (
+    <div className="entity-field">
+      <label htmlFor={props.id}>{props.label()}</label>
+      <div className="entity-field-control">
+        <input
+          id={props.id}
+          type={revealedField.value === props.id ? "text" : "password"}
+          autocomplete={props.autocomplete}
+          inputmode={props.numeric === true ? "numeric" : undefined}
+          maxlength={1024}
+          value={props.value()}
+          onInput={props.onInput}
+        />
+        <button
+          className="entity-field-reveal"
+          aria-controls={props.id}
+          aria-pressed={revealedField.value === props.id}
+          aria-label={t(
+            props.locale(),
+            revealedField.value === props.id ? "hide_password" : "show_password"
+          )}
+          onClick={() => {
+            revealedField.value = revealedField.value === props.id ? "" : props.id;
+          }}
+        >
+          {t(props.locale(), revealedField.value === props.id ? "hide" : "show")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function TextField(props: {
+  id: string;
+  label: () => string;
+  value: () => string;
+  onInput: (value: string) => void;
+  autocomplete: string;
+  readonly?: () => boolean;
+  maxlength: number;
+}) {
+  return (
+    <div className="entity-field">
+      <label htmlFor={props.id}>{props.label()}</label>
+      <input
+        id={props.id}
+        autocomplete={props.autocomplete}
+        maxlength={props.maxlength}
+        readonly={props.readonly !== undefined && props.readonly()}
+        value={props.value()}
+        onInput={props.onInput}
+      />
+    </div>
+  );
+}
+
+function title(locale: number): string {
+  const screen = serverScreen.value;
+  const keys: { [screen: string]: string } = {
+    "sign-in": "sign_in",
+    "sign-up": "account_create",
+    "need-key": "need_key_title",
+    "key-password": "key_import",
+    import: "key_import",
+    "two-factor": "two_factor_title",
+    "change-password": "change_password",
+    "sign-out": "sign_out_title",
+    "pin-setup": "pin_setup_title",
+    "pin-change": "pin_change_title",
+    unlock: "unlock_title",
+    "pin-recovery": "pin_recovery_title"
+  };
+  const key = keys[screen];
+  return t(locale, key !== undefined ? key : "account");
+}
+
+export function ServerDialog(props: { locale: () => number }) {
+  const screen = (name: string) => () => serverScreen.value === name;
+  const busy = () => serverBusy.value || accountWriting.value;
+  const origin = () => {
+    const text = originText.value;
+    const at = text.indexOf("://");
+    return at >= 0 ? text.slice(at + 3) : text;
+  };
+  return (
+    <div>
+      <Dialog
+        id="entity-server"
+        open={() => accountAction.value === "server" && serverScreen.value !== ""}
+        label={() => title(props.locale())}
+        closeLabel={() => t(props.locale(), "close")}
+        onCancel={closeServer}
+        scrollable={true}
+        width={() => Math.max(1, Math.min(440, viewport().width - 32))}
+      >
+        <h2>{title(props.locale())}</h2>
+        <p
+          className="entity-server-origin"
+          when={
+            screen("need-key")() || screen("two-factor")() || screen("change-password")()
+          }
+        >
+          {origin()}
+        </p>
+        <DialogBody>
+          <p id="entity-server-error" role="alert" when={serverError.value !== ""}>
+            {errorText(props.locale(), serverError.value)}
+          </p>
+          <div className="entity-server-form" when={screen("sign-in")()}>
+            <TextField
+              id="entity-server-origin"
+              label={() => t(props.locale(), "server")}
+              value={() => originText.value}
+              onInput={(value) => {
+                originText.value = value;
+              }}
+              autocomplete="url"
+              maxlength={256}
+            />
+            <TextField
+              id="entity-server-name"
+              label={() => t(props.locale(), "name_or_id")}
+              value={() => nameText.value}
+              onInput={(value) => {
+                nameText.value = value;
+              }}
+              autocomplete="username"
+              maxlength={128}
+            />
+            <PasswordField
+              id="entity-server-password"
+              label={() => t(props.locale(), "backup_password")}
+              locale={props.locale}
+              value={() => passwordInput.value}
+              onInput={(value) => {
+                passwordInput.value = value;
+              }}
+              autocomplete="current-password"
+            />
+          </div>
+          <div className="entity-server-form" when={screen("sign-up")()}>
+            <TextField
+              id="entity-server-origin-new"
+              label={() => t(props.locale(), "server")}
+              value={() => originText.value}
+              onInput={(value) => {
+                originText.value = value;
+              }}
+              autocomplete="url"
+              maxlength={256}
+            />
+            <TextField
+              id="entity-server-username"
+              label={() => t(props.locale(), "username")}
+              value={() => nameText.value}
+              readonly={() => usernameLocked.value}
+              onInput={(value) => {
+                nameText.value = value;
+              }}
+              autocomplete="username"
+              maxlength={33}
+            />
+            <PasswordField
+              id="entity-server-new-password"
+              label={() => t(props.locale(), "backup_password")}
+              locale={props.locale}
+              value={() => passwordInput.value}
+              onInput={(value) => {
+                passwordInput.value = value;
+              }}
+              autocomplete="new-password"
+            />
+          </div>
+          <div when={screen("need-key")()}>
+            <p>{t(props.locale(), "need_key_message")}</p>
+          </div>
+          <div className="entity-server-form" when={screen("key-password")()}>
+            <p className="entity-account-id">{keyFileName.value}</p>
+            <PasswordField
+              id="entity-key-password"
+              label={() => t(props.locale(), "key_file_password")}
+              locale={props.locale}
+              value={() => keyPasswordInput.value}
+              onInput={(value) => {
+                keyPasswordInput.value = value;
+              }}
+              autocomplete="off"
+            />
+          </div>
+          <div when={screen("import")()}>
+            <p when={importedId.value === ""}>{t(props.locale(), "import_choose")}</p>
+            <div when={importedId.value !== ""} className="entity-server-chosen">
+              <span>{t(props.locale(), "import_file")}</span>
+              <strong>{keyFileName.value}</strong>
+            </div>
+            <div when={importedId.value !== ""} className="entity-field">
+              <label htmlFor="entity-imported-id">{t(props.locale(), "account")}</label>
+              <p id="entity-imported-id" className="entity-account-id">
+                {importedId.value}
+              </p>
+            </div>
+          </div>
+          <div className="entity-server-form" when={screen("two-factor")()}>
+            <TextField
+              id="entity-server-code"
+              label={() => t(props.locale(), "two_factor_code")}
+              value={() => codeInput.value}
+              onInput={(value) => {
+                codeInput.value = value;
+              }}
+              autocomplete="one-time-code"
+              maxlength={32}
+            />
+          </div>
+          <div className="entity-server-form" when={screen("change-password")()}>
+            <PasswordField
+              id="entity-current-password"
+              label={() => t(props.locale(), "current_password")}
+              locale={props.locale}
+              value={() => passwordInput.value}
+              onInput={(value) => {
+                passwordInput.value = value;
+              }}
+              autocomplete="current-password"
+            />
+            <PasswordField
+              id="entity-changed-password"
+              label={() => t(props.locale(), "new_password")}
+              locale={props.locale}
+              value={() => newPasswordInput.value}
+              onInput={(value) => {
+                newPasswordInput.value = value;
+              }}
+              autocomplete="new-password"
+            />
+          </div>
+          <p when={screen("sign-out")()}>{t(props.locale(), "sign_out_kept")}</p>
+          <div className="entity-server-form" when={screen("pin-setup")()}>
+            <p>{t(props.locale(), "pin_intro")}</p>
+            <PasswordField
+              id="entity-pin-new"
+              label={() => t(props.locale(), "pin")}
+              locale={props.locale}
+              value={() => pinNewInput.value}
+              onInput={(value) => {
+                pinNewInput.value = value;
+              }}
+              autocomplete="off"
+              numeric={true}
+            />
+            <PasswordField
+              id="entity-pin-confirm"
+              label={() => t(props.locale(), "pin_confirm")}
+              locale={props.locale}
+              value={() => pinConfirmInput.value}
+              onInput={(value) => {
+                pinConfirmInput.value = value;
+              }}
+              autocomplete="off"
+              numeric={true}
+            />
+          </div>
+          <div className="entity-server-form" when={screen("pin-change")()}>
+            <PasswordField
+              id="entity-pin-current"
+              label={() => t(props.locale(), "pin_current")}
+              locale={props.locale}
+              value={() => pinInput.value}
+              onInput={(value) => {
+                pinInput.value = value;
+              }}
+              autocomplete="off"
+              numeric={true}
+            />
+            <PasswordField
+              id="entity-pin-next"
+              label={() => t(props.locale(), "pin_new")}
+              locale={props.locale}
+              value={() => pinNewInput.value}
+              onInput={(value) => {
+                pinNewInput.value = value;
+              }}
+              autocomplete="off"
+              numeric={true}
+            />
+            <PasswordField
+              id="entity-pin-next-confirm"
+              label={() => t(props.locale(), "pin_confirm")}
+              locale={props.locale}
+              value={() => pinConfirmInput.value}
+              onInput={(value) => {
+                pinConfirmInput.value = value;
+              }}
+              autocomplete="off"
+              numeric={true}
+            />
+          </div>
+          <button
+            id="entity-pin-off"
+            className="entity-dialog-wide"
+            when={screen("pin-change")()}
+            disabled={busy() || pinInput.value === ""}
+            onClick={disablePin}
+          >
+            {t(props.locale(), "turn_off_pin")}
+          </button>
+          <div className="entity-server-form" when={screen("unlock")()}>
+            <PasswordField
+              id="entity-pin-unlock"
+              label={() => t(props.locale(), "device_pin")}
+              locale={props.locale}
+              value={() => pinInput.value}
+              onInput={(value) => {
+                pinInput.value = value;
+              }}
+              autocomplete="off"
+              numeric={true}
+            />
+          </div>
+          <p when={screen("pin-recovery")()}>{t(props.locale(), "pin_recovery_message")}</p>
+          <p id="entity-server-busy" role="status" when={busy()}>
+            {t(props.locale(), "backup_working")}
+          </p>
+        </DialogBody>
+        <DialogActions>
+          <button
+            id="entity-server-cancel"
+            disabled={accountWriting.value}
+            when={!screen("need-key")()}
+            onClick={closeServer}
+          >
+            {t(props.locale(), "cancel")}
+          </button>
+          <button
+            id="entity-server-back"
+            disabled={busy()}
+            when={screen("need-key")()}
+            onClick={backToSignIn}
+          >
+            {t(props.locale(), "back_to_sign_in")}
+          </button>
+          <button
+            id="entity-server-import"
+            disabled={busy()}
+            when={screen("sign-in")()}
+            onClick={() => importKey(keyPicker(props.locale(), false))}
+          >
+            {t(props.locale(), "key_import")}
+          </button>
+          <button
+            id="entity-server-sign-in"
+            className="mui-filled"
+            when={screen("sign-in")()}
+            disabled={busy() || nameText.value === "" || passwordInput.value === ""}
+            onClick={submitSignIn}
+          >
+            {t(props.locale(), "sign_in")}
+          </button>
+          <button
+            id="entity-server-sign-up"
+            className="mui-filled"
+            when={screen("sign-up")()}
+            disabled={busy() || nameText.value === "" || passwordInput.value === ""}
+            onClick={submitSignUp}
+          >
+            {t(props.locale(), "account_create")}
+          </button>
+          <button
+            id="entity-server-need-key"
+            className="mui-filled"
+            when={screen("need-key")()}
+            disabled={busy()}
+            onClick={() => importKey(keyPicker(props.locale(), false))}
+          >
+            {t(props.locale(), "key_import")}
+          </button>
+          <button
+            id="entity-server-key-password"
+            className="mui-filled"
+            when={screen("key-password")()}
+            disabled={busy() || keyPasswordInput.value === ""}
+            onClick={submitKeyPassword}
+          >
+            {t(props.locale(), "key_import")}
+          </button>
+          <button
+            id="entity-server-use-key"
+            className="mui-filled"
+            when={screen("import")() && importedId.value !== ""}
+            disabled={busy()}
+            onClick={confirmImport}
+          >
+            {t(props.locale(), "import_confirm")}
+          </button>
+          <button
+            id="entity-server-verify"
+            className="mui-filled"
+            when={screen("two-factor")()}
+            disabled={busy() || codeInput.value === ""}
+            onClick={submitCode}
+          >
+            {t(props.locale(), "verify")}
+          </button>
+          <button
+            id="entity-server-change"
+            className="mui-filled"
+            when={screen("change-password")()}
+            disabled={
+              busy() || passwordInput.value === "" || newPasswordInput.value === ""
+            }
+            onClick={submitChangePassword}
+          >
+            {t(props.locale(), "save_password")}
+          </button>
+          <button
+            id="entity-server-sign-out"
+            className="mui-filled"
+            when={screen("sign-out")()}
+            disabled={busy()}
+            onClick={confirmSignOut}
+          >
+            {t(props.locale(), "account_sign_out")}
+          </button>
+          <button
+            id="entity-pin-set"
+            className="mui-filled"
+            when={screen("pin-setup")()}
+            disabled={busy() || pinNewInput.value === "" || pinConfirmInput.value === ""}
+            onClick={submitPinSetup}
+          >
+            {t(props.locale(), "set_pin")}
+          </button>
+          <button
+            id="entity-pin-save"
+            className="mui-filled"
+            when={screen("pin-change")()}
+            disabled={
+              busy() ||
+              pinInput.value === "" ||
+              pinNewInput.value === "" ||
+              pinConfirmInput.value === ""
+            }
+            onClick={submitPinChange}
+          >
+            {t(props.locale(), "save_pin")}
+          </button>
+          <button
+            id="entity-pin-forgot"
+            when={screen("unlock")()}
+            disabled={busy()}
+            onClick={() => forgotPin(keyPicker(props.locale(), false))}
+          >
+            {t(props.locale(), "forgot_pin")}
+          </button>
+          <button
+            id="entity-pin-unlock-action"
+            className="mui-filled"
+            when={screen("unlock")()}
+            disabled={busy() || pinInput.value === ""}
+            onClick={submitUnlock}
+          >
+            {t(props.locale(), "unlock")}
+          </button>
+          <button
+            id="entity-pin-recovery-import"
+            className="mui-filled"
+            when={screen("pin-recovery")()}
+            disabled={busy()}
+            onClick={() => forgotPin(keyPicker(props.locale(), false))}
+          >
+            {t(props.locale(), "key_import")}
+          </button>
+        </DialogActions>
+      </Dialog>
+      <Snackbar
+        id="entity-server-notice"
+        open={() => serverNotice.value !== ""}
+        message={() =>
+          serverNotice.value === "" ? "" : t(props.locale(), serverNotice.value)
+        }
+        action={() => t(props.locale(), "close")}
+        autoHideDuration={4000}
+        onClose={dismissNotice}
+      />
+    </div>
+  );
+}
+

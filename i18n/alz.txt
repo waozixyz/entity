@@ -16,22 +16,12 @@ account_guest|Ungo akaunti iwi jam tic eni
 account_local|Akaunti ma jugwoko iwi jam tic eni
 account_create|Caku akaunti
 account_sign_out|Wok woko
-account_create_message|Caku akaunti manyen?
-account_sign_out_message|Gwoko funguwa peri mir acel. Ka ipe ku backup nyo jam tic mange ma igoyo i iye, icopo dok i iye ngo.
 account_changed|Akaunti ma juyero ulokore. Yab screen eni kendu mapodi imediri.
 account_read_error|Ecopu ngo kwanu nyo yiko akaunti ma jugwoku. Fail pare jugwoko.
 account_write_error|Ecopu ngo gwoko aloka loka mi akaunti.
 cancel|Wek
-backup_title|Gwoko akaunti
 backup_password|Lanyuth
-backup_repeat|Dwok wang dhugola
-backup_policy|Ti ku coc 8, coc ma nok man namba.
-backup_prepare|Yub backup
-backup_confirm|Dwok akaunti eni?
-backup_ready|Atera mi gwoko
-backup_saved|Gwok ma jugwoko
 backup_working|Tic...
-backup_error|Ecopu ngo daru tic ne. Nen file man password, man tem kendu.
 nodes|Node
 node_add|Med node
 node_address|Kanonge me node
@@ -39,10 +29,6 @@ node_default|Node madit
 node_make_default|Ket me acel
 node_remove|Kwany node
 node_invalid|Kanonge me node pe tye atir
-backup_online_absent|Gwok onlain pe
-backup_online_check|Ngʼi gwok onlain
-backup_online_remove|Kwany gwok onlain
-backup_status_error|Acopo ngʼiyo gwok onlain ngo.
 backup_code_invalid|Kod ber ngo.
 backup_code_wait|Itemo mapol tutwal. Tem kendo lacen.
 sign_in|Donj
@@ -62,3 +48,74 @@ look_size|Dit pa ndiko
 look_contrast|Poko ma dit
 look_motion|Dwok miyo piny
 look_reset|Dwok kit ma nen
+server|Server
+name_or_id|Nying ma itiyo kude kunoke ID pa akaunti
+show|Nyuth
+hide|Kan
+show_password|Nyuth lanyuth
+hide_password|Kan lanyuth
+need_key_title|Kel cik peri ma mungu
+need_key_message|Jumaku lanyuth. Kel cik peri kara iyab lembe peri i jamtic maeni.
+back_to_sign_in|Dok i donjo
+import_choose|Yer fail pa cik peri pa Entity.
+import_file|Fail ma juyero
+import_confirm|Tii ki cik maeni
+key_file_password|Lanyuth pa fail
+export_key|Or cik ma mungu woko
+export_note|Ng'atu moko je ma ni ki fail maeni copo tiyo ki ng'atu ma in.
+change_password|Lok lanyuth
+current_password|Lanyuth ma nindo maeni
+new_password|Lanyuth manyen
+save_password|Gwok lanyuth
+two_factor_title|Yik donjo
+two_factor_code|Kod pa yiko kunoke kod pa dwoko
+verify|Yik
+sign_out_title|Wok woko?
+sign_out_kept|Rwatirok cungo i jamtic maeni. Cik peri dong kaeni, jugwoko.
+device_group|I jamtic maeni
+error_origin|Ket kabedo pa server, calu https://api.waozi.xyz.
+error_name|Tii ki coc 4 ma cidho i 32, nambe kunoke reco ma piny, kunoke ID pa akaunti ma ni ki coc 64.
+error_password_text|Tii ki lanyuth ma kadhu ngo byte 1024.
+error_password|Nying ma itiyo kude kunoke lanyuth ber ngo.
+error_file_password|Lanyuth pa fail ber ngo.
+error_unavailable|Server maeni nwang' umiyo ngo donjo ki lanyuth. Gin moko ulokere ngo i jamtic maeni.
+error_username_taken|Nying ma itiyo kude maeno nuti ngo.
+error_username_premium|Nying ma itiyo kude maeno myero jungiew patpat. Yer mukune.
+error_username_mismatch|Akaunti maeni dong ni ki nying ma itiyo kude mukune.
+error_password_exists|Akaunti maeni dong ni ki lanyuth i server maeni. Donj ama.
+error_no_password|Akaunti maeni nwang' ni ngo ki lanyuth i server maeni. Cak acel con.
+error_wrong_key|Cik maeni mbe pa akaunti mukune.
+error_expired|Donjo ugam kawang' malac tutwal. Ket lanyuth peri kendo.
+error_format|Fail maeni ni ngo cik pa Entity.
+error_node|Juromo ngo nwang'o server. Tem kendo.
+key_saved|Jugwoko cik
+password_changed|Julokho lanyuth. Jamtic mukune juwoyo woko.
+signed_out|Iwok woko
+signed_out_offline|Iwok woko i jamtic maeni. Juromo ngo nwang'o server pi tyeko sawa pa tic.
+device_pin|PIN pa jamtic
+pin_on|Ni i tic
+pin_off_state|Ni ngo i tic
+pin_setup_title|Ket PIN pa jamtic
+pin_change_title|Lok PIN pa jamtic
+unlock_title|Yab Entity
+pin_intro|Yabo Entity i jamtic maeni. I ng'eye PIN ma ber ngo 5, jamtic maeni bimito fail pa cik peri kendo.
+pin|PIN
+pin_confirm|Yik PIN
+pin_current|PIN ma nindo maeni
+pin_new|PIN manyen
+set_pin|Ket PIN
+save_pin|Gwok PIN
+turn_off_pin|Ng'ol PIN
+unlock|Yab
+forgot_pin|Wii wil ki PIN?
+pin_recovery_title|Wii wil ki PIN pa jamtic
+pin_recovery_message|Kel fail pa cik peri kara itii ki akaunti maeni kaeni kendo. Nyanyo PIN ubing'olo.
+locked_message|Ket PIN pa jamtic kara itii ki akaunti maeni.
+error_pin|PIN ber ngo. Temo ma udong: %s
+error_pin_format|Tii ki nambe 4 ma cidho i 12.
+error_pin_mismatch|PIN rwatere ngo.
+error_device|Jamtic maeni copo ngo gwoko PIN nindo maeni. Tem kendo.
+pin_locked|PIN ma ber ngo upong tutwal. Kel fail pa cik peri kara itii ki akaunti maeni kaeni kendo.
+pin_set|Juketo PIN
+pin_changed|Julokho PIN
+pin_off|Jung'olo PIN

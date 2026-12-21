@@ -16,22 +16,12 @@ account_guest|Pa gen kont sou aparèy sa a
 account_local|Kont ki sove sou aparèy sa a
 account_create|Kreye yon kont
 account_sign_out|Dekonekte
-account_create_message|Kreye yon nouvo kont?
-account_sign_out_message|Fè bak kle ou an premye. San yon sovgad oswa yon lòt aparèy ki konekte ou pa ka konekte ankò.
 account_changed|Kont chwazi a chanje. Relouvri ekran sa a anvan ou kontinye.
 account_read_error|Pa t 'kapab li oswa valide kont ki te sove a. Dosye li yo te kenbe.
 account_write_error|Pa t 'kapab sove chanjman nan kont.
 cancel|Anile
-backup_title|Fè bak kont
 backup_password|Modpas
-backup_repeat|Repete modpas
-backup_policy|Sèvi ak omwen 8 karaktè, yon lèt miniskil ak yon nimewo.
-backup_prepare|Prepare backup
-backup_confirm|Retabli kont sa a?
-backup_ready|Pare pou sove
-backup_saved|Sovgad sove
 backup_working|Travay...
-backup_error|Pa t 'kapab fini operasyon an. Tcheke fichye a ak modpas, epi eseye ankò.
 nodes|Nœuds
 node_add|Ajoute yon nœud
 node_address|Adrès nœud la
@@ -39,10 +29,6 @@ node_default|Nœud pa defo
 node_make_default|Mete kòm pa defo
 node_remove|Retire nœud la
 node_invalid|Adrès nœud la pa valab
-backup_online_absent|Pa gen kopi sovgad sou entènèt
-backup_online_check|Tcheke kopi sovgad sou entènèt la
-backup_online_remove|Efase kopi sovgad sou entènèt la
-backup_status_error|Nou pa t kapab tcheke kopi sovgad sou entènèt la.
 backup_code_invalid|Kòd la pa valab.
 backup_code_wait|Twòp tantativ. Eseye ankò pita.
 sign_in|Konekte
@@ -62,3 +48,74 @@ look_size|Gwosè tèks
 look_contrast|Gwo kontras
 look_motion|Diminye mouvman
 look_reset|Reyajiste tèm nan
+server|Sèvè
+name_or_id|Non itilizatè oswa ID kont
+show|Montre
+hide|Kache
+show_password|Montre modpas la
+hide_password|Kache modpas la
+need_key_title|Pote kle prive ou
+need_key_message|Modpas la aksepte. Enpòte kle ou pou louvri done ou sou aparèy sa a.
+back_to_sign_in|Retounen nan koneksyon
+import_choose|Chwazi fichye kle Entity ou.
+import_file|Fichye ou chwazi a
+import_confirm|Sèvi ak kle sa a
+key_file_password|Modpas fichye a
+export_key|Ekspòte kle prive a
+export_note|Nenpòt moun ki gen fichye a ka sèvi ak idantite ou.
+change_password|Chanje modpas
+current_password|Modpas aktyèl
+new_password|Nouvo modpas
+save_password|Sove modpas
+two_factor_title|Verifye koneksyon an
+two_factor_code|Kòd otantifikatè oswa kòd rekiperasyon
+verify|Verifye
+sign_out_title|Dekonekte?
+sign_out_kept|Senkronizasyon an ap kanpe sou aparèy sa a. Kle ou rete la a, li pwoteje.
+device_group|Sou aparèy sa a
+error_origin|Antre yon adrès sèvè, tankou https://api.waozi.xyz.
+error_name|Sèvi ak 4 a 32 lèt, chif oswa tirè anba, oswa yon ID kont 64 karaktè.
+error_password_text|Sèvi ak yon modpas ki pa depase 1024 byte.
+error_password|Non itilizatè a oswa modpas la pa kòrèk.
+error_file_password|Modpas fichye a pa kòrèk.
+error_unavailable|Sèvè sa a poko ofri koneksyon ak modpas. Anyen pa chanje sou aparèy sa a.
+error_username_taken|Non itilizatè sa a pa disponib.
+error_username_premium|Fòk ou achte non itilizatè sa a apa. Chwazi yon lòt.
+error_username_mismatch|Kont sa a gen yon lòt non itilizatè deja.
+error_password_exists|Kont sa a gen yon modpas sou sèvè sa a deja. Konekte pito.
+error_no_password|Kont sa a poko gen modpas sou sèvè sa a. Kreye youn anvan.
+error_wrong_key|Kle sa a se pou yon lòt kont.
+error_expired|Koneksyon an pran twòp tan. Antre modpas ou ankò.
+error_format|Fichye sa a se pa yon kle Entity.
+error_node|Nou pa t ka jwenn sèvè a. Eseye ankò.
+key_saved|Kle a sove
+password_changed|Modpas la chanje. Lòt aparèy yo dekonekte.
+signed_out|Ou dekonekte
+signed_out_offline|Ou dekonekte sou aparèy sa a. Nou pa t ka jwenn sèvè a pou fini sesyon an.
+device_pin|PIN aparèy la
+pin_on|Aktive
+pin_off_state|Dezaktive
+pin_setup_title|Mete PIN aparèy la
+pin_change_title|Chanje PIN aparèy la
+unlock_title|Debloke Entity
+pin_intro|Li debloke Entity sou aparèy sa a. Apre 5 move PIN, aparèy sa a ap bezwen fichye kle ou ankò.
+pin|PIN
+pin_confirm|Konfime PIN
+pin_current|PIN aktyèl
+pin_new|Nouvo PIN
+set_pin|Mete PIN
+save_pin|Sove PIN
+turn_off_pin|Dezaktive PIN
+unlock|Debloke
+forgot_pin|Ou bliye PIN ou?
+pin_recovery_title|PIN aparèy la bliye
+pin_recovery_message|Enpòte fichye kle ou pou sèvi ak kont sa a isit la ankò. Apre sa PIN nan ap dezaktive.
+locked_message|Antre PIN aparèy la pou sèvi ak kont sa a.
+error_pin|Move PIN. Eseyaj ki rete: %s
+error_pin_format|Sèvi ak 4 a 12 chif.
+error_pin_mismatch|PIN yo pa koresponn.
+error_device|Aparèy sa a pa ka kenbe yon PIN kounye a. Eseye ankò.
+pin_locked|Twòp move PIN. Enpòte fichye kle ou pou sèvi ak kont sa a isit la ankò.
+pin_set|PIN nan mete
+pin_changed|PIN nan chanje
+pin_off|PIN nan dezaktive

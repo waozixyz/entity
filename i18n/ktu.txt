@@ -16,22 +16,12 @@ account_guest|Ata konti mosi ve na apareyi yai .
 account_local|Konti yina bo me bumba na apareyi yai .
 account_create|Kusala konti .
 account_sign_out|Kubasika
-account_create_message|Kusala konti ya mpa?
-account_sign_out_message|Baka ntete nsapi na nge. Kana nge kele ve ti sauvegarde to apareyi ya nkaka yina nge me kota, nge lenda kota diaka ve.
 account_changed|Disolo ya bo me pona me soba. Kangula diaka écran yai na ntwala ya kulanda.
 account_read_error|Lenda tanga ve to kundima konti yina bo me bumba. Bo me bumbaka badosie na yo.
 account_write_error|Lenda kubumba ve nsobolo ya konti.
 cancel|Kukatula
-backup_title|Sala konti ya nima .
 backup_password|Mot de passe
-backup_repeat|Vutula mot de passe .
-backup_policy|Sadila ata bisono 8, kisono ya fioti mpi nimero.
-backup_prepare|Kuyidika mambu ya nima .
-backup_confirm|Kuvutula disolo yai?
-backup_ready|Kuyilama na kugulusa .
-backup_saved|Bo me bumba kopi .
 backup_working|Kusala...
-backup_error|Yandi lendaka ve kumanisa kisalu yina. Tala fichier mpi mot de passe, na nima meka diaka.
 nodes|Ba node
 node_add|Yika node
 node_address|Adrese ya node
@@ -39,10 +29,6 @@ node_default|Node ya ntete
 node_make_default|Tula yo node ya ntete
 node_remove|Katula node
 node_invalid|Adrese ya node kele ya mbote ve
-backup_online_absent|Kopi ya kubumba na internet kele ve
-backup_online_check|Tala kopi ya kubumba na internet
-backup_online_remove|Katula kopi ya kubumba na internet
-backup_status_error|Beto lendaka ve kutala kopi ya kubumba na internet.
 backup_code_invalid|Kode kele ya mbote ve.
 backup_code_wait|Nge me meka mbala mingi. Meka diaka na nima.
 sign_in|Kota
@@ -62,3 +48,74 @@ look_size|Nene ya masonama
 look_contrast|Luswaswanu mingi
 look_motion|Kitisa kunikana
 look_reset|Vutula mutindu
+server|Serveur
+name_or_id|Zina ya musadi to ID ya konti
+show|Monisa
+hide|Bumba
+show_password|Monisa mot de passe
+hide_password|Bumba mot de passe
+need_key_title|Nata fungula na nge ya kinsweki
+need_key_message|Bo me ndima mot de passe. Kotisa fungula na nge sambu na kukangula bansangu na nge na aparele yai.
+back_to_sign_in|Vutuka na kukota
+import_choose|Pona fichier ya fungula na nge ya Entity.
+import_file|Fichier yina bo me pona
+import_confirm|Sadila fungula yai
+key_file_password|Mot de passe ya fichier
+export_key|Basisa fungula ya kinsweki
+export_note|Muntu yonso yina kele ti fichier yai lenda sadila kimuntu na nge.
+change_password|Soba mot de passe
+current_password|Mot de passe ya ntangu yai
+new_password|Mot de passe ya mpa
+save_password|Bumba mot de passe
+two_factor_title|Tala kukota
+two_factor_code|Kode ya kutala to kode ya kuvutula
+verify|Tala
+sign_out_title|Kubasika?
+sign_out_kept|Kuwakana ke kanga na aparele yai. Fungula na nge ke bikala awa, bo me keba yo.
+device_group|Na aparele yai
+error_origin|Sonika adresi ya serveur, bonso https://api.waozi.xyz.
+error_name|Sadila bisono, bantalu to bandonga ya nsi 4 tii 32, to ID ya konti ya bisono 64.
+error_password_text|Sadila mot de passe yina me luta ve 1024 octets.
+error_password|Zina ya musadi to mot de passe kele mbote ve.
+error_file_password|Mot de passe ya fichier kele mbote ve.
+error_unavailable|Serveur yai ke pesa ntete ve kukota na mot de passe. Kima mosi ve me soba na aparele yai.
+error_username_taken|Zina ya musadi yina kele ve.
+error_username_premium|Bo fwete sumba zina ya musadi yina na ndambu. Pona yankaka.
+error_username_mismatch|Konti yai kele dezia ti zina ya musadi yankaka.
+error_password_exists|Konti yai kele dezia ti mot de passe na serveur yai. Kota kaka.
+error_no_password|Konti yai kele ntete ve ti mot de passe na serveur yai. Sala mosi ntete.
+error_wrong_key|Fungula yai kele ya konti yankaka.
+error_expired|Kukota me baka ntangu mingi. Sonika diaka mot de passe na nge.
+error_format|Fichier yai kele ve fungula ya Entity.
+error_node|Bo me kuka ve kukuma na serveur. Meka diaka.
+key_saved|Bo me bumba fungula
+password_changed|Bo me soba mot de passe. Baparele yankaka me basika.
+signed_out|Nge me basika
+signed_out_offline|Nge me basika na aparele yai. Bo me kuka ve kukuma na serveur sambu na kumanisa session.
+device_pin|PIN ya aparele
+pin_on|Ke sala
+pin_off_state|Ke sala ve
+pin_setup_title|Tula PIN ya aparele
+pin_change_title|Soba PIN ya aparele
+unlock_title|Kangula Entity
+pin_intro|Ke kangula Entity na aparele yai. Na nima ya PIN 5 ya mbi, aparele yai ta zola diaka fichier ya fungula na nge.
+pin|PIN
+pin_confirm|Ndima PIN
+pin_current|PIN ya ntangu yai
+pin_new|PIN ya mpa
+set_pin|Tula PIN
+save_pin|Bumba PIN
+turn_off_pin|Zima PIN
+unlock|Kangula
+forgot_pin|Nge me vila PIN?
+pin_recovery_title|PIN ya aparele me vila
+pin_recovery_message|Kotisa fichier ya fungula na nge sambu na kusadila diaka konti yai awa. Na nima PIN ta zima.
+locked_message|Sonika PIN ya aparele sambu na kusadila konti yai.
+error_pin|PIN ya mbi. Bamekele ya me bikala: %s
+error_pin_format|Sadila bantalu 4 tii 12.
+error_pin_mismatch|Ba PIN ke wakana ve.
+error_device|Aparele yai lenda bumba PIN ve sesepi. Meka diaka.
+pin_locked|Ba PIN ya mbi me luta. Kotisa fichier ya fungula na nge sambu na kusadila diaka konti yai awa.
+pin_set|Bo me tula PIN
+pin_changed|Bo me soba PIN
+pin_off|Bo me zima PIN

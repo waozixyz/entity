@@ -16,22 +16,12 @@ account_guest|Wala sing account sa sini nga device
 account_local|Ang account gin-save sa sini nga device
 account_create|Maghimo sang account
 account_sign_out|Mag-sign out
-account_create_message|Maghimo sang bag-o nga account?
-account_sign_out_message|I-back up anay ang imo yabi. Kon wala sing backup ukon iban pa nga naka-sign-in nga device indi ka maka-sign in liwat.
 account_changed|Ang napili nga account nagbag-o. Buksi liwat ini nga screen antes magpadayon.
 account_read_error|Indi mabasa ukon ma-validate ang na-save nga account. Ang mga file sini gintipigan.
 account_write_error|Indi ma-save ang pagbag-o sang account.
 cancel|Kanselahon
-backup_title|I-back up ang account
 backup_password|Password
-backup_repeat|Balika ang password
-backup_policy|Maggamit sang indi magnubo sa 8 ka karakter, isa ka gamay nga letra kag isa ka numero.
-backup_prepare|Maghanda sang backup
-backup_confirm|Ibalik ini nga account?
-backup_ready|Handa na nga magluwas
-backup_saved|Na-save ang backup
 backup_working|Nagatrabaho...
-backup_error|Indi matapos ang operasyon. Tan-awa ang file kag password, dayon tilawi liwat.
 nodes|Mga node
 node_add|Magdugang sang node
 node_address|Adres sang node
@@ -39,10 +29,6 @@ node_default|Default nga node
 node_make_default|Himua nga default
 node_remove|Kuhaa ang node
 node_invalid|Indi balido ang adres sang node
-backup_online_absent|Wala sang online nga backup
-backup_online_check|Usisaa ang online nga backup
-backup_online_remove|Kuhaa ang online nga backup
-backup_status_error|Wala mausisa ang online nga backup.
 backup_code_invalid|Sala ang code.
 backup_code_wait|Sobra na kadamo ang mga pagtilaw. Tilawi liwat sa ulihi.
 sign_in|Mag-sign in
@@ -62,3 +48,74 @@ look_size|Kadakuon sang teksto
 look_contrast|Mataas nga kontrast
 look_motion|Buhini ang paghulag
 look_reset|Ibalik ang tema
+server|Server
+name_or_id|Username ukon account ID
+show|Ipakita
+hide|Tagua
+show_password|Ipakita ang password
+hide_password|Tagua ang password
+need_key_title|Dal-a ang imo private key
+need_key_message|Ginbaton ang password. I-import ang imo key agod mabuksan ang imo data sa sini nga device.
+back_to_sign_in|Balik sa pag-sign in
+import_choose|Pilia ang imo Entity key file.
+import_file|Napili nga file
+import_confirm|Gamita ini nga key
+key_file_password|Password sang file
+export_key|I-export ang private key
+export_note|Bisan sin-o nga may file makagamit sang imo identidad.
+change_password|Bag-uha ang password
+current_password|Karon nga password
+new_password|Bag-o nga password
+save_password|Luwasa ang password
+two_factor_title|I-verify ang pag-sign in
+two_factor_code|Code sang authenticator ukon recovery code
+verify|I-verify
+sign_out_title|Mag-sign out?
+sign_out_kept|Mauntat ang sync sa sini nga device. Magpabilin diri ang imo key, protektado.
+device_group|Sa sini nga device
+error_origin|Isulod ang address sang server, pareho sang https://api.waozi.xyz.
+error_name|Gamita ang 4 tubtob 32 ka letra, numero ukon underscore, ukon account ID nga may 64 ka karakter.
+error_password_text|Gamita ang password nga indi magsobra sa 1024 bytes.
+error_password|Sala ang username ukon password.
+error_file_password|Sala ang password sang file.
+error_unavailable|Ini nga server wala pa sing pag-sign in paagi sa password. Wala sing nabag-o sa sini nga device.
+error_username_taken|Indi available ina nga username.
+error_username_premium|Kinahanglan baklon nga bulag ina nga username. Magpili sang iban.
+error_username_mismatch|Ini nga account may iban na nga username.
+error_password_exists|Ini nga account may password na sa sini nga server. Mag-sign in na lang.
+error_no_password|Ini nga account wala pa sing password sa sini nga server. Maghimo anay sang isa.
+error_wrong_key|Ini nga key iya sang iban nga account.
+error_expired|Madugay gid ang pag-sign in. Isulod liwat ang imo password.
+error_format|Ini nga file indi Entity key.
+error_node|Indi maabot ang server. Tilawi liwat.
+key_saved|Naluwas ang key
+password_changed|Nabag-o ang password. Na-sign out ang iban nga device.
+signed_out|Naka-sign out
+signed_out_offline|Naka-sign out sa sini nga device. Indi maabot ang server agod tapuson ang session.
+device_pin|PIN sang device
+pin_on|Naka-on
+pin_off_state|Naka-off
+pin_setup_title|Ibutang ang PIN sang device
+pin_change_title|Bag-uha ang PIN sang device
+unlock_title|Buksi ang Entity
+pin_intro|Nagabukas sang Entity sa sini nga device. Pagkatapos sang 5 ka sala nga PIN, kinahanglan liwat sang sini nga device ang imo key file.
+pin|PIN
+pin_confirm|Kumpirmaha ang PIN
+pin_current|Karon nga PIN
+pin_new|Bag-o nga PIN
+set_pin|Ibutang ang PIN
+save_pin|Luwasa ang PIN
+turn_off_pin|Patya ang PIN
+unlock|Buksi
+forgot_pin|Nalipatan ang PIN?
+pin_recovery_title|Nalipatan ang PIN sang device
+pin_recovery_message|I-import ang imo key file agod magamit liwat diri ini nga account. Dayon mapatay ang PIN.
+locked_message|Isulod ang PIN sang device agod magamit ini nga account.
+error_pin|Sala nga PIN. Nabilin nga tilaw: %s
+error_pin_format|Gamita ang 4 tubtob 12 ka numero.
+error_pin_mismatch|Indi pareho ang mga PIN.
+error_device|Indi makatipig sang PIN ini nga device subong. Tilawi liwat.
+pin_locked|Madamo gid nga sala nga PIN. I-import ang imo key file agod magamit liwat diri ini nga account.
+pin_set|Nabutang ang PIN
+pin_changed|Nabag-o ang PIN
+pin_off|Napatay ang PIN

@@ -16,22 +16,12 @@ account_guest|Тиде ӱзгарыште аккаунт уке
 account_local|Тиде ӱзгарыште аралыме шотышто
 account_create|Аккаунтым ышташ
 account_sign_out|Лӱмын лекташ
-account_create_message|У аккаунтым ышташ?
-account_sign_out_message|Ончыч шке ключым резервироватлыза. Резерв копий деч посна але вес пурымо ӱзгар деч посна те угыч пураш ок лий.
 account_changed|Ойырен налме аккаунт вашталтын. Умбакыже ыштыме деч ончыч тиде экраным угыч почса.
 account_read_error|Аралыме шотышто лудын але терген кертдыме. Тудын файлыже-влак аралалт кодыныт.
 account_write_error|Аккаунт вашталтышым арален кодаш ок лий.
 cancel|Отменить
-backup_title|Резервный копийлан аккаунт
 backup_password|Шолыпмут
-backup_repeat|Парольым угыч
-backup_policy|8 символ деч шагал огыл, изи буквам да цифрым кучылтман.
-backup_prepare|Резерв копийым ямдылаш
-backup_confirm|Тиде шотышто пӧртылташ?
-backup_ready|Арален кодаш ямде
-backup_saved|Резерв копий арален
 backup_working|Паша…
-backup_error|Операцийым ыштен пытарен кертын огыл. Файл ден шолыпмутым тергыза, вара угыч тӧчен ончо.
 nodes|Узел-влак
 node_add|Узелым ешараш
 node_address|Узелын адресше
@@ -39,10 +29,6 @@ node_default|Тӱҥ узел
 node_make_default|Тӱҥлан шындаш
 node_remove|Узелым кораҥдаш
 node_invalid|Узелын адресше чын огыл
-backup_online_absent|Интернетыште аралыме копий уке
-backup_online_check|Интернетыште аралыме копийым тергаш
-backup_online_remove|Интернетыште аралыме копийым кораҥдаш
-backup_status_error|Интернетыште аралыме копийым тергаш огеш лий.
 backup_code_invalid|Код чын огыл.
 backup_code_wait|Шукерте тыршеныт. Вара угыч тыршыза.
 sign_in|Пураш
@@ -62,3 +48,74 @@ look_size|Текстын кугытшо
 look_contrast|Кугу ойыртем
 look_motion|Тарваныжым иземдаш
 look_reset|Темым угыч шындаш
+server|Сервер
+name_or_id|Кучылтышын лӱмжӧ але шотын ID-же
+show|Ончыкташ
+hide|Шылташ
+show_password|Шолыпмутым ончыкташ
+hide_password|Шолыпмутым шылташ
+need_key_title|Шке шолып тӱҥжым кондыза
+need_key_message|Шолыпмут пеҥгыдемдалтын. Тиде устройствышто шке данныйым почаш тӱҥым импортироватлыза.
+back_to_sign_in|Пурымашке пӧртылаш
+import_choose|Entity тӱҥ файлым ойыраш.
+import_file|Ойырымо файл
+import_confirm|Тиде тӱҥым кучылташ
+key_file_password|Файлын шолыпмутшо
+export_key|Шолып тӱҥым экспортироватлаш
+export_note|Файл кӧн уло, тудо тендан шкендым кучылт кертеш.
+change_password|Шолыпмутым вашталташ
+current_password|Кызытсе шолыпмут
+new_password|У шолыпмут
+save_password|Шолыпмутым аралаш
+two_factor_title|Пурымашым пеҥгыдемдаш
+two_factor_code|Аутентификатор але мӧҥгеш пӧртымӧ код
+verify|Пеҥгыдемдаш
+sign_out_title|Лекташ?
+sign_out_kept|Тиде устройствышто синхронизаций чарна. Тендан тӱҥ тыште аралалтын кодеш.
+device_group|Тиде устройствышто
+error_origin|Серверын адресшым пуртыза, мутлан https://api.waozi.xyz.
+error_name|4-ч 32 марте буква, цифр але ӱлыл корно, але 64 символан шот ID-м кучылтса.
+error_password_text|1024 байт деч шуко огыл шолыпмутым кучылтса.
+error_password|Кучылтышын лӱмжӧ але шолыпмут чын огыл.
+error_file_password|Файлын шолыпмутшо чын огыл.
+error_unavailable|Тиде сервер шолыпмут дене пурымашым але огеш темле. Тиде устройствышто нимат вашталтын огыл.
+error_username_taken|Тиде кучылтышын лӱмжӧ яра огыл.
+error_username_premium|Тиде кучылтышын лӱмжым посна налман. Вес лӱмым ойыраш.
+error_username_mismatch|Тиде шотын вес кучылтышын лӱмжӧ уло.
+error_password_exists|Тиде шотын тиде серверыште шолыпмутшо уло. Тудын олмеш пурыза.
+error_no_password|Тиде шотын тиде серверыште шолыпмутшо але уке. Ондак тудым ыштыза.
+error_wrong_key|Тиде тӱҥ вес шотлан лиеш.
+error_expired|Пурымаш пеш кужун шуйнен. Шолыпмутым угыч пуртыза.
+error_format|Тиде файл Entity тӱҥ огыл.
+error_node|Сервер дене кылым ышташ ыш лий. Угыч тӧчыза.
+key_saved|Тӱҥ аралалтын
+password_changed|Шолыпмут вашталтын. Вес устройстве гыч лектын.
+signed_out|Те лекында
+signed_out_offline|Те тиде устройстве гыч лекында. Сеансым мучашлаш сервер дене кылым ышташ ыш лий.
+device_pin|Устройствын PIN-кодшо
+pin_on|Чӱктымӧ
+pin_off_state|Йӧртымӧ
+pin_setup_title|Устройствын PIN-кодшым шындаш
+pin_change_title|Устройствын PIN-кодшым вашталташ
+unlock_title|Entity-м почаш
+pin_intro|Тиде устройствышто Entity-м почеш. 5 йоҥылыш PIN-код деч вара тиде устройствылан тендан тӱҥ файл угыч кӱлеш.
+pin|PIN-код
+pin_confirm|PIN-кодым пеҥгыдемдаш
+pin_current|Кызытсе PIN-код
+pin_new|У PIN-код
+set_pin|PIN-кодым шындаш
+save_pin|PIN-кодым аралаш
+turn_off_pin|PIN-кодым йӧрташ
+unlock|Почаш
+forgot_pin|PIN-кодым монденда?
+pin_recovery_title|Устройствын PIN-кодшо мондалтын
+pin_recovery_message|Тиде шотым тыште угыч кучылташ тӱҥ файлым импортироватлыза. Вара PIN-код йӧралтеш.
+locked_message|Тиде шотым кучылташ устройствын PIN-кодшым пуртыза.
+error_pin|PIN-код йоҥылыш. Кодшо тӧчымаш: %s
+error_pin_format|4-ч 12 марте цифрым кучылтса.
+error_pin_mismatch|PIN-код-влак ик семын огытыл.
+error_device|Тиде устройство кызыт PIN-кодым арален ок керт. Угыч тӧчыза.
+pin_locked|Йоҥылыш PIN-код-влак пеш шуко. Тиде шотым тыште угыч кучылташ тӱҥ файлым импортироватлыза.
+pin_set|PIN-код шындалтын
+pin_changed|PIN-код вашталтын
+pin_off|PIN-код йӧралтын

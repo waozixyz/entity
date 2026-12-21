@@ -16,22 +16,12 @@ account_guest|هیچ ئەکاونتێک لەم ئامێرەدا نییە
 account_local|ئەکاونتەکە لەسەر ئەم ئامێرە پاشەکەوت کراوە
 account_create|دروستکردنی ئەکاونت
 account_sign_out|دەرچوون
-account_create_message|دروستکردنی ئەکاونتێکی نوێ؟
-account_sign_out_message|سەرەتا کلیلەکەت پاشەکەوت بکە. بەبێ پاشەکەوت یان ئامێرێکی تری چوونەژوورەوە ناتوانیت بچیتەوە ژوورەوە.
 account_changed|ئەکاونتی هەڵبژێردراو گۆڕاوە. پێش بەردەوام بوون ئەم شاشەیە بکەرەوە.
 account_read_error|نەیتوانی ئەژمێری پاشەکەوتکراو بخوێنێتەوە یان پشتڕاستی بکاتەوە. فایلەکانی پارێزراون.
 account_write_error|نەتوانرا گۆڕانکاری ئەکاونتەکە پاشەکەوت بکات.
 cancel|هەڵوەشاندنەوە
-backup_title|ئەکاونتی پاشەکەوتکردن
 backup_password|وشەی نهێنی
-backup_repeat|وشەی نهێنی دووبارە بکەرەوە
-backup_policy|بەلایەنی کەمەوە 8 پیت و پیتێکی بچووک و ژمارەیەک بەکاربهێنە.
-backup_prepare|ئامادەکردنی پاشەکەوت
-backup_confirm|ئەم ئەکاونتە گەڕاندەوە؟
-backup_ready|ئامادەیە بۆ پاشەکەوتکردن
-backup_saved|پاشەکەوتەکە پاشەکەوت کراوە
 backup_working|کارکردن...
-backup_error|نەیتوانی نەشتەرگەرییەکە تەواو بکات. فایل و وشەی نهێنی بپشکنە، پاشان هەوڵبدەرەوە.
 nodes|گرێکان
 node_add|زیادکردنی گرێ
 node_address|ناونیشانی گرێ
@@ -39,10 +29,6 @@ node_default|گرێی بنەڕەت
 node_make_default|دانان وەک بنەڕەت
 node_remove|لابردنی گرێ
 node_invalid|ناونیشانی گرێ نادروستە
-backup_online_absent|هیچ پاشەکەوتێکی سەرهێڵ نییە
-backup_online_check|پاشەکەوتی سەرهێڵ بپشکنە
-backup_online_remove|پاشەکەوتی سەرهێڵ بسڕەوە
-backup_status_error|پشکنینی پاشەکەوتی سەرهێڵ سەرکەوتوو نەبوو.
 backup_code_invalid|کۆدەکە دروست نییە.
 backup_code_wait|هەوڵەکان زۆرن. دواتر دووبارە هەوڵ بدەوە.
 sign_in|چوونەژوورەوە
@@ -62,3 +48,74 @@ look_size|قەبارەی دەق
 look_contrast|کۆنتراستی بەرز
 look_motion|کەمکردنەوەی جووڵە
 look_reset|ڕێکخستنەوەی ڕووکار
+server|ڕاژەکار
+name_or_id|ناوی بەکارهێنەر یان ناسنامەی ئەکاونت
+show|پیشاندان
+hide|شاردنەوە
+show_password|پیشاندانی وشەی نهێنی
+hide_password|شاردنەوەی وشەی نهێنی
+need_key_title|کلیلە تایبەتەکەت بهێنە
+need_key_message|وشەی نهێنی پەسەند کرا. کلیلەکەت بهێنە بۆ کردنەوەی زانیارییەکانت لەسەر ئەم ئامێرە.
+back_to_sign_in|گەڕانەوە بۆ چوونەژوورەوە
+import_choose|فایلی کلیلی Entity ـەکەت هەڵبژێرە.
+import_file|فایلی هەڵبژێردراو
+import_confirm|بەکارهێنانی ئەم کلیلە
+key_file_password|وشەی نهێنی فایل
+export_key|هەناردەکردنی کلیلی تایبەت
+export_note|هەر کەسێک ئەم فایلەی هەبێت دەتوانێت ناسنامەکەت بەکاربهێنێت.
+change_password|گۆڕینی وشەی نهێنی
+current_password|وشەی نهێنی ئێستا
+new_password|وشەی نهێنی نوێ
+save_password|پاشەکەوتکردنی وشەی نهێنی
+two_factor_title|پشتڕاستکردنەوەی چوونەژوورەوە
+two_factor_code|کۆدی سەلماندن یان کۆدی گەڕاندنەوە
+verify|پشتڕاستکردنەوە
+sign_out_title|دەرچوون؟
+sign_out_kept|هاوکاتکردن لەسەر ئەم ئامێرە دەوەستێت. کلیلەکەت لێرە دەمێنێتەوە، پارێزراو.
+device_group|لەسەر ئەم ئامێرە
+error_origin|ناونیشانی ڕاژەکارێک بنووسە، وەک https://api.waozi.xyz.
+error_name|4 بۆ 32 پیت، ژمارە یان هێڵی ژێرەوە بەکاربهێنە، یان ناسنامەی ئەکاونتێکی 64 نیشانەیی.
+error_password_text|وشەیەکی نهێنی بەکاربهێنە کە زیاتر نەبێت لە 1024 بایت.
+error_password|ناوی بەکارهێنەر یان وشەی نهێنی هەڵەیە.
+error_file_password|وشەی نهێنی فایلەکە هەڵەیە.
+error_unavailable|ئەم ڕاژەکارە هێشتا چوونەژوورەوە بە وشەی نهێنی پێشکەش ناکات. هیچ شتێک لەسەر ئەم ئامێرە نەگۆڕا.
+error_username_taken|ئەو ناوی بەکارهێنەرە بەردەست نییە.
+error_username_premium|ئەو ناوی بەکارهێنەرە دەبێت بە جیا بکڕدرێت. یەکێکی تر هەڵبژێرە.
+error_username_mismatch|ئەم ئەکاونتە پێشتر ناوێکی بەکارهێنەری جیاوازی هەیە.
+error_password_exists|ئەم ئەکاونتە پێشتر وشەی نهێنی لەسەر ئەم ڕاژەکارە هەیە. لەجیاتی ئەوە بچۆ ژوورەوە.
+error_no_password|ئەم ئەکاونتە هێشتا وشەی نهێنی لەسەر ئەم ڕاژەکارە نییە. سەرەتا یەکێک دروست بکە.
+error_wrong_key|ئەم کلیلە هی ئەکاونتێکی ترە.
+error_expired|چوونەژوورەوە زۆری خایاند. دووبارە وشەی نهێنییەکەت بنووسە.
+error_format|ئەم فایلە کلیلی Entity نییە.
+error_node|نەتوانرا بگاتە ڕاژەکار. دووبارە هەوڵ بدەرەوە.
+key_saved|کلیل پاشەکەوت کرا
+password_changed|وشەی نهێنی گۆڕا. ئامێرەکانی تر دەرکران.
+signed_out|دەرچوویت
+signed_out_offline|لەسەر ئەم ئامێرە دەرچوویت. نەتوانرا بگاتە ڕاژەکار بۆ کۆتاییهێنان بە دانیشتنەکە.
+device_pin|PIN ی ئامێر
+pin_on|کارا
+pin_off_state|ناکارا
+pin_setup_title|دانانی PIN ی ئامێر
+pin_change_title|گۆڕینی PIN ی ئامێر
+unlock_title|کردنەوەی قوفڵی Entity
+pin_intro|قوفڵی Entity لەسەر ئەم ئامێرە دەکاتەوە. دوای 5 PIN ی هەڵە، ئەم ئامێرە دووبارە پێویستی بە فایلی کلیلەکەت دەبێت.
+pin|PIN
+pin_confirm|پشتڕاستکردنەوەی PIN
+pin_current|PIN ی ئێستا
+pin_new|PIN ی نوێ
+set_pin|دانانی PIN
+save_pin|پاشەکەوتکردنی PIN
+turn_off_pin|کوژاندنەوەی PIN
+unlock|کردنەوەی قوفڵ
+forgot_pin|PIN ت لەبیر چووە؟
+pin_recovery_title|PIN ی ئامێر لەبیرچوو
+pin_recovery_message|فایلی کلیلەکەت بهێنە بۆ ئەوەی دووبارە ئەم ئەکاونتە لێرە بەکاربهێنیت. دواتر PIN دەکوژێتەوە.
+locked_message|PIN ی ئامێر بنووسە بۆ بەکارهێنانی ئەم ئەکاونتە.
+error_pin|PIN هەڵەیە. هەوڵە ماوەکان: %s
+error_pin_format|4 بۆ 12 ژمارە بەکاربهێنە.
+error_pin_mismatch|PIN ەکان وەک یەک نین.
+error_device|ئەم ئامێرە ئێستا ناتوانێت PIN هەڵبگرێت. دووبارە هەوڵ بدەرەوە.
+pin_locked|PIN ی هەڵە زۆرن. فایلی کلیلەکەت بهێنە بۆ ئەوەی دووبارە ئەم ئەکاونتە لێرە بەکاربهێنیت.
+pin_set|PIN دانرا
+pin_changed|PIN گۆڕا
+pin_off|PIN کوژایەوە

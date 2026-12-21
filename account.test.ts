@@ -1,0 +1,862 @@
+// Offline account-management flows against a simulated Mesh node: real ML-DSA
+// keys and Argon2id, in-memory documents, a scripted file picker. Synthetic
+// identities only. Run: ../../ziran/ziran run account.test.ts
+import { parseJson, print, randomId } from "ziran";
+import { start, poll, cancel } from "ziran/argon2id/derive";
+import { decodeHex, encodeHex } from "ziran/bytes/hex";
+import { digestSha256, sha256 } from "ziran/crypto/sha256";
+import type { Picker, Result as FileResult } from "ziran/files/text";
+import type { Request, Result } from "ziran/http/text";
+import { isObject } from "ziran/json/json";
+import { decodeUtf8, encodeUtf8 } from "ziran/text/utf8";
+import { clientIdentity } from "ziran/mesh/client-id";
+import { createKeys } from "ziran/mesh/keys";
+import type { AccountKeys } from "ziran/mesh/keys";
+import type { BoundSession } from "ziran/mesh/login";
+import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
+import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
+import type { RemovableDocuments } from "ziran/storage/documents";
+import { accountStore } from "./account/store";
+import { keyFileKind, openKeyFile } from "./account/key-file";
+import { keyFormats } from "./tests/key-formats";
+import type { AccountStore } from "./account/store";
+import {
+  accountLocked,
+  accountOwner,
+  accountStatus,
+  connectAccounts,
+  pollAccounts,
+  refreshAccount,
+  syncScope
+} from "./account/state";
+import {
+  codeInput,
+  confirmImport,
+  disablePin,
+  forgotPin,
+  openPin,
+  openUnlock,
+  pinConfirmInput,
+  pinEnabled,
+  pinInput,
+  pinNewInput,
+  submitPinChange,
+  submitPinSetup,
+  submitUnlock,
+  confirmSignOut,
+  connectServer,
+  enrolledHere,
+  exportKey,
+  importKey,
+  importedId,
+  nameText,
+  newPasswordInput,
+  openChangePassword,
+  openSignIn,
+  openSignOut,
+  openSignUp,
+  originText,
+  passwordInput,
+  pollServer,
+  serverBusy,
+  serverError,
+  serverNotice,
+  serverScreen,
+  submitChangePassword,
+  submitCode,
+  submitSignIn,
+  submitSignUp,
+  usernameLocked
+} from "./account/server";
+
+// Signals change behind calls; read them through a function, not a narrowed path.
+function notice(): string {
+  return serverNotice.value;
+}
+
+function check(value: boolean, message: string): void {
+  if (!value) {
+    throw new Error(message);
+  }
+}
+
+const keys = { generate, publicKey, sign, verify };
+const origin = "http://127.0.0.1:8930";
+
+// ---- In-memory private documents --------------------------------------------
+
+function memory(): RemovableDocuments & { files: { [name: string]: string } } {
+  const files: { [name: string]: string } = {};
+  const settled = { done: () => true, failed: () => false, conflict: () => false };
+  const conflicted = { done: () => false, failed: () => false, conflict: () => true };
+  function matches(name: string, expected: { missing?: boolean; text?: string }) {
+    const present = Object.prototype.hasOwnProperty.call(files, name);
+    return expected.missing === true ? !present : present && files[name] === expected.text;
+  }
+  return {
+    files,
+    ready: () => true,
+    failed: () => false,
+    read: (name: string) =>
+      Object.prototype.hasOwnProperty.call(files, name)
+        ? { ok: true, missing: false, text: files[name] }
+        : { ok: true, missing: true, text: "" },
+    write: (name: string, text: string) => {
+      files[name] = text;
+      return settled;
+    },
+    remove: (name: string) => {
+      delete files[name];
+      return settled;
+    },
+    writeIf: (name: string, text: string, expected: { missing?: boolean; text?: string }) => {
+      if (!matches(name, expected)) {
+        return conflicted;
+      }
+      files[name] = text;
+      return settled;
+    },
+    removeIf: (name: string, expected: { missing?: boolean; text?: string }) => {
+      if (!matches(name, expected)) {
+        return conflicted;
+      }
+      delete files[name];
+      return settled;
+    }
+  };
+}
+
+// ---- Simulated node ---------------------------------------------------------
+
+interface Credential {
+  salt: string;
+  verifier: string;
+  operation: string;
+}
+interface NodeAccount {
+  publicKey: string;
+  alias: string;
+  credential?: Credential;
+  twoFactor: boolean;
+}
+
+const node = {
+  capability: true,
+  accounts: {} as { [id: string]: NodeAccount },
+  grants: {} as {
+    [grant: string]: { account: string; client: string; origin: string; expires: number; used: boolean };
+  },
+  sessions: {} as { [token: string]: { account: string; client: string } },
+  nonces: {} as { [nonce: string]: boolean },
+  dropNext: "",
+  time: 1000,
+  log: [] as string[]
+};
+
+function nodeAccount(name: string): string {
+  const lower = name.toLowerCase();
+  if (node.accounts[lower] !== undefined) {
+    return lower;
+  }
+  for (const id in node.accounts) {
+    if (node.accounts[id].alias === lower) {
+      return id;
+    }
+  }
+  return "";
+}
+
+function json(status: number, value: unknown): { status: number; body: string } {
+  return { status, body: JSON.stringify(value) };
+}
+
+function header(request: Request, name: string): string {
+  const headers = request.headers as { name: string; value: string }[];
+  for (let i = 0; i < headers.length; i++) {
+    if (headers[i].name === name) {
+      return headers[i].value;
+    }
+  }
+  return "";
+}
+
+function hashHex(hex: string): string {
+  const bytes = decodeHex(hex);
+  return bytes === undefined ? "" : encodeHex(digestSha256(bytes) as number[]);
+}
+
+function signedBy(request: Request, path: string, account: string, publicKey: string): boolean {
+  const body = request.body as string;
+  const signature = header(request, "X-Mesh-Signature");
+  for (const nonce in node.nonces) {
+    const message =
+      "mesh-sync-v1\nPOST\n" + path + "\n" + sha256(body) + "\n" + nonce + "\n";
+    const checked = verify(publicKey, message, signature);
+    if (checked.ok && checked.valid) {
+      delete node.nonces[nonce];
+      return header(request, "X-Mesh-User") === account;
+    }
+  }
+  return false;
+}
+
+function issue(account: string, client: string) {
+  const token = "token-" + randomId();
+  node.sessions[token] = { account, client };
+  return json(200, {
+    status: "ok",
+    account_id: account,
+    auth_token: token,
+    expires_in_seconds: 3600,
+    server_time: node.time,
+    account_alias: node.accounts[account].alias,
+    profile_icon: 0
+  });
+}
+
+function handle(request: Request): { status: number; body: string } {
+  const url = request.url as string;
+  const path = url.slice(origin.length);
+  node.log.push(request.method + " " + path.split("?")[0]);
+  if (path === "/api/v1/node") {
+    return json(200, {
+      status: "ok",
+      capabilities: node.capability ? ["sync", "account-password-v1"] : ["sync"]
+    });
+  }
+  if (!node.capability && path.startsWith("/api/v1/account/password")) {
+    return { status: 405, body: "Method Not Allowed" };
+  }
+  if (path.startsWith("/api/v1/sync/challenge")) {
+    const nonce = randomId() + randomId();
+    node.nonces[nonce] = true;
+    return json(200, { nonce, expires_in_seconds: 60 });
+  }
+  const parsed = request.body === "" ? undefined : parseJson(request.body as string);
+  const body = parsed !== undefined && parsed.ok && isObject(parsed.value) ? parsed.value : {};
+  if (path === "/api/v1/account/password/salt") {
+    const id = nodeAccount(body.name as string);
+    const credential = id === "" ? undefined : node.accounts[id].credential;
+    return json(200, { salt: credential !== undefined ? credential.salt : "00".repeat(16) });
+  }
+  if (path === "/api/v1/account/password/verify") {
+    const id = nodeAccount(body.name as string);
+    const credential = id === "" ? undefined : node.accounts[id].credential;
+    if (credential === undefined || hashHex(body.proof as string) !== credential.verifier) {
+      return json(401, { error: "invalid password" });
+    }
+    const grant = (randomId() + randomId()).slice(0, 43);
+    node.grants[grant] = {
+      account: id,
+      client: body.client_id as string,
+      origin: body.origin as string,
+      expires: node.time + 300,
+      used: false
+    };
+    return json(200, { account_id: id, alias: node.accounts[id].alias, grant, expires_at: node.time + 300 });
+  }
+  if (path === "/api/v1/sync/login") {
+    const id = body.user_id_hash as string;
+    const account = node.accounts[id];
+    const key = account === undefined ? (body.public_key as string) : account.publicKey;
+    if (!signedBy(request, path, id, key)) {
+      return json(401, { error: "invalid signature" });
+    }
+    if (account !== undefined && account.twoFactor && header(request, "X-Mesh-2FA") === "") {
+      return json(401, { error: "2fa_required" });
+    }
+    if (typeof body.password_grant === "string") {
+      const grant = node.grants[body.password_grant];
+      if (
+        grant === undefined ||
+        grant.used ||
+        grant.expires <= node.time ||
+        grant.account !== id ||
+        grant.client !== body.client_id ||
+        grant.origin !== origin
+      ) {
+        return json(401, { error: "invalid password grant" });
+      }
+      grant.used = true;
+    }
+    if (account === undefined) {
+      node.accounts[id] = { publicKey: key, alias: "", twoFactor: false };
+    }
+    return issue(id, body.client_id as string);
+  }
+  if (path === "/api/v1/account/password") {
+    const id = body.user_id_hash as string;
+    if (!signedBy(request, path, id, body.public_key as string)) {
+      return json(401, { error: "invalid signature" });
+    }
+    let account = node.accounts[id];
+    if (account !== undefined && account.twoFactor && header(request, "X-Mesh-2FA") === "") {
+      return json(401, { error: "2fa_required" });
+    }
+    const verifier = hashHex(body.proof as string);
+    const username = body.username as string;
+    if (account !== undefined && account.credential !== undefined) {
+      const same =
+        account.credential.operation === body.operation_id &&
+        account.credential.verifier === verifier;
+      return same ? issue(id, body.client_id as string) : json(409, { error: "password exists" });
+    }
+    if (username !== "") {
+      const owner = nodeAccount(username);
+      if (owner !== "" && owner !== id) {
+        return json(409, { error: "username taken" });
+      }
+      if (account !== undefined && account.alias !== "" && account.alias !== username) {
+        return json(409, { error: "username mismatch" });
+      }
+    }
+    if (account === undefined) {
+      account = { publicKey: body.public_key as string, alias: "", twoFactor: false };
+      node.accounts[id] = account;
+    }
+    if (username !== "") {
+      account.alias = username;
+    }
+    account.credential = {
+      salt: body.salt as string,
+      verifier,
+      operation: body.operation_id as string
+    };
+    const reply = issue(id, body.client_id as string);
+    if (node.dropNext === "enroll") {
+      node.dropNext = "";
+      return { status: 502, body: "" };
+    }
+    return reply;
+  }
+  if (path === "/api/v1/account/password/change") {
+    const id = body.user_id_hash as string;
+    const account = node.accounts[id];
+    if (account === undefined || !signedBy(request, path, id, account.publicKey)) {
+      return json(401, { error: "invalid signature" });
+    }
+    if (account.twoFactor && header(request, "X-Mesh-2FA") === "") {
+      return json(401, { error: "2fa_required" });
+    }
+    if (account.credential === undefined) {
+      return json(404, { error: "no password" });
+    }
+    if (hashHex(body.proof as string) !== account.credential.verifier) {
+      return json(401, { error: "invalid password" });
+    }
+    account.credential = {
+      salt: body.salt as string,
+      verifier: hashHex(body.new_proof as string),
+      operation: body.operation_id as string
+    };
+    for (const grant in node.grants) {
+      if (node.grants[grant].account === id) {
+        delete node.grants[grant];
+      }
+    }
+    for (const token in node.sessions) {
+      if (node.sessions[token].account === id && node.sessions[token].client !== body.client_id) {
+        delete node.sessions[token];
+      }
+    }
+    return json(200, { status: "ok" });
+  }
+  if (path === "/api/v1/sync/logout") {
+    const token = header(request, "Authorization").slice(7);
+    if (node.sessions[token] === undefined) {
+      return json(401, { error: "invalid bearer token" });
+    }
+    delete node.sessions[token];
+    return json(200, { status: "ok" });
+  }
+  return { status: 404, body: '{"error":"not found"}' };
+}
+
+function transport() {
+  const replies: { status: number; body: string }[] = [];
+  return {
+    start: (request: Request): Result => {
+      replies.push(handle(request));
+      return { state: "started", id: replies.length } as Result;
+    },
+    poll: (id: number): Result =>
+      ({ state: "done", status: replies[id - 1].status, body: replies[id - 1].body }) as Result,
+    cancel: (): Result => ({ state: "cancelled" }) as Result
+  };
+}
+
+// ---- Scripted picker --------------------------------------------------------
+
+const picker = { title: "t", confirm: "c", cancel: "x", types: [] };
+let nextOpen = "",
+  nextName = "",
+  saved = "",
+  savedName = "",
+  pickerId = 0;
+const pickerResults: FileResult[] = [];
+const files = {
+  openText: (_: Picker): FileResult => {
+    pickerResults.push(
+      nextOpen === ""
+        ? { state: "cancelled" }
+        : { state: "done", name: nextName, text: nextOpen }
+    );
+    pickerId = pickerResults.length;
+    return { state: "started", id: pickerId };
+  },
+  saveText: (_: Picker, name: string, text: string): FileResult => {
+    saved = text;
+    savedName = name;
+    pickerResults.push({ state: "done", name, text: "" });
+    pickerId = pickerResults.length;
+    return { state: "started", id: pickerId };
+  },
+  poll: (id: number): FileResult => pickerResults[id - 1],
+  cancel: (id: number): FileResult => {
+    pickerResults[id - 1] = { state: "cancelled" };
+    return { state: "cancelled" };
+  }
+};
+
+// ---- Harness ----------------------------------------------------------------
+
+// A stand-in device keystore: reversible sealing marks text as protected.
+const vault = {
+  ready: () => true,
+  want: () => undefined,
+  seal: (text: string): string | undefined => "sealed:" + encodeHex(encodeUtf8(text)),
+  open: (text: string): string | undefined => {
+    if (!text.startsWith("sealed:")) {
+      return undefined;
+    }
+    const bytes = decodeHex(text.slice(7));
+    return bytes === undefined ? undefined : decodeUtf8(bytes);
+  }
+};
+
+let storage = memory();
+let store: AccountStore = accountStore(storage, keys, vault);
+const session: { value?: BoundSession } = {};
+
+function device() {
+  storage = memory();
+  store = accountStore(storage, keys, vault);
+  session.value = undefined;
+  const client = clientIdentity(storage, randomId);
+  connectAccounts(store);
+  connectServer({
+    storage,
+    transport: transport(),
+    derivation: { start, poll, cancel },
+    fileDerivation: { start, poll, cancel },
+    keys,
+    random: randomId,
+    client: client.poll,
+    session,
+    now: () => node.time,
+    files,
+    vault
+  });
+  settle();
+}
+
+function settle() {
+  for (let i = 0; i < 200000; i++) {
+    pollAccounts();
+    pollServer();
+    if (!serverBusy.value && accountStatus.value === "ok") {
+      // Let any write started in this round commit.
+      pollAccounts();
+      pollServer();
+      if (!serverBusy.value) {
+        return;
+      }
+    }
+  }
+  throw new Error("flow did not settle at " + serverScreen.value);
+}
+
+function selected(): AccountKeys | undefined {
+  const read = store.read();
+  return read.ok ? read.keys : undefined;
+}
+
+function signUp(name: string, password: string) {
+  openSignUp();
+  check(serverScreen.value === "sign-up", "sign-up opens");
+  originText.value = origin;
+  nameText.value = name;
+  passwordInput.value = password;
+  submitSignUp();
+  settle();
+}
+
+function signIn(name: string, password: string) {
+  openSignIn();
+  check(serverScreen.value === "sign-in", "sign-in opens");
+  originText.value = origin;
+  nameText.value = name;
+  passwordInput.value = password;
+  submitSignIn();
+  settle();
+}
+
+// ---- Flows ------------------------------------------------------------------
+
+function newAccount(): AccountKeys {
+  device();
+  check(accountOwner.value === "", "guest");
+  // A dropped response: the node stored the credential, the client retries.
+  node.dropNext = "enroll";
+  signUp("mira", " short ");
+  check(serverError.value === "node", "dropped response reported: " + serverError.value);
+  check(accountOwner.value === "", "nothing selected before the node answers");
+  const pending = storage.files["account-enrollment.json"];
+  check(pending !== undefined && pending.indexOf('"key"') > 0, "pending identity saved");
+  passwordInput.value = " short ";
+  submitSignUp();
+  settle();
+  check(serverError.value === "", "retry succeeds: " + serverError.value);
+  const keys = selected();
+  check(keys !== undefined, "new identity selected");
+  const owner = (keys as AccountKeys).accountId;
+  check(Object.keys(node.accounts).length === 1, "one identity on the node");
+  check(node.accounts[owner].alias === "mira", "alias claimed");
+  check(storage.files["account-enrollment.json"] === undefined, "pending cleared");
+  check(session.value !== undefined && session.value.accountId === owner, "session kept");
+  check(enrolledHere.value, "enrolled on the preferred node");
+  return keys as AccountKeys;
+}
+
+function collision() {
+  device();
+  signUp("mira", "another");
+  check(serverError.value === "username-taken", "collision: " + serverError.value);
+  check(accountOwner.value === "", "collision keeps the guest");
+  const pending = storage.files["account-enrollment.json"];
+  signUp("mira_two", "another");
+  check(serverError.value === "", "second name works");
+  check(storage.files["account-enrollment.json"] === undefined, "pending done");
+  const created = selected() as AccountKeys;
+  check(pending.indexOf(created.accountId) > 0, "the retry reused the pending identity");
+}
+
+function connectExisting() {
+  device();
+  // An identity that already exists on this device, with records and a context.
+  const made = createKeys(keys);
+  check(made.ok, "local identity");
+  if (!made.ok) {
+    return;
+  }
+  const keyText = writeRecovery({ keys: made.keys, context: "app context" }) as string;
+  storage.files["account.key"] = keyText;
+  storage.files["entity-record.sample"] = "kept";
+  refreshAccount();
+  settle();
+  check(accountOwner.value === made.keys.accountId, "local identity selected");
+  const before = JSON.stringify(storage.files);
+  openSignUp();
+  check(!usernameLocked.value, "no alias yet");
+  originText.value = origin;
+  nameText.value = "local_one";
+  passwordInput.value = "pw";
+  submitSignUp();
+  settle();
+  check(serverError.value === "", "connect: " + serverError.value);
+  check(storage.files["account.key"] === keyText, "key bytes and context unchanged");
+  check(storage.files["entity-record.sample"] === "kept", "records unchanged");
+  const after = JSON.parse(before) as { [name: string]: string };
+  for (const name in after) {
+    check(
+      name.startsWith("entity.") || storage.files[name] === after[name],
+      "document unchanged: " + name
+    );
+  }
+  check(node.accounts[made.keys.accountId].alias === "local_one", "alias kept");
+}
+
+function signInNewDevice(owner: AccountKeys) {
+  device();
+  signIn("mira", "wrong");
+  check(serverError.value === "password", "wrong password: " + serverError.value);
+  signIn("@Mira", " short ");
+  check(serverScreen.value === "need-key", "needs the key");
+  // The grant alone selects nothing and starts no sync.
+  check(accountOwner.value === "" && session.value === undefined, "no key, no session");
+  check(syncScope() === undefined, "no sync scope");
+  // Another account's file is refused.
+  const other = createKeys(keys);
+  if (other.ok) {
+    nextOpen = writeRecovery({ keys: other.keys, context: "" }) as string;
+    nextName = "other.key";
+    importKey(picker);
+    settle();
+    check(serverError.value === "wrong-key", "wrong key refused");
+    check(accountOwner.value === "", "selection untouched");
+  }
+  nextOpen = writeRecovery({ keys: owner, context: "" }) as string;
+  nextName = "entity-mira.key";
+  importKey(picker);
+  settle();
+  check(serverScreen.value === "import" && importedId.value === owner.accountId, "confirm ID");
+  confirmImport();
+  settle();
+  check(serverError.value === "", "signed in: " + serverError.value);
+  check(accountOwner.value === owner.accountId, "key selected after login");
+  check(session.value !== undefined && session.value.clientId !== "", "device session");
+  // The used grant cannot be replayed.
+  for (const grant in node.grants) {
+    check(node.grants[grant].used, "grant consumed");
+  }
+}
+
+function exportRoundTrip(owner: AccountKeys) {
+  exportKey(picker);
+  settle();
+  check(notice() === "key_saved", "export saved");
+  const read = readRecovery(saved, keys);
+  check(read.ok && read.recovery.keys.privateKey === owner.privateKey, "export round-trip");
+  check(savedName === "entity-mira.key", "export name " + savedName);
+  serverNotice.value = "";
+}
+
+function changePassword(owner: AccountKeys) {
+  openChangePassword();
+  passwordInput.value = " short ";
+  newPasswordInput.value = "Ünïcode pass";
+  node.accounts[owner.accountId].twoFactor = true;
+  submitChangePassword();
+  settle();
+  check(serverScreen.value === "two-factor", "2FA asked");
+  codeInput.value = "123 456";
+  submitCode();
+  settle();
+  check(notice() === "password_changed", "changed: " + serverError.value);
+  node.accounts[owner.accountId].twoFactor = false;
+  serverNotice.value = "";
+}
+
+function signOutKeepsKey(owner: AccountKeys) {
+  const token = (session.value as BoundSession).value.token;
+  openSignOut();
+  confirmSignOut();
+  settle();
+  for (let i = 0; i < 100 && notice() === ""; i++) {
+    pollServer();
+  }
+  check(notice() === "signed_out", "signed out online");
+  check(accountOwner.value === "", "no selection");
+  check(node.sessions[token] === undefined, "session revoked");
+  check(store.retained(owner.accountId) !== undefined, "key retained");
+  // Returning on this device uses the retained key without a file.
+  signIn("mira", " short ");
+  check(serverError.value === "password", "old password fails");
+  signIn("mira", "Ünïcode pass");
+  check(serverError.value === "", "retained key signs in: " + serverError.value);
+  check(accountOwner.value === owner.accountId, "retained key selected");
+  check(store.retained(owner.accountId) === undefined, "retained slot cleared");
+}
+
+function oldServer() {
+  device();
+  node.capability = false;
+  signUp("legacy", "pw");
+  check(serverError.value === "unavailable", "old server: " + serverError.value);
+  check(storage.files["account-enrollment.json"] === undefined, "nothing pending");
+  check(accountOwner.value === "", "local state intact");
+  node.capability = true;
+}
+
+function pinFlows(owner: AccountKeys) {
+  // Set: the key is sealed on disk and stays usable in this process.
+  openPin();
+  check(serverScreen.value === "pin-setup", "PIN setup opens");
+  pinNewInput.value = "12";
+  pinConfirmInput.value = "12";
+  submitPinSetup();
+  settle();
+  check(serverError.value === "pin-format", "short PIN refused");
+  pinNewInput.value = "4826";
+  pinConfirmInput.value = "4826";
+  submitPinSetup();
+  settle();
+  check(notice() === "pin_set", "PIN set: " + serverError.value);
+  serverNotice.value = "";
+  const sealedKey = storage.files["account.key"];
+  check(sealedKey.startsWith("entity-account-locked-v1\n"), "key sealed");
+  check(sealedKey.indexOf(owner.privateKey) < 0, "no plain key on disk");
+  check(pinEnabled.value && !accountLocked.value, "unlocked after setting");
+  // Lock: nothing can sign or sync until the PIN is entered.
+  store.lock();
+  refreshAccount();
+  settle();
+  check(accountLocked.value && accountOwner.value === owner.accountId, "locked");
+  check(syncScope() === undefined, "no sync while locked");
+  openUnlock();
+  pinInput.value = "0000";
+  submitUnlock();
+  settle();
+  check(serverError.value === "pin" && store.pin().failures === 1, "wrong PIN counted");
+  pinInput.value = "4826";
+  submitUnlock();
+  settle();
+  check(!accountLocked.value && store.pin().failures === 0, "unlocked");
+  // Change, then turn off.
+  openPin();
+  check(serverScreen.value === "pin-change", "change opens");
+  pinInput.value = "4826";
+  pinNewInput.value = "135790";
+  pinConfirmInput.value = "135790";
+  submitPinChange();
+  settle();
+  check(notice() === "pin_changed", "PIN changed: " + serverError.value);
+  serverNotice.value = "";
+  openPin();
+  pinInput.value = "135790";
+  disablePin();
+  settle();
+  check(notice() === "pin_off", "PIN off: " + serverError.value);
+  serverNotice.value = "";
+  check(readRecovery(storage.files["account.key"], keys).ok, "plain key restored");
+  check(storage.files["account-pin.json"] === undefined, "PIN removed");
+  // A PIN survives sign-out and guards the retained key.
+  openPin();
+  pinNewInput.value = "2468";
+  pinConfirmInput.value = "2468";
+  submitPinSetup();
+  settle();
+  serverNotice.value = "";
+  openSignOut();
+  confirmSignOut();
+  settle();
+  for (let i = 0; i < 100 && notice() === ""; i++) {
+    pollServer();
+  }
+  serverNotice.value = "";
+  check(accountOwner.value === "", "signed out with PIN");
+  const retained = JSON.stringify(storage.files["account-retained.json"]);
+  check(retained.indexOf(owner.privateKey) < 0, "retained key sealed");
+  store.lock();
+  signIn("mira", "Ünïcode pass");
+  check(serverScreen.value === "unlock", "retained key asks for the PIN");
+  pinInput.value = "2468";
+  submitUnlock();
+  settle();
+  check(serverError.value === "", "PIN then login: " + serverError.value);
+  check(accountOwner.value === owner.accountId, "back in");
+  check(storage.files["account.key"].startsWith("entity-account-locked-v1\n"), "still sealed");
+  // Forgotten PIN: the key file replaces the protected key.
+  store.lock();
+  refreshAccount();
+  settle();
+  openUnlock();
+  nextOpen = writeRecovery({ keys: owner, context: "" }) as string;
+  nextName = "entity-mira.key";
+  forgotPin(picker);
+  settle();
+  check(notice() === "pin_off", "forgot PIN: " + serverError.value);
+  serverNotice.value = "";
+  check(!accountLocked.value && readRecovery(storage.files["account.key"], keys).ok, "file key");
+  // Five wrong PINs remove the protected key; profiles and records stay.
+  openPin();
+  pinNewInput.value = "9999";
+  pinConfirmInput.value = "9999";
+  submitPinSetup();
+  settle();
+  serverNotice.value = "";
+  storage.files["entity-record.sample"] = "kept";
+  store.lock();
+  refreshAccount();
+  settle();
+  for (let i = 0; i < 5; i++) {
+    openUnlock();
+    pinInput.value = "1111";
+    submitUnlock();
+    settle();
+  }
+  check(notice() === "pin_locked", "locked out");
+  serverNotice.value = "";
+  check(storage.files["account.key"] === undefined, "protected key removed");
+  check(storage.files["account-pin.json"] === undefined, "PIN removed after lockout");
+  check(storage.files["entity-record.sample"] === "kept", "records kept");
+  check(accountOwner.value === "", "device needs the key file again");
+}
+
+function openFile(text: string, password: string) {
+  const operation = openKeyFile(text, password, { start, poll, cancel }, keys);
+  for (let i = 0; i < 100000000; i++) {
+    const result = operation.poll();
+    if (result.state !== "pending") {
+      return result;
+    }
+  }
+  throw new Error("key file did not open");
+}
+
+// Every released key-file format opens to the same identity and context.
+function keyFiles() {
+  const f = keyFormats;
+  const v1 =
+    "account-key-v1\nalgorithm=ML-DSA-44\npublic_id=" + f.accountId + "\npublic_key=" +
+    f.publicKey + "\nprivate_key=" + f.privateKey + "\n";
+  const context = "self_context=" + encodeHex(encodeUtf8(f.context)) + "\n";
+  const cases: { name: string; text: string; password: string; context: string }[] = [
+    { name: "account-key-v1", text: v1, password: "", context: "" },
+    { name: "self_context", text: v1 + context, password: "", context: f.context },
+    { name: "CRLF", text: v1.split("\n").join("\r\n"), password: "", context: "" },
+    { name: "BOM", text: "\ufeff" + v1, password: "", context: "" },
+    {
+      name: "uppercase hex",
+      text: v1.replace(f.publicKey, f.publicKey.toUpperCase()).replace(f.privateKey, f.privateKey.toUpperCase()),
+      password: "",
+      context: ""
+    },
+    {
+      name: "ksync-account-key-v1",
+      text:
+        "ksync-account-key-v1\npublic_id=" + f.accountId + "\npublic_key=" + f.publicKey +
+        "\nsecret_key=" + f.privateKey + "\n",
+      password: "",
+      context: ""
+    },
+    {
+      name: "exported_key JSON",
+      text: JSON.stringify({ version: 1, exported_key: v1 + context }),
+      password: "",
+      context: f.context
+    },
+    { name: "ksync-account-key-v2", text: f.pbkdf2, password: f.password, context: f.context },
+    { name: "mesh-account-key-v3", text: f.xchacha, password: f.password, context: f.context }
+  ];
+  for (let i = 0; i < cases.length; i++) {
+    const item = cases[i];
+    const result = openFile(item.text, item.password);
+    check(result.state === "opened", item.name + " opens: " + JSON.stringify(result));
+    if (result.state === "opened") {
+      check(result.recovery.keys.accountId === f.accountId, item.name + " ID");
+      check(result.recovery.keys.privateKey === f.privateKey, item.name + " key bytes");
+      check(result.recovery.context === item.context, item.name + " context");
+    }
+  }
+  check(keyFileKind(f.pbkdf2) === "encrypted" && keyFileKind(f.xchacha) === "encrypted", "kinds");
+  const wrong = openFile(f.xchacha, "not the password");
+  check(wrong.state === "error" && wrong.error === "password", "wrong file password");
+  const other = v1.replace("public_id=" + f.accountId, "public_id=" + "0".repeat(64));
+  check(keyFileKind(other) === "unknown", "mismatched public ID refused");
+  check(keyFileKind("not a key") === "unknown", "unknown text refused");
+}
+
+export function main(): void {
+  keyFiles();
+  const owner = newAccount();
+  collision();
+  connectExisting();
+  signInNewDevice(owner);
+  exportRoundTrip(owner);
+  changePassword(owner);
+  signOutKeepsKey(owner);
+  pinFlows(owner);
+  oldServer();
+  print("PASS Entity account management flows");
+}

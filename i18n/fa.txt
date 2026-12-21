@@ -16,22 +16,12 @@ account_guest|هیچ حسابی در این دستگاه وجود ندارد
 account_local|حساب ذخیره شده در این دستگاه
 account_create|ایجاد حساب کاربری
 account_sign_out|از سیستم خارج شوید
-account_create_message|یک حساب کاربری جدید ایجاد کنید؟
-account_sign_out_message|ابتدا از کلید خود نسخه پشتیبان تهیه کنید. بدون پشتیبان یا دستگاه دیگری که به سیستم وارد شده است، نمی توانید دوباره وارد سیستم شوید.
 account_changed|حساب انتخابی تغییر کرد. قبل از ادامه این صفحه را دوباره باز کنید.
 account_read_error|نمی توان حساب ذخیره شده را خواند یا تأیید کرد. پرونده های آن حفظ شده است.
 account_write_error|تغییر حساب ذخیره نشد.
 cancel|لغو
-backup_title|از حساب کاربری نسخه پشتیبان تهیه کنید
 backup_password|رمز عبور
-backup_repeat|رمز عبور را تکرار کنید
-backup_policy|از حداقل 8 کاراکتر، یک حرف کوچک و یک عدد استفاده کنید.
-backup_prepare|پشتیبان تهیه کنید
-backup_confirm|این حساب بازیابی شود؟
-backup_ready|آماده ذخیره
-backup_saved|نسخه پشتیبان ذخیره شد
 backup_working|کار…
-backup_error|عملیات تکمیل نشد. فایل و رمز عبور را بررسی کنید، سپس دوباره امتحان کنید.
 nodes|گره‌ها
 node_add|افزودن گره
 node_address|نشانی گره
@@ -39,10 +29,6 @@ node_default|گره پیش‌فرض
 node_make_default|تنظیم به‌عنوان پیش‌فرض
 node_remove|حذف گره
 node_invalid|نشانی گره نامعتبر است
-backup_online_absent|نسخهٔ پشتیبان آنلاین وجود ندارد
-backup_online_check|بررسی نسخهٔ پشتیبان آنلاین
-backup_online_remove|حذف نسخهٔ پشتیبان آنلاین
-backup_status_error|بررسی نسخهٔ پشتیبان آنلاین ممکن نبود.
 backup_code_invalid|کد نامعتبر است.
 backup_code_wait|تعداد تلاش‌ها بیش از حد است. بعداً دوباره تلاش کنید.
 sign_in|ورود
@@ -62,3 +48,74 @@ look_size|اندازهٔ متن
 look_contrast|کنتراست زیاد
 look_motion|کاهش حرکت
 look_reset|بازنشانی پوسته
+server|سرور
+name_or_id|نام کاربری یا شناسه حساب
+show|نمایش
+hide|پنهان کردن
+show_password|نمایش رمز عبور
+hide_password|پنهان کردن رمز عبور
+need_key_title|کلید خصوصی خود را بیاورید
+need_key_message|رمز عبور پذیرفته شد. برای باز کردن داده‌هایتان در این دستگاه، کلید خود را وارد کنید.
+back_to_sign_in|بازگشت به ورود
+import_choose|فایل کلید Entity خود را انتخاب کنید.
+import_file|فایل انتخاب‌شده
+import_confirm|استفاده از این کلید
+key_file_password|رمز عبور فایل
+export_key|خروجی گرفتن از کلید خصوصی
+export_note|هر کسی که این فایل را داشته باشد می‌تواند از هویت شما استفاده کند.
+change_password|تغییر رمز عبور
+current_password|رمز عبور فعلی
+new_password|رمز عبور جدید
+save_password|ذخیره رمز عبور
+two_factor_title|تأیید ورود
+two_factor_code|کد احراز هویت یا کد بازیابی
+verify|تأیید
+sign_out_title|خروج؟
+sign_out_kept|همگام‌سازی در این دستگاه متوقف می‌شود. کلید شما محافظت‌شده اینجا می‌ماند.
+device_group|در این دستگاه
+error_origin|نشانی یک سرور وارد کنید، مانند https://api.waozi.xyz.
+error_name|از 4 تا 32 حرف، رقم یا زیرخط، یا یک شناسه حساب 64 نویسه‌ای استفاده کنید.
+error_password_text|رمز عبوری با حداکثر 1024 بایت انتخاب کنید.
+error_password|نام کاربری یا رمز عبور درست نیست.
+error_file_password|رمز عبور فایل درست نیست.
+error_unavailable|این سرور هنوز ورود با رمز عبور را ارائه نمی‌دهد. چیزی در این دستگاه تغییر نکرد.
+error_username_taken|این نام کاربری در دسترس نیست.
+error_username_premium|این نام کاربری باید جداگانه خریداری شود. نام دیگری انتخاب کنید.
+error_username_mismatch|این حساب از قبل نام کاربری دیگری دارد.
+error_password_exists|این حساب از قبل در این سرور رمز عبور دارد. به‌جای آن وارد شوید.
+error_no_password|این حساب هنوز در این سرور رمز عبور ندارد. ابتدا یکی بسازید.
+error_wrong_key|این کلید متعلق به حساب دیگری است.
+error_expired|ورود بیش از حد طول کشید. رمز عبور خود را دوباره وارد کنید.
+error_format|این فایل کلید Entity نیست.
+error_node|دسترسی به سرور ممکن نشد. دوباره تلاش کنید.
+key_saved|کلید ذخیره شد
+password_changed|رمز عبور تغییر کرد. دستگاه‌های دیگر از حساب خارج شدند.
+signed_out|خارج شدید
+signed_out_offline|در این دستگاه خارج شدید. برای پایان دادن به نشست، دسترسی به سرور ممکن نشد.
+device_pin|پین دستگاه
+pin_on|روشن
+pin_off_state|خاموش
+pin_setup_title|تنظیم پین دستگاه
+pin_change_title|تغییر پین دستگاه
+unlock_title|باز کردن قفل Entity
+pin_intro|قفل Entity را در این دستگاه باز می‌کند. پس از 5 پین نادرست، این دستگاه دوباره به فایل کلید شما نیاز دارد.
+pin|پین
+pin_confirm|تأیید پین
+pin_current|پین فعلی
+pin_new|پین جدید
+set_pin|تنظیم پین
+save_pin|ذخیره پین
+turn_off_pin|خاموش کردن پین
+unlock|باز کردن قفل
+forgot_pin|پین را فراموش کرده‌اید؟
+pin_recovery_title|فراموشی پین دستگاه
+pin_recovery_message|برای استفاده دوباره از این حساب در اینجا، فایل کلید خود را وارد کنید. سپس پین خاموش می‌شود.
+locked_message|برای استفاده از این حساب، پین دستگاه را وارد کنید.
+error_pin|پین نادرست است. تلاش‌های باقی‌مانده: %s
+error_pin_format|از 4 تا 12 رقم استفاده کنید.
+error_pin_mismatch|پین‌ها یکسان نیستند.
+error_device|این دستگاه اکنون نمی‌تواند پین را نگه دارد. دوباره تلاش کنید.
+pin_locked|پین‌های نادرست زیادی وارد شد. برای استفاده دوباره از این حساب در اینجا، فایل کلید خود را وارد کنید.
+pin_set|پین تنظیم شد
+pin_changed|پین تغییر کرد
+pin_off|پین خاموش شد

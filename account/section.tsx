@@ -1,23 +1,33 @@
 import { t } from "../locale";
-import { viewport, type Element } from "ziran";
-import { Dialog } from "ziran/ui/dialog";
+import type { Element } from "ziran";
 import {
   accountsAvailable,
   accountStatus,
   accountError,
-  accountWriting,
-  accountAction,
-  requestAccount,
-  createAccount,
-  signOut,
-  cancelAccount
+  accountLocked,
+  accountWriting
 } from "./state";
-import { RecoveryDialog } from "./recovery-view";
 import { signedInAccount } from "./temporary";
-import { recoveryAvailable, openRecovery, signOutBackupSaved } from "./recovery-state";
-import { profileWriting } from "../profile/state";
+import { profile, profileWriting } from "../profile/state";
 import { Snackbar } from "ziran/mui/snackbar";
 import { accountNotice } from "./known";
+import {
+  enrolledHere,
+  exporting,
+  exportKey,
+  importKey,
+  openChangePassword,
+  openSignIn,
+  openSignOut,
+  openSignUp,
+  openPin,
+  openUnlock,
+  pinAvailable,
+  pinEnabled,
+  serverAvailable,
+  wantDeviceKey
+} from "./server";
+import { keyPicker, ServerDialog } from "./server-view";
 import {
   sharedAccountOwner,
   sharedAccountName,
@@ -50,13 +60,33 @@ function ActionIcon(props: { path: string }) {
   );
 }
 
+const signInIcon = "M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12M10 7l5 5-5 5";
+const createIcon =
+  "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M19 8v6M16 11h6";
+const keyIcon =
+  "M15.5 7.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M12.5 10.5V21M12.5 15h3M12.5 18h2";
+const exportIcon = "M12 3v12M8 11l4 4 4-4M5 21h14";
+const passwordIcon = "M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2";
+const signOutIcon = "M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M9 12h12M16 7l5 5-5 5";
+const pinIcon = "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M9 16h.01M12 16h.01M15 16h.01";
+
+function serverName(): string {
+  const value = profile.value;
+  const origin = value.nodes[value.preferred] ?? "";
+  const at = origin.indexOf("://");
+  return at >= 0 ? origin.slice(at + 3) : origin;
+}
+
 export function AccountSection(props: {
   locale: () => number;
   heading?: boolean;
   actions?: Element;
 }) {
   const ready = () => accountStatus.value === "ok";
-  const busy = () => accountWriting.value || profileWriting.value;
+  const busy = () => accountWriting.value || profileWriting.value || exporting.value;
+  const locked = () => ready() && accountLocked.value;
+  const signed = () => ready() && signedInAccount.value !== "" && !accountLocked.value;
+  const guest = () => ready() && signedInAccount.value === "";
   const error = () =>
     accountError.value !== "" ? accountError.value : accountStatus.value;
   return (
@@ -68,10 +98,10 @@ export function AccountSection(props: {
       <h2 className="mui-h6" when={props.heading !== false}>
         {t(props.locale(), "account")}
       </h2>
-      <p when={props.heading !== false && ready() && signedInAccount.value === ""}>
+      <p when={props.heading !== false && guest()}>
         {t(props.locale(), "account_guest")}
       </p>
-      <p when={props.heading !== false && ready() && signedInAccount.value !== ""}>
+      <p when={props.heading !== false && signed()}>
         {t(props.locale(), "account_local")}
       </p>
       <p
@@ -113,120 +143,133 @@ export function AccountSection(props: {
       >
         {props.actions}
       </div>
-      <div className="entity-account-actions" when={ready()}>
+      <div className="entity-account-actions" when={locked() && serverAvailable.value}>
+        <p>{t(props.locale(), "locked_message")}</p>
         <button
-          when={signedInAccount.value === ""}
           className="entity-account-action"
-          id="entity-create-account"
+          id="entity-unlock"
           disabled={busy()}
-          onClick={() => requestAccount("create")}
+          onClick={openUnlock}
         >
-          <ActionIcon path="M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M19 8v6M16 11h6" />
-          <span>{t(props.locale(), "account_create")}</span>
+          <ActionIcon path={pinIcon} />
+          <span>{t(props.locale(), "unlock")}</span>
         </button>
+      </div>
+      <div
+        className="entity-account-actions"
+        when={guest() && !accountLocked.value && serverAvailable.value}
+      >
         <button
           className="entity-account-action"
-          id="entity-backup-account"
+          id="entity-sign-in"
           disabled={busy()}
-          when={recoveryAvailable.value && signedInAccount.value !== ""}
-          onClick={() => openRecovery("backup")}
+          onClick={openSignIn}
         >
-          <ActionIcon path="M6 18a4.5 4.5 0 0 1-.7-8.94A7 7 0 0 1 19 10a4 4 0 0 1-1 8M12 21V11m-4 4 4-4 4 4" />
-          <span>{t(props.locale(), "backup_title")}</span>
-        </button>
-        <button
-          className="entity-account-action"
-          id="entity-restore-account"
-          disabled={busy()}
-          when={recoveryAvailable.value && signedInAccount.value === ""}
-          onClick={() => openRecovery("restore")}
-        >
-          <ActionIcon path="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5M3 12h12M10 7l5 5-5 5" />
+          <ActionIcon path={signInIcon} />
           <span>{t(props.locale(), "sign_in")}</span>
         </button>
         <button
           className="entity-account-action"
-          id="entity-sign-out"
+          id="entity-create-account"
           disabled={busy()}
-          when={signedInAccount.value !== ""}
-          onClick={() => requestAccount("sign-out")}
+          onClick={openSignUp}
         >
-          <ActionIcon path="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M9 12h12M16 7l5 5-5 5" />
-          <span>{t(props.locale(), "account_sign_out")}</span>
+          <ActionIcon path={createIcon} />
+          <span>{t(props.locale(), "account_create")}</span>
+        </button>
+        <button
+          className="entity-account-action entity-account-text"
+          id="entity-import-key"
+          disabled={busy()}
+          onClick={() => importKey(keyPicker(props.locale(), false))}
+        >
+          <ActionIcon path={keyIcon} />
+          <span>{t(props.locale(), "key_import")}</span>
         </button>
       </div>
-      <Dialog
-        id="entity-account-confirm"
-        open={() =>
-          accountAction.value === "create" || accountAction.value === "sign-out"
-        }
-        onCancel={cancelAccount}
-        closeLabel={() => t(props.locale(), "close")}
-        width={() => Math.min(440, viewport().width - 32)}
-        label={() =>
-          t(
-            props.locale(),
-            accountAction.value === "create" ? "account_create" : "account_sign_out"
-          )
-        }
-      >
-        <h2>
-          {t(
-            props.locale(),
-            accountAction.value === "create" ? "account_create" : "account_sign_out"
-          )}
-        </h2>
-        <p>
-          {t(
-            props.locale(),
-            accountAction.value === "create"
-              ? "account_create_message"
-              : signOutBackupSaved.value
-                ? "backup_saved"
-                : "account_sign_out_message"
-          )}
-        </p>
-        <button
-          id="entity-sign-out-backup"
-          className="entity-dialog-wide"
-          disabled={busy()}
-          when={
-            accountAction.value === "sign-out" &&
-            recoveryAvailable.value &&
-            !signOutBackupSaved.value
-          }
-          onClick={() => openRecovery("backup", true)}
-        >
-          {t(props.locale(), "backup_title")}
-        </button>
-        <div className="ziran-dialog-actions">
+      <div className="entity-account-group" when={signed() && serverAvailable.value}>
+        <h3>{t(props.locale(), "server")}</h3>
+        <p className="entity-server-origin">{serverName()}</p>
+        <div className="entity-account-actions">
           <button
-            id="entity-account-cancel"
-            disabled={accountWriting.value}
-            onClick={cancelAccount}
+            className="entity-account-action"
+            id="entity-change-password"
+            when={enrolledHere.value}
+            disabled={busy()}
+            onClick={openChangePassword}
           >
-            {t(props.locale(), "cancel")}
+            <ActionIcon path={passwordIcon} />
+            <span>{t(props.locale(), "change_password")}</span>
           </button>
           <button
-            className="mui-filled"
-            id="entity-account-confirm-action"
+            className="entity-account-action"
+            id="entity-connect-account"
+            when={!enrolledHere.value}
             disabled={busy()}
-            onClick={() => {
-              if (accountAction.value === "create") {
-                createAccount();
-              } else {
-                signOut();
-              }
-            }}
+            onClick={openSignUp}
           >
-            {t(
-              props.locale(),
-              accountAction.value === "create" ? "account_create" : "account_sign_out"
-            )}
+            <ActionIcon path={createIcon} />
+            <span>{t(props.locale(), "account_create")}</span>
+          </button>
+          <button
+            className="entity-account-action"
+            id="entity-other-sign-in"
+            when={!enrolledHere.value}
+            disabled={busy()}
+            onClick={openSignIn}
+          >
+            <ActionIcon path={signInIcon} />
+            <span>{t(props.locale(), "sign_in")}</span>
+          </button>
+          <button
+            className="entity-account-action"
+            id="entity-sign-out"
+            disabled={busy()}
+            onClick={openSignOut}
+          >
+            <ActionIcon path={signOutIcon} />
+            <span>{t(props.locale(), "account_sign_out")}</span>
           </button>
         </div>
-      </Dialog>
-      <RecoveryDialog locale={props.locale} />
+      </div>
+      <div className="entity-account-group" when={signed() && serverAvailable.value}>
+        <h3>{t(props.locale(), "device_group")}</h3>
+        <div className="entity-account-actions" onFrame={wantDeviceKey}>
+          <button
+            className="entity-account-action"
+            id="entity-device-pin"
+            when={pinAvailable.value || pinEnabled.value}
+            disabled={busy()}
+            onClick={openPin}
+          >
+            <ActionIcon path={pinIcon} />
+            <span>
+              {t(props.locale(), "device_pin")} ·{" "}
+              {t(props.locale(), pinEnabled.value ? "pin_on" : "pin_off_state")}
+            </span>
+          </button>
+          <button
+            className="entity-account-action"
+            id="entity-settings-import-key"
+            disabled={busy()}
+            onClick={() => importKey(keyPicker(props.locale(), false))}
+          >
+            <ActionIcon path={keyIcon} />
+            <span>{t(props.locale(), "key_import")}</span>
+          </button>
+          <button
+            className="entity-account-action"
+            id="entity-export-key"
+            disabled={busy()}
+            onClick={() => exportKey(keyPicker(props.locale(), true))}
+          >
+            <ActionIcon path={exportIcon} />
+            <span>{t(props.locale(), "export_key")}</span>
+          </button>
+          <p className="entity-account-note">{t(props.locale(), "export_note")}</p>
+        </div>
+      </div>
+      <ServerDialog locale={props.locale} />
       <Snackbar
         id="entity-account-notice"
         open={() => accountNotice.value !== ""}

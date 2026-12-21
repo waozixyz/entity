@@ -16,22 +16,12 @@ account_guest|ह्या डिव्हायसाचेर खातें 
 account_local|ह्या डिव्हायसाचेर जतनाय घेतिल्लें खातें
 account_create|खातें तयार करप
 account_sign_out|सायन आउट करचें
-account_create_message|नवे खातें तयार करप?
-account_sign_out_message|पयलीं तुमची कळ बॅकअप घेयात. बॅकअप वा दुसरें सायन-इन डिव्हायस नासतना तुमी परतून सायन इन करूंक शकना.
 account_changed|निवडिल्लें खातें बदललां. चालू करचे पयलीं ही स्क्रीन परतून उगडात.
 account_read_error|जतनाय केल्लें खातें वाचूंक वा प्रमाणीत करूंक शकलें ना. ताच्यो फायली दवरल्यात.
 account_write_error|खातें बदल जतनाय घेवंक शकलो ना.
 cancel|रद्द करप
-backup_title|बॅकअप खातें
 backup_password|पासवर्ड
-backup_repeat|पासवर्ड परत करप
-backup_policy|उण्यांत उणे 8 अक्षरां, एक ल्हान अक्षर आनी एक आंकडो वापरात.
-backup_prepare|बॅकअप तयार करप
-backup_confirm|हें खातें परतून मेळोवप?
-backup_ready|वाचवपाक तयार
-backup_saved|बॅकअप जतनाय घेतलो
 backup_working|काम करपी...
-backup_error|ऑपरेशन पुराय करूंक शकलें ना. फायल आनी पासवर्ड तपासात, मागीर परतून यत्न करात.
 nodes|नोड
 node_add|नोड जोडात
 node_address|नोडाचो नामो
@@ -39,10 +29,6 @@ node_default|मुळावो नोड
 node_make_default|मुळावो म्हणून थारायात
 node_remove|नोड काडून उडयात
 node_invalid|नोडाचो नामो चुकीचो आसा
-backup_online_absent|ऑनलायन बॅकअप ना
-backup_online_check|ऑनलायन बॅकअप तपासात
-backup_online_remove|ऑनलायन बॅकअप काडून उडयात
-backup_status_error|ऑनलायन बॅकअप तपासूंक जालें ना.
 backup_code_invalid|कोड वैध ना.
 backup_code_wait|जायते प्रयत्न जाले. मागीर परत यत्न करात.
 sign_in|भितर सरात
@@ -62,3 +48,74 @@ look_size|मजकुराचो आकार
 look_contrast|चड विरोधाभास
 look_motion|हालचाल उणी करात
 look_reset|थीम परत सेट करात
+server|सर्वर
+name_or_id|वापरप्याचें नांव वा खातें आयडी
+show|दाखय
+hide|लिपय
+show_password|पासवर्ड दाखय
+hide_password|पासवर्ड लिपय
+need_key_title|तुमची खाजगी चावी हाडात
+need_key_message|पासवर्ड मान्य जालो. ह्या डिव्हायसाचेर तुमचो डेटा उगडपाक तुमची चावी आयात करात.
+back_to_sign_in|सायन इनाक परत वचात
+import_choose|तुमची Entity चावी फायल वेंचात.
+import_file|वेंचिल्ली फायल
+import_confirm|ही चावी वापरात
+key_file_password|फायल पासवर्ड
+export_key|खाजगी चावी निर्यात करात
+export_note|जाचेलागीं ही फायल आसा, तो तुमची वळख वापरूंक शकता.
+change_password|पासवर्ड बदलात
+current_password|सद्याचो पासवर्ड
+new_password|नवो पासवर्ड
+save_password|पासवर्ड सांबाळात
+two_factor_title|सायन इन तपासात
+two_factor_code|ऑथेंटिकेटर वा परतून मेळोवपाचो कोड
+verify|तपासात
+sign_out_title|सायन आउट करचें?
+sign_out_kept|ह्या डिव्हायसाचेर सिंक थांबता. तुमची चावी हांगाच सुरक्षीत उरता.
+device_group|ह्या डिव्हायसाचेर
+error_origin|सर्वराचो पत्तो घालात, देखीक https://api.waozi.xyz.
+error_name|4 ते 32 अक्षरां, आंकडे वा अंडरस्कोर, वा 64 अक्षरांचो खातें आयडी वापरात.
+error_password_text|चडांत चड 1024 बायटांचो पासवर्ड वापरात.
+error_password|वापरप्याचें नांव वा पासवर्ड चूक आसा.
+error_file_password|फायल पासवर्ड चूक आसा.
+error_unavailable|हो सर्वर अजून पासवर्डान सायन इन दिना. ह्या डिव्हायसाचेर कांयच बदलूंक ना.
+error_username_taken|तें वापरप्याचें नांव उपलब्ध ना.
+error_username_premium|तें वापरप्याचें नांव वेगळें विकतें घेवंक जाय. दुसरें वेंचात.
+error_username_mismatch|ह्या खात्याक आदींच वेगळें वापरप्याचें नांव आसा.
+error_password_exists|ह्या खात्याक ह्या सर्वराचेर आदींच पासवर्ड आसा. ताचे बदला सायन इन करात.
+error_no_password|ह्या खात्याक ह्या सर्वराचेर अजून पासवर्ड ना. पयलीं एक तयार करात.
+error_wrong_key|ही चावी दुसऱ्या खात्याची.
+error_expired|सायन इनाक खूब वेळ लागलो. तुमचो पासवर्ड परत घालात.
+error_format|ही फायल Entity चावी न्हय.
+error_node|सर्वरा मेरेन पावूंक जालें ना. परत यत्न करात.
+key_saved|चावी सांबाळ्ळी
+password_changed|पासवर्ड बदललो. हेर डिव्हायस सायन आउट जाले.
+signed_out|सायन आउट जालें
+signed_out_offline|ह्या डिव्हायसाचेर सायन आउट जालें. सत्र सोंपोवपाक सर्वरा मेरेन पावूंक जालें ना.
+device_pin|डिव्हायस पिन
+pin_on|चालू
+pin_off_state|बंद
+pin_setup_title|डिव्हायस पिन सेट करात
+pin_change_title|डिव्हायस पिन बदलात
+unlock_title|Entity अनलॉक करात
+pin_intro|ह्या डिव्हायसाचेर Entity अनलॉक करता. 5 चुकीचे पिन जाल्या उपरांत ह्या डिव्हायसाक परत तुमची चावी फायल जाय पडटली.
+pin|पिन
+pin_confirm|पिन थारावात
+pin_current|सद्याचो पिन
+pin_new|नवो पिन
+set_pin|पिन सेट करात
+save_pin|पिन सांबाळात
+turn_off_pin|पिन बंद करात
+unlock|अनलॉक करात
+forgot_pin|पिन विसरलात?
+pin_recovery_title|डिव्हायस पिन विसरलो
+pin_recovery_message|हांगा हें खातें परत वापरपाक तुमची चावी फायल आयात करात. उपरांत पिन बंद जातलो.
+locked_message|हें खातें वापरपाक तुमचो डिव्हायस पिन घालात.
+error_pin|चुकीचो पिन. उरिल्ले यत्न: %s
+error_pin_format|4 ते 12 आंकडे वापरात.
+error_pin_mismatch|पिन जुळनात.
+error_device|हें डिव्हायस आतां पिन दवरूंक शकना. परत यत्न करात.
+pin_locked|खूब चुकीचे पिन. हांगा हें खातें परत वापरपाक तुमची चावी फायल आयात करात.
+pin_set|पिन सेट जालो
+pin_changed|पिन बदललो
+pin_off|पिन बंद जालो

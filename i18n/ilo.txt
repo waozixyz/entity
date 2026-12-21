@@ -16,22 +16,12 @@ account_guest|Awan ti account iti daytoy nga alikamen
 account_local|Naidulin ti account iti daytoy nga alikamen
 account_create|Mangaramid ti account
 account_sign_out|Agpirma
-account_create_message|Mangaramid ti baro nga account?
-account_sign_out_message|I-back up nga umuna ti tulbekmo. No awan ti backup wenno sabali pay a signed-in device saanmo a mabalin ti ag-sign back.
 account_changed|Nagbaliw ti napili nga account. Luktan manen daytoy nga iskrin sakbay nga ituloy.
 account_read_error|Saan a mabasa wenno mapasingkedan ti naidulin nga account. Naidulin dagiti file-na.
 account_write_error|Saan a mai-save ti panagbalbaliw ti account.
 cancel|Kanselaen
-backup_title|I-back up nga account
 backup_password|Kontrasenias
-backup_repeat|Uliten ti password
-backup_policy|Usaren ti saan a basbassit ngem 8 a karakter, maysa a babassit a letra ken maysa a numero.
-backup_prepare|Isagana ti backup
-backup_confirm|Isubli daytoy a salaysay?
-backup_ready|Nakasagana nga ag-save
-backup_saved|Naidulin ti backup
 backup_working|Agtartrabaho...
-backup_error|Saan a nakompleto ti operasion. Kitaen ti file ken password, sa padasen manen.
 nodes|Dagiti node
 node_add|Mangnayon iti node
 node_address|Adres ti node
@@ -39,10 +29,6 @@ node_default|Sigud a node
 node_make_default|Ikeddeng a kas sigud
 node_remove|Ikkaten ti node
 node_invalid|Di umiso ti adres ti node
-backup_online_absent|Awan ti online a backup
-backup_online_check|Kitaen ti online a backup
-backup_online_remove|Ikkaten ti online a backup
-backup_status_error|Saan a nakita ti online a backup.
 backup_code_invalid|Saan a balido ti kodigo.
 backup_code_wait|Napalabes ti bilang ti panagpadas. Padasem manen inton madamdama.
 sign_in|Sumrek
@@ -62,3 +48,74 @@ look_size|Kadakkel ti teksto
 look_contrast|Nangato a paggidiatan
 look_motion|Kissayan ti garaw
 look_reset|Isubli ti tema
+server|Server
+name_or_id|Nagan ti agus-usar wenno account ID
+show|Ipakita
+hide|Ilemmeng
+show_password|Ipakita ti kontrasenias
+hide_password|Ilemmeng ti kontrasenias
+need_key_title|Iyegmo ti private key-mo
+need_key_message|Naawat ti kontrasenias. I-import ti key-mo tapno maluktam ti datam iti daytoy a device.
+back_to_sign_in|Agsubli iti panagserrek
+import_choose|Pilien ti Entity key file-mo.
+import_file|Napili a file
+import_confirm|Usaren daytoy a key
+key_file_password|Kontrasenias ti file
+export_key|I-export ti private key
+export_note|Siasinoman nga addaan iti file ket mabalinna nga usaren ti identidadmo.
+change_password|Baliwan ti kontrasenias
+current_password|Agdama a kontrasenias
+new_password|Baro a kontrasenias
+save_password|Isalakan ti kontrasenias
+two_factor_title|Patalgeden ti panagserrek
+two_factor_code|Kodigo ti authenticator wenno recovery code
+verify|Patalgeden
+sign_out_title|Rummuar?
+sign_out_kept|Agsardeng ti sync iti daytoy a device. Agtalinaed ditoy ti key-mo, nasalakniban.
+device_group|Iti daytoy a device
+error_origin|Ikabil ti address ti server, kas iti https://api.waozi.xyz.
+error_name|Usaren ti 4 agingga iti 32 a letra, numero wenno underscore, wenno account ID nga addaan 64 a karakter.
+error_password_text|Usaren ti kontrasenias a saan a nasursurok ngem 1024 a byte.
+error_password|Saan a husto ti nagan ti agus-usar wenno kontrasenias.
+error_file_password|Saan a husto ti kontrasenias ti file.
+error_unavailable|Daytoy a server ket awan pay ti panagserrek babaen ti kontrasenias. Awan ti nagbaliw iti daytoy a device.
+error_username_taken|Saan a magun-od dayta a nagan ti agus-usar.
+error_username_premium|Masapul a gatangen a naisina dayta a nagan ti agus-usar. Agpili iti sabali.
+error_username_mismatch|Addaan daytoy nga account iti sabali a nagan ti agus-usar.
+error_password_exists|Addaan daytoy nga account iti kontrasenias iti daytoy a server. Sumrek laengen.
+error_no_password|Awan pay ti kontrasenias daytoy nga account iti daytoy a server. Mangaramid pay laeng iti maysa.
+error_wrong_key|Kukua ti sabali nga account daytoy a key.
+error_expired|Nabayag unay ti panagserrek. Ikabil manen ti kontraseniasmo.
+error_format|Saan nga Entity key daytoy a file.
+error_node|Saan a madanon ti server. Padasem manen.
+key_saved|Naisalakan ti key
+password_changed|Nabaliwan ti kontrasenias. Nairuar dagiti sabali a device.
+signed_out|Rimmuar
+signed_out_offline|Rimmuar iti daytoy a device. Saan a nadanon ti server tapno malpas ti session.
+device_pin|PIN ti device
+pin_on|Nakasilpo
+pin_off_state|Naiddep
+pin_setup_title|Ikabil ti PIN ti device
+pin_change_title|Baliwan ti PIN ti device
+unlock_title|Lukatan ti Entity
+pin_intro|Lukatanna ti Entity iti daytoy a device. Kalpasan ti 5 a biddut a PIN, kasapulan manen daytoy a device ti key file-mo.
+pin|PIN
+pin_confirm|Patalgeden ti PIN
+pin_current|Agdama a PIN
+pin_new|Baro a PIN
+set_pin|Ikabil ti PIN
+save_pin|Isalakan ti PIN
+turn_off_pin|Iddepen ti PIN
+unlock|Lukatan
+forgot_pin|Nalipatam ti PIN?
+pin_recovery_title|Nalipatan ti PIN ti device
+pin_recovery_message|I-import ti key file-mo tapno mausar manen ditoy daytoy nga account. Kalpasanna, maiddep ti PIN.
+locked_message|Ikabil ti PIN ti device tapno mausar daytoy nga account.
+error_pin|Biddut a PIN. Nabati a padas: %s
+error_pin_format|Usaren ti 4 agingga iti 12 a numero.
+error_pin_mismatch|Saan nga agpada dagiti PIN.
+error_device|Saan a makaidulin iti PIN daytoy a device ita. Padasem manen.
+pin_locked|Adu unay ti biddut a PIN. I-import ti key file-mo tapno mausar manen ditoy daytoy nga account.
+pin_set|Naikabil ti PIN
+pin_changed|Nabaliwan ti PIN
+pin_off|Naiddep ti PIN

@@ -16,22 +16,12 @@ account_guest|Akontaabu biara nni saa afiri yi so
 account_local|Akontaabu a wɔde asie wɔ saa afiri yi so
 account_create|Yɛ akontaabu
 account_sign_out|Fa wo nsa hyɛ ase
-account_create_message|Yɛ akontaabu foforo?
-account_sign_out_message|Di kan kɔ wo safe no so. Sɛ wunni backup anaa device foforo a woahyɛn mu a wuntumi nsan nkɔ mu bio.
 account_changed|Akontaabu a wɔapaw no sesae. San bue saa screen yi ansa na woatoa so.
 account_read_error|Antumi ankenkan anaa annye akontaabu a wɔakora so no antom. Wɔde ne fael ahorow no asie.
 account_write_error|Entumi nkora akontaabu nsakrae no so.
 cancel|Twa mu
-backup_title|Back up akontaabu
 backup_password|Asɛmfua a wɔde hyɛ mu
-backup_repeat|Tia password no mu bio
-backup_policy|Anyɛ yiye koraa no, fa nkyerɛwde 8, nkyerɛwde nketewa ne nɔma di dwuma.
-backup_prepare|Siesie backup
-backup_confirm|San de saa akontaabu yi ba?
-backup_ready|Wɔasiesie ne ho sɛ wɔbɛkora so
-backup_saved|Wɔakora backup so
 backup_working|Adwumayɛ...
-backup_error|Antumi anwie oprehyɛn no. Hwɛ fael no ne password no, afei sɔ hwɛ bio.
 nodes|Node ahorow
 node_add|Fa node ka ho
 node_address|Node no adrɛse
@@ -39,10 +29,6 @@ node_default|Node titiriw
 node_make_default|Fa yɛ node titiriw
 node_remove|Yi node fi mu
 node_invalid|Node no adrɛse nyɛ nokware
-backup_online_absent|Kɔpi a wɔakora wɔ intanɛt so biara nni hɔ
-backup_online_check|Hwɛ kɔpi a wɔakora wɔ intanɛt so
-backup_online_remove|Yi kɔpi a wɔakora wɔ intanɛt so fi hɔ
-backup_status_error|Yɛantumi anhwɛ kɔpi a wɔakora wɔ intanɛt so.
 backup_code_invalid|Koodu no nyɛ nokware.
 backup_code_wait|Woabɔ mmɔden pii dodo. San sɔ hwɛ akyiri yi.
 sign_in|Wura mu
@@ -62,3 +48,74 @@ look_size|Nkyerɛwee kɛse
 look_contrast|Nsonsonoe kɛse
 look_motion|Tew kankyee so
 look_reset|San hyɛ asɛmti no
+server|Sɛva
+name_or_id|Din a wode di dwuma anaa akontaabu ID
+show|Kyerɛ
+hide|Fa sie
+show_password|Kyerɛ asɛmfua a wɔde hyɛ mu
+hide_password|Fa asɛmfua a wɔde hyɛ mu sie
+need_key_title|Fa wo safe a ɛyɛ kokoam bra
+need_key_message|Wɔagye asɛmfua a wɔde hyɛ mu no atom. Fa wo safe bra mu na bue wo data wɔ afiri yi so.
+back_to_sign_in|San kɔ wura mu
+import_choose|Paw wo Entity safe fael.
+import_file|Fael a wopaw
+import_confirm|Fa saa safe yi di dwuma
+key_file_password|Fael no asɛmfua
+export_key|Yi safe a ɛyɛ kokoam no adi
+export_note|Obiara a ɔwɔ fael no betumi de wo ho nsɛm adi dwuma.
+change_password|Sesa asɛmfua a wɔde hyɛ mu
+current_password|Asɛmfua a ɛwɔ hɔ seesei
+new_password|Asɛmfua foforo
+save_password|Kora asɛmfua no so
+two_factor_title|Hwɛ sɛ wo na woreba mu
+two_factor_code|Authenticator koodu anaa koodu a wɔde san nya
+verify|Hwɛ mu
+sign_out_title|Fi mu?
+sign_out_kept|Nhyiamu no bɛgyae wɔ afiri yi so. Wo safe bɛtena ha, wɔabɔ ho ban.
+device_group|Wɔ afiri yi so
+error_origin|Hyɛ sɛva address, te sɛ https://api.waozi.xyz.
+error_name|Fa nkyerɛwde, nɔma anaa ase nsensanee 4 kosi 32, anaa akontaabu ID a ɛwɔ nkyerɛwde 64 di dwuma.
+error_password_text|Fa asɛmfua a ɛntra bytes 1024 di dwuma.
+error_password|Din a wode di dwuma anaa asɛmfua no nyɛ nokware.
+error_file_password|Fael no asɛmfua nyɛ nokware.
+error_unavailable|Saa sɛva yi mmaa kwan sɛ wode asɛmfua wura mu nnya. Biribiara nsesaa wɔ afiri yi so.
+error_username_taken|Saa din no nni hɔ.
+error_username_premium|Ɛsɛ sɛ wotɔ saa din no soronko. Paw foforo.
+error_username_mismatch|Saa akontaabu yi wɔ din foforo dedaw.
+error_password_exists|Saa akontaabu yi wɔ asɛmfua wɔ saa sɛva yi so dedaw. Wura mu mmom.
+error_no_password|Saa akontaabu yi nni asɛmfua wɔ saa sɛva yi so nnya. Yɛ baako kan.
+error_wrong_key|Saa safe yi yɛ akontaabu foforo dea.
+error_expired|Wura mu no dii bere tenten dodo. San hyɛ wo asɛmfua no.
+error_format|Saa fael yi nyɛ Entity safe.
+error_node|Yɛantumi anduru sɛva no ho. San bɔ mmɔden.
+key_saved|Wɔakora safe no so
+password_changed|Wɔasesa asɛmfua no. Afiri afoforo no afi mu.
+signed_out|Woafi mu
+signed_out_offline|Woafi mu wɔ afiri yi so. Yɛantumi anduru sɛva no ho sɛ yɛbɛwie nhyiamu no.
+device_pin|Afiri no PIN
+pin_on|Ɛredi dwuma
+pin_off_state|Ennyi dwuma
+pin_setup_title|Hyɛ afiri no PIN
+pin_change_title|Sesa afiri no PIN
+unlock_title|Bue Entity
+pin_intro|Ɛbue Entity wɔ afiri yi so. Sɛ wohyɛ PIN a ɛnteɛ mprɛ 5 a, afiri yi bɛhia wo safe fael bio.
+pin|PIN
+pin_confirm|Si PIN no so dua
+pin_current|PIN a ɛwɔ hɔ seesei
+pin_new|PIN foforo
+set_pin|Hyɛ PIN
+save_pin|Kora PIN no so
+turn_off_pin|Dum PIN no
+unlock|Bue
+forgot_pin|Wo werɛ afi PIN?
+pin_recovery_title|Wo werɛ afi afiri no PIN
+pin_recovery_message|Fa wo safe fael bra mu na wode saa akontaabu yi adi dwuma wɔ ha bio. Afei wobedum PIN no.
+locked_message|Hyɛ afiri no PIN na wode saa akontaabu yi adi dwuma.
+error_pin|PIN no nteɛ. Mmɔden a aka: %s
+error_pin_format|Fa nɔma 4 kosi 12 di dwuma.
+error_pin_mismatch|PIN no nhyia.
+error_device|Afiri yi ntumi nkora PIN seesei. San bɔ mmɔden.
+pin_locked|PIN a ɛnteɛ adɔɔso dodo. Fa wo safe fael bra mu na wode saa akontaabu yi adi dwuma wɔ ha bio.
+pin_set|Wɔahyɛ PIN
+pin_changed|Wɔasesa PIN
+pin_off|Wɔadum PIN

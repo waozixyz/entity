@@ -16,22 +16,12 @@ account_guest|Nincs fiók ezen az eszközön
 account_local|Ezen az eszközön mentett fiók
 account_create|Fiók létrehozása
 account_sign_out|Jelentkezzen ki
-account_create_message|Új fiók létrehozása?
-account_sign_out_message|Először készítsen biztonsági másolatot a kulcsáról. Biztonsági másolat vagy más bejelentkezett eszköz nélkül nem tud újra bejelentkezni.
 account_changed|A kiválasztott fiók megváltozott. A folytatás előtt nyissa meg újra ezt a képernyőt.
 account_read_error|Nem sikerült beolvasni vagy ellenőrizni a mentett fiókot. Az aktáit megőrizték.
 account_write_error|Nem sikerült menteni a fiókmódosítást.
 cancel|Mégsem
-backup_title|A fiók biztonsági mentése
 backup_password|Jelszó
-backup_repeat|Ismételje meg a jelszót
-backup_policy|Használjon legalább 8 karaktert, egy kisbetűt és egy számot.
-backup_prepare|Készítsen biztonsági másolatot
-backup_confirm|Visszaállítja ezt a fiókot?
-backup_ready|Mentésre kész
-backup_saved|Biztonsági másolat mentve
 backup_working|Működik…
-backup_error|Nem sikerült befejezni a műveletet. Ellenőrizze a fájlt és a jelszót, majd próbálja újra.
 nodes|Csomópontok
 node_add|Csomópont hozzáadása
 node_address|Csomópont címe
@@ -39,10 +29,6 @@ node_default|Alapértelmezett csomópont
 node_make_default|Beállítás alapértelmezettként
 node_remove|Csomópont eltávolítása
 node_invalid|Érvénytelen csomópontcím
-backup_online_absent|Nincs online biztonsági mentés
-backup_online_check|Online biztonsági mentés ellenőrzése
-backup_online_remove|Online biztonsági mentés törlése
-backup_status_error|Az online biztonsági mentés ellenőrzése sikertelen.
 backup_code_invalid|Érvénytelen kód.
 backup_code_wait|Túl sok próbálkozás. Próbálja újra később.
 sign_in|Bejelentkezés
@@ -62,3 +48,74 @@ look_size|Szövegméret
 look_contrast|Nagy kontraszt
 look_motion|Mozgás csökkentése
 look_reset|Téma visszaállítása
+server|Szerver
+name_or_id|Felhasználónév vagy fiókazonosító
+show|Megjelenítés
+hide|Elrejtés
+show_password|Jelszó megjelenítése
+hide_password|Jelszó elrejtése
+need_key_title|Hozd a privát kulcsodat
+need_key_message|A jelszó elfogadva. Importáld a kulcsodat, hogy megnyithasd az adataidat ezen az eszközön.
+back_to_sign_in|Vissza a bejelentkezéshez
+import_choose|Válaszd ki az Entity-kulcsfájlodat.
+import_file|Kiválasztott fájl
+import_confirm|Kulcs használata
+key_file_password|Fájl jelszava
+export_key|Privát kulcs exportálása
+export_note|Bárki, akinél a fájl van, használhatja az identitásodat.
+change_password|Jelszó módosítása
+current_password|Jelenlegi jelszó
+new_password|Új jelszó
+save_password|Jelszó mentése
+two_factor_title|Bejelentkezés ellenőrzése
+two_factor_code|Hitelesítő- vagy helyreállítási kód
+verify|Ellenőrzés
+sign_out_title|Kijelentkezel?
+sign_out_kept|A szinkronizálás leáll ezen az eszközön. A kulcsod itt marad, védve.
+device_group|Ezen az eszközön
+error_origin|Adj meg egy szervercímet, például https://api.waozi.xyz.
+error_name|Használj 4–32 betűt, számjegyet vagy aláhúzást, vagy egy 64 karakteres fiókazonosítót.
+error_password_text|Legfeljebb 1024 bájtos jelszót használj.
+error_password|A felhasználónév vagy a jelszó helytelen.
+error_file_password|A fájl jelszava helytelen.
+error_unavailable|Ez a szerver még nem kínál jelszavas bejelentkezést. Ezen az eszközön semmi sem változott.
+error_username_taken|Ez a felhasználónév nem érhető el.
+error_username_premium|Ezt a felhasználónevet külön kell megvásárolni. Válassz másikat.
+error_username_mismatch|Ennek a fióknak már más felhasználóneve van.
+error_password_exists|Ennek a fióknak már van jelszava ezen a szerveren. Inkább jelentkezz be.
+error_no_password|Ennek a fióknak még nincs jelszava ezen a szerveren. Előbb hozz létre egyet.
+error_wrong_key|Ez a kulcs egy másik fiókhoz tartozik.
+error_expired|A bejelentkezés túl sokáig tartott. Add meg újra a jelszavadat.
+error_format|Ez a fájl nem Entity-kulcs.
+error_node|A szerver nem érhető el. Próbáld újra.
+key_saved|Kulcs mentve
+password_changed|Jelszó módosítva. A többi eszköz ki lett jelentkeztetve.
+signed_out|Kijelentkeztél
+signed_out_offline|Kijelentkeztél ezen az eszközön. A szerver nem volt elérhető a munkamenet lezárásához.
+device_pin|Eszköz PIN-kódja
+pin_on|Be
+pin_off_state|Ki
+pin_setup_title|Eszköz PIN-kódjának beállítása
+pin_change_title|Eszköz PIN-kódjának módosítása
+unlock_title|Entity feloldása
+pin_intro|Feloldja az Entityt ezen az eszközön. 5 hibás PIN-kód után az eszköznek ismét szüksége lesz a kulcsfájlodra.
+pin|PIN-kód
+pin_confirm|PIN-kód megerősítése
+pin_current|Jelenlegi PIN-kód
+pin_new|Új PIN-kód
+set_pin|PIN-kód beállítása
+save_pin|PIN-kód mentése
+turn_off_pin|PIN-kód kikapcsolása
+unlock|Feloldás
+forgot_pin|Elfelejtetted a PIN-kódot?
+pin_recovery_title|Elfelejtett eszköz-PIN-kód
+pin_recovery_message|Importáld a kulcsfájlodat, hogy újra használhasd itt ezt a fiókot. Ezután a PIN-kód kikapcsol.
+locked_message|Add meg az eszköz PIN-kódját a fiók használatához.
+error_pin|Hibás PIN-kód. Hátralévő próbálkozások: %s
+error_pin_format|Használj 4–12 számjegyet.
+error_pin_mismatch|A PIN-kódok nem egyeznek.
+error_device|Ez az eszköz most nem tud PIN-kódot tárolni. Próbáld újra.
+pin_locked|Túl sok hibás PIN-kód. Importáld a kulcsfájlodat, hogy újra használhasd itt ezt a fiókot.
+pin_set|PIN-kód beállítva
+pin_changed|PIN-kód módosítva
+pin_off|PIN-kód kikapcsolva

@@ -16,22 +16,12 @@ account_guest|Dim cyfrif ar y ddyfais hon
 account_local|Cyfrif wedi'i gadw ar y ddyfais hon
 account_create|Creu cyfrif
 account_sign_out|Arwydd allan
-account_create_message|Creu cyfrif newydd?
-account_sign_out_message|Cefnwch eich allwedd yn gyntaf. Heb gopi wrth gefn neu ddyfais arall wedi'i mewngofnodi ni allwch fewngofnodi eto.
 account_changed|Newidiwyd y cyfrif dewisedig. Ailagor y sgrin hon cyn parhau.
 account_read_error|Methu darllen na dilysu'r cyfrif a gadwyd. Mae ei ffeiliau wedi'u cadw.
 account_write_error|Methu cadw'r newid cyfrif.
 cancel|Diddymu
-backup_title|Cyfrif wrth gefn
 backup_password|Cyfrinair
-backup_repeat|Ailadrodd cyfrinair
-backup_policy|Defnyddiwch o leiaf 8 nod, llythyren fach a rhif.
-backup_prepare|Paratoi copi wrth gefn
-backup_confirm|Adfer y cyfrif hwn?
-backup_ready|Yn barod i arbed
-backup_saved|Copi wrth gefn wedi'i gadw
 backup_working|Yn gweithio…
-backup_error|Methu â chwblhau'r llawdriniaeth. Gwiriwch y ffeil a'r cyfrinair, yna ceisiwch eto.
 nodes|Nodau
 node_add|Ychwanegu nod
 node_address|Cyfeiriad y nod
@@ -39,10 +29,6 @@ node_default|Nod diofyn
 node_make_default|Gosod fel y rhagosodiad
 node_remove|Tynnu'r nod
 node_invalid|Cyfeiriad nod annilys
-backup_online_absent|Dim copi wrth gefn ar-lein
-backup_online_check|Gwirio’r copi wrth gefn ar-lein
-backup_online_remove|Dileu’r copi wrth gefn ar-lein
-backup_status_error|Methu gwirio’r copi wrth gefn ar-lein.
 backup_code_invalid|Cod annilys.
 backup_code_wait|Gormod o geisiadau. Rhowch gynnig arall arni yn nes ymlaen.
 sign_in|Mewngofnodi
@@ -62,3 +48,74 @@ look_size|Maint testun
 look_contrast|Cyferbyniad uchel
 look_motion|Lleihau symudiad
 look_reset|Ailosod y thema
+server|Gweinydd
+name_or_id|Enw defnyddiwr neu ID cyfrif
+show|Dangos
+hide|Cuddio
+show_password|Dangos cyfrinair
+hide_password|Cuddio cyfrinair
+need_key_title|Dewch â'ch allwedd breifat
+need_key_message|Cyfrinair wedi'i dderbyn. Mewnforiwch eich allwedd i agor eich data ar y ddyfais hon.
+back_to_sign_in|Yn ôl i fewngofnodi
+import_choose|Dewiswch eich ffeil allwedd Entity.
+import_file|Ffeil a ddewiswyd
+import_confirm|Defnyddio'r allwedd hon
+key_file_password|Cyfrinair y ffeil
+export_key|Allforio allwedd breifat
+export_note|Gall unrhyw un sydd â'r ffeil ddefnyddio eich hunaniaeth.
+change_password|Newid cyfrinair
+current_password|Cyfrinair presennol
+new_password|Cyfrinair newydd
+save_password|Cadw cyfrinair
+two_factor_title|Gwirio mewngofnodi
+two_factor_code|Cod dilysu neu god adfer
+verify|Gwirio
+sign_out_title|Allgofnodi?
+sign_out_kept|Mae cysoni'n stopio ar y ddyfais hon. Mae eich allwedd yn aros yma, wedi'i diogelu.
+device_group|Ar y ddyfais hon
+error_origin|Rhowch gyfeiriad gweinydd, fel https://api.waozi.xyz.
+error_name|Defnyddiwch 4 i 32 o lythrennau, digidau neu danlinellau, neu ID cyfrif 64 nod.
+error_password_text|Defnyddiwch gyfrinair o 1024 beit ar y mwyaf.
+error_password|Mae'r enw defnyddiwr neu'r cyfrinair yn anghywir.
+error_file_password|Mae cyfrinair y ffeil yn anghywir.
+error_unavailable|Nid yw'r gweinydd hwn yn cynnig mewngofnodi â chyfrinair eto. Does dim wedi newid ar y ddyfais hon.
+error_username_taken|Nid yw'r enw defnyddiwr hwnnw ar gael.
+error_username_premium|Rhaid prynu'r enw defnyddiwr hwnnw ar wahân. Dewiswch un arall.
+error_username_mismatch|Mae gan y cyfrif hwn enw defnyddiwr gwahanol yn barod.
+error_password_exists|Mae gan y cyfrif hwn gyfrinair ar y gweinydd hwn yn barod. Mewngofnodwch yn lle hynny.
+error_no_password|Does gan y cyfrif hwn ddim cyfrinair ar y gweinydd hwn eto. Crëwch un yn gyntaf.
+error_wrong_key|Mae'r allwedd hon yn perthyn i gyfrif arall.
+error_expired|Cymerodd y mewngofnodi ormod o amser. Rhowch eich cyfrinair eto.
+error_format|Nid allwedd Entity yw'r ffeil hon.
+error_node|Doedd dim modd cyrraedd y gweinydd. Rhowch gynnig arall arni.
+key_saved|Allwedd wedi'i chadw
+password_changed|Cyfrinair wedi'i newid. Mae dyfeisiau eraill wedi'u hallgofnodi.
+signed_out|Wedi allgofnodi
+signed_out_offline|Wedi allgofnodi ar y ddyfais hon. Doedd dim modd cyrraedd y gweinydd i orffen y sesiwn.
+device_pin|PIN y ddyfais
+pin_on|Ymlaen
+pin_off_state|I ffwrdd
+pin_setup_title|Gosod PIN y ddyfais
+pin_change_title|Newid PIN y ddyfais
+unlock_title|Datgloi Entity
+pin_intro|Yn datgloi Entity ar y ddyfais hon. Ar ôl 5 PIN anghywir, bydd angen eich ffeil allwedd ar y ddyfais hon eto.
+pin|PIN
+pin_confirm|Cadarnhau PIN
+pin_current|PIN presennol
+pin_new|PIN newydd
+set_pin|Gosod PIN
+save_pin|Cadw PIN
+turn_off_pin|Diffodd PIN
+unlock|Datgloi
+forgot_pin|Wedi anghofio'r PIN?
+pin_recovery_title|Wedi anghofio PIN y ddyfais
+pin_recovery_message|Mewnforiwch eich ffeil allwedd i ddefnyddio'r cyfrif hwn yma eto. Bydd y PIN wedyn yn cael ei ddiffodd.
+locked_message|Rhowch PIN y ddyfais i ddefnyddio'r cyfrif hwn.
+error_pin|PIN anghywir. Ymdrechion ar ôl: %s
+error_pin_format|Defnyddiwch 4 i 12 digid.
+error_pin_mismatch|Dydy'r PINau ddim yn cyfateb.
+error_device|Ni all y ddyfais hon gadw PIN ar hyn o bryd. Rhowch gynnig arall arni.
+pin_locked|Gormod o PINau anghywir. Mewnforiwch eich ffeil allwedd i ddefnyddio'r cyfrif hwn yma eto.
+pin_set|PIN wedi'i osod
+pin_changed|PIN wedi'i newid
+pin_off|PIN wedi'i ddiffodd

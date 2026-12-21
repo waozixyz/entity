@@ -16,22 +16,12 @@ account_guest|Nulla ratio de hac arte
 account_local|Rationem in hac arte servavit
 account_create|Create account
 account_sign_out|Exire
-account_create_message|Novam rationem crea?
-account_sign_out_message|Tergum clavem tuam primum. Sine tergum vel alius signatus-in fabrica non potes subscribere retro in.
 account_changed|Ratio delectorum mutata est. Recludere hoc screen jugis.
 account_read_error|Rationem servatam legere vel convalidare non potuerunt. Eius fasciculi servati sunt.
 account_write_error|Rationem mutare non potuit;
 cancel|Cancel
-backup_title|Retro up account
 backup_password|Password
-backup_repeat|Repetere tesseram
-backup_policy|Utere saltem 8 characteribus, litteris minusculae et numero.
-backup_prepare|Para tergum
-backup_confirm|Reddite hanc rationem?
-backup_ready|Paratus servare
-backup_saved|Tergum servavit
 backup_working|Operari...
-backup_error|Non poterat perficere operationem. Reprehendo tabella et tesseram, deinde iterum tenta.
 nodes|Nodi
 node_add|Nodum adde
 node_address|Inscriptio nodi
@@ -39,10 +29,6 @@ node_default|Nodus praedefinitus
 node_make_default|Praedefinitum elige
 node_remove|Nodum remove
 node_invalid|Inscriptio nodi invalida est
-backup_online_absent|Nullum exemplar subsidiarium in interreti
-backup_online_check|Exemplar subsidiarium in interreti inspice
-backup_online_remove|Exemplar subsidiarium in interreti dele
-backup_status_error|Exemplar subsidiarium in interreti inspici non potuit.
 backup_code_invalid|Codex invalidus.
 backup_code_wait|Nimis multa conamina. Postea iterum conare.
 sign_in|Inire
@@ -62,3 +48,74 @@ look_size|Magnitudo litterarum
 look_contrast|Magna distinctio
 look_motion|Motum minue
 look_reset|Speciem restitue
+server|Minister
+name_or_id|Nomen usoris aut ID rationis
+show|Ostende
+hide|Cela
+show_password|Tesseram ostende
+hide_password|Tesseram cela
+need_key_title|Affer clavem tuam privatam
+need_key_message|Tessera accepta. Clavem tuam importa ut data tua in hoc instrumento aperias.
+back_to_sign_in|Redi ad aditum
+import_choose|Elige limam clavis Entity tuam.
+import_file|Lima electa
+import_confirm|Hac clave utere
+key_file_password|Tessera limae
+export_key|Clavem privatam exporta
+export_note|Quisquis limam habet identitate tua uti potest.
+change_password|Tesseram muta
+current_password|Tessera hodierna
+new_password|Tessera nova
+save_password|Tesseram serva
+two_factor_title|Aditum confirma
+two_factor_code|Codex authenticationis aut restitutionis
+verify|Confirma
+sign_out_title|Exire?
+sign_out_kept|Synchronizatio in hoc instrumento desinit. Clavis tua hic manet, tuta.
+device_group|In hoc instrumento
+error_origin|Inscribe inscriptionem ministri, ut https://api.waozi.xyz.
+error_name|Utere 4 ad 32 litteris, numeris aut lineolis imis, aut ID rationis 64 signorum.
+error_password_text|Utere tessera non plus quam 1024 octetorum.
+error_password|Nomen usoris aut tessera non rectum est.
+error_file_password|Tessera limae non recta est.
+error_unavailable|Hic minister aditum per tesseram nondum praebet. Nihil in hoc instrumento mutatum est.
+error_username_taken|Illud nomen usoris praesto non est.
+error_username_premium|Illud nomen usoris seorsum emendum est. Aliud elige.
+error_username_mismatch|Haec ratio iam aliud nomen usoris habet.
+error_password_exists|Haec ratio iam tesseram in hoc ministro habet. Potius inito.
+error_no_password|Haec ratio nondum tesseram in hoc ministro habet. Primum unam crea.
+error_wrong_key|Haec clavis ad aliam rationem pertinet.
+error_expired|Aditus nimis diu duravit. Tesseram tuam iterum inscribe.
+error_format|Haec lima clavis Entity non est.
+error_node|Minister attingi non potuit. Iterum conare.
+key_saved|Clavis servata
+password_changed|Tessera mutata. Alia instrumenta exierunt.
+signed_out|Exiisti
+signed_out_offline|In hoc instrumento exiisti. Minister attingi non potuit ut sessionem finiret.
+device_pin|PIN instrumenti
+pin_on|Activum
+pin_off_state|Inactivum
+pin_setup_title|PIN instrumenti constitue
+pin_change_title|PIN instrumenti muta
+unlock_title|Entity resera
+pin_intro|Entity in hoc instrumento reserat. Post 5 PIN falsos, hoc instrumentum limam clavis tuam iterum requiret.
+pin|PIN
+pin_confirm|PIN confirma
+pin_current|PIN hodiernus
+pin_new|PIN novus
+set_pin|PIN constitue
+save_pin|PIN serva
+turn_off_pin|PIN exstingue
+unlock|Resera
+forgot_pin|PIN oblitus es?
+pin_recovery_title|PIN instrumenti oblitus
+pin_recovery_message|Limam clavis tuam importa ut hac ratione hic iterum utaris. Tum PIN exstinguitur.
+locked_message|PIN instrumenti inscribe ut hac ratione utaris.
+error_pin|PIN falsus. Conatus reliqui: %s
+error_pin_format|Utere 4 ad 12 numeris.
+error_pin_mismatch|PIN non congruunt.
+error_device|Hoc instrumentum PIN nunc servare non potest. Iterum conare.
+pin_locked|Nimis multi PIN falsi. Limam clavis tuam importa ut hac ratione hic iterum utaris.
+pin_set|PIN constitutus
+pin_changed|PIN mutatus
+pin_off|PIN exstinctus

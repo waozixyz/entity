@@ -16,22 +16,12 @@ account_guest|Aucun compte sur cet appareil
 account_local|Compte enregistré sur cet appareil
 account_create|Créer un compte
 account_sign_out|Déconnexion
-account_create_message|Créer un nouveau compte ?
-account_sign_out_message|Sauvegardez d'abord votre clé. Sans sauvegarde ou sans autre appareil connecté, vous ne pouvez pas vous reconnecter.
 account_changed|Le compte sélectionné a changé. Rouvrez cet écran avant de continuer.
 account_read_error|Impossible de lire ou de valider le compte enregistré. Ses dossiers ont été conservés.
 account_write_error|Impossible d'enregistrer le changement de compte.
 cancel|Annuler
-backup_title|Sauvegarder le compte
 backup_password|Mot de passe
-backup_repeat|Répéter le mot de passe
-backup_policy|Utilisez au moins 8 caractères, une lettre minuscule et un chiffre.
-backup_prepare|Préparer la sauvegarde
-backup_confirm|Restaurer ce compte ?
-backup_ready|Prêt à enregistrer
-backup_saved|Sauvegarde enregistrée
 backup_working|Traitement en cours…
-backup_error|Impossible de terminer l'opération. Vérifiez le fichier et le mot de passe, puis réessayez.
 nodes|Nœuds
 node_add|Ajouter un nœud
 node_address|Adresse du nœud
@@ -39,10 +29,6 @@ node_default|Nœud par défaut
 node_make_default|Définir par défaut
 node_remove|Supprimer le nœud
 node_invalid|Adresse de nœud invalide
-backup_online_absent|Aucune sauvegarde en ligne
-backup_online_check|Vérifier la sauvegarde en ligne
-backup_online_remove|Supprimer la sauvegarde en ligne
-backup_status_error|Impossible de vérifier la sauvegarde en ligne.
 backup_code_invalid|Code non valide.
 backup_code_wait|Trop de tentatives. Réessayez plus tard.
 sign_in|Se connecter
@@ -62,3 +48,74 @@ look_size|Taille du texte
 look_contrast|Contraste élevé
 look_motion|Réduire les animations
 look_reset|Réinitialiser le thème
+server|Serveur
+name_or_id|Nom d'utilisateur ou identifiant du compte
+show|Afficher
+hide|Masquer
+show_password|Afficher le mot de passe
+hide_password|Masquer le mot de passe
+need_key_title|Apportez votre clé privée
+need_key_message|Mot de passe accepté. Importez votre clé pour ouvrir vos données sur cet appareil.
+back_to_sign_in|Retour à la connexion
+import_choose|Choisissez votre fichier de clé Entity.
+import_file|Fichier sélectionné
+import_confirm|Utiliser cette clé
+key_file_password|Mot de passe du fichier
+export_key|Exporter la clé privée
+export_note|Toute personne qui possède ce fichier peut utiliser votre identité.
+change_password|Modifier le mot de passe
+current_password|Mot de passe actuel
+new_password|Nouveau mot de passe
+save_password|Enregistrer le mot de passe
+two_factor_title|Vérifier la connexion
+two_factor_code|Code d'authentification ou de récupération
+verify|Vérifier
+sign_out_title|Se déconnecter?
+sign_out_kept|La synchronisation s'arrête sur cet appareil. Votre clé reste ici, protégée.
+device_group|Sur cet appareil
+error_origin|Entrez une adresse de serveur, par exemple https://api.waozi.xyz.
+error_name|Utilisez de 4 à 32 lettres, chiffres ou traits de soulignement, ou un identifiant de compte de 64 caractères.
+error_password_text|Utilisez un mot de passe de 1024 octets au maximum.
+error_password|Le nom d'utilisateur ou le mot de passe est incorrect.
+error_file_password|Le mot de passe du fichier est incorrect.
+error_unavailable|Ce serveur n'offre pas encore la connexion par mot de passe. Rien n'a changé sur cet appareil.
+error_username_taken|Ce nom d'utilisateur n'est pas disponible.
+error_username_premium|Ce nom d'utilisateur doit être acheté séparément. Choisissez-en un autre.
+error_username_mismatch|Ce compte a déjà un autre nom d'utilisateur.
+error_password_exists|Ce compte a déjà un mot de passe sur ce serveur. Connectez-vous plutôt.
+error_no_password|Ce compte n'a pas encore de mot de passe sur ce serveur. Créez-en un d'abord.
+error_wrong_key|Cette clé appartient à un autre compte.
+error_expired|La connexion a pris trop de temps. Entrez votre mot de passe de nouveau.
+error_format|Ce fichier n'est pas une clé Entity.
+error_node|Impossible de joindre le serveur. Réessayez.
+key_saved|Clé enregistrée
+password_changed|Mot de passe modifié. Les autres appareils ont été déconnectés.
+signed_out|Déconnecté
+signed_out_offline|Déconnecté sur cet appareil. Le serveur était injoignable pour fermer la session.
+device_pin|NIP de l'appareil
+pin_on|Activé
+pin_off_state|Désactivé
+pin_setup_title|Définir le NIP de l'appareil
+pin_change_title|Modifier le NIP de l'appareil
+unlock_title|Déverrouiller Entity
+pin_intro|Déverrouille Entity sur cet appareil. Après 5 NIP erronés, cet appareil aura de nouveau besoin de votre fichier de clé.
+pin|NIP
+pin_confirm|Confirmer le NIP
+pin_current|NIP actuel
+pin_new|Nouveau NIP
+set_pin|Définir le NIP
+save_pin|Enregistrer le NIP
+turn_off_pin|Désactiver le NIP
+unlock|Déverrouiller
+forgot_pin|NIP oublié?
+pin_recovery_title|NIP de l'appareil oublié
+pin_recovery_message|Importez votre fichier de clé pour utiliser ce compte ici de nouveau. Le NIP sera alors désactivé.
+locked_message|Entrez le NIP de l'appareil pour utiliser ce compte.
+error_pin|NIP erroné. Tentatives restantes : %s
+error_pin_format|Utilisez de 4 à 12 chiffres.
+error_pin_mismatch|Les NIP ne correspondent pas.
+error_device|Cet appareil ne peut pas conserver de NIP pour le moment. Réessayez.
+pin_locked|Trop de NIP erronés. Importez votre fichier de clé pour utiliser ce compte ici de nouveau.
+pin_set|NIP défini
+pin_changed|NIP modifié
+pin_off|NIP désactivé

@@ -8,20 +8,14 @@ import {
   poll as pollFile,
   cancel as cancelFile
 } from "ziran/files/text";
-import { connectRecovery } from "./recovery-state";
-import { connectBackupManagement } from "./backup-management";
 import { documents } from "ziran/storage/documents";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import { accountStore } from "./store";
+import { deviceKey } from "./device-key";
 import { connectAccounts, observeAccounts, pollAccounts } from "./state";
+import { connectServer, followServer, pollServer } from "./server";
 import { connectKnownAccounts, followKnownAccount } from "./known";
-import {
-  startOnlineBackupOpen,
-  startOnlineBackupSave,
-  startOnlineBackupStatus,
-  startOnlineBackupRemoval
-} from "./encrypted/backup-online";
 import type { BoundSession } from "ziran/mesh/login";
 import { clientIdentity } from "ziran/mesh/client-id";
 import {
@@ -49,11 +43,11 @@ export function startStandaloneAccounts(
     derivation = { start, poll, cancel },
     client = clientIdentity(storage, randomId);
   const session: { value?: BoundSession } = {};
-  // Closing Profile resets the backup dialog. Its session must not own the
-  // live subscription that keeps the home screen and embedded tools in sync.
-  const backupSession: { value?: BoundSession } = {};
   connectKnownAccounts(storage);
-  const accounts = accountStore(storage, keys);
+  const vault = deviceKey();
+  const accounts = accountStore(storage, keys, vault);
+  // A set PIN needs the device key to unlock; otherwise wait until it is used.
+  let pinChecked = false;
   connectAccounts(accounts);
   const pumpSharedAccounts = sharedBrowserAccounts(accounts, keys);
   observeAccounts((owner, status) => {
@@ -61,6 +55,7 @@ export function startStandaloneAccounts(
       session.value = undefined;
     }
     followKnownAccount(owner);
+    followServer(status === "ok" ? owner : "");
   });
   connectProfileSync({
     events,
@@ -73,59 +68,32 @@ export function startStandaloneAccounts(
     device: keys,
     now
   });
-  connectBackupManagement({
-    request: (method, origin, account, twoFactor, current) => {
-      const options = {
-        origin,
-        keys: account,
-        provider: keys,
-        client: client.poll,
-        now,
-        current,
-        twoFactor,
-        session: backupSession
-      };
-      return method === "GET"
-        ? startOnlineBackupStatus(options, transport)
-        : startOnlineBackupRemoval(options, transport);
-    },
-    clearSession: () => {
-      backupSession.value = undefined;
-    }
-  });
-  connectRecovery({
+  connectServer({
+    storage,
+    transport,
     derivation,
+    fileDerivation: derivation,
     keys,
     random: randomId,
+    client: client.poll,
+    session,
+    now,
     files: { openText, saveText, poll: pollFile, cancel: cancelFile },
-    online: {
-      open: (origin, account, password) =>
-        startOnlineBackupOpen(
-          { origin, account, password, derivation, keys },
-          transport
-        ),
-      save: (origin, account, text, verifier, twoFactor, current) =>
-        startOnlineBackupSave(
-          {
-            origin,
-            keys: account,
-            provider: keys,
-            client: client.poll,
-            now,
-            current,
-            text,
-            verifier,
-            twoFactor,
-            session: backupSession
-          },
-          transport
-        )
-    }
+    vault
   });
   return () => {
+    if (!pinChecked && storage.ready()) {
+      pinChecked = true;
+      const pinned = storage.read("account-pin.json");
+      if (pinned.ok && !pinned.missing) {
+        vault.want();
+      }
+    }
+    const keystore = vault.poll();
     const changed = pollAccounts();
+    const managed = pollServer();
     const used = pictureApp !== undefined && recordPictureAppUse(pictureApp);
     const shared = pumpSharedAccounts();
-    return changed || used || shared;
+    return keystore || changed || managed || used || shared;
   };
 }

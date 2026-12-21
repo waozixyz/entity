@@ -16,22 +16,12 @@ account_guest|Kunyina akaunti aachibelesyo eechi
 account_local|Akaunti yakabambwa aachibelesyo eechi
 account_create|Panga akaunti
 account_sign_out|Kozwa
-account_create_message|Kupanga akaunti mpya?
-account_sign_out_message|Kosaanguna kubamba kkii yako. Kakwiina chikwabilizyo naakuti chimwi chibelesyo chakunjilila tokonzyi kunjila lubo.
 account_changed|Akaunti yakasalwa yakasanduka. Jula alimwi chipekupeku eechi katanazumanana.
 account_read_error|Tachikonzyi kubala naa kusinizya akaunti yakabamba. Mafayela aayo akabambwa.
 account_write_error|Tachikonzeka kubamba kusanduka kwaakkawunti.
 cancel|Kuleka
-backup_title|Kubamba akaunti
 backup_password|Pasiwedi
-backup_repeat|Kwiinduluka ipasiwedi
-backup_policy|Belesya mabala aatasiki kuli cisambomwe, bbala lisyoonto anamba.
-backup_prepare|Libambila zyakuyobola
-backup_confirm|Kubweedezya akaunti eeyi?
-backup_ready|Kulibambila kuvwuna
-backup_saved|Kubamba kwakakwabililwa
 backup_working|Kubeleka...
-backup_error|Taakwe naakakonzya kumanizya mulimo. Langa fayela a pasiwedi, mpawo usole alimwi.
 nodes|Ma node
 node_add|Yungizya node
 node_address|Kujatikizya kwa node
@@ -39,10 +29,6 @@ node_default|Node pati
 node_make_default|Bika kuba node pati
 node_remove|Gwisya node
 node_invalid|Kujatikizya kwa node takululami
-backup_online_absent|Apana kopi yakacingetwa paindaneti
-backup_online_check|Ona kopi yakacingetwa paindaneti
-backup_online_remove|Dzima kopi yakacingetwa paindaneti
-backup_status_error|Kopi yakacingetwa paindaneti haina kukwanisa kuongororwa.
 backup_code_invalid|Khodhi haina kururama.
 backup_code_wait|Maedza kakawanda. Edzai zvakare pava paya.
 sign_in|Njila
@@ -62,3 +48,74 @@ look_size|Bupati bwamagwalo
 look_contrast|Kusiyana kupati
 look_motion|Cheya kwenda
 look_reset|Bweza mbubotu
+server|Seva
+name_or_id|Zina lyakubelesya naa ID ya akaunti
+show|Tondezya
+hide|Fwisya
+show_password|Tondezya pasiwedi
+hide_password|Fwisya pasiwedi
+need_key_title|Leta cijaluzyo cako caamaseseke
+need_key_message|Pasiwedi yatambulwa. Leta cijaluzyo cako kuti ujule makani aako mucibelesyo eeci.
+back_to_sign_in|Jokela kukunjila
+import_choose|Sala fayela lya cijaluzyo cako ca Entity.
+import_file|Fayela lyasalwa
+import_confirm|Belesya cijaluzyo eeci
+key_file_password|Pasiwedi ya fayela
+export_key|Gusya cijaluzyo caamaseseke
+export_note|Muntu uuli woonse uujisi fayela eeli ulakonzya kubelesya mbomubede.
+change_password|Cinca pasiwedi
+current_password|Pasiwedi yasunu
+new_password|Pasiwedi mpya
+save_password|Bamba pasiwedi
+two_factor_title|Syomezya kunjila
+two_factor_code|Khodhi ya kusyomezya naa khodhi ya kujokolola
+verify|Syomezya
+sign_out_title|Kozwa?
+sign_out_kept|Kuswaanganya kulaleka mucibelesyo eeci. Cijaluzyo cako cilakkala awa, cikwabilidwe.
+device_group|Mucibelesyo eeci
+error_origin|Njizya adilesi ya seva, mbuli https://api.waozi.xyz.
+error_name|Belesya mabala, mweelwe naa mulaini waansi kuzwa ku 4 kusika ku 32, naa ID ya akaunti iijisi mabala ali 64.
+error_password_text|Belesya pasiwedi iitainda ma byte ali 1024.
+error_password|Zina lyakubelesya naa pasiwedi taili kabotu.
+error_file_password|Pasiwedi ya fayela taili kabotu.
+error_unavailable|Seva eeyi taicipi kunjila kwa pasiwedi. Kunyina cacinca mucibelesyo eeci.
+error_username_taken|Zina lyakubelesya eelyo talijanwi.
+error_username_premium|Zina lyakubelesya eelyo lyeelede kuulwa alimwi. Sala limbi.
+error_username_mismatch|Akaunti eeyi ilijisi kale zina lyakubelesya limbi.
+error_password_exists|Akaunti eeyi ilijisi kale pasiwedi aseva eeyi. Njila buyo.
+error_no_password|Akaunti eeyi taicijisi pasiwedi aseva eeyi. Kusaanguna panga imwi.
+error_wrong_key|Cijaluzyo eeci ncaakaunti imbi.
+error_expired|Kunjila kwatola ciindi cilamfu kapati. Njizya pasiwedi yako alimwi.
+error_format|Fayela eeli tali cijaluzyo ca Entity.
+error_node|Seva taikonzyi kusikilwa. Sola alimwi.
+key_saved|Cijaluzyo cabambwa
+password_changed|Pasiwedi yacincwa. Zibelesyo zimbi zyagusyigwa.
+signed_out|Mwazwa
+signed_out_offline|Mwazwa mucibelesyo eeci. Seva taikonzyi kusikilwa kumanizya ciindi cakubeleka.
+device_pin|PIN ya cibelesyo
+pin_on|Ilabeleka
+pin_off_state|Taibeleki
+pin_setup_title|Bikka PIN ya cibelesyo
+pin_change_title|Cinca PIN ya cibelesyo
+unlock_title|Jula Entity
+pin_intro|Ilajula Entity mucibelesyo eeci. Nomwamana kunjizya PIN zilubide zili 5, cibelesyo eeci ciyooyanda fayela lya cijaluzyo cako alimwi.
+pin|PIN
+pin_confirm|Syomezya PIN
+pin_current|PIN yasunu
+pin_new|PIN mpya
+set_pin|Bikka PIN
+save_pin|Bamba PIN
+turn_off_pin|Zimya PIN
+unlock|Jula
+forgot_pin|Mwaluba PIN?
+pin_recovery_title|PIN ya cibelesyo yalubwa
+pin_recovery_message|Leta fayela lya cijaluzyo cako kuti ubelesye akaunti eeyi awa alimwi. Mpoonya PIN ilazimwa.
+locked_message|Njizya PIN ya cibelesyo kuti ubelesye akaunti eeyi.
+error_pin|PIN ilubide. Kusola kwasyaala: %s
+error_pin_format|Belesya mweelwe uli 4 kusika ku 12.
+error_pin_mismatch|PIN tazyeendelani.
+error_device|Cibelesyo eeci tacikonzyi kubamba PIN lino. Sola alimwi.
+pin_locked|PIN zilubide zinji kapati. Leta fayela lya cijaluzyo cako kuti ubelesye akaunti eeyi awa alimwi.
+pin_set|PIN yabikkwa
+pin_changed|PIN yacincwa
+pin_off|PIN yazimwa

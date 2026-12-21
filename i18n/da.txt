@@ -16,22 +16,12 @@ account_guest|Ingen konto på denne enhed
 account_local|Konto gemt på denne enhed
 account_create|Opret konto
 account_sign_out|Log ud
-account_create_message|Oprette en ny konto?
-account_sign_out_message|Sikkerhedskopier din nøgle først. Uden en sikkerhedskopi eller en anden logget ind enhed kan du ikke logge ind igen.
 account_changed|Den valgte konto er ændret. Åbn denne skærm igen, før du fortsætter.
 account_read_error|Kunne ikke læse eller validere den gemte konto. Dens filer er blevet opbevaret.
 account_write_error|Kontoændringen kunne ikke gemmes.
 cancel|Annuller
-backup_title|Sikkerhedskopier konto
 backup_password|Adgangskode
-backup_repeat|Gentag adgangskoden
-backup_policy|Brug mindst 8 tegn, et lille bogstav og et tal.
-backup_prepare|Forbered sikkerhedskopiering
-backup_confirm|Vil du gendanne denne konto?
-backup_ready|Klar til at gemme
-backup_saved|Backup gemt
 backup_working|Arbejder...
-backup_error|Kunne ikke fuldføre handlingen. Tjek filen og adgangskoden, og prøv derefter igen.
 nodes|Noder
 node_add|Tilføj node
 node_address|Nodens adresse
@@ -39,10 +29,6 @@ node_default|Standardnode
 node_make_default|Angiv som standard
 node_remove|Fjern node
 node_invalid|Ugyldig nodeadresse
-backup_online_absent|Ingen onlinesikkerhedskopi
-backup_online_check|Kontrollér onlinesikkerhedskopi
-backup_online_remove|Slet onlinesikkerhedskopi
-backup_status_error|Onlinesikkerhedskopien kunne ikke kontrolleres.
 backup_code_invalid|Ugyldig kode.
 backup_code_wait|For mange forsøg. Prøv igen senere.
 sign_in|Log ind
@@ -62,3 +48,74 @@ look_size|Tekststørrelse
 look_contrast|Høj kontrast
 look_motion|Reducer bevægelse
 look_reset|Nulstil tema
+server|Server
+name_or_id|Brugernavn eller konto-id
+show|Vis
+hide|Skjul
+show_password|Vis adgangskode
+hide_password|Skjul adgangskode
+need_key_title|Hent din private nøgle
+need_key_message|Adgangskoden er godkendt. Importér din nøgle for at åbne dine data på denne enhed.
+back_to_sign_in|Tilbage til log ind
+import_choose|Vælg din Entity-nøglefil.
+import_file|Valgt fil
+import_confirm|Brug denne nøgle
+key_file_password|Filens adgangskode
+export_key|Eksportér privat nøgle
+export_note|Alle med filen kan bruge din identitet.
+change_password|Skift adgangskode
+current_password|Nuværende adgangskode
+new_password|Ny adgangskode
+save_password|Gem adgangskode
+two_factor_title|Bekræft log ind
+two_factor_code|Kode fra godkendelsesapp eller gendannelseskode
+verify|Bekræft
+sign_out_title|Log ud?
+sign_out_kept|Synkroniseringen stopper på denne enhed. Din nøgle bliver her, beskyttet.
+device_group|På denne enhed
+error_origin|Angiv en serveradresse, f.eks. https://api.waozi.xyz.
+error_name|Brug 4 til 32 bogstaver, cifre eller understregninger eller et konto-id på 64 tegn.
+error_password_text|Brug en adgangskode på højst 1024 bytes.
+error_password|Brugernavnet eller adgangskoden er forkert.
+error_file_password|Filens adgangskode er forkert.
+error_unavailable|Denne server tilbyder endnu ikke log ind med adgangskode. Intet er ændret på denne enhed.
+error_username_taken|Det brugernavn er ikke ledigt.
+error_username_premium|Det brugernavn skal købes separat. Vælg et andet.
+error_username_mismatch|Denne konto har allerede et andet brugernavn.
+error_password_exists|Denne konto har allerede en adgangskode på denne server. Log ind i stedet.
+error_no_password|Denne konto har endnu ingen adgangskode på denne server. Opret en først.
+error_wrong_key|Denne nøgle tilhører en anden konto.
+error_expired|Log ind tog for lang tid. Angiv din adgangskode igen.
+error_format|Denne fil er ikke en Entity-nøgle.
+error_node|Serveren kunne ikke nås. Prøv igen.
+key_saved|Nøgle gemt
+password_changed|Adgangskoden er ændret. Andre enheder er logget ud.
+signed_out|Logget ud
+signed_out_offline|Logget ud på denne enhed. Serveren kunne ikke nås for at afslutte sessionen.
+device_pin|Enhedens pinkode
+pin_on|Til
+pin_off_state|Fra
+pin_setup_title|Angiv enhedens pinkode
+pin_change_title|Skift enhedens pinkode
+unlock_title|Lås Entity op
+pin_intro|Låser Entity op på denne enhed. Efter 5 forkerte pinkoder skal enheden have din nøglefil igen.
+pin|Pinkode
+pin_confirm|Bekræft pinkode
+pin_current|Nuværende pinkode
+pin_new|Ny pinkode
+set_pin|Angiv pinkode
+save_pin|Gem pinkode
+turn_off_pin|Slå pinkode fra
+unlock|Lås op
+forgot_pin|Glemt pinkode?
+pin_recovery_title|Glemt enhedens pinkode
+pin_recovery_message|Importér din nøglefil for at bruge denne konto her igen. Pinkoden slås derefter fra.
+locked_message|Angiv enhedens pinkode for at bruge denne konto.
+error_pin|Forkert pinkode. Forsøg tilbage: %s
+error_pin_format|Brug 4 til 12 cifre.
+error_pin_mismatch|Pinkoderne er ikke ens.
+error_device|Denne enhed kan ikke gemme en pinkode lige nu. Prøv igen.
+pin_locked|For mange forkerte pinkoder. Importér din nøglefil for at bruge denne konto her igen.
+pin_set|Pinkode angivet
+pin_changed|Pinkode ændret
+pin_off|Pinkode slået fra

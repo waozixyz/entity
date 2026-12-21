@@ -16,22 +16,12 @@ account_guest|Nissun cunt sü chestu dispusitif
 account_local|Cont salvà sü chestu dispusitif
 account_create|Crea cunt
 account_sign_out|Desconetta
-account_create_message|Crear un nœuf cunt?
-account_sign_out_message|Fà prima un backup de la ciaf. Senza un backup o un olter dispusitif cun l’access pœu no entrà ancamò.
 account_changed|El cunt seleziunà l’è cambià. Apri ancamò chestu schermo prima de continuà.
 account_read_error|Pudeva minga legg o validar el cunt salvà. I sò file sun stà cunservà.
 account_write_error|Pudeva minga salvà la modifica del cunt.
 cancel|Annulla
-backup_title|Backup del cunt
 backup_password|Password
-backup_repeat|Ripeter la password
-backup_policy|Dupera almen 8 carater, una letra minuscula e un numer.
-backup_prepare|Prepara el backup
-backup_confirm|Restaurà chestu cunt?
-backup_ready|Pront per salvà
-backup_saved|Salvà el backup
 backup_working|Lavurand...
-backup_error|Pudeva minga cumpletar l’operaziun. Cuntrula el file e la password, e dopu pruva ancamò.
 nodes|Nod
 node_add|Zonta on nod
 node_address|Indirizz del nod
@@ -39,10 +29,6 @@ node_default|Nod predefinii
 node_make_default|Mett come predefinii
 node_remove|Tira via el nod
 node_invalid|Indirizz del nod minga valid
-backup_online_absent|Nissuna copia de segureza in linea
-backup_online_check|Controlla la copia de segureza in linea
-backup_online_remove|Scancela la copia de segureza in linea
-backup_status_error|Se gh’è minga poduu controllà la copia de segureza in linea.
 backup_code_invalid|Codes minga valid.
 backup_code_wait|Tropp tentativ. Pruva amò pù tard.
 sign_in|Intra
@@ -62,3 +48,74 @@ look_size|Grandezza del test
 look_contrast|Contrast volt
 look_motion|Redüs el moviment
 look_reset|Ripristina el tema
+server|Server
+name_or_id|Nom d'utent o ID del cunt
+show|Fà vedè
+hide|Scond
+show_password|Fà vedè la password
+hide_password|Scond la password
+need_key_title|Porta la toa ciav privada
+need_key_message|Password acetada. Importa la toa ciav per vierg i tò dati su quell dispositiv chì.
+back_to_sign_in|Torna a l'intrada
+import_choose|Sielg el tò file de la ciav de Entity.
+import_file|File sielt
+import_confirm|Dopera questa ciav
+key_file_password|Password del file
+export_key|Esporta la ciav privada
+export_note|Chi gh'ha el file el po doperà la toa identità.
+change_password|Cambia la password
+current_password|Password de adess
+new_password|Password noeuva
+save_password|Salva la password
+two_factor_title|Verifica l'intrada
+two_factor_code|Codes de l'autenticador o de recuper
+verify|Verifica
+sign_out_title|Vegnì foeura?
+sign_out_kept|La sincronizzazion la se ferma su quell dispositiv chì. La toa ciav la resta chì, protetta.
+device_group|Su quell dispositiv chì
+error_origin|Scriv un indirizz de server, compagn de https://api.waozi.xyz.
+error_name|Dopera de 4 a 32 letter, cifer o tratt bass, o un ID de cunt de 64 caratter.
+error_password_text|Dopera una password de al massim 1024 byte.
+error_password|El nom d'utent o la password hinn minga giust.
+error_file_password|La password del file l'è minga giusta.
+error_unavailable|Quell server chì el da anmò minga l'intrada cont la password. Su quell dispositiv chì l'è cambiaa nagott.
+error_username_taken|Quell nom d'utent chì l'è minga disponibil.
+error_username_premium|Quell nom d'utent chì el se compra a part. Sielgen vun alter.
+error_username_mismatch|Quell cunt chì el gh'ha giamò un alter nom d'utent.
+error_password_exists|Quell cunt chì el gh'ha giamò una password su quell server chì. Intra pitost.
+error_no_password|Quell cunt chì el gh'ha anmò nissuna password su quell server chì. Creen vuna prima.
+error_wrong_key|Questa ciav la ghe va a un alter cunt.
+error_expired|L'intrada l'ha ciappaa tròpp temp. Scriv anmò la toa password.
+error_format|Quell file chì l'è minga una ciav de Entity.
+error_node|S'è minga poduu rivà al server. Preuva anmò.
+key_saved|Ciav salvada
+password_changed|Password cambiada. I alter dispositiv hinn staa desconettaa.
+signed_out|Desconettaa
+signed_out_offline|Desconettaa su quell dispositiv chì. S'è minga poduu rivà al server per serrà la session.
+device_pin|PIN del dispositiv
+pin_on|Ativ
+pin_off_state|Disativ
+pin_setup_title|Imposta el PIN del dispositiv
+pin_change_title|Cambia el PIN del dispositiv
+unlock_title|Sbloca Entity
+pin_intro|El sbloca Entity su quell dispositiv chì. Dopo 5 PIN sbagliaa, quell dispositiv chì el gh'avarà anmò bisogn del tò file de la ciav.
+pin|PIN
+pin_confirm|Conferma el PIN
+pin_current|PIN de adess
+pin_new|PIN noeuv
+set_pin|Imposta el PIN
+save_pin|Salva el PIN
+turn_off_pin|Disativa el PIN
+unlock|Sbloca
+forgot_pin|Te see desmentegaa el PIN?
+pin_recovery_title|PIN del dispositiv desmentegaa
+pin_recovery_message|Importa el tò file de la ciav per doperà anmò quell cunt chì. Poeu el PIN el vegn disativaa.
+locked_message|Scriv el PIN del dispositiv per doperà quell cunt chì.
+error_pin|PIN sbagliaa. Prov che resten: %s
+error_pin_format|Dopera de 4 a 12 cifer.
+error_pin_mismatch|I PIN corrispondenn minga.
+error_device|Quell dispositiv chì el po minga tegnì un PIN adess. Preuva anmò.
+pin_locked|Tròpp PIN sbagliaa. Importa el tò file de la ciav per doperà anmò quell cunt chì.
+pin_set|PIN impostaa
+pin_changed|PIN cambiaa
+pin_off|PIN disativaa

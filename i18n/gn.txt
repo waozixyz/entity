@@ -16,22 +16,12 @@ account_guest|Ndaipóri cuenta ko tembipuru’ípe
 account_local|Cuenta oñeñongatúva ko tembipuru’ípe
 account_create|Ojapo cuenta
 account_sign_out|Osẽvo
-account_create_message|¿Ojapo peteĩ cuenta pyahu?
-account_sign_out_message|Eñongatu raẽ nde llave. Peteĩ jekopytyjoja térã ambue tembipuru’i reike’ỹre ndaikatúi reike jey.
 account_changed|Pe cuenta ojeporavóva oñemoambue. Eipe’a jey ko pantalla eñepyrũ mboyve.
 account_read_error|Ndaikatúi omoñe’ẽ térã ovalida pe cuenta oñeñongatúva. Oñeñongatuma umi archivo orekóva.
 account_write_error|Ndaikatúi oñongatu pe cuenta ñemoambue.
 cancel|Oñembogue haguã
-backup_title|Cuenta de copia de seguridad rehegua
 backup_password|Ñe’ẽñemi
-backup_repeat|Ejapo jey ñe’ẽñemi
-backup_policy|Eipuru 8 tai jepe, peteĩ tai michĩ ha peteĩ papapy.
-backup_prepare|Ombosako’i copia de seguridad
-backup_confirm|¿Remoĩjey ko mombe’upy?
-backup_ready|Oĩma osalva haguã
-backup_saved|Ojeñongatu jekopytyjoja
 backup_working|Omba’apóva...
-backup_error|Ndaikatúi omohu’ã pe operación. Ejesareko vore ha ñe’ẽñemi rehe, upéi eñeha’ã jey.
 nodes|Nodo kuéra
 node_add|Embojoapy nodo
 node_address|Nodo rendaite
@@ -39,10 +29,6 @@ node_default|Nodo ypykue
 node_make_default|Emohenda nodo ypykue ramo
 node_remove|Eipe’a nodo
 node_invalid|Nodo rendaite ndovaléi
-backup_online_absent|Ndaipóri ñongatuha internet-pe
-backup_online_check|Ehecha ñongatuha internet-pe
-backup_online_remove|Embogue ñongatuha internet-pe
-backup_status_error|Ndaikatúi ojehecha ñongatuha internet-pe.
 backup_code_invalid|Kódigo ndoikói.
 backup_code_wait|Reñeha'ã hetáma. Eñeha'ã jey ag̃ave.
 sign_in|Eike
@@ -62,3 +48,74 @@ look_size|Jehaipy tuichakue
 look_contrast|Joavy tuicha
 look_motion|Emboguejy ñemomýi
 look_reset|Emoĩjey téma
+server|Servidor
+name_or_id|Puruhára réra térã cuenta ID
+show|Hechauka
+hide|Mokañy
+show_password|Hechauka ñe’ẽñemi
+hide_password|Mokañy ñe’ẽñemi
+need_key_title|Egueru ne ñemboty ñemiguáva
+need_key_message|Ñe’ẽñemi oñemoneĩma. Egueru ne ñemboty eipe’a hag̃ua ne marandu ko mba’e’okápe.
+back_to_sign_in|Ejevy eike hag̃ua
+import_choose|Eiporavo ne Entity ñemboty marandurenda.
+import_file|Marandurenda ojeporavóva
+import_confirm|Eipuru ko ñemboty
+key_file_password|Marandurenda ñe’ẽñemi
+export_key|Emondo ñemboty ñemiguáva
+export_note|Oimeraẽ orekóva ko marandurenda ikatu oipuru nde rekove.
+change_password|Emoambue ñe’ẽñemi
+current_password|Ñe’ẽñemi ko’ag̃agua
+new_password|Ñe’ẽñemi pyahu
+save_password|Eñongatu ñe’ẽñemi
+two_factor_title|Ehechajey eike hag̃ua
+two_factor_code|Autenticador código térã jerujey código
+verify|Ehechajey
+sign_out_title|Esẽ?
+sign_out_kept|Ñembojoja opyta ko mba’e’okápe. Ne ñemboty opyta ko’ápe, oñeñangarekóva.
+device_group|Ko mba’e’okápe
+error_origin|Ehai peteĩ servidor kundaharape, ha’eháicha https://api.waozi.xyz.
+error_name|Eipuru 4 guive 32 peve tai, papapy térã guyguáva rysýi, térã cuenta ID orekóva 64 tai.
+error_password_text|Eipuru ñe’ẽñemi ndohasáiva 1024 byte.
+error_password|Puruhára réra térã ñe’ẽñemi ndaha’éi hekopete.
+error_file_password|Marandurenda ñe’ẽñemi ndaha’éi hekopete.
+error_unavailable|Ko servidor ome’ẽ’ỹ gueteri jeike ñe’ẽñemi rupive. Mba’eve noñemoambuéi ko mba’e’okápe.
+error_username_taken|Upe puruhára réra ndaipóri.
+error_username_premium|Upe puruhára réra ojejogua’arã ijehegui. Eiporavo ambue.
+error_username_mismatch|Ko cuenta oguereko ambue puruhára réra.
+error_password_exists|Ko cuenta oguerekóma ñe’ẽñemi ko servidor-pe. Eike upéva rangue.
+error_no_password|Ko cuenta ndoguerekói gueteri ñe’ẽñemi ko servidor-pe. Ejapo peteĩ raẽ.
+error_wrong_key|Ko ñemboty ambue cuenta mba’e.
+error_expired|Jeike ohupyty are eterei. Ehai jey ne ñe’ẽñemi.
+error_format|Ko marandurenda ndaha’éi Entity ñemboty.
+error_node|Ndaikatúi oñeg̃uahẽ servidor-pe. Eñeha’ã jey.
+key_saved|Ñemboty oñeñongatúma
+password_changed|Ñe’ẽñemi oñemoambuéma. Ambue mba’e’oka osẽma.
+signed_out|Resẽma
+signed_out_offline|Resẽma ko mba’e’okágui. Ndaikatúi oñeg̃uahẽ servidor-pe oñemohu’ã hag̃ua sesión.
+device_pin|Mba’e’oka PIN
+pin_on|Hendy
+pin_off_state|Ogue
+pin_setup_title|Emoĩ mba’e’oka PIN
+pin_change_title|Emoambue mba’e’oka PIN
+unlock_title|Eipe’a Entity
+pin_intro|Oipe’a Entity ko mba’e’okápe. 5 PIN vai rire, ko mba’e’oka oikotevẽta jey ne ñemboty marandurenda.
+pin|PIN
+pin_confirm|Emoneĩ PIN
+pin_current|PIN ko’ag̃agua
+pin_new|PIN pyahu
+set_pin|Emoĩ PIN
+save_pin|Eñongatu PIN
+turn_off_pin|Embogue PIN
+unlock|Eipe’a
+forgot_pin|Nde resarái PIN-gui?
+pin_recovery_title|Mba’e’oka PIN oñehesarái
+pin_recovery_message|Egueru ne ñemboty marandurenda eipuru jey hag̃ua ko cuenta ko’ápe. Upéi PIN oñembogue.
+locked_message|Ehai mba’e’oka PIN eipuru hag̃ua ko cuenta.
+error_pin|PIN vai. Ñeha’ã opytáva: %s
+error_pin_format|Eipuru 4 guive 12 peve papapy.
+error_pin_mismatch|PIN-kuéra ndojojái.
+error_device|Ko mba’e’oka ndaikatúi oñongatu PIN ko’ág̃a. Eñeha’ã jey.
+pin_locked|Heta eterei PIN vai. Egueru ne ñemboty marandurenda eipuru jey hag̃ua ko cuenta ko’ápe.
+pin_set|PIN oñemoĩma
+pin_changed|PIN oñemoambuéma
+pin_off|PIN oñemboguéma

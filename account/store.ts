@@ -7,7 +7,23 @@ import type {
 import { createKeys, validate } from "ziran/mesh/keys";
 import type { AccountKeys, KeyProvider } from "ziran/mesh/keys";
 import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
+import type { Recovery } from "ziran/mesh/recovery";
 import { profileStore } from "../profile/store";
+import { readRetained, retainedKey, writeRetained } from "./retained";
+import type { PinRecord } from "./pin";
+import {
+  lockText,
+  lockedOwner,
+  pinAttempts,
+  pinFile,
+  pinMatches,
+  pinText,
+  readPin,
+  unlockText,
+  validPin,
+  withFailures
+} from "./pin";
+import type { KeyVault } from "./retained";
 import type { ProfileStore } from "../profile/store";
 import {
   addJoin,
@@ -19,9 +35,21 @@ import {
   readTemporary
 } from "./temporary";
 
+// `locked` is the owner of a PIN-locked selection whose key is not unlocked
+// in this process; `keys` is then undefined and nothing can sign or sync.
 export type AccountRead =
-  | { ok: true; keys: AccountKeys | undefined; context: string }
+  | { ok: true; keys: AccountKeys | undefined; context: string; locked: string }
   | { ok: false; error: string };
+
+export interface PinState {
+  /** The identity the device PIN protects, or "" when no PIN is set. */
+  owner: string;
+  failures: number;
+  /** True when this process has the PIN-protected key unlocked. */
+  unlocked: boolean;
+  /** False until the device keystore answers; no PIN without it. */
+  available: boolean;
+}
 export type AccountChange = { ok: true; owner: string } | { ok: false; error: string };
 
 export interface AccountOperation {
@@ -34,6 +62,7 @@ type SelectionRead =
       keys: AccountKeys | undefined;
       context: string;
       version: DocumentVersion;
+      locked: string;
     }
   | { ok: false; error: string };
 
@@ -53,7 +82,8 @@ function snapshot(selection: ValidatedSelection): SelectionRead {
       privateKey: selection.keys.privateKey
     },
     context: selection.context,
-    version: { text: selection.text }
+    version: { text: selection.text },
+    locked: lockedOwner(selection.text) ?? ""
   };
 }
 
@@ -85,6 +115,19 @@ export interface AccountStore {
   createTemporary: (expectedOwner: string) => AccountOperation;
   keep: (expectedOwner: string) => AccountOperation;
   joined: (owner: string, account: string) => boolean;
+  /** A signed-out or switched-away key kept on this device, if any. */
+  retained: (owner: string) => Recovery | undefined;
+  pin: () => PinState;
+  /** Sets the device PIN for the selected, unlocked identity. */
+  setPin: (expectedOwner: string, pin: string) => AccountOperation;
+  /** Checks the PIN; five wrong answers remove the protected key. */
+  unlock: (pin: string) => AccountOperation;
+  changePin: (current: string, next: string) => AccountOperation;
+  disablePin: (pin: string) => AccountOperation;
+  /** Forgotten PIN: the owner's key file replaces the protected key. */
+  recoverPin: (recovery: Recovery) => AccountOperation;
+  /** Forgets the unlocked key in this process. */
+  lock: () => void;
 }
 
 function originName(owner: string): string {
@@ -93,6 +136,45 @@ function originName(owner: string): string {
 
 export function rejectedAccount(error: string): AccountOperation {
   return { poll: () => ({ ok: false, error }) };
+}
+
+// Runs writes in order; each starts after the previous one commits.
+function sequence(
+  owner: string,
+  steps: (() => DocumentWrite | undefined)[],
+  done?: () => AccountChange
+): AccountOperation {
+  let index = 0,
+    active: DocumentWrite | undefined,
+    result: AccountChange | undefined;
+  return {
+    poll: () => {
+      while (result === undefined) {
+        if (index >= steps.length) {
+          result = done !== undefined ? done() : { ok: true, owner };
+          break;
+        }
+        if (active === undefined) {
+          active = steps[index]();
+          if (active === undefined) {
+            result = { ok: false, error: "write" };
+            break;
+          }
+        }
+        const settled = persisted(active, owner);
+        if (settled === undefined) {
+          return undefined;
+        }
+        if (!settled.ok) {
+          result = settled;
+          break;
+        }
+        active = undefined;
+        index++;
+      }
+      return result;
+    }
+  };
 }
 
 function persisted(
@@ -118,9 +200,13 @@ function persisted(
 // importing this store does not bind a provider or start a network operation.
 export function accountStore(
   storage: RemovableDocuments,
-  provider: KeyProvider
+  provider: KeyProvider,
+  vault?: KeyVault
 ): AccountStore {
   let validated: ValidatedSelection | undefined;
+  // The PIN-unlocked selection, kept only in this process's memory.
+  let unlocked: ValidatedSelection | undefined;
+  let verified = "";
 
   function readSelection(): SelectionRead {
     const saved = storage.read("account.key");
@@ -130,7 +216,13 @@ export function accountStore(
     }
     if (saved.missing) {
       validated = undefined;
-      return { ok: true, keys: undefined, context: "", version: { missing: true } };
+      return {
+        ok: true,
+        keys: undefined,
+        context: "",
+        version: { missing: true },
+        locked: ""
+      };
     }
     // Always read shared storage, but validate unchanged key material only once.
     const cached = validated;
@@ -138,6 +230,28 @@ export function accountStore(
       return snapshot(cached);
     }
     validated = undefined;
+    const owner = lockedOwner(saved.text);
+    if (owner !== undefined) {
+      const open = unlocked;
+      if (open !== undefined && open.text === saved.text) {
+        return snapshot(open);
+      }
+      if (verified === owner && vault !== undefined) {
+        const recovery = unlockText(saved.text, vault, provider);
+        if (recovery !== undefined) {
+          const current = { text: saved.text, keys: recovery.keys, context: recovery.context };
+          unlocked = current;
+          return snapshot(current);
+        }
+      }
+      return {
+        ok: true,
+        keys: undefined,
+        context: "",
+        version: { text: saved.text },
+        locked: owner
+      };
+    }
     const decoded = readRecovery(saved.text, provider);
     if (!decoded.ok) {
       return decoded;
@@ -154,7 +268,12 @@ export function accountStore(
   function read(): AccountRead {
     const selection = readSelection();
     return selection.ok
-      ? { ok: true, keys: selection.keys, context: selection.context }
+      ? {
+          ok: true,
+          keys: selection.keys,
+          context: selection.context,
+          locked: selection.keys === undefined ? selection.locked : ""
+        }
       : selection;
   }
 
@@ -171,6 +290,9 @@ export function accountStore(
     if (!current.ok) {
       return rejectedAccount(current.error);
     }
+    if (current.keys === undefined && current.locked !== "") {
+      return rejectedAccount("locked");
+    }
     const previous = current.keys === undefined ? "" : current.keys.accountId;
     if (previous !== choice.expectedOwner) {
       return rejectedAccount("changed");
@@ -182,10 +304,22 @@ export function accountStore(
           ? current.context
           : ""
         : choice.context;
-    const text = writeRecovery({ keys: next.keys, context });
-    if (text === undefined) {
-      return rejectedAccount("format");
+    const pinned = readPin(storage, vault);
+    if (pinned === undefined) {
+      return rejectedAccount("read");
     }
+    // The device PIN keeps protecting its identity when it is selected again
+    // after an unlock. A key file proves ownership on its own: it replaces a
+    // PIN that was not entered, as for a forgotten PIN.
+    const protect = pinned.owner === owner && verified === owner && vault !== undefined;
+    const dropPin = pinned.owner === owner && !protect;
+    const text = protect
+      ? lockText({ keys: next.keys, context }, vault as KeyVault)
+      : writeRecovery({ keys: next.keys, context });
+    if (text === undefined) {
+      return rejectedAccount(protect ? "device" : "format");
+    }
+    const pinVersion = pinned.version;
     const target = profile(owner),
       saved = target.read();
     if (!saved.ok) {
@@ -240,6 +374,25 @@ export function accountStore(
     }
     const joining =
       previous !== "" && previous !== owner && isTemporary(marks, previous);
+    // Keep a switched-away key in the inactive slot, and take the selected
+    // key out of it. Temporary keys join the new account instead.
+    const kept = readRetained(storage, provider, vault);
+    if (kept === undefined) {
+      return rejectedAccount("read");
+    }
+    const retaining = writeRetained(
+      storage,
+      kept,
+      previous !== "" && previous !== owner && !joining && current.keys !== undefined
+        ? { keys: current.keys, context: current.context }
+        : undefined,
+      owner,
+      vault
+    );
+    if (retaining === null) {
+      return rejectedAccount("write");
+    }
+    let retainWrite: DocumentWrite | undefined = retaining;
     let markWrite: DocumentWrite | undefined;
     if (choice.temporary === true || joining) {
       markWrite =
@@ -252,7 +405,9 @@ export function accountStore(
     }
     // Publish the selection only after its profile and origin writes commit.
     const version = current.version;
-    let keyWrite: DocumentWrite | undefined, result: AccountChange | undefined;
+    let keyWrite: DocumentWrite | undefined,
+      pinWrite: DocumentWrite | undefined,
+      result: AccountChange | undefined;
     return {
       poll: () => {
         if (result !== undefined) {
@@ -291,10 +446,29 @@ export function accountStore(
             return result;
           }
         }
+        if (retainWrite !== undefined) {
+          const retained = persisted(retainWrite, owner);
+          if (retained === undefined) {
+            return undefined;
+          }
+          retainWrite = undefined;
+          if (!retained.ok) {
+            result = retained;
+            return result;
+          }
+        }
         if (keyWrite === undefined) {
           keyWrite = storage.writeIf("account.key", text, version);
         }
-        result = persisted(keyWrite, owner);
+        const selected = persisted(keyWrite, owner);
+        if (selected === undefined || !selected.ok || !dropPin) {
+          result = selected;
+          return result;
+        }
+        if (pinWrite === undefined) {
+          pinWrite = storage.removeIf(pinFile, pinVersion);
+        }
+        result = persisted(pinWrite, owner);
         return result;
       }
     };
@@ -379,12 +553,251 @@ export function accountStore(
     if (!current.ok) {
       return rejectedAccount(current.error);
     }
+    if (current.keys === undefined && current.locked !== "") {
+      return rejectedAccount("locked");
+    }
     const owner = current.keys === undefined ? "" : current.keys.accountId;
-    if (owner !== expectedOwner) {
+    if (owner !== expectedOwner || current.keys === undefined) {
       return rejectedAccount("changed");
     }
-    const write = storage.removeIf("account.key", current.version);
-    return { poll: () => persisted(write, "") };
+    // Sign-out keeps the key in the inactive slot before clearing the selection.
+    const kept = readRetained(storage, provider, vault);
+    if (kept === undefined) {
+      return rejectedAccount("read");
+    }
+    const retaining = writeRetained(
+      storage,
+      kept,
+      { keys: current.keys, context: current.context },
+      "",
+      vault
+    );
+    if (retaining === null) {
+      return rejectedAccount("write");
+    }
+    let retainWrite: DocumentWrite | undefined = retaining;
+    const version = current.version;
+    let removal: DocumentWrite | undefined;
+    return {
+      poll: () => {
+        if (retainWrite !== undefined) {
+          const retained = persisted(retainWrite, "");
+          if (retained === undefined || !retained.ok) {
+            if (retained !== undefined) {
+              retainWrite = undefined;
+              return retained;
+            }
+            return undefined;
+          }
+          retainWrite = undefined;
+        }
+        if (removal === undefined) {
+          removal = storage.removeIf("account.key", version);
+        }
+        return persisted(removal, "");
+      }
+    };
+  }
+
+  function retained(owner: string): Recovery | undefined {
+    const pinned = readPin(storage, vault);
+    if (pinned === undefined || (pinned.owner === owner && verified !== owner)) {
+      return undefined;
+    }
+    const kept = readRetained(storage, provider, vault);
+    return kept === undefined ? undefined : retainedKey(kept, owner);
+  }
+
+  function pin(): PinState {
+    const pinned = readPin(storage, vault);
+    const owner = pinned === undefined ? "" : pinned.owner;
+    return {
+      owner,
+      failures: pinned === undefined ? 0 : pinned.failures,
+      unlocked: owner !== "" && verified === owner,
+      available: vault !== undefined && vault.ready()
+    };
+  }
+
+  function setPin(expectedOwner: string, next: string): AccountOperation {
+    const current = readSelection();
+    if (!current.ok) {
+      return rejectedAccount(current.error);
+    }
+    if (current.keys === undefined || current.keys.accountId !== expectedOwner) {
+      return rejectedAccount("changed");
+    }
+    const pinned = readPin(storage, vault);
+    if (pinned === undefined) {
+      return rejectedAccount("read");
+    }
+    if (vault === undefined || !validPin(next) || (pinned.owner !== "" && pinned.owner !== expectedOwner)) {
+      return rejectedAccount(validPin(next) ? "device" : "pin-format");
+    }
+    const record = pinText(expectedOwner, next, 0, vault);
+    const locked = lockText({ keys: current.keys, context: current.context }, vault);
+    if (record === undefined || locked === undefined) {
+      return rejectedAccount("device");
+    }
+    const keyVersion = current.version;
+    return sequence(
+      expectedOwner,
+      [
+        () => storage.writeIf(pinFile, record, pinned.version),
+        () => storage.writeIf("account.key", locked, keyVersion)
+      ],
+      () => {
+        verified = expectedOwner;
+        return { ok: true, owner: expectedOwner };
+      }
+    );
+  }
+
+  // Counts a wrong PIN; the last allowed failure removes the protected key.
+  function wrongPin(pinned: PinRecord): AccountOperation {
+    const failures = pinned.failures + 1;
+    const owner = pinned.owner;
+    verified = "";
+    unlocked = undefined;
+    if (failures < pinAttempts) {
+      const text = withFailures(pinned, failures);
+      return sequence(owner, [() => storage.writeIf(pinFile, text, pinned.version)], () => ({
+        ok: false,
+        error: "pin"
+      }));
+    }
+    const steps: (() => DocumentWrite | undefined)[] = [];
+    const saved = storage.read("account.key");
+    if (saved.ok && !saved.missing && lockedOwner(saved.text) === owner) {
+      const text = saved.text;
+      steps.push(() => storage.removeIf("account.key", { text }));
+    }
+    const kept = readRetained(storage, provider, vault);
+    if (kept !== undefined) {
+      const removal = writeRetained(storage, kept, undefined, owner, vault);
+      if (removal !== undefined && removal !== null) {
+        steps.push(() => removal);
+      }
+    }
+    steps.push(() => storage.removeIf(pinFile, pinned.version));
+    return sequence(owner, steps, () => ({ ok: false, error: "pin-locked" }));
+  }
+
+  function unlock(entered: string): AccountOperation {
+    const pinned = readPin(storage, vault);
+    if (pinned === undefined) {
+      return rejectedAccount("read");
+    }
+    if (pinned.owner === "") {
+      return rejectedAccount("changed");
+    }
+    if (pinned.hash === "") {
+      return rejectedAccount("device");
+    }
+    if (!pinMatches(pinned, entered)) {
+      return wrongPin(pinned);
+    }
+    verified = pinned.owner;
+    if (pinned.failures === 0) {
+      return { poll: () => ({ ok: true, owner: pinned.owner }) };
+    }
+    const text = withFailures(pinned, 0);
+    return sequence(pinned.owner, [() => storage.writeIf(pinFile, text, pinned.version)]);
+  }
+
+  function changePin(entered: string, next: string): AccountOperation {
+    const pinned = readPin(storage, vault);
+    if (pinned === undefined) {
+      return rejectedAccount("read");
+    }
+    if (pinned.owner === "" || vault === undefined || pinned.hash === "") {
+      return rejectedAccount("device");
+    }
+    if (!validPin(next)) {
+      return rejectedAccount("pin-format");
+    }
+    if (!pinMatches(pinned, entered)) {
+      return wrongPin(pinned);
+    }
+    const record = pinText(pinned.owner, next, 0, vault);
+    if (record === undefined) {
+      return rejectedAccount("device");
+    }
+    verified = pinned.owner;
+    return sequence(pinned.owner, [() => storage.writeIf(pinFile, record, pinned.version)]);
+  }
+
+  // Turning the PIN off stores the selected key as a plain recovery document
+  // again, or simply forgets the PIN of a signed-out identity.
+  function disablePin(entered: string): AccountOperation {
+    const pinned = readPin(storage, vault);
+    if (pinned === undefined) {
+      return rejectedAccount("read");
+    }
+    if (pinned.owner === "" || pinned.hash === "") {
+      return rejectedAccount("device");
+    }
+    if (!pinMatches(pinned, entered)) {
+      return wrongPin(pinned);
+    }
+    verified = pinned.owner;
+    const current = readSelection();
+    if (!current.ok) {
+      return rejectedAccount(current.error);
+    }
+    const steps: (() => DocumentWrite | undefined)[] = [];
+    if (current.keys !== undefined && current.keys.accountId === pinned.owner) {
+      const plain = writeRecovery({ keys: current.keys, context: current.context });
+      if (plain === undefined) {
+        return rejectedAccount("format");
+      }
+      const keyVersion = current.version;
+      steps.push(() => storage.writeIf("account.key", plain, keyVersion));
+    }
+    steps.push(() => storage.removeIf(pinFile, pinned.version));
+    return sequence(pinned.owner, steps, () => {
+      verified = "";
+      unlocked = undefined;
+      return { ok: true, owner: pinned.owner };
+    });
+  }
+
+  function recoverPin(recovery: Recovery): AccountOperation {
+    const pinned = readPin(storage, vault);
+    if (pinned === undefined) {
+      return rejectedAccount("read");
+    }
+    const checked = validate(recovery.keys, provider);
+    if (!checked.ok) {
+      return rejectedAccount(checked.error);
+    }
+    if (pinned.owner === "" || checked.keys.accountId !== pinned.owner) {
+      return rejectedAccount("wrong-key");
+    }
+    const saved = storage.read("account.key");
+    if (!saved.ok) {
+      return rejectedAccount("read");
+    }
+    const plain = writeRecovery({ keys: checked.keys, context: recovery.context });
+    if (plain === undefined) {
+      return rejectedAccount("format");
+    }
+    const steps: (() => DocumentWrite | undefined)[] = [];
+    if (!saved.missing && lockedOwner(saved.text) === pinned.owner) {
+      const text = saved.text;
+      steps.push(() => storage.writeIf("account.key", plain, { text }));
+    }
+    steps.push(() => storage.removeIf(pinFile, pinned.version));
+    return sequence(pinned.owner, steps, () => {
+      verified = "";
+      unlocked = undefined;
+      return { ok: true, owner: pinned.owner };
+    });
+  }
+
+  function lock() {
+    verified = "";
+    unlocked = undefined;
   }
 
   function origin(owner: string): string {
@@ -414,6 +827,14 @@ export function accountStore(
     join,
     createTemporary,
     keep,
-    joined
+    joined,
+    retained,
+    pin,
+    setPin,
+    unlock,
+    changePin,
+    disablePin,
+    recoverPin,
+    lock
   };
 }

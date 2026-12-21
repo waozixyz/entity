@@ -16,22 +16,12 @@ account_guest|Jatebɔ tɛ nin minɛn in kan
 account_local|Jatebɔsɛbɛn min maralen bɛ nin minɛn in kan
 account_create|Jatebɔsɛbɛn dabɔ
 account_sign_out|I bolonɔ bila
-account_create_message|Ka jatebɔsɛbɛn kura da wa?
-account_sign_out_message|Aw bɛ aw ka kilisi kɔpi fɔlɔ. Ni kɔpi walima minɛn wɛrɛ donna i bolo i tɛ se ka segin ka don a kɔnɔ.
 account_changed|Jatebɔ sugandilen jiginna. Aw bɛ nin ekran in da wuli kokura sani aw ka taa ɲɛ.
 account_read_error|A ma se ka jatebɔsɛbɛn maralen kalan walima k’a sɛmɛntiya. A ka dosiyew maralen don.
 account_write_error|A ma se ka jatebɔsɛbɛn caman cili mara.
 cancel|A ka kan ka ban
-backup_title|Konte min bɛ kɔpi kɛ
 backup_password|Daɲɛ dogolen
-backup_repeat|Segin daɲɛ dogolen kan
-backup_policy|Aw bɛ baara kɛ ni sɛbɛnnibolo 8 ye a dɔgɔyalenba la, sɛbɛnnibolo fitinin ani nimɔrɔ.
-backup_prepare|Aw ye kɔkannakow labɛn
-backup_confirm|Aw bɛ nin jatebɔ in segin a cogo kɔrɔ la wa?
-backup_ready|Labɛn ka kisi
-backup_saved|Backup maralen don
 backup_working|Baarakɛlaw...
-backup_error|A ma se ka opereli dafa. Aw ye dosiye ni tɔgɔlasɛbɛn lajɛ, o kɔ aw bɛ segin k’a lajɛ.
 nodes|Nɔdɔw
 node_add|Nɔdɔ dɔ fara a kan
 node_address|Nɔdɔ ka adɛrɛsi
@@ -39,10 +29,6 @@ node_default|Nɔdɔ fɔlɔ
 node_make_default|A kɛ nɔdɔ fɔlɔ ye
 node_remove|Nɔdɔ bɔ yen
 node_invalid|Nɔdɔ ka adɛrɛsi tɛ ɲɛ
-backup_online_absent|Mara kopi tɛ ɛntɛrinɛti kan
-backup_online_check|Mara kopi lajɛ ɛntɛrinɛti kan
-backup_online_remove|Mara kopi bɔ ɛntɛrinɛti kan
-backup_status_error|Mara kopi lajɛli ma se ɛntɛrinɛti kan.
 backup_code_invalid|Kode tɛ tiɲɛ.
 backup_code_wait|I ka ɲinini ka ca kojugu. I ka segin ka a ɲini kɔfɛ.
 sign_in|Don
@@ -62,3 +48,74 @@ look_size|Sɛbɛn hakɛ
 look_contrast|Danfarali belebele
 look_motion|Yɛlɛma dɔgɔya
 look_reset|Cogo segin a nɔ na
+server|Sɛriwɛri
+name_or_id|Baarakɛla tɔgɔ walima jatebɔsɛbɛn ID
+show|A jira
+hide|A dogo
+show_password|Daɲɛ dogolen jira
+hide_password|Daɲɛ dogolen dogo
+need_key_title|I ka kile gundolen lase
+need_key_message|Daɲɛ dogolen sɔnna. I ka kile don walasa ka i ka kunnafoniw da wuli nin minɛn kan.
+back_to_sign_in|Segin donni ma
+import_choose|I ka Entity kile fisiye sugandi.
+import_file|Fisiye sugandilen
+import_confirm|Nin kile baara
+key_file_password|Fisiye daɲɛ dogolen
+export_key|Kile gundolen bɔ
+export_note|Mɔgɔ o mɔgɔ ye fisiye sɔrɔ, o bɛ se ka i ka yɛrɛ baara.
+change_password|Daɲɛ dogolen yɛlɛma
+current_password|Daɲɛ dogolen sisan
+new_password|Daɲɛ dogolen kura
+save_password|Daɲɛ dogolen mara
+two_factor_title|Donni sɛgɛsɛgɛ
+two_factor_code|Sɛgɛsɛgɛli kode walima segincogo kode
+verify|A sɛgɛsɛgɛ
+sign_out_title|Ka bɔ?
+sign_out_kept|Bɛnni bɛ jɔ nin minɛn kan. I ka kile bɛ to yan, a lakanalen.
+device_group|Nin minɛn kan
+error_origin|Sɛriwɛri sigiyɔrɔ sɛbɛn, i n'a fɔ https://api.waozi.xyz.
+error_name|Sɛbɛnni, jateden walima jukɔrɔ sira 4 ka se 32 ma baara, walima jatebɔsɛbɛn ID min ye sɛbɛnni 64 ye.
+error_password_text|Daɲɛ dogolen min tɛ tɛmɛ bytes 1024 kan, o baara.
+error_password|Baarakɛla tɔgɔ walima daɲɛ dogolen tɛ tiɲɛ.
+error_file_password|Fisiye daɲɛ dogolen tɛ tiɲɛ.
+error_unavailable|Nin sɛriwɛri tɛ donni di ni daɲɛ dogolen ye fɔlɔ. Foyi ma yɛlɛma nin minɛn kan.
+error_username_taken|O baarakɛla tɔgɔ tɛ sɔrɔ.
+error_username_premium|O baarakɛla tɔgɔ ka kan ka san a kelen na. Wɛrɛ sugandi.
+error_username_mismatch|Nin jatebɔsɛbɛn bɛ ni baarakɛla tɔgɔ wɛrɛ ye kaban.
+error_password_exists|Nin jatebɔsɛbɛn bɛ ni daɲɛ dogolen ye nin sɛriwɛri kan kaban. I ka don o nɔ na.
+error_no_password|Nin jatebɔsɛbɛn tɛ ni daɲɛ dogolen ye nin sɛriwɛri kan fɔlɔ. Kelen dilan fɔlɔ.
+error_wrong_key|Nin kile ye jatebɔsɛbɛn wɛrɛ ta ye.
+error_expired|Donni mɛnna kosɛbɛ. I ka daɲɛ dogolen sɛbɛn tugun.
+error_format|Nin fisiye tɛ Entity kile ye.
+error_node|Sɛriwɛri ma se ka sɔrɔ. A lajɛ tugun.
+key_saved|Kile maralen don
+password_changed|Daɲɛ dogolen yɛlɛmana. Minɛn wɛrɛw bɔra.
+signed_out|I bɔra
+signed_out_offline|I bɔra nin minɛn kan. Sɛriwɛri ma se ka sɔrɔ ka baarakɛwaati ban.
+device_pin|Minɛn PIN
+pin_on|A bɛ baara la
+pin_off_state|A tɛ baara la
+pin_setup_title|Minɛn PIN sigi
+pin_change_title|Minɛn PIN yɛlɛma
+unlock_title|Entity da wuli
+pin_intro|A bɛ Entity da wuli nin minɛn kan. PIN filanen 5 kɔfɛ, nin minɛn bɛna i ka kile fisiye ɲini tugun.
+pin|PIN
+pin_confirm|PIN sɛgɛsɛgɛ
+pin_current|PIN sisan
+pin_new|PIN kura
+set_pin|PIN sigi
+save_pin|PIN mara
+turn_off_pin|PIN faga
+unlock|A da wuli
+forgot_pin|I ɲinena PIN kɔ wa?
+pin_recovery_title|Minɛn PIN ɲinena
+pin_recovery_message|I ka kile fisiye don walasa ka nin jatebɔsɛbɛn baara yan tugun. O kɔ, PIN bɛna faga.
+locked_message|Minɛn PIN sɛbɛn walasa ka nin jatebɔsɛbɛn baara.
+error_pin|PIN filanen don. Lajɛli minnu tora: %s
+error_pin_format|Jateden 4 ka se 12 ma baara.
+error_pin_mismatch|PIN-w tɛ bɛn.
+error_device|Nin minɛn tɛ se ka PIN mara sisan. A lajɛ tugun.
+pin_locked|PIN filanenw ka ca kosɛbɛ. I ka kile fisiye don walasa ka nin jatebɔsɛbɛn baara yan tugun.
+pin_set|PIN sigira
+pin_changed|PIN yɛlɛmana
+pin_off|PIN fagara

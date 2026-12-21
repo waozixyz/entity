@@ -16,22 +16,12 @@ account_guest|No account on this device
 account_local|Account saved on this device
 account_create|Luo tili
 account_sign_out|Kirjaudu ulos
-account_create_message|Luodaanko uusi tili?
-account_sign_out_message|Varmuuskopioi ensin avain. Et voi kirjautua takaisin ilman varmuuskopiota tai toista sisäänkirjautunutta laitetta.
 account_changed|The selected account changed. Avaa tämä näyttö uudelleen ennen kuin jatkat.
 account_read_error|Tallennettua tiliä ei voitu lukea tai vahvistaa. Its files have been kept.
 account_write_error|Could not save the account change.
 cancel|Peruuta
-backup_title|Varmuuskopioi tili
 backup_password|Salasana
-backup_repeat|Toista salasana
-backup_policy|Käytä vähintään 8 merkkiä, pientä kirjainta ja numeroa.
-backup_prepare|Valmistele varmuuskopio
-backup_confirm|Palauta tämä tili?
-backup_ready|Valmis tallentamaan
-backup_saved|Varmuuskopio tallennettu
 backup_working|Työskentelee…
-backup_error|Toimintoa ei voitu suorittaa loppuun. Tarkista tiedosto ja salasana ja yritä sitten uudelleen.
 nodes|Solmut
 node_add|Lisää solmu
 node_address|Solmun osoite
@@ -39,10 +29,6 @@ node_default|Oletussolmu
 node_make_default|Aseta oletukseksi
 node_remove|Poista solmu
 node_invalid|Virheellinen solmun osoite
-backup_online_absent|Ei verkkovarmuuskopiota
-backup_online_check|Tarkista verkkovarmuuskopio
-backup_online_remove|Poista verkkovarmuuskopio
-backup_status_error|Verkkovarmuuskopiota ei voitu tarkistaa.
 backup_code_invalid|Virheellinen koodi.
 backup_code_wait|Liian monta yritystä. Yritä myöhemmin uudelleen.
 sign_in|Kirjaudu sisään
@@ -62,3 +48,74 @@ look_size|Tekstin koko
 look_contrast|Suuri kontrasti
 look_motion|Vähennä liikettä
 look_reset|Palauta teema
+server|Palvelin
+name_or_id|Käyttäjänimi tai tilin tunnus
+show|Näytä
+hide|Piilota
+show_password|Näytä salasana
+hide_password|Piilota salasana
+need_key_title|Tuo yksityinen avaimesi
+need_key_message|Salasana hyväksytty. Tuo avaimesi, jotta voit avata tietosi tällä laitteella.
+back_to_sign_in|Takaisin kirjautumiseen
+import_choose|Valitse Entity-avaintiedostosi.
+import_file|Valittu tiedosto
+import_confirm|Käytä tätä avainta
+key_file_password|Tiedoston salasana
+export_key|Vie yksityinen avain
+export_note|Kuka tahansa, jolla on tiedosto, voi käyttää identiteettiäsi.
+change_password|Vaihda salasana
+current_password|Nykyinen salasana
+new_password|Uusi salasana
+save_password|Tallenna salasana
+two_factor_title|Vahvista kirjautuminen
+two_factor_code|Todennussovelluksen koodi tai palautuskoodi
+verify|Vahvista
+sign_out_title|Kirjaudutaanko ulos?
+sign_out_kept|Synkronointi loppuu tällä laitteella. Avaimesi pysyy täällä suojattuna.
+device_group|Tällä laitteella
+error_origin|Anna palvelimen osoite, esimerkiksi https://api.waozi.xyz.
+error_name|Käytä 4–32 kirjainta, numeroa tai alaviivaa tai 64 merkin tilitunnusta.
+error_password_text|Käytä enintään 1024 tavun salasanaa.
+error_password|Käyttäjänimi tai salasana on väärä.
+error_file_password|Tiedoston salasana on väärä.
+error_unavailable|Tämä palvelin ei vielä tue salasanalla kirjautumista. Tällä laitteella ei muuttunut mitään.
+error_username_taken|Käyttäjänimi ei ole saatavilla.
+error_username_premium|Tämä käyttäjänimi on ostettava erikseen. Valitse toinen.
+error_username_mismatch|Tällä tilillä on jo eri käyttäjänimi.
+error_password_exists|Tällä tilillä on jo salasana tällä palvelimella. Kirjaudu sen sijaan sisään.
+error_no_password|Tällä tilillä ei ole vielä salasanaa tällä palvelimella. Luo se ensin.
+error_wrong_key|Tämä avain kuuluu toiselle tilille.
+error_expired|Kirjautuminen kesti liian kauan. Anna salasanasi uudelleen.
+error_format|Tämä tiedosto ei ole Entity-avain.
+error_node|Palvelimeen ei saatu yhteyttä. Yritä uudelleen.
+key_saved|Avain tallennettu
+password_changed|Salasana vaihdettu. Muut laitteet kirjattiin ulos.
+signed_out|Kirjauduttu ulos
+signed_out_offline|Kirjauduttu ulos tällä laitteella. Palvelimeen ei saatu yhteyttä istunnon päättämiseksi.
+device_pin|Laitteen PIN-koodi
+pin_on|Päällä
+pin_off_state|Pois
+pin_setup_title|Aseta laitteen PIN-koodi
+pin_change_title|Vaihda laitteen PIN-koodi
+unlock_title|Avaa Entity
+pin_intro|Avaa Entityn lukituksen tällä laitteella. Viiden väärän PIN-koodin jälkeen laite tarvitsee taas avaintiedostosi.
+pin|PIN-koodi
+pin_confirm|Vahvista PIN-koodi
+pin_current|Nykyinen PIN-koodi
+pin_new|Uusi PIN-koodi
+set_pin|Aseta PIN-koodi
+save_pin|Tallenna PIN-koodi
+turn_off_pin|Poista PIN-koodi käytöstä
+unlock|Avaa lukitus
+forgot_pin|Unohditko PIN-koodin?
+pin_recovery_title|Laitteen PIN-koodi unohtunut
+pin_recovery_message|Tuo avaintiedostosi, jotta voit taas käyttää tätä tiliä täällä. PIN-koodi poistetaan sen jälkeen käytöstä.
+locked_message|Anna laitteen PIN-koodi käyttääksesi tätä tiliä.
+error_pin|Väärä PIN-koodi. Yrityksiä jäljellä: %s
+error_pin_format|Käytä 4–12 numeroa.
+error_pin_mismatch|PIN-koodit eivät täsmää.
+error_device|Tämä laite ei voi juuri nyt säilyttää PIN-koodia. Yritä uudelleen.
+pin_locked|Liian monta väärää PIN-koodia. Tuo avaintiedostosi, jotta voit taas käyttää tätä tiliä täällä.
+pin_set|PIN-koodi asetettu
+pin_changed|PIN-koodi vaihdettu
+pin_off|PIN-koodi poistettu käytöstä

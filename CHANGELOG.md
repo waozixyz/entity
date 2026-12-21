@@ -4,6 +4,23 @@
 
 - Pin the current Ziran module cohort, including the Lua-free `host 14319703`, Mesh `640f6d30` and `math` for JSON.
 
+- Manage the account with a server password. One form creates an account or
+  connects the identity already on the device. Sign-in on another device checks
+  the password, then asks for the account's own key file, and 2FA still applies.
+  A password alone never opens data or starts sync. The password can be changed
+  with the current one. Only servers that offer `account-password-v1` show these
+  paths.
+- Export the private key directly through the save picker, and import every
+  released key format from account entry, sign-in and settings after confirming
+  its public ID.
+- Add an optional device PIN backed by the Android Keystore or the Linux Secret
+  Service. Five wrong PINs require the key file again, and a forgotten PIN is
+  replaced with the key file.
+- Signing out stops sync, keeps the key on this device and ends this device's
+  server session.
+- Remove creating, uploading, checking, removing and restoring server backup
+  copies from the app. Existing copies stay on the node.
+
 - Accept Shovey Island grants signed in Mesh's current pack-grant domain, and report the node that issued each grant so Shovey downloads Island from it.
 
 - Add frozen collection declarations with node grammar validation and fixed encrypted record conformance vectors.

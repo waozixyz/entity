@@ -16,22 +16,12 @@ account_guest|এই ডিভাইচত কোনো একাউণ্ট �
 account_local|এই ডিভাইচত সংৰক্ষিত একাউণ্ট
 account_create|একাউণ্ট সৃষ্টি কৰক
 account_sign_out|চাইন আউট কৰক
-account_create_message|নতুন একাউণ্ট সৃষ্টি কৰা?
-account_sign_out_message|প্ৰথমে আপোনাৰ কি' বেকআপ লওক। এটা বেকআপ বা অন্য চাইন-ইন ডিভাইচ অবিহনে আপুনি চাইন ইন কৰিব নোৱাৰে।
 account_changed|নিৰ্বাচিত একাউণ্ট সলনি হ'ল। আগবাঢ়ি যোৱাৰ আগতে এই পৰ্দা পুনৰ খোলক।
 account_read_error|সংৰক্ষিত একাউণ্টটো পঢ়িব বা বৈধ কৰিব পৰা নাই। ইয়াৰ ফাইলবোৰ ৰখা হৈছে।
 account_write_error|একাউণ্ট পৰিবৰ্তন সংৰক্ষণ কৰিব পৰা নগ'ল।
 cancel|বাতিল কৰা
-backup_title|বেক আপ একাউণ্ট
 backup_password|পাছৱৰ্ড
-backup_repeat|পাছৱৰ্ড পুনৰাবৃত্তি কৰক
-backup_policy|অন্ততঃ ৮টা আখৰ, এটা সৰু আখৰ আৰু এটা সংখ্যা ব্যৱহাৰ কৰক।
-backup_prepare|বেকআপ প্ৰস্তুত কৰক
-backup_confirm|এই একাউণ্টটো পুনৰুদ্ধাৰ কৰক?
-backup_ready|সংৰক্ষণ কৰিবলৈ সাজু
-backup_saved|বেকআপ সংৰক্ষণ কৰা হৈছে
 backup_working|কাম কৰি থকা...
-backup_error|অপাৰেচন সম্পূৰ্ণ কৰিব পৰা নগ'ল। ফাইল আৰু গুপ্তশব্দ পৰীক্ষা কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক।
 nodes|ন’ডসমূহ
 node_add|ন’ড যোগ কৰক
 node_address|ন’ডৰ ঠিকনা
@@ -39,10 +29,6 @@ node_default|ডিফ’ল্ট ন’ড
 node_make_default|ডিফ’ল্ট হিচাপে ছেট কৰক
 node_remove|ন’ড আঁতৰাওক
 node_invalid|ন’ডৰ ঠিকনা বৈধ নহয়
-backup_online_absent|অনলাইন বেকআপ নাই
-backup_online_check|অনলাইন বেকআপ পৰীক্ষা কৰক
-backup_online_remove|অনলাইন বেকআপ আঁতৰাওক
-backup_status_error|অনলাইন বেকআপ পৰীক্ষা কৰিব পৰা নগ’ল।
 backup_code_invalid|কোডটো বৈধ নহয়।
 backup_code_wait|বহুবাৰ চেষ্টা কৰা হৈছে। পিছত পুনৰ চেষ্টা কৰক।
 sign_in|ছাইন ইন কৰক
@@ -62,3 +48,74 @@ look_size|লিখনিৰ আকাৰ
 look_contrast|উচ্চ বৈপৰীত্য
 look_motion|গতি কমাওক
 look_reset|থীম পুনৰ ছেট কৰক
+server|ছাৰ্ভাৰ
+name_or_id|ব্যৱহাৰকাৰীৰ নাম বা একাউণ্ট আইডি
+show|দেখুৱাওক
+hide|লুকুৱাওক
+show_password|পাছৱৰ্ড দেখুৱাওক
+hide_password|পাছৱৰ্ড লুকুৱাওক
+need_key_title|আপোনাৰ ব্যক্তিগত কি আনক
+need_key_message|পাছৱৰ্ড গ্ৰহণ কৰা হ'ল। এই ডিভাইচত আপোনাৰ ডেটা খুলিবলৈ আপোনাৰ কি আমদানি কৰক।
+back_to_sign_in|ছাইন ইনলৈ উভতি যাওক
+import_choose|আপোনাৰ Entity কি ফাইল বাছক।
+import_file|বাছনি কৰা ফাইল
+import_confirm|এই কি ব্যৱহাৰ কৰক
+key_file_password|ফাইলৰ পাছৱৰ্ড
+export_key|ব্যক্তিগত কি ৰপ্তানি কৰক
+export_note|এই ফাইল যাৰ ওচৰত থাকিব, তেওঁ আপোনাৰ পৰিচয় ব্যৱহাৰ কৰিব পাৰিব।
+change_password|পাছৱৰ্ড সলনি কৰক
+current_password|বৰ্তমানৰ পাছৱৰ্ড
+new_password|নতুন পাছৱৰ্ড
+save_password|পাছৱৰ্ড সংৰক্ষণ কৰক
+two_factor_title|ছাইন ইন সত্যাপন কৰক
+two_factor_code|অথেণ্টিকেটৰ বা পুনৰুদ্ধাৰ ক'ড
+verify|সত্যাপন কৰক
+sign_out_title|চাইন আউট কৰিবনে?
+sign_out_kept|এই ডিভাইচত ছিংক বন্ধ হ'ব। আপোনাৰ কি ইয়াতেই সুৰক্ষিত হৈ থাকিব।
+device_group|এই ডিভাইচত
+error_origin|এটা ছাৰ্ভাৰৰ ঠিকনা দিয়ক, যেনে https://api.waozi.xyz.
+error_name|4ৰ পৰা 32টা আখৰ, সংখ্যা বা আণ্ডাৰস্ক'ৰ, অথবা 64 আখৰৰ একাউণ্ট আইডি ব্যৱহাৰ কৰক।
+error_password_text|সৰ্বাধিক 1024 বাইটৰ পাছৱৰ্ড ব্যৱহাৰ কৰক।
+error_password|ব্যৱহাৰকাৰীৰ নাম বা পাছৱৰ্ড শুদ্ধ নহয়।
+error_file_password|ফাইলৰ পাছৱৰ্ড শুদ্ধ নহয়।
+error_unavailable|এই ছাৰ্ভাৰে এতিয়াও পাছৱৰ্ডেৰে ছাইন ইনৰ সুবিধা নিদিয়ে। এই ডিভাইচত একো সলনি হোৱা নাই।
+error_username_taken|এই ব্যৱহাৰকাৰীৰ নামটো উপলব্ধ নহয়।
+error_username_premium|এই ব্যৱহাৰকাৰীৰ নামটো সুকীয়াকৈ কিনিব লাগিব। আন এটা বাছক।
+error_username_mismatch|এই একাউণ্টৰ ইতিমধ্যে বেলেগ ব্যৱহাৰকাৰীৰ নাম আছে।
+error_password_exists|এই একাউণ্টৰ এই ছাৰ্ভাৰত ইতিমধ্যে পাছৱৰ্ড আছে। তাৰ সলনি ছাইন ইন কৰক।
+error_no_password|এই একাউণ্টৰ এই ছাৰ্ভাৰত এতিয়াও পাছৱৰ্ড নাই। প্ৰথমে এটা সৃষ্টি কৰক।
+error_wrong_key|এই কি আন এটা একাউণ্টৰ।
+error_expired|ছাইন ইনত বহুত সময় লাগিল। আপোনাৰ পাছৱৰ্ড পুনৰ দিয়ক।
+error_format|এই ফাইলটো Entity কি নহয়।
+error_node|ছাৰ্ভাৰলৈ সংযোগ কৰিব পৰা নগ'ল। পুনৰ চেষ্টা কৰক।
+key_saved|কি সংৰক্ষণ কৰা হ'ল
+password_changed|পাছৱৰ্ড সলনি কৰা হ'ল। আন ডিভাইচবোৰ চাইন আউট কৰা হ'ল।
+signed_out|চাইন আউট কৰা হ'ল
+signed_out_offline|এই ডিভাইচত চাইন আউট কৰা হ'ল। ছেছন শেষ কৰিবলৈ ছাৰ্ভাৰলৈ সংযোগ কৰিব পৰা নগ'ল।
+device_pin|ডিভাইচ পিন
+pin_on|অন
+pin_off_state|অফ
+pin_setup_title|ডিভাইচ পিন ছেট কৰক
+pin_change_title|ডিভাইচ পিন সলনি কৰক
+unlock_title|Entity আনলক কৰক
+pin_intro|এই ডিভাইচত Entity আনলক কৰে। 5 বাৰ ভুল পিনৰ পিছত এই ডিভাইচক পুনৰ আপোনাৰ কি ফাইল লাগিব।
+pin|পিন
+pin_confirm|পিন নিশ্চিত কৰক
+pin_current|বৰ্তমানৰ পিন
+pin_new|নতুন পিন
+set_pin|পিন ছেট কৰক
+save_pin|পিন সংৰক্ষণ কৰক
+turn_off_pin|পিন বন্ধ কৰক
+unlock|আনলক কৰক
+forgot_pin|পিন পাহৰিলে নেকি?
+pin_recovery_title|ডিভাইচ পিন পাহৰিলে
+pin_recovery_message|ইয়াত এই একাউণ্ট পুনৰ ব্যৱহাৰ কৰিবলৈ আপোনাৰ কি ফাইল আমদানি কৰক। তাৰ পিছত পিন বন্ধ হ'ব।
+locked_message|এই একাউণ্ট ব্যৱহাৰ কৰিবলৈ আপোনাৰ ডিভাইচ পিন দিয়ক।
+error_pin|ভুল পিন। বাকী থকা চেষ্টা: %s
+error_pin_format|4ৰ পৰা 12টা সংখ্যা ব্যৱহাৰ কৰক।
+error_pin_mismatch|পিন মিলা নাই।
+error_device|এই ডিভাইচে এতিয়া পিন ৰাখিব নোৱাৰে। পুনৰ চেষ্টা কৰক।
+pin_locked|বহুবাৰ ভুল পিন দিয়া হৈছে। ইয়াত এই একাউণ্ট পুনৰ ব্যৱহাৰ কৰিবলৈ আপোনাৰ কি ফাইল আমদানি কৰক।
+pin_set|পিন ছেট কৰা হ'ল
+pin_changed|পিন সলনি কৰা হ'ল
+pin_off|পিন বন্ধ কৰা হ'ল

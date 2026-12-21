@@ -34,7 +34,8 @@ function syncKeys(accounts: AccountStore, owner: string) {
 
 export function syncScope(): ProfileSyncScope | undefined {
   const session = accountSession();
-  if (session === undefined) {
+  if (session === undefined || accountLocked.value) {
+    syncAccount = undefined;
     return undefined;
   }
   const value = profile.value;
@@ -64,8 +65,7 @@ export function syncScope(): ProfileSyncScope | undefined {
 }
 
 let store: AccountStore | undefined;
-let actionOwner = "",
-  generation = 0,
+let generation = 0,
   context = "";
 let profileOwner: string | undefined;
 let nextRefresh = 0;
@@ -107,6 +107,8 @@ export const accountOwner = signal(""),
   accountError = signal(""),
   accountWriting = signal(false);
 export const accountAction = signal("");
+/** A PIN-protected identity is selected but not unlocked in this process. */
+export const accountLocked = signal(false);
 
 function notify() {
   for (let i = 0; i < listeners.length; i++) {
@@ -139,7 +141,8 @@ export function refreshAccount(): boolean {
   if (!current.ok) {
     return unreadable(current.error);
   }
-  const owner = current.keys === undefined ? "" : current.keys.accountId;
+  const owner = current.keys === undefined ? current.locked : current.keys.accountId;
+  const locked = current.keys === undefined && current.locked !== "";
   const temporary = store.temporary(owner);
   if (temporary === undefined) {
     return unreadable("read");
@@ -148,7 +151,8 @@ export function refreshAccount(): boolean {
     owner !== accountOwner.value ||
     current.context !== context ||
     accountStatus.value !== "ok" ||
-    temporary !== accountTemporary.value;
+    temporary !== accountTemporary.value ||
+    locked !== accountLocked.value;
   const needsProfile = profileOwner !== owner || profileStatus.value === "read-error";
   if (needsProfile) {
     if (!selectProfile(store.profile(owner))) {
@@ -160,6 +164,7 @@ export function refreshAccount(): boolean {
     invalidate();
   }
   context = current.context;
+  accountLocked.value = locked;
   accountStatus.value = "ok";
   accountOwner.value = owner;
   accountTemporary.value = temporary;
@@ -188,7 +193,7 @@ function pollAccountChange(): boolean {
   } else {
     profileEditable.value = accountStatus.value === "ok";
   }
-  if (result.ok || accountAction.value === "create") {
+  if (result.ok) {
     cancelAccount();
   }
   if (active.finish !== undefined) {
@@ -301,26 +306,7 @@ export function requestAccount(action: string) {
     return;
   }
   accountError.value = "";
-  actionOwner = accountOwner.value;
   accountAction.value = action;
-}
-
-export function createAccount() {
-  const selected = store;
-  if (selected !== undefined && accountAction.value === "create") {
-    beginAccountChange(() =>
-      actionOwner !== "" && selected.temporary(actionOwner) === true
-        ? selected.keep(actionOwner)
-        : selected.create(actionOwner, true)
-    );
-  }
-}
-
-export function signOut() {
-  const selected = store;
-  if (selected !== undefined && accountAction.value === "sign-out") {
-    beginAccountChange(() => selected.signOut(actionOwner));
-  }
 }
 
 export function cancelAccount() {
@@ -340,6 +326,7 @@ export function connectAccounts(value: AccountStore) {
   profileOwner = undefined;
   clearProfile("pending");
   store = value;
+  accountLocked.value = false;
   accountOwner.value = "";
   accountTemporary.value = false;
   signedInAccount.value = "";

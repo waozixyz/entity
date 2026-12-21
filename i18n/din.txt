@@ -16,22 +16,12 @@ account_guest|Acïn wëu tɔ̈ në ye adit kënë yic .
 account_local|Akɔɔn cï tɔ̈ɔ̈u në ye adit kënë yic .
 account_create|Loi ë ɣön ë tɔ̈ɔ̈u
 account_sign_out|Gät bei
-account_create_message|Cäŋ ë lööŋ yam?
-account_sign_out_message|Dhuk ë thokdu tueŋ. Të cïn kën ë gël wala kën dɛ̈t cï tääu-pïny yïn acïï lëu ba dhuk ciëën.
 account_changed|Aciëŋ cï kuany acï rot waar. Dhuk ë thëm kënë nhom ke yïn këc lɔ tueŋ.
 account_read_error|Acï lëu bï kueen ku gɛ̈t ë athör cï tɔ̈ɔ̈u. Fiilke aacï keek tɔ̈ɔ̈u.
 account_write_error|Acï lëu bï gël ë gɛ̈r ë wëu.
 cancel|Cɔl
-backup_title|Dhuk ciëën ë wëu
 backup_password|Wɛ̈t ë gël
-backup_repeat|Dhuɔ̈kë wɛ̈t ë gël
-backup_policy|Luɔ̈ɔ̈i ë wël 8, athör thiin koor ku namba.
-backup_prepare|Tääu ë nhom piny
-backup_confirm|Ku dhuk ë tɛ̈ɛ̈n?
-backup_ready|Acï guiir bï kony .
-backup_saved|Kë cï tɔ̈ɔ̈u acï tɔ̈ɔ̈u
 backup_working|Luɔi...
-backup_error|Acï lëu bï thök ë luɔi. Tïŋ athör ku wël ë lëk, ku them ba bɛɛr them.
 nodes|Node kɔ̈k
 node_add|Mat node
 node_address|Tɛ̈n ë node
@@ -39,10 +29,6 @@ node_default|Node dït
 node_make_default|Kɔc bï node dït
 node_remove|Yai node
 node_invalid|Tɛ̈n ë node acï rɛ̈ɛ̈r
-backup_online_absent|Kɔpi tɔ̈ në intanet acï tɔ̈
-backup_online_check|Them kɔpi tɔ̈ në intanet
-backup_online_remove|Cuat kɔpi tɔ̈ në intanet
-backup_status_error|Kɔpi tɔ̈ në intanet acï lëu bï them.
 backup_code_invalid|Kod acï lɔ̈c.
 backup_code_wait|Them a juëc apɛi. Them kɔ̈k ciɛlic.
 sign_in|Lɔ̈ thïn
@@ -62,3 +48,74 @@ look_size|Dït ë gät
 look_contrast|Kë yic kɔ̈k
 look_motion|Nyiɛi guɔ̈ɔ̈t piny
 look_reset|Bɛ̈ɛ̈r cït ë yen
+server|Server
+name_or_id|Rin de raan ka ID de akɔɔn
+show|Nyuɔɔth
+hide|Thiaan
+show_password|Nyuɔɔth wɛ̈t ë gël
+hide_password|Thiaan wɛ̈t ë gël
+need_key_title|Bëër kɛ̈ŋdu de yïn rot
+need_key_message|Wɛ̈t ë gël acï gam. Lɔ̈k kɛ̈ŋdu thïn ba käkku ŋäär ë kënë yic.
+back_to_sign_in|Dhuk ë lɔ̈ thïn
+import_choose|Kuany fayil de kɛ̈ŋdu de Entity.
+import_file|Fayil cï kuany
+import_confirm|Looi ë kɛ̈ŋ kënë
+key_file_password|Wɛ̈t ë gël de fayil
+export_key|Tɔ̈u kɛ̈ŋ de yïn rot bei
+export_note|Raan ëbën de fayil kënë a lëu bï yïn looi ë rinku.
+change_password|Waar wɛ̈t ë gël
+current_password|Wɛ̈t ë gël de ëmën
+new_password|Wɛ̈t ë gël yam
+save_password|Tɔ̈ɔ̈u wɛ̈t ë gël
+two_factor_title|Gɛ̈t lɔ̈ thïn
+two_factor_code|Kod de gɛ̈t ka kod de dhuɔ̈ŋ
+verify|Gɛ̈t
+sign_out_title|Gät bei?
+sign_out_kept|Ruɔ̈k acï kɔ̈ɔ̈c ë kënë yic. Kɛ̈ŋdu a tɔ̈ etɛɛn, acï muk.
+device_group|Ë kënë yic
+error_origin|Gɔ̈t tëde server, cit https://api.waozi.xyz.
+error_name|Looi ë wël 4 agut 32, nämba ka thany piny, ka ID de akɔɔn de wël 64.
+error_password_text|Looi ë wɛ̈t ë gël cïn kë juëc tënë byte 1024.
+error_password|Rin de raan ka wɛ̈t ë gël acïï yic.
+error_file_password|Wɛ̈t ë gël de fayil acïï yic.
+error_unavailable|Server kënë akëc lɔ̈ thïn ë wɛ̈t ë gël gam. Acïn kë cï waar ë kënë yic.
+error_username_taken|Rin de raan kënë acïn.
+error_username_premium|Rin de raan kënë abï ɣɔɔc ë rɔt. Kuany kɔ̈k.
+error_username_mismatch|Akɔɔn kënë anɔŋ rin de raan dɛ̈t.
+error_password_exists|Akɔɔn kënë anɔŋ wɛ̈t ë gël ë server kënë yic. Lɔ̈ thïn.
+error_no_password|Akɔɔn kënë akëc wɛ̈t ë gël ë server kënë yic. Loi tök tueŋ.
+error_wrong_key|Kɛ̈ŋ kënë ee kë de akɔɔn dɛ̈t.
+error_expired|Lɔ̈ thïn acï thaa juëc nɔm. Gɔ̈t wɛ̈t ë gël du ëtënë.
+error_format|Fayil kënë acïï kɛ̈ŋ de Entity.
+error_node|Server acïï yök. Them ëtënë.
+key_saved|Kɛ̈ŋ acï tɔ̈ɔ̈u
+password_changed|Wɛ̈t ë gël acï waar. Käk kɔ̈k aacï gät bei.
+signed_out|Ca gät bei
+signed_out_offline|Ca gät bei ë kënë yic. Server acïï yök bï thaa thök.
+device_pin|PIN de kënë
+pin_on|Aye luui
+pin_off_state|Acïï luui
+pin_setup_title|Tɔ̈u PIN de kënë
+pin_change_title|Waar PIN de kënë
+unlock_title|Ŋäär Entity
+pin_intro|Aye Entity ŋäär ë kënë yic. Na cï PIN cïï yic 5 thök, ke kënë abï fayil de kɛ̈ŋdu kɔɔr ëtënë.
+pin|PIN
+pin_confirm|Gɛ̈t PIN
+pin_current|PIN de ëmën
+pin_new|PIN yam
+set_pin|Tɔ̈u PIN
+save_pin|Tɔ̈ɔ̈u PIN
+turn_off_pin|Thiɔ̈k PIN
+unlock|Ŋäär
+forgot_pin|Ca PIN määr?
+pin_recovery_title|PIN de kënë acï määr
+pin_recovery_message|Lɔ̈k fayil de kɛ̈ŋdu thïn ba akɔɔn kënë looi etɛɛn ëtënë. Ke PIN abï thiɔ̈k.
+locked_message|Gɔ̈t PIN de kënë ba akɔɔn kënë looi.
+error_pin|PIN acïï yic. Them ke cï döŋ: %s
+error_pin_format|Looi ë nämba 4 agut 12.
+error_pin_mismatch|PIN acïï rɔ̈m.
+error_device|Kënë acïï lëu bï PIN muk ëmën. Them ëtënë.
+pin_locked|PIN cïï yic aa juëc apɛi. Lɔ̈k fayil de kɛ̈ŋdu thïn ba akɔɔn kënë looi etɛɛn ëtënë.
+pin_set|PIN acï tɔ̈u
+pin_changed|PIN acï waar
+pin_off|PIN acï thiɔ̈k

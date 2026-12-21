@@ -16,22 +16,12 @@ account_guest|Pe tye akaunti mo i kom jami eni
 account_local|Ki gwoko akaunti i kom jami ni
 account_create|Yab akaunti
 account_sign_out|Dony woko
-account_create_message|Yabo akaunt manyen?
-account_sign_out_message|Gwok gin ma ki keto ni mukwongo. Labongo gin ma ki gwoko onyo gin mukene ma ki keto iye, pi itwero dwogo iye.
 account_changed|Akaunti ma ki yero ni oloko. Yab gin ma ki neno ni ma peya i mede anyim.
 account_read_error|Pe kitwero kwano onyo moko akaunti ma ki gwoko ni. Ki gwoko karatac ne.
 account_write_error|Pe kitwero gwoko alokaloka me akaunti ni.
 cancel|Juko
-backup_title|Gwok akaunti ni
 backup_password|Nying me donyo
-backup_repeat|Dok cen lok me donyo
-backup_policy|Tii ki coc ma romo 8, coc matidi ki namba.
-backup_prepare|Yub gin ma ki gwoko
-backup_confirm|dwoko akaunti ni cen?
-backup_ready|Tye atera me gwoko
-backup_saved|Gwok ma ki gwoko
 backup_working|Tic...
-backup_error|Pe twero tyeko tic ni. Nen karatac ki lok ma ki keto me donyo iye, ki dong tem doki.
 nodes|Node
 node_add|Med node
 node_address|Kanonge me node
@@ -39,10 +29,6 @@ node_default|Node madit
 node_make_default|Ket calo node madit
 node_remove|Kwany node
 node_invalid|Kanonge me node pe atir
-backup_online_absent|Gwok mo pe i intanet
-backup_online_check|Rot gwok ma i intanet
-backup_online_remove|Kwany gwok ma i intanet
-backup_status_error|Pe atwero roto gwok ma i intanet.
 backup_code_invalid|Kod pe atir.
 backup_code_wait|Item mapol tutwal. Tem dok lacen.
 sign_in|Donyo
@@ -62,3 +48,74 @@ look_size|Dit pa coc
 look_contrast|Apok matut
 look_motion|Dwok wot piny
 look_reset|Dwok kit ma nen kwede
+server|Server
+name_or_id|Nying latic onyo ID me akaunti
+show|Nyut
+hide|Kan
+show_password|Nyut nying me donyo
+hide_password|Kan nying me donyo
+need_key_title|Kel kii ni me mung
+need_key_message|Ki ye nying me donyo. Kel kii ni wek iyab lok ni i jami man.
+back_to_sign_in|Dok i donyo
+import_choose|Yer fail me kii ni me Entity.
+import_file|Fail ma ki yero
+import_confirm|Ti ki kii man
+key_file_password|Nying me donyo me fail
+export_key|Cwal kii me mung woko
+export_note|Ngat mo keken ma tye ki fail man twero tic ki ngat ma in.
+change_password|Lok nying me donyo
+current_password|Nying me donyo me kombedi
+new_password|Nying me donyo manyen
+save_password|Gwok nying me donyo
+two_factor_title|Moki donyo
+two_factor_code|Kod me moko onyo kod me dwoko
+verify|Moki
+sign_out_title|Dony woko?
+sign_out_kept|Rwatte gikke i jami man. Kii ni bedo kany, ki gwoko.
+device_group|I jami man
+error_origin|Ket kabedo me server, calo https://api.waozi.xyz.
+error_name|Ti ki coc 4 nio 32, namba onyo layin me te, onyo ID me akaunti ma tye ki coc 64.
+error_password_text|Ti ki nying me donyo ma pe kato byte 1024.
+error_password|Nying latic onyo nying me donyo pe atir.
+error_file_password|Nying me donyo me fail pe atir.
+error_unavailable|Server man pud pe miyo donyo ki nying me donyo. Pe tye gin mo ma olokke i jami man.
+error_username_taken|Nying latic meno pe tye.
+error_username_premium|Nying latic meno myero ki wil pat. Yer mukene.
+error_username_mismatch|Akaunti man dong tye ki nying latic mukene.
+error_password_exists|Akaunti man dong tye ki nying me donyo i server man. Donyo ki kakare.
+error_no_password|Akaunti man pud pe ki nying me donyo i server man. Yub acel mukwongo.
+error_wrong_key|Kii man obedo pa akaunti mukene.
+error_expired|Donyo ogik kare malac twatwal. Ket nying me donyo ni doki.
+error_format|Fail man pe obedo kii me Entity.
+error_node|Pe ki twero nongo server. Tem doki.
+key_saved|Ki gwoko kii
+password_changed|Ki loko nying me donyo. Jami mukene ki kwanyo woko.
+signed_out|Idony woko
+signed_out_offline|Idony woko i jami man. Pe ki twero nongo server me tyeko kare me tic.
+device_pin|PIN me jami
+pin_on|Tye ka tic
+pin_off_state|Pe tye ka tic
+pin_setup_title|Ket PIN me jami
+pin_change_title|Lok PIN me jami
+unlock_title|Yab Entity
+pin_intro|Yabo Entity i jami man. Ka i keto PIN ma pe atir tyen 5, jami man bimito fail me kii ni doki.
+pin|PIN
+pin_confirm|Moki PIN
+pin_current|PIN me kombedi
+pin_new|PIN manyen
+set_pin|Ket PIN
+save_pin|Gwok PIN
+turn_off_pin|Juk PIN
+unlock|Yab
+forgot_pin|Wiyi owil ki PIN?
+pin_recovery_title|Wiyi owil ki PIN me jami
+pin_recovery_message|Kel fail me kii ni wek iti ki akaunti man kany doki. Ka doŋ ki juko PIN.
+locked_message|Ket PIN me jami wek iti ki akaunti man.
+error_pin|PIN pe atir. Tem ma odong: %s
+error_pin_format|Ti ki namba 4 nio 12.
+error_pin_mismatch|PIN pe rwatte.
+error_device|Jami man pe twero gwoko PIN kombedi. Tem doki.
+pin_locked|PIN ma pe atir dong pol tutwal. Kel fail me kii ni wek iti ki akaunti man kany doki.
+pin_set|Ki keto PIN
+pin_changed|Ki loko PIN
+pin_off|Ki juko PIN

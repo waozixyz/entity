@@ -16,22 +16,12 @@ account_guest|Tihariho akawunti aha kikwato eki .
 account_local|Akawunti ebiikirwe aha kikwato eki .
 account_create|Taho akawunti
 account_sign_out|Kurugaho
-account_create_message|Okukora akawunti ensya?
-account_sign_out_message|Banza ogarukyeho ekishumuruzo kyawe. Hatariho backup nari ekindi kikwato eki orikutaahamu torikubaasa kugaruka kutaahamu.
 account_changed|Akawunti eyatoorainwe ekahinduka. Garuka oigureho ekishushani eki otakagumizamu.
 account_read_error|Tibarikubaasa kushoma nari kuhamya akawunti ebiikire. Fayiro zaayo zibiikwa.
 account_write_error|Tibarikubaasa kubiika empindahinduka ya akawunti.
 cancel|Okusazamu
-backup_title|Garuka akawunti
 backup_password|Ekigambo ky'okukingaho
-backup_repeat|Garuka ogambe ekishumuruzo
-backup_policy|Koresa enyuguta 8, enyuguta nkye n’enamba.
-backup_prepare|Tebeekanisa okugaruzaho .
-backup_confirm|Okugaruraho akawunti egi?
-backup_ready|Oyeteekateekire kujuna .
-backup_saved|Okugaruzaho kubiikirwe .
 backup_working|Okukora...
-backup_error|Tibarikubaasa kuheza okushemezibwa. Kyebera fairo na password, reero ogarukye ogyezeho.
 nodes|Node
 node_add|Ongeraho node
 node_address|Adureesi ya node
@@ -39,10 +29,6 @@ node_default|Node enkuru
 node_make_default|Gihindure enkuru
 node_remove|Ihaho node
 node_invalid|Adureesi ya node tehikire
-backup_online_absent|Tihariho kopi eyabiikirwe aha Intaneeti
-backup_online_check|Kebera kopi eyabiikirwe aha Intaneeti
-backup_online_remove|Iha kopi eyabiikirwe aha Intaneeti
-backup_status_error|Kikaremwa kukyebera kopi eyabiikirwe aha Intaneeti.
 backup_code_invalid|Koodi teri eya mazima.
 backup_code_wait|Ogezaho emirundi mingi munonga. Ogarukye ogereze bwanyima.
 sign_in|Taaha
@@ -62,3 +48,74 @@ look_size|Obuhango bw'ebihandiiko
 look_contrast|Entaaniso mpango
 look_motion|Kendeeza aha kutambura
 look_reset|Garuraho enshusha
+server|Seva
+name_or_id|Eiziina ry'okukozesa nari ID ya akawunti
+show|Yoreka
+hide|Shereka
+show_password|Yoreka ekigambo ky'okukingaho
+hide_password|Shereka ekigambo ky'okukingaho
+need_key_title|Reeta ekisumuruzo kyawe eky'ebanga
+need_key_message|Ekigambo ky'okukingaho kyaikirizibwa. Reeta ekisumuruzo kyawe okwiguraho ebyawe aha kyoma eki.
+back_to_sign_in|Garuka aha kutaaha
+import_choose|Toorana fairo y'ekisumuruzo kyawe eya Entity.
+import_file|Fairo etoorainwe
+import_confirm|Kozesa ekisumuruzo eki
+key_file_password|Ekigambo ky'okukingaho ekya fairo
+export_key|Ihayo ekisumuruzo eky'ebanga
+export_note|Weena orikugira fairo egi naabaasa kukozesa obuntu bwawe.
+change_password|Hindura ekigambo ky'okukingaho
+current_password|Ekigambo ky'okukingaho ekiriho
+new_password|Ekigambo ky'okukingaho ekisya
+save_password|Biika ekigambo ky'okukingaho
+two_factor_title|Hamya okutaaha
+two_factor_code|Koodi y'okuhamya nari koodi y'okugarura
+verify|Hamya
+sign_out_title|Kurugaho?
+sign_out_kept|Okuhwerereza nikuhwa aha kyoma eki. Ekisumuruzo kyawe nikiguma hanu, kirinzirwe.
+device_group|Aha kyoma eki
+error_origin|Taahamu endagiriro ya seva, nka https://api.waozi.xyz.
+error_name|Kozesa enyuguta, enamba nari obusharo bwa ahansi 4 kuhika 32, nari ID ya akawunti ey'enyuguta 64.
+error_password_text|Kozesa ekigambo ky'okukingaho ekitarikurenga bytes 1024.
+error_password|Eiziina ry'okukozesa nari ekigambo ky'okukingaho tikiri kihikire.
+error_file_password|Ekigambo ky'okukingaho ekya fairo tikiri kihikire.
+error_unavailable|Seva egi terikakuha kutaaha n'ekigambo ky'okukingaho. Tihariho ekihindukire aha kyoma eki.
+error_username_taken|Eiziina ry'okukozesa eryo tiririho.
+error_username_premium|Eiziina ry'okukozesa eryo nirigurwa wenka. Toorana erindi.
+error_username_mismatch|Akawunti egi eine eiziina ry'okukozesa erindi.
+error_password_exists|Akawunti egi eine ekigambo ky'okukingaho aha seva egi. Taaha ahabw'ekyo.
+error_no_password|Akawunti egi terikagira kigambo ky'okukingaho aha seva egi. Banza okore kimwe.
+error_wrong_key|Ekisumuruzo eki n'ekya akawunti endiijo.
+error_expired|Okutaaha kwatwara obwire bwingi. Garuka otaahemu ekigambo kyawe eky'okukingaho.
+error_format|Fairo egi ti kisumuruzo kya Entity.
+error_node|Seva teyabaasize kuhikwaho. Ogarukye ogyereze.
+key_saved|Ekisumuruzo kyabiikwa
+password_changed|Ekigambo ky'okukingaho kyahindurwa. Ebyoma ebindi byarugwaho.
+signed_out|Waarugaho
+signed_out_offline|Waarugaho aha kyoma eki. Seva teyabaasize kuhikwaho kumaririza obwire bw'okukora.
+device_pin|PIN y'ekyoma
+pin_on|Neekora
+pin_off_state|Teekora
+pin_setup_title|Teeraho PIN y'ekyoma
+pin_change_title|Hindura PIN y'ekyoma
+unlock_title|Igura Entity
+pin_intro|Neeigura Entity aha kyoma eki. Bwanyima ya PIN ezitahikire 5, ekyoma eki nikiza kwetenga fairo y'ekisumuruzo kyawe kandi.
+pin|PIN
+pin_confirm|Hamya PIN
+pin_current|PIN eriho
+pin_new|PIN ensya
+set_pin|Teeraho PIN
+save_pin|Biika PIN
+turn_off_pin|Zimya PIN
+unlock|Igura
+forgot_pin|Waayebwa PIN?
+pin_recovery_title|PIN y'ekyoma yayebirwe
+pin_recovery_message|Reeta fairo y'ekisumuruzo kyawe okukozesa akawunti egi hanu kandi. Bwanyima PIN neezimwa.
+locked_message|Taahamu PIN y'ekyoma okukozesa akawunti egi.
+error_pin|PIN etahikire. Okugyerezaho okusigaireho: %s
+error_pin_format|Kozesa enamba 4 kuhika 12.
+error_pin_mismatch|PIN tizirikuhikaana.
+error_device|Ekyoma eki tikirikubaasa kubiika PIN hati. Ogarukye ogyereze.
+pin_locked|PIN ezitahikire zaingwa munonga. Reeta fairo y'ekisumuruzo kyawe okukozesa akawunti egi hanu kandi.
+pin_set|PIN yateerwaho
+pin_changed|PIN yahindurwa
+pin_off|PIN yazimwa

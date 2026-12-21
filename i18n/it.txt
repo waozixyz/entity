@@ -16,22 +16,12 @@ account_guest|Nessun account su questo dispositivo
 account_local|Account salvato su questo dispositivo
 account_create|Crea un account
 account_sign_out|Esci
-account_create_message|Creare un nuovo account?
-account_sign_out_message|Eseguire prima il backup della chiave. Senza un backup o un altro dispositivo su cui è stato effettuato l'accesso non è possibile accedere nuovamente.
 account_changed|L'account selezionato è cambiato. Riapri questa schermata prima di continuare.
 account_read_error|Impossibile leggere o convalidare l'account salvato. I suoi file sono stati conservati.
 account_write_error|Impossibile salvare la modifica dell'account.
 cancel|Annulla
-backup_title|Backup dell'account
 backup_password|Parola d'ordine
-backup_repeat|Ripetere la password
-backup_policy|Utilizzare almeno 8 caratteri, una lettera minuscola e un numero.
-backup_prepare|Preparare il backup
-backup_confirm|Ripristinare questo account?
-backup_ready|Pronto per il salvataggio
-backup_saved|Backup salvato
 backup_working|Lavorare...
-backup_error|Impossibile completare l'operazione. Controlla il file e la password, quindi riprova.
 nodes|Nodi
 node_add|Aggiungi nodo
 node_address|Indirizzo del nodo
@@ -39,10 +29,6 @@ node_default|Nodo predefinito
 node_make_default|Imposta come predefinito
 node_remove|Rimuovi nodo
 node_invalid|Indirizzo del nodo non valido
-backup_online_absent|Nessun backup online
-backup_online_check|Verifica il backup online
-backup_online_remove|Elimina il backup online
-backup_status_error|Impossibile verificare il backup online.
 backup_code_invalid|Codice non valido.
 backup_code_wait|Troppi tentativi. Riprova più tardi.
 sign_in|Accedi
@@ -62,3 +48,74 @@ look_size|Dimensioni del testo
 look_contrast|Contrasto elevato
 look_motion|Riduci movimento
 look_reset|Ripristina tema
+server|Server
+name_or_id|Nome utente o ID account
+show|Mostra
+hide|Nascondi
+show_password|Mostra password
+hide_password|Nascondi password
+need_key_title|Porta la tua chiave privata
+need_key_message|Password accettata. Importa la tua chiave per aprire i tuoi dati su questo dispositivo.
+back_to_sign_in|Torna all’accesso
+import_choose|Scegli il tuo file chiave di Entity.
+import_file|File selezionato
+import_confirm|Usa questa chiave
+key_file_password|Password del file
+export_key|Esporta chiave privata
+export_note|Chiunque abbia il file può usare la tua identità.
+change_password|Cambia password
+current_password|Password attuale
+new_password|Nuova password
+save_password|Salva password
+two_factor_title|Verifica l’accesso
+two_factor_code|Codice dell’app di autenticazione o di recupero
+verify|Verifica
+sign_out_title|Uscire?
+sign_out_kept|La sincronizzazione si interrompe su questo dispositivo. La tua chiave resta qui, protetta.
+device_group|Su questo dispositivo
+error_origin|Inserisci l’indirizzo di un server, ad esempio https://api.waozi.xyz.
+error_name|Usa da 4 a 32 lettere, cifre o trattini bassi, oppure un ID account di 64 caratteri.
+error_password_text|Usa una password di massimo 1024 byte.
+error_password|Il nome utente o la password non sono corretti.
+error_file_password|La password del file non è corretta.
+error_unavailable|Questo server non offre ancora l’accesso con password. Su questo dispositivo non è cambiato nulla.
+error_username_taken|Quel nome utente non è disponibile.
+error_username_premium|Quel nome utente va acquistato a parte. Scegline un altro.
+error_username_mismatch|Questo account ha già un nome utente diverso.
+error_password_exists|Questo account ha già una password su questo server. Accedi invece.
+error_no_password|Questo account non ha ancora una password su questo server. Creane prima una.
+error_wrong_key|Questa chiave appartiene a un altro account.
+error_expired|L’accesso ha richiesto troppo tempo. Inserisci di nuovo la password.
+error_format|Questo file non è una chiave di Entity.
+error_node|Impossibile raggiungere il server. Riprova.
+key_saved|Chiave salvata
+password_changed|Password cambiata. Gli altri dispositivi sono stati disconnessi.
+signed_out|Disconnesso
+signed_out_offline|Disconnesso su questo dispositivo. Impossibile raggiungere il server per chiudere la sessione.
+device_pin|PIN del dispositivo
+pin_on|Attivo
+pin_off_state|Disattivo
+pin_setup_title|Imposta PIN del dispositivo
+pin_change_title|Cambia PIN del dispositivo
+unlock_title|Sblocca Entity
+pin_intro|Sblocca Entity su questo dispositivo. Dopo 5 PIN errati, questo dispositivo richiederà di nuovo il tuo file chiave.
+pin|PIN
+pin_confirm|Conferma PIN
+pin_current|PIN attuale
+pin_new|Nuovo PIN
+set_pin|Imposta PIN
+save_pin|Salva PIN
+turn_off_pin|Disattiva PIN
+unlock|Sblocca
+forgot_pin|PIN dimenticato?
+pin_recovery_title|PIN del dispositivo dimenticato
+pin_recovery_message|Importa il tuo file chiave per usare di nuovo questo account qui. Il PIN verrà poi disattivato.
+locked_message|Inserisci il PIN del dispositivo per usare questo account.
+error_pin|PIN errato. Tentativi rimasti: %s
+error_pin_format|Usa da 4 a 12 cifre.
+error_pin_mismatch|I PIN non corrispondono.
+error_device|Questo dispositivo non può conservare un PIN al momento. Riprova.
+pin_locked|Troppi PIN errati. Importa il tuo file chiave per usare di nuovo questo account qui.
+pin_set|PIN impostato
+pin_changed|PIN cambiato
+pin_off|PIN disattivato

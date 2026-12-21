@@ -16,22 +16,12 @@ account_guest|Nɔ akɔn de na dis divays
 account_local|Akɔn we dɛn dɔn kip na dis divays
 account_create|Krio akɔn
 account_sign_out|Sayn aut
-account_create_message|Krio nyu akɔn?
-account_sign_out_message|Bak yu ki fɔs. If yu nɔ gɛt bak-ap ɔ ɔda sayn-in divays yu nɔ go ebul fɔ sayn bak.
 account_changed|Di akɔn we dɛn pik chenj. Opin dis skrin bak bifo yu kɔntinyu.
 account_read_error|Nɔ ebul fɔ rid ɔ validet di akɔn we dɛn dɔn sev. Dɛn dɔn kip in fayl dɛn.
 account_write_error|Nɔ bin ebul fɔ sev di chenj na di akɔn.
 cancel|Kansel fɔ di wok
-backup_title|Bak-ap akɔn
 backup_password|Paswɔd
-backup_repeat|Ripit paswɔd
-backup_policy|Yuz at le 8 aks, wan smɔl lɛta ɛn wan nɔmba.
-backup_prepare|Pripia bak-ap
-backup_confirm|Fɔ mek dis akɔn kam bak?
-backup_ready|Rɛdi fɔ sev
-backup_saved|Dɛn dɔn sev bak-ap
 backup_working|We dɛn de wok...
-backup_error|I nɔ bin ebul fɔ dɔn di ɔpreshɔn. Chek di fayl ɛn paswɔd, dɔn tray bak.
 nodes|Dɛn nod
 node_add|Add nod
 node_address|Nod adres
@@ -39,10 +29,6 @@ node_default|Difɔlt nod
 node_make_default|Sɛt am as difɔlt
 node_remove|Pul nod
 node_invalid|Di nod adres nɔ kɔrɛkt
-backup_online_absent|Nɔ bakɔp nɔ de na intanɛt
-backup_online_check|Chɛk di bakɔp we de na intanɛt
-backup_online_remove|Dilit di bakɔp we de na intanɛt
-backup_status_error|Wi nɔ bin ebul fɔ chɛk di bakɔp na intanɛt.
 backup_code_invalid|Di kod nɔ valid.
 backup_code_wait|Yu dɔn tray bɔku tɛm. Tray bak afta.
 sign_in|Sayn in
@@ -62,3 +48,74 @@ look_size|Sayz fɔ di raytin
 look_contrast|Bɔku difrɛns
 look_motion|Ridyu̇s di muv
 look_reset|Sɛt di tim bak
+server|Sɔva
+name_or_id|Yuz nem ɔ akɔn ID
+show|Sho
+hide|Ayd
+show_password|Sho di paswɔd
+hide_password|Ayd di paswɔd
+need_key_title|Bring yu prayvet ki
+need_key_message|Dɛn dɔn gri wit di paswɔd. Impɔt yu ki fɔ opin yu data na dis divays.
+back_to_sign_in|Go bak na sayn in
+import_choose|Pik yu Entity ki fayl.
+import_file|Di fayl we yu pik
+import_confirm|Yuz dis ki
+key_file_password|Fayl paswɔd
+export_key|Ɛkspɔt prayvet ki
+export_note|Ɛnibɔdi we gɛt di fayl kin yuz yu aydɛntiti.
+change_password|Chenj paswɔd
+current_password|Di paswɔd we de naw
+new_password|Nyu paswɔd
+save_password|Sev paswɔd
+two_factor_title|Chɛk di sayn in
+two_factor_code|Ɔtɛntiketa kod ɔ rikɔvri kod
+verify|Chɛk
+sign_out_title|Sayn aut?
+sign_out_kept|Sink go stɔp na dis divays. Yu ki go de ya, sef.
+device_group|Na dis divays
+error_origin|Rayt sɔva adrɛs, lɛk https://api.waozi.xyz.
+error_name|Yuz 4 te to 32 lɛta, nɔmba ɔ ɔndaskɔ, ɔ akɔn ID we gɛt 64 kɛrɛkta.
+error_password_text|Yuz paswɔd we nɔ pas 1024 bayt.
+error_password|Di yuz nem ɔ di paswɔd nɔ kɔrɛkt.
+error_file_password|Di fayl paswɔd nɔ kɔrɛkt.
+error_unavailable|Dis sɔva nɔ gɛt sayn in wit paswɔd yet. Natin nɔ chenj na dis divays.
+error_username_taken|Dat yuz nem nɔ de.
+error_username_premium|Yu fɔ bay dat yuz nem sɛpret. Pik ɔda wan.
+error_username_mismatch|Dis akɔn dɔn gɛt ɔda yuz nem.
+error_password_exists|Dis akɔn dɔn gɛt paswɔd na dis sɔva. Sayn in insted.
+error_no_password|Dis akɔn nɔ gɛt paswɔd na dis sɔva yet. Mek wan fɔs.
+error_wrong_key|Dis ki na ɔda akɔn yon.
+error_expired|Di sayn in tek tumɔs tɛm. Rayt yu paswɔd bak.
+error_format|Dis fayl nɔto Entity ki.
+error_node|Wi nɔ ebul rich di sɔva. Tray bak.
+key_saved|Ki dɔn sev
+password_changed|Paswɔd dɔn chenj. Di ɔda divays dɛn dɔn sayn aut.
+signed_out|Yu dɔn sayn aut
+signed_out_offline|Yu dɔn sayn aut na dis divays. Wi nɔ ebul rich di sɔva fɔ dɔn di sɛshɔn.
+device_pin|Divays PIN
+pin_on|Ɔn
+pin_off_state|Ɔf
+pin_setup_title|Sɛt divays PIN
+pin_change_title|Chenj divays PIN
+unlock_title|Anlɔk Entity
+pin_intro|I de anlɔk Entity na dis divays. Afta 5 rɔng PIN, dis divays go nid yu ki fayl bak.
+pin|PIN
+pin_confirm|Kɔnfam PIN
+pin_current|Di PIN we de naw
+pin_new|Nyu PIN
+set_pin|Sɛt PIN
+save_pin|Sev PIN
+turn_off_pin|Ɔf PIN
+unlock|Anlɔk
+forgot_pin|Yu fɔgɛt PIN?
+pin_recovery_title|Yu fɔgɛt divays PIN
+pin_recovery_message|Impɔt yu ki fayl fɔ yuz dis akɔn ya bak. Afta dat, di PIN go ɔf.
+locked_message|Rayt di divays PIN fɔ yuz dis akɔn.
+error_pin|Rɔng PIN. Tray dɛn we lɛf: %s
+error_pin_format|Yuz 4 te to 12 nɔmba.
+error_pin_mismatch|Di PIN dɛn nɔ mach.
+error_device|Dis divays nɔ ebul kip PIN naw. Tray bak.
+pin_locked|Tumɔs rɔng PIN. Impɔt yu ki fayl fɔ yuz dis akɔn ya bak.
+pin_set|PIN dɔn sɛt
+pin_changed|PIN dɔn chenj
+pin_off|PIN dɔn ɔf

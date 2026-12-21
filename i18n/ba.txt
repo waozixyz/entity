@@ -16,22 +16,12 @@ account_guest|Был ҡоролмала иҫәп яҙмаһы юҡ
 account_local|Был ҡоролмала һаҡланған иҫәп яҙмаһы
 account_create|Иҫәп яҙмаһын булдырыу
 account_sign_out|Сығыу
-account_create_message|Яңы иҫәп яҙмаһы булдырыу?
-account_sign_out_message|Тәүҙә асҡыстың резерв көйөн эшләгеҙ. Резерв йәки башҡа ҡоролмаһыҙ һеҙ кире инә алмайһығыҙ.
 account_changed|Һайланған иҫәп үҙгәрҙе. Дауам итеү алдынан был экранды яңынан асығыҙ.
 account_read_error|Һаҡланған иҫәп яҙмаһын уҡый йәки раҫлай алманы. Уның файлдары һаҡланған.
 account_write_error|Иҫәп яҙмаһын үҙгәртеүҙе һаҡлай алманы.
 cancel|Отмена
-backup_title|Резерв иҫәп яҙмаһы
 backup_password|Пароль
-backup_repeat|Паролде ҡабатлау
-backup_policy|Кәмендә 8 символ, бәләкәй хәреф һәм һан ҡулланығыҙ.
-backup_prepare|Резерв копияһын әҙерләү
-backup_confirm|Был иҫәп яҙмаһын тергеҙергәме?
-backup_ready|Ҡотҡарырға әҙер .
-backup_saved|Резерв копияһы һаҡланған
 backup_working|Эшләп...
-backup_error|Операцияны тамамлай алманы. Файлды һәм паролде тикшерегеҙ, һуңынан яңынан тырышығыҙ.
 nodes|Төйөндәр
 node_add|Төйөн өҫтәү
 node_address|Төйөн адресы
@@ -39,10 +29,6 @@ node_default|Төп төйөн
 node_make_default|Төп итеп ҡуйыу
 node_remove|Төйөндө юйыу
 node_invalid|Төйөн адресы дөрөҫ түгел
-backup_online_absent|Онлайн резерв күсермә юҡ
-backup_online_check|Онлайн резерв күсермәне тикшереү
-backup_online_remove|Онлайн резерв күсермәне юйыу
-backup_status_error|Онлайн резерв күсермәне тикшереп булманы.
 backup_code_invalid|Код дөрөҫ түгел.
 backup_code_wait|Һынауҙар артыҡ күп. Һуңыраҡ яңынан һынап ҡарағыҙ.
 sign_in|Инеү
@@ -62,3 +48,74 @@ look_size|Текст үлсәме
 look_contrast|Юғары контраст
 look_motion|Хәрәкәтте кәметеү
 look_reset|Теманы яңыртыу
+server|Сервер
+name_or_id|Ҡулланыусы исеме йәки иҫәп яҙмаһы ID-һы
+show|Күрһәтеү
+hide|Йәшереү
+show_password|Паролде күрһәтеү
+hide_password|Паролде йәшереү
+need_key_title|Шәхси асҡысығыҙҙы алып килегеҙ
+need_key_message|Пароль ҡабул ителде. Был ҡоролмала мәғлүмәттәрегеҙҙе асыу өсөн асҡысығыҙҙы импортлағыҙ.
+back_to_sign_in|Инеүгә кире ҡайтыу
+import_choose|Entity асҡыс файлығыҙҙы һайлағыҙ.
+import_file|Һайланған файл
+import_confirm|Был асҡысты ҡулланыу
+key_file_password|Файл пароле
+export_key|Шәхси асҡысты экспортлау
+export_note|Файлы булған һәр кем һеҙҙең шәхесегеҙҙе ҡуллана ала.
+change_password|Паролде үҙгәртеү
+current_password|Хәҙерге пароль
+new_password|Яңы пароль
+save_password|Паролде һаҡлау
+two_factor_title|Инеүҙе раҫлау
+two_factor_code|Аутентификатор йәки тергеҙеү коды
+verify|Раҫлау
+sign_out_title|Сығырғамы?
+sign_out_kept|Был ҡоролмала синхронлау туҡтай. Асҡысығыҙ бында һаҡланған килеш ҡала.
+device_group|Был ҡоролмала
+error_origin|Сервер адресын индерегеҙ, мәҫәлән https://api.waozi.xyz.
+error_name|4-тән 32-гә тиклем хәреф, һан йәки аҫтан һыҙыҡ, йәки 64 символлы иҫәп яҙмаһы ID-һын ҡулланығыҙ.
+error_password_text|Иң күбе 1024 байтлыҡ пароль ҡулланығыҙ.
+error_password|Ҡулланыусы исеме йәки пароль дөрөҫ түгел.
+error_file_password|Файл пароле дөрөҫ түгел.
+error_unavailable|Был сервер әлегә пароль менән инеүҙе тәҡдим итмәй. Был ҡоролмала бер нәмә лә үҙгәрмәне.
+error_username_taken|Был ҡулланыусы исеме буш түгел.
+error_username_premium|Был ҡулланыусы исемен айырым һатып алырға кәрәк. Башҡаһын һайлағыҙ.
+error_username_mismatch|Был иҫәп яҙмаһының башҡа ҡулланыусы исеме бар инде.
+error_password_exists|Был иҫәп яҙмаһының был серверҙа пароле бар инде. Уның урынына инегеҙ.
+error_no_password|Был иҫәп яҙмаһының был серверҙа әлегә пароле юҡ. Башта уны булдырығыҙ.
+error_wrong_key|Был асҡыс башҡа иҫәп яҙмаһына ҡарай.
+error_expired|Инеү бик оҙаҡҡа һуҙылды. Паролегеҙҙе ҡабаттан индерегеҙ.
+error_format|Был файл Entity асҡысы түгел.
+error_node|Серверға тоташып булманы. Ҡабатлап ҡарағыҙ.
+key_saved|Асҡыс һаҡланды
+password_changed|Пароль үҙгәртелде. Башҡа ҡоролмаларҙан сығылды.
+signed_out|Сыҡтығыҙ
+signed_out_offline|Был ҡоролманан сыҡтығыҙ. Сеансты тамамлау өсөн серверға тоташып булманы.
+device_pin|Ҡоролма PIN-коды
+pin_on|Ҡабыҙылған
+pin_off_state|Һүндерелгән
+pin_setup_title|Ҡоролма PIN-кодын ҡуйыу
+pin_change_title|Ҡоролма PIN-кодын үҙгәртеү
+unlock_title|Entity йоҙағын асыу
+pin_intro|Был ҡоролмала Entity йоҙағын аса. 5 хаталы PIN-кодтан һуң был ҡоролмаға асҡыс файлығыҙ яңынан кәрәк буласаҡ.
+pin|PIN-код
+pin_confirm|PIN-кодты раҫлау
+pin_current|Хәҙерге PIN-код
+pin_new|Яңы PIN-код
+set_pin|PIN-код ҡуйыу
+save_pin|PIN-кодты һаҡлау
+turn_off_pin|PIN-кодты һүндереү
+unlock|Йоҙаҡты асыу
+forgot_pin|PIN-кодты оноттоғоҙмо?
+pin_recovery_title|Ҡоролма PIN-коды онотолдо
+pin_recovery_message|Был иҫәп яҙмаһын бында ҡабат ҡулланыу өсөн асҡыс файлығыҙҙы импортлағыҙ. Шунан PIN-код һүндереләсәк.
+locked_message|Был иҫәп яҙмаһын ҡулланыу өсөн ҡоролма PIN-кодын индерегеҙ.
+error_pin|PIN-код хаталы. Ҡалған тырышыуҙар: %s
+error_pin_format|4-тән 12-гә тиклем һан ҡулланығыҙ.
+error_pin_mismatch|PIN-кодтар тап килмәй.
+error_device|Был ҡоролма хәҙер PIN-кодты һаҡлай алмай. Ҡабатлап ҡарағыҙ.
+pin_locked|Хаталы PIN-кодтар бик күп. Был иҫәп яҙмаһын бында ҡабат ҡулланыу өсөн асҡыс файлығыҙҙы импортлағыҙ.
+pin_set|PIN-код ҡуйылды
+pin_changed|PIN-код үҙгәртелде
+pin_off|PIN-код һүндерелде

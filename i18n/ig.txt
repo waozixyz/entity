@@ -16,22 +16,12 @@ account_guest|Enweghị akaụntụ na ngwaọrụ a
 account_local|echekwara akaụntụ na ngwaọrụ a
 account_create|Mepụta akaụntụ
 account_sign_out|Wepụ
-account_create_message|Mepụta akaụntụ ọhụrụ?
-account_sign_out_message|Buru ụzọ kwado igodo gị. Enweghị nkwado ndabere na mpaghara ma ọ bụ ngwaọrụ abanyela, ị nweghị ike ịbanye.
 account_changed|Akaụntụ ahọpụtara gbanwere. Mepee ihuenyo a tupu ịga n'ihu.
 account_read_error|Enweghị ike ịgụ ma ọ bụ kwado akaụntụ echekwara. Edokwala faịlụ ya.
 account_write_error|Enweghị ike ịchekwa mgbanwe akaụntụ ahụ.
 cancel|Kagbuo
-backup_title|Kwado akaụntụ
 backup_password|Okwuntughe
-backup_repeat|Tinyegharịa okwuntughe
-backup_policy|Jiri opekata mpe mkpụrụedemede 8, obere mkpụrụedemede na nọmba.
-backup_prepare|Kwadebe ndabere
-backup_confirm|Weghachite akaụntụ a?
-backup_ready|Dị njikere ịchekwa
-backup_saved|echekwara ndabere
 backup_working|Na-arụ ọrụ…
-backup_error|Enweghị ike imecha ọrụ ahụ. Lelee faịlụ na paswọọdụ, wee gbalịa ọzọ.
 nodes|Nọdụ
 node_add|Tinye nọọdụ
 node_address|Adreesị nọọdụ
@@ -39,10 +29,6 @@ node_default|Nọdụ ndabara
 node_make_default|Tọọ ka ọ bụrụ ndabara
 node_remove|Wepụ nọọdụ
 node_invalid|Adreesị nọọdụ adịghị irè
-backup_online_absent|Enweghị nkwado ndabere n’ịntanetị
-backup_online_check|Lelee nkwado ndabere n’ịntanetị
-backup_online_remove|Hichapụ nkwado ndabere n’ịntanetị
-backup_status_error|Enweghị ike ilelee nkwado ndabere n’ịntanetị.
 backup_code_invalid|Koodu adabaghị.
 backup_code_wait|Ị nwara ọtụtụ ugboro. Gbalịa ọzọ ma emechaa.
 sign_in|Banye
@@ -62,3 +48,74 @@ look_size|Nha ederede
 look_contrast|Ọdịiche dị elu
 look_motion|Belata mmegharị
 look_reset|Tọgharịa isiokwu
+server|Sava
+name_or_id|Aha njirimara ma ọ bụ ID akaụntụ
+show|Gosi
+hide|Zoo
+show_password|Gosi okwuntughe
+hide_password|Zoo okwuntughe
+need_key_title|Weta igodo nzuzo gị
+need_key_message|Anabatala okwuntughe. Bubata igodo gị iji mepee data gị na ngwaọrụ a.
+back_to_sign_in|Laghachi na ịbanye
+import_choose|Họrọ faịlụ igodo Entity gị.
+import_file|Faịlụ ahọpụtara
+import_confirm|Jiri igodo a
+key_file_password|Okwuntughe faịlụ
+export_key|Bupụ igodo nzuzo
+export_note|Onye ọ bụla nwere faịlụ a nwere ike iji njirimara gị.
+change_password|Gbanwee okwuntughe
+current_password|Okwuntughe ugbu a
+new_password|Okwuntughe ọhụrụ
+save_password|Chekwa okwuntughe
+two_factor_title|Nyochaa ịbanye
+two_factor_code|Koodu nyocha ma ọ bụ koodu mgbake
+verify|Nyochaa
+sign_out_title|Wepụ?
+sign_out_kept|Mmekọrịta na-akwụsị na ngwaọrụ a. Igodo gị na-anọ ebe a, echekwara ya.
+device_group|Na ngwaọrụ a
+error_origin|Tinye adreesị sava, dị ka https://api.waozi.xyz.
+error_name|Jiri mkpụrụedemede, ọnụọgụ ma ọ bụ ahịrị ala 4 ruo 32, ma ọ bụ ID akaụntụ nwere mkpụrụedemede 64.
+error_password_text|Jiri okwuntughe na-agaghị karịa bytes 1024.
+error_password|Aha njirimara ma ọ bụ okwuntughe ezighi ezi.
+error_file_password|Okwuntughe faịlụ ezighi ezi.
+error_unavailable|Sava a anaghị enye ịbanye site na okwuntughe ka ugbu a. Ọ dịghị ihe gbanwere na ngwaọrụ a.
+error_username_taken|Aha njirimara ahụ adịghị.
+error_username_premium|A ga-azụrụ aha njirimara ahụ iche. Họrọ ọzọ.
+error_username_mismatch|Akaụntụ a nwerelarị aha njirimara ọzọ.
+error_password_exists|Akaụntụ a nwerelarị okwuntughe na sava a. Banye kama.
+error_no_password|Akaụntụ a enwebeghị okwuntughe na sava a. Mepụta otu mbụ.
+error_wrong_key|Igodo a bụ nke akaụntụ ọzọ.
+error_expired|Ịbanye were ogologo oge. Tinyeghachi okwuntughe gị.
+error_format|Faịlụ a abụghị igodo Entity.
+error_node|Enweghị ike iru sava. Nwaa ọzọ.
+key_saved|Echekwala igodo
+password_changed|Agbanwela okwuntughe. Ewepụla ngwaọrụ ndị ọzọ.
+signed_out|Ewepụla gị
+signed_out_offline|Ewepụla gị na ngwaọrụ a. Enweghị ike iru sava iji kwụsị nnọkọ ahụ.
+device_pin|PIN ngwaọrụ
+pin_on|Gbanyere
+pin_off_state|Gbanyụrụ
+pin_setup_title|Tọọ PIN ngwaọrụ
+pin_change_title|Gbanwee PIN ngwaọrụ
+unlock_title|Kpọghee Entity
+pin_intro|Ọ na-akpọghe Entity na ngwaọrụ a. Mgbe PIN 5 ezighi ezi gasịrị, ngwaọrụ a ga-achọ faịlụ igodo gị ọzọ.
+pin|PIN
+pin_confirm|Kwado PIN
+pin_current|PIN ugbu a
+pin_new|PIN ọhụrụ
+set_pin|Tọọ PIN
+save_pin|Chekwa PIN
+turn_off_pin|Gbanyụọ PIN
+unlock|Kpọghee
+forgot_pin|Chefuru PIN?
+pin_recovery_title|Echefuru PIN ngwaọrụ
+pin_recovery_message|Bubata faịlụ igodo gị iji jiri akaụntụ a ebe a ọzọ. Mgbe ahụ, a ga-agbanyụ PIN.
+locked_message|Tinye PIN ngwaọrụ gị iji jiri akaụntụ a.
+error_pin|PIN ezighi ezi. Mgbalị fọdụrụ: %s
+error_pin_format|Jiri ọnụọgụ 4 ruo 12.
+error_pin_mismatch|PIN ndị ahụ adabaghị.
+error_device|Ngwaọrụ a enweghị ike idowe PIN ugbu a. Nwaa ọzọ.
+pin_locked|PIN ezighi ezi dị ukwuu. Bubata faịlụ igodo gị iji jiri akaụntụ a ebe a ọzọ.
+pin_set|Etọọla PIN
+pin_changed|Agbanwela PIN
+pin_off|Agbanyụla PIN

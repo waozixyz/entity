@@ -16,22 +16,12 @@ account_guest|ಈ ಸಾಧನದಲ್ಲಿ ಯಾವುದೇ ಖಾತೆಯ
 account_local|ಖಾತೆಯನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ
 account_create|ಖಾತೆಯನ್ನು ರಚಿಸಿ
 account_sign_out|ಸೈನ್ ಔಟ್
-account_create_message|ಹೊಸ ಖಾತೆಯನ್ನು ರಚಿಸುವುದೇ?
-account_sign_out_message|ಮೊದಲು ನಿಮ್ಮ ಕೀಯನ್ನು ಬ್ಯಾಕಪ್ ಮಾಡಿ. ಬ್ಯಾಕಪ್ ಅಥವಾ ಇನ್ನೊಂದು ಸೈನ್ ಇನ್ ಮಾಡಿದ ಸಾಧನವಿಲ್ಲದೆ ನೀವು ಮರಳಿ ಸೈನ್ ಇನ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.
 account_changed|ಆಯ್ಕೆಮಾಡಿದ ಖಾತೆಯನ್ನು ಬದಲಾಯಿಸಲಾಗಿದೆ. ಮುಂದುವರಿಯುವ ಮೊದಲು ಈ ಪರದೆಯನ್ನು ಪುನಃ ತೆರೆಯಿರಿ.
 account_read_error|ಉಳಿಸಿದ ಖಾತೆಯನ್ನು ಓದಲು ಅಥವಾ ಮೌಲ್ಯೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಅದರ ಕಡತಗಳನ್ನು ಇಡಲಾಗಿದೆ.
 account_write_error|ಖಾತೆ ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ.
 cancel|ರದ್ದು
-backup_title|ಬ್ಯಾಕಪ್ ಖಾತೆ
 backup_password|ಪಾಸ್ವರ್ಡ್
-backup_repeat|ಪಾಸ್ವರ್ಡ್ ಅನ್ನು ಪುನರಾವರ್ತಿಸಿ
-backup_policy|ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು, ಸಣ್ಣ ಅಕ್ಷರ ಮತ್ತು ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಿ.
-backup_prepare|ಬ್ಯಾಕಪ್ ತಯಾರಿಸಿ
-backup_confirm|ಈ ಖಾತೆಯನ್ನು ಮರುಸ್ಥಾಪಿಸುವುದೇ?
-backup_ready|ಉಳಿಸಲು ಸಿದ್ಧವಾಗಿದೆ
-backup_saved|ಬ್ಯಾಕಪ್ ಉಳಿಸಲಾಗಿದೆ
 backup_working|ಕೆಲಸ…
-backup_error|ಕಾರ್ಯಾಚರಣೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಫೈಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಪರಿಶೀಲಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
 nodes|ನೋಡ್‌ಗಳು
 node_add|ನೋಡ್ ಸೇರಿಸಿ
 node_address|ನೋಡ್ ವಿಳಾಸ
@@ -39,10 +29,6 @@ node_default|ಡೀಫಾಲ್ಟ್ ನೋಡ್
 node_make_default|ಡೀಫಾಲ್ಟ್ ಆಗಿ ಹೊಂದಿಸಿ
 node_remove|ನೋಡ್ ತೆಗೆದುಹಾಕಿ
 node_invalid|ಅಮಾನ್ಯ ನೋಡ್ ವಿಳಾಸ
-backup_online_absent|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಇಲ್ಲ
-backup_online_check|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಪರಿಶೀಲಿಸಿ
-backup_online_remove|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಅಳಿಸಿ
-backup_status_error|ಆನ್‌ಲೈನ್ ಬ್ಯಾಕಪ್ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.
 backup_code_invalid|ಕೋಡ್ ಅಮಾನ್ಯವಾಗಿದೆ.
 backup_code_wait|ಹಲವಾರು ಪ್ರಯತ್ನಗಳಾಗಿವೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
 sign_in|ಸೈನ್ ಇನ್ ಮಾಡಿ
@@ -62,3 +48,74 @@ look_size|ಪಠ್ಯದ ಗಾತ್ರ
 look_contrast|ಹೆಚ್ಚಿನ ಕಾಂಟ್ರಾಸ್ಟ್
 look_motion|ಚಲನೆ ಕಡಿಮೆ ಮಾಡಿ
 look_reset|ಥೀಮ್ ಮರುಹೊಂದಿಸಿ
+server|ಸರ್ವರ್
+name_or_id|ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಖಾತೆ ID
+show|ತೋರಿಸಿ
+hide|ಮರೆಮಾಡಿ
+show_password|ಪಾಸ್ವರ್ಡ್ ತೋರಿಸಿ
+hide_password|ಪಾಸ್ವರ್ಡ್ ಮರೆಮಾಡಿ
+need_key_title|ನಿಮ್ಮ ಖಾಸಗಿ ಕೀ ತನ್ನಿ
+need_key_message|ಪಾಸ್ವರ್ಡ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ. ಈ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಡೇಟಾ ತೆರೆಯಲು ನಿಮ್ಮ ಕೀ ಆಮದು ಮಾಡಿ.
+back_to_sign_in|ಸೈನ್ ಇನ್‌ಗೆ ಹಿಂತಿರುಗಿ
+import_choose|ನಿಮ್ಮ Entity ಕೀ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.
+import_file|ಆಯ್ಕೆಮಾಡಿದ ಫೈಲ್
+import_confirm|ಈ ಕೀ ಬಳಸಿ
+key_file_password|ಫೈಲ್ ಪಾಸ್ವರ್ಡ್
+export_key|ಖಾಸಗಿ ಕೀ ರಫ್ತು ಮಾಡಿ
+export_note|ಈ ಫೈಲ್ ಇರುವ ಯಾರಾದರೂ ನಿಮ್ಮ ಗುರುತನ್ನು ಬಳಸಬಹುದು.
+change_password|ಪಾಸ್ವರ್ಡ್ ಬದಲಿಸಿ
+current_password|ಪ್ರಸ್ತುತ ಪಾಸ್ವರ್ಡ್
+new_password|ಹೊಸ ಪಾಸ್ವರ್ಡ್
+save_password|ಪಾಸ್ವರ್ಡ್ ಉಳಿಸಿ
+two_factor_title|ಸೈನ್ ಇನ್ ಪರಿಶೀಲಿಸಿ
+two_factor_code|ದೃಢೀಕರಣ ಆ್ಯಪ್ ಅಥವಾ ಮರುಪಡೆಯುವಿಕೆ ಕೋಡ್
+verify|ಪರಿಶೀಲಿಸಿ
+sign_out_title|ಸೈನ್ ಔಟ್ ಮಾಡಬೇಕೇ?
+sign_out_kept|ಈ ಸಾಧನದಲ್ಲಿ ಸಿಂಕ್ ನಿಲ್ಲುತ್ತದೆ. ನಿಮ್ಮ ಕೀ ಇಲ್ಲೇ ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಯುತ್ತದೆ.
+device_group|ಈ ಸಾಧನದಲ್ಲಿ
+error_origin|ಸರ್ವರ್ ವಿಳಾಸ ನಮೂದಿಸಿ, ಉದಾ. https://api.waozi.xyz.
+error_name|4 ರಿಂದ 32 ಅಕ್ಷರಗಳು, ಅಂಕಿಗಳು ಅಥವಾ ಅಂಡರ್‌ಸ್ಕೋರ್‌ಗಳು, ಅಥವಾ 64 ಅಕ್ಷರಗಳ ಖಾತೆ ID ಬಳಸಿ.
+error_password_text|ಗರಿಷ್ಠ 1024 ಬೈಟ್‌ಗಳ ಪಾಸ್ವರ್ಡ್ ಬಳಸಿ.
+error_password|ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್ವರ್ಡ್ ಸರಿಯಾಗಿಲ್ಲ.
+error_file_password|ಫೈಲ್ ಪಾಸ್ವರ್ಡ್ ಸರಿಯಾಗಿಲ್ಲ.
+error_unavailable|ಈ ಸರ್ವರ್ ಇನ್ನೂ ಪಾಸ್ವರ್ಡ್ ಸೈನ್ ಇನ್ ನೀಡುವುದಿಲ್ಲ. ಈ ಸಾಧನದಲ್ಲಿ ಏನೂ ಬದಲಾಗಿಲ್ಲ.
+error_username_taken|ಆ ಬಳಕೆದಾರ ಹೆಸರು ಲಭ್ಯವಿಲ್ಲ.
+error_username_premium|ಆ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಖರೀದಿಸಬೇಕು. ಬೇರೆಯದನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+error_username_mismatch|ಈ ಖಾತೆಗೆ ಈಗಾಗಲೇ ಬೇರೆ ಬಳಕೆದಾರ ಹೆಸರಿದೆ.
+error_password_exists|ಈ ಖಾತೆಗೆ ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಪಾಸ್ವರ್ಡ್ ಇದೆ. ಬದಲಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.
+error_no_password|ಈ ಖಾತೆಗೆ ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಇನ್ನೂ ಪಾಸ್ವರ್ಡ್ ಇಲ್ಲ. ಮೊದಲು ಒಂದನ್ನು ರಚಿಸಿ.
+error_wrong_key|ಈ ಕೀ ಬೇರೆ ಖಾತೆಗೆ ಸೇರಿದೆ.
+error_expired|ಸೈನ್ ಇನ್‌ಗೆ ತುಂಬಾ ಸಮಯ ಹಿಡಿಯಿತು. ನಿಮ್ಮ ಪಾಸ್ವರ್ಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ.
+error_format|ಈ ಫೈಲ್ Entity ಕೀ ಅಲ್ಲ.
+error_node|ಸರ್ವರ್ ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
+key_saved|ಕೀ ಉಳಿಸಲಾಗಿದೆ
+password_changed|ಪಾಸ್ವರ್ಡ್ ಬದಲಾಗಿದೆ. ಇತರ ಸಾಧನಗಳನ್ನು ಸೈನ್ ಔಟ್ ಮಾಡಲಾಗಿದೆ.
+signed_out|ಸೈನ್ ಔಟ್ ಆಗಿದೆ
+signed_out_offline|ಈ ಸಾಧನದಲ್ಲಿ ಸೈನ್ ಔಟ್ ಆಗಿದೆ. ಸೆಷನ್ ಮುಗಿಸಲು ಸರ್ವರ್ ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.
+device_pin|ಸಾಧನದ PIN
+pin_on|ಆನ್
+pin_off_state|ಆಫ್
+pin_setup_title|ಸಾಧನದ PIN ಹೊಂದಿಸಿ
+pin_change_title|ಸಾಧನದ PIN ಬದಲಿಸಿ
+unlock_title|Entity ಅನ್‌ಲಾಕ್ ಮಾಡಿ
+pin_intro|ಈ ಸಾಧನದಲ್ಲಿ Entity ಅನ್‌ಲಾಕ್ ಮಾಡುತ್ತದೆ. 5 ತಪ್ಪು PIN ಗಳ ನಂತರ ಈ ಸಾಧನಕ್ಕೆ ಮತ್ತೆ ನಿಮ್ಮ ಕೀ ಫೈಲ್ ಬೇಕಾಗುತ್ತದೆ.
+pin|PIN
+pin_confirm|PIN ದೃಢೀಕರಿಸಿ
+pin_current|ಪ್ರಸ್ತುತ PIN
+pin_new|ಹೊಸ PIN
+set_pin|PIN ಹೊಂದಿಸಿ
+save_pin|PIN ಉಳಿಸಿ
+turn_off_pin|PIN ಆಫ್ ಮಾಡಿ
+unlock|ಅನ್‌ಲಾಕ್ ಮಾಡಿ
+forgot_pin|PIN ಮರೆತಿರಾ?
+pin_recovery_title|ಸಾಧನದ PIN ಮರೆತಿದೆ
+pin_recovery_message|ಇಲ್ಲಿ ಈ ಖಾತೆಯನ್ನು ಮತ್ತೆ ಬಳಸಲು ನಿಮ್ಮ ಕೀ ಫೈಲ್ ಆಮದು ಮಾಡಿ. ನಂತರ PIN ಆಫ್ ಆಗುತ್ತದೆ.
+locked_message|ಈ ಖಾತೆಯನ್ನು ಬಳಸಲು ನಿಮ್ಮ ಸಾಧನದ PIN ನಮೂದಿಸಿ.
+error_pin|ತಪ್ಪು PIN. ಉಳಿದ ಪ್ರಯತ್ನಗಳು: %s
+error_pin_format|4 ರಿಂದ 12 ಅಂಕಿಗಳನ್ನು ಬಳಸಿ.
+error_pin_mismatch|PIN ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.
+error_device|ಈ ಸಾಧನ ಈಗ PIN ಇರಿಸಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
+pin_locked|ತುಂಬಾ ತಪ್ಪು PIN ಗಳು. ಇಲ್ಲಿ ಈ ಖಾತೆಯನ್ನು ಮತ್ತೆ ಬಳಸಲು ನಿಮ್ಮ ಕೀ ಫೈಲ್ ಆಮದು ಮಾಡಿ.
+pin_set|PIN ಹೊಂದಿಸಲಾಗಿದೆ
+pin_changed|PIN ಬದಲಾಗಿದೆ
+pin_off|PIN ಆಫ್ ಆಗಿದೆ

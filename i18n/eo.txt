@@ -16,22 +16,12 @@ account_guest|Neniu konto sur ĉi tiu aparato
 account_local|Konto konservita sur ĉi tiu aparato
 account_create|Krei konton
 account_sign_out|Eliru
-account_create_message|Ĉu krei novan konton?
-account_sign_out_message|Unue konservu vian ŝlosilon. Sen rezerva aŭ alia ensalutinta aparato vi ne povas reensaluti.
 account_changed|La elektita konto ŝanĝiĝis. Remalfermu ĉi tiun ekranon antaŭ ol daŭrigi.
 account_read_error|Ne eblis legi aŭ validigi la konservitan konton. Ĝiaj dosieroj estis konservitaj.
 account_write_error|Ne eblis konservi la kontan ŝanĝon.
 cancel|Nuligi
-backup_title|Rezervu konton
 backup_password|Pasvorto
-backup_repeat|Ripetu pasvorton
-backup_policy|Uzu almenaŭ 8 signojn, minusklan literon kaj ciferon.
-backup_prepare|Preparu sekurkopion
-backup_confirm|Ĉu restarigi ĉi tiun konton?
-backup_ready|Preta por ŝpari
-backup_saved|Rezervo konservita
 backup_working|Laborante...
-backup_error|Ne povis kompletigi la operacion. Kontrolu la dosieron kaj pasvorton, poste provu denove.
 nodes|Nodoj
 node_add|Aldoni nodon
 node_address|Adreso de la nodo
@@ -39,10 +29,6 @@ node_default|Defaŭlta nodo
 node_make_default|Agordi kiel defaŭltan
 node_remove|Forigi nodon
 node_invalid|Nevalida noda adreso
-backup_online_absent|Neniu reta sekurkopio
-backup_online_check|Kontroli retan sekurkopion
-backup_online_remove|Forigi retan sekurkopion
-backup_status_error|Ne eblis kontroli la retan sekurkopion.
 backup_code_invalid|Nevalida kodo.
 backup_code_wait|Tro multaj provoj. Reprovu poste.
 sign_in|Ensaluti
@@ -62,3 +48,74 @@ look_size|Tekstogrando
 look_contrast|Alta kontrasto
 look_motion|Malpliigi movadon
 look_reset|Restarigi etoson
+server|Servilo
+name_or_id|Uzantnomo aŭ konta identigilo
+show|Montri
+hide|Kaŝi
+show_password|Montri pasvorton
+hide_password|Kaŝi pasvorton
+need_key_title|Alportu vian privatan ŝlosilon
+need_key_message|Pasvorto akceptita. Importu vian ŝlosilon por malfermi viajn datumojn en ĉi tiu aparato.
+back_to_sign_in|Reen al ensaluto
+import_choose|Elektu vian Entity-ŝlosilan dosieron.
+import_file|Elektita dosiero
+import_confirm|Uzi ĉi tiun ŝlosilon
+key_file_password|Pasvorto de la dosiero
+export_key|Eksporti privatan ŝlosilon
+export_note|Ĉiu, kiu havas la dosieron, povas uzi vian identecon.
+change_password|Ŝanĝi pasvorton
+current_password|Nuna pasvorto
+new_password|Nova pasvorto
+save_password|Konservi pasvorton
+two_factor_title|Kontroli ensaluton
+two_factor_code|Aŭtentiga aŭ restaŭra kodo
+verify|Kontroli
+sign_out_title|Ĉu eliri?
+sign_out_kept|Sinkronigo ĉesas en ĉi tiu aparato. Via ŝlosilo restas ĉi tie, protektita.
+device_group|En ĉi tiu aparato
+error_origin|Enigu servilan adreson, ekzemple https://api.waozi.xyz.
+error_name|Uzu 4 ĝis 32 literojn, ciferojn aŭ substrekojn, aŭ 64-signan kontan identigilon.
+error_password_text|Uzu pasvorton de maksimume 1024 bajtoj.
+error_password|La uzantnomo aŭ pasvorto ne estas ĝusta.
+error_file_password|La pasvorto de la dosiero ne estas ĝusta.
+error_unavailable|Ĉi tiu servilo ankoraŭ ne proponas ensaluton per pasvorto. Nenio ŝanĝiĝis en ĉi tiu aparato.
+error_username_taken|Tiu uzantnomo ne estas disponebla.
+error_username_premium|Tiun uzantnomon oni devas aĉeti aparte. Elektu alian.
+error_username_mismatch|Ĉi tiu konto jam havas alian uzantnomon.
+error_password_exists|Ĉi tiu konto jam havas pasvorton en ĉi tiu servilo. Anstataŭe ensalutu.
+error_no_password|Ĉi tiu konto ankoraŭ ne havas pasvorton en ĉi tiu servilo. Unue kreu ĝin.
+error_wrong_key|Ĉi tiu ŝlosilo apartenas al alia konto.
+error_expired|La ensaluto daŭris tro longe. Enigu vian pasvorton denove.
+error_format|Ĉi tiu dosiero ne estas Entity-ŝlosilo.
+error_node|Ne eblis atingi la servilon. Reprovu.
+key_saved|Ŝlosilo konservita
+password_changed|Pasvorto ŝanĝita. Aliaj aparatoj estis elsalutigitaj.
+signed_out|Elsalutita
+signed_out_offline|Elsalutita en ĉi tiu aparato. Ne eblis atingi la servilon por fini la seancon.
+device_pin|Aparata PIN
+pin_on|Ŝaltita
+pin_off_state|Malŝaltita
+pin_setup_title|Agordi aparatan PIN
+pin_change_title|Ŝanĝi aparatan PIN
+unlock_title|Malŝlosi Entity
+pin_intro|Malŝlosas Entity en ĉi tiu aparato. Post 5 malĝustaj PIN-oj, ĉi tiu aparato denove bezonos vian ŝlosilan dosieron.
+pin|PIN
+pin_confirm|Konfirmi PIN
+pin_current|Nuna PIN
+pin_new|Nova PIN
+set_pin|Agordi PIN
+save_pin|Konservi PIN
+turn_off_pin|Malŝalti PIN
+unlock|Malŝlosi
+forgot_pin|Ĉu vi forgesis la PIN?
+pin_recovery_title|Forgesita aparata PIN
+pin_recovery_message|Importu vian ŝlosilan dosieron por denove uzi ĉi tiun konton ĉi tie. La PIN tiam estos malŝaltita.
+locked_message|Enigu vian aparatan PIN por uzi ĉi tiun konton.
+error_pin|Malĝusta PIN. Restantaj provoj: %s
+error_pin_format|Uzu 4 ĝis 12 ciferojn.
+error_pin_mismatch|La PIN-oj ne kongruas.
+error_device|Ĉi tiu aparato nun ne povas konservi PIN. Reprovu.
+pin_locked|Tro da malĝustaj PIN-oj. Importu vian ŝlosilan dosieron por denove uzi ĉi tiun konton ĉi tie.
+pin_set|PIN agordita
+pin_changed|PIN ŝanĝita
+pin_off|PIN malŝaltita

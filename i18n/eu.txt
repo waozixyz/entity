@@ -16,22 +16,12 @@ account_guest|Ez dago konturik gailu honetan
 account_local|Gailu honetan gordetako kontua
 account_create|Sortu kontua
 account_sign_out|Saioa amaitu
-account_create_message|Kontu berri bat sortu?
-account_sign_out_message|Egin giltzaren babeskopia lehenik. Babeskopiarik edo saioa hasitako beste gailurik gabe ezin duzu berriro saioa hasi.
 account_changed|Hautatutako kontua aldatu da. Ireki berriro pantaila hau jarraitu aurretik.
 account_read_error|Ezin izan da gordetako kontua irakurri edo balioztatu. Bere fitxategiak gorde dira.
 account_write_error|Ezin izan da kontu aldaketa gorde.
 cancel|Utzi
-backup_title|Egin kontuaren babeskopia
 backup_password|Pasahitza
-backup_repeat|Errepikatu pasahitza
-backup_policy|Erabili gutxienez 8 karaktere, letra xehe bat eta zenbaki bat.
-backup_prepare|Prestatu babeskopia
-backup_confirm|Kontu hau leheneratu?
-backup_ready|Gordetzeko prest
-backup_saved|Babeskopia gorde da
 backup_working|Lan egiten…
-backup_error|Ezin izan da eragiketa burutu. Egiaztatu fitxategia eta pasahitza, eta saiatu berriro.
 nodes|Nodoak
 node_add|Gehitu nodoa
 node_address|Nodoaren helbidea
@@ -39,10 +29,6 @@ node_default|Nodo lehenetsia
 node_make_default|Ezarri lehenetsi gisa
 node_remove|Kendu nodoa
 node_invalid|Nodoaren helbidea baliogabea da
-backup_online_absent|Ez dago lineako babeskopiarik
-backup_online_check|Egiaztatu lineako babeskopia
-backup_online_remove|Ezabatu lineako babeskopia
-backup_status_error|Ezin izan da lineako babeskopia egiaztatu.
 backup_code_invalid|Kode baliogabea.
 backup_code_wait|Saiakera gehiegi. Saiatu berriro geroago.
 sign_in|Hasi saioa
@@ -62,3 +48,74 @@ look_size|Testuaren tamaina
 look_contrast|Kontraste handia
 look_motion|Murriztu mugimendua
 look_reset|Berrezarri gaia
+server|Zerbitzaria
+name_or_id|Erabiltzaile-izena edo kontuaren IDa
+show|Erakutsi
+hide|Ezkutatu
+show_password|Erakutsi pasahitza
+hide_password|Ezkutatu pasahitza
+need_key_title|Ekarri zure gako pribatua
+need_key_message|Pasahitza onartu da. Inportatu zure gakoa gailu honetan zure datuak irekitzeko.
+back_to_sign_in|Itzuli saioa hastera
+import_choose|Aukeratu zure Entity gako-fitxategia.
+import_file|Hautatutako fitxategia
+import_confirm|Erabili gako hau
+key_file_password|Fitxategiaren pasahitza
+export_key|Esportatu gako pribatua
+export_note|Fitxategia duen edonork erabil dezake zure identitatea.
+change_password|Aldatu pasahitza
+current_password|Uneko pasahitza
+new_password|Pasahitz berria
+save_password|Gorde pasahitza
+two_factor_title|Egiaztatu saio-hasiera
+two_factor_code|Autentifikatzailearen kodea edo berreskuratze-kodea
+verify|Egiaztatu
+sign_out_title|Saioa amaitu?
+sign_out_kept|Sinkronizazioa gelditu egingo da gailu honetan. Zure gakoa hemen geratzen da, babestuta.
+device_group|Gailu honetan
+error_origin|Idatzi zerbitzari-helbide bat, adibidez https://api.waozi.xyz.
+error_name|Erabili 4 eta 32 arteko letra, zenbaki edo azpimarra, edo 64 karaktereko kontu-ID bat.
+error_password_text|Erabili gehienez 1024 byteko pasahitza.
+error_password|Erabiltzaile-izena edo pasahitza ez da zuzena.
+error_file_password|Fitxategiaren pasahitza ez da zuzena.
+error_unavailable|Zerbitzari honek oraindik ez du pasahitzarekin saioa hasteko aukerarik. Ez da ezer aldatu gailu honetan.
+error_username_taken|Erabiltzaile-izen hori ez dago erabilgarri.
+error_username_premium|Erabiltzaile-izen hori aparte erosi behar da. Aukeratu beste bat.
+error_username_mismatch|Kontu honek beste erabiltzaile-izen bat du dagoeneko.
+error_password_exists|Kontu honek pasahitza du dagoeneko zerbitzari honetan. Hasi saioa horren ordez.
+error_no_password|Kontu honek oraindik ez du pasahitzik zerbitzari honetan. Sortu bat lehenengo.
+error_wrong_key|Gako hau beste kontu batena da.
+error_expired|Saio-hasierak gehiegi iraun du. Idatzi berriro pasahitza.
+error_format|Fitxategi hau ez da Entity gako bat.
+error_node|Ezin izan da zerbitzariarekin konektatu. Saiatu berriro.
+key_saved|Gakoa gorde da
+password_changed|Pasahitza aldatu da. Beste gailuetako saioak amaitu dira.
+signed_out|Saioa amaitu da
+signed_out_offline|Gailu honetako saioa amaitu da. Ezin izan da zerbitzariarekin konektatu saioa ixteko.
+device_pin|Gailuaren PINa
+pin_on|Aktibatuta
+pin_off_state|Desaktibatuta
+pin_setup_title|Ezarri gailuaren PINa
+pin_change_title|Aldatu gailuaren PINa
+unlock_title|Desblokeatu Entity
+pin_intro|Entity desblokeatzen du gailu honetan. 5 PIN oker sartu ondoren, gailu honek zure gako-fitxategia beharko du berriro.
+pin|PINa
+pin_confirm|Berretsi PINa
+pin_current|Uneko PINa
+pin_new|PIN berria
+set_pin|Ezarri PINa
+save_pin|Gorde PINa
+turn_off_pin|Desaktibatu PINa
+unlock|Desblokeatu
+forgot_pin|PINa ahaztu duzu?
+pin_recovery_title|Gailuaren PINa ahaztuta
+pin_recovery_message|Inportatu zure gako-fitxategia kontu hau hemen berriro erabiltzeko. Ondoren PINa desaktibatu egingo da.
+locked_message|Idatzi gailuaren PINa kontu hau erabiltzeko.
+error_pin|PIN okerra. Geratzen diren saiakerak: %s
+error_pin_format|Erabili 4 eta 12 arteko digitu.
+error_pin_mismatch|PINak ez datoz bat.
+error_device|Gailu honek ezin du PINik gorde orain. Saiatu berriro.
+pin_locked|PIN oker gehiegi. Inportatu zure gako-fitxategia kontu hau hemen berriro erabiltzeko.
+pin_set|PINa ezarri da
+pin_changed|PINa aldatu da
+pin_off|PINa desaktibatu da

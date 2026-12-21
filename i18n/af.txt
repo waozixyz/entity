@@ -16,22 +16,12 @@ account_guest|Geen rekening op hierdie toestel nie
 account_local|Rekening op hierdie toestel gestoor
 account_create|Skep rekening
 account_sign_out|Teken uit
-account_create_message|Skep 'n nuwe rekening?
-account_sign_out_message|Rugsteun eers jou sleutel. Sonder 'n rugsteun of 'n ander aangemelde toestel kan jy nie weer aanmeld nie.
 account_changed|Die gekose rekening het verander. Maak hierdie skerm weer oop voordat jy voortgaan.
 account_read_error|Kon nie die gestoorde rekening lees of valideer nie. Sy lêers is bewaar.
 account_write_error|Kon nie die rekeningverandering stoor nie.
 cancel|Kanselleer
-backup_title|Rugsteun rekening
 backup_password|Wagwoord
-backup_repeat|Herhaal wagwoord
-backup_policy|Gebruik ten minste 8 karakters, 'n kleinletter en 'n syfer.
-backup_prepare|Berei rugsteun voor
-backup_confirm|Herstel hierdie rekening?
-backup_ready|Gereed om te stoor
-backup_saved|Rugsteun gestoor
 backup_working|Werk …
-backup_error|Kon nie die bewerking voltooi nie. Gaan die lêer en wagwoord na en probeer dan weer.
 nodes|Nodusse
 node_add|Voeg nodus by
 node_address|Nodusadres
@@ -39,10 +29,6 @@ node_default|Versteknodus
 node_make_default|Stel as verstek
 node_remove|Verwyder nodus
 node_invalid|Ongeldige nodusadres
-backup_online_absent|Geen aanlyn rugsteun nie
-backup_online_check|Gaan aanlyn rugsteun na
-backup_online_remove|Verwyder aanlyn rugsteun
-backup_status_error|Kon nie die aanlyn rugsteun nagaan nie.
 backup_code_invalid|Ongeldige kode.
 backup_code_wait|Te veel pogings. Probeer later weer.
 sign_in|Meld aan
@@ -62,3 +48,74 @@ look_size|Teksgrootte
 look_contrast|Hoë kontras
 look_motion|Verminder beweging
 look_reset|Stel tema terug
+server|Bediener
+name_or_id|Gebruikersnaam of rekening-ID
+show|Wys
+hide|Versteek
+show_password|Wys wagwoord
+hide_password|Versteek wagwoord
+need_key_title|Bring jou privaat sleutel
+need_key_message|Wagwoord aanvaar. Voer jou sleutel in om jou data op hierdie toestel oop te maak.
+back_to_sign_in|Terug na aanmelding
+import_choose|Kies jou Entity-sleutellêer.
+import_file|Gekose lêer
+import_confirm|Gebruik hierdie sleutel
+key_file_password|Lêerwagwoord
+export_key|Voer privaat sleutel uit
+export_note|Enigiemand met die lêer kan jou identiteit gebruik.
+change_password|Verander wagwoord
+current_password|Huidige wagwoord
+new_password|Nuwe wagwoord
+save_password|Stoor wagwoord
+two_factor_title|Bevestig aanmelding
+two_factor_code|Stawingskode of herstelkode
+verify|Bevestig
+sign_out_title|Teken uit?
+sign_out_kept|Sinkronisering stop op hierdie toestel. Jou sleutel bly hier, beskerm.
+device_group|Op hierdie toestel
+error_origin|Voer 'n bedieneradres in, soos https://api.waozi.xyz.
+error_name|Gebruik 4 tot 32 letters, syfers of onderstrepe, of 'n rekening-ID van 64 karakters.
+error_password_text|Gebruik 'n wagwoord van hoogstens 1024 grepe.
+error_password|Die gebruikersnaam of wagwoord is verkeerd.
+error_file_password|Die lêerwagwoord is verkeerd.
+error_unavailable|Hierdie bediener bied nog nie aanmelding met 'n wagwoord nie. Niks op hierdie toestel het verander nie.
+error_username_taken|Daardie gebruikersnaam is nie beskikbaar nie.
+error_username_premium|Daardie gebruikersnaam moet apart gekoop word. Kies 'n ander een.
+error_username_mismatch|Hierdie rekening het reeds 'n ander gebruikersnaam.
+error_password_exists|Hierdie rekening het reeds 'n wagwoord op hierdie bediener. Meld eerder aan.
+error_no_password|Hierdie rekening het nog nie 'n wagwoord op hierdie bediener nie. Skep eers een.
+error_wrong_key|Hierdie sleutel behoort aan 'n ander rekening.
+error_expired|Die aanmelding het te lank geneem. Voer jou wagwoord weer in.
+error_format|Hierdie lêer is nie 'n Entity-sleutel nie.
+error_node|Die bediener kon nie bereik word nie. Probeer weer.
+key_saved|Sleutel gestoor
+password_changed|Wagwoord verander. Ander toestelle is uitgeteken.
+signed_out|Uitgeteken
+signed_out_offline|Op hierdie toestel uitgeteken. Die bediener kon nie bereik word om die sessie te beëindig nie.
+device_pin|Toestel-PIN
+pin_on|Aan
+pin_off_state|Af
+pin_setup_title|Stel toestel-PIN
+pin_change_title|Verander toestel-PIN
+unlock_title|Ontsluit Entity
+pin_intro|Ontsluit Entity op hierdie toestel. Ná 5 verkeerde PIN'e het hierdie toestel weer jou sleutellêer nodig.
+pin|PIN
+pin_confirm|Bevestig PIN
+pin_current|Huidige PIN
+pin_new|Nuwe PIN
+set_pin|Stel PIN
+save_pin|Stoor PIN
+turn_off_pin|Skakel PIN af
+unlock|Ontsluit
+forgot_pin|PIN vergeet?
+pin_recovery_title|Toestel-PIN vergeet
+pin_recovery_message|Voer jou sleutellêer in om hierdie rekening weer hier te gebruik. Die PIN word dan afgeskakel.
+locked_message|Voer jou toestel-PIN in om hierdie rekening te gebruik.
+error_pin|Verkeerde PIN. Pogings oor: %s
+error_pin_format|Gebruik 4 tot 12 syfers.
+error_pin_mismatch|Die PIN'e stem nie ooreen nie.
+error_device|Hierdie toestel kan nie nou 'n PIN hou nie. Probeer weer.
+pin_locked|Te veel verkeerde PIN'e. Voer jou sleutellêer in om hierdie rekening weer hier te gebruik.
+pin_set|PIN gestel
+pin_changed|PIN verander
+pin_off|PIN afgeskakel

@@ -16,22 +16,12 @@ account_guest|Nenhuma conta neste dispositivo
 account_local|Conta salva neste dispositivo
 account_create|Criar conta
 account_sign_out|Sair
-account_create_message|Criar uma nova conta?
-account_sign_out_message|Faça primeiro uma cópia da sua chave. Sem ela ou outro dispositivo conectado, você não poderá entrar novamente.
 account_changed|A conta selecionada mudou. Abra esta tela novamente antes de continuar.
 account_read_error|Não foi possível ler ou validar a conta salva. Seus arquivos foram preservados.
 account_write_error|Não foi possível salvar a mudança de conta.
 cancel|Cancelar
-backup_title|Fazer backup da conta
 backup_password|Senha
-backup_repeat|Repita a senha
-backup_policy|Use pelo menos 8 caracteres, uma letra minúscula e um número.
-backup_prepare|Preparar backup
-backup_confirm|Restaurar esta conta?
-backup_ready|Pronto para salvar
-backup_saved|Backup salvo
 backup_working|Processando…
-backup_error|Não foi possível concluir a operação. Verifique o arquivo e a senha e tente novamente.
 nodes|Nós
 node_add|Adicionar nó
 node_address|Endereço do nó
@@ -39,10 +29,6 @@ node_default|Nó padrão
 node_make_default|Definir como padrão
 node_remove|Remover nó
 node_invalid|Endereço do nó inválido
-backup_online_absent|Não há cópia de segurança online
-backup_online_check|Verificar cópia de segurança online
-backup_online_remove|Excluir cópia de segurança online
-backup_status_error|Não foi possível verificar a cópia de segurança online.
 backup_code_invalid|Código inválido.
 backup_code_wait|Muitas tentativas. Tente novamente mais tarde.
 sign_in|Entrar
@@ -62,3 +48,74 @@ look_size|Tamanho do texto
 look_contrast|Alto contraste
 look_motion|Reduzir movimento
 look_reset|Redefinir tema
+server|Servidor
+name_or_id|Nome de usuário ou ID da conta
+show|Mostrar
+hide|Ocultar
+show_password|Mostrar senha
+hide_password|Ocultar senha
+need_key_title|Traga sua chave privada
+need_key_message|Senha aceita. Importe sua chave para abrir seus dados neste dispositivo.
+back_to_sign_in|Voltar para entrar
+import_choose|Escolha seu arquivo de chave do Entity.
+import_file|Arquivo selecionado
+import_confirm|Usar esta chave
+key_file_password|Senha do arquivo
+export_key|Exportar chave privada
+export_note|Qualquer pessoa com o arquivo pode usar sua identidade.
+change_password|Alterar senha
+current_password|Senha atual
+new_password|Nova senha
+save_password|Salvar senha
+two_factor_title|Verificar acesso
+two_factor_code|Código do autenticador ou de recuperação
+verify|Verificar
+sign_out_title|Sair?
+sign_out_kept|A sincronização para neste dispositivo. Sua chave continua aqui, protegida.
+device_group|Neste dispositivo
+error_origin|Digite um endereço de servidor, como https://api.waozi.xyz.
+error_name|Use de 4 a 32 letras, dígitos ou sublinhados, ou um ID de conta de 64 caracteres.
+error_password_text|Use uma senha de até 1024 bytes.
+error_password|O nome de usuário ou a senha não está correto.
+error_file_password|A senha do arquivo não está correta.
+error_unavailable|Este servidor ainda não oferece acesso com senha. Nada mudou neste dispositivo.
+error_username_taken|Esse nome de usuário não está disponível.
+error_username_premium|Esse nome de usuário precisa ser comprado separadamente. Escolha outro.
+error_username_mismatch|Esta conta já tem outro nome de usuário.
+error_password_exists|Esta conta já tem uma senha neste servidor. Entre em vez disso.
+error_no_password|Esta conta ainda não tem senha neste servidor. Crie uma primeiro.
+error_wrong_key|Esta chave pertence a outra conta.
+error_expired|O acesso demorou demais. Digite sua senha novamente.
+error_format|Este arquivo não é uma chave do Entity.
+error_node|Não foi possível acessar o servidor. Tente novamente.
+key_saved|Chave salva
+password_changed|Senha alterada. Os outros dispositivos foram desconectados.
+signed_out|Você saiu
+signed_out_offline|Você saiu neste dispositivo. Não foi possível acessar o servidor para encerrar a sessão.
+device_pin|PIN do dispositivo
+pin_on|Ativado
+pin_off_state|Desativado
+pin_setup_title|Definir PIN do dispositivo
+pin_change_title|Alterar PIN do dispositivo
+unlock_title|Desbloquear o Entity
+pin_intro|Desbloqueia o Entity neste dispositivo. Após 5 PINs errados, este dispositivo precisará do seu arquivo de chave novamente.
+pin|PIN
+pin_confirm|Confirmar PIN
+pin_current|PIN atual
+pin_new|Novo PIN
+set_pin|Definir PIN
+save_pin|Salvar PIN
+turn_off_pin|Desativar PIN
+unlock|Desbloquear
+forgot_pin|Esqueceu o PIN?
+pin_recovery_title|PIN do dispositivo esquecido
+pin_recovery_message|Importe seu arquivo de chave para usar esta conta aqui novamente. O PIN será desativado.
+locked_message|Digite o PIN do dispositivo para usar esta conta.
+error_pin|PIN incorreto. Tentativas restantes: %s
+error_pin_format|Use de 4 a 12 dígitos.
+error_pin_mismatch|Os PINs não coincidem.
+error_device|Este dispositivo não pode guardar um PIN agora. Tente novamente.
+pin_locked|Muitos PINs errados. Importe seu arquivo de chave para usar esta conta aqui novamente.
+pin_set|PIN definido
+pin_changed|PIN alterado
+pin_off|PIN desativado

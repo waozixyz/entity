@@ -16,22 +16,12 @@ account_guest|Sega ni dua na akaude ena misini oqo .
 account_local|Akaude maroroi ena misini oqo .
 account_create|Cakava na akaude
 account_sign_out|Saini mai
-account_create_message|Vakacava e dua na akaude vou?
-account_sign_out_message|Vakasuka taumada na nomu ki. Ke sega na veivakadeitaki se dua tale na iyaya ni saini-ena sega ni rawa ni o saini lesu tale.
 account_changed|Na akaude digitaki e veisau. Dolava tale na sikirini oqo ni bera ni o tomana.
 account_read_error|E sega ni rawa ni wiliki se vakadeitaka na akaude maroroi. Sa maroroi tu na kena faile.
 account_write_error|E sega ni rawa ni vakabulai na veisau ni akaude.
 cancel|Vakasuka
-backup_title|Vakasuka na akaude
 backup_password|Vosanicuru
-backup_repeat|Tokaruataka na vosanicuru
-backup_policy|Vakayagataka e lailai mai na 8 na matanivola, dua na matanivola lailai kei na dua na naba.
-backup_prepare|Vakarautaka na veivakadeitaki .
-backup_confirm|Vakalesui mai na itukutuku oqo?
-backup_ready|Vakarau me vakabulai .
-backup_saved|Vakabulai na itukutuku
 backup_working|Cakacaka...
-backup_error|E sega ni rawa ni vakacavari na veisele. Raica na faile kei na vosanicuru, qai tovolea tale.
 nodes|Veika ni node
 node_add|Kuria na node
 node_address|Itikotiko ni node
@@ -39,10 +29,6 @@ node_default|Node taumada
 node_make_default|Tuvanaka me node taumada
 node_remove|Kauta laivi na node
 node_invalid|E cala na itikotiko ni node
-backup_online_absent|Sega ni tiko na ilavelave e na initaneti
-backup_online_check|Dikeva na ilavelave e na initaneti
-backup_online_remove|Bokoca na ilavelave e na initaneti
-backup_status_error|E sega ni rawa ni dikevi na ilavelave e na initaneti.
 backup_code_invalid|E cala na naba ni veivakadeitaki.
 backup_code_wait|Sa rui levu na sasaga. Tovolea tale e muri.
 sign_in|Curu
@@ -62,3 +48,74 @@ look_size|Levu ni volavola
 look_contrast|Duidui levu
 look_motion|Vakalailaitaka na yavalati
 look_reset|Vakalesuya na irairai
+server|Seva
+name_or_id|Yaca ni vakayagataki se ID ni akaude
+show|Vakaraitaka
+hide|Vunitaka
+show_password|Vakaraitaka na vosanicuru
+hide_password|Vunitaka na vosanicuru
+need_key_title|Kauta mai na nomu ki vakaitaukei
+need_key_message|Sa ciqomi na vosanicuru. Kauta mai na nomu ki mo dolava kina na nomu itukutuku ena misini oqo.
+back_to_sign_in|Lesu ki na curu
+import_choose|Digitaka na nomu faile ni ki ni Entity.
+import_file|Faile digitaki
+import_confirm|Vakayagataka na ki oqo
+key_file_password|Vosanicuru ni faile
+export_key|Vakauta yani na ki vakaitaukei
+export_note|O cei ga e tiko vua na faile e rawa ni vakayagataka na kemu ivakatakilakila.
+change_password|Veisautaka na vosanicuru
+current_password|Vosanicuru ni kua
+new_password|Vosanicuru vou
+save_password|Vakabula na vosanicuru
+two_factor_title|Vakadeitaka na curu
+two_factor_code|Naba ni vakadeitaki se naba ni vakalesui
+verify|Vakadeitaka
+sign_out_title|Saini mai?
+sign_out_kept|Sa na tarovi na veiwaseitaki ena misini oqo. Na nomu ki e tiko ga eke, maroroi.
+device_group|Ena misini oqo
+error_origin|Vakacuruma e dua na itikotiko ni seva, me vaka https://api.waozi.xyz.
+error_name|Vakayagataka e 4 ki na 32 na matanivola, naba se ruku ni kato, se dua na ID ni akaude e 64 na kena matanivola.
+error_password_text|Vakayagataka e dua na vosanicuru e sega ni sivia na 1024 na byte.
+error_password|E sega ni dodonu na yaca ni vakayagataki se na vosanicuru.
+error_file_password|E sega ni dodonu na vosanicuru ni faile.
+error_unavailable|E se sega ni solia na seva oqo na curu ena vosanicuru. E sega ni dua na ka e veisau ena misini oqo.
+error_username_taken|E sega ni tu rawa na yaca ni vakayagataki oya.
+error_username_premium|Me voli duadua na yaca ni vakayagataki oya. Digitaka e dua tale.
+error_username_mismatch|Sa tiko e dua tale na yaca ni vakayagataki ni akaude oqo.
+error_password_exists|Sa tiko na vosanicuru ni akaude oqo ena seva oqo. Curu ga.
+error_no_password|E se sega ni tiko na vosanicuru ni akaude oqo ena seva oqo. Buli e dua taumada.
+error_wrong_key|Na ki oqo e nei dua tale na akaude.
+error_expired|E dede sara na curu. Vakacuruma tale na nomu vosanicuru.
+error_format|Na faile oqo e sega ni ki ni Entity.
+error_node|E sega ni rawa ni yacovi na seva. Tovolea tale.
+key_saved|Sa maroroi na ki
+password_changed|Sa veisau na vosanicuru. Sa saini mai na veimisini tale eso.
+signed_out|Sa saini mai
+signed_out_offline|Sa saini mai ena misini oqo. E sega ni rawa ni yacovi na seva me vakaotia na gauna ni curu.
+device_pin|PIN ni misini
+pin_on|Waqa
+pin_off_state|Boko
+pin_setup_title|Tuvanaka na PIN ni misini
+pin_change_title|Veisautaka na PIN ni misini
+unlock_title|Dolava na Entity
+pin_intro|E dolava na Entity ena misini oqo. Ni oti e 5 na PIN cala, ena gadreva tale na misini oqo na nomu faile ni ki.
+pin|PIN
+pin_confirm|Vakadeitaka na PIN
+pin_current|PIN ni kua
+pin_new|PIN vou
+set_pin|Tuvanaka na PIN
+save_pin|Vakabula na PIN
+turn_off_pin|Bokoca na PIN
+unlock|Dolava
+forgot_pin|Guilecava na PIN?
+pin_recovery_title|Guilecavi na PIN ni misini
+pin_recovery_message|Kauta mai na nomu faile ni ki mo vakayagataka tale kina na akaude oqo eke. Ena qai bokoci na PIN.
+locked_message|Vakacuruma na PIN ni misini mo vakayagataka na akaude oqo.
+error_pin|PIN cala. Na vakatovotovo e vo: %s
+error_pin_format|Vakayagataka e 4 ki na 12 na naba.
+error_pin_mismatch|E sega ni tautauvata na PIN.
+error_device|E sega ni rawa ni maroroya e dua na PIN na misini oqo ena gauna oqo. Tovolea tale.
+pin_locked|Levu sara na PIN cala. Kauta mai na nomu faile ni ki mo vakayagataka tale kina na akaude oqo eke.
+pin_set|Sa tuvanaki na PIN
+pin_changed|Sa veisau na PIN
+pin_off|Sa bokoci na PIN

@@ -16,22 +16,12 @@ account_guest|Enginn reikningur á þessu tæki
 account_local|Reikningur vistaður á þessu tæki
 account_create|Búðu til reikning
 account_sign_out|Skráðu þig út
-account_create_message|Búa til nýjan reikning?
-account_sign_out_message|Taktu fyrst öryggisafrit af lyklinum. Án öryggisafrits eða annars innskráðs tækis geturðu ekki skráð þig aftur inn.
 account_changed|Valinn reikningur breyttist. Opnaðu þennan skjá aftur áður en þú heldur áfram.
 account_read_error|Gat ekki lesið eða staðfest vistaða reikninginn. Skrár þess hafa verið geymdar.
 account_write_error|Gat ekki vistað reikningsbreytinguna.
 cancel|Hætta við
-backup_title|Taktu öryggisafrit af reikningi
 backup_password|Lykilorð
-backup_repeat|Endurtaktu lykilorð
-backup_policy|Notaðu að minnsta kosti 8 stafi, lítinn staf og tölu.
-backup_prepare|Undirbúa öryggisafrit
-backup_confirm|Endurheimta þennan reikning?
-backup_ready|Tilbúið til vistunar
-backup_saved|Afrit vistað
 backup_working|Vinnur…
-backup_error|Ekki tókst að ljúka aðgerðinni. Athugaðu skrána og lykilorðið og reyndu svo aftur.
 nodes|Hnútar
 node_add|Bæta við hnút
 node_address|Vistfang hnúts
@@ -39,10 +29,6 @@ node_default|Sjálfgefinn hnútur
 node_make_default|Gera sjálfgefinn
 node_remove|Fjarlægja hnút
 node_invalid|Ógilt vistfang hnúts
-backup_online_absent|Ekkert öryggisafrit á netinu
-backup_online_check|Athuga öryggisafrit á netinu
-backup_online_remove|Eyða öryggisafriti á netinu
-backup_status_error|Ekki tókst að athuga öryggisafritið á netinu.
 backup_code_invalid|Ógildur kóði.
 backup_code_wait|Of margar tilraunir. Reyndu aftur síðar.
 sign_in|Skrá inn
@@ -62,3 +48,74 @@ look_size|Textastærð
 look_contrast|Mikil birtuskil
 look_motion|Minnka hreyfingu
 look_reset|Endurstilla þema
+server|Þjónn
+name_or_id|Notandanafn eða auðkenni reiknings
+show|Sýna
+hide|Fela
+show_password|Sýna lykilorð
+hide_password|Fela lykilorð
+need_key_title|Komdu með einkalykilinn þinn
+need_key_message|Lykilorð samþykkt. Flyttu inn lykilinn þinn til að opna gögnin þín í þessu tæki.
+back_to_sign_in|Aftur í innskráningu
+import_choose|Veldu Entity-lykilskrána þína.
+import_file|Valin skrá
+import_confirm|Nota þennan lykil
+key_file_password|Lykilorð skrárinnar
+export_key|Flytja út einkalykil
+export_note|Hver sem er með skrána getur notað auðkenni þitt.
+change_password|Breyta lykilorði
+current_password|Núverandi lykilorð
+new_password|Nýtt lykilorð
+save_password|Vista lykilorð
+two_factor_title|Staðfesta innskráningu
+two_factor_code|Kóði úr auðkenningarforriti eða endurheimtarkóði
+verify|Staðfesta
+sign_out_title|Skrá út?
+sign_out_kept|Samstilling stöðvast í þessu tæki. Lykillinn þinn verður hér, varinn.
+device_group|Í þessu tæki
+error_origin|Sláðu inn vistfang þjóns, t.d. https://api.waozi.xyz.
+error_name|Notaðu 4 til 32 bókstafi, tölustafi eða undirstrik, eða 64 stafa auðkenni reiknings.
+error_password_text|Notaðu lykilorð sem er í mesta lagi 1024 bæti.
+error_password|Notandanafnið eða lykilorðið er rangt.
+error_file_password|Lykilorð skrárinnar er rangt.
+error_unavailable|Þessi þjónn býður ekki enn upp á innskráningu með lykilorði. Engu var breytt í þessu tæki.
+error_username_taken|Þetta notandanafn er ekki laust.
+error_username_premium|Þetta notandanafn þarf að kaupa sérstaklega. Veldu annað.
+error_username_mismatch|Þessi reikningur er þegar með annað notandanafn.
+error_password_exists|Þessi reikningur er þegar með lykilorð á þessum þjóni. Skráðu þig frekar inn.
+error_no_password|Þessi reikningur er ekki enn með lykilorð á þessum þjóni. Búðu það til fyrst.
+error_wrong_key|Þessi lykill tilheyrir öðrum reikningi.
+error_expired|Innskráningin tók of langan tíma. Sláðu lykilorðið inn aftur.
+error_format|Þessi skrá er ekki Entity-lykill.
+error_node|Ekki náðist í þjóninn. Reyndu aftur.
+key_saved|Lykill vistaður
+password_changed|Lykilorði breytt. Önnur tæki voru skráð út.
+signed_out|Skráð(ur) út
+signed_out_offline|Skráð(ur) út í þessu tæki. Ekki náðist í þjóninn til að ljúka lotunni.
+device_pin|PIN-númer tækis
+pin_on|Kveikt
+pin_off_state|Slökkt
+pin_setup_title|Stilla PIN-númer tækis
+pin_change_title|Breyta PIN-númeri tækis
+unlock_title|Taka Entity úr lás
+pin_intro|Tekur Entity úr lás í þessu tæki. Eftir 5 röng PIN-númer þarf tækið aftur lykilskrána þína.
+pin|PIN-númer
+pin_confirm|Staðfesta PIN-númer
+pin_current|Núverandi PIN-númer
+pin_new|Nýtt PIN-númer
+set_pin|Stilla PIN-númer
+save_pin|Vista PIN-númer
+turn_off_pin|Slökkva á PIN-númeri
+unlock|Taka úr lás
+forgot_pin|Gleymt PIN-númer?
+pin_recovery_title|Gleymt PIN-númer tækis
+pin_recovery_message|Flyttu inn lykilskrána þína til að nota þennan reikning hér aftur. Þá er slökkt á PIN-númerinu.
+locked_message|Sláðu inn PIN-númer tækisins til að nota þennan reikning.
+error_pin|Rangt PIN-númer. Tilraunir eftir: %s
+error_pin_format|Notaðu 4 til 12 tölustafi.
+error_pin_mismatch|PIN-númerin passa ekki saman.
+error_device|Þetta tæki getur ekki geymt PIN-númer núna. Reyndu aftur.
+pin_locked|Of mörg röng PIN-númer. Flyttu inn lykilskrána þína til að nota þennan reikning hér aftur.
+pin_set|PIN-númer stillt
+pin_changed|PIN-númeri breytt
+pin_off|Slökkt á PIN-númeri

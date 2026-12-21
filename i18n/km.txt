@@ -16,22 +16,12 @@ account_guest|គ្មានគណនីនៅលើឧបករណ៍នេះ
 account_local|គណនីត្រូវបានរក្សាទុកនៅលើឧបករណ៍នេះ។
 account_create|បង្កើតគណនី
 account_sign_out|ចេញ
-account_create_message|បង្កើតគណនីថ្មី?
-account_sign_out_message|បម្រុងទុកកូនសោរបស់អ្នកជាមុនសិន។ បើគ្មានការបម្រុងទុក ឬឧបករណ៍ដែលបានចូលផ្សេងទៀតទេ អ្នកមិនអាចចូលវិញបានទេ។
 account_changed|គណនីដែលបានជ្រើសរើសបានផ្លាស់ប្តូរ។ បើកអេក្រង់នេះឡើងវិញ មុនពេលបន្ត។
 account_read_error|មិនអាចអាន ឬបញ្ជាក់គណនីដែលបានរក្សាទុកបានទេ។ ឯកសាររបស់វាត្រូវបានរក្សាទុក។
 account_write_error|មិនអាចរក្សាទុកការផ្លាស់ប្តូរគណនីបានទេ។
 cancel|បោះបង់
-backup_title|បម្រុងទុកគណនី
 backup_password|ពាក្យសម្ងាត់
-backup_repeat|ធ្វើពាក្យសម្ងាត់ម្តងទៀត
-backup_policy|ប្រើយ៉ាងហោចណាស់ 8 តួអក្សរ អក្សរតូច និងលេខមួយ។
-backup_prepare|រៀបចំការបម្រុងទុក
-backup_confirm|ស្ដារគណនីនេះឡើងវិញ?
-backup_ready|រួចរាល់ដើម្បីរក្សាទុក
-backup_saved|ការបម្រុងទុកត្រូវបានរក្សាទុក
 backup_working|កំពុងធ្វើការ…
-backup_error|មិនអាចបញ្ចប់ប្រតិបត្តិការបានទេ។ ពិនិត្យឯកសារ និងពាក្យសម្ងាត់ បន្ទាប់មកព្យាយាមម្តងទៀត។
 nodes|ថ្នាំង
 node_add|បន្ថែមថ្នាំង
 node_address|អាសយដ្ឋានថ្នាំង
@@ -39,10 +29,6 @@ node_default|ថ្នាំងលំនាំដើម
 node_make_default|កំណត់ជាលំនាំដើម
 node_remove|ដកថ្នាំងចេញ
 node_invalid|អាសយដ្ឋានថ្នាំងមិនត្រឹមត្រូវ
-backup_online_absent|មិនមានច្បាប់ចម្លងបម្រុងតាមអ៊ីនធឺណិតទេ
-backup_online_check|ពិនិត្យច្បាប់ចម្លងបម្រុងតាមអ៊ីនធឺណិត
-backup_online_remove|លុបច្បាប់ចម្លងបម្រុងតាមអ៊ីនធឺណិត
-backup_status_error|មិនអាចពិនិត្យច្បាប់ចម្លងបម្រុងតាមអ៊ីនធឺណិតបានទេ។
 backup_code_invalid|លេខកូដមិនត្រឹមត្រូវ។
 backup_code_wait|បានព្យាយាមច្រើនពេក។ សូមព្យាយាមម្ដងទៀតពេលក្រោយ។
 sign_in|ចូល
@@ -62,3 +48,74 @@ look_size|ទំហំអក្សរ
 look_contrast|កម្រិតពណ៌ខ្ពស់
 look_motion|កាត់បន្ថយចលនា
 look_reset|កំណត់រូបរាងឡើងវិញ
+server|ម៉ាស៊ីនមេ
+name_or_id|ឈ្មោះអ្នកប្រើ ឬ ID គណនី
+show|បង្ហាញ
+hide|លាក់
+show_password|បង្ហាញពាក្យសម្ងាត់
+hide_password|លាក់ពាក្យសម្ងាត់
+need_key_title|សូមនាំយកសោឯកជនរបស់អ្នក
+need_key_message|ពាក្យសម្ងាត់ត្រូវបានទទួលយក។ នាំចូលសោរបស់អ្នក ដើម្បីបើកទិន្នន័យរបស់អ្នកនៅលើឧបករណ៍នេះ។
+back_to_sign_in|ត្រឡប់ទៅការចូល
+import_choose|ជ្រើសរើសឯកសារសោ Entity របស់អ្នក។
+import_file|ឯកសារដែលបានជ្រើស
+import_confirm|ប្រើសោនេះ
+key_file_password|ពាក្យសម្ងាត់ឯកសារ
+export_key|នាំចេញសោឯកជន
+export_note|អ្នកណាដែលមានឯកសារនេះ អាចប្រើអត្តសញ្ញាណរបស់អ្នកបាន។
+change_password|ប្ដូរពាក្យសម្ងាត់
+current_password|ពាក្យសម្ងាត់បច្ចុប្បន្ន
+new_password|ពាក្យសម្ងាត់ថ្មី
+save_password|រក្សាទុកពាក្យសម្ងាត់
+two_factor_title|ផ្ទៀងផ្ទាត់ការចូល
+two_factor_code|កូដកម្មវិធីផ្ទៀងផ្ទាត់ ឬកូដស្ដារ
+verify|ផ្ទៀងផ្ទាត់
+sign_out_title|ចេញឬ?
+sign_out_kept|ការធ្វើសមកាលកម្មនឹងឈប់នៅលើឧបករណ៍នេះ។ សោរបស់អ្នកនៅទីនេះ ដោយមានការការពារ។
+device_group|នៅលើឧបករណ៍នេះ
+error_origin|បញ្ចូលអាសយដ្ឋានម៉ាស៊ីនមេ ដូចជា https://api.waozi.xyz។
+error_name|ប្រើអក្សរ លេខ ឬសញ្ញាគូសក្រោម ពី 4 ដល់ 32 តួ ឬ ID គណនី 64 តួ។
+error_password_text|ប្រើពាក្យសម្ងាត់ច្រើនបំផុត 1024 បៃ។
+error_password|ឈ្មោះអ្នកប្រើ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ។
+error_file_password|ពាក្យសម្ងាត់ឯកសារមិនត្រឹមត្រូវ។
+error_unavailable|ម៉ាស៊ីនមេនេះមិនទាន់ផ្ដល់ការចូលដោយពាក្យសម្ងាត់នៅឡើយទេ។ គ្មានអ្វីផ្លាស់ប្ដូរនៅលើឧបករណ៍នេះទេ។
+error_username_taken|ឈ្មោះអ្នកប្រើនោះមិនអាចប្រើបានទេ។
+error_username_premium|ឈ្មោះអ្នកប្រើនោះត្រូវទិញដាច់ដោយឡែក។ សូមជ្រើសឈ្មោះផ្សេង។
+error_username_mismatch|គណនីនេះមានឈ្មោះអ្នកប្រើផ្សេងរួចហើយ។
+error_password_exists|គណនីនេះមានពាក្យសម្ងាត់នៅលើម៉ាស៊ីនមេនេះរួចហើយ។ សូមចូលជំនួសវិញ។
+error_no_password|គណនីនេះមិនទាន់មានពាក្យសម្ងាត់នៅលើម៉ាស៊ីនមេនេះទេ។ សូមបង្កើតមួយជាមុនសិន។
+error_wrong_key|សោនេះជារបស់គណនីផ្សេង។
+error_expired|ការចូលចំណាយពេលយូរពេក។ សូមបញ្ចូលពាក្យសម្ងាត់របស់អ្នកម្ដងទៀត។
+error_format|ឯកសារនេះមិនមែនជាសោ Entity ទេ។
+error_node|មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ។ សូមព្យាយាមម្ដងទៀត។
+key_saved|បានរក្សាទុកសោ
+password_changed|បានប្ដូរពាក្យសម្ងាត់។ ឧបករណ៍ផ្សេងទៀតត្រូវបានចេញ។
+signed_out|បានចេញ
+signed_out_offline|បានចេញនៅលើឧបករណ៍នេះ។ មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេដើម្បីបញ្ចប់វគ្គបានទេ។
+device_pin|PIN ឧបករណ៍
+pin_on|បើក
+pin_off_state|បិទ
+pin_setup_title|កំណត់ PIN ឧបករណ៍
+pin_change_title|ប្ដូរ PIN ឧបករណ៍
+unlock_title|ដោះសោ Entity
+pin_intro|ដោះសោ Entity នៅលើឧបករណ៍នេះ។ បន្ទាប់ពីបញ្ចូល PIN ខុស 5 ដង ឧបករណ៍នេះនឹងត្រូវការឯកសារសោរបស់អ្នកម្ដងទៀត។
+pin|PIN
+pin_confirm|បញ្ជាក់ PIN
+pin_current|PIN បច្ចុប្បន្ន
+pin_new|PIN ថ្មី
+set_pin|កំណត់ PIN
+save_pin|រក្សាទុក PIN
+turn_off_pin|បិទ PIN
+unlock|ដោះសោ
+forgot_pin|ភ្លេច PIN ឬ?
+pin_recovery_title|ភ្លេច PIN ឧបករណ៍
+pin_recovery_message|នាំចូលឯកសារសោរបស់អ្នក ដើម្បីប្រើគណនីនេះនៅទីនេះម្ដងទៀត។ បន្ទាប់មក PIN នឹងត្រូវបិទ។
+locked_message|បញ្ចូល PIN ឧបករណ៍របស់អ្នក ដើម្បីប្រើគណនីនេះ។
+error_pin|PIN ខុស។ ការព្យាយាមនៅសល់៖ %s
+error_pin_format|ប្រើលេខពី 4 ដល់ 12 ខ្ទង់។
+error_pin_mismatch|PIN មិនត្រូវគ្នាទេ។
+error_device|ឧបករណ៍នេះមិនអាចរក្សា PIN បានទេឥឡូវនេះ។ សូមព្យាយាមម្ដងទៀត។
+pin_locked|PIN ខុសច្រើនដងពេក។ នាំចូលឯកសារសោរបស់អ្នក ដើម្បីប្រើគណនីនេះនៅទីនេះម្ដងទៀត។
+pin_set|បានកំណត់ PIN
+pin_changed|បានប្ដូរ PIN
+pin_off|បានបិទ PIN

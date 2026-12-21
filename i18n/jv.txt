@@ -16,22 +16,12 @@ account_guest|Ora ana akun ing piranti iki
 account_local|Akun sing disimpen ing piranti iki
 account_create|Nggawe akun
 account_sign_out|Mlebu metu
-account_create_message|Nggawe akun anyar?
-account_sign_out_message|Gawe serep kuncimu dhisik. Tanpa serep utawa piranti mlebu liyane sampeyan ora bisa mlebu maneh.
 account_changed|Akun sing dipilih diganti. Bukak maneh layar iki sadurunge nerusake.
 account_read_error|Ora bisa maca utawa ngesyahke akun sing disimpen. File-file kasebut disimpen.
 account_write_error|Ora bisa nyimpen owah-owahan akun.
 cancel|Batal
-backup_title|Gawe serep akun
 backup_password|Tembung sandhi
-backup_repeat|Baleni tembung sandhi
-backup_policy|Gunakake paling ora 8 karakter, huruf cilik lan nomer.
-backup_prepare|Siapke serep
-backup_confirm|Mulihake akun iki?
-backup_ready|Siap nyimpen
-backup_saved|Gawe serep disimpen
 backup_working|Kerja…
-backup_error|Ora bisa ngrampungake operasi. Priksa file lan sandhi, banjur coba maneh.
 nodes|Simpul
 node_add|Tambah simpul
 node_address|Alamat simpul
@@ -39,10 +29,6 @@ node_default|Simpul baku
 node_make_default|Dadèkaké baku
 node_remove|Busak simpul
 node_invalid|Alamat simpul ora sah
-backup_online_absent|Ora ana serep online
-backup_online_check|Priksa serep online
-backup_online_remove|Busak serep online
-backup_status_error|Serep online ora bisa dipriksa.
 backup_code_invalid|Kode ora bener.
 backup_code_wait|Wis kakehan nyoba. Coba maneh mengko.
 sign_in|Mlebu
@@ -62,3 +48,74 @@ look_size|Ukuran tulisan
 look_contrast|Kontras dhuwur
 look_motion|Suda obah
 look_reset|Setel ulang tema
+server|Server
+name_or_id|Jeneng panganggo utawa ID akun
+show|Tampilake
+hide|Delikake
+show_password|Tampilake tembung sandhi
+hide_password|Delikake tembung sandhi
+need_key_title|Gawanen kunci pribadimu
+need_key_message|Tembung sandhi ditampa. Impor kuncimu kanggo mbukak datamu ing piranti iki.
+back_to_sign_in|Bali menyang mlebu
+import_choose|Pilih file kunci Entity-mu.
+import_file|File sing dipilih
+import_confirm|Gunakake kunci iki
+key_file_password|Tembung sandhi file
+export_key|Ekspor kunci pribadi
+export_note|Sapa wae sing duwe file iki bisa nggunakake identitasmu.
+change_password|Ganti tembung sandhi
+current_password|Tembung sandhi saiki
+new_password|Tembung sandhi anyar
+save_password|Simpen tembung sandhi
+two_factor_title|Verifikasi mlebu
+two_factor_code|Kode autentikator utawa kode pemulihan
+verify|Verifikasi
+sign_out_title|Metu?
+sign_out_kept|Sinkronisasi mandheg ing piranti iki. Kuncimu tetep ana ing kene, kalindhungi.
+device_group|Ing piranti iki
+error_origin|Lebokake alamat server, kayata https://api.waozi.xyz.
+error_name|Gunakake 4 nganti 32 aksara, angka, utawa garis ngisor, utawa ID akun 64 karakter.
+error_password_text|Gunakake tembung sandhi paling akeh 1024 bita.
+error_password|Jeneng panganggo utawa tembung sandhi ora bener.
+error_file_password|Tembung sandhi file ora bener.
+error_unavailable|Server iki durung nyedhiyakake mlebu nganggo tembung sandhi. Ora ana sing owah ing piranti iki.
+error_username_taken|Jeneng panganggo kasebut ora kasedhiya.
+error_username_premium|Jeneng panganggo kasebut kudu dituku dhewe. Pilih liyane.
+error_username_mismatch|Akun iki wis duwe jeneng panganggo liya.
+error_password_exists|Akun iki wis duwe tembung sandhi ing server iki. Mlebu wae.
+error_no_password|Akun iki durung duwe tembung sandhi ing server iki. Gawe dhisik.
+error_wrong_key|Kunci iki duweke akun liya.
+error_expired|Mlebune kesuwen. Lebokake tembung sandhimu maneh.
+error_format|File iki dudu kunci Entity.
+error_node|Server ora bisa digayuh. Coba maneh.
+key_saved|Kunci disimpen
+password_changed|Tembung sandhi diganti. Piranti liyane wis metu.
+signed_out|Wis metu
+signed_out_offline|Wis metu ing piranti iki. Server ora bisa digayuh kanggo mungkasi sesi.
+device_pin|PIN piranti
+pin_on|Urip
+pin_off_state|Mati
+pin_setup_title|Atur PIN piranti
+pin_change_title|Ganti PIN piranti
+unlock_title|Bukak kunci Entity
+pin_intro|Mbukak kunci Entity ing piranti iki. Sawise 5 PIN salah, piranti iki butuh file kuncimu maneh.
+pin|PIN
+pin_confirm|Konfirmasi PIN
+pin_current|PIN saiki
+pin_new|PIN anyar
+set_pin|Atur PIN
+save_pin|Simpen PIN
+turn_off_pin|Pateni PIN
+unlock|Bukak kunci
+forgot_pin|Lali PIN?
+pin_recovery_title|Lali PIN piranti
+pin_recovery_message|Impor file kuncimu supaya bisa nggunakake akun iki ing kene maneh. Sawise iku PIN dipateni.
+locked_message|Lebokake PIN piranti kanggo nggunakake akun iki.
+error_pin|PIN salah. Sisa nyoba: %s
+error_pin_format|Gunakake 4 nganti 12 angka.
+error_pin_mismatch|PIN ora cocog.
+error_device|Piranti iki saiki ora bisa nyimpen PIN. Coba maneh.
+pin_locked|Kakehan PIN salah. Impor file kuncimu supaya bisa nggunakake akun iki ing kene maneh.
+pin_set|PIN wis diatur
+pin_changed|PIN wis diganti
+pin_off|PIN wis dipateni

@@ -16,22 +16,12 @@ account_guest|Ари ахархәагаҿы акаунт ыҟам
 account_local|Ахыԥхьаӡара еиқәырхоуп абри аиқәыршәагаҿы
 account_create|Аконт аԥҵара
 account_sign_out|Аҭыҵра
-account_create_message|Аконт ҿыц аԥҵара?
-account_sign_out_message|Раԥхьа уцаԥха аҵәахра ҟашәҵа. Аҵәахратә копиеи мамзаргьы даҽа ҭаларатә ҳәагак ада еиҭа аҭалара ҟалом.
 account_changed|Иалху ахыԥхьаӡара аҽаԥсахит. Ацҵара аан ари аекран даҽазнык иаарттәуп.
 account_read_error|Иҵәаху аҳасабтә ԥхьара ма ашьақәырӷәӷәара ауам. Уи афаилқәа ҵәахуп.
 account_write_error|Ахыԥхьаӡара аԥсахра еиқәырхара ауам.
 cancel|Аԥыхра
-backup_title|Аконт аҵәахра
 backup_password|Аԥсыӡажәа
-backup_repeat|Аԥсыӡажәа еиҭаҳәа
-backup_policy|8 нышанала, ҩыра хәыҷык, ԥхьаӡарак ахархәара.
-backup_prepare|Аҵәахратә копиеи азыҟаҵара
-backup_confirm|Ари аконт еиҭашьақәыргылатәума?
-backup_ready|Аиқәырхара иазыхиоуп
-backup_saved|Аҵәахра еиқәырхоуп
 backup_working|Аусура...
-backup_error|Аоперациа ахыркәшара ауам. Афаили апарольи гәашәҭ, нас даҽазнык шәҽазышәшәа.
 nodes|Анодқәа
 node_add|Анод ацҵара
 node_address|Анод аҭыӡҭыԥ
@@ -39,10 +29,6 @@ node_default|Ихадоу анод
 node_make_default|Ихаданы иҟаҵара
 node_remove|Анод аныхра
 node_invalid|Анод аҭыӡҭыԥ ииашам
-backup_online_absent|Аонлаинҵәахра ыҟаӡам
-backup_online_check|Аонлаинҵәахра гәҭаҵа
-backup_online_remove|Аонлаинҵәахра анышәх
-backup_status_error|Аонлаинҵәахра гәарҭар ауам.
 backup_code_invalid|Акод ииашам.
 backup_code_wait|Аҽазышәарақәа рацәахеит. Ԥыҭрак рышьҭахь еиҭа шәҽазышәшәа.
 sign_in|Аҭалара
@@ -62,3 +48,74 @@ look_size|Атекст амҽхак
 look_contrast|Аиԥшымзаара ӷәӷәа
 look_motion|Аиҭаҵра армаҷра
 look_reset|Атема аиҭашьақәыргылара
+server|Асервер
+name_or_id|Ахархәаҩ ихьӡ ма ахыԥхьаӡара ID
+show|Аарԥшра
+hide|Аҵәахра
+show_password|Амаӡажәа аарԥшра
+hide_password|Амаӡажәа аҵәахра
+need_key_title|Шәара шәхатәы ацаԥха шәааг
+need_key_message|Амаӡажәа адкылоуп. Ари ахархәагаҿы шәыдыррақәа шәыртларц азы шәыцаԥха аимпорт ҟашәҵа.
+back_to_sign_in|Аҭаларахь шьҭахьҟа
+import_choose|Entity ацаԥха афаил алышәх.
+import_file|Иалху афаил
+import_confirm|Ари ацаԥха ахархәара
+key_file_password|Афаил амаӡажәа
+export_key|Ахатәы ацаԥха аекспорт
+export_note|Афаил зыргыло зегьы шәара шәхаҿра ирхәар рылшоит.
+change_password|Амаӡажәа аԥсахра
+current_password|Уажәтәи амаӡажәа
+new_password|Амаӡажәа ҿыц
+save_password|Амаӡажәа аиқәырхара
+two_factor_title|Аҭалара ашьақәырӷәӷәара
+two_factor_code|Аутентификатор ма ашьақәыргылара акод
+verify|Ашьақәырӷәӷәара
+sign_out_title|Шәҭыҵуама?
+sign_out_kept|Ари ахархәагаҿы асинхронизациа аанкылахоит. Шәыцаԥха арахь иаанхоит, ихьчаны.
+device_group|Ари ахархәагаҿы
+error_origin|Асервер аҭыӡҭыԥ шәҩы, иаҳҳәап https://api.waozi.xyz.
+error_name|4 инаркны 32 рҟынӡа анбанқәа, ацифрақәа ма аҵаҟатәи ацәаҳәақәа, ма 64 символ змоу ахыԥхьаӡара ID шәхы иашәырхәа.
+error_password_text|Иреиҳаӡоу 1024 байт змоу амаӡажәа шәхы иашәырхәа.
+error_password|Ахархәаҩ ихьӡ ма амаӡажәа иашам.
+error_file_password|Афаил амаӡажәа иашам.
+error_unavailable|Ари асервер амаӡажәала аҭалара макьана иалнаршом. Ари ахархәагаҿы акгьы аԥсахым.
+error_username_taken|Ари ахархәаҩ ихьӡ ахархәара ауам.
+error_username_premium|Ари ахархәаҩ ихьӡ хазы иаахәатәуп. Даҽа хьӡык алышәх.
+error_username_mismatch|Ари ахыԥхьаӡара даҽа хархәаҩ хьӡык амоуп.
+error_password_exists|Ари ахыԥхьаӡара ари асервер аҿы амаӡажәа амоуп. Убри аҭыԥан шәыҭал.
+error_no_password|Ари ахыԥхьаӡара ари асервер аҿы макьана амаӡажәа амам. Раԥхьа иаԥшәҵа.
+error_wrong_key|Ари ацаԥха даҽа хыԥхьаӡарак иатәуп.
+error_expired|Аҭалара аамҭа рацәа ангеит. Амаӡажәа еиҭа ишәҩы.
+error_format|Ари афаил Entity ацаԥха акәӡам.
+error_node|Асервер аназара ауамызт. Еиҭа шәҽазышәшәа.
+key_saved|Ацаԥха еиқәырхоуп
+password_changed|Амаӡажәа аԥсахуп. Егьырҭ ахархәагақәа рҟынтә аҭыҵра ҟаҵоуп.
+signed_out|Шәҭыҵит
+signed_out_offline|Ари ахархәагаҟынтә шәҭыҵит. Асеанс анагӡаразы асервер аназара ауамызт.
+device_pin|Ахархәага PIN-код
+pin_on|Иаркуп
+pin_off_state|Иаԥыхуп
+pin_setup_title|Ахархәага PIN-код аргылара
+pin_change_title|Ахархәага PIN-код аԥсахра
+unlock_title|Entity аартра
+pin_intro|Ари ахархәагаҿы Entity аанартуеит. 5 PIN-код иашам ашьҭахь ари ахархәага шәыцаԥха афаил еиҭа иаҭахуп.
+pin|PIN-код
+pin_confirm|PIN-код ашьақәырӷәӷәара
+pin_current|Уажәтәи PIN-код
+pin_new|PIN-код ҿыц
+set_pin|PIN-код аргылара
+save_pin|PIN-код аиқәырхара
+turn_off_pin|PIN-код аԥыхра
+unlock|Аартра
+forgot_pin|PIN-код шәхашҭма?
+pin_recovery_title|Ахархәага PIN-код шәхашҭит
+pin_recovery_message|Ари ахыԥхьаӡара арахь еиҭа ашәхәарц азы шәыцаԥха афаил аимпорт ҟашәҵа. Анаҩс PIN-код аԥыххоит.
+locked_message|Ари ахыԥхьаӡара ашәхәарц азы ахархәага PIN-код шәҩы.
+error_pin|PIN-код иашам. Иаанхаз аҽазышәарақәа: %s
+error_pin_format|4 инаркны 12 рҟынӡа ацифрақәа шәхы иашәырхәа.
+error_pin_mismatch|PIN-кодқәа еиқәшәом.
+error_device|Ари ахархәага уажәы PIN-код аиқәырхара алзом. Еиҭа шәҽазышәшәа.
+pin_locked|PIN-кодқәа иашам рацәоуп. Ари ахыԥхьаӡара арахь еиҭа ашәхәарц азы шәыцаԥха афаил аимпорт ҟашәҵа.
+pin_set|PIN-код аргылоуп
+pin_changed|PIN-код аԥсахуп
+pin_off|PIN-код аԥыхуп

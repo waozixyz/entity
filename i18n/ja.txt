@@ -16,22 +16,12 @@ account_guest|この端末にアカウントはありません
 account_local|この端末に保存されたアカウント
 account_create|アカウントを作成
 account_sign_out|サインアウト
-account_create_message|新しいアカウントを作成しますか？
-account_sign_out_message|先にキーをバックアップしてください。バックアップやサインイン済みの別の端末がないと、再びサインインできません。
 account_changed|選択中のアカウントが変更されました。この画面を開き直してから続けてください。
 account_read_error|保存されたアカウントの読み込みまたは検証に失敗しました。ファイルは保持されています。
 account_write_error|アカウントの変更を保存できませんでした。
 cancel|キャンセル
-backup_title|アカウントをバックアップ
 backup_password|パスワード
-backup_repeat|パスワードの再入力
-backup_policy|8文字以上で、小文字のアルファベットと数字をそれぞれ1文字以上含めてください。
-backup_prepare|バックアップの準備
-backup_confirm|このアカウントを復元しますか?
-backup_ready|保存する準備ができました
-backup_saved|バックアップが保存されました
 backup_working|処理中…
-backup_error|操作を完了できませんでした。ファイルとパスワードを確認して、再試行してください。
 nodes|ノード
 node_add|ノードを追加
 node_address|ノードのアドレス
@@ -39,10 +29,6 @@ node_default|既定のノード
 node_make_default|既定に設定
 node_remove|ノードを削除
 node_invalid|ノードのアドレスが無効です
-backup_online_absent|オンラインバックアップがありません
-backup_online_check|オンラインバックアップを確認
-backup_online_remove|オンラインバックアップを削除
-backup_status_error|オンラインバックアップを確認できませんでした。
 backup_code_invalid|無効なコードです。
 backup_code_wait|試行回数が多すぎます。しばらくしてから再試行してください。
 sign_in|サインイン
@@ -62,3 +48,74 @@ look_size|文字サイズ
 look_contrast|高コントラスト
 look_motion|動きを減らす
 look_reset|テーマをリセット
+server|サーバー
+name_or_id|ユーザー名またはアカウント ID
+show|表示
+hide|隠す
+show_password|パスワードを表示
+hide_password|パスワードを隠す
+need_key_title|秘密鍵が必要です
+need_key_message|パスワードを確認しました。このデバイスでデータを開くには鍵を読み込んでください。
+back_to_sign_in|サインインに戻る
+import_choose|Entity の鍵ファイルを選択してください。
+import_file|選択したファイル
+import_confirm|この鍵を使う
+key_file_password|ファイルのパスワード
+export_key|秘密鍵を書き出す
+export_note|このファイルを持つ人は誰でもあなたの ID を使えます。
+change_password|パスワードを変更
+current_password|現在のパスワード
+new_password|新しいパスワード
+save_password|パスワードを保存
+two_factor_title|サインインを確認
+two_factor_code|認証アプリのコードまたは復旧コード
+verify|確認
+sign_out_title|サインアウトしますか？
+sign_out_kept|このデバイスでの同期は停止します。鍵は保護されたままここに残ります。
+device_group|このデバイス
+error_origin|https://api.waozi.xyz のようなサーバーアドレスを入力してください。
+error_name|4〜32 文字の英字・数字・アンダースコア、または 64 文字のアカウント ID を使ってください。
+error_password_text|パスワードは 1024 バイト以内にしてください。
+error_password|ユーザー名またはパスワードが正しくありません。
+error_file_password|ファイルのパスワードが正しくありません。
+error_unavailable|このサーバーはまだパスワードでのサインインに対応していません。このデバイスでは何も変更されていません。
+error_username_taken|そのユーザー名は使用できません。
+error_username_premium|そのユーザー名は別途購入が必要です。別の名前を選んでください。
+error_username_mismatch|このアカウントには既に別のユーザー名があります。
+error_password_exists|このアカウントにはこのサーバーで既にパスワードがあります。サインインしてください。
+error_no_password|このアカウントにはこのサーバーでまだパスワードがありません。先に作成してください。
+error_wrong_key|この鍵は別のアカウントのものです。
+error_expired|サインインに時間がかかりすぎました。もう一度パスワードを入力してください。
+error_format|このファイルは Entity の鍵ではありません。
+error_node|サーバーに接続できませんでした。もう一度お試しください。
+key_saved|鍵を保存しました
+password_changed|パスワードを変更しました。他のデバイスはサインアウトされました。
+signed_out|サインアウトしました
+signed_out_offline|このデバイスでサインアウトしました。サーバーに接続できなかったため、セッションは終了していません。
+device_pin|デバイス PIN
+pin_on|オン
+pin_off_state|オフ
+pin_setup_title|デバイス PIN を設定
+pin_change_title|デバイス PIN を変更
+unlock_title|Entity のロックを解除
+pin_intro|このデバイスで Entity のロックを解除します。PIN を 5 回間違えると、このデバイスでは再び鍵ファイルが必要になります。
+pin|PIN
+pin_confirm|PIN を確認
+pin_current|現在の PIN
+pin_new|新しい PIN
+set_pin|PIN を設定
+save_pin|PIN を保存
+turn_off_pin|PIN をオフにする
+unlock|ロック解除
+forgot_pin|PIN を忘れた場合
+pin_recovery_title|デバイス PIN を忘れた場合
+pin_recovery_message|ここでこのアカウントを再び使うには鍵ファイルを読み込んでください。その後 PIN はオフになります。
+locked_message|このアカウントを使うにはデバイス PIN を入力してください。
+error_pin|PIN が違います。残りの試行回数: %s
+error_pin_format|4〜12 桁の数字を使ってください。
+error_pin_mismatch|PIN が一致しません。
+error_device|このデバイスは現在 PIN を保持できません。もう一度お試しください。
+pin_locked|PIN の誤りが多すぎます。ここでこのアカウントを再び使うには鍵ファイルを読み込んでください。
+pin_set|PIN を設定しました
+pin_changed|PIN を変更しました
+pin_off|PIN をオフにしました

@@ -16,22 +16,12 @@ account_guest|Ку хатӗр ҫинче аккаунт ҫук
 account_local|Ҫак хатӗр ҫинче упраннӑ аккаунт
 account_create|Аккаунт йӗркелесси
 account_sign_out|Тухса кайӑр
-account_create_message|Ҫӗнӗ аккаунт уҫмалла-и?
-account_sign_out_message|Малтан ҫӑраҫҫине резерв копийӗ тӑвӑр. Резерв копийӗсӗр е урӑх кӗнӗ хатӗрсӗр эсир каялла кӗме пултараймастӑр.
 account_changed|Суйласа илнӗ аккаунт улшӑннӑ. Малалла кайиччен ҫак экрана тепӗр хут уҫӑр.
 account_read_error|Упраннӑ шута вулама е тӗрӗслеме май килмерӗ. Унӑн файлӗсем упранса юлнӑ.
 account_write_error|Аккаунт улшӑнӑвне упраса хӑварма май килмерӗ.
 cancel|Пӑрахӑҫла
-backup_title|Резерв копийӗ
 backup_password|Пароль
-backup_repeat|Тепӗр хут пароль
-backup_policy|Сахалтан та 8 саспалли, пӗчӗк саспалли тата цифра ҫырмалла.
-backup_prepare|Резерв копине хатӗрлӗр
-backup_confirm|Ҫак шута тавӑрмалла-и?
-backup_ready|Ҫыхӑнма хатӗр
-backup_saved|Резерв копийӗ упраннӑ
 backup_working|Ӗҫлекен...
-backup_error|Операцие вӗҫне ҫитереймерӗм. Файла тата парольне тӗрӗслӗр, унтан тепӗр хут тытӑнса пӑхӑр.
 nodes|Тӗвӗсем
 node_add|Тӗвӗ хуш
 node_address|Тӗвӗ адресӗ
@@ -39,10 +29,6 @@ node_default|Тӗп тӗвӗ
 node_make_default|Тӗп тӗвӗ тӑвас
 node_remove|Тӗвӗ кӑлар
 node_invalid|Тӗвӗ адресӗ тӗрӗс мар
-backup_online_absent|Онлайн резерв копийӗ ҫук
-backup_online_check|Онлайн резерв копийне тӗрӗсле
-backup_online_remove|Онлайн резерв копийне кӑлар
-backup_status_error|Онлайн резерв копийне тӗрӗслеме пулмарӗ.
 backup_code_invalid|Код тӗрӗс мар.
 backup_code_wait|Тӗрӗслев ытла нумай. Каярах каллех тӗрӗслӗр.
 sign_in|Кӗр
@@ -62,3 +48,74 @@ look_size|Текст виçи
 look_contrast|Çӳллĕ контраст
 look_motion|Хусканăва чакар
 look_reset|Темăна тавăр
+server|Сервер
+name_or_id|Усӑ куракан ячӗ е шут ID-ӗ
+show|Кӑтарт
+hide|Пытар
+show_password|Парольне кӑтарт
+hide_password|Парольне пытар
+need_key_title|Хӑвӑрӑн вӑрттӑн уҫӑра илсе килӗр
+need_key_message|Пароль йышӑннӑ. Ҫак хатӗрте хӑвӑр даннӑйсене уҫма уҫӑра импортлӑр.
+back_to_sign_in|Кӗрессине таврӑн
+import_choose|Entity уҫӑ файлне суйлӑр.
+import_file|Суйланӑ файл
+import_confirm|Ҫак уҫӑпа усӑ кур
+key_file_password|Файл пароле
+export_key|Вӑрттӑн уҫӑ экспортла
+export_note|Файл камӑн пур, ҫав ҫын сирӗн ятӑрпа усӑ курма пултарать.
+change_password|Парольне улӑштар
+current_password|Хальхи пароль
+new_password|Ҫӗнӗ пароль
+save_password|Парольне упра
+two_factor_title|Кӗнине ҫирӗплет
+two_factor_code|Аутентификатор е каялла тавӑрмалли код
+verify|Ҫирӗплет
+sign_out_title|Тухас-и?
+sign_out_kept|Ҫак хатӗрте синхронлани чарӑнать. Сирӗн уҫӑ кунтах хӳтӗленсе юлать.
+device_group|Ҫак хатӗрте
+error_origin|Сервер адресне кӗртӗр, тӗслӗхрен https://api.waozi.xyz.
+error_name|4-рен пуҫласа 32-ччен саспалли, цифра е аялти йӗрпе, е 64 паллӑллӑ шут ID-ӗпе усӑ курӑр.
+error_password_text|Чи нумаййи 1024 байтлӑ парольпе усӑ курӑр.
+error_password|Усӑ куракан ячӗ е пароль тӗрӗс мар.
+error_file_password|Файл пароле тӗрӗс мар.
+error_unavailable|Ҫак сервер парольпе кӗме халлӗхе сӗнмест. Ҫак хатӗрте нимӗн те улшӑнман.
+error_username_taken|Ҫак усӑ куракан ячӗ пушӑ мар.
+error_username_premium|Ҫак усӑ куракан ятне уйрӑм туянмалла. Урӑххине суйлӑр.
+error_username_mismatch|Ҫак шутӑн урӑх усӑ куракан ячӗ пур ӗнтӗ.
+error_password_exists|Ҫак шутӑн ҫак серверта пароль пур ӗнтӗ. Унӑн вырӑнне кӗрӗр.
+error_no_password|Ҫак шутӑн ҫак серверта халлӗхе пароль ҫук. Малтан ӑна йӗркелӗр.
+error_wrong_key|Ҫак уҫӑ урӑх шута тивӗҫлӗ.
+error_expired|Кӗни ытла вӑрӑма тӑсӑлчӗ. Парольне тепӗр хут кӗртӗр.
+error_format|Ҫак файл Entity уҫи мар.
+error_node|Сервера ҫитме май пулмарӗ. Тепӗр хут тӑрӑшӑр.
+key_saved|Уҫӑ упранчӗ
+password_changed|Пароль улшӑнчӗ. Ытти хатӗрсенчен тухнӑ.
+signed_out|Тухрӑр
+signed_out_offline|Ҫак хатӗртен тухрӑр. Сеанса вӗҫлеме сервера ҫитме май пулмарӗ.
+device_pin|Хатӗрӗн PIN-кодӗ
+pin_on|Ҫутнӑ
+pin_off_state|Сӳнтернӗ
+pin_setup_title|Хатӗр PIN-кодне лартасси
+pin_change_title|Хатӗр PIN-кодне улӑштарасси
+unlock_title|Entity уҫасси
+pin_intro|Ҫак хатӗрте Entity-а уҫать. 5 йӑнӑш PIN-кодран кайран ҫак хатӗре сирӗн уҫӑ файлӗ каллех кирлӗ пулать.
+pin|PIN-код
+pin_confirm|PIN-кода ҫирӗплет
+pin_current|Хальхи PIN-код
+pin_new|Ҫӗнӗ PIN-код
+set_pin|PIN-код ларт
+save_pin|PIN-кода упра
+turn_off_pin|PIN-кода сӳнтер
+unlock|Уҫ
+forgot_pin|PIN-кода мансах кайрӑр-и?
+pin_recovery_title|Хатӗр PIN-кодне манни
+pin_recovery_message|Ҫак шутпа кунта каллех усӑ курма уҫӑ файлне импортлӑр. Унтан PIN-код сӳнет.
+locked_message|Ҫак шутпа усӑ курма хатӗр PIN-кодне кӗртӗр.
+error_pin|PIN-код йӑнӑш. Юлнӑ хӑтлану: %s
+error_pin_format|4-рен пуҫласа 12-ччен цифрӑпа усӑ курӑр.
+error_pin_mismatch|PIN-кодсем пӗр пек мар.
+error_device|Ҫак хатӗр халӗ PIN-кода упрама пултараймасть. Тепӗр хут тӑрӑшӑр.
+pin_locked|Йӑнӑш PIN-кодсем ытла нумай. Ҫак шутпа кунта каллех усӑ курма уҫӑ файлне импортлӑр.
+pin_set|PIN-код лартнӑ
+pin_changed|PIN-код улшӑнчӗ
+pin_off|PIN-код сӳнчӗ

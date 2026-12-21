@@ -16,22 +16,12 @@ account_guest|Šiame įrenginyje nėra paskyros
 account_local|Paskyra išsaugota šiame įrenginyje
 account_create|Sukurti paskyrą
 account_sign_out|Atsijunkite
-account_create_message|Sukurti naują paskyrą?
-account_sign_out_message|Pirmiausia sukurkite atsarginę rakto atsarginę kopiją. Be atsarginės kopijos ar kito įrenginio, prie kurio esate prisijungę, negalėsite vėl prisijungti.
 account_changed|Pasirinkta paskyra pasikeitė. Prieš tęsdami iš naujo atidarykite šį ekraną.
 account_read_error|Nepavyko perskaityti arba patvirtinti išsaugotos paskyros. Jos bylos buvo saugomos.
 account_write_error|Nepavyko išsaugoti paskyros pakeitimo.
 cancel|Atšaukti
-backup_title|Atsarginė paskyros kopija
 backup_password|Slaptažodis
-backup_repeat|Pakartokite slaptažodį
-backup_policy|Naudokite bent 8 simbolius, mažąją raidę ir skaičių.
-backup_prepare|Paruoškite atsarginę kopiją
-backup_confirm|Atkurti šią paskyrą?
-backup_ready|Paruošta išsaugoti
-backup_saved|Atsarginė kopija išsaugota
 backup_working|Dirba…
-backup_error|Nepavyko užbaigti operacijos. Patikrinkite failą ir slaptažodį, tada bandykite dar kartą.
 nodes|Mazgai
 node_add|Pridėti mazgą
 node_address|Mazgo adresas
@@ -39,10 +29,6 @@ node_default|Numatytasis mazgas
 node_make_default|Nustatyti kaip numatytąjį
 node_remove|Pašalinti mazgą
 node_invalid|Netinkamas mazgo adresas
-backup_online_absent|Nėra atsarginės kopijos internete
-backup_online_check|Patikrinti atsarginę kopiją internete
-backup_online_remove|Pašalinti atsarginę kopiją internete
-backup_status_error|Nepavyko patikrinti atsarginės kopijos internete.
 backup_code_invalid|Netinkamas kodas.
 backup_code_wait|Per daug bandymų. Bandykite dar kartą vėliau.
 sign_in|Prisijungti
@@ -62,3 +48,74 @@ look_size|Teksto dydis
 look_contrast|Didelis kontrastas
 look_motion|Sumažinti judesį
 look_reset|Atkurti temą
+server|Serveris
+name_or_id|Naudotojo vardas arba paskyros ID
+show|Rodyti
+hide|Slėpti
+show_password|Rodyti slaptažodį
+hide_password|Slėpti slaptažodį
+need_key_title|Pateikite savo privatųjį raktą
+need_key_message|Slaptažodis priimtas. Importuokite raktą, kad atvertumėte savo duomenis šiame įrenginyje.
+back_to_sign_in|Grįžti į prisijungimą
+import_choose|Pasirinkite savo Entity rakto failą.
+import_file|Pasirinktas failas
+import_confirm|Naudoti šį raktą
+key_file_password|Failo slaptažodis
+export_key|Eksportuoti privatųjį raktą
+export_note|Bet kas, turintis šį failą, gali naudoti jūsų tapatybę.
+change_password|Keisti slaptažodį
+current_password|Dabartinis slaptažodis
+new_password|Naujas slaptažodis
+save_password|Išsaugoti slaptažodį
+two_factor_title|Patvirtinkite prisijungimą
+two_factor_code|Autentifikavimo programos arba atkūrimo kodas
+verify|Patvirtinti
+sign_out_title|Atsijungti?
+sign_out_kept|Sinchronizavimas šiame įrenginyje sustoja. Jūsų raktas lieka čia, apsaugotas.
+device_group|Šiame įrenginyje
+error_origin|Įveskite serverio adresą, pvz., https://api.waozi.xyz.
+error_name|Naudokite nuo 4 iki 32 raidžių, skaitmenų ar apatinių brūkšnių arba 64 simbolių paskyros ID.
+error_password_text|Naudokite ne ilgesnį nei 1024 baitų slaptažodį.
+error_password|Neteisingas naudotojo vardas arba slaptažodis.
+error_file_password|Neteisingas failo slaptažodis.
+error_unavailable|Šis serveris dar nesiūlo prisijungimo slaptažodžiu. Šiame įrenginyje niekas nepasikeitė.
+error_username_taken|Šis naudotojo vardas neprieinamas.
+error_username_premium|Šį naudotojo vardą reikia įsigyti atskirai. Pasirinkite kitą.
+error_username_mismatch|Ši paskyra jau turi kitą naudotojo vardą.
+error_password_exists|Ši paskyra jau turi slaptažodį šiame serveryje. Verčiau prisijunkite.
+error_no_password|Ši paskyra dar neturi slaptažodžio šiame serveryje. Pirmiausia jį sukurkite.
+error_wrong_key|Šis raktas priklauso kitai paskyrai.
+error_expired|Prisijungimas užtruko per ilgai. Įveskite slaptažodį dar kartą.
+error_format|Šis failas nėra Entity raktas.
+error_node|Nepavyko pasiekti serverio. Bandykite dar kartą.
+key_saved|Raktas išsaugotas
+password_changed|Slaptažodis pakeistas. Kiti įrenginiai atjungti.
+signed_out|Atsijungta
+signed_out_offline|Atsijungta šiame įrenginyje. Nepavyko pasiekti serverio, kad būtų baigtas seansas.
+device_pin|Įrenginio PIN kodas
+pin_on|Įjungta
+pin_off_state|Išjungta
+pin_setup_title|Nustatyti įrenginio PIN kodą
+pin_change_title|Keisti įrenginio PIN kodą
+unlock_title|Atrakinti Entity
+pin_intro|Atrakina Entity šiame įrenginyje. Po 5 neteisingų PIN kodų šiam įrenginiui vėl reikės jūsų rakto failo.
+pin|PIN kodas
+pin_confirm|Patvirtinkite PIN kodą
+pin_current|Dabartinis PIN kodas
+pin_new|Naujas PIN kodas
+set_pin|Nustatyti PIN kodą
+save_pin|Išsaugoti PIN kodą
+turn_off_pin|Išjungti PIN kodą
+unlock|Atrakinti
+forgot_pin|Pamiršote PIN kodą?
+pin_recovery_title|Pamirštas įrenginio PIN kodas
+pin_recovery_message|Importuokite rakto failą, kad vėl galėtumėte naudoti šią paskyrą čia. Tada PIN kodas bus išjungtas.
+locked_message|Įveskite įrenginio PIN kodą, kad galėtumėte naudoti šią paskyrą.
+error_pin|Neteisingas PIN kodas. Liko bandymų: %s
+error_pin_format|Naudokite nuo 4 iki 12 skaitmenų.
+error_pin_mismatch|PIN kodai nesutampa.
+error_device|Šis įrenginys dabar negali išsaugoti PIN kodo. Bandykite dar kartą.
+pin_locked|Per daug neteisingų PIN kodų. Importuokite rakto failą, kad vėl galėtumėte naudoti šią paskyrą čia.
+pin_set|PIN kodas nustatytas
+pin_changed|PIN kodas pakeistas
+pin_off|PIN kodas išjungtas

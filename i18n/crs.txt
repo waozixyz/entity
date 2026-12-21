@@ -16,22 +16,12 @@ account_guest|napa kont lo sa laparey
 account_local|Kont in ganny prezerve lo sa laparey
 account_create|kree en kont
 account_sign_out|sorti
-account_create_message|kree en nouvo kont?
-account_sign_out_message|fer en backup ou lakle avan. san en backup ou en lot laparey ki'n sinyen ou pa kapab sinyen ankor.
 account_changed|Kont selekte in sanze. reouver sa lekran avan kontinyen.
 account_read_error|Pa'n kapab lir oubyen valid sa kont ki'n ganny prezerve. Son bann dosye in ganny garde.
 account_write_error|Pa'n kapab prezerv sanzman kont.
 cancel|kennsel
-backup_title|back up kont
 backup_password|Modpas
-backup_repeat|repete password
-backup_policy|Servi omwen 8 karakter, en let miner ek en nimero.
-backup_prepare|Prepar backup
-backup_confirm|restor sa kont?
-backup_ready|pare pou prezerve
-backup_saved|Backup in ganny prezerve
 backup_working|Travay…
-backup_error|pa ti kapab konplet sa loperasyon. tyek sa dosye ek mo pas, apre esey ankor.
 nodes|Bann nod
 node_add|Azout en nod
 node_address|Ladres nod
@@ -39,10 +29,6 @@ node_default|Nod par defo
 node_make_default|Swazir konman nod par defo
 node_remove|Retir nod
 node_invalid|Ladres nod i envalid
-backup_online_absent|Napa kopi sovgard lo Internet
-backup_online_check|Verifye kopi sovgard lo Internet
-backup_online_remove|Efaz kopi sovgard lo Internet
-backup_status_error|Pa’n kapab verifye kopi sovgard lo Internet.
 backup_code_invalid|Kod pa valid.
 backup_code_wait|Tro bokou tantativ. Esey ankor pli tar.
 sign_in|Konekte
@@ -62,3 +48,74 @@ look_size|Groser teks
 look_contrast|Gran kontras
 look_motion|Redwir mouvman
 look_reset|Reinisyaliz tenm
+server|Server
+name_or_id|Non itilizater oubyen ID kont
+show|Montre
+hide|Kasyet
+show_password|Montre modpas
+hide_password|Kasyet modpas
+need_key_title|Anmenn ou lakle prive
+need_key_message|Modpas in ganny aksepte. Enport ou lakle pour ouver ou bann done lo sa aparey.
+back_to_sign_in|Retourn lo konekte
+import_choose|Swazir ou fiser lakle Entity.
+import_file|Fiser ki'n ganny swazir
+import_confirm|Servi sa lakle
+key_file_password|Modpas fiser
+export_key|Export lakle prive
+export_note|Nenport ki dimoun ki annan sa fiser i kapab servi ou idantite.
+change_password|Sanz modpas
+current_password|Modpas aktyel
+new_password|Nouvo modpas
+save_password|Prezerv modpas
+two_factor_title|Verifye koneksyon
+two_factor_code|Kod otantifikater oubyen kod rekiperasyon
+verify|Verifye
+sign_out_title|Sorti?
+sign_out_kept|Sinkronizasyon i aret lo sa aparey. Ou lakle i reste isi, proteze.
+device_group|Lo sa aparey
+error_origin|Antre en ladres server, parey https://api.waozi.xyz.
+error_name|Servi 4 a 32 let, sif oubyen tire anba, oubyen en ID kont 64 karakter.
+error_password_text|Servi en modpas ki pa depas 1024 byte.
+error_password|Non itilizater oubyen modpas pa korek.
+error_file_password|Modpas fiser pa korek.
+error_unavailable|Sa server pa ankor ofer koneksyon avek modpas. Nanryen pa'n sanze lo sa aparey.
+error_username_taken|Sa non itilizater pa disponib.
+error_username_premium|Fodre aste sa non itilizater apar. Swazir en lot.
+error_username_mismatch|Sa kont i deza annan en lot non itilizater.
+error_password_exists|Sa kont i deza annan en modpas lo sa server. Konekte plito.
+error_no_password|Sa kont pa ankor annan modpas lo sa server. Kree enn avan.
+error_wrong_key|Sa lakle i pour en lot kont.
+error_expired|Koneksyon in pran tro lontan. Antre ou modpas ankor.
+error_format|Sa fiser pa en lakle Entity.
+error_node|Pa'n kapab zwenn server. Esey ankor.
+key_saved|Lakle in ganny prezerve
+password_changed|Modpas in sanze. Lezot aparey in ganny dekonekte.
+signed_out|Ou'n sorti
+signed_out_offline|Ou'n sorti lo sa aparey. Pa'n kapab zwenn server pour fini sesyon.
+device_pin|PIN aparey
+pin_on|Aktive
+pin_off_state|Dezaktive
+pin_setup_title|Met PIN aparey
+pin_change_title|Sanz PIN aparey
+unlock_title|Debloke Entity
+pin_intro|I debloke Entity lo sa aparey. Apre 5 move PIN, sa aparey pou bezwen ou fiser lakle ankor.
+pin|PIN
+pin_confirm|Konfirm PIN
+pin_current|PIN aktyel
+pin_new|Nouvo PIN
+set_pin|Met PIN
+save_pin|Prezerv PIN
+turn_off_pin|Dezaktiv PIN
+unlock|Debloke
+forgot_pin|Ou'n oubliy PIN?
+pin_recovery_title|PIN aparey in ganny oubliye
+pin_recovery_message|Enport ou fiser lakle pour servi sa kont isi ankor. Apre sa PIN pou ganny dezaktive.
+locked_message|Antre PIN aparey pour servi sa kont.
+error_pin|Move PIN. Esey ki reste: %s
+error_pin_format|Servi 4 a 12 sif.
+error_pin_mismatch|Bann PIN pa koresponn.
+error_device|Sa aparey pa kapab gard en PIN konmela. Esey ankor.
+pin_locked|Tro bokou move PIN. Enport ou fiser lakle pour servi sa kont isi ankor.
+pin_set|PIN in ganny mete
+pin_changed|PIN in sanze
+pin_off|PIN in ganny dezaktive

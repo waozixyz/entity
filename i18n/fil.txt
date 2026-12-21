@@ -16,22 +16,12 @@ account_guest|Walang account sa device na ito
 account_local|Na-save ang account sa device na ito
 account_create|Lumikha ng account
 account_sign_out|Mag-sign out
-account_create_message|Gumawa ng bagong account?
-account_sign_out_message|I-back up muna ang iyong susi. Kung walang backup o ibang naka-sign in na device hindi ka makakapag-sign in muli.
 account_changed|Nagbago ang napiling account. Muling buksan ang screen na ito bago magpatuloy.
 account_read_error|Hindi mabasa o mapatunayan ang naka-save na account. Ang mga file nito ay iniingatan.
 account_write_error|Hindi ma-save ang pagbabago ng account.
 cancel|Kanselahin
-backup_title|I-back up ang account
 backup_password|Password
-backup_repeat|Ulitin ang password
-backup_policy|Gumamit ng hindi bababa sa 8 mga character, isang maliit na titik at isang numero.
-backup_prepare|Maghanda ng backup
-backup_confirm|Ibalik ang account na ito?
-backup_ready|Handa nang makatipid
-backup_saved|Na-save ang backup
 backup_working|Nagtatrabaho…
-backup_error|Hindi makumpleto ang operasyon. Suriin ang file at password, pagkatapos ay subukang muli.
 nodes|Mga node
 node_add|Magdagdag ng node
 node_address|Address ng node
@@ -39,10 +29,6 @@ node_default|Default na node
 node_make_default|Itakda bilang default
 node_remove|Alisin ang node
 node_invalid|Hindi wastong address ng node
-backup_online_absent|Walang online na backup
-backup_online_check|Suriin ang online na backup
-backup_online_remove|Burahin ang online na backup
-backup_status_error|Hindi nasuri ang online na backup.
 backup_code_invalid|Hindi wastong code.
 backup_code_wait|Masyadong maraming pagsubok. Subukan ulit mamaya.
 sign_in|Mag-sign in
@@ -62,3 +48,74 @@ look_size|Laki ng teksto
 look_contrast|Mataas na contrast
 look_motion|Bawasan ang galaw
 look_reset|I-reset ang tema
+server|Server
+name_or_id|Username o account ID
+show|Ipakita
+hide|Itago
+show_password|Ipakita ang password
+hide_password|Itago ang password
+need_key_title|Dalhin ang iyong private key
+need_key_message|Tinanggap ang password. I-import ang iyong key para mabuksan ang iyong data sa device na ito.
+back_to_sign_in|Bumalik sa pag-sign in
+import_choose|Piliin ang iyong Entity key file.
+import_file|Napiling file
+import_confirm|Gamitin ang key na ito
+key_file_password|Password ng file
+export_key|I-export ang private key
+export_note|Sinumang may hawak ng file ay puwedeng gumamit ng iyong pagkakakilanlan.
+change_password|Palitan ang password
+current_password|Kasalukuyang password
+new_password|Bagong password
+save_password|I-save ang password
+two_factor_title|I-verify ang pag-sign in
+two_factor_code|Code ng authenticator o recovery code
+verify|I-verify
+sign_out_title|Mag-sign out?
+sign_out_kept|Hihinto ang sync sa device na ito. Mananatili rito ang iyong key, protektado.
+device_group|Sa device na ito
+error_origin|Maglagay ng address ng server, gaya ng https://api.waozi.xyz.
+error_name|Gumamit ng 4 hanggang 32 titik, numero o underscore, o account ID na may 64 na character.
+error_password_text|Gumamit ng password na hanggang 1024 byte.
+error_password|Mali ang username o password.
+error_file_password|Mali ang password ng file.
+error_unavailable|Hindi pa nag-aalok ang server na ito ng pag-sign in gamit ang password. Walang nagbago sa device na ito.
+error_username_taken|Hindi available ang username na iyan.
+error_username_premium|Kailangang bilhin nang hiwalay ang username na iyan. Pumili ng iba.
+error_username_mismatch|May ibang username na ang account na ito.
+error_password_exists|May password na ang account na ito sa server na ito. Mag-sign in na lang.
+error_no_password|Wala pang password ang account na ito sa server na ito. Gumawa muna ng isa.
+error_wrong_key|Pag-aari ng ibang account ang key na ito.
+error_expired|Masyadong natagalan ang pag-sign in. Ilagay muli ang iyong password.
+error_format|Hindi Entity key ang file na ito.
+error_node|Hindi maabot ang server. Subukang muli.
+key_saved|Na-save ang key
+password_changed|Napalitan ang password. Na-sign out ang ibang device.
+signed_out|Naka-sign out
+signed_out_offline|Naka-sign out sa device na ito. Hindi naabot ang server para tapusin ang session.
+device_pin|PIN ng device
+pin_on|Naka-on
+pin_off_state|Naka-off
+pin_setup_title|Magtakda ng PIN ng device
+pin_change_title|Palitan ang PIN ng device
+unlock_title|I-unlock ang Entity
+pin_intro|Ina-unlock ang Entity sa device na ito. Pagkatapos ng 5 maling PIN, kakailanganin ulit ng device na ito ang iyong key file.
+pin|PIN
+pin_confirm|Kumpirmahin ang PIN
+pin_current|Kasalukuyang PIN
+pin_new|Bagong PIN
+set_pin|Itakda ang PIN
+save_pin|I-save ang PIN
+turn_off_pin|I-off ang PIN
+unlock|I-unlock
+forgot_pin|Nakalimutan ang PIN?
+pin_recovery_title|Nakalimutan ang PIN ng device
+pin_recovery_message|I-import ang iyong key file para magamit muli ang account na ito rito. Pagkatapos, io-off ang PIN.
+locked_message|Ilagay ang PIN ng device para magamit ang account na ito.
+error_pin|Maling PIN. Natitirang subok: %s
+error_pin_format|Gumamit ng 4 hanggang 12 numero.
+error_pin_mismatch|Hindi magkatugma ang mga PIN.
+error_device|Hindi makapagtago ng PIN ang device na ito ngayon. Subukang muli.
+pin_locked|Masyadong maraming maling PIN. I-import ang iyong key file para magamit muli ang account na ito rito.
+pin_set|Naitakda ang PIN
+pin_changed|Napalitan ang PIN
+pin_off|Naka-off na ang PIN

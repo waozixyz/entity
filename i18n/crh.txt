@@ -16,22 +16,12 @@ account_guest|Бу махсулатта эсап ёкъ .
 account_local|Бу махсулатта сакълангъан эсап .
 account_create|Эсапны яратмакъ .
 account_sign_out|Чыкъмакъ .
-account_create_message|Янъы эсап япмакъ керекми?
-account_sign_out_message|Башта анахтарынъызнынъ архивини япынъыз. Запас копиясыз я да башкъа ичери кирген махсулатсыз сиз кене ичери кирип оламазсынъыз.
 account_changed|Сайлангъан эсап денъишти. Девам этмезден эвель, бу экранны кене ачынъыз.
 account_read_error|Сакълангъан эсапны окъуп я да тасдыкълап оламады. Онынъ файллары сакъланды.
 account_write_error|Эсап денъиштирювини сакълап оламады.
 cancel|Лягъу этмек .
-backup_title|Эсапнынъ запас копиясы .
 backup_password|Пароль .
-backup_repeat|Парольни текрарламакъ .
-backup_policy|Энъ аздан 8 ишарет, кичик ариф ве ракъам къулланынъыз.
-backup_prepare|Запас копиясыны азырламакъ .
-backup_confirm|Бу эсапны тиклемек?
-backup_ready|Къуртармагъа азыр .
-backup_saved|Запас копиясы сакъланды .
 backup_working|Ишлемек...
-backup_error|Операцияны битире бильмеди. Файлны ве парольни тешкеринъиз, сонъра кене тырышынъыз.
 nodes|Düğümler
 node_add|Düğüm qoş
 node_address|Düğüm adresi
@@ -39,10 +29,6 @@ node_default|Ög-belgilengen düğüm
 node_make_default|Ög-belgilengen et
 node_remove|Düğümni sil
 node_invalid|Düğüm adresi keçersiz
-backup_online_absent|Onlayn yedek nusqa yoq
-backup_online_check|Onlayn yedek nusqanı teşker
-backup_online_remove|Onlayn yedek nusqanı sil
-backup_status_error|Onlayn yedek nusqanı teşkerip olmadı.
 backup_code_invalid|Kod keçersiz.
 backup_code_wait|Çoq kere sınaldı. Soñra yañıdan deñeñiz.
 sign_in|Kir
@@ -62,3 +48,74 @@ look_size|Metin ölçüsi
 look_contrast|Yüksek kontrast
 look_motion|Areketni azalt
 look_reset|Mevzunı sıfırla
+server|Server
+name_or_id|Qullanıcı adı ya da esap ID-si
+show|Köster
+hide|Gizle
+show_password|Parolni köster
+hide_password|Parolni gizle
+need_key_title|Hususiy anahtarıñıznı ketiriñiz
+need_key_message|Parol qabul etildi. Bu cihazda malümatlarıñıznı açmaq içün anahtarıñıznı import etiñiz.
+back_to_sign_in|Kiriş sahifesine qaytmaq
+import_choose|Entity anahtar faylıñıznı saylañız.
+import_file|Saylanğan fayl
+import_confirm|Bu anahtarnı qullan
+key_file_password|Fayl paroli
+export_key|Hususiy anahtarnı eksport et
+export_note|Faylı olğan er kes siziñ şahsiyetiñizni qullanıp olur.
+change_password|Parolni deñiştir
+current_password|Şimdiki parol
+new_password|Yañı parol
+save_password|Parolni saqla
+two_factor_title|Kirişni tasdıqlañız
+two_factor_code|Autentifikator ya da tiklev kodu
+verify|Tasdıqla
+sign_out_title|Çıqmaqmı?
+sign_out_kept|Bu cihazda senkronizatsiya toqtay. Anahtarıñız mında qorçalanıp qala.
+device_group|Bu cihazda
+error_origin|Server adresini kirsetiñiz, meselâ https://api.waozi.xyz.
+error_name|4-ten 32-ge qadar arif, raqam ya da alt sızıq, ya da 64 işaretli esap ID-si qullanıñız.
+error_password_text|Eñ çoq 1024 baytlıq parol qullanıñız.
+error_password|Qullanıcı adı ya da parol doğru degil.
+error_file_password|Fayl paroli doğru degil.
+error_unavailable|Bu server şimdilik parol ile kirişni teklif etmey. Bu cihazda iç bir şey deñişmedi.
+error_username_taken|Bu qullanıcı adı boş degil.
+error_username_premium|Bu qullanıcı adını ayrı satın almaq kerek. Başqasını saylañız.
+error_username_mismatch|Bu esapnıñ endi başqa qullanıcı adı bar.
+error_password_exists|Bu esapnıñ bu serverde endi paroli bar. Onıñ yerine kiriñiz.
+error_no_password|Bu esapnıñ bu serverde daa paroli yoq. Evelâ birini yaratıñız.
+error_wrong_key|Bu anahtar başqa esapqa ait.
+error_expired|Kiriş pek uzun sürdi. Parolüñizni yañıdan kirsetiñiz.
+error_format|Bu fayl Entity anahtarı degil.
+error_node|Serverge bağlanmaq mümkün olmadı. Yañıdan deñeñiz.
+key_saved|Anahtar saqlandı
+password_changed|Parol deñiştirildi. Diger cihazlardan çıqıldı.
+signed_out|Çıqtıñız
+signed_out_offline|Bu cihazdan çıqtıñız. Seansnı bitirmek içün serverge bağlanmaq mümkün olmadı.
+device_pin|Cihaz PIN-kodu
+pin_on|Açıq
+pin_off_state|Qapalı
+pin_setup_title|Cihaz PIN-kodunı belgile
+pin_change_title|Cihaz PIN-kodunı deñiştir
+unlock_title|Entity kilitini aç
+pin_intro|Bu cihazda Entity kilitini aça. 5 yañlış PIN-koddan soñ bu cihazğa anahtar faylıñız kene kerek olur.
+pin|PIN-kod
+pin_confirm|PIN-kodnı tasdıqla
+pin_current|Şimdiki PIN-kod
+pin_new|Yañı PIN-kod
+set_pin|PIN-kod belgile
+save_pin|PIN-kodnı saqla
+turn_off_pin|PIN-kodnı söndür
+unlock|Kilitni aç
+forgot_pin|PIN-kodnı unuttıñızmı?
+pin_recovery_title|Cihaz PIN-kodu unutıldı
+pin_recovery_message|Bu esapnı mında kene qullanmaq içün anahtar faylıñıznı import etiñiz. Soñ PIN-kod söndürilir.
+locked_message|Bu esapnı qullanmaq içün cihaz PIN-kodunı kirsetiñiz.
+error_pin|Yañlış PIN-kod. Qalğan deñev: %s
+error_pin_format|4-ten 12-ge qadar raqam qullanıñız.
+error_pin_mismatch|PIN-kodlar kelişmey.
+error_device|Bu cihaz şimdi PIN-kodnı saqlap olamay. Yañıdan deñeñiz.
+pin_locked|Pek çoq yañlış PIN-kod. Bu esapnı mında kene qullanmaq içün anahtar faylıñıznı import etiñiz.
+pin_set|PIN-kod belgilendi
+pin_changed|PIN-kod deñiştirildi
+pin_off|PIN-kod söndürildi

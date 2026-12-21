@@ -16,22 +16,12 @@ account_guest|Na tomto zařízení není žádný účet
 account_local|Účet uložený na tomto zařízení
 account_create|Vytvořit účet
 account_sign_out|Odhlásit se
-account_create_message|Vytvořit nový účet?
-account_sign_out_message|Nejprve si zálohuj klíč. Bez zálohy nebo jiného přihlášeného zařízení se nebudeš moci znovu přihlásit.
 account_changed|Vybraný účet se změnil. Než budeš pokračovat, otevři tuto obrazovku znovu.
 account_read_error|Uložený účet se nepodařilo přečíst nebo ověřit. Jeho soubory zůstaly zachovány.
 account_write_error|Změnu účtu se nepodařilo uložit.
 cancel|Zrušit
-backup_title|Zálohovat účet
 backup_password|Heslo
-backup_repeat|Opakujte heslo
-backup_policy|Použijte alespoň 8 znaků, malé písmeno a číslo.
-backup_prepare|Připravte zálohu
-backup_confirm|Obnovit tento účet?
-backup_ready|Připraveno k uložení
-backup_saved|Záloha byla uložena
 backup_working|Zpracovávání…
-backup_error|Operaci nelze dokončit. Zkontrolujte soubor a heslo a zkuste to znovu.
 nodes|Uzly
 node_add|Přidat uzel
 node_address|Adresa uzlu
@@ -39,10 +29,6 @@ node_default|Výchozí uzel
 node_make_default|Nastavit jako výchozí
 node_remove|Odebrat uzel
 node_invalid|Neplatná adresa uzlu
-backup_online_absent|Žádná online záloha
-backup_online_check|Zkontrolovat online zálohu
-backup_online_remove|Odstranit online zálohu
-backup_status_error|Online zálohu se nepodařilo zkontrolovat.
 backup_code_invalid|Neplatný kód.
 backup_code_wait|Příliš mnoho pokusů. Zkuste to znovu později.
 sign_in|Přihlásit se
@@ -62,3 +48,74 @@ look_size|Velikost textu
 look_contrast|Vysoký kontrast
 look_motion|Omezit pohyb
 look_reset|Obnovit motiv
+server|Server
+name_or_id|Uživatelské jméno nebo ID účtu
+show|Zobrazit
+hide|Skrýt
+show_password|Zobrazit heslo
+hide_password|Skrýt heslo
+need_key_title|Přineste svůj soukromý klíč
+need_key_message|Heslo přijato. Importujte svůj klíč, abyste otevřeli svá data na tomto zařízení.
+back_to_sign_in|Zpět k přihlášení
+import_choose|Vyberte soubor s klíčem Entity.
+import_file|Vybraný soubor
+import_confirm|Použít tento klíč
+key_file_password|Heslo souboru
+export_key|Exportovat soukromý klíč
+export_note|Kdokoli s tímto souborem může používat vaši identitu.
+change_password|Změnit heslo
+current_password|Současné heslo
+new_password|Nové heslo
+save_password|Uložit heslo
+two_factor_title|Ověřit přihlášení
+two_factor_code|Kód z ověřovací aplikace nebo kód pro obnovení
+verify|Ověřit
+sign_out_title|Odhlásit se?
+sign_out_kept|Synchronizace na tomto zařízení se zastaví. Váš klíč zůstane tady, chráněný.
+device_group|Na tomto zařízení
+error_origin|Zadejte adresu serveru, například https://api.waozi.xyz.
+error_name|Použijte 4 až 32 písmen, číslic nebo podtržítek, nebo 64znakové ID účtu.
+error_password_text|Použijte heslo o velikosti nejvýše 1024 bajtů.
+error_password|Uživatelské jméno nebo heslo není správné.
+error_file_password|Heslo souboru není správné.
+error_unavailable|Tento server zatím nenabízí přihlášení heslem. Na tomto zařízení se nic nezměnilo.
+error_username_taken|Toto uživatelské jméno není k dispozici.
+error_username_premium|Toto uživatelské jméno je nutné koupit zvlášť. Zvolte jiné.
+error_username_mismatch|Tento účet už má jiné uživatelské jméno.
+error_password_exists|Tento účet už má na tomto serveru heslo. Místo toho se přihlaste.
+error_no_password|Tento účet zatím nemá na tomto serveru heslo. Nejdřív ho vytvořte.
+error_wrong_key|Tento klíč patří k jinému účtu.
+error_expired|Přihlášení trvalo příliš dlouho. Zadejte heslo znovu.
+error_format|Tento soubor není klíč Entity.
+error_node|Server není dostupný. Zkuste to znovu.
+key_saved|Klíč uložen
+password_changed|Heslo změněno. Ostatní zařízení byla odhlášena.
+signed_out|Odhlášeno
+signed_out_offline|Odhlášeno na tomto zařízení. Server nebyl dostupný, aby relaci ukončil.
+device_pin|PIN zařízení
+pin_on|Zapnuto
+pin_off_state|Vypnuto
+pin_setup_title|Nastavit PIN zařízení
+pin_change_title|Změnit PIN zařízení
+unlock_title|Odemknout Entity
+pin_intro|Odemyká Entity na tomto zařízení. Po 5 chybných PIN bude toto zařízení znovu potřebovat váš soubor s klíčem.
+pin|PIN
+pin_confirm|Potvrdit PIN
+pin_current|Současný PIN
+pin_new|Nový PIN
+set_pin|Nastavit PIN
+save_pin|Uložit PIN
+turn_off_pin|Vypnout PIN
+unlock|Odemknout
+forgot_pin|Zapomněli jste PIN?
+pin_recovery_title|Zapomenutý PIN zařízení
+pin_recovery_message|Importujte soubor s klíčem, abyste tento účet mohli znovu používat zde. PIN se poté vypne.
+locked_message|Zadejte PIN zařízení, abyste mohli používat tento účet.
+error_pin|Chybný PIN. Zbývající pokusy: %s
+error_pin_format|Použijte 4 až 12 číslic.
+error_pin_mismatch|PIN se neshodují.
+error_device|Toto zařízení teď nemůže uložit PIN. Zkuste to znovu.
+pin_locked|Příliš mnoho chybných PIN. Importujte soubor s klíčem, abyste tento účet mohli znovu používat zde.
+pin_set|PIN nastaven
+pin_changed|PIN změněn
+pin_off|PIN vypnut

@@ -16,22 +16,12 @@ account_guest|ບໍ່ມີບັນຊີຢູ່ໃນອຸປະກອນ
 account_local|ບັນຊີທີ່ບັນທຶກໄວ້ໃນອຸປະກອນນີ້
 account_create|ສ້າງບັນຊີ
 account_sign_out|ອອກຈາກລະບົບ
-account_create_message|ສ້າງບັນຊີໃໝ່ບໍ?
-account_sign_out_message|ສຳຮອງກະແຈຂອງເຈົ້າກ່ອນ. ໂດຍບໍ່ມີການສໍາຮອງຂໍ້ມູນຫຼືອຸປະກອນທີ່ເຂົ້າສູ່ລະບົບອື່ນ, ທ່ານບໍ່ສາມາດກັບຄືນເຂົ້າສູ່ລະບົບໄດ້.
 account_changed|ບັນຊີທີ່ເລືອກໄດ້ປ່ຽນແປງ. ເປີດໜ້າຈໍນີ້ຄືນໃໝ່ກ່ອນທີ່ຈະສືບຕໍ່.
 account_read_error|ບໍ່ສາມາດອ່ານ ຫຼືກວດສອບບັນຊີທີ່ບັນທຶກໄວ້ໄດ້. ໄຟລ໌ຂອງມັນໄດ້ຖືກເກັບຮັກສາໄວ້.
 account_write_error|ບໍ່ສາມາດບັນທຶກການປ່ຽນແປງບັນຊີໄດ້.
 cancel|ຍົກເລີກ
-backup_title|ບັນ​ຊີ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​
 backup_password|ລະຫັດຜ່ານ
-backup_repeat|ເຮັດ​ເລ​ື້ມ​ຄືນ​ລະ​ຫັດ​ຜ່ານ​
-backup_policy|ໃຊ້ຢ່າງໜ້ອຍ 8 ຕົວອັກສອນ, ຕົວພິມນ້ອຍ ແລະ ຕົວເລກ.
-backup_prepare|ການ​ກະ​ກຽມ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​
-backup_confirm|ກູ້ຄືນບັນຊີນີ້ບໍ?
-backup_ready|ພ້ອມ​ທີ່​ຈະ​ຊ່ວຍ​ປະ​ຢັດ​
-backup_saved|ການ​ສໍາ​ຮອງ​ຂໍ້​ມູນ​ບັນ​ທຶກ​ໄວ້​
 backup_working|ການ​ເຮັດ​ວຽກ…
-backup_error|ບໍ່​ສາ​ມາດ​ສໍາ​ເລັດ​ການ​ດໍາ​ເນີນ​ງານ​. ກວດເບິ່ງໄຟລ໌ ແລະລະຫັດຜ່ານ, ຈາກນັ້ນລອງອີກຄັ້ງ.
 nodes|ໂໜດ
 node_add|ເພີ່ມໂໜດ
 node_address|ທີ່ຢູ່ຂອງໂໜດ
@@ -39,10 +29,6 @@ node_default|ໂໜດເລີ່ມຕົ້ນ
 node_make_default|ຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນ
 node_remove|ເອົາໂໜດອອກ
 node_invalid|ທີ່ຢູ່ຂອງໂໜດບໍ່ຖືກຕ້ອງ
-backup_online_absent|ບໍ່ມີສຳເນົາສຳຮອງອອນລາຍ
-backup_online_check|ກວດສອບສຳເນົາສຳຮອງອອນລາຍ
-backup_online_remove|ລຶບສຳເນົາສຳຮອງອອນລາຍ
-backup_status_error|ບໍ່ສາມາດກວດສອບສຳເນົາສໍາຮອງອອນລາຍໄດ້.
 backup_code_invalid|ລະຫັດບໍ່ຖືກຕ້ອງ.
 backup_code_wait|ພະຍາຍາມຫຼາຍຄັ້ງເກີນໄປ. ລອງໃໝ່ພາຍຫຼັງ.
 sign_in|ເຂົ້າສູ່ລະບົບ
@@ -62,3 +48,74 @@ look_size|ຂະໜາດຂໍ້ຄວາມ
 look_contrast|ຄວາມຕ່າງສີສູງ
 look_motion|ຫຼຸດການເຄື່ອນໄຫວ
 look_reset|ຕັ້ງຮູບແບບໃໝ່
+server|ເຊີບເວີ
+name_or_id|ຊື່ຜູ້ໃຊ້ ຫຼື ID ບັນຊີ
+show|ສະແດງ
+hide|ເຊື່ອງ
+show_password|ສະແດງລະຫັດຜ່ານ
+hide_password|ເຊື່ອງລະຫັດຜ່ານ
+need_key_title|ນຳກະແຈສ່ວນຕົວຂອງທ່ານມາ
+need_key_message|ຍອມຮັບລະຫັດຜ່ານແລ້ວ. ນຳເຂົ້າກະແຈຂອງທ່ານເພື່ອເປີດຂໍ້ມູນຂອງທ່ານໃນອຸປະກອນນີ້.
+back_to_sign_in|ກັບໄປເຂົ້າສູ່ລະບົບ
+import_choose|ເລືອກໄຟລ໌ກະແຈ Entity ຂອງທ່ານ.
+import_file|ໄຟລ໌ທີ່ເລືອກ
+import_confirm|ໃຊ້ກະແຈນີ້
+key_file_password|ລະຫັດຜ່ານໄຟລ໌
+export_key|ສົ່ງອອກກະແຈສ່ວນຕົວ
+export_note|ທຸກຄົນທີ່ມີໄຟລ໌ນີ້ສາມາດໃຊ້ຕົວຕົນຂອງທ່ານໄດ້.
+change_password|ປ່ຽນລະຫັດຜ່ານ
+current_password|ລະຫັດຜ່ານປັດຈຸບັນ
+new_password|ລະຫັດຜ່ານໃໝ່
+save_password|ບັນທຶກລະຫັດຜ່ານ
+two_factor_title|ຢືນຢັນການເຂົ້າສູ່ລະບົບ
+two_factor_code|ລະຫັດແອັບຢືນຢັນຕົວຕົນ ຫຼື ລະຫັດກູ້ຄືນ
+verify|ຢືນຢັນ
+sign_out_title|ອອກຈາກລະບົບບໍ?
+sign_out_kept|ການຊິງຄ໌ຈະຢຸດໃນອຸປະກອນນີ້. ກະແຈຂອງທ່ານຍັງຢູ່ບ່ອນນີ້ ແລະ ຖືກປົກປ້ອງ.
+device_group|ໃນອຸປະກອນນີ້
+error_origin|ປ້ອນທີ່ຢູ່ເຊີບເວີ ເຊັ່ນ https://api.waozi.xyz.
+error_name|ໃຊ້ຕົວອັກສອນ, ຕົວເລກ ຫຼື ຂີດກ້ອງ 4 ຫາ 32 ຕົວ, ຫຼື ID ບັນຊີ 64 ຕົວອັກສອນ.
+error_password_text|ໃຊ້ລະຫັດຜ່ານບໍ່ເກີນ 1024 ໄບຕ໌.
+error_password|ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ.
+error_file_password|ລະຫັດຜ່ານໄຟລ໌ບໍ່ຖືກຕ້ອງ.
+error_unavailable|ເຊີບເວີນີ້ຍັງບໍ່ຮອງຮັບການເຂົ້າສູ່ລະບົບດ້ວຍລະຫັດຜ່ານ. ບໍ່ມີຫຍັງປ່ຽນແປງໃນອຸປະກອນນີ້.
+error_username_taken|ຊື່ຜູ້ໃຊ້ນັ້ນບໍ່ສາມາດໃຊ້ໄດ້.
+error_username_premium|ຊື່ຜູ້ໃຊ້ນັ້ນຕ້ອງຊື້ແຍກຕ່າງຫາກ. ກະລຸນາເລືອກຊື່ອື່ນ.
+error_username_mismatch|ບັນຊີນີ້ມີຊື່ຜູ້ໃຊ້ອື່ນແລ້ວ.
+error_password_exists|ບັນຊີນີ້ມີລະຫັດຜ່ານໃນເຊີບເວີນີ້ແລ້ວ. ກະລຸນາເຂົ້າສູ່ລະບົບແທນ.
+error_no_password|ບັນຊີນີ້ຍັງບໍ່ມີລະຫັດຜ່ານໃນເຊີບເວີນີ້. ກະລຸນາສ້າງກ່ອນ.
+error_wrong_key|ກະແຈນີ້ເປັນຂອງບັນຊີອື່ນ.
+error_expired|ການເຂົ້າສູ່ລະບົບໃຊ້ເວລາດົນເກີນໄປ. ປ້ອນລະຫັດຜ່ານຂອງທ່ານອີກຄັ້ງ.
+error_format|ໄຟລ໌ນີ້ບໍ່ແມ່ນກະແຈ Entity.
+error_node|ບໍ່ສາມາດເຊື່ອມຕໍ່ເຊີບເວີໄດ້. ລອງໃໝ່ອີກຄັ້ງ.
+key_saved|ບັນທຶກກະແຈແລ້ວ
+password_changed|ປ່ຽນລະຫັດຜ່ານແລ້ວ. ອຸປະກອນອື່ນຖືກອອກຈາກລະບົບແລ້ວ.
+signed_out|ອອກຈາກລະບົບແລ້ວ
+signed_out_offline|ອອກຈາກລະບົບໃນອຸປະກອນນີ້ແລ້ວ. ບໍ່ສາມາດເຊື່ອມຕໍ່ເຊີບເວີເພື່ອສິ້ນສຸດເຊດຊັນໄດ້.
+device_pin|PIN ອຸປະກອນ
+pin_on|ເປີດ
+pin_off_state|ປິດ
+pin_setup_title|ຕັ້ງ PIN ອຸປະກອນ
+pin_change_title|ປ່ຽນ PIN ອຸປະກອນ
+unlock_title|ປົດລັອກ Entity
+pin_intro|ປົດລັອກ Entity ໃນອຸປະກອນນີ້. ຫຼັງຈາກໃສ່ PIN ຜິດ 5 ຄັ້ງ, ອຸປະກອນນີ້ຈະຕ້ອງການໄຟລ໌ກະແຈຂອງທ່ານອີກຄັ້ງ.
+pin|PIN
+pin_confirm|ຢືນຢັນ PIN
+pin_current|PIN ປັດຈຸບັນ
+pin_new|PIN ໃໝ່
+set_pin|ຕັ້ງ PIN
+save_pin|ບັນທຶກ PIN
+turn_off_pin|ປິດ PIN
+unlock|ປົດລັອກ
+forgot_pin|ລືມ PIN ບໍ?
+pin_recovery_title|ລືມ PIN ອຸປະກອນ
+pin_recovery_message|ນຳເຂົ້າໄຟລ໌ກະແຈຂອງທ່ານເພື່ອໃຊ້ບັນຊີນີ້ຢູ່ບ່ອນນີ້ອີກຄັ້ງ. ຈາກນັ້ນ PIN ຈະຖືກປິດ.
+locked_message|ປ້ອນ PIN ອຸປະກອນຂອງທ່ານເພື່ອໃຊ້ບັນຊີນີ້.
+error_pin|PIN ບໍ່ຖືກຕ້ອງ. ຄວາມພະຍາຍາມທີ່ເຫຼືອ: %s
+error_pin_format|ໃຊ້ຕົວເລກ 4 ຫາ 12 ຕົວ.
+error_pin_mismatch|PIN ບໍ່ກົງກັນ.
+error_device|ອຸປະກອນນີ້ບໍ່ສາມາດເກັບ PIN ໄດ້ໃນຕອນນີ້. ລອງໃໝ່ອີກຄັ້ງ.
+pin_locked|ໃສ່ PIN ຜິດຫຼາຍເກີນໄປ. ນຳເຂົ້າໄຟລ໌ກະແຈຂອງທ່ານເພື່ອໃຊ້ບັນຊີນີ້ຢູ່ບ່ອນນີ້ອີກຄັ້ງ.
+pin_set|ຕັ້ງ PIN ແລ້ວ
+pin_changed|ປ່ຽນ PIN ແລ້ວ
+pin_off|ປິດ PIN ແລ້ວ

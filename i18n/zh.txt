@@ -16,22 +16,12 @@ account_guest|此设备上没有账户
 account_local|已保存在此设备上的账户
 account_create|创建账户
 account_sign_out|退出登录
-account_create_message|要创建新账户吗？
-account_sign_out_message|请先备份密钥。如果没有备份或其他已登录的设备，你将无法再次登录。
 account_changed|所选账户已更改。请重新打开此页面后再继续。
 account_read_error|无法读取或验证已保存的账户。其文件已保留。
 account_write_error|无法保存账户更改。
 cancel|取消
-backup_title|备份账号
 backup_password|密码
-backup_repeat|重复密码
-backup_policy|至少使用 8 个字符、一个小写字母和一个数字。
-backup_prepare|准备备份
-backup_confirm|恢复此账号？
-backup_ready|准备保存
-backup_saved|备份已保存
 backup_working|正在处理…
-backup_error|无法完成操作。检查文件和密码，然后重试。
 nodes|节点
 node_add|添加节点
 node_address|节点地址
@@ -39,10 +29,6 @@ node_default|默认节点
 node_make_default|设为默认
 node_remove|移除节点
 node_invalid|节点地址无效
-backup_online_absent|没有在线备份
-backup_online_check|检查在线备份
-backup_online_remove|删除在线备份
-backup_status_error|无法检查在线备份。
 backup_code_invalid|验证码无效。
 backup_code_wait|尝试次数过多，请稍后再试。
 sign_in|登录
@@ -62,3 +48,74 @@ look_size|文字大小
 look_contrast|高对比度
 look_motion|减少动态效果
 look_reset|重置主题
+server|服务器
+name_or_id|用户名或账户 ID
+show|显示
+hide|隐藏
+show_password|显示密码
+hide_password|隐藏密码
+need_key_title|请提供你的私钥
+need_key_message|密码已通过。导入你的密钥，即可在此设备上打开你的数据。
+back_to_sign_in|返回登录
+import_choose|选择你的 Entity 密钥文件。
+import_file|已选文件
+import_confirm|使用此密钥
+key_file_password|文件密码
+export_key|导出私钥
+export_note|任何拥有此文件的人都能使用你的身份。
+change_password|更改密码
+current_password|当前密码
+new_password|新密码
+save_password|保存密码
+two_factor_title|验证登录
+two_factor_code|验证器代码或恢复代码
+verify|验证
+sign_out_title|退出登录？
+sign_out_kept|此设备将停止同步。你的密钥会受保护地保留在这里。
+device_group|在此设备上
+error_origin|请输入服务器地址，例如 https://api.waozi.xyz。
+error_name|请使用 4 到 32 个字母、数字或下划线，或 64 个字符的账户 ID。
+error_password_text|密码不能超过 1024 字节。
+error_password|用户名或密码不正确。
+error_file_password|文件密码不正确。
+error_unavailable|此服务器尚不支持密码登录。此设备上没有任何更改。
+error_username_taken|该用户名不可用。
+error_username_premium|该用户名需要单独购买。请另选一个。
+error_username_mismatch|此账户已有其他用户名。
+error_password_exists|此账户在该服务器上已有密码。请直接登录。
+error_no_password|此账户在该服务器上还没有密码。请先创建一个。
+error_wrong_key|此密钥属于其他账户。
+error_expired|登录耗时过长。请重新输入密码。
+error_format|此文件不是 Entity 密钥。
+error_node|无法连接服务器。请重试。
+key_saved|密钥已保存
+password_changed|密码已更改。其他设备已退出登录。
+signed_out|已退出登录
+signed_out_offline|已在此设备上退出登录。无法连接服务器来结束会话。
+device_pin|设备 PIN 码
+pin_on|开
+pin_off_state|关
+pin_setup_title|设置设备 PIN 码
+pin_change_title|更改设备 PIN 码
+unlock_title|解锁 Entity
+pin_intro|用于在此设备上解锁 Entity。输错 5 次 PIN 码后，此设备将需要你重新导入密钥文件。
+pin|PIN 码
+pin_confirm|确认 PIN 码
+pin_current|当前 PIN 码
+pin_new|新 PIN 码
+set_pin|设置 PIN 码
+save_pin|保存 PIN 码
+turn_off_pin|关闭 PIN 码
+unlock|解锁
+forgot_pin|忘记 PIN 码？
+pin_recovery_title|忘记设备 PIN 码
+pin_recovery_message|导入你的密钥文件，即可在此重新使用此账户。PIN 码随后会被关闭。
+locked_message|输入设备 PIN 码以使用此账户。
+error_pin|PIN 码错误。剩余尝试次数：%s
+error_pin_format|请使用 4 到 12 位数字。
+error_pin_mismatch|两次输入的 PIN 码不一致。
+error_device|此设备暂时无法保存 PIN 码。请重试。
+pin_locked|PIN 码错误次数过多。导入你的密钥文件，即可在此重新使用此账户。
+pin_set|PIN 码已设置
+pin_changed|PIN 码已更改
+pin_off|PIN 码已关闭

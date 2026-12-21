@@ -16,22 +16,12 @@ account_guest|Chan eil cunntas air an inneal seo
 account_local|Cunntas air a shàbhaladh air an inneal seo
 account_create|Cruthaich cunntas
 account_sign_out|Soidhnig a mach
-account_create_message|Cruthaich cunntas ùr?
-account_sign_out_message|Cùl suas an iuchair agad an toiseach. Às aonais cùl-taic no inneal soidhnichte eile chan urrainn dhut clàradh a-steach air ais.
 account_changed|Dh'atharraich an cunntas taghte. Fosgail an sgrìn seo a-rithist mus lean thu air adhart.
 account_read_error|Cha b' urrainn dhuinn an cunntas a chaidh a shàbhaladh a leughadh no a dhearbhadh. Chaidh na faidhlichean aige a chumail.
 account_write_error|Cha b' urrainn dhuinn atharrachadh a' chunntais a shàbhaladh.
 cancel|Sguir dheth
-backup_title|Cùl suas cunntas
 backup_password|Facal-faire
-backup_repeat|Cuir a-rithist am facal-faire
-backup_policy|Cleachd co-dhiù 8 caractaran, litir bheag agus àireamh.
-backup_prepare|Ullaich cùl-taic
-backup_confirm|Thoir air ais an cunntas seo?
-backup_ready|Deiseil airson a shàbhaladh
-backup_saved|Cùl-taic air a shàbhaladh
 backup_working|Ag obair…
-backup_error|Cha b’ urrainn dhuinn an obair a chrìochnachadh. Thoir sùil air an fhaidhle agus am facal-faire, agus feuch ris a-rithist.
 nodes|Nòdan
 node_add|Cuir nòd ris
 node_address|Seòladh an nòid
@@ -39,10 +29,6 @@ node_default|Nòd bunaiteach
 node_make_default|Suidhich mar bhunait
 node_remove|Thoir air falbh an nòd
 node_invalid|Seòladh nòid mì-dhligheach
-backup_online_absent|Chan eil lethbhreac-glèidhidh air loidhne ann
-backup_online_check|Thoir sùil air an lethbhreac-glèidhidh air loidhne
-backup_online_remove|Sguab às an lethbhreac-glèidhidh air loidhne
-backup_status_error|Cha b’ urrainn dhuinn an lethbhreac-glèidhidh air loidhne a dhearbhadh.
 backup_code_invalid|Còd mì-dhligheach.
 backup_code_wait|Cus oidhirpean. Feuch ris a-rithist an ceann greis.
 sign_in|Clàraich a-steach
@@ -62,3 +48,74 @@ look_size|Meud an teacsa
 look_contrast|Iomsgaradh mòr
 look_motion|Lùghdaich gluasad
 look_reset|Ath-shuidhich an t-ùrlar
+server|Frithealaiche
+name_or_id|Ainm-cleachdaiche no ID a' chunntais
+show|Seall
+hide|Falaich
+show_password|Seall am facal-faire
+hide_password|Falaich am facal-faire
+need_key_title|Thoir leat an iuchair phrìobhaideach agad
+need_key_message|Chaidh gabhail ris an fhacal-fhaire. Ion-phortaich an iuchair agad gus an dàta agad fhosgladh air an uidheam seo.
+back_to_sign_in|Air ais gu clàradh a-steach
+import_choose|Tagh am faidhle iuchrach Entity agad.
+import_file|Am faidhle a thagh thu
+import_confirm|Cleachd an iuchair seo
+key_file_password|Facal-faire an fhaidhle
+export_key|Às-phortaich an iuchair phrìobhaideach
+export_note|Faodaidh duine sam bith aig a bheil am faidhle an dearbh-aithne agad a chleachdadh.
+change_password|Atharraich am facal-faire
+current_password|Am facal-faire làithreach
+new_password|Facal-faire ùr
+save_password|Sàbhail am facal-faire
+two_factor_title|Dearbhaich an clàradh a-steach
+two_factor_code|Còd an dearbhadair no còd aiseag
+verify|Dearbhaich
+sign_out_title|Clàraich a-mach?
+sign_out_kept|Stadaidh an sioncronachadh air an uidheam seo. Fanaidh an iuchair agad an seo, dìonta.
+device_group|Air an uidheam seo
+error_origin|Cuir a-steach seòladh frithealaiche, mar eisimpleir https://api.waozi.xyz.
+error_name|Cleachd 4 gu 32 litir, àireamh no fo-loidhne, no ID cunntais le 64 caractar.
+error_password_text|Cleachd facal-faire nach eil nas motha na 1024 baidht.
+error_password|Chan eil an t-ainm-cleachdaiche no am facal-faire ceart.
+error_file_password|Chan eil facal-faire an fhaidhle ceart.
+error_unavailable|Chan eil am frithealaiche seo a' tabhann clàradh a-steach le facal-faire fhathast. Cha do dh'atharraich càil air an uidheam seo.
+error_username_taken|Chan eil an t-ainm-cleachdaiche sin ri fhaighinn.
+error_username_premium|Feumar an t-ainm-cleachdaiche sin a cheannach air leth. Tagh fear eile.
+error_username_mismatch|Tha ainm-cleachdaiche eile aig a' chunntas seo mu thràth.
+error_password_exists|Tha facal-faire aig a' chunntas seo air an fhrithealaiche seo mu thràth. Clàraich a-steach na àite.
+error_no_password|Chan eil facal-faire aig a' chunntas seo air an fhrithealaiche seo fhathast. Cruthaich fear an toiseach.
+error_wrong_key|Buinidh an iuchair seo do chunntas eile.
+error_expired|Thug an clàradh a-steach ro fhada. Cuir a-steach am facal-faire agad a-rithist.
+error_format|Chan e iuchair Entity a tha san fhaidhle seo.
+error_node|Cha b' urrainn dhuinn am frithealaiche a ruigsinn. Feuch a-rithist.
+key_saved|Chaidh an iuchair a shàbhaladh
+password_changed|Chaidh am facal-faire atharrachadh. Chaidh uidheaman eile a chlàradh a-mach.
+signed_out|Air clàradh a-mach
+signed_out_offline|Air clàradh a-mach air an uidheam seo. Cha b' urrainn dhuinn am frithealaiche a ruigsinn gus an seisean a chrìochnachadh.
+device_pin|PIN an uidheim
+pin_on|Air
+pin_off_state|Dheth
+pin_setup_title|Suidhich PIN an uidheim
+pin_change_title|Atharraich PIN an uidheim
+unlock_title|Thoir a' ghlas far Entity
+pin_intro|Bheir seo a' ghlas far Entity air an uidheam seo. Às dèidh 5 PINichean ceàrr, bidh feum aig an uidheam seo air an fhaidhle iuchrach agad a-rithist.
+pin|PIN
+pin_confirm|Dearbhaich am PIN
+pin_current|Am PIN làithreach
+pin_new|PIN ùr
+set_pin|Suidhich PIN
+save_pin|Sàbhail am PIN
+turn_off_pin|Cuir am PIN dheth
+unlock|Thoir a' ghlas dheth
+forgot_pin|Na dhìochuimhnich thu am PIN?
+pin_recovery_title|Dhìochuimhnich mi PIN an uidheim
+pin_recovery_message|Ion-phortaich am faidhle iuchrach agad gus an cunntas seo a chleachdadh an seo a-rithist. Thèid am PIN a chur dheth an uairsin.
+locked_message|Cuir a-steach PIN an uidheim gus an cunntas seo a chleachdadh.
+error_pin|PIN ceàrr. Oidhirpean air fhàgail: %s
+error_pin_format|Cleachd 4 gu 12 àireamh.
+error_pin_mismatch|Chan eil na PINichean co-ionann.
+error_device|Chan urrainn dhan uidheam seo PIN a chumail an-dràsta. Feuch a-rithist.
+pin_locked|Cus PINichean ceàrr. Ion-phortaich am faidhle iuchrach agad gus an cunntas seo a chleachdadh an seo a-rithist.
+pin_set|Chaidh am PIN a shuidheachadh
+pin_changed|Chaidh am PIN atharrachadh
+pin_off|Chaidh am PIN a chur dheth

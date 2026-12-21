@@ -16,22 +16,12 @@ account_guest|በዚህ መሣሪያ ላይ ምንም መለያ የለም።
 account_local|መለያ በዚህ መሣሪያ ላይ ተቀምጧል
 account_create|መለያ ይፍጠሩ
 account_sign_out|ዘግተህ ውጣ
-account_create_message|አዲስ መለያ ይፍጠሩ?
-account_sign_out_message|መጀመሪያ ቁልፍህን ምትኬ አስቀምጥ። ያለ ምትኬ ወይም ሌላ በመለያ የገባ መሳሪያ ተመልሰው መግባት አይችሉም።
 account_changed|የተመረጠው መለያ ተቀይሯል። ከመቀጠልዎ በፊት ይህን ማያ ገጽ እንደገና ይክፈቱት።
 account_read_error|የተቀመጠውን መለያ ማንበብ ወይም ማረጋገጥ አልተቻለም። ፋይሎቹ ተጠብቀዋል።
 account_write_error|የመለያ ለውጡን ማስቀመጥ አልተቻለም።
 cancel|ሰርዝ
-backup_title|መለያ ምትኬ ያስቀምጡ
 backup_password|የይለፍ ቃል
-backup_repeat|የይለፍ ቃል ይድገሙ
-backup_policy|ቢያንስ 8 ቁምፊዎችን፣ ትንሽ ሆሄያትን እና ቁጥርን ተጠቀም።
-backup_prepare|ምትኬን ያዘጋጁ
-backup_confirm|ይህ መለያ ወደነበረበት ይመለስ?
-backup_ready|ለማስቀመጥ ዝግጁ
-backup_saved|ምትኬ ተቀምጧል
 backup_working|በመስራት ላይ…
-backup_error|ቀዶ ጥገናውን ማጠናቀቅ አልተቻለም። ፋይሉን እና የይለፍ ቃሉን ያረጋግጡ እና እንደገና ይሞክሩ።
 nodes|ኖዶች
 node_add|ኖድ ያክሉ
 node_address|የኖድ አድራሻ
@@ -39,10 +29,6 @@ node_default|ነባሪ ኖድ
 node_make_default|ነባሪ ያድርጉ
 node_remove|ኖድ ያስወግዱ
 node_invalid|ልክ ያልሆነ የኖድ አድራሻ
-backup_online_absent|የመስመር ላይ ምትኬ የለም
-backup_online_check|የመስመር ላይ ምትኬን ፈትሽ
-backup_online_remove|የመስመር ላይ ምትኬን አስወግድ
-backup_status_error|የመስመር ላይ ምትኬን መፈተሽ አልተቻለም።
 backup_code_invalid|ልክ ያልሆነ ኮድ።
 backup_code_wait|በጣም ብዙ ሙከራዎች። ቆይተው እንደገና ይሞክሩ።
 sign_in|ግባ
@@ -62,3 +48,74 @@ look_size|የጽሑፍ መጠን
 look_contrast|ከፍተኛ ንፅፅር
 look_motion|እንቅስቃሴን ቀንስ
 look_reset|ገጽታውን ዳግም አስጀምር
+server|አገልጋይ
+name_or_id|የተጠቃሚ ስም ወይም የመለያ መታወቂያ
+show|አሳይ
+hide|ደብቅ
+show_password|የይለፍ ቃል አሳይ
+hide_password|የይለፍ ቃል ደብቅ
+need_key_title|የግል ቁልፍዎን ያምጡ
+need_key_message|የይለፍ ቃሉ ተቀባይነት አግኝቷል። በዚህ መሣሪያ ላይ ውሂብዎን ለመክፈት ቁልፍዎን ያስመጡ።
+back_to_sign_in|ወደ መግቢያ ተመለስ
+import_choose|የEntity ቁልፍ ፋይልዎን ይምረጡ።
+import_file|የተመረጠ ፋይል
+import_confirm|ይህን ቁልፍ ተጠቀም
+key_file_password|የፋይል ይለፍ ቃል
+export_key|የግል ቁልፍ ላክ
+export_note|ፋይሉን የያዘ ማንኛውም ሰው ማንነትዎን መጠቀም ይችላል።
+change_password|የይለፍ ቃል ቀይር
+current_password|የአሁኑ የይለፍ ቃል
+new_password|አዲስ የይለፍ ቃል
+save_password|የይለፍ ቃል አስቀምጥ
+two_factor_title|መግባቱን ያረጋግጡ
+two_factor_code|የማረጋገጫ መተግበሪያ ወይም የመልሶ ማግኛ ኮድ
+verify|አረጋግጥ
+sign_out_title|ዘግተው ይውጡ?
+sign_out_kept|በዚህ መሣሪያ ላይ ማመሳሰል ይቆማል። ቁልፍዎ ተጠብቆ እዚህ ይቆያል።
+device_group|በዚህ መሣሪያ ላይ
+error_origin|እንደ https://api.waozi.xyz ያለ የአገልጋይ አድራሻ ያስገቡ።
+error_name|ከ4 እስከ 32 ፊደሎችን፣ አሃዞችን ወይም የግርጌ ሰረዞችን፣ ወይም ባለ 64 ቁምፊ የመለያ መታወቂያ ይጠቀሙ።
+error_password_text|ቢበዛ 1024 ባይት የሆነ የይለፍ ቃል ይጠቀሙ።
+error_password|የተጠቃሚ ስሙ ወይም የይለፍ ቃሉ ትክክል አይደለም።
+error_file_password|የፋይሉ ይለፍ ቃል ትክክል አይደለም።
+error_unavailable|ይህ አገልጋይ በይለፍ ቃል መግባትን ገና አያቀርብም። በዚህ መሣሪያ ላይ ምንም አልተቀየረም።
+error_username_taken|ያ የተጠቃሚ ስም አይገኝም።
+error_username_premium|ያ የተጠቃሚ ስም ለብቻው መግዛት አለበት። ሌላ ይምረጡ።
+error_username_mismatch|ይህ መለያ አስቀድሞ ሌላ የተጠቃሚ ስም አለው።
+error_password_exists|ይህ መለያ በዚህ አገልጋይ ላይ አስቀድሞ የይለፍ ቃል አለው። በምትኩ ይግቡ።
+error_no_password|ይህ መለያ በዚህ አገልጋይ ላይ ገና የይለፍ ቃል የለውም። መጀመሪያ አንድ ይፍጠሩ።
+error_wrong_key|ይህ ቁልፍ የሌላ መለያ ነው።
+error_expired|መግባቱ በጣም ረጅም ጊዜ ወሰደ። የይለፍ ቃልዎን እንደገና ያስገቡ።
+error_format|ይህ ፋይል የEntity ቁልፍ አይደለም።
+error_node|አገልጋዩን ማግኘት አልተቻለም። እንደገና ይሞክሩ።
+key_saved|ቁልፉ ተቀምጧል
+password_changed|የይለፍ ቃሉ ተቀይሯል። ሌሎች መሣሪያዎች ዘግተው ወጥተዋል።
+signed_out|ዘግተው ወጥተዋል
+signed_out_offline|በዚህ መሣሪያ ላይ ዘግተው ወጥተዋል። ክፍለ ጊዜውን ለመጨረስ አገልጋዩን ማግኘት አልተቻለም።
+device_pin|የመሣሪያ ፒን
+pin_on|በርቷል
+pin_off_state|ጠፍቷል
+pin_setup_title|የመሣሪያ ፒን ያዘጋጁ
+pin_change_title|የመሣሪያ ፒን ይቀይሩ
+unlock_title|Entityን ይክፈቱ
+pin_intro|በዚህ መሣሪያ ላይ Entityን ይከፍታል። ከ5 የተሳሳቱ ፒኖች በኋላ ይህ መሣሪያ የቁልፍ ፋይልዎን እንደገና ይፈልጋል።
+pin|ፒን
+pin_confirm|ፒን ያረጋግጡ
+pin_current|የአሁኑ ፒን
+pin_new|አዲስ ፒን
+set_pin|ፒን አዘጋጅ
+save_pin|ፒን አስቀምጥ
+turn_off_pin|ፒን አጥፋ
+unlock|ክፈት
+forgot_pin|ፒኑን ረሱት?
+pin_recovery_title|የመሣሪያ ፒን ተረስቷል
+pin_recovery_message|ይህን መለያ እዚህ እንደገና ለመጠቀም የቁልፍ ፋይልዎን ያስመጡ። ከዚያ ፒኑ ይጠፋል።
+locked_message|ይህን መለያ ለመጠቀም የመሣሪያ ፒንዎን ያስገቡ።
+error_pin|የተሳሳተ ፒን። የቀሩ ሙከራዎች፦ %s
+error_pin_format|ከ4 እስከ 12 አሃዞችን ይጠቀሙ።
+error_pin_mismatch|ፒኖቹ አይዛመዱም።
+error_device|ይህ መሣሪያ አሁን ፒን መያዝ አይችልም። እንደገና ይሞክሩ።
+pin_locked|በጣም ብዙ የተሳሳቱ ፒኖች። ይህን መለያ እዚህ እንደገና ለመጠቀም የቁልፍ ፋይልዎን ያስመጡ።
+pin_set|ፒን ተዘጋጅቷል
+pin_changed|ፒን ተቀይሯል
+pin_off|ፒን ጠፍቷል

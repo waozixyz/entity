@@ -16,22 +16,12 @@ account_guest|Keen kontripuytsioon uf tiise apteelung .
 account_local|Konto kexpaart uf tiise apteelung .
 account_create|Konto mache
 account_sign_out|Aus xraype
-account_create_message|Tuu een nay kontripuytsioon mache?
-account_sign_out_message|Tuu tayn xlëcht ëyerst uf phase. Oone een sicherheets kopii orer een aner aanmeldungs apteelung, khanst tuu tich nët tsurik aan xtele.
 account_changed|Te auskesuuchte kontripuytsioon is keënert kep. Tuu tiise xpiichle noch mool uf mache eepst tuu wayter keest.
 account_read_error|Khont net tas kexpaartne kontripuytsioon leese ore valitiire. Sayn fiile sin kehal këp.
 account_write_error|Konnt net ti kontripuytsioon ënere.
 cancel|Annuleere
-backup_title|Sicherheits kontripuytsioon .
 backup_password|Passwort
-backup_repeat|Tas pasëyert noch mool .
-backup_policy|Tuu 8 xrifte penutse, een kleen xrift un een numer.
-backup_prepare|Tuu ti sicherheet foer perayte .
-backup_confirm|Tuu tiise kontripuytsioon tsurik lose?
-backup_ready|Klaych fer se rëte .
-backup_saved|Sicherheet is kexpaart .
 backup_working|Arbeit...
-backup_error|Kont net ti operatsioon fërtich mache. Tuu ti file un tas pasëyert noo kuke, tan tuu noch mool proope.
 nodes|Knóde
 node_add|Knóde dezu duun
 node_address|Adress vum Knóde
@@ -39,10 +29,6 @@ node_default|Standardknóde
 node_make_default|Als Standard setze
 node_remove|Knóde wekduun
 node_invalid|Ungiltisch Knóde-Adress
-backup_online_absent|Kään Online-Sicherung
-backup_online_check|Online-Sicherung iwwerpriefe
-backup_online_remove|Online-Sicherung lösche
-backup_status_error|Die Online-Sicherung konnt net iwwerpriefe werre.
 backup_code_invalid|Der Code iss net giltich.
 backup_code_wait|Zu viele Versuche. Versuch's späder noch emol.
 sign_in|Aanmelle
@@ -62,3 +48,74 @@ look_size|Textgreß
 look_contrast|Hohe Kontrast
 look_motion|Bewegung wenicher mache
 look_reset|Thema zericksetze
+server|Server
+name_or_id|Benutzernoome orrer Konto-ID
+show|Zeiche
+hide|Verstecke
+show_password|Passwort zeiche
+hide_password|Passwort verstecke
+need_key_title|Breng dayn private Schlüssel
+need_key_message|Passwort aangenomm. Importier dayn Schlüssel, fer dayn Daten uf dem Gerät uffzumache.
+back_to_sign_in|Zurück zum Aanmelle
+import_choose|Wähl dayn Entity-Schlüsseldatei.
+import_file|Gewählte Datei
+import_confirm|Den Schlüssel benutze
+key_file_password|Dateipasswort
+export_key|Private Schlüssel exportiere
+export_note|Jeder, wo die Datei hot, kann dayn Identität benutze.
+change_password|Passwort ännre
+current_password|Aktuelles Passwort
+new_password|Neies Passwort
+save_password|Passwort speichre
+two_factor_title|Aanmelle bestätiche
+two_factor_code|Authenticator- orrer Wiederherstellungscode
+verify|Bestätiche
+sign_out_title|Abmelle?
+sign_out_kept|Die Synchronisierung hört uf dem Gerät uff. Dayn Schlüssel bleibt doo, geschützt.
+device_group|Uf dem Gerät
+error_origin|Geb en Serveradress ein, wie https://api.waozi.xyz.
+error_name|Benutz 4 bis 32 Buchstoowe, Ziffre orrer Unnerstriche orrer en Konto-ID mit 64 Zeiche.
+error_password_text|Benutz en Passwort mit hëchstens 1024 Bytes.
+error_password|Der Benutzernoome orrer es Passwort iss net richtich.
+error_file_password|Es Dateipasswort iss net richtich.
+error_unavailable|Der Server bietet noch ken Aanmelle mit Passwort aan. Uf dem Gerät hot sich nix geännert.
+error_username_taken|Der Benutzernoome iss net verfügbar.
+error_username_premium|Der Benutzernoome muss extra kaaft werre. Wähl en annre.
+error_username_mismatch|Das Konto hot schon en annre Benutzernoome.
+error_password_exists|Das Konto hot uf dem Server schon en Passwort. Mell dich liewer aan.
+error_no_password|Das Konto hot uf dem Server noch ken Passwort. Mach zuerscht eens.
+error_wrong_key|Der Schlüssel geheert zu en annre Konto.
+error_expired|Es Aanmelle hot zu lang gedauert. Geb dayn Passwort noch emol ein.
+error_format|Die Datei iss ken Entity-Schlüssel.
+error_node|Der Server woor net zu erreiche. Prowier's noch emol.
+key_saved|Schlüssel gespeichert
+password_changed|Passwort geännert. Annre Geräte sinn ausgemellt.
+signed_out|Ausgemellt
+signed_out_offline|Uf dem Gerät ausgemellt. Der Server woor net zu erreiche, fer die Sitzung zu beenne.
+device_pin|Geräte-PIN
+pin_on|Aan
+pin_off_state|Aus
+pin_setup_title|Geräte-PIN festleche
+pin_change_title|Geräte-PIN ännre
+unlock_title|Entity entspärre
+pin_intro|Entspärrt Entity uf dem Gerät. Noh 5 falsche PINs braucht das Gerät widder dayn Schlüsseldatei.
+pin|PIN
+pin_confirm|PIN bestätiche
+pin_current|Aktuelle PIN
+pin_new|Neie PIN
+set_pin|PIN festleche
+save_pin|PIN speichre
+turn_off_pin|PIN ausschalte
+unlock|Entspärre
+forgot_pin|PIN vergess?
+pin_recovery_title|Geräte-PIN vergess
+pin_recovery_message|Importier dayn Schlüsseldatei, fer das Konto doo widder zu benutze. Die PIN werd dann ausgeschalt.
+locked_message|Geb dayn Geräte-PIN ein, fer das Konto zu benutze.
+error_pin|Falsche PIN. Iwwrich Versuche: %s
+error_pin_format|Benutz 4 bis 12 Ziffre.
+error_pin_mismatch|Die PINs stimme net iwwerein.
+error_device|Das Gerät kann jetzt ken PIN halle. Prowier's noch emol.
+pin_locked|Zu viel falsche PINs. Importier dayn Schlüsseldatei, fer das Konto doo widder zu benutze.
+pin_set|PIN festgeleht
+pin_changed|PIN geännert
+pin_off|PIN ausgeschalt

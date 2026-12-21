@@ -16,22 +16,12 @@ account_guest|Geen account op dit apparaat
 account_local|Account opgeslage op dit apparaat
 account_create|Rekening make
 account_sign_out|Meld oet
-account_create_message|Maak un nuuj account?
-account_sign_out_message|Maak iers ‘n reservekopie vaan eur sleutel. Zonder un reservekopie of un aander ingelogd apparaat kins se neet trök aonmelde.
 account_changed|‘t Geselecteerde account is veranderd. Maak dit scherm weer open veurtot geer doorgeit.
 account_read_error|Kon ‘t opgesjlage rekening neet leze of validere. De bestande zien bewaord.
 account_write_error|Kon de accountverandering neet opsjlaon.
 cancel|Annulere
-backup_title|Reservekopie
 backup_password|Wachtwoord
-backup_repeat|Herhaol wachtwoord
-backup_policy|Gebruik op z’n mins 8 teikens, ‘n kleine letter en ‘n getal.
-backup_prepare|Maak reservekopie veur
-backup_confirm|Dit account hersjtèlle?
-backup_ready|Klaar um op te slaon
-backup_saved|Reservekopie opgeslage
 backup_working|Werkende…
-backup_error|Kon de bewerking neet voltooie. Controleer ut bestand en ut wachtwoord, en probeer dan nog ummer.
 nodes|Knuuppunte
 node_add|Knuuppunt toevoege
 node_address|Adres van 't knuuppunt
@@ -39,10 +29,6 @@ node_default|Standaardknuuppunt
 node_make_default|Es standaard instèlle
 node_remove|Knuuppunt eweghaole
 node_invalid|Óngeljig knuuppuntadres
-backup_online_absent|Gein online reservekopie
-backup_online_check|Controleer de online reservekopie
-backup_online_remove|Wis de online reservekopie
-backup_status_error|De online reservekopie kós neet waere gecontroleerd.
 backup_code_invalid|Óngeldige code.
 backup_code_wait|Te väöl poginge. Probeir 't later nog ins.
 sign_in|Aanmelde
@@ -62,3 +48,74 @@ look_size|Teksgreutte
 look_contrast|Hoeëg kontrast
 look_motion|Bewèging vermindere
 look_reset|Thema trökzètte
+server|Server
+name_or_id|Gebroekersnaam of rekening-ID
+show|Tuine
+hide|Verberge
+show_password|Wachtwoord tuine
+hide_password|Wachtwoord verberge
+need_key_title|Breng diene privee sleutel
+need_key_message|Wachtwoord aangenaome. Importeer diene sleutel om dien gegeves op dit apparaat te äöpene.
+back_to_sign_in|Trök nao aanmelde
+import_choose|Kees dien Entity-sleutelbestand.
+import_file|Gekaoze bestand
+import_confirm|Deze sleutel gebroeke
+key_file_password|Bestandswachtwoord
+export_key|Privee sleutel exportere
+export_note|Iederein mit dit bestand kan dien identiteit gebroeke.
+change_password|Wachtwoord verangere
+current_password|Hujig wachtwoord
+new_password|Nuuj wachtwoord
+save_password|Wachtwoord opsjlaon
+two_factor_title|Aanmelding bevestige
+two_factor_code|Authenticator- of herstelcode
+verify|Bevestige
+sign_out_title|Aafmelde?
+sign_out_kept|Synchronisatie sjtop op dit apparaat. Diene sleutel blif hie, besjermp.
+device_group|Op dit apparaat
+error_origin|Gaef ei serveradres in, wie https://api.waozi.xyz.
+error_name|Gebroek 4 toet 32 letters, cijfers of liggende sjtreepkes, of ein rekening-ID van 64 teikes.
+error_password_text|Gebroek ei wachtwoord van hoogstens 1024 bytes.
+error_password|De gebroekersnaam of 't wachtwoord is neet good.
+error_file_password|'t Bestandswachtwoord is neet good.
+error_unavailable|Deze server bie nog gein aanmelde mit wachtwoord. Op dit apparaat is niks verangerd.
+error_username_taken|Die gebroekersnaam is neet besjikbaar.
+error_username_premium|Die gebroekersnaam moot apart gekoch waere. Kees ein angere.
+error_username_mismatch|Deze rekening haet al ein anger gebroekersnaam.
+error_password_exists|Deze rekening haet al ei wachtwoord op deze server. Meld dich lever aan.
+error_no_password|Deze rekening haet nog gei wachtwoord op deze server. Maak ierst ein aan.
+error_wrong_key|Deze sleutel huurt bie ein anger rekening.
+error_expired|'t Aanmelde doerde te lang. Gaef dien wachtwoord opnuuj in.
+error_format|Dit bestand is gein Entity-sleutel.
+error_node|De server waas neet te bereike. Perbeer 't opnuuj.
+key_saved|Sleutel opgesjlage
+password_changed|Wachtwoord verangerd. Anger apparate zien aafgemeld.
+signed_out|Aafgemeld
+signed_out_offline|Op dit apparaat aafgemeld. De server waas neet te bereike om de sessie te beëindige.
+device_pin|Apparaat-PIN
+pin_on|Aan
+pin_off_state|Oet
+pin_setup_title|Apparaat-PIN insjtelle
+pin_change_title|Apparaat-PIN verangere
+unlock_title|Entity óntgrendele
+pin_intro|Óntgrendelt Entity op dit apparaat. Nao 5 verkeerde PIN's haet dit apparaat dien sleutelbestand weer nudig.
+pin|PIN
+pin_confirm|PIN bevestige
+pin_current|Hujige PIN
+pin_new|Nuuj PIN
+set_pin|PIN insjtelle
+save_pin|PIN opsjlaon
+turn_off_pin|PIN oetzètte
+unlock|Óntgrendele
+forgot_pin|PIN vergaete?
+pin_recovery_title|Apparaat-PIN vergaete
+pin_recovery_message|Importeer dien sleutelbestand om deze rekening hie weer te gebroeke. De PIN weurt daan oetgezat.
+locked_message|Gaef dien apparaat-PIN in om deze rekening te gebroeke.
+error_pin|Verkeerde PIN. Euverige poginge: %s
+error_pin_format|Gebroek 4 toet 12 cijfers.
+error_pin_mismatch|De PIN's koume neet euverein.
+error_device|Dit apparaat kan noe gein PIN bewaore. Perbeer 't opnuuj.
+pin_locked|Te väöl verkeerde PIN's. Importeer dien sleutelbestand om deze rekening hie weer te gebroeke.
+pin_set|PIN ingesjteld
+pin_changed|PIN verangerd
+pin_off|PIN oetgezat

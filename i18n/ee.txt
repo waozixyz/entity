@@ -16,22 +16,12 @@ account_guest|Akɔntabubu aɖeke mele mɔ̃ sia dzi o
 account_local|Akɔntabubu si wodzra ɖo ɖe mɔ̃ sia dzi
 account_create|Wɔ akɔntabubu
 account_sign_out|De asi ete
-account_create_message|Wɔ akɔnta yeyea?
-account_sign_out_message|Wɔ wò safuia ƒe kɔpi gbã. Ne womewɔ backup alo mɔ̃ bubu si nède asi o la, màte ŋu agbugbɔ age ɖe eme o.
 account_changed|Akɔntabubu si wotia la trɔ. Gbugbɔ ʋu screen sia hafi nàyi edzi.
 account_read_error|Mete ŋu xlẽ alo da asi ɖe akɔntabubu si wodzra ɖo la dzi o. Wodzra eƒe faɛlwo ɖo.
 account_write_error|Mete ŋu dzra akɔnta ƒe tɔtrɔa ɖo o.
 cancel|Te fli ɖe eme
-backup_title|Akɔntabubu ƒe kɔpi
 backup_password|Nyagbe ɣaɣla
-backup_repeat|Gbugbɔ gblɔ nyagbe ɣaɣla
-backup_policy|Zã ŋɔŋlɔdzesi 8 ya teti, ŋɔŋlɔdzesi sue kple xexlẽdzesi.
-backup_prepare|Dzra backup ɖo
-backup_confirm|Gbugbɔ nuŋlɔɖi sia ɖo anyia?
-backup_ready|Wole klalo be yewoaɖe ga
-backup_saved|Wodzra backup ɖo
 backup_working|Dɔwɔwɔ...
-backup_error|Mete ŋu wu dɔwɔwɔa nu o. Kpɔ faɛl la kple nyagbea ɖa, emegbe nàgadze agbagba ake.
 nodes|Nodewo
 node_add|Tsɔ node kpee
 node_address|Node ƒe adrɛs
@@ -39,10 +29,6 @@ node_default|Node vevi
 node_make_default|Wɔe node vevi
 node_remove|Ɖe node ɖa
 node_invalid|Node ƒe adrɛs la mesɔ o
-backup_online_absent|Kɔpi aɖeke meli le Internet dzi o
-backup_online_check|Dzro kɔpi si le Internet dzi me
-backup_online_remove|Ɖe kɔpi si le Internet dzi ɖa
-backup_status_error|Míete ŋu dzro kɔpi si le Internet dzi me o.
 backup_code_invalid|Kɔd la mesɔ o.
 backup_code_wait|Ète kpɔ zi geɖe akpa. Te kpɔ ake emegbe.
 sign_in|Ge ɖe eme
@@ -62,3 +48,74 @@ look_size|Nuŋɔŋlɔ ƒe lolome
 look_contrast|Vovototo geɖe
 look_motion|Ðe ʋuʋu kpɔtɔ
 look_reset|Gaɖo nɔnɔmea
+server|Dɔwɔɖui
+name_or_id|Zãla ƒe ŋkɔ alo akɔntabubu ƒe ID
+show|Ɖe fia
+hide|Ɣla
+show_password|Ɖe nyagbe ɣaɣla fia
+hide_password|Ɣla nyagbe ɣaɣla
+need_key_title|Tsɔ wò safui ɣaɣla vɛ
+need_key_message|Woxɔ nyagbe ɣaɣla. Tsɔ wò safui va be nàʋu wò nyatakakawo le mɔ̃ sia dzi.
+back_to_sign_in|Trɔ yi geɖeeme
+import_choose|Tia wò Entity safui faɛl.
+import_file|Faɛl si wotia
+import_confirm|Zã safui sia
+key_file_password|Faɛl ƒe nyagbe ɣaɣla
+export_key|Ɖe safui ɣaɣla do
+export_note|Ame sia ame si si faɛl la le la ate ŋu azã wò dzesi.
+change_password|Trɔ nyagbe ɣaɣla
+current_password|Nyagbe ɣaɣla si li fifia
+new_password|Nyagbe ɣaɣla yeye
+save_password|Dzra nyagbe ɣaɣla ɖo
+two_factor_title|Kpɔ geɖeeme ɖa
+two_factor_code|Kpɔɖeŋu ƒe kɔd alo gbugbɔxɔ ƒe kɔd
+verify|Kpɔ ɖa
+sign_out_title|Do go?
+sign_out_kept|Wɔwɔ ɖeka anɔ te le mɔ̃ sia dzi. Wò safui anɔ afi sia, wokpɔ eta.
+device_group|Le mɔ̃ sia dzi
+error_origin|Ŋlɔ dɔwɔɖui ƒe adrɛs, abe https://api.waozi.xyz ene.
+error_name|Zã agbalẽŋɔŋlɔ, xexlẽdzesi alo te ƒe fli 4 va ɖo 32, alo akɔntabubu ƒe ID si me agbalẽŋɔŋlɔ 64 le.
+error_password_text|Zã nyagbe ɣaɣla si mesɔ gbɔ wu bytes 1024 o.
+error_password|Zãla ƒe ŋkɔ alo nyagbe ɣaɣla mesɔ o.
+error_file_password|Faɛl ƒe nyagbe ɣaɣla mesɔ o.
+error_unavailable|Dɔwɔɖui sia mekpɔ geɖeeme kple nyagbe ɣaɣla na ame haɖe o. Naneke metrɔ le mɔ̃ sia dzi o.
+error_username_taken|Zãla ƒe ŋkɔ ma meli o.
+error_username_premium|Ele be woaƒle zãla ƒe ŋkɔ ma ɖe vovo. Tia bubu.
+error_username_mismatch|Zãla ƒe ŋkɔ bubu le akɔntabubu sia si xoxo.
+error_password_exists|Nyagbe ɣaɣla le akɔntabubu sia si le dɔwɔɖui sia dzi xoxo. Ge ɖe eme boŋ.
+error_no_password|Nyagbe ɣaɣla mele akɔntabubu sia si le dɔwɔɖui sia dzi haɖe o. Wɔ ɖeka gbã.
+error_wrong_key|Safui sia nye akɔntabubu bubu tɔ.
+error_expired|Geɖeeme xɔ ɣeyiɣi didi akpa. Gaŋlɔ wò nyagbe ɣaɣla.
+error_format|Faɛl sia menye Entity safui o.
+error_node|Womete ŋu ɖo dɔwɔɖui gbɔ o. Gate kpɔ.
+key_saved|Wodzra safui ɖo
+password_changed|Wotrɔ nyagbe ɣaɣla. Mɔ̃ bubuwo do go.
+signed_out|Èdo go
+signed_out_offline|Èdo go le mɔ̃ sia dzi. Womete ŋu ɖo dɔwɔɖui gbɔ be woawu dɔwɔɣia nu o.
+device_pin|Mɔ̃ ƒe PIN
+pin_on|Le dɔ wɔm
+pin_off_state|Mele dɔ wɔm o
+pin_setup_title|Ɖo mɔ̃ ƒe PIN
+pin_change_title|Trɔ mɔ̃ ƒe PIN
+unlock_title|Ʋu Entity
+pin_intro|Eʋua Entity le mɔ̃ sia dzi. Ne èŋlɔ PIN si mesɔ o zi 5 la, mɔ̃ sia abia wò safui faɛl ake.
+pin|PIN
+pin_confirm|Kpɔ PIN la ɖa
+pin_current|PIN si li fifia
+pin_new|PIN yeye
+set_pin|Ɖo PIN
+save_pin|Dzra PIN ɖo
+turn_off_pin|Tsi PIN
+unlock|Ʋui
+forgot_pin|PIN ŋlɔ wò be?
+pin_recovery_title|Mɔ̃ ƒe PIN ŋlɔ be
+pin_recovery_message|Tsɔ wò safui faɛl va be nàgazã akɔntabubu sia le afi sia. Emegbe la, woatsi PIN la.
+locked_message|Ŋlɔ mɔ̃ ƒe PIN be nàzã akɔntabubu sia.
+error_pin|PIN mesɔ o. Agbagbadzedze siwo susɔ: %s
+error_pin_format|Zã xexlẽdzesi 4 va ɖo 12.
+error_pin_mismatch|PIN-awo mesɔ ɖe wo nɔewo nu o.
+error_device|Mɔ̃ sia mate ŋu alé PIN ɖe asi fifia o. Gate kpɔ.
+pin_locked|PIN siwo mesɔ o sɔ gbɔ akpa. Tsɔ wò safui faɛl va be nàgazã akɔntabubu sia le afi sia.
+pin_set|Woɖo PIN
+pin_changed|Wotrɔ PIN
+pin_off|Wotsi PIN

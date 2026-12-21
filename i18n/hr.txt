@@ -16,22 +16,12 @@ account_guest|Nema računa na ovom uređaju
 account_local|Račun spremljen na ovom uređaju
 account_create|Kreirajte račun
 account_sign_out|Odjava
-account_create_message|Napraviti novi račun?
-account_sign_out_message|Prvo napravite sigurnosnu kopiju ključa. Bez sigurnosne kopije ili drugog uređaja na koji ste prijavljeni ne možete se ponovno prijaviti.
 account_changed|Odabrani račun je promijenjen. Ponovno otvorite ovaj zaslon prije nastavka.
 account_read_error|Nije moguće pročitati ili potvrditi spremljeni račun. Njegovi dosjei su sačuvani.
 account_write_error|Nije moguće spremiti promjenu računa.
 cancel|Poništiti
-backup_title|Sigurnosna kopija računa
 backup_password|Lozinka
-backup_repeat|Ponovi lozinku
-backup_policy|Koristite najmanje 8 znakova, malo slovo i broj.
-backup_prepare|Pripremite sigurnosnu kopiju
-backup_confirm|Vratiti ovaj račun?
-backup_ready|Spremni za spremanje
-backup_saved|Sigurnosna kopija spremljena
 backup_working|Radi...
-backup_error|Nije moguće dovršiti operaciju. Provjerite datoteku i lozinku, a zatim pokušajte ponovno.
 nodes|Čvorovi
 node_add|Dodaj čvor
 node_address|Adresa čvora
@@ -39,10 +29,6 @@ node_default|Zadani čvor
 node_make_default|Postavi kao zadano
 node_remove|Ukloni čvor
 node_invalid|Nevažeća adresa čvora
-backup_online_absent|Nema mrežne sigurnosne kopije
-backup_online_check|Provjeri mrežnu sigurnosnu kopiju
-backup_online_remove|Izbriši mrežnu sigurnosnu kopiju
-backup_status_error|Nije bilo moguće provjeriti mrežnu sigurnosnu kopiju.
 backup_code_invalid|Nevažeći kôd.
 backup_code_wait|Previše pokušaja. Pokušajte ponovo kasnije.
 sign_in|Prijava
@@ -62,3 +48,74 @@ look_size|Veličina teksta
 look_contrast|Visoki kontrast
 look_motion|Smanji kretanje
 look_reset|Vrati temu
+server|Poslužitelj
+name_or_id|Korisničko ime ili ID računa
+show|Prikaži
+hide|Sakrij
+show_password|Prikaži lozinku
+hide_password|Sakrij lozinku
+need_key_title|Donesite svoj privatni ključ
+need_key_message|Lozinka je prihvaćena. Uvezite svoj ključ kako biste otvorili svoje podatke na ovom uređaju.
+back_to_sign_in|Natrag na prijavu
+import_choose|Odaberite datoteku ključa za Entity.
+import_file|Odabrana datoteka
+import_confirm|Koristi ovaj ključ
+key_file_password|Lozinka datoteke
+export_key|Izvezi privatni ključ
+export_note|Svatko tko ima datoteku može koristiti vaš identitet.
+change_password|Promijeni lozinku
+current_password|Trenutačna lozinka
+new_password|Nova lozinka
+save_password|Spremi lozinku
+two_factor_title|Potvrdite prijavu
+two_factor_code|Kôd iz aplikacije za autentifikaciju ili kôd za oporavak
+verify|Potvrdi
+sign_out_title|Odjaviti se?
+sign_out_kept|Sinkronizacija se zaustavlja na ovom uređaju. Vaš ključ ostaje ovdje, zaštićen.
+device_group|Na ovom uređaju
+error_origin|Unesite adresu poslužitelja, primjerice https://api.waozi.xyz.
+error_name|Koristite od 4 do 32 slova, znamenke ili podvlake ili ID računa od 64 znaka.
+error_password_text|Koristite lozinku od najviše 1024 bajta.
+error_password|Korisničko ime ili lozinka nisu točni.
+error_file_password|Lozinka datoteke nije točna.
+error_unavailable|Ovaj poslužitelj još ne nudi prijavu lozinkom. Na ovom uređaju ništa se nije promijenilo.
+error_username_taken|To korisničko ime nije dostupno.
+error_username_premium|To korisničko ime treba kupiti zasebno. Odaberite drugo.
+error_username_mismatch|Ovaj račun već ima drugo korisničko ime.
+error_password_exists|Ovaj račun već ima lozinku na ovom poslužitelju. Umjesto toga se prijavite.
+error_no_password|Ovaj račun još nema lozinku na ovom poslužitelju. Najprije je izradite.
+error_wrong_key|Ovaj ključ pripada drugom računu.
+error_expired|Prijava je trajala predugo. Ponovno unesite lozinku.
+error_format|Ova datoteka nije ključ za Entity.
+error_node|Poslužitelj nije dostupan. Pokušajte ponovno.
+key_saved|Ključ je spremljen
+password_changed|Lozinka je promijenjena. Ostali uređaji su odjavljeni.
+signed_out|Odjavljeni ste
+signed_out_offline|Odjavljeni ste na ovom uređaju. Poslužitelj nije bio dostupan za završetak sesije.
+device_pin|PIN uređaja
+pin_on|Uključeno
+pin_off_state|Isključeno
+pin_setup_title|Postavi PIN uređaja
+pin_change_title|Promijeni PIN uređaja
+unlock_title|Otključaj Entity
+pin_intro|Otključava Entity na ovom uređaju. Nakon 5 pogrešnih PIN-ova ovaj će uređaj ponovno trebati vašu datoteku ključa.
+pin|PIN
+pin_confirm|Potvrdi PIN
+pin_current|Trenutačni PIN
+pin_new|Novi PIN
+set_pin|Postavi PIN
+save_pin|Spremi PIN
+turn_off_pin|Isključi PIN
+unlock|Otključaj
+forgot_pin|Zaboravili ste PIN?
+pin_recovery_title|Zaboravljen PIN uređaja
+pin_recovery_message|Uvezite datoteku ključa kako biste ovaj račun ponovno koristili ovdje. PIN se tada isključuje.
+locked_message|Unesite PIN uređaja kako biste koristili ovaj račun.
+error_pin|Pogrešan PIN. Preostali pokušaji: %s
+error_pin_format|Koristite od 4 do 12 znamenki.
+error_pin_mismatch|PIN-ovi se ne podudaraju.
+error_device|Ovaj uređaj trenutačno ne može spremiti PIN. Pokušajte ponovno.
+pin_locked|Previše pogrešnih PIN-ova. Uvezite datoteku ključa kako biste ovaj račun ponovno koristili ovdje.
+pin_set|PIN je postavljen
+pin_changed|PIN je promijenjen
+pin_off|PIN je isključen

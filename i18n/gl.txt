@@ -16,22 +16,12 @@ account_guest|Non hai conta neste dispositivo
 account_local|Conta gardada neste dispositivo
 account_create|Crear conta
 account_sign_out|Pechar sesión
-account_create_message|Crear unha nova conta?
-account_sign_out_message|Fai primeiro unha copia de seguranza da túa chave. Sen unha copia de seguranza ou outro dispositivo no que iniciase sesión non poderás iniciar sesión de novo.
 account_changed|A conta seleccionada cambiou. Volve abrir esta pantalla antes de continuar.
 account_read_error|Non se puido ler nin validar a conta gardada. Os seus ficheiros foron gardados.
 account_write_error|Non se puido gardar o cambio da conta.
 cancel|Cancelar
-backup_title|Facer unha copia de seguranza da conta
 backup_password|Contrasinal
-backup_repeat|Repita o contrasinal
-backup_policy|Use polo menos 8 caracteres, unha letra minúscula e un número.
-backup_prepare|Prepara a copia de seguridade
-backup_confirm|Queres restaurar esta conta?
-backup_ready|Listo para gardar
-backup_saved|Gardouse a copia de seguranza
 backup_working|Traballando...
-backup_error|Non se puido completar a operación. Comproba o ficheiro e o contrasinal e téntao de novo.
 nodes|Nodos
 node_add|Engadir un nodo
 node_address|Enderezo do nodo
@@ -39,10 +29,6 @@ node_default|Nodo predeterminado
 node_make_default|Definir como predeterminado
 node_remove|Eliminar o nodo
 node_invalid|Enderezo do nodo incorrecto
-backup_online_absent|Non hai copia de seguranza en liña
-backup_online_check|Comprobar a copia de seguranza en liña
-backup_online_remove|Eliminar a copia de seguranza en liña
-backup_status_error|Non se puido comprobar a copia de seguranza en liña.
 backup_code_invalid|Código non válido.
 backup_code_wait|Demasiados intentos. Téntao de novo máis tarde.
 sign_in|Iniciar sesión
@@ -62,3 +48,74 @@ look_size|Tamaño do texto
 look_contrast|Alto contraste
 look_motion|Reducir o movemento
 look_reset|Restablecer o tema
+server|Servidor
+name_or_id|Nome de usuario ou ID da conta
+show|Amosar
+hide|Ocultar
+show_password|Amosar o contrasinal
+hide_password|Ocultar o contrasinal
+need_key_title|Trae a túa chave privada
+need_key_message|Contrasinal aceptado. Importa a túa chave para abrir os teus datos neste dispositivo.
+back_to_sign_in|Volver ao inicio de sesión
+import_choose|Escolle o teu ficheiro de chave de Entity.
+import_file|Ficheiro seleccionado
+import_confirm|Usar esta chave
+key_file_password|Contrasinal do ficheiro
+export_key|Exportar a chave privada
+export_note|Calquera persoa que teña o ficheiro pode usar a túa identidade.
+change_password|Cambiar o contrasinal
+current_password|Contrasinal actual
+new_password|Contrasinal novo
+save_password|Gardar o contrasinal
+two_factor_title|Verificar o inicio de sesión
+two_factor_code|Código do autenticador ou de recuperación
+verify|Verificar
+sign_out_title|Pechar sesión?
+sign_out_kept|A sincronización detense neste dispositivo. A túa chave queda aquí, protexida.
+device_group|Neste dispositivo
+error_origin|Introduce un enderezo de servidor, como https://api.waozi.xyz.
+error_name|Usa de 4 a 32 letras, díxitos ou guións baixos, ou un ID de conta de 64 caracteres.
+error_password_text|Usa un contrasinal de 1024 bytes como máximo.
+error_password|O nome de usuario ou o contrasinal non son correctos.
+error_file_password|O contrasinal do ficheiro non é correcto.
+error_unavailable|Este servidor aínda non ofrece inicio de sesión con contrasinal. Non cambiou nada neste dispositivo.
+error_username_taken|Ese nome de usuario non está dispoñible.
+error_username_premium|Ese nome de usuario hai que compralo á parte. Escolle outro.
+error_username_mismatch|Esta conta xa ten outro nome de usuario.
+error_password_exists|Esta conta xa ten contrasinal neste servidor. Inicia sesión no seu lugar.
+error_no_password|Esta conta aínda non ten contrasinal neste servidor. Crea un primeiro.
+error_wrong_key|Esta chave pertence a outra conta.
+error_expired|O inicio de sesión tardou demasiado. Introduce de novo o contrasinal.
+error_format|Este ficheiro non é unha chave de Entity.
+error_node|Non se puido contactar co servidor. Téntao de novo.
+key_saved|Chave gardada
+password_changed|Contrasinal cambiado. Pechouse a sesión nos outros dispositivos.
+signed_out|Sesión pechada
+signed_out_offline|Sesión pechada neste dispositivo. Non se puido contactar co servidor para rematar a sesión.
+device_pin|PIN do dispositivo
+pin_on|Activado
+pin_off_state|Desactivado
+pin_setup_title|Definir o PIN do dispositivo
+pin_change_title|Cambiar o PIN do dispositivo
+unlock_title|Desbloquear Entity
+pin_intro|Desbloquea Entity neste dispositivo. Despois de 5 PIN incorrectos, este dispositivo volverá necesitar o teu ficheiro de chave.
+pin|PIN
+pin_confirm|Confirmar o PIN
+pin_current|PIN actual
+pin_new|PIN novo
+set_pin|Definir o PIN
+save_pin|Gardar o PIN
+turn_off_pin|Desactivar o PIN
+unlock|Desbloquear
+forgot_pin|Esqueciches o PIN?
+pin_recovery_title|PIN do dispositivo esquecido
+pin_recovery_message|Importa o teu ficheiro de chave para volver usar esta conta aquí. Despois desactivarase o PIN.
+locked_message|Introduce o PIN do dispositivo para usar esta conta.
+error_pin|PIN incorrecto. Intentos restantes: %s
+error_pin_format|Usa de 4 a 12 díxitos.
+error_pin_mismatch|Os PIN non coinciden.
+error_device|Este dispositivo non pode gardar un PIN agora. Téntao de novo.
+pin_locked|Demasiados PIN incorrectos. Importa o teu ficheiro de chave para volver usar esta conta aquí.
+pin_set|PIN definido
+pin_changed|PIN cambiado
+pin_off|PIN desactivado

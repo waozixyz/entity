@@ -16,22 +16,12 @@ account_guest|Kont ebet war an dafariad-mañ
 account_local|Kont enrollet war an dafariad-mañ
 account_create|Krouiñ ur gont
 account_sign_out|Dilemel
-account_create_message|Krouiñ ur gont nevez ?
-account_sign_out_message|Gwarezit ho alc'hwez da gentañ. Hep ur gwarez pe un urzhiataer kevreet all n'hallit ket kevreañ en-dro.
 account_changed|Cheñchet eo bet ar gont diuzet. Digeriñ ar skramm-mañ en-dro a-raok kenderc'hel.
 account_read_error|N'haller ket lenn pe kadarnaat ar gont enrollet. Miret eo bet e restroù.
 account_write_error|N'haller ket enrollañ ar c'hemm kont.
 cancel|Nullañ
-backup_title|Gont gwareziñ
 backup_password|Ger-tremen
-backup_repeat|Adlavaret ar ger-tremen
-backup_policy|Implijout 8 arouezenn da nebeutañ, ul lizherenn vihan hag un niver.
-backup_prepare|Prientiñ an enrolladenn
-backup_confirm|Adderaouekaat ar gont-mañ ?
-backup_ready|Prest da enrollañ
-backup_saved|Enrollet eo bet an enrolladenn
 backup_working|O labourat…
-backup_error|N'eo ket bet gallet echuiñ an oberiadenn. Gwiriit ar restr hag ar ger-tremen, ha klaskit en-dro.
 nodes|Skoulmoù
 node_add|Ouzhpennañ ur skoulm
 node_address|Chomlec’h ar skoulm
@@ -39,10 +29,6 @@ node_default|Skoulm dre ziouer
 node_make_default|Lakaat dre ziouer
 node_remove|Dilemel ar skoulm
 node_invalid|Chomlec’h skoulm didalvoudek
-backup_online_absent|Eilad saveteet ebet enlinenn
-backup_online_check|Gwiriañ an eilad saveteet enlinenn
-backup_online_remove|Dilemel an eilad saveteet enlinenn
-backup_status_error|Ne c’haller ket gwiriaiñ an eilad saveteet enlinenn.
 backup_code_invalid|Kod direizh.
 backup_code_wait|Re a daolioù-esae. Klaskit en-dro diwezhatoc'h.
 sign_in|Kevreañ
@@ -62,3 +48,74 @@ look_size|Ment an destenn
 look_contrast|Dargemm kreñv
 look_motion|Digreskiñ ar fiñvoù
 look_reset|Adderaouekaat an neuz
+server|Servijer
+name_or_id|Anv implijer pe naoudi ar gont
+show|Diskouez
+hide|Kuzhat
+show_password|Diskouez ar ger-tremen
+hide_password|Kuzhat ar ger-tremen
+need_key_title|Degasit hoc'h alc'hwez prevez
+need_key_message|Ger-tremen degemeret. Enporzhiit hoc'h alc'hwez evit digeriñ ho roadennoù war ar benveg-mañ.
+back_to_sign_in|Distreiñ d'ar c'hevreañ
+import_choose|Dibabit ho restr alc'hwez Entity.
+import_file|Restr dibabet
+import_confirm|Implijout an alc'hwez-mañ
+key_file_password|Ger-tremen ar restr
+export_key|Ezporzhiañ an alc'hwez prevez
+export_note|Forzh piv en deus ar restr a c'hall implijout hoc'h identelezh.
+change_password|Kemmañ ar ger-tremen
+current_password|Ger-tremen bremanel
+new_password|Ger-tremen nevez
+save_password|Enrollañ ar ger-tremen
+two_factor_title|Gwiriañ ar c'hevreañ
+two_factor_code|Kod an dilesaer pe kod adtapout
+verify|Gwiriañ
+sign_out_title|Digevreañ?
+sign_out_kept|Paouez a ra ar goubredañ war ar benveg-mañ. Chom a ra hoc'h alc'hwez amañ, gwarezet.
+device_group|War ar benveg-mañ
+error_origin|Roit chomlec'h ur servijer, evel https://api.waozi.xyz.
+error_name|Implijit eus 4 da 32 lizherenn, sifr pe barrennig izel, pe un naoudi kont 64 arouezenn.
+error_password_text|Implijit ur ger-tremen 1024 eizhbit d'ar muiañ.
+error_password|N'eo ket reizh an anv implijer pe ar ger-tremen.
+error_file_password|N'eo ket reizh ger-tremen ar restr.
+error_unavailable|Ne ginnig ket ar servijer-mañ ar c'hevreañ gant ger-tremen c'hoazh. Netra n'eo bet kemmet war ar benveg-mañ.
+error_username_taken|N'eo ket hegerz an anv implijer-se.
+error_username_premium|Ret eo prenañ an anv implijer-se a-ziforc'h. Dibabit unan all.
+error_username_mismatch|Un anv implijer all en deus ar gont-mañ dija.
+error_password_exists|Ur ger-tremen en deus ar gont-mañ war ar servijer-mañ dija. Kevreit kentoc'h.
+error_no_password|N'en deus ar gont-mañ ger-tremen ebet war ar servijer-mañ c'hoazh. Krouit unan da gentañ.
+error_wrong_key|D'ur gont all eo an alc'hwez-mañ.
+error_expired|Re hir eo bet ar c'hevreañ. Roit ho ker-tremen en-dro.
+error_format|N'eo ket ar restr-mañ un alc'hwez Entity.
+error_node|N'haller ket tizhout ar servijer. Klaskit en-dro.
+key_saved|Alc'hwez enrollet
+password_changed|Ger-tremen kemmet. Digevreet eo bet ar benvegoù all.
+signed_out|Digevreet
+signed_out_offline|Digevreet war ar benveg-mañ. N'eus ket bet gallet tizhout ar servijer evit echuiñ an estez.
+device_pin|PIN ar benveg
+pin_on|Enaouet
+pin_off_state|Lazhet
+pin_setup_title|Termeniñ PIN ar benveg
+pin_change_title|Kemmañ PIN ar benveg
+unlock_title|Dibrennañ Entity
+pin_intro|Dibrennañ a ra Entity war ar benveg-mañ. Goude 5 PIN fall, ezhomm en do ar benveg-mañ eus ho restr alc'hwez en-dro.
+pin|PIN
+pin_confirm|Kadarnaat ar PIN
+pin_current|PIN bremanel
+pin_new|PIN nevez
+set_pin|Termeniñ ar PIN
+save_pin|Enrollañ ar PIN
+turn_off_pin|Lazhañ ar PIN
+unlock|Dibrennañ
+forgot_pin|Ankouaet ar PIN?
+pin_recovery_title|PIN ar benveg ankouaet
+pin_recovery_message|Enporzhiit ho restr alc'hwez evit implijout ar gont-mañ amañ en-dro. Lazhet e vo ar PIN goude.
+locked_message|Roit PIN ar benveg evit implijout ar gont-mañ.
+error_pin|PIN fall. Klaskoù a chom: %s
+error_pin_format|Implijit eus 4 da 12 sifr.
+error_pin_mismatch|Ne glot ket ar PINoù.
+error_device|Ne c'hall ket ar benveg-mañ mirout ur PIN bremañ. Klaskit en-dro.
+pin_locked|Re a PINoù fall. Enporzhiit ho restr alc'hwez evit implijout ar gont-mañ amañ en-dro.
+pin_set|PIN termenet
+pin_changed|PIN kemmet
+pin_off|PIN lazhet

@@ -16,22 +16,12 @@ account_guest|Sellel seadmel pole kontot
 account_local|Sellesse seadmesse salvestatud konto
 account_create|Loo konto
 account_sign_out|Logi välja
-account_create_message|Kas luua uus konto?
-account_sign_out_message|Varundage esmalt võti. Ilma varukoopiata või muu sisselogitud seadmeta ei saa te uuesti sisse logida.
 account_changed|Valitud konto muutus. Enne jätkamist avage see ekraan uuesti.
 account_read_error|Salvestatud kontot ei õnnestunud lugeda ega kinnitada. Selle toimikud on säilinud.
 account_write_error|Konto muudatust ei õnnestunud salvestada.
 cancel|Tühista
-backup_title|Varunda konto
 backup_password|Parool
-backup_repeat|Korda parooli
-backup_policy|Kasutage vähemalt 8 tähemärki, väiketähti ja numbrit.
-backup_prepare|Valmistage ette varukoopia
-backup_confirm|Kas taastada see konto?
-backup_ready|Salvestamiseks valmis
-backup_saved|Varukoopia salvestatud
 backup_working|Töötab…
-backup_error|Toimingut ei saanud lõpule viia. Kontrollige faili ja parooli ning proovige uuesti.
 nodes|Sõlmed
 node_add|Lisa sõlm
 node_address|Sõlme aadress
@@ -39,10 +29,6 @@ node_default|Vaikesõlm
 node_make_default|Määra vaikimisi
 node_remove|Eemalda sõlm
 node_invalid|Vigane sõlme aadress
-backup_online_absent|Veebivarukoopia puudub
-backup_online_check|Kontrolli veebivarukoopiat
-backup_online_remove|Kustuta veebivarukoopia
-backup_status_error|Veebivarukoopia kontrollimine nurjus.
 backup_code_invalid|Vale kood.
 backup_code_wait|Liiga palju katseid. Proovi hiljem uuesti.
 sign_in|Logi sisse
@@ -62,3 +48,74 @@ look_size|Teksti suurus
 look_contrast|Suur kontrast
 look_motion|Vähenda liikumist
 look_reset|Lähtesta kujundus
+server|Server
+name_or_id|Kasutajanimi või konto ID
+show|Näita
+hide|Peida
+show_password|Näita parooli
+hide_password|Peida parool
+need_key_title|Too oma privaatvõti
+need_key_message|Parool on vastu võetud. Impordi oma võti, et avada oma andmed selles seadmes.
+back_to_sign_in|Tagasi sisselogimise juurde
+import_choose|Vali oma Entity võtmefail.
+import_file|Valitud fail
+import_confirm|Kasuta seda võtit
+key_file_password|Faili parool
+export_key|Ekspordi privaatvõti
+export_note|Igaüks, kellel on see fail, saab kasutada sinu identiteeti.
+change_password|Muuda parooli
+current_password|Praegune parool
+new_password|Uus parool
+save_password|Salvesta parool
+two_factor_title|Kinnita sisselogimine
+two_factor_code|Autentimisrakenduse kood või taastekood
+verify|Kinnita
+sign_out_title|Kas logida välja?
+sign_out_kept|Sünkroonimine selles seadmes peatub. Sinu võti jääb siia, kaitstuna.
+device_group|Selles seadmes
+error_origin|Sisesta serveri aadress, näiteks https://api.waozi.xyz.
+error_name|Kasuta 4 kuni 32 tähte, numbrit või alakriipsu või 64-märgilist konto ID-d.
+error_password_text|Kasuta parooli, mis on kuni 1024 baiti.
+error_password|Kasutajanimi või parool on vale.
+error_file_password|Faili parool on vale.
+error_unavailable|See server ei toeta veel parooliga sisselogimist. Selles seadmes ei muutunud midagi.
+error_username_taken|See kasutajanimi pole saadaval.
+error_username_premium|See kasutajanimi tuleb eraldi osta. Vali mõni teine.
+error_username_mismatch|Sellel kontol on juba teine kasutajanimi.
+error_password_exists|Sellel kontol on selles serveris juba parool. Logi selle asemel sisse.
+error_no_password|Sellel kontol pole selles serveris veel parooli. Loo see kõigepealt.
+error_wrong_key|See võti kuulub teisele kontole.
+error_expired|Sisselogimine võttis liiga kaua aega. Sisesta parool uuesti.
+error_format|See fail pole Entity võti.
+error_node|Serveriga ei saadud ühendust. Proovi uuesti.
+key_saved|Võti salvestatud
+password_changed|Parool muudetud. Teised seadmed logiti välja.
+signed_out|Välja logitud
+signed_out_offline|Selles seadmes välja logitud. Serveriga ei saadud ühendust, et seanss lõpetada.
+device_pin|Seadme PIN-kood
+pin_on|Sees
+pin_off_state|Väljas
+pin_setup_title|Määra seadme PIN-kood
+pin_change_title|Muuda seadme PIN-koodi
+unlock_title|Ava Entity
+pin_intro|Avab Entity selles seadmes. Pärast 5 valet PIN-koodi vajab see seade uuesti sinu võtmefaili.
+pin|PIN-kood
+pin_confirm|Kinnita PIN-kood
+pin_current|Praegune PIN-kood
+pin_new|Uus PIN-kood
+set_pin|Määra PIN-kood
+save_pin|Salvesta PIN-kood
+turn_off_pin|Lülita PIN-kood välja
+unlock|Ava lukk
+forgot_pin|Unustasid PIN-koodi?
+pin_recovery_title|Seadme PIN-kood ununes
+pin_recovery_message|Impordi oma võtmefail, et seda kontot siin uuesti kasutada. Seejärel lülitatakse PIN-kood välja.
+locked_message|Selle konto kasutamiseks sisesta seadme PIN-kood.
+error_pin|Vale PIN-kood. Katseid alles: %s
+error_pin_format|Kasuta 4 kuni 12 numbrit.
+error_pin_mismatch|PIN-koodid ei ühti.
+error_device|See seade ei saa praegu PIN-koodi hoida. Proovi uuesti.
+pin_locked|Liiga palju valesid PIN-koode. Impordi oma võtmefail, et seda kontot siin uuesti kasutada.
+pin_set|PIN-kood määratud
+pin_changed|PIN-kood muudetud
+pin_off|PIN-kood välja lülitatud

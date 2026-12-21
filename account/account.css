@@ -17,17 +17,6 @@
   white-space: nowrap;
 }
 
-.entity-recovery-form {
-  display: flex;
-  flex-direction: column;
-}
-.entity-recovery-form label {
-  display: block;
-  margin-top: 12px;
-}
-.entity-recovery-form input {
-  width: 100%;
-}
 .entity-dialog-wide {
   width: 100%;
   box-sizing: border-box;
@@ -35,4 +24,55 @@
 }
 .entity-account-name {
   margin: 4px 0 0;
+}
+.entity-account-group {
+  margin-top: 16px;
+}
+.entity-account-group h3 {
+  margin: 0;
+  font-size: var(--mui-font-14);
+  font-weight: 600;
+}
+.entity-server-origin {
+  margin: 2px 0 0;
+  color: var(--mui-text-secondary);
+  font-size: var(--mui-font-12);
+  overflow-wrap: anywhere;
+}
+.entity-account-note {
+  margin: 0;
+  color: var(--mui-text-secondary);
+  font-size: var(--mui-font-12);
+}
+.entity-server-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.entity-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.entity-field input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.entity-field-control {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.entity-field-control input {
+  flex: 1;
+  min-width: 0;
+}
+.entity-field-reveal {
+  flex: none;
+}
+.entity-server-chosen {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 12px;
 }

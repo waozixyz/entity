@@ -149,59 +149,67 @@ Entity store or provide cross-process compare-and-swap.
 Node-origin validation lives in the `ziran/mesh/origin` package entry so
 profile editing and account transport use the same origin contract.
 
-`account/store.ts` accepts removable private documents and an explicit key
-provider. It validates the original `account-key-v1` format, prepares the target
-profile before writing the selected `account.key`, and rejects stale account
-actions. Copying a guest profile requires the displayed choice. Sign-out removes
-the selected key while retaining guest and owner profiles. Corrupt data and IO
-failures remain explicit; account changes are not multi-document transactions.
-The store supports validated restoration and keeps the current private
-`self_context` in the same key document. Selecting the same account retains that
-context unless the caller supplies a replacement; restoring a recovery document
-uses its authenticated context. Invalid context is rejected before profile or
-key writes. `account/backup.ts` prepares encrypted exports and restores with the
-shared asynchronous backup operation. It captures the starting account, checks a
-caller-supplied scope guard while polling and before delivery/selection, exposes
-encrypted export text and the recovered public identity, and requires an
-explicit commit after decryption. Failed writes retain the prepared restoration
-for retry; completed commits are idempotent. Callers invalidate the guard on any
-account/store lifecycle change, including switching away and back to the same
-owner. Export preparation and file saving are separate actions so the browser's
-save picker can run from a fresh user gesture. `account/recovery-state.ts` and
-`account/recovery-view.tsx` provide the cancellable password, file selection,
-backup saving and confirmed restoration dialogs. Password fields clear when
-preparation starts or the dialog closes. Switching account/store scope cancels
-in-flight work; leaving the profile screen also cancels its dialog. New backups
-require the original password policy; existing backups accept their original
-password. `account/key-file.ts` opens every key backup Entity and Inbe
-have written: plain `account-key-v1` and `ksync-account-key-v1` text, its JSON
-`exported_key` form, PBKDF2 `ksync-account-key-v2` and `mesh-account-key-v3`
-files, and Argon2id `waozi-account-backup-v3` backups. Plain files restore
-without a password. One sign-in dialog takes a username and password for an
-online backup and imports a key file in place. File and account write failures stay visible and support retry.
-Opening these controls preserves unsaved profile edits. Embedded hosts opt in
-with `connectRecovery`; the standalone composition supplies the optional
-Argon2id, signing, text-file and Mesh transport providers. The online backup
-actions use the profile's preferred node and display its origin. Saving signs
-in using the installation's shared client ID and sends the sealed backup and
-password verifier. Restoring accepts a username or public ID, derives the proof
-locally and checks the restored key's identity before asking the user to select
-it. The node stores the backup for that account, and the device retains the
-password only while starting local derivation. A successful backup from the
-sign-out dialog returns to the explicit sign-out confirmation.
+`account/store.ts` accepts removable private documents, an explicit key
+provider and an optional device vault. It validates the original
+`account-key-v1` format, prepares the target profile before writing the
+selected `account.key`, and rejects stale account actions. Copying a guest
+profile requires the displayed choice. Corrupt data and IO failures remain
+explicit; account changes are not multi-document transactions. The store keeps
+the private `self_context` in the same key document; selecting the same account
+retains it unless the caller supplies a replacement. Switching to another
+identity and signing out keep the previous key in the inactive slot
+(`account/retained.ts`, `account-retained.json`) with all owner data. With a
+device vault every entry there is sealed under the device key.
 
-`account/backup-management.ts` requests signed backup status for the selected
-account and preferred node. It refreshes while the backup dialog is open and
-shows the last confirmed state. Removal requires confirmation for that node.
-The dialog checks status again before offering removal after an ambiguous
-response. Closing the dialog or changing account or node invalidates pending
-work and clears the dialog’s in-memory bearer. Encrypted local files use the
-same independent account recovery controls.
+`account/server.ts` is the account controller; `account/server-view.tsx` and
+`account/section.tsx` show it. It uses the Mesh password credential
+(`ziran/mesh/password`) only on nodes that list `account-password-v1`.
 
-When Mesh requires a second factor for a backup login, Entity accepts a
-six-digit authenticator code or a Mesh recovery code. A rejected code clears
-the entry and leaves the same action available for an explicit retry. Switching
-the selected account or node discards the pending challenge and code.
+- **Create or connect.** One form takes the server, a username and a password.
+  An identity already on the device keeps its key, alias, profile and records,
+  and its alias is shown read-only. A new identity is saved with its salt and
+  operation ID in `account-enrollment.json` before the first network write, so
+  a retry after a dropped response or a username collision reuses it. The key
+  is selected only after the node confirms.
+- **Sign in and add a device.** The password check returns a five-minute,
+  single-use grant bound to the origin, account and installation. The grant
+  selects nothing and starts no sync. Entity then uses the selected or retained
+  key for that account, or asks for its key file, accepting only a file with the
+  verified public ID. The signed login carries the grant and any 2FA code. The
+  key is selected afterwards, and the first sync pulls before publishing.
+- **Key import and export.** Export opens the native save picker directly
+  with the released unencrypted `account-key-v1` recovery document. Import reads
+  every format `account/key-file.ts` knows: plain `account-key-v1` and
+  `ksync-account-key-v1`, the JSON `exported_key` form, PBKDF2
+  `ksync-account-key-v2` and `mesh-account-key-v3`, and Argon2id
+  `waozi-account-backup-v3`. It asks for a file password only for encrypted
+  files and shows the public ID before switching.
+- **Change password.** Takes the current and new password, a fresh signature
+  and 2FA. The node clears outstanding grants and signs out other devices. The
+  key, alias, records and PIN stay.
+- **Sign out.** Clears the sync session at once, keeps the key in the inactive
+  slot and revokes this device's Mesh session when the node answers. Offline,
+  it reports that the session could not be ended on the server.
+
+The device PIN (`account/pin.ts`) is off by default. `account/device-key.ts`
+gets a 32-byte device key from `ziran/device-secret`: the Linux Secret Service
+or an Android Keystore-wrapped file. Entity asks for it only once the account
+settings, a PIN or a sign-out need it. Without the key there is no PIN. Setting a
+PIN seals `account.key` under the device key; the PIN check is sealed the same
+way. The PIN only unlocks the key in the current process and never derives or
+wraps it. A locked selection keeps its owner, but nothing can sign or sync until
+the PIN is entered. Export asks for the PIN again. The PIN stays with its
+identity across sign-out, so returning with the retained key asks for it.
+Five wrong PINs remove the sealed key and its retained copy. Profiles and
+records stay, and the device needs the key file again. A forgotten PIN is
+replaced by importing the key file, which turns the PIN off.
+
+Entity no longer creates, uploads, checks or removes server copies, and it no
+longer restores from them. Existing copies and their routes stay on the node,
+and `account/encrypted/backup*` still read v3 files.
+
+`account.test.ts` runs these flows offline against a simulated node with real
+ML-DSA-44 keys and Argon2id: `../../ziran/ziran run account.test.ts`.
 
 `pictures/choice.ts` keeps the original public profile numbers, older node
 numbers, deterministic initial choices, and pending-choice adoption rules.

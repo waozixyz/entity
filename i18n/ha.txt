@@ -16,22 +16,12 @@ account_guest|Babu lissafi akan wannan na'urar
 account_local|Ajiye asusu akan wannan na'urar
 account_create|Ƙirƙiri asusu
 account_sign_out|Fita
-account_create_message|Ƙirƙiri sabon asusu?
-account_sign_out_message|Ajiye maɓallinku tukuna. Ba tare da wariyar ajiya ko wata na'urar da aka sa hannu ba ba za ku iya shiga ba.
 account_changed|An canza asusun da aka zaɓa. Sake buɗe wannan allon kafin a ci gaba.
 account_read_error|Ba a iya karantawa ko inganta asusun da aka ajiye ba. An adana fayilolinsa.
 account_write_error|Ba a iya ajiye canjin asusun ba.
 cancel|Soke
-backup_title|Ajiye asusu
 backup_password|Kalmar sirri
-backup_repeat|Maimaita kalmar sirri
-backup_policy|Yi amfani da aƙalla haruffa 8, ƙaramin harafi da lamba.
-backup_prepare|Shirya madadin
-backup_confirm|Maida wannan asusun?
-backup_ready|Shirye don ajiyewa
-backup_saved|Ajiyayyen Ajiyayyen
 backup_working|Yana aiki…
-backup_error|An kasa kammala aikin. Duba fayil ɗin da kalmar wucewa, sannan a sake gwadawa.
 nodes|Node-node
 node_add|Ƙara node
 node_address|Adireshin node
@@ -39,10 +29,6 @@ node_default|Node na asali
 node_make_default|Saita a matsayin na asali
 node_remove|Cire node
 node_invalid|Adireshin node bai inganta ba
-backup_online_absent|Babu kwafin ajiya a intanet
-backup_online_check|Duba kwafin ajiya a intanet
-backup_online_remove|Goge kwafin ajiya a intanet
-backup_status_error|An kasa duba kwafin ajiya a intanet.
 backup_code_invalid|Lambar ba ta inganta ba.
 backup_code_wait|An yi ƙoƙari da yawa. Sake gwadawa daga baya.
 sign_in|Shiga
@@ -62,3 +48,74 @@ look_size|Girman rubutu
 look_contrast|Babban bambanci
 look_motion|Rage motsi
 look_reset|Sake saita jigo
+server|Sabar
+name_or_id|Sunan mai amfani ko ID na asusu
+show|Nuna
+hide|Ɓoye
+show_password|Nuna kalmar sirri
+hide_password|Ɓoye kalmar sirri
+need_key_title|Kawo maɓallinka na sirri
+need_key_message|An karɓi kalmar sirri. Shigo da maɓallinka don buɗe bayananka a wannan na'urar.
+back_to_sign_in|Koma zuwa shiga
+import_choose|Zaɓi fayil ɗin maɓallinka na Entity.
+import_file|Fayil ɗin da aka zaɓa
+import_confirm|Yi amfani da wannan maɓalli
+key_file_password|Kalmar sirrin fayil
+export_key|Fitar da maɓalli na sirri
+export_note|Duk wanda ke da fayil ɗin zai iya amfani da asalinka.
+change_password|Canza kalmar sirri
+current_password|Kalmar sirri ta yanzu
+new_password|Sabuwar kalmar sirri
+save_password|Ajiye kalmar sirri
+two_factor_title|Tabbatar da shiga
+two_factor_code|Lambar tantancewa ko lambar dawowa
+verify|Tabbatar
+sign_out_title|Fita?
+sign_out_kept|Daidaitawa za ta tsaya a wannan na'urar. Maɓallinka zai ci gaba da zama a nan, a kare.
+device_group|A wannan na'urar
+error_origin|Shigar da adireshin sabar, kamar https://api.waozi.xyz.
+error_name|Yi amfani da haruffa, lambobi ko layin ƙasa 4 zuwa 32, ko ID na asusu mai haruffa 64.
+error_password_text|Yi amfani da kalmar sirri da ba ta wuce bytes 1024 ba.
+error_password|Sunan mai amfani ko kalmar sirri ba daidai ba ne.
+error_file_password|Kalmar sirrin fayil ba daidai ba ce.
+error_unavailable|Wannan sabar ba ta bayar da shiga da kalmar sirri ba tukuna. Babu abin da ya canza a wannan na'urar.
+error_username_taken|Wannan sunan mai amfani ba ya samuwa.
+error_username_premium|Dole a sayi wannan sunan mai amfani daban. Zaɓi wani.
+error_username_mismatch|Wannan asusun yana da wani sunan mai amfani daban.
+error_password_exists|Wannan asusun yana da kalmar sirri a wannan sabar tuni. Shiga kawai.
+error_no_password|Wannan asusun ba shi da kalmar sirri a wannan sabar tukuna. Ƙirƙiri ɗaya da farko.
+error_wrong_key|Wannan maɓallin na wani asusu ne daban.
+error_expired|Shiga ya ɗauki lokaci mai tsawo. Sake shigar da kalmar sirrinka.
+error_format|Wannan fayil ba maɓallin Entity ba ne.
+error_node|Ba a iya isa ga sabar ba. Sake gwadawa.
+key_saved|An ajiye maɓalli
+password_changed|An canza kalmar sirri. An fitar da sauran na'urori.
+signed_out|An fita
+signed_out_offline|An fita a wannan na'urar. Ba a iya isa ga sabar don kammala zaman ba.
+device_pin|PIN na na'ura
+pin_on|A kunne
+pin_off_state|A kashe
+pin_setup_title|Saita PIN na na'ura
+pin_change_title|Canza PIN na na'ura
+unlock_title|Buɗe Entity
+pin_intro|Yana buɗe Entity a wannan na'urar. Bayan PIN 5 marasa daidai, wannan na'urar za ta sake buƙatar fayil ɗin maɓallinka.
+pin|PIN
+pin_confirm|Tabbatar da PIN
+pin_current|PIN na yanzu
+pin_new|Sabon PIN
+set_pin|Saita PIN
+save_pin|Ajiye PIN
+turn_off_pin|Kashe PIN
+unlock|Buɗe
+forgot_pin|Ka manta PIN?
+pin_recovery_title|An manta PIN na na'ura
+pin_recovery_message|Shigo da fayil ɗin maɓallinka don sake amfani da wannan asusun a nan. Sannan za a kashe PIN.
+locked_message|Shigar da PIN na na'ura don amfani da wannan asusun.
+error_pin|PIN ba daidai ba ne. Sauran ƙoƙari: %s
+error_pin_format|Yi amfani da lambobi 4 zuwa 12.
+error_pin_mismatch|PIN ɗin ba su daidaita ba.
+error_device|Wannan na'urar ba za ta iya riƙe PIN yanzu ba. Sake gwadawa.
+pin_locked|PIN marasa daidai sun yi yawa. Shigo da fayil ɗin maɓallinka don sake amfani da wannan asusun a nan.
+pin_set|An saita PIN
+pin_changed|An canza PIN
+pin_off|An kashe PIN

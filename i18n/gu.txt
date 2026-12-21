@@ -16,22 +16,12 @@ account_guest|આ ઉપકરણ પર કોઈ એકાઉન્ટ નથ�
 account_local|એકાઉન્ટ આ ઉપકરણ પર સાચવેલ છે
 account_create|એકાઉન્ટ બનાવો
 account_sign_out|સાઇન આઉટ કરો
-account_create_message|નવું ખાતું બનાવો?
-account_sign_out_message|પહેલા તમારી કીનો બેકઅપ લો. બેકઅપ અથવા અન્ય સાઇન-ઇન કરેલ ઉપકરણ વિના તમે પાછા સાઇન ઇન કરી શકતા નથી.
 account_changed|પસંદ કરેલ એકાઉન્ટ બદલાયું છે. ચાલુ રાખતા પહેલા આ સ્ક્રીનને ફરીથી ખોલો.
 account_read_error|સાચવેલ એકાઉન્ટ વાંચી અથવા માન્ય કરી શક્યું નથી. તેની ફાઇલો રાખવામાં આવી છે.
 account_write_error|એકાઉન્ટ ફેરફાર સાચવી શક્યા નથી.
 cancel|રદ કરો
-backup_title|બેકઅપ એકાઉન્ટ
 backup_password|પાસવર્ડ
-backup_repeat|પાસવર્ડનું પુનરાવર્તન કરો
-backup_policy|ઓછામાં ઓછા 8 અક્ષરો, એક લોઅરકેસ અક્ષર અને સંખ્યાનો ઉપયોગ કરો.
-backup_prepare|બેકઅપ તૈયાર કરો
-backup_confirm|આ એકાઉન્ટ પુનઃસ્થાપિત કરીએ?
-backup_ready|સાચવવા માટે તૈયાર
-backup_saved|બેકઅપ સાચવ્યું
 backup_working|કાર્યરત...
-backup_error|ઓપરેશન પૂર્ણ કરી શકાયું નથી. ફાઇલ અને પાસવર્ડ તપાસો, પછી ફરી પ્રયાસ કરો.
 nodes|નોડ્સ
 node_add|નોડ ઉમેરો
 node_address|નોડનું સરનામું
@@ -39,10 +29,6 @@ node_default|ડિફૉલ્ટ નોડ
 node_make_default|ડિફૉલ્ટ તરીકે સેટ કરો
 node_remove|નોડ દૂર કરો
 node_invalid|નોડનું સરનામું અમાન્ય છે
-backup_online_absent|ઑનલાઇન બૅકઅપ નથી
-backup_online_check|ઑનલાઇન બૅકઅપ તપાસો
-backup_online_remove|ઑનલાઇન બૅકઅપ કાઢી નાખો
-backup_status_error|ઑનલાઇન બૅકઅપ તપાસી શકાયું નહીં.
 backup_code_invalid|કોડ અમાન્ય છે.
 backup_code_wait|ખૂબ વધારે પ્રયાસો થયા છે. થોડી વાર પછી ફરી પ્રયાસ કરો.
 sign_in|સાઇન ઇન કરો
@@ -62,3 +48,74 @@ look_size|લખાણનું કદ
 look_contrast|વધુ કોન્ટ્રાસ્ટ
 look_motion|હલનચલન ઘટાડો
 look_reset|થીમ રીસેટ કરો
+server|સર્વર
+name_or_id|વપરાશકર્તા નામ અથવા એકાઉન્ટ ID
+show|બતાવો
+hide|છુપાવો
+show_password|પાસવર્ડ બતાવો
+hide_password|પાસવર્ડ છુપાવો
+need_key_title|તમારી ખાનગી કી લાવો
+need_key_message|પાસવર્ડ સ્વીકારાયો. આ ઉપકરણ પર તમારો ડેટા ખોલવા માટે તમારી કી આયાત કરો.
+back_to_sign_in|સાઇન ઇન પર પાછા જાઓ
+import_choose|તમારી Entity કી ફાઇલ પસંદ કરો.
+import_file|પસંદ કરેલી ફાઇલ
+import_confirm|આ કીનો ઉપયોગ કરો
+key_file_password|ફાઇલ પાસવર્ડ
+export_key|ખાનગી કી નિકાસ કરો
+export_note|જેની પાસે આ ફાઇલ હોય તે તમારી ઓળખનો ઉપયોગ કરી શકે છે.
+change_password|પાસવર્ડ બદલો
+current_password|વર્તમાન પાસવર્ડ
+new_password|નવો પાસવર્ડ
+save_password|પાસવર્ડ સાચવો
+two_factor_title|સાઇન ઇન ચકાસો
+two_factor_code|ઑથેન્ટિકેટર અથવા પુનઃપ્રાપ્તિ કોડ
+verify|ચકાસો
+sign_out_title|સાઇન આઉટ કરીએ?
+sign_out_kept|આ ઉપકરણ પર સિંક બંધ થશે. તમારી કી અહીં સુરક્ષિત રહેશે.
+device_group|આ ઉપકરણ પર
+error_origin|સર્વર સરનામું દાખલ કરો, જેમ કે https://api.waozi.xyz.
+error_name|4 થી 32 અક્ષરો, અંકો અથવા અન્ડરસ્કોર, અથવા 64 અક્ષરનો એકાઉન્ટ ID વાપરો.
+error_password_text|વધુમાં વધુ 1024 બાઇટનો પાસવર્ડ વાપરો.
+error_password|વપરાશકર્તા નામ અથવા પાસવર્ડ સાચો નથી.
+error_file_password|ફાઇલ પાસવર્ડ સાચો નથી.
+error_unavailable|આ સર્વર હજી પાસવર્ડથી સાઇન ઇનની સુવિધા આપતું નથી. આ ઉપકરણ પર કંઈ બદલાયું નથી.
+error_username_taken|તે વપરાશકર્તા નામ ઉપલબ્ધ નથી.
+error_username_premium|તે વપરાશકર્તા નામ અલગથી ખરીદવું પડશે. બીજું પસંદ કરો.
+error_username_mismatch|આ એકાઉન્ટનું પહેલેથી બીજું વપરાશકર્તા નામ છે.
+error_password_exists|આ એકાઉન્ટનો આ સર્વર પર પહેલેથી પાસવર્ડ છે. તેના બદલે સાઇન ઇન કરો.
+error_no_password|આ એકાઉન્ટનો આ સર્વર પર હજી કોઈ પાસવર્ડ નથી. પહેલાં એક બનાવો.
+error_wrong_key|આ કી બીજા એકાઉન્ટની છે.
+error_expired|સાઇન ઇનમાં ખૂબ સમય લાગ્યો. તમારો પાસવર્ડ ફરીથી દાખલ કરો.
+error_format|આ ફાઇલ Entity કી નથી.
+error_node|સર્વર સુધી પહોંચી શકાયું નથી. ફરી પ્રયાસ કરો.
+key_saved|કી સાચવી
+password_changed|પાસવર્ડ બદલાયો. અન્ય ઉપકરણો સાઇન આઉટ થયા.
+signed_out|સાઇન આઉટ થયું
+signed_out_offline|આ ઉપકરણ પર સાઇન આઉટ થયું. સત્ર સમાપ્ત કરવા સર્વર સુધી પહોંચી શકાયું નથી.
+device_pin|ઉપકરણ PIN
+pin_on|ચાલુ
+pin_off_state|બંધ
+pin_setup_title|ઉપકરણ PIN સેટ કરો
+pin_change_title|ઉપકરણ PIN બદલો
+unlock_title|Entity અનલૉક કરો
+pin_intro|આ ઉપકરણ પર Entity અનલૉક કરે છે. 5 ખોટા PIN પછી આ ઉપકરણને ફરીથી તમારી કી ફાઇલની જરૂર પડશે.
+pin|PIN
+pin_confirm|PIN કન્ફર્મ કરો
+pin_current|વર્તમાન PIN
+pin_new|નવો PIN
+set_pin|PIN સેટ કરો
+save_pin|PIN સાચવો
+turn_off_pin|PIN બંધ કરો
+unlock|અનલૉક કરો
+forgot_pin|PIN ભૂલી ગયા?
+pin_recovery_title|ઉપકરણ PIN ભૂલી ગયા
+pin_recovery_message|અહીં આ એકાઉન્ટ ફરી વાપરવા તમારી કી ફાઇલ આયાત કરો. પછી PIN બંધ થઈ જશે.
+locked_message|આ એકાઉન્ટ વાપરવા તમારો ઉપકરણ PIN દાખલ કરો.
+error_pin|ખોટો PIN. બાકી પ્રયાસો: %s
+error_pin_format|4 થી 12 અંકો વાપરો.
+error_pin_mismatch|PIN મેળ ખાતા નથી.
+error_device|આ ઉપકરણ અત્યારે PIN રાખી શકતું નથી. ફરી પ્રયાસ કરો.
+pin_locked|ઘણા બધા ખોટા PIN. અહીં આ એકાઉન્ટ ફરી વાપરવા તમારી કી ફાઇલ આયાત કરો.
+pin_set|PIN સેટ થયો
+pin_changed|PIN બદલાયો
+pin_off|PIN બંધ થયો

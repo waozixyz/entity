@@ -1,0 +1,1657 @@
+import { parseJson, signal } from "ziran";
+import { isHex } from "ziran/bytes/hex";
+import { isObject } from "ziran/json/json";
+import type { Picker, Result as FileResult } from "ziran/files/text";
+import { normalizeTwoFactorCode } from "ziran/mesh/auth";
+import { createKeys } from "ziran/mesh/keys";
+import type { KeyProvider } from "ziran/mesh/keys";
+import { startLogin } from "ziran/mesh/login";
+import type { BoundSession, Transport } from "ziran/mesh/login";
+import { nodeOrigin } from "ziran/mesh/origin";
+import {
+  passwordName,
+  passwordText,
+  startLogout,
+  startNodeCapabilities,
+  startPasswordChange,
+  startPasswordEnroll,
+  startPasswordVerify
+} from "ziran/mesh/password";
+import type { PasswordDerivation } from "ziran/mesh/password";
+import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
+import type { Recovery } from "ziran/mesh/recovery";
+import type { ClientId } from "ziran/mesh/client-id";
+import type { DocumentStorage } from "ziran/storage/documents";
+import { editNodes, profile } from "../profile/state";
+import type { BackupOperation, Derivation } from "./encrypted/backup-operation";
+import { keyFileKind, keyFileNeedsPassword, openKeyFile } from "./key-file";
+import { accountUsername, rememberAccount, signedInNotice } from "./known";
+import { validPin } from "./pin";
+import {
+  accountAction,
+  accountOwner,
+  accountSession,
+  beginAccountChange,
+  cancelAccount,
+  onAccountCancel,
+  refreshAccount,
+  requestAccount
+} from "./state";
+import type { AccountChange, AccountOperation } from "./store";
+import type { KeyVault } from "./retained";
+
+// Account management for one selected identity on one server: create or
+// connect, password sign-in that still needs the account's key, change
+// password, key import and export, and sign-out that keeps the key on this
+// device. A password grant alone never selects a key or starts sync.
+
+export interface ServerServices {
+  storage: DocumentStorage;
+  transport: Transport;
+  derivation: PasswordDerivation;
+  /** Argon2id and PBKDF2 for released encrypted key files. */
+  fileDerivation: Derivation;
+  keys: KeyProvider;
+  random: () => string;
+  client: () => ClientId;
+  /** The live session shared with profile sync. */
+  session: { value?: BoundSession };
+  now: () => number;
+  files: {
+    openText: (picker: Picker, maxBytes: number) => FileResult;
+    saveText: (picker: Picker, name: string, text: string) => FileResult;
+    poll: (id: number) => FileResult;
+    cancel: (id: number) => FileResult;
+  };
+  /** The device key; asked for when PIN or sign-out screens open. */
+  vault?: KeyVault;
+}
+
+interface Grant {
+  origin: string;
+  accountId: string;
+  alias: string;
+  grant: string;
+  expiresAt: number;
+  clientId: string;
+}
+
+interface Enrollment {
+  origin: string;
+  accountId: string;
+  username: string;
+  salt: string;
+  operationId: string;
+  /** Only for an identity created by this enrollment. */
+  recovery?: Recovery;
+}
+
+interface Operation {
+  poll: () => unknown;
+  cancel: () => unknown;
+}
+
+type Result = { state: string; error?: string; [key: string]: unknown };
+
+export const serverAvailable = signal(false);
+/** "", sign-in, sign-up, need-key, key-password, import, two-factor,
+ * change-password or sign-out. */
+export const serverScreen = signal(""),
+  serverBusy = signal(false),
+  serverError = signal(""),
+  serverNotice = signal("");
+export const originText = signal(""),
+  nameText = signal(""),
+  passwordInput = signal(""),
+  newPasswordInput = signal(""),
+  codeInput = signal(""),
+  keyPasswordInput = signal(""),
+  keyFileName = signal(""),
+  importedId = signal(""),
+  usernameLocked = signal(false),
+  enrolledHere = signal(false),
+  exporting = signal(false),
+  /** The one password field shown in clear text; cleared on every screen. */
+  revealedField = signal("");
+/** The device PIN: inputs, whether this device can hold one, and its state. */
+export const pinInput = signal(""),
+  pinNewInput = signal(""),
+  pinConfirmInput = signal(""),
+  pinAvailable = signal(false),
+  pinEnabled = signal(false),
+  pinFailures = signal(0);
+
+const enrollmentFile = "account-enrollment.json";
+const operationLimit = 600;
+let services: ServerServices | undefined;
+let operation: Operation | undefined,
+  step = "";
+let grant: Grant | undefined,
+  enrollment: Enrollment | undefined;
+let changing: { origin: string; operationId: string; newSalt: string } | undefined;
+let keyText = "",
+  opened: Recovery | undefined,
+  importFor = "",
+  fileId = 0,
+  fileMode = "";
+let session = accountSession();
+let retry = "";
+// Revocation outlives the dialog and never touches the selection.
+let revoking: Operation | undefined,
+  revokeSteps = 0;
+let pendingWrite: { write: () => boolean } | undefined;
+// PIN writes are polled here, outside account changes, so a resumed sign-in
+// or export keeps its state.
+let pinOperation: { change: AccountOperation; done: () => void } | undefined;
+// What continues after a successful PIN entry: "", "grant", "export" or "pin-change".
+let afterUnlock = "",
+  exportPicker: Picker | undefined;
+
+function clearSecrets() {
+  revealedField.value = "";
+  pinInput.value = "";
+  pinNewInput.value = "";
+  pinConfirmInput.value = "";
+  passwordInput.value = "";
+  newPasswordInput.value = "";
+  codeInput.value = "";
+  keyPasswordInput.value = "";
+  keyText = "";
+  opened = undefined;
+}
+
+function stopOperation() {
+  if (operation !== undefined) {
+    operation.cancel();
+  }
+  operation = undefined;
+  step = "";
+  if (fileId && services !== undefined) {
+    services.files.cancel(fileId);
+  }
+  fileId = 0;
+  fileMode = "";
+  exporting.value = false;
+}
+
+function reset() {
+  stopOperation();
+  clearSecrets();
+  grant = undefined;
+  enrollment = undefined;
+  changing = undefined;
+  importFor = "";
+  retry = "";
+  afterUnlock = "";
+  exportPicker = undefined;
+  pendingWrite = undefined;
+  pinOperation = undefined;
+  serverScreen.value = "";
+  serverBusy.value = false;
+  serverError.value = "";
+  keyFileName.value = "";
+  importedId.value = "";
+  usernameLocked.value = false;
+  session = undefined;
+}
+
+onAccountCancel(reset);
+
+export function connectServer(value: ServerServices) {
+  reset();
+  services = value;
+  serverAvailable.value = true;
+}
+
+function preferredNode(): string {
+  const value = profile.value;
+  return value.nodes[value.preferred] ?? "";
+}
+
+function serverFile(owner: string): string {
+  return "account-server." + owner + ".json";
+}
+
+function enrolledOrigins(owner: string): string[] {
+  const provider = services;
+  if (provider === undefined || !isHex(owner, 64)) {
+    return [];
+  }
+  const saved = provider.storage.read(serverFile(owner));
+  if (!saved.ok || saved.missing) {
+    return [];
+  }
+  const parsed = parseJson(saved.text);
+  const list =
+    parsed.ok && isObject(parsed.value) && parsed.value.version === 1
+      ? parsed.value.origins
+      : undefined;
+  const origins: string[] = [];
+  if (Array.isArray(list)) {
+    for (let i = 0; i < list.length && origins.length < 16; i++) {
+      if (typeof list[i] === "string" && nodeOrigin(list[i] as string) !== "") {
+        origins.push(list[i] as string);
+      }
+    }
+  }
+  return origins;
+}
+
+// Remember that this identity has a password on `origin`; the node stays the
+// authority, this only chooses which actions the account screen offers.
+function markEnrolled(owner: string, origin: string) {
+  const provider = services;
+  if (provider === undefined) {
+    return;
+  }
+  const origins = enrolledOrigins(owner);
+  if (origins.indexOf(origin) >= 0) {
+    return;
+  }
+  const saved = provider.storage.read(serverFile(owner));
+  if (!saved.ok) {
+    return;
+  }
+  origins.push(origin);
+  provider.storage.writeIf(
+    serverFile(owner),
+    JSON.stringify({ version: 1, origins }),
+    saved.missing ? { missing: true } : { text: saved.text }
+  );
+}
+
+/** Refreshes which server and PIN actions the account screen offers. */
+export function followServer(owner: string) {
+  const origin = preferredNode();
+  enrolledHere.value =
+    owner !== "" && origin !== "" && enrolledOrigins(owner).indexOf(origin) >= 0;
+  followPin(owner);
+}
+
+let followedOwner = "",
+  followedOrigin = "";
+
+function followPin(owner: string) {
+  const selected = session !== undefined ? session : accountSession();
+  if (selected === undefined) {
+    pinAvailable.value = false;
+    pinEnabled.value = false;
+    return;
+  }
+  const state = selected.store.pin();
+  pinAvailable.value = state.available;
+  pinEnabled.value = owner !== "" && state.owner === owner;
+  pinFailures.value = state.failures;
+}
+
+function current(): boolean {
+  if (session !== undefined && session.current()) {
+    return true;
+  }
+  reset();
+  return false;
+}
+
+function fail(error: string, screen?: string) {
+  stopOperation();
+  serverBusy.value = false;
+  serverError.value = error;
+  if (screen !== undefined) {
+    serverScreen.value = screen;
+  }
+}
+
+function begin(nextStep: string, next: Operation) {
+  operation = next;
+  step = nextStep;
+  serverBusy.value = true;
+  serverError.value = "";
+}
+
+function open(screen: string): boolean {
+  if (services === undefined) {
+    return false;
+  }
+  if (services.vault !== undefined) {
+    services.vault.want();
+  }
+  requestAccount("server");
+  if (accountAction.value !== "server") {
+    return false;
+  }
+  session = accountSession();
+  if (session === undefined) {
+    cancelAccount();
+    return false;
+  }
+  serverScreen.value = screen;
+  serverError.value = "";
+  revealedField.value = "";
+  return true;
+}
+
+function selectedKeys(): Recovery | undefined {
+  const selected = session;
+  if (selected === undefined) {
+    return undefined;
+  }
+  const read = selected.store.read();
+  return read.ok && read.keys !== undefined && read.keys.accountId === selected.owner
+    ? { keys: read.keys, context: read.context }
+    : undefined;
+}
+
+function knownAlias(owner: string): string {
+  const live = services === undefined ? undefined : services.session.value;
+  if (
+    live !== undefined &&
+    live.accountId === owner &&
+    live.value.aliasKnown &&
+    live.value.alias !== ""
+  ) {
+    return live.value.alias;
+  }
+  return owner === accountOwner.value ? accountUsername.value : "";
+}
+
+export function openSignIn() {
+  if (open("sign-in")) {
+    originText.value = preferredNode();
+    nameText.value = "";
+  }
+}
+
+export function openSignUp() {
+  if (!open("sign-up")) {
+    return;
+  }
+  originText.value = preferredNode();
+  const owner = session === undefined ? "" : session.owner;
+  const alias = owner === "" ? "" : knownAlias(owner);
+  nameText.value = alias;
+  usernameLocked.value = alias !== "";
+}
+
+export function openChangePassword() {
+  if (open("change-password")) {
+    originText.value = preferredNode();
+  }
+}
+
+export function openSignOut() {
+  open("sign-out");
+}
+
+/** The account screen for an identity is open: PIN choices need the keystore. */
+export function wantDeviceKey(): boolean {
+  if (services !== undefined && services.vault !== undefined) {
+    services.vault.want();
+  }
+  return false;
+}
+
+export function closeServer() {
+  if (pendingWrite !== undefined) {
+    return;
+  }
+  cancelAccount();
+}
+
+function clientId(): string | undefined {
+  const provider = services;
+  if (provider === undefined) {
+    return undefined;
+  }
+  const id = provider.client();
+  if (id.state === "error") {
+    fail("client");
+    return undefined;
+  }
+  return id.state === "ready" ? id.id : undefined;
+}
+
+function checkCapability(origin: string, then: string) {
+  const provider = services;
+  if (provider === undefined) {
+    return;
+  }
+  begin("capability", startNodeCapabilities({ origin }, provider.transport));
+  retry = then;
+}
+
+// Sign-in: password check, then the key, then the signed login with 2FA.
+
+export function submitSignIn() {
+  if (!current() || serverBusy.value || serverScreen.value !== "sign-in") {
+    return;
+  }
+  const origin = nodeOrigin(originText.value);
+  if (origin === "") {
+    serverError.value = "origin";
+    return;
+  }
+  if (passwordName(nameText.value) === undefined) {
+    serverError.value = "name";
+    return;
+  }
+  if (!passwordText(passwordInput.value)) {
+    serverError.value = "password-text";
+    return;
+  }
+  grant = undefined;
+  checkCapability(origin, "verify");
+}
+
+function startVerify() {
+  const provider = services,
+    client = clientId();
+  if (provider === undefined || client === undefined) {
+    if (serverError.value === "") {
+      step = "client-verify";
+    }
+    return;
+  }
+  const origin = nodeOrigin(originText.value);
+  begin(
+    "verify",
+    startPasswordVerify(
+      {
+        origin,
+        name: nameText.value,
+        password: passwordInput.value,
+        clientId: client,
+        derivation: provider.derivation
+      },
+      provider.transport
+    )
+  );
+  passwordInput.value = "";
+}
+
+function keyFor(owner: string): Recovery | undefined {
+  const selected = selectedKeys();
+  if (selected !== undefined && selected.keys.accountId === owner) {
+    return selected;
+  }
+  return session === undefined ? undefined : session.store.retained(owner);
+}
+
+function granted(result: Result) {
+  const provider = services;
+  if (provider === undefined) {
+    return;
+  }
+  const client = provider.client();
+  grant = {
+    origin: nodeOrigin(originText.value),
+    accountId: result.accountId as string,
+    alias: result.alias as string,
+    grant: result.grant as string,
+    expiresAt: result.expiresAt as number,
+    clientId: client.state === "ready" ? client.id : ""
+  };
+  const key = keyFor(grant.accountId);
+  if (key === undefined) {
+    serverBusy.value = false;
+    const selected = session;
+    // The retained key of a PIN-protected identity opens after its PIN.
+    if (selected !== undefined && selected.store.pin().owner === grant.accountId) {
+      afterUnlock = "grant";
+      serverScreen.value = "unlock";
+      return;
+    }
+    serverScreen.value = "need-key";
+    return;
+  }
+  startGrantLogin(key);
+}
+
+function grantExpired(): boolean {
+  const provider = services;
+  return (
+    grant === undefined ||
+    provider === undefined ||
+    !(provider.now() < grant.expiresAt - 5)
+  );
+}
+
+function startGrantLogin(key: Recovery) {
+  const provider = services,
+    pending = grant;
+  if (provider === undefined || pending === undefined) {
+    return;
+  }
+  if (grantExpired() || pending.clientId === "") {
+    grant = undefined;
+    fail("expired", "sign-in");
+    return;
+  }
+  opened = key;
+  const code = normalizeTwoFactorCode(codeInput.value);
+  codeInput.value = "";
+  const signer = key.keys.privateKey;
+  begin(
+    "login",
+    startLogin(
+      {
+        origin: pending.origin,
+        identity: {
+          accountId: pending.accountId,
+          publicKey: key.keys.publicKey,
+          clientId: pending.clientId,
+          restore: false
+        },
+        sign: (message: string) => {
+          const signed = provider.keys.sign(signer, message);
+          return signed.ok ? signed.signature : undefined;
+        },
+        now: provider.now,
+        twoFactor: code,
+        passwordGrant: pending.grant
+      },
+      provider.transport
+    )
+  );
+}
+
+function loggedIn(bound: BoundSession) {
+  const key = opened,
+    pending = grant,
+    selected = session,
+    provider = services;
+  if (
+    key === undefined ||
+    pending === undefined ||
+    selected === undefined ||
+    provider === undefined
+  ) {
+    return;
+  }
+  const finish = (changed: AccountChange) => {
+    if (!changed.ok) {
+      fail(changed.error === "changed" ? "changed" : "write");
+      return;
+    }
+    provider.session.value = bound;
+    if (preferredNode() !== pending.origin) {
+      preferNode(pending.origin);
+    }
+    const alias = bound.value.aliasKnown ? bound.value.alias : pending.alias;
+    rememberAccount(pending.accountId, alias);
+    signedInNotice(pending.accountId, alias);
+    markEnrolled(pending.accountId, pending.origin);
+    finished();
+  };
+  if (selected.owner === pending.accountId) {
+    finish({ ok: true, owner: pending.accountId });
+    return;
+  }
+  stopOperation();
+  serverBusy.value = true;
+  const recoveryNode = pending.origin;
+  const started = beginAccountChange(
+    () =>
+      selected.store.select(key.keys, {
+        expectedOwner: selected.owner,
+        keepProfile: false,
+        created: false,
+        recoveryNode,
+        context: key.context
+      }),
+    finish
+  );
+  if (!started) {
+    fail("changed");
+  }
+}
+
+function finished() {
+  stopOperation();
+  clearSecrets();
+  grant = undefined;
+  enrollment = undefined;
+  changing = undefined;
+  serverBusy.value = false;
+  refreshAccount();
+  followServer(accountOwner.value);
+  cancelAccount();
+}
+
+// Two-factor answers resume the step that asked for them.
+
+export function submitCode() {
+  if (!current() || serverBusy.value || serverScreen.value !== "two-factor") {
+    return;
+  }
+  if (normalizeTwoFactorCode(codeInput.value) === "") {
+    serverError.value = "two-factor-invalid";
+    return;
+  }
+  serverError.value = "";
+  if (retry === "login" && opened !== undefined) {
+    startGrantLogin(opened);
+  } else if (retry === "enroll") {
+    startEnroll();
+  } else if (retry === "change") {
+    startChange();
+  }
+}
+
+function twoFactor(error: string, resume: string): boolean {
+  if (error !== "two-factor" && error !== "two-factor-invalid" &&
+      error !== "two-factor-rate-limit") {
+    return false;
+  }
+  stopOperation();
+  serverBusy.value = false;
+  retry = resume;
+  serverScreen.value = "two-factor";
+  serverError.value = error === "two-factor" ? "" : error;
+  return true;
+}
+
+// Create or connect: the selected identity keeps its key; a new identity is
+// saved as a pending enrollment before the first network write.
+
+function readEnrollment(provider: ServerServices): Enrollment | undefined {
+  const saved = provider.storage.read(enrollmentFile);
+  if (!saved.ok || saved.missing) {
+    return undefined;
+  }
+  const parsed = parseJson(saved.text);
+  if (!parsed.ok || !isObject(parsed.value) || parsed.value.version !== 1) {
+    return undefined;
+  }
+  const value = parsed.value;
+  if (
+    typeof value.origin !== "string" ||
+    typeof value.account_id !== "string" ||
+    !isHex(value.account_id, 64) ||
+    typeof value.username !== "string" ||
+    typeof value.salt !== "string" ||
+    !isHex(value.salt, 32) ||
+    typeof value.operation_id !== "string" ||
+    !isHex(value.operation_id, 32)
+  ) {
+    return undefined;
+  }
+  const result: Enrollment = {
+    origin: value.origin,
+    accountId: value.account_id,
+    username: value.username,
+    salt: value.salt,
+    operationId: value.operation_id
+  };
+  if (typeof value.key === "string") {
+    const read = readRecovery(value.key, provider.keys);
+    if (!read.ok || read.recovery.keys.accountId !== result.accountId) {
+      return undefined;
+    }
+    result.recovery = read.recovery;
+  }
+  return result;
+}
+
+function saveEnrollment(provider: ServerServices, next: Enrollment): boolean {
+  const saved = provider.storage.read(enrollmentFile);
+  if (!saved.ok) {
+    return false;
+  }
+  const value: { [key: string]: unknown } = {
+    version: 1,
+    origin: next.origin,
+    account_id: next.accountId,
+    username: next.username,
+    salt: next.salt,
+    operation_id: next.operationId
+  };
+  if (next.recovery !== undefined) {
+    const text = writeRecovery(next.recovery);
+    if (text === undefined) {
+      return false;
+    }
+    value.key = text;
+  }
+  const write = provider.storage.writeIf(
+    enrollmentFile,
+    JSON.stringify(value),
+    saved.missing ? { missing: true } : { text: saved.text }
+  );
+  if (write === undefined) {
+    return false;
+  }
+  pendingWrite = {
+    write: () => {
+      if (write.done()) {
+        return true;
+      }
+      if (write.failed() || write.conflict()) {
+        pendingWrite = undefined;
+        fail("write");
+      }
+      return false;
+    }
+  };
+  return true;
+}
+
+function forgetEnrollment(provider: ServerServices) {
+  const saved = provider.storage.read(enrollmentFile);
+  if (saved.ok && !saved.missing) {
+    provider.storage.removeIf(enrollmentFile, { text: saved.text });
+  }
+}
+
+export function submitSignUp() {
+  if (!current() || serverBusy.value || serverScreen.value !== "sign-up") {
+    return;
+  }
+  const origin = nodeOrigin(originText.value);
+  if (origin === "") {
+    serverError.value = "origin";
+    return;
+  }
+  const name = nameText.value === "" ? "" : passwordName(nameText.value);
+  if (name === undefined || (name !== "" && isHex(name, 64))) {
+    serverError.value = "username-invalid";
+    return;
+  }
+  if (name === "" && !usernameLocked.value) {
+    serverError.value = "username-invalid";
+    return;
+  }
+  if (!passwordText(passwordInput.value)) {
+    serverError.value = "password-text";
+    return;
+  }
+  checkCapability(origin, "prepare-enroll");
+}
+
+function prepareEnroll() {
+  const provider = services,
+    selected = session;
+  if (provider === undefined || selected === undefined) {
+    return;
+  }
+  const origin = nodeOrigin(originText.value);
+  const username = usernameLocked.value ? "" : (passwordName(nameText.value) ?? "");
+  const owner = selected.owner;
+  const previous = readEnrollment(provider);
+  let next: Enrollment;
+  if (owner !== "") {
+    // Connect the identity already on this device.
+    next =
+      previous !== undefined &&
+      previous.accountId === owner &&
+      previous.origin === origin &&
+      previous.username === username &&
+      previous.recovery === undefined
+        ? previous
+        : {
+            origin,
+            accountId: owner,
+            username,
+            salt: provider.random(),
+            operationId: provider.random()
+          };
+  } else if (previous !== undefined && previous.recovery !== undefined) {
+    // Retries keep the same new identity, and the same operation while the
+    // server and username are unchanged.
+    const same = previous.origin === origin && previous.username === username;
+    next = {
+      origin,
+      accountId: previous.accountId,
+      username,
+      salt: previous.salt,
+      operationId: same ? previous.operationId : provider.random(),
+      recovery: previous.recovery
+    };
+  } else {
+    const created = createKeys(provider.keys);
+    if (!created.ok) {
+      fail("keys");
+      return;
+    }
+    next = {
+      origin,
+      accountId: created.keys.accountId,
+      username,
+      salt: provider.random(),
+      operationId: provider.random(),
+      recovery: { keys: created.keys, context: "" }
+    };
+  }
+  enrollment = next;
+  if (
+    previous !== undefined &&
+    previous.accountId === next.accountId &&
+    previous.origin === next.origin &&
+    previous.username === next.username &&
+    previous.salt === next.salt &&
+    previous.operationId === next.operationId
+  ) {
+    startEnroll();
+    return;
+  }
+  serverBusy.value = true;
+  if (!saveEnrollment(provider, next)) {
+    fail("write");
+    return;
+  }
+  step = "saving-enroll";
+}
+
+function enrollKeys(): Recovery | undefined {
+  const pending = enrollment;
+  if (pending === undefined) {
+    return undefined;
+  }
+  return pending.recovery !== undefined ? pending.recovery : selectedKeys();
+}
+
+function startEnroll() {
+  const provider = services,
+    pending = enrollment,
+    key = enrollKeys(),
+    client = clientId();
+  if (provider === undefined || pending === undefined) {
+    return;
+  }
+  if (key === undefined || key.keys.accountId !== pending.accountId) {
+    fail("changed");
+    return;
+  }
+  if (client === undefined) {
+    if (serverError.value === "") {
+      step = "client-enroll";
+      serverBusy.value = true;
+    }
+    return;
+  }
+  const code = normalizeTwoFactorCode(codeInput.value);
+  codeInput.value = "";
+  begin(
+    "enroll",
+    startPasswordEnroll(
+      {
+        origin: pending.origin,
+        keys: key.keys,
+        provider: provider.keys,
+        clientId: client,
+        operationId: pending.operationId,
+        derivation: provider.derivation,
+        now: provider.now,
+        username: pending.username,
+        salt: pending.salt,
+        password: passwordInput.value,
+        twoFactor: code
+      },
+      provider.transport
+    )
+  );
+}
+
+function enrolled(bound: BoundSession) {
+  const provider = services,
+    pending = enrollment,
+    selected = session;
+  if (provider === undefined || pending === undefined || selected === undefined) {
+    return;
+  }
+  const finish = (changed: AccountChange) => {
+    if (!changed.ok) {
+      fail(changed.error === "changed" ? "changed" : "write");
+      return;
+    }
+    provider.session.value = bound;
+    if (preferredNode() !== pending.origin) {
+      preferNode(pending.origin);
+    }
+    const alias = bound.value.aliasKnown ? bound.value.alias : "";
+    rememberAccount(pending.accountId, alias);
+    signedInNotice(pending.accountId, alias);
+    markEnrolled(pending.accountId, pending.origin);
+    forgetEnrollment(provider);
+    finished();
+  };
+  stopOperation();
+  serverBusy.value = true;
+  const store = selected.store;
+  const created = pending.recovery;
+  const owner = selected.owner;
+  let started: boolean;
+  if (created !== undefined) {
+    started = beginAccountChange(
+      () =>
+        store.select(created.keys, {
+          expectedOwner: owner,
+          keepProfile: true,
+          created: true
+        }),
+      finish
+    );
+  } else if (store.temporary(owner) === true) {
+    // A temporary identity becomes this account and keeps its data.
+    started = beginAccountChange(() => store.keep(owner), finish);
+  } else {
+    finish({ ok: true, owner });
+    return;
+  }
+  if (!started) {
+    fail("changed");
+  }
+}
+
+// Change password: current password, fresh signature and 2FA.
+
+export function submitChangePassword() {
+  if (!current() || serverBusy.value || serverScreen.value !== "change-password") {
+    return;
+  }
+  if (!passwordText(passwordInput.value) || !passwordText(newPasswordInput.value)) {
+    serverError.value = "password-text";
+    return;
+  }
+  const provider = services,
+    origin = preferredNode();
+  if (provider === undefined || nodeOrigin(origin) === "") {
+    serverError.value = "origin";
+    return;
+  }
+  if (changing === undefined || changing.origin !== origin) {
+    changing = {
+      origin,
+      operationId: provider.random(),
+      newSalt: provider.random()
+    };
+  }
+  checkCapability(origin, "change");
+}
+
+function startChange() {
+  const provider = services,
+    pending = changing,
+    key = selectedKeys(),
+    client = clientId();
+  if (provider === undefined || pending === undefined) {
+    return;
+  }
+  if (key === undefined) {
+    fail("changed");
+    return;
+  }
+  if (client === undefined) {
+    if (serverError.value === "") {
+      step = "client-change";
+      serverBusy.value = true;
+    }
+    return;
+  }
+  const code = normalizeTwoFactorCode(codeInput.value);
+  codeInput.value = "";
+  begin(
+    "change",
+    startPasswordChange(
+      {
+        origin: pending.origin,
+        keys: key.keys,
+        provider: provider.keys,
+        clientId: client,
+        operationId: pending.operationId,
+        derivation: provider.derivation,
+        now: provider.now,
+        password: passwordInput.value,
+        newPassword: newPasswordInput.value,
+        newSalt: pending.newSalt,
+        twoFactor: code
+      },
+      provider.transport
+    )
+  );
+}
+
+// Sign-out stops sync at once, keeps the key in the inactive slot and revokes
+// this device's session while online.
+
+export function confirmSignOut() {
+  const provider = services,
+    selected = session;
+  if (
+    provider === undefined ||
+    selected === undefined ||
+    !current() ||
+    serverBusy.value ||
+    serverScreen.value !== "sign-out"
+  ) {
+    return;
+  }
+  const owner = selected.owner;
+  const live = provider.session.value;
+  const bound = live !== undefined && live.accountId === owner ? live : undefined;
+  provider.session.value = undefined;
+  serverBusy.value = true;
+  const started = beginAccountChange(
+    () => selected.store.signOut(owner),
+    (changed) => {
+      if (!changed.ok) {
+        fail(changed.error === "changed" ? "changed" : "write");
+        return;
+      }
+      finished();
+      if (bound === undefined) {
+        serverNotice.value = "signed_out";
+        return;
+      }
+      if (revoking !== undefined) {
+        revoking.cancel();
+      }
+      revoking = startLogout({ origin: bound.origin, session: bound }, provider.transport);
+      revokeSteps = 0;
+    }
+  );
+  if (!started) {
+    fail("changed");
+  }
+}
+
+// Key export writes the released unencrypted recovery document directly
+// through the native save picker. Nothing else sees the key text.
+
+export function exportKey(picker: Picker) {
+  const provider = services;
+  if (provider === undefined || fileId) {
+    return;
+  }
+  // A set PIN is asked again before the key leaves the device.
+  if (pinEnabled.value) {
+    if (open("unlock")) {
+      afterUnlock = "export";
+      exportPicker = picker;
+    }
+    return;
+  }
+  if (!open("")) {
+    return;
+  }
+  saveKey(provider, picker);
+}
+
+function saveKey(provider: ServerServices, picker: Picker) {
+  const key = selectedKeys();
+  const text = key === undefined ? undefined : writeRecovery(key);
+  if (key === undefined || text === undefined) {
+    fail("changed");
+    return;
+  }
+  const alias = knownAlias(key.keys.accountId);
+  const name =
+    "entity-" + (alias !== "" ? alias : key.keys.accountId.slice(0, 12)) + ".key";
+  const started = provider.files.saveText(picker, name, text);
+  if (started.state === "started") {
+    fileId = started.id;
+    fileMode = "export";
+    exporting.value = true;
+  } else if (started.state === "error") {
+    fail(started.error);
+  } else {
+    cancelAccount();
+  }
+}
+
+// Key import: the same picker from account entry, sign-in, settings and
+// "Bring your private key". The public ID is confirmed before switching.
+
+export function importKey(picker: Picker) {
+  const provider = services;
+  if (provider === undefined || fileId || serverBusy.value) {
+    return;
+  }
+  if (serverScreen.value === "need-key" || serverScreen.value === "sign-in") {
+    if (!current()) {
+      return;
+    }
+    importFor = serverScreen.value === "need-key" && grant !== undefined
+      ? grant.accountId
+      : "";
+  } else {
+    if (!open("import")) {
+      return;
+    }
+    importFor = "";
+  }
+  serverError.value = "";
+  const started = provider.files.openText(picker, 17663);
+  if (started.state === "started") {
+    fileId = started.id;
+    fileMode = "import";
+  } else if (started.state === "error") {
+    serverError.value = started.error;
+  } else if (serverScreen.value === "import") {
+    cancelAccount();
+  }
+}
+
+function fileRead(result: FileResult) {
+  if (result.state !== "done") {
+    return;
+  }
+  const kind = keyFileKind(result.text);
+  if (kind === "unknown") {
+    fail("format");
+    return;
+  }
+  keyText = result.text;
+  keyFileName.value = result.name;
+  keyPasswordInput.value = "";
+  if (keyFileNeedsPassword(kind)) {
+    serverScreen.value = "key-password";
+    return;
+  }
+  openKey("");
+}
+
+export function submitKeyPassword() {
+  if (!current() || serverBusy.value || serverScreen.value !== "key-password") {
+    return;
+  }
+  if (keyPasswordInput.value === "") {
+    serverError.value = "password-text";
+    return;
+  }
+  const password = keyPasswordInput.value;
+  keyPasswordInput.value = "";
+  openKey(password);
+}
+
+function openKey(password: string) {
+  const provider = services;
+  if (provider === undefined) {
+    return;
+  }
+  const opening: BackupOperation = openKeyFile(
+    keyText,
+    password,
+    provider.fileDerivation,
+    provider.keys
+  );
+  begin("open-key", opening);
+}
+
+function keyOpened(recovery: Recovery) {
+  keyText = "";
+  serverBusy.value = false;
+  if (afterUnlock === "recover") {
+    recoverPin(recovery);
+    return;
+  }
+  if (importFor !== "" && recovery.keys.accountId !== importFor) {
+    // Only the verified account's key continues this sign-in.
+    opened = undefined;
+    serverScreen.value = "need-key";
+    serverError.value = "wrong-key";
+    return;
+  }
+  opened = recovery;
+  importedId.value = recovery.keys.accountId;
+  serverScreen.value = "import";
+}
+
+export function confirmImport() {
+  const key = opened,
+    selected = session,
+    provider = services;
+  if (
+    key === undefined ||
+    selected === undefined ||
+    provider === undefined ||
+    !current() ||
+    serverBusy.value ||
+    serverScreen.value !== "import"
+  ) {
+    return;
+  }
+  if (importFor !== "" && grant !== undefined) {
+    startGrantLogin(key);
+    return;
+  }
+  if (selected.owner === key.keys.accountId) {
+    finished();
+    return;
+  }
+  serverBusy.value = true;
+  const recoveryNode = preferredNode();
+  const started = beginAccountChange(
+    () =>
+      selected.store.select(key.keys, {
+        expectedOwner: selected.owner,
+        keepProfile: false,
+        created: false,
+        recoveryNode: recoveryNode === "" ? undefined : recoveryNode,
+        context: key.context
+      }),
+    (changed) => {
+      if (!changed.ok) {
+        fail(changed.error === "changed" ? "changed" : "write");
+        return;
+      }
+      signedInNotice(key.keys.accountId, "");
+      finished();
+    }
+  );
+  if (!started) {
+    fail("changed");
+  }
+}
+
+export function backToSignIn() {
+  if (serverBusy.value) {
+    return;
+  }
+  stopOperation();
+  grant = undefined;
+  opened = undefined;
+  importFor = "";
+  serverError.value = "";
+  serverScreen.value = "sign-in";
+}
+
+function pollFile(provider: ServerServices): boolean {
+  const result = provider.files.poll(fileId);
+  if (result.state === "pending" || result.state === "started") {
+    return false;
+  }
+  const mode = fileMode;
+  fileId = 0;
+  fileMode = "";
+  exporting.value = false;
+  if (result.state === "error") {
+    fail(result.error);
+    return true;
+  }
+  if (mode === "export") {
+    if (result.state === "done") {
+      serverNotice.value = "key_saved";
+    }
+    cancelAccount();
+    return true;
+  }
+  if (result.state === "cancelled") {
+    if (serverScreen.value === "import") {
+      cancelAccount();
+    }
+    return true;
+  }
+  fileRead(result);
+  return true;
+}
+
+function handle(result: Result) {
+  const finishedStep = step;
+  operation = undefined;
+  step = "";
+  if (result.state === "cancelled") {
+    fail("cancelled");
+    return;
+  }
+  const error = result.state === "error" ? (result.error as string) : "";
+  if (finishedStep === "capability") {
+    if (error !== "") {
+      fail("node");
+    } else if (result.password !== true) {
+      fail("unavailable");
+    } else {
+      const next = retry;
+      retry = "";
+      if (next === "verify") {
+        startVerify();
+      } else if (next === "prepare-enroll") {
+        prepareEnroll();
+      } else if (next === "change") {
+        startChange();
+      }
+    }
+    return;
+  }
+  if (finishedStep === "verify") {
+    if (error !== "") {
+      fail(error);
+    } else {
+      granted(result);
+    }
+    return;
+  }
+  if (finishedStep === "login") {
+    if (result.state === "ready") {
+      loggedIn(result.session as BoundSession);
+      return;
+    }
+    const reason = typeof result.twoFactor === "string" ? result.twoFactor : "";
+    if (twoFactor(reason, "login")) {
+      return;
+    }
+    // The node refused the grant: it expired, was used or is for another
+    // installation. The password has to be checked again.
+    grant = undefined;
+    opened = undefined;
+    fail(result.code === 7 ? "expired" : "node", "sign-in");
+    return;
+  }
+  if (finishedStep === "enroll") {
+    if (result.state === "ready") {
+      enrolled(result.session as BoundSession);
+    } else if (!twoFactor(error, "enroll")) {
+      fail(error, "sign-up");
+    }
+    return;
+  }
+  if (finishedStep === "change") {
+    if (result.state === "changed") {
+      changing = undefined;
+      serverNotice.value = "password_changed";
+      finished();
+    } else if (!twoFactor(error, "change")) {
+      fail(error, "change-password");
+    }
+    return;
+  }
+  if (finishedStep === "open-key") {
+    if (result.state === "opened") {
+      keyOpened(result.recovery as Recovery);
+    } else {
+      fail(error === "password" ? "file-password" : "format");
+    }
+  }
+}
+
+/** Advances the active step; returns true when the screen should redraw. */
+export function pollServer(): boolean {
+  const provider = services;
+  if (provider === undefined) {
+    return false;
+  }
+  if (revoking !== undefined) {
+    const result = revoking.poll() as Result;
+    if (result.state !== "pending" || ++revokeSteps > operationLimit * 100) {
+      if (result.state === "pending") {
+        revoking.cancel();
+      }
+      revoking = undefined;
+      serverNotice.value = result.state === "done" ? "signed_out" : "signed_out_offline";
+      return true;
+    }
+  }
+  const owner = accountOwner.value,
+    origin = preferredNode();
+  if (owner !== followedOwner || origin !== followedOrigin) {
+    followedOwner = owner;
+    followedOrigin = origin;
+    followServer(owner);
+  }
+  if (accountAction.value !== "server") {
+    return false;
+  }
+  if (!current()) {
+    return true;
+  }
+  if (fileId) {
+    if (fileMode === "export" && accountOwner.value !== session?.owner) {
+      fail("changed");
+      return true;
+    }
+    return pollFile(provider);
+  }
+  if (pinOperation !== undefined) {
+    return pollPin();
+  }
+  if (pendingWrite !== undefined) {
+    if (!pendingWrite.write()) {
+      return false;
+    }
+    pendingWrite = undefined;
+    if (step === "saving-enroll") {
+      step = "";
+      startEnroll();
+    }
+    return true;
+  }
+  if (step === "client-verify" || step === "client-enroll" || step === "client-change") {
+    const waiting = step;
+    step = "";
+    if (waiting === "client-verify") {
+      startVerify();
+    } else if (waiting === "client-enroll") {
+      startEnroll();
+    } else {
+      startChange();
+    }
+    return true;
+  }
+  if (operation === undefined) {
+    return false;
+  }
+  const result = operation.poll() as Result;
+  if (result.state === "pending") {
+    return false;
+  }
+  handle(result);
+  return true;
+}
+
+// ---- Device PIN -------------------------------------------------------------
+
+export function openUnlock() {
+  if (open("unlock")) {
+    afterUnlock = "";
+  }
+}
+
+export function openPin() {
+  if (open(pinEnabled.value ? "pin-change" : "pin-setup")) {
+    afterUnlock = "";
+  }
+}
+
+function pinChange(start: () => AccountOperation, done: () => void) {
+  serverBusy.value = true;
+  serverError.value = "";
+  pinOperation = { change: start(), done };
+  pollPin();
+}
+
+function pollPin(): boolean {
+  const active = pinOperation;
+  if (active === undefined) {
+    return false;
+  }
+  const changed = active.change.poll();
+  if (changed === undefined) {
+    return false;
+  }
+  pinOperation = undefined;
+  pinInput.value = "";
+  pinNewInput.value = "";
+  pinConfirmInput.value = "";
+  refreshAccount();
+  followPin(accountOwner.value);
+  if (!changed.ok) {
+    serverBusy.value = false;
+    if (changed.error === "pin-locked") {
+      serverNotice.value = "pin_locked";
+      finished();
+      return true;
+    }
+    serverError.value = changed.error;
+    return true;
+  }
+  active.done();
+  return true;
+}
+
+export function submitPinSetup() {
+  const selected = session;
+  if (selected === undefined || !current() || serverBusy.value || serverScreen.value !== "pin-setup") {
+    return;
+  }
+  if (!validPin(pinNewInput.value)) {
+    serverError.value = "pin-format";
+    return;
+  }
+  if (pinNewInput.value !== pinConfirmInput.value) {
+    serverError.value = "pin-mismatch";
+    return;
+  }
+  const next = pinNewInput.value,
+    owner = selected.owner;
+  pinChange(
+    () => selected.store.setPin(owner, next),
+    () => {
+      serverNotice.value = "pin_set";
+      finished();
+    }
+  );
+}
+
+export function submitPinChange() {
+  const selected = session;
+  if (selected === undefined || !current() || serverBusy.value || serverScreen.value !== "pin-change") {
+    return;
+  }
+  if (!validPin(pinNewInput.value)) {
+    serverError.value = "pin-format";
+    return;
+  }
+  if (pinNewInput.value !== pinConfirmInput.value) {
+    serverError.value = "pin-mismatch";
+    return;
+  }
+  const entered = pinInput.value,
+    next = pinNewInput.value;
+  pinChange(
+    () => selected.store.changePin(entered, next),
+    () => {
+      serverNotice.value = "pin_changed";
+      finished();
+    }
+  );
+}
+
+export function disablePin() {
+  const selected = session;
+  if (selected === undefined || !current() || serverBusy.value || serverScreen.value !== "pin-change") {
+    return;
+  }
+  const entered = pinInput.value;
+  pinChange(
+    () => selected.store.disablePin(entered),
+    () => {
+      serverNotice.value = "pin_off";
+      finished();
+    }
+  );
+}
+
+export function submitUnlock() {
+  const selected = session,
+    provider = services;
+  if (
+    selected === undefined ||
+    provider === undefined ||
+    !current() ||
+    serverBusy.value ||
+    serverScreen.value !== "unlock"
+  ) {
+    return;
+  }
+  const entered = pinInput.value;
+  const next = afterUnlock;
+  pinChange(
+    () => selected.store.unlock(entered),
+    () => {
+      serverBusy.value = false;
+      refreshAccount();
+      if (next === "grant" && grant !== undefined) {
+        const key = keyFor(grant.accountId);
+        if (key === undefined) {
+          serverScreen.value = "need-key";
+          return;
+        }
+        startGrantLogin(key);
+        return;
+      }
+      if (next === "export" && exportPicker !== undefined) {
+        const picker = exportPicker;
+        exportPicker = undefined;
+        afterUnlock = "";
+        serverScreen.value = "";
+        saveKey(provider, picker);
+        return;
+      }
+      finished();
+    }
+  );
+}
+
+/** Forgotten PIN: the owner's key file replaces the protected key. */
+export function forgotPin(picker: Picker) {
+  const provider = services,
+    selected = session;
+  if (provider === undefined || selected === undefined || !current() || serverBusy.value) {
+    return;
+  }
+  const owner = selected.store.pin().owner;
+  if (owner === "") {
+    return;
+  }
+  afterUnlock = "recover";
+  importFor = owner;
+  serverScreen.value = "pin-recovery";
+  serverError.value = "";
+  const started = provider.files.openText(picker, 17663);
+  if (started.state === "started") {
+    fileId = started.id;
+    fileMode = "import";
+  } else if (started.state === "error") {
+    serverError.value = started.error;
+  }
+}
+
+function recoverPin(recovery: Recovery) {
+  const selected = session;
+  if (selected === undefined) {
+    return;
+  }
+  if (recovery.keys.accountId !== importFor) {
+    serverScreen.value = "pin-recovery";
+    serverError.value = "wrong-key";
+    return;
+  }
+  pinChange(
+    () => selected.store.recoverPin(recovery),
+    () => {
+      serverNotice.value = "pin_off";
+      finished();
+    }
+  );
+}
+
+export function dismissNotice() {
+  serverNotice.value = "";
+}
+
+// Sign-in and enrollment on another server make it the preferred node.
+function preferNode(origin: string) {
+  editNodes((value) => {
+    const at = value.nodes.indexOf(origin);
+    if (at >= 0) {
+      value.preferred = at;
+      return true;
+    }
+    if (value.nodes.length >= 8) {
+      return false;
+    }
+    value.nodes.push(origin);
+    value.preferred = value.nodes.length - 1;
+    return true;
+  });
+}
+

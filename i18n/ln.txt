@@ -16,22 +16,12 @@ account_guest|Compte moko te na dispositif oyo
 account_local|Compte oyo ebombami na aparɛyi oyo
 account_create|Kosala compte
 account_sign_out|Kobima na maboko
-account_create_message|Kosala compte ya sika?
-account_sign_out_message|Salá liboso sauvegarde ya fungola na yo. Soki ozali na sauvegarde to dispositif mosusu oyo okɔti te okoki kokɔta lisusu te.
 account_changed|Compte oyo eponami ebongwanaki. Fungola lisusu écran oyo liboso ya kokoba.
 account_read_error|Ekokaki te kotanga to ko valider compte oyo ebombami. Ba dossiers na yango ebombami.
 account_write_error|Ekokaki te kobomba mbongwana ya compte.
 cancel|Kolongolama
-backup_title|Compte ya sauvegarde
 backup_password|Mot ya nzela
-backup_repeat|Zongela mot de passe
-backup_policy|Salelá ata bilembo 8, lɛtrɛ moko ya mike mpe nimero.
-backup_prepare|Bongisa ba sauvegarde
-backup_confirm|Kozongisa lisolo oyo?
-backup_ready|Prêt ya kobikisa
-backup_saved|Backup ebombami
 backup_working|Kosala...
-backup_error|Akoki kosilisa lipaso yango te. Talá fisyé mpe mot de passe, na nsima meká lisusu.
 nodes|Ba nœud
 node_add|Bakisa nœud
 node_address|Adresi ya nœud
@@ -39,10 +29,6 @@ node_default|Nœud ya liboso
 node_make_default|Tya lokola ya liboso
 node_remove|Longola nœud
 node_invalid|Adresi ya nœud ezali malamu te
-backup_online_absent|Kopi ya kobomba ezali te na internet
-backup_online_check|Tala kopi ya kobomba na internet
-backup_online_remove|Longola kopi ya kobomba na internet
-backup_status_error|Tokokaki te kotala kopi ya kobomba na internet.
 backup_code_invalid|Kode ezali malamu te.
 backup_code_wait|Omeyi mbala mingi koleka. Meka lisusu na nsima.
 sign_in|Kota
@@ -62,3 +48,74 @@ look_size|Bonene ya makomi
 look_contrast|Bokeseni makasi
 look_motion|Kitisa koningana
 look_reset|Zongisa lolenge
+server|Serveur
+name_or_id|Nkombo ya mosaleli to ID ya compte
+show|Lakisa
+hide|Bomba
+show_password|Lakisa mot ya nzela
+hide_password|Bomba mot ya nzela
+need_key_title|Yaka na fungola na yo ya sekele
+need_key_message|Mot ya nzela endimami. Kotisa fungola na yo mpo na kofungola ba données na yo na appareil oyo.
+back_to_sign_in|Zonga na kokota
+import_choose|Pona fichier ya fungola na yo ya Entity.
+import_file|Fichier oyo eponami
+import_confirm|Salela fungola oyo
+key_file_password|Mot ya nzela ya fichier
+export_key|Bimisa fungola ya sekele
+export_note|Moto nyonso oyo azali na fichier oyo akoki kosalela bomoto na yo.
+change_password|Bongola mot ya nzela
+current_password|Mot ya nzela ya sikoyo
+new_password|Mot ya nzela ya sika
+save_password|Bomba mot ya nzela
+two_factor_title|Tala kokota
+two_factor_code|Code ya authentification to code ya kozongisa
+verify|Tala
+sign_out_title|Kobima?
+sign_out_kept|Boyokani ekotelema na appareil oyo. Fungola na yo etikali awa, ebatelami.
+device_group|Na appareil oyo
+error_origin|Koma adresse ya serveur, lokola https://api.waozi.xyz.
+error_name|Salela mikanda, mituya to minkoni ya nse 4 kino 32, to ID ya compte ya bilembo 64.
+error_password_text|Salela mot ya nzela oyo eleki te 1024 octets.
+error_password|Nkombo ya mosaleli to mot ya nzela ezali malamu te.
+error_file_password|Mot ya nzela ya fichier ezali malamu te.
+error_unavailable|Serveur oyo epesi naino te kokota na mot ya nzela. Eloko moko te ebongwani na appareil oyo.
+error_username_taken|Nkombo ya mosaleli wana ezali te.
+error_username_premium|Nkombo ya mosaleli wana esengeli kosombama ndenge mosusu. Pona mosusu.
+error_username_mismatch|Compte oyo ezali deja na nkombo ya mosaleli mosusu.
+error_password_exists|Compte oyo ezali deja na mot ya nzela na serveur oyo. Kota kaka.
+error_no_password|Compte oyo ezali naino na mot ya nzela te na serveur oyo. Salá moko liboso.
+error_wrong_key|Fungola oyo ezali ya compte mosusu.
+error_expired|Kokota ezwi ntango mingi koleka. Koma lisusu mot ya nzela na yo.
+error_format|Fichier oyo ezali fungola ya Entity te.
+error_node|Ekoki kokoma na serveur te. Meka lisusu.
+key_saved|Fungola ebombami
+password_changed|Mot ya nzela ebongwani. Ba appareils mosusu ebimisami.
+signed_out|Obimi
+signed_out_offline|Obimi na appareil oyo. Ekoki kokoma na serveur te mpo na kosilisa session.
+device_pin|PIN ya appareil
+pin_on|Ezali kosala
+pin_off_state|Ezali kosala te
+pin_setup_title|Tia PIN ya appareil
+pin_change_title|Bongola PIN ya appareil
+unlock_title|Fungola Entity
+pin_intro|Efungolaka Entity na appareil oyo. Nsima ya ba PIN 5 ya mabe, appareil oyo ekosenga lisusu fichier ya fungola na yo.
+pin|PIN
+pin_confirm|Ndima PIN
+pin_current|PIN ya sikoyo
+pin_new|PIN ya sika
+set_pin|Tia PIN
+save_pin|Bomba PIN
+turn_off_pin|Kanga PIN
+unlock|Fungola
+forgot_pin|Obosani PIN?
+pin_recovery_title|PIN ya appareil ebosanami
+pin_recovery_message|Kotisa fichier ya fungola na yo mpo na kosalela lisusu compte oyo awa. Na nsima PIN ekokangama.
+locked_message|Koma PIN ya appareil mpo na kosalela compte oyo.
+error_pin|PIN ya mabe. Mimekano oyo etikali: %s
+error_pin_format|Salela mituya 4 kino 12.
+error_pin_mismatch|Ba PIN ekokani te.
+error_device|Appareil oyo ekoki kobomba PIN sikoyo te. Meka lisusu.
+pin_locked|Ba PIN ya mabe ebele mingi. Kotisa fichier ya fungola na yo mpo na kosalela lisusu compte oyo awa.
+pin_set|PIN etiami
+pin_changed|PIN ebongwani
+pin_off|PIN ekangami

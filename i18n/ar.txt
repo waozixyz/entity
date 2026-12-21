@@ -16,22 +16,12 @@ account_guest|لا يوجد حساب على هذا الجهاز
 account_local|الحساب محفوظ على هذا الجهاز
 account_create|إنشاء حساب
 account_sign_out|تسجيل الخروج
-account_create_message|إنشاء حساب جديد؟
-account_sign_out_message|قم بعمل نسخة احتياطية من مفتاحك أولاً. بدون نسخة احتياطية أو جهاز آخر تم تسجيل الدخول إليه، لا يمكنك تسجيل الدخول مرة أخرى.
 account_changed|تم تغيير الحساب المحدد. أعد فتح هذه الشاشة قبل المتابعة.
 account_read_error|لا يمكن قراءة الحساب المحفوظ أو التحقق من صحته. وتم حفظ ملفاته.
 account_write_error|لا يمكن حفظ تغيير الحساب.
 cancel|إلغاء
-backup_title|حساب احتياطي
 backup_password|كلمة المرور
-backup_repeat|كرر كلمة المرور
-backup_policy|استخدم 8 أحرف على الأقل، وحرفًا صغيرًا ورقمًا.
-backup_prepare|إعداد النسخ الاحتياطي
-backup_confirm|استعادة هذا الحساب؟
-backup_ready|جاهز للحفظ
-backup_saved|تم حفظ النسخة الاحتياطية
 backup_working|العمل…
-backup_error|لا يمكن إكمال العملية. تحقق من الملف وكلمة المرور، ثم حاول مرة أخرى.
 nodes|العُقد
 node_add|إضافة عقدة
 node_address|عنوان العقدة
@@ -39,10 +29,6 @@ node_default|العقدة الافتراضية
 node_make_default|تعيين كافتراضي
 node_remove|إزالة العقدة
 node_invalid|عنوان العقدة غير صالح
-backup_online_absent|لا توجد نسخة احتياطية على الإنترنت
-backup_online_check|تحقق من النسخة الاحتياطية على الإنترنت
-backup_online_remove|احذف النسخة الاحتياطية على الإنترنت
-backup_status_error|تعذر التحقق من النسخة الاحتياطية على الإنترنت.
 backup_code_invalid|الرمز غير صالح.
 backup_code_wait|محاولات كثيرة جدًا. حاول مجددًا لاحقًا.
 sign_in|تسجيل الدخول
@@ -62,3 +48,74 @@ look_size|حجم النص
 look_contrast|تباين عالٍ
 look_motion|تقليل الحركة
 look_reset|إعادة ضبط المظهر
+server|الخادم
+name_or_id|اسم المستخدم أو معرّف الحساب
+show|إظهار
+hide|إخفاء
+show_password|إظهار كلمة المرور
+hide_password|إخفاء كلمة المرور
+need_key_title|أحضر مفتاحك الخاص
+need_key_message|تم قبول كلمة المرور. استورد مفتاحك لفتح بياناتك على هذا الجهاز.
+back_to_sign_in|العودة إلى تسجيل الدخول
+import_choose|اختر ملف مفتاح Entity الخاص بك.
+import_file|الملف المحدد
+import_confirm|استخدام هذا المفتاح
+key_file_password|كلمة مرور الملف
+export_key|تصدير المفتاح الخاص
+export_note|يمكن لأي شخص لديه هذا الملف استخدام هويتك.
+change_password|تغيير كلمة المرور
+current_password|كلمة المرور الحالية
+new_password|كلمة المرور الجديدة
+save_password|حفظ كلمة المرور
+two_factor_title|تأكيد تسجيل الدخول
+two_factor_code|رمز تطبيق المصادقة أو رمز الاسترداد
+verify|تأكيد
+sign_out_title|تسجيل الخروج؟
+sign_out_kept|تتوقف المزامنة على هذا الجهاز. يبقى مفتاحك هنا محميًا.
+device_group|على هذا الجهاز
+error_origin|أدخل عنوان خادم مثل https://api.waozi.xyz.
+error_name|استخدم من 4 إلى 32 حرفًا أو رقمًا أو شرطة سفلية، أو معرّف حساب من 64 حرفًا.
+error_password_text|استخدم كلمة مرور لا تتجاوز 1024 بايت.
+error_password|اسم المستخدم أو كلمة المرور غير صحيحة.
+error_file_password|كلمة مرور الملف غير صحيحة.
+error_unavailable|لا يوفّر هذا الخادم تسجيل الدخول بكلمة المرور بعد. لم يتغير شيء على هذا الجهاز.
+error_username_taken|اسم المستخدم هذا غير متاح.
+error_username_premium|يجب شراء اسم المستخدم هذا بشكل منفصل. اختر اسمًا آخر.
+error_username_mismatch|لهذا الحساب اسم مستخدم مختلف بالفعل.
+error_password_exists|لهذا الحساب كلمة مرور على هذا الخادم بالفعل. سجّل الدخول بدلًا من ذلك.
+error_no_password|ليس لهذا الحساب كلمة مرور على هذا الخادم بعد. أنشئ واحدة أولًا.
+error_wrong_key|هذا المفتاح يخص حسابًا آخر.
+error_expired|استغرق تسجيل الدخول وقتًا طويلًا. أدخل كلمة المرور مرة أخرى.
+error_format|هذا الملف ليس مفتاح Entity.
+error_node|تعذّر الوصول إلى الخادم. حاول مرة أخرى.
+key_saved|تم حفظ المفتاح
+password_changed|تم تغيير كلمة المرور. تم تسجيل خروج الأجهزة الأخرى.
+signed_out|تم تسجيل الخروج
+signed_out_offline|تم تسجيل الخروج على هذا الجهاز. تعذّر الوصول إلى الخادم لإنهاء الجلسة.
+device_pin|رمز PIN للجهاز
+pin_on|مفعّل
+pin_off_state|متوقف
+pin_setup_title|تعيين رمز PIN للجهاز
+pin_change_title|تغيير رمز PIN للجهاز
+unlock_title|فتح قفل Entity
+pin_intro|يفتح قفل Entity على هذا الجهاز. بعد 5 محاولات خاطئة لرمز PIN، سيحتاج هذا الجهاز إلى ملف مفتاحك مرة أخرى.
+pin|رمز PIN
+pin_confirm|تأكيد رمز PIN
+pin_current|رمز PIN الحالي
+pin_new|رمز PIN الجديد
+set_pin|تعيين رمز PIN
+save_pin|حفظ رمز PIN
+turn_off_pin|إيقاف رمز PIN
+unlock|فتح القفل
+forgot_pin|هل نسيت رمز PIN؟
+pin_recovery_title|نسيت رمز PIN للجهاز
+pin_recovery_message|استورد ملف مفتاحك لاستخدام هذا الحساب هنا مرة أخرى. بعد ذلك يتم إيقاف رمز PIN.
+locked_message|أدخل رمز PIN للجهاز لاستخدام هذا الحساب.
+error_pin|رمز PIN غير صحيح. المحاولات المتبقية: %s
+error_pin_format|استخدم من 4 إلى 12 رقمًا.
+error_pin_mismatch|رمزا PIN غير متطابقين.
+error_device|لا يمكن لهذا الجهاز الاحتفاظ برمز PIN الآن. حاول مرة أخرى.
+pin_locked|محاولات خاطئة كثيرة لرمز PIN. استورد ملف مفتاحك لاستخدام هذا الحساب هنا مرة أخرى.
+pin_set|تم تعيين رمز PIN
+pin_changed|تم تغيير رمز PIN
+pin_off|تم إيقاف رمز PIN

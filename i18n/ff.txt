@@ -16,22 +16,12 @@ account_guest|Alaa konte e nder ooɗoo kaɓirgal
 account_local|Konte keɓtinaaɗe e ooɗoo kaɓirgal
 account_create|Sosde konte
 account_sign_out|Siynude yaltude
-account_create_message|Sosde konte kese?
-account_sign_out_message|Backup key maa ko adii. So a alaa backup walla kaɓirgal goɗɗal naatngal a waawaa naatde.
 account_changed|Konte cuɓaaɗe ɗee mbayliima. Uddit ndee ekran hade maa jokkude.
 account_read_error|Waawaa janngude walla tabitinde konte hisnaaɗe ɗee. Dosiyeeji mayre keɓaama.
 account_write_error|Waawaa hisnude waylo konte.
 cancel|Ɓooygol
-backup_title|Konte backup
 backup_password|Konngol
-backup_repeat|Fuɗɗito konngol
-backup_policy|Huutoro ko famɗi fof alkule 8, alkulal tokosal e limoore.
-backup_prepare|Pewjanɗe backup
-backup_confirm|Wartirde ndee hiisa?
-backup_ready|Heɓde hisnude
-backup_saved|Backup hisnaama
 backup_working|Golle...
-backup_error|Waawaa timminde golle ɗee. Ƴeewto fiilngo ngoo e konngol ngol, caggal ɗuum ƴeewto.
 nodes|Nodeeji
 node_add|Ɓeydu node
 node_address|Ñiiɓirde node
@@ -39,10 +29,6 @@ node_default|Node mawɗo
 node_make_default|Waɗ ɗum node mawɗo
 node_remove|Momtu node
 node_invalid|Ñiiɓirde node moƴƴaani
-backup_online_absent|Ndeentol e enternet alaa
-backup_online_check|Ƴeewto ndeentol e enternet
-backup_online_remove|Momtu ndeentol e enternet
-backup_status_error|Ƴeewtagol ndeentol e enternet waawaa.
 backup_code_invalid|Kod oo moƴƴaani.
 backup_code_wait|Ƴeewtaade ɗuuɗi haa ɓurti. Eto kadi caggal.
 sign_in|Seŋo
@@ -62,3 +48,74 @@ look_size|Ɓetol binndi
 look_contrast|Ceertugol mawngol
 look_motion|Ustu dillere
 look_reset|Artir mbayka
+server|Sarwoor
+name_or_id|Innde kuutoroowo walla ID konte
+show|Hollu
+hide|Suuɗ
+show_password|Hollu konngol
+hide_password|Suuɗ konngol
+need_key_title|Addu coktirgal maa keeriingal
+need_key_message|Konngol jaɓaama. Naatnu coktirgal maa ngam uddude keɓe maa e ndee kaɓirgol.
+back_to_sign_in|Rutto e seŋo
+import_choose|Suɓo fiilde coktirgal maa Entity.
+import_file|Fiilde suɓaande
+import_confirm|Huutoro ngal coktirgal
+key_file_password|Konngol fiilde
+export_key|Yaltin coktirgal keeriingal
+export_note|Kala jogiiɗo ndee fiilde ina waawi huutoraade innitol maa.
+change_password|Waylu konngol
+current_password|Konngol jooni
+new_password|Konngol kesol
+save_password|Hisnu konngol
+two_factor_title|Ƴeewto seŋo
+two_factor_code|Kod ƴeewtorgal walla kod artirgal
+verify|Ƴeewto
+sign_out_title|Yaltude?
+sign_out_kept|Yahdindinal ina dartoo e ndee kaɓirgol. Coktirgal maa ina heddoo ɗoo, reentaama.
+device_group|E ndee kaɓirgol
+error_origin|Naatnu ñiiɓirde sarwoor, wano https://api.waozi.xyz.
+error_name|Huutoro alkule, limoore walla diidol les 4 haa 32, walla ID konte jogiingol alkule 64.
+error_password_text|Huutoro konngol ngol ɓurataa bytes 1024.
+error_password|Innde kuutoroowo walla konngol moƴƴaani.
+error_file_password|Konngol fiilde moƴƴaani.
+error_unavailable|Ndee sarwoor hokkaani tawo seŋo e konngol. Hay huunde waylaaki e ndee kaɓirgol.
+error_username_taken|Ndee innde kuutoroowo heɓotaake.
+error_username_premium|Ndee innde kuutoroowo ina foti soodeede keeriiɗe. Suɓo goɗɗo.
+error_username_mismatch|Ndee konte ina jogii innde kuutoroowo goɗɗo.
+error_password_exists|Ndee konte ina jogii konngol e ndee sarwoor gila. Seŋo tan.
+error_no_password|Ndee konte jogaaki konngol e ndee sarwoor tawo. Sos gooto adan.
+error_wrong_key|Ngal coktirgal ko ngal konte goɗɗo.
+error_expired|Seŋo ngoo juutii no feewi. Naatnu konngol maa kadi.
+error_format|Ndee fiilde wonaa coktirgal Entity.
+error_node|Sarwoor heɓaaka. Eto kadi.
+key_saved|Coktirgal hisnaama
+password_changed|Konngol waylaama. Kaɓirɗe goɗɗe njaltinaama.
+signed_out|A yaltii
+signed_out_offline|A yaltii e ndee kaɓirgol. Sarwoor heɓaaka ngam gasnude jonte nden.
+device_pin|PIN kaɓirgol
+pin_on|Ina huuwa
+pin_off_state|Huuwataa
+pin_setup_title|Teeltin PIN kaɓirgol
+pin_change_title|Waylu PIN kaɓirgol
+unlock_title|Uddit Entity
+pin_intro|Ina uddita Entity e ndee kaɓirgol. Caggal PIN 5 ɗe moƴƴaani, ndee kaɓirgol maa ɗaɓɓit fiilde coktirgal maa kadi.
+pin|PIN
+pin_confirm|Teeŋtin PIN
+pin_current|PIN jooni
+pin_new|PIN kesol
+set_pin|Teeltin PIN
+save_pin|Hisnu PIN
+turn_off_pin|Ñif PIN
+unlock|Uddit
+forgot_pin|A yejjitii PIN?
+pin_recovery_title|PIN kaɓirgol yejjitaama
+pin_recovery_message|Naatnu fiilde coktirgal maa ngam huutoraade ndee konte ɗoo kadi. Caggal ɗuum PIN ñifete.
+locked_message|Naatnu PIN kaɓirgol ngam huutoraade ndee konte.
+error_pin|PIN moƴƴaani. Etaaji heddiiɗi: %s
+error_pin_format|Huutoro limoore 4 haa 12.
+error_pin_mismatch|PIN ɗee nanndaani.
+error_device|Ndee kaɓirgol waawaa jogaade PIN jooni. Eto kadi.
+pin_locked|PIN ɗe moƴƴaani ɗuuɗii no feewi. Naatnu fiilde coktirgal maa ngam huutoraade ndee konte ɗoo kadi.
+pin_set|PIN teeltinaama
+pin_changed|PIN waylaama
+pin_off|PIN ñifaama
