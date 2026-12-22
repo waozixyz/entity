@@ -50,6 +50,10 @@ import "./game-panels.css";
 
 const billing = service("play-billing");
 
+// Whether direct top-ups offer Bitcoin beside Monero. This is the only switch.
+const OffersBitcoin: boolean = false;
+const FirstMethod = OffersBitcoin ? "bitcoin" : "monero";
+
 function object(raw: unknown): unknown {
   if (typeof raw !== "string") {
     return undefined;
@@ -97,7 +101,7 @@ export function GamePanels(props: {
       : "profile"
   );
   const dewPage = signal("overview");
-  const paymentMethod = signal("bitcoin");
+  const paymentMethod = signal(FirstMethod);
   const buying = () => section.value === "dew" && dewPage.value === "buy";
   const revision = signal(0),
     selected = signal("500"),
@@ -151,7 +155,7 @@ export function GamePanels(props: {
     refreshed = false;
     ranksReady = false;
     dewPage.value = "overview";
-    paymentMethod.value = "bitcoin";
+    paymentMethod.value = FirstMethod;
     selected.value = "500";
     confirming.value = "";
     copied = false;
@@ -655,7 +659,7 @@ export function GamePanels(props: {
                   id="entity-dew-method"
                   label={() => word("dew_payment_method")}
                   items={() => [
-                    { id: "bitcoin", label: "Bitcoin" },
+                    ...(OffersBitcoin ? [{ id: "bitcoin", label: "Bitcoin" }] : []),
                     { id: "monero", label: "Monero" },
                     { id: "other", label: word("dew_other_coins") }
                   ]}
