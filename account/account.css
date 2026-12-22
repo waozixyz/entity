@@ -112,3 +112,13 @@
   object-fit: cover;
   border-radius: 12px;
 }
+/* Long labels move a button to the next row instead of breaking a word:
+ * buttons start at their label's width rather than an equal share. */
+#entity-server .ziran-dialog-actions {
+  flex-wrap: wrap;
+}
+#entity-server .ziran-dialog-actions > button {
+  flex: 1 0 auto;
+  width: auto;
+  max-width: 100%;
+}
