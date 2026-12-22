@@ -3,6 +3,10 @@ export const DewUnits = 1000000;
 export const DewNode = "https://api.waozi.xyz";
 export const Piconero = 1000000000000;
 export const Satoshi = 100000000;
+// The next direct top-up window: Bitcoin beside Monero, send amounts rounded to
+// few digits, and the address shown before an amount is chosen. Off, the window
+// offers Monero with the exact amount and only names the minimum below it.
+export const NextTopups: boolean = false;
 export const PackSizes = [10, 100, 500, 1000, 5000];
 const OtherCoinAtomic = 10000000000;
 const MaxExact = 9007199254740991;
@@ -461,13 +465,14 @@ export function topupIntent(
   funding: Funding,
   dew: number,
   language: string,
-  paymentAllowed: boolean
+  paymentAllowed: boolean,
+  rounded = NextTopups
 ): TopupIntent | undefined {
   if (!paymentAllowed || !usesAlphabet(funding.address, lettersAndDigits, 95, 106)) {
     return undefined;
   }
   const exact = packAtomic(dew, funding.rate);
-  const atomic = sendAtomic(funding, dew);
+  const atomic = rounded ? sendAtomic(funding, dew) : exact;
   const minimumDew = otherCoinMinimum(funding.rate);
   const decimal = DewFormat(exact, Piconero);
   const address = funding.address;

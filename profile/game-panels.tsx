@@ -23,6 +23,7 @@ import {
   DewNode,
   DewFormat,
   Piconero,
+  NextTopups,
   Satoshi,
   PackSizes,
   amount,
@@ -50,9 +51,7 @@ import "./game-panels.css";
 
 const billing = service("play-billing");
 
-// Whether direct top-ups offer Bitcoin beside Monero. This is the only switch.
-const OffersBitcoin: boolean = false;
-const FirstMethod = OffersBitcoin ? "bitcoin" : "monero";
+const FirstMethod = NextTopups ? "bitcoin" : "monero";
 
 function object(raw: unknown): unknown {
   if (typeof raw !== "string") {
@@ -437,16 +436,6 @@ export function GamePanels(props: {
       }
     }
     play(now);
-    if (buying() && current() && direct() && funding !== undefined) {
-      const uri =
-        paymentMethod.value === "bitcoin"
-          ? bitcoinIntent(funding, typedDew(selected.value)).uri
-          : topupIntent(funding, typedDew(selected.value), language(), true)?.monero;
-      if (paymentMethod.value !== "other" && uri !== undefined && uri !== qrValue) {
-        updateQr(uri);
-        changed = true;
-      }
-    }
     if (
       changed ||
       previousPurchase !== purchaseState ||
@@ -571,6 +560,11 @@ export function GamePanels(props: {
     const estimate =
       bitcoin !== undefined ? bitcoin.estimatedUnits : (intent?.estimatedUnits ?? -1);
     const uri = bitcoin !== undefined ? bitcoin.uri : (intent?.monero ?? "");
+    const payable = address !== undefined && atomic >= address.minimumAtomic;
+    // Drawn together with the amount and address it carries, never a step later.
+    if (paymentMethod.value !== "other" && uri !== "" && (NextTopups || payable)) {
+      updateQr(uri);
+    }
     const state = fields(playState),
       products = buying() && props.edition === "gplay" ? playOffers(playState) : [];
     const pending = purchase !== undefined && purchase.current() !== undefined;
@@ -659,7 +653,7 @@ export function GamePanels(props: {
                   id="entity-dew-method"
                   label={() => word("dew_payment_method")}
                   items={() => [
-                    ...(OffersBitcoin ? [{ id: "bitcoin", label: "Bitcoin" }] : []),
+                    ...(NextTopups ? [{ id: "bitcoin", label: "Bitcoin" }] : []),
                     { id: "monero", label: "Monero" },
                     { id: "other", label: word("dew_other_coins") }
                   ]}
@@ -743,6 +737,11 @@ export function GamePanels(props: {
                         )}
                       </section>
                     </div>
+                  ) : !NextTopups && !payable ? (
+                    <p>
+                      {word("profile_dew_minimum")} ·{" "}
+                      {DewFormat(address.minimumAtomic, divisor)} {ticker}
+                    </p>
                   ) : (
                     <div className="entity-game-payment">
                       <h3>
@@ -752,10 +751,13 @@ export function GamePanels(props: {
                             : "dew_monero_only"
                         )}
                       </h3>
-                      {atomic >= address.minimumAtomic && (
+                      {payable && (
                         <strong>
-                          {DewFormat(atomic, divisor)} {ticker} · ≈
-                          {DewFormat(Math.floor(estimate / 10000 + 0.5), 100)} Dew
+                          {DewFormat(atomic, divisor)} {ticker} ·{" "}
+                          {NextTopups
+                            ? "≈" + DewFormat(Math.floor(estimate / 10000 + 0.5), 100)
+                            : selected.value}{" "}
+                          Dew
                         </strong>
                       )}
                       <p>

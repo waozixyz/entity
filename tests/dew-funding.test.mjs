@@ -154,7 +154,14 @@ test("Monero receiving and the separate generic exchange route retain their unit
   assert.equal(exchange.searchParams.get("ticker_from"), null);
   assert.equal(exchange.searchParams.get("address"), monero);
   const uneven = { ...funding, rate: { atomic: 1000000000000, units: 1234567890 } };
-  const intent = topupIntent(uneven, 500, "en", true);
+  // The released window asks for the exact amount, the next one for a rounded one.
+  const released = topupIntent(uneven, 500, "en", true, false);
+  assert.equal(released.atomic, 405000003686);
+  assert.equal(
+    released.monero,
+    "monero:" + monero + "?tx_amount=0.405000003686&tx_description=Dew"
+  );
+  const intent = topupIntent(uneven, 500, "en", true, true);
   assert.equal(intent.atomic, 406000000000);
   assert.equal(intent.monero, "monero:" + monero + "?tx_amount=0.406&tx_description=Dew");
   // The separate exchange order keeps its exact promised Dew quote.
