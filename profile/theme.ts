@@ -54,11 +54,14 @@ export function profileAccent(index: number, night: boolean): string {
 // A host that supplies its own fixed colors never registers this controller.
 let shared: SystemThemeController | undefined;
 let refreshPalette: (() => void) | undefined;
+// A choice resolved outside frame() still has to reach the views that wait for it.
+let chosen = false;
 
 // Resolve the window color, controls and palette in the same input render.
 export function applyProfileStyle(key: string, setting: number) {
   chooseProfileStyle(key, setting);
   refreshPalette?.();
+  chosen = refreshPalette !== undefined;
 }
 
 export function hasProfileTheme(): boolean {
@@ -182,9 +185,12 @@ export function profileTheme(host?: Customize): SystemThemeController {
     style: () => displayTheme()?.style ?? "visibility:hidden",
     frame: (time: number) => {
       const changed = device.frame(time),
-        next = displayedAppearance();
+        next = displayedAppearance(),
+        applied = chosen;
+      chosen = false;
       if (
         !changed &&
+        !applied &&
         (next === previous ||
           (next.theme === previous.theme &&
             next.accent === previous.accent &&

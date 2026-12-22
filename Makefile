@@ -4,6 +4,7 @@ test:
 	node --experimental-strip-types --test tests/*.test.mjs
 	$(ZIRAN) run backup.test.ts
 	$(ZIRAN) run encryption.test.ts
+	$(ZIRAN) run theme.test.ts
 
 .PHONY: check
 check:
