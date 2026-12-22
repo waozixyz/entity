@@ -49,10 +49,11 @@
   flex-direction: column;
   gap: 12px;
 }
-.entity-account-link {
+.entity-server-form button.entity-account-link {
   align-self: flex-start;
   text-align: start;
   white-space: normal;
+  color: var(--mui-primary-ink, var(--mui-primary-main));
 }
 .entity-field {
   display: flex;

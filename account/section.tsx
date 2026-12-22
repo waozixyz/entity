@@ -71,6 +71,7 @@ const createIcon =
 const keyIcon =
   "M15.5 7.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M12.5 10.5V21M12.5 15h3M12.5 18h2";
 const exportIcon = "M12 3v12M8 11l4 4 4-4M5 21h14";
+const cloudIcon = "M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18M12 11v9M9 17l3 3 3-3";
 const passwordIcon = "M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2";
 const signOutIcon = "M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M9 12h12M16 7l5 5-5 5";
 const deviceIcon = "M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M11 18h2";
@@ -178,7 +179,7 @@ export function AccountSection(props: {
           disabled={busy()}
           onClick={openRestore}
         >
-          <ActionIcon path={keyIcon} />
+          <ActionIcon path={cloudIcon} />
           <span>{t(props.locale(), "restore_copy")}</span>
         </button>
         <button
@@ -315,7 +316,7 @@ export function AccountSection(props: {
         open={() => signed() && keyReminderOpen.value}
         message={() => t(props.locale(), "key_reminder")}
         closeLabel={() => t(props.locale(), "close")}
-        action={() => t(props.locale(), "export_key")}
+        action={() => t(props.locale(), "save")}
         onAction={() => exportKey(keyPicker(props.locale(), true))}
         onClose={dismissKeyReminder}
         autoHideDuration={0}
