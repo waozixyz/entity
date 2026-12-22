@@ -34,8 +34,8 @@ backup_code_wait|Tròppi tentativi. Preuva torna ciù tardi.
 sign_in|Intra
 username|Nomme d'utente
 key_import|Importâ o file da ciave
-restore_copy|Repiggia a còpia do server
-restore_hint|T'ê registrou con 'na verscion ciù vegia? Repiggia a teu còpia do server.
+restore_copy|Repiggia a còpia de seguessa in linia
+restore_hint|T'ê registrou con 'na verscion ciù vegia? Repiggia a teu còpia de seguessa in linia.
 key_reminder|Sarva o teu file da ciave. Un telefono nêuvo o n'à de bezeugno pe intrâ in sto conto.
 close|Særa
 signed_in_as|Intræ comme %s

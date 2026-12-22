@@ -34,8 +34,8 @@ backup_code_wait|Ua nui loa nā hoʻāʻo. E hoʻāʻo hou ma hope.
 sign_in|E komo
 username|Inoa mea hoʻohana
 key_import|Hoʻokomo i ka waihona kī
-restore_copy|Hoʻihoʻi i ke kope kikowaena
-restore_hint|Ua kākau inoa me kahi mana kahiko? Hoʻihoʻi i kou kope kikowaena.
+restore_copy|Hoʻihoʻi i ke kope papaʻa ma ka pūnaewele
+restore_hint|Ua kākau inoa me kahi mana kahiko? Hoʻihoʻi i kou kope papaʻa ma ka pūnaewele.
 key_reminder|Mālama i kāu faila kī. Pono ke kelepona hou iā ia e komo ai i kēia moʻokāki.
 close|Pani
 signed_in_as|Ua komo ʻia ma ke ʻano ʻo %s

@@ -12,8 +12,8 @@
 - Optional device PIN, kept by the Android Keystore or Linux Secret Service.
 - Export the private key through the save picker and import every released key format.
 - Signing out stops sync and ends the server session; the key stays on the device.
-- Server backup copies can no longer be created or managed in the app. An existing copy still restores the account with its name and copy password.
-- The account page reminds you to save the key file until this device has saved or imported it.
+- Online backups can no longer be created or managed in the app. "Restore online backup" still opens an existing one with the account name and its password.
+- Opening the account page shows a toast to save the key file, once per start, until this device has saved or imported it.
 - Appearance and picture dialogs stay open in the standalone app.
 - Optional Walt Pay checkout with exact BTC quotes and recovery after an interruption.
 - Lumi chat and voice requests go through the connected account server.

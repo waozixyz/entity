@@ -34,8 +34,8 @@ backup_code_wait|Dakul nang pagsubok. Subukan giraray sa ibang oras.
 sign_in|Mag-sign in
 username|Username
 key_import|I-import an key file
-restore_copy|Ibalik an kopya sa server
-restore_hint|Nagparehistro gamit an mas daan na bersyon? Ibalik an saimong kopya sa server.
+restore_copy|Ibalik an online na backup
+restore_hint|Nagparehistro gamit an mas daan na bersyon? Ibalik an saimong online na backup.
 key_reminder|Itagama an saimong key file. Kaipuhan ini kan bagong telepono tanganing makalaog sa account na ini.
 close|Isara
 signed_in_as|Nakalaog bilang %s

@@ -34,8 +34,8 @@ backup_code_wait|Yu dɔn tray bɔku tɛm. Tray bak afta.
 sign_in|Sayn in
 username|Yuz nem
 key_import|Impɔt ki fayl
-restore_copy|Ristor di server kopi
-restore_hint|Yu bin sayn ap wit di ol vɛshɔn? Ristor yu server kopi.
+restore_copy|Ristor di bakɔp we de na intanɛt
+restore_hint|Yu bin sayn ap wit di ol vɛshɔn? Ristor yu bakɔp we de na intanɛt.
 key_reminder|Sev yu ki fayl. Nyu fon nid am fɔ sayn insay dis akawnt.
 close|Klos
 signed_in_as|Yu dɔn sayn in as %s

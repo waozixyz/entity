@@ -34,8 +34,8 @@ backup_code_wait|Troppi tentativi. Pruvate torna più tardi.
 sign_in|Cunnettesi
 username|Nome d'utilizatore
 key_import|Impurtà un schedariu di chjave
-restore_copy|Ristabilisce a copia di u servore
-restore_hint|Arregistratu cù una versione più vechja? Ristabilisce a to copia di u servore.
+restore_copy|Ristabilisce a copia di salvezza in linea
+restore_hint|Arregistratu cù una versione più vechja? Ristabilisce a to copia di salvezza in linea.
 key_reminder|Salva u to schedariu di chjave. Un telefunu novu ne hà bisognu per cunnettesi à stu contu.
 close|Chjode
 signed_in_as|Cunnessu cum'è %s

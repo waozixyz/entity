@@ -34,8 +34,8 @@ backup_code_wait|Of margar tilraunir. Reyndu aftur síðar.
 sign_in|Skrá inn
 username|Notandanafn
 key_import|Flytja inn lykilskrá
-restore_copy|Endurheimta afrit af þjóni
-restore_hint|Skráðir þú þig með eldri útgáfu? Endurheimtu afritið þitt af þjóninum.
+restore_copy|Endurheimta öryggisafrit á netinu
+restore_hint|Skráðir þú þig með eldri útgáfu? Endurheimtu öryggisafritið þitt á netinu.
 key_reminder|Vistaðu lykilskrána þína. Nýr sími þarf hana til að skrá sig inn á þennan reikning.
 close|Loka
 signed_in_as|Skráð(ur) inn sem %s

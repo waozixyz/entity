@@ -34,8 +34,8 @@ backup_code_wait|Cus oidhirpean. Feuch ris a-rithist an ceann greis.
 sign_in|Clàraich a-steach
 username|Ainm-cleachdaiche
 key_import|Ion-phortaich faidhle iuchrach
-restore_copy|Aisig lethbhreac an fhrithealaiche
-restore_hint|An do chlàraich thu le tionndadh nas sine? Aisig lethbhreac an fhrithealaiche agad.
+restore_copy|Aisig an lethbhreac-glèidhidh air loidhne
+restore_hint|An do chlàraich thu le tionndadh nas sine? Aisig an lethbhreac-glèidhidh air loidhne agad.
 key_reminder|Sàbhail am faidhle iuchrach agad. Feumaidh fòn ùr e gus clàradh a-steach dhan chunntas seo.
 close|Dùin
 signed_in_as|Air clàradh a-steach mar %s

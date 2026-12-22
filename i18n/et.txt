@@ -34,8 +34,8 @@ backup_code_wait|Liiga palju katseid. Proovi hiljem uuesti.
 sign_in|Logi sisse
 username|Kasutajanimi
 key_import|Impordi võtmefail
-restore_copy|Taasta serveri koopia
-restore_hint|Registreerusid vanema versiooniga? Taasta oma serveri koopia.
+restore_copy|Taasta veebivarukoopia
+restore_hint|Registreerusid vanema versiooniga? Taasta oma veebivarukoopia.
 key_reminder|Salvesta oma võtmefail. Uus telefon vajab seda sellesse kontosse sisselogimiseks.
 close|Sulge
 signed_in_as|Sisse logitud kui %s

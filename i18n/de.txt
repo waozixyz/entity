@@ -34,8 +34,8 @@ backup_code_wait|Zu viele Versuche. Versuche es später erneut.
 sign_in|Anmelden
 username|Benutzername
 key_import|Schlüsseldatei importieren
-restore_copy|Serverkopie wiederherstellen
-restore_hint|Mit einer älteren Version registriert? Stelle deine Serverkopie wieder her.
+restore_copy|Online-Sicherung wiederherstellen
+restore_hint|Mit einer älteren Version registriert? Stelle deine Online-Sicherung wieder her.
 key_reminder|Speichere deine Schlüsseldatei. Ein neues Telefon braucht sie, um sich bei diesem Konto anzumelden.
 close|Schließen
 signed_in_as|Angemeldet als %s

@@ -34,8 +34,8 @@ backup_code_wait|Re a daolioù-esae. Klaskit en-dro diwezhatoc'h.
 sign_in|Kevreañ
 username|Anv implijer
 key_import|Enporzhiañ ur restr alc'hwez
-restore_copy|Adsevel an eilskouerenn servijer
-restore_hint|Enskrivet gant ur stumm koshoc'h? Adsavit hoc'h eilskouerenn servijer.
+restore_copy|Adsevel an eilad saveteet enlinenn
+restore_hint|Enskrivet gant ur stumm koshoc'h? Adsavit hoc'h eilad saveteet enlinenn.
 key_reminder|Enrollit ho restr alc'hwez. Ezhomm he deus ur pellgomzer nevez anezhañ evit kevreañ ouzh ar gont-mañ.
 close|Serriñ
 signed_in_as|Kevreet evel %s

@@ -34,8 +34,8 @@ backup_code_wait|Previše pokušaja. Pokušajte ponovo kasnije.
 sign_in|Prijava
 username|Korisničko ime
 key_import|Uvezi datoteku ključa
-restore_copy|Vrati kopiju s poslužitelja
-restore_hint|Registrirali ste se starijom verzijom? Vratite svoju kopiju s poslužitelja.
+restore_copy|Vrati mrežnu sigurnosnu kopiju
+restore_hint|Registrirali ste se starijom verzijom? Vratite svoju mrežnu sigurnosnu kopiju.
 key_reminder|Spremite datoteku ključa. Novi telefon je treba za prijavu na ovaj račun.
 close|Zatvori
 signed_in_as|Prijavljeni ste kao %s

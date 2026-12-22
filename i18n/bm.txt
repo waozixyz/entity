@@ -34,8 +34,8 @@ backup_code_wait|I ka ɲinini ka ca kojugu. I ka segin ka a ɲini kɔfɛ.
 sign_in|Don
 username|Baarakɛla tɔgɔ
 key_import|Kile fisiye don
-restore_copy|Sɛriwɛri kopi segin
-restore_hint|I tun ye i tɔgɔ sɛbɛn ni yɛlɛmali kɔrɔ ye wa? I ka sɛriwɛri kopi segin.
+restore_copy|Mara kopi lajɛ ɛntɛrinɛti kan segin
+restore_hint|I tun ye i tɔgɔ sɛbɛn ni yɛlɛmali kɔrɔ ye wa? I ka mara kopi lajɛ ɛntɛrinɛti kan segin.
 key_reminder|I ka kile fisiye mara. Telefɔni kura b'a mago ye walasa ka don nin jatebɔ in na.
 close|A datugu
 signed_in_as|I donna i n'a fɔ ko %s

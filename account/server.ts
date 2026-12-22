@@ -118,9 +118,12 @@ interface Operation {
 type Result = { state: string; error?: string; [key: string]: unknown };
 
 export const serverAvailable = signal(false);
-/** Shown while signed in until a key file was saved or imported on this
+/** True while signed in until a key file was saved or imported on this
  * device: a new device needs that file even with a server password. */
 export const keyReminder = signal(false);
+/** The reminder toast: offered once per app start, when the account screen
+ * opens, and open until dismissed. */
+export const keyReminderOpen = signal(false);
 /** "", sign-in, sign-up, restore, need-key, key-password, import, two-factor,
  * change-password, sign-out, PIN screens, pair-show (this device sends its
  * account) or pair-scan (this device receives one). */
@@ -360,16 +363,19 @@ function keySavedFile(owner: string): string {
   return "account-key-saved." + owner + ".json";
 }
 
-let reminderDismissed = "";
+let reminderOffered = false;
 
 function followKeyReminder(owner: string) {
   const provider = services;
-  if (provider === undefined || !isHex(owner, 64) || reminderDismissed === owner) {
+  if (provider === undefined || !isHex(owner, 64)) {
     keyReminder.value = false;
-    return;
+  } else {
+    const saved = provider.storage.read(keySavedFile(owner));
+    keyReminder.value = saved.ok && saved.missing;
   }
-  const saved = provider.storage.read(keySavedFile(owner));
-  keyReminder.value = saved.ok && saved.missing;
+  if (!keyReminder.value) {
+    keyReminderOpen.value = false;
+  }
 }
 
 /** Records that this device saved or imported the account's key file. */
@@ -387,10 +393,9 @@ function markKeySaved(owner: string) {
   followKeyReminder(owner);
 }
 
-/** Hides the key file reminder until the app starts again. */
+/** Closes the key file reminder until the app starts again. */
 export function dismissKeyReminder() {
-  reminderDismissed = accountOwner.value;
-  keyReminder.value = false;
+  keyReminderOpen.value = false;
 }
 
 /** Refreshes which server and PIN actions the account screen offers. */
@@ -516,10 +521,15 @@ export function openSignOut() {
   open("sign-out");
 }
 
-/** The account screen for an identity is open: PIN choices need the keystore. */
+/** The account screen for an identity is open: PIN choices need the
+ * keystore, and the key file reminder is offered once per app start. */
 export function wantDeviceKey(): boolean {
   if (services !== undefined && services.vault !== undefined) {
     services.vault.want();
+  }
+  if (!reminderOffered && keyReminder.value) {
+    reminderOffered = true;
+    keyReminderOpen.value = true;
   }
   return false;
 }

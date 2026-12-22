@@ -34,8 +34,8 @@ backup_code_wait|Ze vill Versich. Probéier et spéider nach eng Kéier.
 sign_in|Aloggen
 username|Benotzernumm
 key_import|Schlësseldatei importéieren
-restore_copy|Serverkopie zrécksetzen
-restore_hint|Mat enger eelerer Versioun registréiert? Setz deng Serverkopie zréck.
+restore_copy|Online-Sécherung zrécksetzen
+restore_hint|Mat enger eelerer Versioun registréiert? Setz deng Online-Sécherung zréck.
 key_reminder|Späicher deng Schlësseldatei. En neien Telefon brauch se fir sech an dëse Kont anzeloggen.
 close|Zoumaachen
 signed_in_as|Ageloggt als %s

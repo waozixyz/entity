@@ -42,7 +42,9 @@ import {
   importKey,
   importedId,
   keyPasswordInput,
+  dismissKeyReminder,
   keyReminder,
+  keyReminderOpen,
   nameText,
   newPasswordInput,
   openChangePassword,
@@ -60,7 +62,8 @@ import {
   submitKeyPassword,
   submitRestore,
   submitSignIn,
-  submitSignUp
+  submitSignUp,
+  wantDeviceKey
 } from "./account/server";
 
 const keys = { generate, publicKey, sign, verify };
@@ -529,8 +532,14 @@ function serverCopies() {
     restored.keys.privateKey === original.keys.privateKey && restored.context === original.context,
     "same key and context"
   );
-  // A copy restored from the server leaves the reminder to save a key file.
-  check(keyReminder.value, "reminder after server copy");
+  // A copy restored from the server leaves the reminder to save a key file:
+  // a toast when the account screen opens, once per app start.
+  check(keyReminder.value && !keyReminderOpen.value, "reminder waits for the account screen");
+  wantDeviceKey();
+  check(keyReminderOpen.value, "reminder toast on the account screen");
+  dismissKeyReminder();
+  wantDeviceKey();
+  check(!keyReminderOpen.value && keyReminder.value, "dismissed until the next start");
   exportKey(picker);
   settle();
   check(notice() === "key_saved" && !keyReminder.value, "saving the file ends the reminder");

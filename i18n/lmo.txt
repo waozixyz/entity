@@ -34,8 +34,8 @@ backup_code_wait|Tropp tentativ. Pruva amò pù tard.
 sign_in|Intra
 username|Nom d'utent
 key_import|Importa el file de la ciav
-restore_copy|Ripristina la copia del server
-restore_hint|Te se registraa cont una version pussee vegia? Ripristina la toa copia del server.
+restore_copy|Ripristina la copia de segureza in linea
+restore_hint|Te se registraa cont una version pussee vegia? Ripristina la toa copia de segureza in linea.
 key_reminder|Salva el tò file de la ciav. Un telefon noeuv el gh'ha bisogn per vegnì dent in quest cunt.
 close|Sara
 signed_in_as|Intraa 'me %s

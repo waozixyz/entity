@@ -34,8 +34,8 @@ backup_code_wait|Masyadong maraming pagsubok. Subukan ulit mamaya.
 sign_in|Mag-sign in
 username|Username
 key_import|I-import ang key file
-restore_copy|Ibalik ang kopya sa server
-restore_hint|Nag-sign up gamit ang mas lumang bersyon? Ibalik ang iyong kopya sa server.
+restore_copy|Ibalik ang online na backup
+restore_hint|Nag-sign up gamit ang mas lumang bersyon? Ibalik ang iyong online na backup.
 key_reminder|I-save ang iyong key file. Kailangan ito ng bagong telepono para makapag-sign in sa account na ito.
 close|Isara
 signed_in_as|Naka-sign in bilang %s

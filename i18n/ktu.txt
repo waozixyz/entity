@@ -34,8 +34,8 @@ backup_code_wait|Nge me meka mbala mingi. Meka diaka na nima.
 sign_in|Kota
 username|Zina ya musadi
 key_import|Kotisa fichier ya fungula
-restore_copy|Vutula kopi ya server
-restore_hint|Nge sonikaka zina na version ya ntama? Vutula kopi na nge ya server.
+restore_copy|Vutula kopi ya kubumba na internet
+restore_hint|Nge sonikaka zina na version ya ntama? Vutula kopi na nge ya kubumba na internet.
 key_reminder|Bumbisa fisye ya nsapi na nge. Telefone ya mpa ke zola yo sambu na kukota na kompte yai.
 close|Kanga
 signed_in_as|Nge me kota bonso %s

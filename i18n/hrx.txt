@@ -34,8 +34,8 @@ backup_code_wait|Zu viele Versuche. Versuch's späder noch emol.
 sign_in|Aanmelle
 username|Benutzernoome
 key_import|Schlüsseldatei importiere
-restore_copy|Serverkopie zurückhole
-restore_hint|Mit en älterer Version reschistriert? Hol tein Serverkopie zurück.
+restore_copy|Online-Sicherung zurückhole
+restore_hint|Mit en älterer Version reschistriert? Hol tein Online-Sicherung zurück.
 key_reminder|Speicher tein Schlüsseldatei. En neies Telefon praucht se for in tem Konto inzuloge.
 close|Zumache
 signed_in_as|Ingeloggt als %s

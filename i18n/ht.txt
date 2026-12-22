@@ -34,8 +34,8 @@ backup_code_wait|Twòp tantativ. Eseye ankò pita.
 sign_in|Konekte
 username|Non itilizatè
 key_import|Enpòte fichye kle
-restore_copy|Restore kopi sèvè a
-restore_hint|Ou te enskri ak yon ansyen vèsyon? Restore kopi sèvè ou a.
+restore_copy|Restore kopi sovgad sou entènèt la
+restore_hint|Ou te enskri ak yon ansyen vèsyon? Restore kopi sovgad ou sou entènèt la.
 key_reminder|Sove fichye kle ou a. Yon nouvo telefòn bezwen l pou konekte nan kont sa a.
 close|Fèmen
 signed_in_as|Konekte kòm %s

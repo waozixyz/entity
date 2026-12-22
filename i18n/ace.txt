@@ -34,8 +34,8 @@ backup_code_wait|Leubeh that meucuba. Cuba lom singoh.
 sign_in|Tamöng
 username|Nan pengguna
 key_import|Impor file kunci
-restore_copy|Peuriwang salenan server
-restore_hint|Ka daftar ngon versi trép? Peuriwang salenan server droeneuh.
+restore_copy|Peuriwang cadangan online
+restore_hint|Ka daftar ngon versi trép? Peuriwang cadangan online droeneuh.
 key_reminder|Keubah fail kunci droeneuh. Telepon barô peureulee fail nyan keu tamöng u akun nyoe.
 close|Tutôp
 signed_in_as|Ka tamöng sibagoe %s

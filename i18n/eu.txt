@@ -34,8 +34,8 @@ backup_code_wait|Saiakera gehiegi. Saiatu berriro geroago.
 sign_in|Hasi saioa
 username|Erabiltzaile-izena
 key_import|Inportatu gako-fitxategia
-restore_copy|Berreskuratu zerbitzariko kopia
-restore_hint|Bertsio zaharrago batekin erregistratu zinen? Berreskuratu zure zerbitzariko kopia.
+restore_copy|Berreskuratu lineako babeskopia
+restore_hint|Bertsio zaharrago batekin erregistratu zinen? Berreskuratu zure lineako babeskopia.
 key_reminder|Gorde zure gako-fitxategia. Telefono berri batek behar du kontu honetan saioa hasteko.
 close|Itxi
 signed_in_as|%s gisa saioa hasita

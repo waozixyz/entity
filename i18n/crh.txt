@@ -34,8 +34,8 @@ backup_code_wait|Çoq kere sınaldı. Soñra yañıdan deñeñiz.
 sign_in|Kir
 username|Qullanıcı adı
 key_import|Anahtar faylını import et
-restore_copy|Server kopiyasını keri qaytar
-restore_hint|Eski versiyada qayd olğan ediñizmi? Server kopiyañıznı keri qaytarıñız.
+restore_copy|Onlayn yedek nusqanı keri qaytar
+restore_hint|Eski versiyada qayd olğan ediñizmi? Onlayn yedek nusqañıznı keri qaytarıñız.
 key_reminder|Anahtar faylıñıznı saqlañız. Yañı telefonğa bu hesapqa kirmek içün o kerek.
 close|Qapat
 signed_in_as|%s olaraq kirdiñiz

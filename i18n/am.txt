@@ -34,8 +34,8 @@ backup_code_wait|በጣም ብዙ ሙከራዎች። ቆይተው እንደገ�
 sign_in|ግባ
 username|የተጠቃሚ ስም
 key_import|የቁልፍ ፋይል አስመጣ
-restore_copy|የአገልጋይ ቅጂን መልስ
-restore_hint|በቀድሞ ስሪት ተመዝግበዋል? የአገልጋይ ቅጂዎን ይመልሱ።
+restore_copy|የመስመር ላይ ምትኬን መልስ
+restore_hint|በቀድሞ ስሪት ተመዝግበዋል? የመስመር ላይ ምትኬዎን ይመልሱ።
 key_reminder|የቁልፍ ፋይልዎን ያስቀምጡ። አዲስ ስልክ ወደዚህ መለያ ለመግባት ይፈልገዋል።
 close|ዝጋ
 signed_in_as|እንደ %s ገብተዋል

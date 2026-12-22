@@ -34,8 +34,8 @@ backup_code_wait|Tro bokou tantativ. Esey ankor pli tar.
 sign_in|Konekte
 username|Non itilizater
 key_import|Enport fiser lakle
-restore_copy|Restor kopi server
-restore_hint|Ou ti enskri avek en vyen versyon? Restor ou kopi server.
+restore_copy|Restor kopi sovgard lo Internet
+restore_hint|Ou ti enskri avek en vyen versyon? Restor ou kopi sovgard lo Internet.
 key_reminder|Sov ou fisye lakle. En nouvo telefonn i bezwen li pour konnekte avek sa kont.
 close|Ferme
 signed_in_as|Ou'n konekte konman %s

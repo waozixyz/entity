@@ -34,8 +34,8 @@ backup_code_wait|Ète kpɔ zi geɖe akpa. Te kpɔ ake emegbe.
 sign_in|Ge ɖe eme
 username|Zãla ƒe ŋkɔ
 key_import|Tsɔ safui faɛl va
-restore_copy|Gbugbɔ server kɔpi la ɖo
-restore_hint|Èŋlɔ wò ŋkɔ kple tɔtrɔ xoxo aɖea? Gbugbɔ wò server kɔpi la ɖo.
+restore_copy|Gbugbɔ kɔpi si le Internet dzi la ɖo
+restore_hint|Èŋlɔ wò ŋkɔ kple tɔtrɔ xoxo aɖea? Gbugbɔ wò kɔpi si le Internet dzi la ɖo.
 key_reminder|Dzra wò safui faɛl la ɖo. Fon yeye hiãe be wòage ɖe akɔnta sia me.
 close|Tu
 signed_in_as|Ège ɖe eme abe %s ene

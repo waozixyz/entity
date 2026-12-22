@@ -34,8 +34,8 @@ backup_code_wait|Sim ntau dhau lawm. Rov sim dua tom qab.
 sign_in|Nkag mus
 username|Lub npe siv
 key_import|Muab cov ntaub ntawv yuam sij los
-restore_copy|Rov qab kho daim qauv ntawm server
-restore_hint|Puas tau sau npe nrog tus qub version? Rov qab kho koj daim qauv ntawm server.
+restore_copy|Rov qab kho daim thaub qab hauv is taws nem
+restore_hint|Puas tau sau npe nrog tus qub version? Rov qab kho koj daim thaub qab hauv is taws nem.
 key_reminder|Khaws koj cov ntaub ntawv yuam sij. Lub xov tooj tshiab yuav tsum siv nws thiaj nkag tau rau tus as-qhauj no.
 close|Kaw
 signed_in_as|Nkag mus ua %s

@@ -34,8 +34,8 @@ backup_code_wait|Walja kutiw yant'ata. Qhipat wasitat yant'am.
 sign_in|Mantaña
 username|Apnaqiri suti
 key_import|Llave qillqata apantaña
-restore_copy|Servidor copia kutt'ayaña
-restore_hint|Nayra versión ukamp qillqantasmati? Servidor copiamaxa kutt'ayam.
+restore_copy|Internetan imata qillqat kutt'ayaña
+restore_hint|Nayra versión ukamp qillqantasmati? Internetan imata qillqatam kutt'ayam.
 key_reminder|Llave archivomaxa imaña. Machaq telefonox aka cuentar mantañatakix munarakiwa.
 close|Jist'antaña
 signed_in_as|%s ukham mantawayxta

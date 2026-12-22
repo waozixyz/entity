@@ -34,8 +34,8 @@ backup_code_wait|Enggo bahat kal icuba. Cuba mulak kari.
 sign_in|Masuk
 username|Goran pangguna
 key_import|Impor file kunci
-restore_copy|Pulihkon salinan server
-restore_hint|Mandaftar marhitei versi na lambin? Pulihkon salinan server-mu.
+restore_copy|Pulihkon cadangan online
+restore_hint|Mandaftar marhitei versi na lambin? Pulihkon cadangan online-mu.
 key_reminder|Simpan file kunci-mu. Telepon na baru porlu ai ase boi masuk hu akun on.
 close|Tutup
 signed_in_as|Domma masuk songon %s

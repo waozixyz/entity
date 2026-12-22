@@ -34,8 +34,8 @@ backup_code_wait|Omeyi mbala mingi koleka. Meka lisusu na nsima.
 sign_in|Kota
 username|Nkombo ya mosaleli
 key_import|Kotisa fichier ya fungola
-restore_copy|Zongisa kopi ya serveur
-restore_hint|Okomisaki nkombo na version ya kala? Zongisa kopi na yo ya serveur.
+restore_copy|Zongisa kopi ya kobomba na internet
+restore_hint|Okomisaki nkombo na version ya kala? Zongisa kopi na yo ya kobomba na internet.
 key_reminder|Bomba fisyé ya fungola na yo. Telefone ya sika esengeli yango mpo na kokɔta na compte oyo.
 close|Kanga
 signed_in_as|Okoti lokola %s

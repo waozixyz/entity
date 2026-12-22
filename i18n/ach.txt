@@ -34,8 +34,8 @@ backup_code_wait|Item mapol tutwal. Tem dok lacen.
 sign_in|Donyo
 username|Nying latic
 key_import|Kel fail me kii
-restore_copy|Dwok kopi me server
-restore_hint|I coc nyingi ki verjon macon? Dwok kopi ni me server.
+restore_copy|Dwok gwok ma i intanet
+restore_hint|I coc nyingi ki verjon macon? Dwok gwok ni ma i intanet.
 key_reminder|Gwok fayil me kii ni. Cim manyen mito ne me donyo i akaunt man.
 close|Lor
 signed_in_as|Idonyo calo %s

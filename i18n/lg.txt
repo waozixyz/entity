@@ -34,8 +34,8 @@ backup_code_wait|Ogezezzaako emirundi mingi nnyo. Gezaako nate oluvannyuma.
 sign_in|Yingira
 username|Erinnya ly'omukozesa
 key_import|Yingiza fayiro y'ekisumuluzo
-restore_copy|Zaawo kopi ya sava
-restore_hint|Wewandiisa ne vazoni enkadde? Zaawo kopi yo eya sava.
+restore_copy|Zaawo kopi ya kutereka ku mutimbagano
+restore_hint|Wewandiisa ne vazoni enkadde? Zaawo kopi yo ey'okutereka ku mutimbagano.
 key_reminder|Tereka fayiro y'ekisumuluzo kyo. Essimu empya egyetaaga okuyingira mu akawunti eno.
 close|Ggalawo
 signed_in_as|Oyingidde nga %s

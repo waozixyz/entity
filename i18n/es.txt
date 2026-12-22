@@ -34,8 +34,8 @@ backup_code_wait|Demasiados intentos. Vuelve a intentarlo más tarde.
 sign_in|Iniciar sesión
 username|Nombre de usuario
 key_import|Importar archivo de clave
-restore_copy|Restaurar copia del servidor
-restore_hint|¿Te registraste con una versión anterior? Restaura tu copia del servidor.
+restore_copy|Restaurar copia de seguridad en línea
+restore_hint|¿Te registraste con una versión anterior? Restaura tu copia de seguridad en línea.
 key_reminder|Guarda tu archivo de clave. Un teléfono nuevo lo necesita para iniciar sesión en esta cuenta.
 close|Cerrar
 signed_in_as|Sesión iniciada como %s

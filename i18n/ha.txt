@@ -34,8 +34,8 @@ backup_code_wait|An yi ƙoƙari da yawa. Sake gwadawa daga baya.
 sign_in|Shiga
 username|Sunan mai amfani
 key_import|Shigo da fayil ɗin maɓalli
-restore_copy|Maido da kwafin sabar
-restore_hint|Kun yi rajista da tsohuwar siga? Maido da kwafin sabar ku.
+restore_copy|Maido da kwafin ajiya a intanet
+restore_hint|Kun yi rajista da tsohuwar siga? Maido da kwafin ajiyarku a intanet.
 key_reminder|Ajiye fayil ɗin makullinku. Sabuwar waya na buƙatarsa don shiga wannan asusu.
 close|Rufe
 signed_in_as|An shiga a matsayin %s

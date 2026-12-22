@@ -34,8 +34,8 @@ backup_code_wait|Nunga godang situtu dicoba. Coba muse haduan.
 sign_in|Masuk
 username|Goar pangguna
 key_import|Impor file kunci
-restore_copy|Pulihhon salinan server
-restore_hint|Mandaftar dohot versi na robi? Pulihhon salinan server muna.
+restore_copy|Pulihhon cadangan online
+restore_hint|Mandaftar dohot versi na robi? Pulihhon cadangan online muna.
 key_reminder|Simpan file kunci muna. Telepon na baru porlu do i asa boi masuk tu akun on.
 close|Tutup
 signed_in_as|Nunga masuk songon %s

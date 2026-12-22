@@ -34,8 +34,8 @@ backup_code_wait|Sobra na ang mga pagsulay. Sulayi pag-usab unya.
 sign_in|Pag-sign in
 username|Username
 key_import|I-import ang key file
-restore_copy|Ibalik ang kopya sa server
-restore_hint|Nagparehistro gamit ang mas karaang bersyon? Ibalik ang imong kopya sa server.
+restore_copy|Ibalik ang online nga kopya sa reserba
+restore_hint|Nagparehistro gamit ang mas karaang bersyon? Ibalik ang imong online nga kopya sa reserba.
 key_reminder|I-save ang imong key file. Kinahanglan kini sa bag-ong telepono aron maka-sign in niining account.
 close|Isira
 signed_in_as|Naka-sign in isip %s

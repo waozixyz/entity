@@ -34,8 +34,8 @@ backup_code_wait|Sobra na kadamo ang mga pagtilaw. Tilawi liwat sa ulihi.
 sign_in|Mag-sign in
 username|Username
 key_import|I-import ang key file
-restore_copy|Ibalik ang kopya sa server
-restore_hint|Nagparehistro gamit ang mas daan nga bersyon? Ibalik ang imo kopya sa server.
+restore_copy|Ibalik ang online nga backup
+restore_hint|Nagparehistro gamit ang mas daan nga bersyon? Ibalik ang imo online nga backup.
 key_reminder|I-save ang imo key file. Kinahanglan ini sang bag-o nga telepono agod makasulod sa sini nga account.
 close|Siraduhan
 signed_in_as|Naka-sign in subong nga %s

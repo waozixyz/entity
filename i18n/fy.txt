@@ -34,8 +34,8 @@ backup_code_wait|Tefolle besykjen. Probearje it letter nochris.
 sign_in|Oanmelde
 username|Brûkersnamme
 key_import|Kaaitriem ymportearje
-restore_copy|Serverkopy werombringe
-restore_hint|Oanmeld mei in âldere ferzje? Bring dyn serverkopy werom.
+restore_copy|Online reservekopy werombringe
+restore_hint|Oanmeld mei in âldere ferzje? Bring dyn online reservekopy werom.
 key_reminder|Bewarje dyn kaaibestân. In nije telefoan hat it nedich om oan te melden by dit akkount.
 close|Slute
 signed_in_as|Oanmeld as %s

@@ -34,8 +34,8 @@ backup_code_wait|Too many attempts. Try again later.
 sign_in|Sign in
 username|Username
 key_import|Import key file
-restore_copy|Restore server copy
-restore_hint|Signed up with an older version? Restore your server copy.
+restore_copy|Restore online backup
+restore_hint|Signed up with an older version? Restore your online backup.
 key_reminder|Save your key file. A new phone needs it to sign in to this account.
 close|Close
 signed_in_as|Signed in as %s

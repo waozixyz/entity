@@ -34,8 +34,8 @@ backup_code_wait|Them a juëc apɛi. Them kɔ̈k ciɛlic.
 sign_in|Lɔ̈ thïn
 username|Rin de raan
 key_import|Lɔ̈k fayil de kɛ̈ŋ
-restore_copy|Dhuɔ̈ɔ̈k kopi de server
-restore_hint|Ye cɔl rin kek version thɛɛr? Dhuɔ̈ɔ̈k kopi du de server.
+restore_copy|Dhuɔ̈ɔ̈k kɔpi tɔ̈ në intanet
+restore_hint|Ye cɔl rin kek version thɛɛr? Dhuɔ̈ɔ̈k kɔpi du tɔ̈ në intanet.
 key_reminder|Muk file de kiir du. Telepon yam e kɔɔr ke bɛ lɔ akaunt kän.
 close|Thiök
 signed_in_as|Ca lɔ̈ thïn cit %s

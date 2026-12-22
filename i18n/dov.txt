@@ -34,8 +34,8 @@ backup_code_wait|Maedza kakawanda. Edzai zvakare pava paya.
 sign_in|Njila
 username|Zina lyakubelesya
 key_import|Leta fayela lya cijaluzyo
-restore_copy|Pilusya kopi ya server
-restore_hint|Wakanyorwa ne version yakaluma? Pilusya kopi yako ya server.
+restore_copy|Pilusya kopi yakacingetwa paindaneti
+restore_hint|Wakanyorwa ne version yakaluma? Pilusya kopi yako yakacingetwa paindaneti.
 key_reminder|Bamba fayilo ya kiyi yako. Foni mpya ilaiyanda kuti unjile mu akaunti eyi.
 close|Jala
 signed_in_as|Mwanjila kali %s

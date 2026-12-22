@@ -34,8 +34,8 @@ backup_code_wait|Terlalu banyak percobaan. Coba lagi nanti.
 sign_in|Masuk
 username|Nama pengguna
 key_import|Impor file kunci
-restore_copy|Pulihkan salinan server
-restore_hint|Mendaftar dengan versi lama? Pulihkan salinan server Anda.
+restore_copy|Pulihkan cadangan daring
+restore_hint|Mendaftar dengan versi lama? Pulihkan cadangan daring Anda.
 key_reminder|Simpan file kunci Anda. Ponsel baru memerlukannya untuk masuk ke akun ini.
 close|Tutup
 signed_in_as|Masuk sebagai %s

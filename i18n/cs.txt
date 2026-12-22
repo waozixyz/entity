@@ -34,8 +34,8 @@ backup_code_wait|Příliš mnoho pokusů. Zkuste to znovu později.
 sign_in|Přihlásit se
 username|Uživatelské jméno
 key_import|Importovat soubor s klíčem
-restore_copy|Obnovit kopii ze serveru
-restore_hint|Registrovali jste se ve starší verzi? Obnovte svou kopii ze serveru.
+restore_copy|Obnovit online zálohu
+restore_hint|Registrovali jste se ve starší verzi? Obnovte svou online zálohu.
 key_reminder|Uložte si soubor s klíčem. Nový telefon ho potřebuje k přihlášení do tohoto účtu.
 close|Zavřít
 signed_in_as|Přihlášeno jako %s

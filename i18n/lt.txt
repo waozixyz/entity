@@ -34,8 +34,8 @@ backup_code_wait|Per daug bandymų. Bandykite dar kartą vėliau.
 sign_in|Prisijungti
 username|Naudotojo vardas
 key_import|Importuoti rakto failą
-restore_copy|Atkurti serverio kopiją
-restore_hint|Registravotės senesne versija? Atkurkite savo serverio kopiją.
+restore_copy|Atkurti atsarginę kopiją iš interneto
+restore_hint|Registravotės senesne versija? Atkurkite savo atsarginę kopiją iš interneto.
 key_reminder|Išsaugokite rakto failą. Naujam telefonui jo reikia norint prisijungti prie šios paskyros.
 close|Uždaryti
 signed_in_as|Prisijungta kaip %s

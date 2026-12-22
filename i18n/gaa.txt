@@ -34,8 +34,8 @@ backup_code_wait|Ofɔɔ mɔdɛŋ pii. Ka ekoŋŋ ni akɛɛ sɛɛ.
 sign_in|Bote mli
 username|Mɔ ni kɛtsuɔ nii lɛ gbɛi
 key_import|Kɛ safi faili lɛ ba
-restore_copy|Ku server kɔpi lɛ sɛɛ
-restore_hint|Oŋma ogbɛi kɛ version momo? Ku oserver kɔpi lɛ sɛɛ.
+restore_copy|Ku kɔpi ni yɛ intanɛt nɔ lɛ sɛɛ
+restore_hint|Oŋma ogbɛi kɛ version momo? Ku okɔpi ni yɛ intanɛt nɔ lɛ sɛɛ.
 key_reminder|Toɔ okii fael lɛ. Fon hee hiaa ni ebote akaunt nɛɛ mli.
 close|Ŋa
 signed_in_as|Obote mli akɛ %s

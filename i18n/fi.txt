@@ -34,8 +34,8 @@ backup_code_wait|Liian monta yritystä. Yritä myöhemmin uudelleen.
 sign_in|Kirjaudu sisään
 username|Käyttäjänimi
 key_import|Tuo avaintiedosto
-restore_copy|Palauta palvelinkopio
-restore_hint|Rekisteröidyitkö vanhemmalla versiolla? Palauta palvelinkopiosi.
+restore_copy|Palauta verkkovarmuuskopio
+restore_hint|Rekisteröidyitkö vanhemmalla versiolla? Palauta verkkovarmuuskopiosi.
 key_reminder|Tallenna avaintiedostosi. Uusi puhelin tarvitsee sen kirjautuakseen tälle tilille.
 close|Sulje
 signed_in_as|Kirjauduttu käyttäjänä %s

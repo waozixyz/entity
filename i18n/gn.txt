@@ -34,8 +34,8 @@ backup_code_wait|Reñeha'ã hetáma. Eñeha'ã jey ag̃ave.
 sign_in|Eike
 username|Puruhára réra
 key_import|Egueru ñemboty marandurenda
-restore_copy|Emoĩjey servidor kópia
-restore_hint|Rerehenói tembiapo tujavéva rupive? Emoĩjey ne servidor kópia.
+restore_copy|Emoĩjey ñongatuha internet-pe
+restore_hint|Rerehenói tembiapo tujavéva rupive? Emoĩjey ne ñongatuha internet-pe.
 key_reminder|Eñongatu ne llave archivo. Pumbyry pyahu oikotevẽ chupe oike hag̃ua ko cuenta-pe.
 close|Mboty
 signed_in_as|Ne'ẽmba ne rérape %s

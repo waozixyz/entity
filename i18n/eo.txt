@@ -34,8 +34,8 @@ backup_code_wait|Tro multaj provoj. Reprovu poste.
 sign_in|Ensaluti
 username|Uzantnomo
 key_import|Importi ŝlosilan dosieron
-restore_copy|Restarigi servilan kopion
-restore_hint|Ĉu vi aliĝis per pli malnova versio? Restarigu vian servilan kopion.
+restore_copy|Restarigi retan sekurkopion
+restore_hint|Ĉu vi aliĝis per pli malnova versio? Restarigu vian retan sekurkopion.
 key_reminder|Konservu vian ŝlosilan dosieron. Nova telefono bezonas ĝin por ensaluti en ĉi tiun konton.
 close|Fermi
 signed_in_as|Ensalutinta kiel %s

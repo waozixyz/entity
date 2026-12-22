@@ -34,8 +34,8 @@ backup_code_wait|Sa rui levu na sasaga. Tovolea tale e muri.
 sign_in|Curu
 username|Yaca ni vakayagataki
 key_import|Kauta mai na faile ni ki
-restore_copy|Vakalesuya mai na kopi ni server
-restore_hint|O a vola na yacamu ena dua na version makawa? Vakalesuya mai na nomu kopi ni server.
+restore_copy|Vakalesuya mai na ilavelave e na initaneti
+restore_hint|O a vola na yacamu ena dua na version makawa? Vakalesuya mai na nomu ilavelave e na initaneti.
 key_reminder|Maroroya na nomu key file. E gadreva na talevoni vou me curu kina akaunti oqo.
 close|Sogota
 signed_in_as|O curu me vaka %s

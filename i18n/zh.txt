@@ -34,8 +34,8 @@ backup_code_wait|尝试次数过多，请稍后再试。
 sign_in|登录
 username|用户名
 key_import|导入密钥文件
-restore_copy|恢复服务器副本
-restore_hint|使用旧版本注册的？请恢复你的服务器副本。
+restore_copy|恢复在线备份
+restore_hint|使用旧版本注册的？请恢复你的在线备份。
 key_reminder|请保存你的密钥文件。新手机需要它才能登录此账户。
 close|关闭
 signed_in_as|已以 %s 身份登录

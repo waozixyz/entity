@@ -17,7 +17,7 @@ import {
   exporting,
   exportKey,
   importKey,
-  keyReminder,
+  keyReminderOpen,
   openAddDevice,
   openChangePassword,
   openPairDevice,
@@ -191,32 +191,6 @@ export function AccountSection(props: {
           <span>{t(props.locale(), "pair_device")}</span>
         </button>
       </div>
-      <div
-        className="entity-account-group"
-        id="entity-key-reminder"
-        when={signed() && keyReminder.value}
-      >
-        <p>{t(props.locale(), "key_reminder")}</p>
-        <div className="entity-account-actions">
-          <button
-            className="entity-account-action"
-            id="entity-key-reminder-save"
-            disabled={busy()}
-            onClick={() => exportKey(keyPicker(props.locale(), true))}
-          >
-            <ActionIcon path={exportIcon} />
-            <span>{t(props.locale(), "export_key")}</span>
-          </button>
-          <button
-            className="entity-account-action entity-account-text"
-            id="entity-key-reminder-dismiss"
-            disabled={busy()}
-            onClick={dismissKeyReminder}
-          >
-            <span>{t(props.locale(), "close")}</span>
-          </button>
-        </div>
-      </div>
       <div className="entity-account-group" when={signed() && serverAvailable.value}>
         <h3>{t(props.locale(), "server")}</h3>
         <p className="entity-server-origin">{serverName()}</p>
@@ -335,6 +309,16 @@ export function AccountSection(props: {
         }
         closeLabel={() => t(props.locale(), "close")}
         autoHideDuration={8000}
+      />
+      <Snackbar
+        id="entity-key-reminder"
+        open={() => signed() && keyReminderOpen.value}
+        message={() => t(props.locale(), "key_reminder")}
+        closeLabel={() => t(props.locale(), "close")}
+        action={() => t(props.locale(), "export_key")}
+        onAction={() => exportKey(keyPicker(props.locale(), true))}
+        onClose={dismissKeyReminder}
+        autoHideDuration={0}
       />
       <Snackbar
         id="entity-shared-account-error"

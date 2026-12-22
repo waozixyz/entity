@@ -34,8 +34,8 @@ backup_code_wait|Napalabes ti bilang ti panagpadas. Padasem manen inton madamdam
 sign_in|Sumrek
 username|Nagan ti agus-usar
 key_import|I-import ti key file
-restore_copy|Isubli ti kopia iti server
-restore_hint|Nagrehistro babaen ti nadadaan a bersion? Isubli ti kopiam iti server.
+restore_copy|Isubli ti online a backup
+restore_hint|Nagrehistro babaen ti nadadaan a bersion? Isubli ti online a backup-mo.
 key_reminder|Idulin ti key file-mo. Kasapulan daytoy ti baro a telepono tapno makastrek iti daytoy nga account.
 close|Iserra
 signed_in_as|Nakastrek kas %s

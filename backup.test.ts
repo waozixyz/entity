@@ -19,13 +19,16 @@ import {
   startOpenBackup
 } from "./account/encrypted/backup-operation";
 
+// Argon2id runs in the background: wait by time, generously, so a busy
+// machine slows the test down instead of failing it.
 function finish(operation: BackupOperation) {
-  for (let i = 0; i < 1000000; i++) {
+  const deadline = Date.now() + 60000;
+  while (Date.now() < deadline) {
     const result = operation.poll();
     if (result.state !== "pending") return result;
   }
   operation.cancel();
-  throw new Error("backup timeout");
+  throw new Error("backup timeout after 60 s");
 }
 
 export function main() {

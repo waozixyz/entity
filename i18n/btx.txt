@@ -34,8 +34,8 @@ backup_code_wait|Enggo reh lalap icuba. Cuba mulak kari.
 sign_in|Masuk
 username|Gelar pengguna
 key_import|Impor file kunci
-restore_copy|Pulihken salinen server
-restore_hint|Ndaftar ras versi si ndekah? Pulihken salinen server-ndu.
+restore_copy|Pulihken cadangan online
+restore_hint|Ndaftar ras versi si ndekah? Pulihken cadangan online-ndu.
 key_reminder|Simpan file kunci-ndu. Telepon si mbaru perlu e gelah banci masuk ku akun enda.
 close|Tutup
 signed_in_as|Enggo masuk bagi %s
