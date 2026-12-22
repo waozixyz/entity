@@ -348,6 +348,15 @@ export function ServerDialog(props: { locale: () => number }) {
             >
               {t(props.locale(), "restore_hint")}
             </button>
+            <button
+              id="entity-server-import"
+              className="mui-text entity-account-link"
+              type="button"
+              disabled={busy()}
+              onClick={() => importKey(keyPicker(props.locale(), false))}
+            >
+              {t(props.locale(), "key_import")}
+            </button>
           </form>
           <form
             id="entity-restore-copy"
@@ -422,8 +431,18 @@ export function ServerDialog(props: { locale: () => number }) {
               autocomplete="new-password"
             />
           </div>
-          <div when={screen("need-key")()}>
+          <div className="entity-server-form" when={screen("need-key")()}>
             <p>{t(props.locale(), "need_key_message")}</p>
+            <button
+              id="entity-server-pair"
+              className="mui-text entity-account-link"
+              type="button"
+              disabled={busy()}
+              when={pairingOffered.value}
+              onClick={openPairDevice}
+            >
+              {t(props.locale(), "pair_device")}
+            </button>
           </div>
           <div className="entity-server-form" when={screen("key-password")()}>
             <p className="entity-account-id">{keyFileName.value}</p>
@@ -630,6 +649,7 @@ export function ServerDialog(props: { locale: () => number }) {
         <DialogActions>
           <button
             id="entity-server-cancel"
+            className="mui-outlined"
             disabled={accountWriting.value}
             when={!screen("need-key")() && !screen("pair-scan")()}
             onClick={closeServer}
@@ -638,6 +658,7 @@ export function ServerDialog(props: { locale: () => number }) {
           </button>
           <button
             id="entity-server-back"
+            className="mui-outlined"
             disabled={busy()}
             when={screen("need-key")()}
             onClick={backToSignIn}
@@ -646,19 +667,12 @@ export function ServerDialog(props: { locale: () => number }) {
           </button>
           <button
             id="entity-pair-back"
+            className="mui-outlined"
             disabled={busy()}
             when={screen("pair-scan")()}
             onClick={backFromPairing}
           >
             {t(props.locale(), "back")}
-          </button>
-          <button
-            id="entity-server-pair"
-            disabled={busy()}
-            when={screen("need-key")() && pairingOffered.value}
-            onClick={openPairDevice}
-          >
-            {t(props.locale(), "pair_device")}
           </button>
           <button
             id="entity-pair-continue"
@@ -680,14 +694,6 @@ export function ServerDialog(props: { locale: () => number }) {
             onClick={confirmPairing}
           >
             {t(props.locale(), "pair_confirm")}
-          </button>
-          <button
-            id="entity-server-import"
-            disabled={busy()}
-            when={screen("sign-in")()}
-            onClick={() => importKey(keyPicker(props.locale(), false))}
-          >
-            {t(props.locale(), "key_import")}
           </button>
           <button
             id="entity-server-sign-in"

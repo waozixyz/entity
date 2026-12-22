@@ -1,6 +1,6 @@
 import { signal, viewport, type Element } from "ziran";
 import { Switch } from "ziran/mui/switch";
-import { Dialog, DialogBody } from "ziran/ui/dialog";
+import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { t } from "../locale";
 import { ProfileAction } from "./action";
 import { displayedAppearance, profile } from "./state";
@@ -182,22 +182,24 @@ export function DisplaySettings(props: {
                 onChange={(value) => applyProfileStyle("motion", value ? 1 : 0)}
               />
             </div>
-            <button
-              type="button"
-              id="entity-appearance-reset"
-              className="mui-text"
-              disabled={props.disabled()}
-              onClick={() => {
-                applyProfileStyle("reset", 0);
-                if (props.onReset !== undefined) {
-                  props.onReset();
-                }
-              }}
-            >
-              {word("look_reset")}
-            </button>
           </div>
         </DialogBody>
+        <DialogActions>
+          <button
+            type="button"
+            id="entity-appearance-reset"
+            className="mui-outlined"
+            disabled={props.disabled()}
+            onClick={() => {
+              applyProfileStyle("reset", 0);
+              if (props.onReset !== undefined) {
+                props.onReset();
+              }
+            }}
+          >
+            {word("look_reset")}
+          </button>
+        </DialogActions>
       </Dialog>
     </div>
   );

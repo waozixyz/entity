@@ -267,6 +267,7 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
         <DialogActions>
           <button
             id="entity-node-close"
+            className="mui-outlined"
             disabled={profileWriting.value}
             onClick={close}
           >
