@@ -1,6 +1,7 @@
 #include "inbe.h"
 #include "json-wire.h"
 #include "zx/json.h"
+#include <math.h>
 
 enum { RANDOM_ID = 26, DATE_NOW = 18, RETRY_DELAY = 5000, IDLE_DELAY = 15000 };
 
@@ -474,6 +475,19 @@ static ZxValue frame(ZxRuntime *r, ZxValue self, const ZxValue *args, size_t n) 
   return zx_void();
 }
 
+/* When frame() has work again, in Date.now() milliseconds; 0 is every frame. */
+static ZxValue due(ZxRuntime *r, ZxValue self, const ZxValue *args, size_t n) {
+  (void)args;
+  (void)n;
+  ZxValue state = self.heap->items[0];
+  if (zx_truth(get(r, state, "stopped"))) {
+    return zx_number(INFINITY);
+  }
+  int busy = defined(r, state, "authenticating") || defined(r, state, "operation") ||
+             zx_truth(get(r, state, "finishing"));
+  return busy ? zx_number(0) : get(r, state, "nextRun");
+}
+
 static ZxValue request(ZxRuntime *r, ZxValue self, const ZxValue *args, size_t n) {
   (void)args;
   (void)n;
@@ -634,13 +648,15 @@ static ZxValue account_sync(ZxRuntime *r, ZxValue self, const ZxValue *a, size_t
   ZxValue signer_args[] = {keys, get(r, deps, "accountKeys")};
   set(r, state, "sign", zx_mesh_account_signer(r, zx_void(), signer_args, 2));
   r->roots = root.parent;
-  const char *methods[] = {"frame", "request", "stop", "session", "authorizeBlob"};
+  const char *methods[] = {"frame", "request", "stop", "session", "authorizeBlob",
+                           "due"};
   ZxValue functions[] = {zx_native_closure(r, frame, &state, 1),
                          zx_native_closure(r, request, &state, 1),
                          zx_native_closure(r, stop_sync, &state, 1),
                          zx_native_closure(r, active_session, &state, 1),
-                         zx_native_closure(r, authorize_blob, &state, 1)};
-  return zx_mesh_object(r, methods, functions, 5);
+                         zx_native_closure(r, authorize_blob, &state, 1),
+                         zx_native_closure(r, due, &state, 1)};
+  return zx_mesh_object(r, methods, functions, 6);
 }
 
 void zx_entity_register_inbe_sync(ZxRuntime *r) {

@@ -130,6 +130,7 @@ let receivedGames: { [game: string]: string } = {};
 let gameMerges: DocumentWrite[] = [];
 let nextRound = 0;
 let inspectChanges = 0;
+let inspected: number | undefined;
 let live: ReturnType<typeof profileEvents> | undefined;
 let rounds = 0;
 
@@ -864,6 +865,7 @@ function progressDirty(value: Profile, current: SyncState): boolean {
 function stop() {
   live?.reset();
   inspectChanges = 0;
+  inspected = undefined;
   if (login !== undefined) {
     login.cancel();
   }
@@ -873,6 +875,27 @@ function stop() {
   login = undefined;
   request = undefined;
   merging = undefined;
+}
+
+// The game and level documents can only differ after a document changed.
+function documentsChanged(storage: DocumentStorage): boolean {
+  const changes = storage.changes?.();
+  return changes === undefined || changes !== inspected;
+}
+
+/** When pumpProfileSync() has work again, like accountsDue(). */
+export function profileSyncDue(): number {
+  const d = deps;
+  if (d === undefined || state === undefined) {
+    return Infinity;
+  }
+  if (live !== undefined || login !== undefined || request !== undefined || merging) {
+    return 0;
+  }
+  const inspects = state.pulled && profileSyncStatus.value !== "failed";
+  return inspects && documentsChanged(d.storage)
+    ? Math.min(nextRound, inspectChanges)
+    : nextRound;
 }
 
 export function profileSyncReady(owner: string, origin: string): boolean {
@@ -1103,8 +1126,12 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
       const value = scope.value();
       if (profileDirty(value, state)) {
         nextRound = time + delay;
-      } else if (time >= inspectChanges || inspectChanges - time > 100) {
+      } else if (
+        (time >= inspectChanges || inspectChanges - time > 100) &&
+        documentsChanged(d.storage)
+      ) {
         inspectChanges = time + 100;
+        inspected = d.storage.changes?.();
         if (progressDirty(value, state)) {
           nextRound = time + delay;
         }

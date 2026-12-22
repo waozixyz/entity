@@ -13,8 +13,14 @@ import type { RemovableDocuments } from "ziran/storage/documents";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import { accountStore } from "./store";
 import { deviceKey } from "./device-key";
-import { accountOwner, connectAccounts, observeAccounts, pollAccounts } from "./state";
-import { connectServer, followServer, pollServer } from "./server";
+import {
+  accountOwner,
+  accountsDue,
+  connectAccounts,
+  observeAccounts,
+  pollAccounts
+} from "./state";
+import { connectServer, followServer, pollServer, serverPumping } from "./server";
 import { connectKnownAccounts, followKnownAccount } from "./known";
 import type { BoundSession } from "ziran/mesh/login";
 import { clientIdentity } from "ziran/mesh/client-id";
@@ -30,7 +36,18 @@ import { connectProfileSync } from "../profile/sync";
 import { recordPictureAppUse } from "../profile/state";
 import { sharedBrowserAccounts } from "./shared-browser";
 
-// Drive the returned function on each host frame, including while storage opens.
+let due: () => number = () => 0;
+
+/**
+ * When the function from startStandaloneAccounts() has work again, in Date.now()
+ * milliseconds. 0 asks for the next frame. Until then a frame handler can sleep
+ * with nextFrame: a changed account document wakes the window.
+ */
+export function standaloneAccountsDue(): number {
+  return due();
+}
+
+// Drive the returned function on each host frame until standaloneAccountsDue().
 export function startStandaloneAccounts(
   storage: RemovableDocuments = documents("entity"),
   pictureApp?: string,
@@ -81,6 +98,12 @@ export function startStandaloneAccounts(
     files: { openText, saveText, poll: pollFile, cancel: cancelFile },
     vault
   });
+  due = () => {
+    if (!pinChecked || vault.state() === "pending" || serverPumping()) {
+      return 0;
+    }
+    return Math.min(accountsDue(), pumpSharedAccounts.due());
+  };
   return () => {
     if (!pinChecked && storage.ready()) {
       pinChecked = true;
@@ -97,7 +120,7 @@ export function startStandaloneAccounts(
     const changed = pollAccounts();
     const managed = pollServer();
     const used = pictureApp !== undefined && recordPictureAppUse(pictureApp);
-    const shared = pumpSharedAccounts();
+    const shared = pumpSharedAccounts.frame();
     return keystore || changed || managed || used || shared;
   };
 }

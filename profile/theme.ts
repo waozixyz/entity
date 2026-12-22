@@ -182,6 +182,7 @@ export function profileTheme(host?: Customize): SystemThemeController {
     theme,
     ready: () => theme.value !== undefined,
     className: () => displayTheme()?.className ?? "mui",
+    due: device.due,
     style: () => displayTheme()?.style ?? "visibility:hidden",
     frame: (time: number) => {
       const changed = device.frame(time),

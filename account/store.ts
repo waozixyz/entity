@@ -104,6 +104,8 @@ export interface AccountStore {
   profile: (owner: string) => ProfileStore;
   /** Differs after the selection or this owner's profile changed; undefined is unknown. */
   version: (owner: string) => string | undefined;
+  /** Grows after any account document changed; undefined is not watched. */
+  changes: () => number | undefined;
   select: (keys: AccountKeys, choice: Selection) => AccountOperation;
   create: (expectedOwner: string, keepProfile: boolean) => AccountOperation;
   restore: (
@@ -284,6 +286,10 @@ export function accountStore(
     return storage.version === undefined
       ? undefined
       : storage.version(["account.key", temporaryFile, profileFile(owner)]);
+  }
+
+  function changes(): number | undefined {
+    return storage.changes === undefined ? undefined : storage.changes();
   }
 
   function profile(owner: string) {
@@ -863,6 +869,7 @@ export function accountStore(
     read,
     profile,
     version,
+    changes,
     select,
     create,
     restore,

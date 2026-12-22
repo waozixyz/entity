@@ -1948,6 +1948,15 @@ function handle(result: Result) {
 }
 
 /** Advances the active step; returns true when the screen should redraw. */
+/** pollServer() has work on every frame while this is true. */
+export function serverPumping(): boolean {
+  return (
+    revoking !== undefined ||
+    pairingClosing !== undefined ||
+    accountAction.value === "server"
+  );
+}
+
 export function pollServer(): boolean {
   const provider = services;
   if (provider === undefined) {

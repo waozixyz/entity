@@ -1,7 +1,10 @@
 import { AccountSection as Account } from "../account/section";
 import { accountOrigin as origin } from "../account/origin";
 import { accountUsername as username } from "../account/known";
-import { startStandaloneAccounts as start } from "../account/standalone";
+import {
+  standaloneAccountsDue as startedDue,
+  startStandaloneAccounts as start
+} from "../account/standalone";
 import { signedInAccount as signedIn } from "../account/temporary";
 import {
   accountOwner as owner,
@@ -49,6 +52,7 @@ export type { ProfileDewOptions } from "../screens/native-profile";
 // One compiled library keeps account and profile signals shared by all consumers.
 export const AccountSection = Account;
 export const startStandaloneAccounts = start;
+export const standaloneAccountsDue = startedDue;
 export const accountOwner = owner;
 export const signedInAccount: { readonly value: string } = signedIn;
 export const accountUsername: { readonly value: string } = username;

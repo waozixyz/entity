@@ -24,6 +24,8 @@ const accountKeys = { generate, publicKey, sign: signAccount, verify };
 
 export interface AccountSync {
   frame: () => void;
+  /** When frame() has work again, in Date.now() milliseconds; 0 is every frame. */
+  due: () => number;
   request: () => void;
   stop: () => void;
   session: () => BoundSession | undefined;

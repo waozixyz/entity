@@ -12,7 +12,7 @@ import {
   selectProfile
 } from "../profile/state";
 import type { ProfileStore } from "../profile/store";
-import { profileSyncStatus, pumpProfileSync } from "../profile/sync";
+import { profileSyncDue, profileSyncStatus, pumpProfileSync } from "../profile/sync";
 import type { ProfileSyncScope } from "../profile/sync";
 import type { AccountChange, AccountOperation, AccountStore } from "./store";
 import { accountTemporary, signedInAccount } from "./temporary";
@@ -72,6 +72,7 @@ let profileOwner: string | undefined;
 let nextRefresh = 0;
 const refreshInterval = 250;
 let seen: string | undefined;
+let seenChanges: number | undefined;
 let temporaryAllowed = false,
   nextTemporary = 0;
 let pending:
@@ -227,6 +228,8 @@ export function beginAccountChange(
 // Another process can change the account or its profile. Read them only when
 // their files changed, or when the last read is not a settled answer.
 function followAccount(): boolean {
+  // Counted before the reads, so a change during them is followed again.
+  seenChanges = store?.changes();
   const version = store?.version(accountOwner.value);
   if (
     version !== undefined &&
@@ -273,6 +276,34 @@ export function pollAccounts(): boolean {
     created ||
     synced ||
     previousSync !== profileSyncStatus.value
+  );
+}
+
+/**
+ * When pollAccounts() has work again, in Date.now() milliseconds. 0 asks for
+ * the next frame and Infinity waits for a changed document or an action.
+ */
+export function accountsDue(): number {
+  if (
+    accountStatus.value === "pending" ||
+    accountWriting.value ||
+    profileWriting.value
+  ) {
+    return 0;
+  }
+  const changes = store?.changes();
+  const followed =
+    changes !== undefined &&
+    changes === seenChanges &&
+    accountStatus.value === "ok" &&
+    !accountLocked.value &&
+    !profileUnread();
+  const temporary =
+    temporaryAllowed && accountStatus.value === "ok" && accountOwner.value === "";
+  return Math.min(
+    followed ? Infinity : nextRefresh,
+    temporary ? nextTemporary : Infinity,
+    profileSyncDue()
   );
 }
 

@@ -121,7 +121,9 @@ export function sharedBrowserAccounts(
   accounts: AccountStore,
   keys: KeyProvider,
   transport: SharedTransport = browser
-): () => boolean {
+): { frame: () => boolean; due: () => number } {
+  // Only a browser page has the shared account hub.
+  let hub: boolean | undefined;
   let observed: string | undefined,
     seen = "",
     validToken = "",
@@ -225,15 +227,21 @@ export function sharedBrowserAccounts(
     adopt(offered, session.owner);
   };
 
-  return () => {
+  function frame(): boolean {
     const now = Date.now();
-    if (now < next && now >= next - 250) {
+    if (hub === false || (now < next && now >= next - 250)) {
       return false;
     }
     next = now + 250;
     const session = accountSession();
     if (session === undefined || session.store !== accounts) {
       return false;
+    }
+    if (hub === undefined) {
+      hub = transport({ op: "snapshot" }) !== undefined;
+      if (!hub) {
+        return false;
+      }
     }
     const local = accounts.read();
     if (!local.ok || !session.current()) {
@@ -462,5 +470,6 @@ export function sharedBrowserAccounts(
       return true;
     }
     return changed;
-  };
+  }
+  return { frame, due: () => (hub === false ? Infinity : next) };
 }
