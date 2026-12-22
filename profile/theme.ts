@@ -3,7 +3,7 @@ import {
   systemTheme,
   type SystemThemeController
 } from "ziran/mui/system";
-import type { Theme } from "ziran/mui/theme";
+import { createTheme, type Theme } from "ziran/mui/theme";
 import { mixColor, contrastText } from "ziran/mui/colors";
 import { chooseProfileStyle, displayedAppearance } from "./state";
 
@@ -52,6 +52,9 @@ export function profileAccent(index: number, night: boolean): string {
 
 // Embedded apps and the shell share one platform reader and one resolved palette.
 // A host that supplies its own fixed colors never registers this controller.
+const plainLabels = createTheme({
+  typography: { button: { textTransform: "none" } }
+})!.style;
 let shared: SystemThemeController | undefined;
 let refreshPalette: (() => void) | undefined;
 // A choice resolved outside frame() still has to reach the views that wait for it.
@@ -183,7 +186,11 @@ export function profileTheme(host?: Customize): SystemThemeController {
     ready: () => theme.value !== undefined,
     className: () => displayTheme()?.className ?? "mui",
     due: device.due,
-    style: () => displayTheme()?.style ?? "visibility:hidden",
+    // The apps' button labels stay as written on every platform.
+    style: () => {
+      const style = displayTheme()?.style;
+      return style === undefined ? "visibility:hidden" : style + plainLabels;
+    },
     frame: (time: number) => {
       const changed = device.frame(time),
         next = displayedAppearance(),

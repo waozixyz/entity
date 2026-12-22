@@ -4,6 +4,9 @@ import { applyProfileStyle, profileTheme } from "./profile/theme";
 
 const appearance = profileTheme();
 let time = 1000;
+if (!appearance.style().includes("--mui-button-transform:none")) {
+  throw new Error("the theme turns button labels into capitals");
+}
 appearance.frame(time);
 time += 1000;
 if (appearance.frame(time)) {
