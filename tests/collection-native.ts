@@ -13,7 +13,9 @@ export function main(): void {
     const metadata = { account_id: "a".repeat(64), kind: kind.name, id: "fixture", schema: kind.schema };
     const wire = sealEntityRecord(secret, metadata, [1, 2, 3], nonce);
     if (wire === undefined) throw new Error("seal kind");
-    const opened = openEntityRecord(secret, metadata, decodeUtf8(entityRecordEnvelope(wire)!), 1024);
+    const envelope = decodeUtf8(entityRecordEnvelope(wire)!);
+    if (envelope === undefined) throw new Error("envelope text");
+    const opened = openEntityRecord(secret, metadata, envelope, 1024);
     if (opened === undefined || opened.schema !== kind.schema || JSON.stringify(opened.plaintext) !== "[1,2,3]") throw new Error("open kind");
   }
   print("PASS Entity registry names and native round trips");
