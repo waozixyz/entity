@@ -12,7 +12,7 @@ import tempfile
 import time
 
 PROJECT = Path(__file__).resolve().parents[1]
-MESH = PROJECT.parents[1] / "mesh-server"
+MESH = PROJECT.parent / "mesh-server"
 BINARY = PROJECT / "build/profile-sync-device"
 
 
