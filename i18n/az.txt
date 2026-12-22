@@ -20,7 +20,7 @@ account_changed|Seçilmiş hesab dəyişdi. Davam etməzdən əvvəl bu ekranı 
 account_read_error|Saxlanmış hesabı oxumaq və ya təsdiqləmək mümkün olmadı. Onun sənədləri saxlanılıb.
 account_write_error|Hesab dəyişikliyini saxlamaq mümkün olmadı.
 cancel|Ləğv et
-backup_password|Şifrə
+password|Şifrə
 backup_working|İşləyir...
 nodes|Qovşaqlar
 node_add|Qovşaq əlavə et
@@ -34,6 +34,9 @@ backup_code_wait|Həddən çox cəhd edilib. Sonra yenidən cəhd edin.
 sign_in|Daxil ol
 username|İstifadəçi adı
 key_import|Açar faylını idxal et
+restore_copy|Server nüsxəsini bərpa et
+restore_hint|Köhnə versiya ilə qeydiyyatdan keçmisiniz? Server nüsxənizi bərpa edin.
+key_reminder|Açar faylınızı saxlayın. Yeni telefonun bu hesaba daxil olmaq üçün ona ehtiyacı var.
 close|Bağla
 signed_in_as|%s kimi daxil olundu
 copied|Kopyalandı

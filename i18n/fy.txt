@@ -20,7 +20,7 @@ account_changed|It selektearre akkount feroare. Iepenje dit skerm opnij foardat 
 account_read_error|Koe it bewarre akkount net lêze of falidearje. Syn bestannen binne bewarre.
 account_write_error|Koe de accountwiziging net bewarje.
 cancel|Ofbrekke
-backup_password|Wachtwurd
+password|Wachtwurd
 backup_working|Wurkje ...
 nodes|Knooppunten
 node_add|Knooppunt tafoegje
@@ -34,6 +34,9 @@ backup_code_wait|Tefolle besykjen. Probearje it letter nochris.
 sign_in|Oanmelde
 username|Brûkersnamme
 key_import|Kaaitriem ymportearje
+restore_copy|Serverkopy werombringe
+restore_hint|Oanmeld mei in âldere ferzje? Bring dyn serverkopy werom.
+key_reminder|Bewarje dyn kaaibestân. In nije telefoan hat it nedich om oan te melden by dit akkount.
 close|Slute
 signed_in_as|Oanmeld as %s
 copied|Kopiearre

@@ -8,6 +8,8 @@ import { accountAction, accountWriting } from "./state";
 import {
   backFromPairing,
   backToSignIn,
+  openRestore,
+  submitRestore,
   confirmPairing,
   openCameraSettings,
   openPairDevice,
@@ -177,6 +179,7 @@ function title(locale: number): string {
   const screen = serverScreen.value;
   const keys: { [screen: string]: string } = {
     "sign-in": "sign_in",
+    restore: "restore_copy",
     "sign-up": "account_create",
     "need-key": "need_key_title",
     "key-password": "key_import",
@@ -326,7 +329,53 @@ export function ServerDialog(props: { locale: () => number }) {
             />
             <PasswordField
               id="entity-server-password"
-              label={() => t(props.locale(), "backup_password")}
+              label={() => t(props.locale(), "password")}
+              locale={props.locale}
+              value={() => passwordInput.value}
+              onInput={(value) => {
+                passwordInput.value = value;
+              }}
+              autocomplete="current-password"
+            />
+            <button
+              id="entity-server-restore-hint"
+              className="mui-text entity-account-link"
+              type="button"
+              disabled={busy()}
+              onClick={openRestore}
+            >
+              {t(props.locale(), "restore_hint")}
+            </button>
+          </form>
+          <form
+            id="entity-restore-copy"
+            className="entity-server-form"
+            when={screen("restore")()}
+            onSubmit={() => submitRestore()}
+          >
+            <TextField
+              id="entity-restore-origin"
+              label={() => t(props.locale(), "server")}
+              value={() => originText.value}
+              onInput={(value) => {
+                originText.value = value;
+              }}
+              autocomplete="url"
+              maxlength={256}
+            />
+            <TextField
+              id="entity-restore-name"
+              label={() => t(props.locale(), "name_or_id")}
+              value={() => nameText.value}
+              onInput={(value) => {
+                nameText.value = value;
+              }}
+              autocomplete="username"
+              maxlength={128}
+            />
+            <PasswordField
+              id="entity-restore-password"
+              label={() => t(props.locale(), "password")}
               locale={props.locale}
               value={() => passwordInput.value}
               onInput={(value) => {
@@ -359,7 +408,7 @@ export function ServerDialog(props: { locale: () => number }) {
             />
             <PasswordField
               id="entity-server-new-password"
-              label={() => t(props.locale(), "backup_password")}
+              label={() => t(props.locale(), "password")}
               locale={props.locale}
               value={() => passwordInput.value}
               onInput={(value) => {
@@ -386,7 +435,10 @@ export function ServerDialog(props: { locale: () => number }) {
           </div>
           <div when={screen("import")()}>
             <p when={importedId.value === ""}>{t(props.locale(), "import_choose")}</p>
-            <div when={importedId.value !== ""} className="entity-server-chosen">
+            <div
+              when={importedId.value !== "" && keyFileName.value !== ""}
+              className="entity-server-chosen"
+            >
               <span>{t(props.locale(), "import_file")}</span>
               <strong>{keyFileName.value}</strong>
             </div>
@@ -641,6 +693,16 @@ export function ServerDialog(props: { locale: () => number }) {
             form="entity-password-sign-in"
           >
             {t(props.locale(), "sign_in")}
+          </button>
+          <button
+            id="entity-server-restore"
+            className="mui-filled"
+            when={screen("restore")()}
+            disabled={busy() || nameText.value === "" || passwordInput.value === ""}
+            type="submit"
+            form="entity-restore-copy"
+          >
+            {t(props.locale(), "restore_copy")}
           </button>
           <button
             id="entity-server-sign-up"

@@ -20,7 +20,7 @@ account_changed|चयनित खाता बदली गेआ। जार
 account_read_error|बचाए गेदे खाते गी पढ़ने जां मान्य नेईं करी सकेआ। इसदी फाइलें गी रक्खेआ गेदा ऐ।
 account_write_error|खाता बदलाव गी बचाई नेईं सकेआ।
 cancel|रद्द करना
-backup_password|पासवर्ड दा
+password|पासवर्ड दा
 backup_working|काम करदे...
 nodes|नोड
 node_add|नोड जोड़ो
@@ -34,6 +34,9 @@ backup_code_wait|मते जतन होई गे। परतियै ब�
 sign_in|साइन इन करो
 username|यूजरनेम
 key_import|की फाइल आयात करो
+restore_copy|सर्वर कापी बहाल करो
+restore_hint|पुराने संस्करण कन्नै रजिस्टर कीता हा? अपनी सर्वर कापी बहाल करो।
+key_reminder|अपनी चाबी फाइल सेव करो। नमें फोनै गी इस खाते च साइन इन करने आस्तै इसदी लोड़ ऐ।
 close|बंद करो
 signed_in_as|%s दे रूपै च साइन इन होई गेआ
 copied|कॉपी होई गेआ

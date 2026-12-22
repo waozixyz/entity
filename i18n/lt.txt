@@ -20,7 +20,7 @@ account_changed|Pasirinkta paskyra pasikeitė. Prieš tęsdami iš naujo atidary
 account_read_error|Nepavyko perskaityti arba patvirtinti išsaugotos paskyros. Jos bylos buvo saugomos.
 account_write_error|Nepavyko išsaugoti paskyros pakeitimo.
 cancel|Atšaukti
-backup_password|Slaptažodis
+password|Slaptažodis
 backup_working|Dirba…
 nodes|Mazgai
 node_add|Pridėti mazgą
@@ -34,6 +34,9 @@ backup_code_wait|Per daug bandymų. Bandykite dar kartą vėliau.
 sign_in|Prisijungti
 username|Naudotojo vardas
 key_import|Importuoti rakto failą
+restore_copy|Atkurti serverio kopiją
+restore_hint|Registravotės senesne versija? Atkurkite savo serverio kopiją.
+key_reminder|Išsaugokite rakto failą. Naujam telefonui jo reikia norint prisijungti prie šios paskyros.
 close|Uždaryti
 signed_in_as|Prisijungta kaip %s
 copied|Nukopijuota

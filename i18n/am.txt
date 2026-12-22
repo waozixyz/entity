@@ -20,7 +20,7 @@ account_changed|የተመረጠው መለያ ተቀይሯል። ከመቀጠል�
 account_read_error|የተቀመጠውን መለያ ማንበብ ወይም ማረጋገጥ አልተቻለም። ፋይሎቹ ተጠብቀዋል።
 account_write_error|የመለያ ለውጡን ማስቀመጥ አልተቻለም።
 cancel|ሰርዝ
-backup_password|የይለፍ ቃል
+password|የይለፍ ቃል
 backup_working|በመስራት ላይ…
 nodes|ኖዶች
 node_add|ኖድ ያክሉ
@@ -34,6 +34,9 @@ backup_code_wait|በጣም ብዙ ሙከራዎች። ቆይተው እንደገ�
 sign_in|ግባ
 username|የተጠቃሚ ስም
 key_import|የቁልፍ ፋይል አስመጣ
+restore_copy|የአገልጋይ ቅጂን መልስ
+restore_hint|በቀድሞ ስሪት ተመዝግበዋል? የአገልጋይ ቅጂዎን ይመልሱ።
+key_reminder|የቁልፍ ፋይልዎን ያስቀምጡ። አዲስ ስልክ ወደዚህ መለያ ለመግባት ይፈልገዋል።
 close|ዝጋ
 signed_in_as|እንደ %s ገብተዋል
 copied|ተቀድቷል

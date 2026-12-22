@@ -20,7 +20,7 @@ account_changed|Сайлангъан эсап денъишти. Девам эт�
 account_read_error|Сакълангъан эсапны окъуп я да тасдыкълап оламады. Онынъ файллары сакъланды.
 account_write_error|Эсап денъиштирювини сакълап оламады.
 cancel|Лягъу этмек .
-backup_password|Пароль .
+password|Пароль .
 backup_working|Ишлемек...
 nodes|Düğümler
 node_add|Düğüm qoş
@@ -34,6 +34,9 @@ backup_code_wait|Çoq kere sınaldı. Soñra yañıdan deñeñiz.
 sign_in|Kir
 username|Qullanıcı adı
 key_import|Anahtar faylını import et
+restore_copy|Server kopiyasını keri qaytar
+restore_hint|Eski versiyada qayd olğan ediñizmi? Server kopiyañıznı keri qaytarıñız.
+key_reminder|Anahtar faylıñıznı saqlañız. Yañı telefonğa bu hesapqa kirmek içün o kerek.
 close|Qapat
 signed_in_as|%s olaraq kirdiñiz
 copied|Kopiyalandı

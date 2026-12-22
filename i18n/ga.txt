@@ -20,7 +20,7 @@ account_changed|Athraíodh an cuntas roghnaithe. Athoscail an scáileán seo sul
 account_read_error|Níorbh fhéidir an cuntas sábháilte a léamh ná a bhailíochtú. Coinníodh a comhaid.
 account_write_error|Níorbh fhéidir an t-athrú cuntais a shábháil.
 cancel|Cealaigh
-backup_password|Pasfhocal
+password|Pasfhocal
 backup_working|Ag obair…
 nodes|Nóid
 node_add|Cuir nód leis
@@ -34,6 +34,9 @@ backup_code_wait|An iomarca iarrachtaí. Bain triail eile as ar ball.
 sign_in|Sínigh isteach
 username|Ainm úsáideora
 key_import|Iompórtáil comhad eochrach
+restore_copy|Athchóirigh cóip an fhreastalaí
+restore_hint|Ar chláraigh tú le leagan níos sine? Athchóirigh do chóip freastalaí.
+key_reminder|Sábháil do chomhad eochrach. Teastaíonn sé ó fhón nua chun síniú isteach sa chuntas seo.
 close|Dún
 signed_in_as|Sínithe isteach mar %s
 copied|Cóipeáilte

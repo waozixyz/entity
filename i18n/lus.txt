@@ -20,7 +20,7 @@ account_changed|Account thlan chu a danglam ta. I chhunzawm hmain he screen hi h
 account_read_error|Saved account chu a chhiar thei lo va, a validate thei lo bawk. A file te chu dahkhawm a ni tawh.
 account_write_error|Account thlak danglamna chu a save thei lo.
 cancel|Cancel theih a ni
-backup_password|Password hmanga thumal hman dan
+password|Password hmanga thumal hman dan
 backup_working|Hnathawh...
 nodes|Node te
 node_add|Node belh rawh
@@ -34,6 +34,9 @@ backup_code_wait|I tum vawi tam lutuk. Hnuah i tum leh rawh.
 sign_in|Lût rawh
 username|Hmangtu hming
 key_import|Key file lak lût rawh
+restore_copy|Server kopi siam ṭha leh rawh
+restore_hint|Version hlui hmangin i in ziak lut em? I server kopi siam ṭha leh rawh.
+key_reminder|I key file kha dah ṭha rawh. Phone thar chuan he account-a lut tur hian a mamawh.
 close|Khar rawh
 signed_in_as|%s angin i lut a
 copied|Copy a ni ta

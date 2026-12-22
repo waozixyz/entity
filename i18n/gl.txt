@@ -20,7 +20,7 @@ account_changed|A conta seleccionada cambiou. Volve abrir esta pantalla antes de
 account_read_error|Non se puido ler nin validar a conta gardada. Os seus ficheiros foron gardados.
 account_write_error|Non se puido gardar o cambio da conta.
 cancel|Cancelar
-backup_password|Contrasinal
+password|Contrasinal
 backup_working|Traballando...
 nodes|Nodos
 node_add|Engadir un nodo
@@ -34,6 +34,9 @@ backup_code_wait|Demasiados intentos. Téntao de novo máis tarde.
 sign_in|Iniciar sesión
 username|Nome de usuario
 key_import|Importar ficheiro de chave
+restore_copy|Restaurar copia do servidor
+restore_hint|Rexistrácheste cunha versión anterior? Restaura a túa copia do servidor.
+key_reminder|Garda o teu ficheiro de chave. Un teléfono novo precísao para iniciar sesión nesta conta.
 close|Pechar
 signed_in_as|Sesión iniciada como %s
 copied|Copiado

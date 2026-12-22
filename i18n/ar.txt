@@ -20,7 +20,7 @@ account_changed|تم تغيير الحساب المحدد. أعد فتح هذه 
 account_read_error|لا يمكن قراءة الحساب المحفوظ أو التحقق من صحته. وتم حفظ ملفاته.
 account_write_error|لا يمكن حفظ تغيير الحساب.
 cancel|إلغاء
-backup_password|كلمة المرور
+password|كلمة المرور
 backup_working|العمل…
 nodes|العُقد
 node_add|إضافة عقدة
@@ -34,6 +34,9 @@ backup_code_wait|محاولات كثيرة جدًا. حاول مجددًا لا�
 sign_in|تسجيل الدخول
 username|اسم المستخدم
 key_import|استيراد ملف المفتاح
+restore_copy|استعادة نسخة الخادم
+restore_hint|هل سجّلت بإصدار أقدم؟ استعد نسختك من الخادم.
+key_reminder|احفظ ملف المفتاح. يحتاجه الهاتف الجديد لتسجيل الدخول إلى هذا الحساب.
 close|إغلاق
 signed_in_as|تم تسجيل الدخول باسم %s
 copied|تم النسخ

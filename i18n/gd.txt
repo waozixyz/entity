@@ -20,7 +20,7 @@ account_changed|Dh'atharraich an cunntas taghte. Fosgail an sgrìn seo a-rithist
 account_read_error|Cha b' urrainn dhuinn an cunntas a chaidh a shàbhaladh a leughadh no a dhearbhadh. Chaidh na faidhlichean aige a chumail.
 account_write_error|Cha b' urrainn dhuinn atharrachadh a' chunntais a shàbhaladh.
 cancel|Sguir dheth
-backup_password|Facal-faire
+password|Facal-faire
 backup_working|Ag obair…
 nodes|Nòdan
 node_add|Cuir nòd ris
@@ -34,6 +34,9 @@ backup_code_wait|Cus oidhirpean. Feuch ris a-rithist an ceann greis.
 sign_in|Clàraich a-steach
 username|Ainm-cleachdaiche
 key_import|Ion-phortaich faidhle iuchrach
+restore_copy|Aisig lethbhreac an fhrithealaiche
+restore_hint|An do chlàraich thu le tionndadh nas sine? Aisig lethbhreac an fhrithealaiche agad.
+key_reminder|Sàbhail am faidhle iuchrach agad. Feumaidh fòn ùr e gus clàradh a-steach dhan chunntas seo.
 close|Dùin
 signed_in_as|Air clàradh a-steach mar %s
 copied|Air a chopaigeadh

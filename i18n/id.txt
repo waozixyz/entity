@@ -20,7 +20,7 @@ account_changed|Akun yang dipilih berubah. Buka kembali layar ini sebelum melanj
 account_read_error|Tidak dapat membaca atau memvalidasi akun yang disimpan. File-filenya telah disimpan.
 account_write_error|Tidak dapat menyimpan perubahan akun.
 cancel|Batal
-backup_password|Kata sandi
+password|Kata sandi
 backup_working|Bekerja…
 nodes|Simpul
 node_add|Tambahkan simpul
@@ -34,6 +34,9 @@ backup_code_wait|Terlalu banyak percobaan. Coba lagi nanti.
 sign_in|Masuk
 username|Nama pengguna
 key_import|Impor file kunci
+restore_copy|Pulihkan salinan server
+restore_hint|Mendaftar dengan versi lama? Pulihkan salinan server Anda.
+key_reminder|Simpan file kunci Anda. Ponsel baru memerlukannya untuk masuk ke akun ini.
 close|Tutup
 signed_in_as|Masuk sebagai %s
 copied|Disalin

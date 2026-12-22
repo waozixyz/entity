@@ -20,7 +20,7 @@ account_changed|O conto seleçionou o l'é cangiou. Arvî torna sto schermo avan
 account_read_error|No l'é stæto poscibile leze ò validâ o conto sarvou. I seu file son stæti conservæ.
 account_write_error|No l'é stæto poscibile sarvâ o cangiamento do conto.
 cancel|Annulla
-backup_password|Password .
+password|Password .
 backup_working|Travaggiâ...
 nodes|Neudi
 node_add|Azonzi un neudo
@@ -34,6 +34,9 @@ backup_code_wait|Tròppi tentativi. Preuva torna ciù tardi.
 sign_in|Intra
 username|Nomme d'utente
 key_import|Importâ o file da ciave
+restore_copy|Repiggia a còpia do server
+restore_hint|T'ê registrou con 'na verscion ciù vegia? Repiggia a teu còpia do server.
+key_reminder|Sarva o teu file da ciave. Un telefono nêuvo o n'à de bezeugno pe intrâ in sto conto.
 close|Særa
 signed_in_as|Intræ comme %s
 copied|Còpiòu

@@ -20,7 +20,7 @@ account_changed|Tus lej xaiv tau hloov pauv. Rov qhib qhov screen no ua ntej txu
 account_read_error|Tsis tuaj yeem nyeem lossis siv tau tus lej khaws cia. Nws cov ntaub ntawv tau khaws cia.
 account_write_error|Tsis tuaj yeem khaws cov nyiaj hloov pauv.
 cancel|Ncua tseg
-backup_password|Tus password
+password|Tus password
 backup_working|Ua haujlwm…
 nodes|Cov node
 node_add|Ntxiv node
@@ -34,6 +34,9 @@ backup_code_wait|Sim ntau dhau lawm. Rov sim dua tom qab.
 sign_in|Nkag mus
 username|Lub npe siv
 key_import|Muab cov ntaub ntawv yuam sij los
+restore_copy|Rov qab kho daim qauv ntawm server
+restore_hint|Puas tau sau npe nrog tus qub version? Rov qab kho koj daim qauv ntawm server.
+key_reminder|Khaws koj cov ntaub ntawv yuam sij. Lub xov tooj tshiab yuav tsum siv nws thiaj nkag tau rau tus as-qhauj no.
 close|Kaw
 signed_in_as|Nkag mus ua %s
 copied|Luam lawm

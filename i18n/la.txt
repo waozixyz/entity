@@ -20,7 +20,7 @@ account_changed|Ratio delectorum mutata est. Recludere hoc screen jugis.
 account_read_error|Rationem servatam legere vel convalidare non potuerunt. Eius fasciculi servati sunt.
 account_write_error|Rationem mutare non potuit;
 cancel|Cancel
-backup_password|Password
+password|Password
 backup_working|Operari...
 nodes|Nodi
 node_add|Nodum adde
@@ -34,6 +34,9 @@ backup_code_wait|Nimis multa conamina. Postea iterum conare.
 sign_in|Inire
 username|Nomen usoris
 key_import|Importare limam clavis
+restore_copy|Restitue exemplar servitoris
+restore_hint|Cum versione vetustiore te inscripsisti? Restitue exemplar servitoris tuum.
+key_reminder|Serva plicam clavis tuae. Novum telephonum ea eget ut in hanc rationem intret.
 close|Claude
 signed_in_as|Inisti ut %s
 copied|Exscriptum

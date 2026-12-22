@@ -20,7 +20,7 @@ account_changed|Hesabê hilbijartî guherî. Berî ku dom bike vê ekranê ji n�
 account_read_error|Nikaribû hesabê tomarkirî bixwîne an rast bike. Dosyayên wê hatine parastin.
 account_write_error|Guherîna hesabê nehat tomarkirin.
 cancel|Betal bike
-backup_password|Şîfre
+password|Şîfre
 backup_working|Xebat…
 nodes|Girê
 node_add|Girê lê zêde bike
@@ -34,6 +34,9 @@ backup_code_wait|Gelek caran hate ceribandin. Paşê dîsa biceribîne.
 sign_in|Têkeve
 username|Navê bikarhêner
 key_import|Pelê mifteyê têxe
+restore_copy|Kopiya serverê vegerîne
+restore_hint|Bi guhertoyeke kevntir tomar bûyî? Kopiya xwe ya serverê vegerîne.
+key_reminder|Pelê xwe yê mifteyê tomar bike. Telefoneke nû hewceyî wê ye da ku têkeve vê hesabê.
 close|Bigire
 signed_in_as|Wekî %s ketî hundir
 copied|Hat kopîkirin

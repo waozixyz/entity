@@ -20,7 +20,7 @@ account_changed|Akawunti erongooseddwa yakyuka. Ddamu ggulawo screen eno nga ton
 account_read_error|Teyasobodde kusoma oba kukakasa akawunti eterekeddwa. Fayiro zaayo zikuumiddwa.
 account_write_error|Teyasobodde kutereka nkyukakyuka ya akawunti.
 cancel|Okusazaamu
-backup_password|Ekigambo ky’okuyita
+password|Ekigambo ky’okuyita
 backup_working|Okukola...
 nodes|Node
 node_add|Yongerako node
@@ -34,6 +34,9 @@ backup_code_wait|Ogezezzaako emirundi mingi nnyo. Gezaako nate oluvannyuma.
 sign_in|Yingira
 username|Erinnya ly'omukozesa
 key_import|Yingiza fayiro y'ekisumuluzo
+restore_copy|Zaawo kopi ya sava
+restore_hint|Wewandiisa ne vazoni enkadde? Zaawo kopi yo eya sava.
+key_reminder|Tereka fayiro y'ekisumuluzo kyo. Essimu empya egyetaaga okuyingira mu akawunti eno.
 close|Ggalawo
 signed_in_as|Oyingidde nga %s
 copied|Kikoppeddwa

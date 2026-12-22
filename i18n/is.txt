@@ -20,7 +20,7 @@ account_changed|Valinn reikningur breyttist. Opnaðu þennan skjá aftur áður 
 account_read_error|Gat ekki lesið eða staðfest vistaða reikninginn. Skrár þess hafa verið geymdar.
 account_write_error|Gat ekki vistað reikningsbreytinguna.
 cancel|Hætta við
-backup_password|Lykilorð
+password|Lykilorð
 backup_working|Vinnur…
 nodes|Hnútar
 node_add|Bæta við hnút
@@ -34,6 +34,9 @@ backup_code_wait|Of margar tilraunir. Reyndu aftur síðar.
 sign_in|Skrá inn
 username|Notandanafn
 key_import|Flytja inn lykilskrá
+restore_copy|Endurheimta afrit af þjóni
+restore_hint|Skráðir þú þig með eldri útgáfu? Endurheimtu afritið þitt af þjóninum.
+key_reminder|Vistaðu lykilskrána þína. Nýr sími þarf hana til að skrá sig inn á þennan reikning.
 close|Loka
 signed_in_as|Skráð(ur) inn sem %s
 copied|Afritað

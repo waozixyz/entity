@@ -20,7 +20,7 @@ account_changed|Akun yang dipilih berubah. Buka lagi layar ini sebelum lanjut.
 account_read_error|Gak bisa baca atau validasi akun yang disimpan. Berkas-berkasnya udah disimpan.
 account_write_error|Gak bisa nyimpen perubahan akun.
 cancel|Batal
-backup_password|Kata sandi
+password|Kata sandi
 backup_working|Kerja...
 nodes|Simpul
 node_add|Tambain simpul
@@ -34,6 +34,9 @@ backup_code_wait|Kebanyakan nyoba. Coba lagi nanti.
 sign_in|Masuk
 username|Nama pengguna
 key_import|Impor file kunci
+restore_copy|Pulihin salinan server
+restore_hint|Daptar pake versi lama? Pulihin salinan server lu.
+key_reminder|Simpen file kunci lu. Hape baru butuh itu buat masuk ke akun ini.
 close|Tutup
 signed_in_as|Udeh masuk sebagai %s
 copied|Udah disalin

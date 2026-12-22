@@ -20,7 +20,7 @@ account_changed|Compte oyo eponami ebongwanaki. Fungola lisusu écran oyo liboso
 account_read_error|Ekokaki te kotanga to ko valider compte oyo ebombami. Ba dossiers na yango ebombami.
 account_write_error|Ekokaki te kobomba mbongwana ya compte.
 cancel|Kolongolama
-backup_password|Mot ya nzela
+password|Mot ya nzela
 backup_working|Kosala...
 nodes|Ba nœud
 node_add|Bakisa nœud
@@ -34,6 +34,9 @@ backup_code_wait|Omeyi mbala mingi koleka. Meka lisusu na nsima.
 sign_in|Kota
 username|Nkombo ya mosaleli
 key_import|Kotisa fichier ya fungola
+restore_copy|Zongisa kopi ya serveur
+restore_hint|Okomisaki nkombo na version ya kala? Zongisa kopi na yo ya serveur.
+key_reminder|Bomba fisyé ya fungola na yo. Telefone ya sika esengeli yango mpo na kokɔta na compte oyo.
 close|Kanga
 signed_in_as|Okoti lokola %s
 copied|Esalemi kopi

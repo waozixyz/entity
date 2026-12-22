@@ -20,7 +20,7 @@ account_changed|Nagbaliw ti napili nga account. Luktan manen daytoy nga iskrin s
 account_read_error|Saan a mabasa wenno mapasingkedan ti naidulin nga account. Naidulin dagiti file-na.
 account_write_error|Saan a mai-save ti panagbalbaliw ti account.
 cancel|Kanselaen
-backup_password|Kontrasenias
+password|Kontrasenias
 backup_working|Agtartrabaho...
 nodes|Dagiti node
 node_add|Mangnayon iti node
@@ -34,6 +34,9 @@ backup_code_wait|Napalabes ti bilang ti panagpadas. Padasem manen inton madamdam
 sign_in|Sumrek
 username|Nagan ti agus-usar
 key_import|I-import ti key file
+restore_copy|Isubli ti kopia iti server
+restore_hint|Nagrehistro babaen ti nadadaan a bersion? Isubli ti kopiam iti server.
+key_reminder|Idulin ti key file-mo. Kasapulan daytoy ti baro a telepono tapno makastrek iti daytoy nga account.
 close|Iserra
 signed_in_as|Nakastrek kas %s
 copied|Nakopia

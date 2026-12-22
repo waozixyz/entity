@@ -20,7 +20,7 @@ account_changed|Pe cuenta ojeporavóva oñemoambue. Eipe’a jey ko pantalla eñ
 account_read_error|Ndaikatúi omoñe’ẽ térã ovalida pe cuenta oñeñongatúva. Oñeñongatuma umi archivo orekóva.
 account_write_error|Ndaikatúi oñongatu pe cuenta ñemoambue.
 cancel|Oñembogue haguã
-backup_password|Ñe’ẽñemi
+password|Ñe’ẽñemi
 backup_working|Omba’apóva...
 nodes|Nodo kuéra
 node_add|Embojoapy nodo
@@ -34,6 +34,9 @@ backup_code_wait|Reñeha'ã hetáma. Eñeha'ã jey ag̃ave.
 sign_in|Eike
 username|Puruhára réra
 key_import|Egueru ñemboty marandurenda
+restore_copy|Emoĩjey servidor kópia
+restore_hint|Rerehenói tembiapo tujavéva rupive? Emoĩjey ne servidor kópia.
+key_reminder|Eñongatu ne llave archivo. Pumbyry pyahu oikotevẽ chupe oike hag̃ua ko cuenta-pe.
 close|Mboty
 signed_in_as|Ne'ẽmba ne rérape %s
 copied|Oñekopia

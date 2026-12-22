@@ -20,7 +20,7 @@ account_changed|Odabrani račun je promijenjen. Ponovno otvorite ovaj zaslon pri
 account_read_error|Nije moguće pročitati ili potvrditi spremljeni račun. Njegovi dosjei su sačuvani.
 account_write_error|Nije moguće spremiti promjenu računa.
 cancel|Poništiti
-backup_password|Lozinka
+password|Lozinka
 backup_working|Radi...
 nodes|Čvorovi
 node_add|Dodaj čvor
@@ -34,6 +34,9 @@ backup_code_wait|Previše pokušaja. Pokušajte ponovo kasnije.
 sign_in|Prijava
 username|Korisničko ime
 key_import|Uvezi datoteku ključa
+restore_copy|Vrati kopiju s poslužitelja
+restore_hint|Registrirali ste se starijom verzijom? Vratite svoju kopiju s poslužitelja.
+key_reminder|Spremite datoteku ključa. Novi telefon je treba za prijavu na ovaj račun.
 close|Zatvori
 signed_in_as|Prijavljeni ste kao %s
 copied|Kopirano

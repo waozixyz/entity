@@ -20,7 +20,7 @@ account_changed|Te auskesuuchte kontripuytsioon is keënert kep. Tuu tiise xpiic
 account_read_error|Khont net tas kexpaartne kontripuytsioon leese ore valitiire. Sayn fiile sin kehal këp.
 account_write_error|Konnt net ti kontripuytsioon ënere.
 cancel|Annuleere
-backup_password|Passwort
+password|Passwort
 backup_working|Arbeit...
 nodes|Knóde
 node_add|Knóde dezu duun
@@ -34,6 +34,9 @@ backup_code_wait|Zu viele Versuche. Versuch's späder noch emol.
 sign_in|Aanmelle
 username|Benutzernoome
 key_import|Schlüsseldatei importiere
+restore_copy|Serverkopie zurückhole
+restore_hint|Mit en älterer Version reschistriert? Hol tein Serverkopie zurück.
+key_reminder|Speicher tein Schlüsseldatei. En neies Telefon praucht se for in tem Konto inzuloge.
 close|Zumache
 signed_in_as|Ingeloggt als %s
 copied|Kopiert

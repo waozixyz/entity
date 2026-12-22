@@ -12,10 +12,12 @@ import { profile, profileWriting } from "../profile/state";
 import { Snackbar } from "ziran/mui/snackbar";
 import { accountNotice } from "./known";
 import {
+  dismissKeyReminder,
   enrolledHere,
   exporting,
   exportKey,
   importKey,
+  keyReminder,
   openAddDevice,
   openChangePassword,
   openPairDevice,
@@ -23,6 +25,7 @@ import {
   openSignOut,
   openSignUp,
   openPin,
+  openRestore,
   openUnlock,
   pinAvailable,
   pinEnabled,
@@ -171,6 +174,15 @@ export function AccountSection(props: {
         </button>
         <button
           className="entity-account-action entity-account-text"
+          id="entity-restore-copy-open"
+          disabled={busy()}
+          onClick={openRestore}
+        >
+          <ActionIcon path={keyIcon} />
+          <span>{t(props.locale(), "restore_copy")}</span>
+        </button>
+        <button
+          className="entity-account-action entity-account-text"
           id="entity-pair-device"
           disabled={busy()}
           onClick={openPairDevice}
@@ -178,6 +190,32 @@ export function AccountSection(props: {
           <ActionIcon path={deviceIcon} />
           <span>{t(props.locale(), "pair_device")}</span>
         </button>
+      </div>
+      <div
+        className="entity-account-group"
+        id="entity-key-reminder"
+        when={signed() && keyReminder.value}
+      >
+        <p>{t(props.locale(), "key_reminder")}</p>
+        <div className="entity-account-actions">
+          <button
+            className="entity-account-action"
+            id="entity-key-reminder-save"
+            disabled={busy()}
+            onClick={() => exportKey(keyPicker(props.locale(), true))}
+          >
+            <ActionIcon path={exportIcon} />
+            <span>{t(props.locale(), "export_key")}</span>
+          </button>
+          <button
+            className="entity-account-action entity-account-text"
+            id="entity-key-reminder-dismiss"
+            disabled={busy()}
+            onClick={dismissKeyReminder}
+          >
+            <span>{t(props.locale(), "close")}</span>
+          </button>
+        </div>
       </div>
       <div className="entity-account-group" when={signed() && serverAvailable.value}>
         <h3>{t(props.locale(), "server")}</h3>

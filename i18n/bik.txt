@@ -20,7 +20,7 @@ account_changed|An piniling account nagbago. Buksan giraray an screen na ini bag
 account_read_error|Dai nabasa o na-validate an na-save na account. An mga file kaini itinago.
 account_write_error|Dai na-save an pagbabago kan account.
 cancel|Kanselaron
-backup_password|Password
+password|Password
 backup_working|Nagtatrabaho...
 nodes|Mga node
 node_add|Magdugang nin node
@@ -34,6 +34,9 @@ backup_code_wait|Dakul nang pagsubok. Subukan giraray sa ibang oras.
 sign_in|Mag-sign in
 username|Username
 key_import|I-import an key file
+restore_copy|Ibalik an kopya sa server
+restore_hint|Nagparehistro gamit an mas daan na bersyon? Ibalik an saimong kopya sa server.
+key_reminder|Itagama an saimong key file. Kaipuhan ini kan bagong telepono tanganing makalaog sa account na ini.
 close|Isara
 signed_in_as|Nakalaog bilang %s
 copied|Nakopya na

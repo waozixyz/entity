@@ -20,7 +20,7 @@ account_changed|Kont selekte in sanze. reouver sa lekran avan kontinyen.
 account_read_error|Pa'n kapab lir oubyen valid sa kont ki'n ganny prezerve. Son bann dosye in ganny garde.
 account_write_error|Pa'n kapab prezerv sanzman kont.
 cancel|kennsel
-backup_password|Modpas
+password|Modpas
 backup_working|Travay…
 nodes|Bann nod
 node_add|Azout en nod
@@ -34,6 +34,9 @@ backup_code_wait|Tro bokou tantativ. Esey ankor pli tar.
 sign_in|Konekte
 username|Non itilizater
 key_import|Enport fiser lakle
+restore_copy|Restor kopi server
+restore_hint|Ou ti enskri avek en vyen versyon? Restor ou kopi server.
+key_reminder|Sov ou fisye lakle. En nouvo telefonn i bezwen li pour konnekte avek sa kont.
 close|Ferme
 signed_in_as|Ou'n konekte konman %s
 copied|In kopye

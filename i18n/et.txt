@@ -20,7 +20,7 @@ account_changed|Valitud konto muutus. Enne jätkamist avage see ekraan uuesti.
 account_read_error|Salvestatud kontot ei õnnestunud lugeda ega kinnitada. Selle toimikud on säilinud.
 account_write_error|Konto muudatust ei õnnestunud salvestada.
 cancel|Tühista
-backup_password|Parool
+password|Parool
 backup_working|Töötab…
 nodes|Sõlmed
 node_add|Lisa sõlm
@@ -34,6 +34,9 @@ backup_code_wait|Liiga palju katseid. Proovi hiljem uuesti.
 sign_in|Logi sisse
 username|Kasutajanimi
 key_import|Impordi võtmefail
+restore_copy|Taasta serveri koopia
+restore_hint|Registreerusid vanema versiooniga? Taasta oma serveri koopia.
+key_reminder|Salvesta oma võtmefail. Uus telefon vajab seda sellesse kontosse sisselogimiseks.
 close|Sulge
 signed_in_as|Sisse logitud kui %s
 copied|Kopeeritud

@@ -20,7 +20,7 @@ account_changed|El compte seleccionat ha canviat. Torneu a obrir aquesta pantall
 account_read_error|No s'ha pogut llegir ni validar el compte desat. Els seus fitxers s'han conservat.
 account_write_error|No s'ha pogut desar el canvi de compte.
 cancel|Cancel·lar
-backup_password|Contrasenya
+password|Contrasenya
 backup_working|Treballant...
 nodes|Nodes
 node_add|Afegeix un node
@@ -34,6 +34,9 @@ backup_code_wait|Massa intents. Torneu-ho a provar més tard.
 sign_in|Inicia la sessió
 username|Nom d'usuari
 key_import|Importa un fitxer de clau
+restore_copy|Restaura la còpia del servidor
+restore_hint|T'has registrat amb una versió anterior? Restaura la teva còpia del servidor.
+key_reminder|Desa el teu fitxer de clau. Un telèfon nou el necessita per iniciar sessió en aquest compte.
 close|Tanca
 signed_in_as|Has iniciat la sessió com a %s
 copied|Copiat

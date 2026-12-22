@@ -20,7 +20,7 @@ account_changed|Akontaabu a wɔapaw no sesae. San bue saa screen yi ansa na woat
 account_read_error|Antumi ankenkan anaa annye akontaabu a wɔakora so no antom. Wɔde ne fael ahorow no asie.
 account_write_error|Entumi nkora akontaabu nsakrae no so.
 cancel|Twa mu
-backup_password|Asɛmfua a wɔde hyɛ mu
+password|Asɛmfua a wɔde hyɛ mu
 backup_working|Adwumayɛ...
 nodes|Node ahorow
 node_add|Fa node ka ho
@@ -34,6 +34,9 @@ backup_code_wait|Woabɔ mmɔden pii dodo. San sɔ hwɛ akyiri yi.
 sign_in|Wura mu
 username|Din a wode di dwuma
 key_import|Fa safe fael bra mu
+restore_copy|San fa server kɔpi no
+restore_hint|Wode tete nkyerɛkyerɛ na ɛkyerɛw wo din? San fa wo server kɔpi no.
+key_reminder|Kora wo safe fael no. Fon foforo hia no na ɛde akɔ akawnt yi mu.
 close|To mu
 signed_in_as|Wo akɔ mu sɛ %s
 copied|Wɔayɛ bi

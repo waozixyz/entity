@@ -20,7 +20,7 @@ account_changed|Izabrani nalog je promenjen. Ponovo otvorite ovaj ekran prije ne
 account_read_error|Nije moguće pročitati ili potvrditi sačuvani nalog. Njegovi dosijei su sačuvani.
 account_write_error|Nije moguće sačuvati promjenu računa.
 cancel|Otkaži
-backup_password|Lozinka
+password|Lozinka
 backup_working|Radni…
 nodes|Čvorovi
 node_add|Dodaj čvor
@@ -34,6 +34,9 @@ backup_code_wait|Previše pokušaja. Pokušajte ponovo kasnije.
 sign_in|Prijava
 username|Korisničko ime
 key_import|Uvezi datoteku ključa
+restore_copy|Vrati kopiju sa servera
+restore_hint|Registrovali ste se starijom verzijom? Vratite svoju kopiju sa servera.
+key_reminder|Sačuvajte datoteku ključa. Novi telefon je treba za prijavu na ovaj račun.
 close|Zatvori
 signed_in_as|Prijavljeni ste kao %s
 copied|Kopirano

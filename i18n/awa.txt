@@ -20,7 +20,7 @@ account_changed|चयनित खाता बदल गा है। जा�
 account_read_error|सहेजे गए खाता का पढ़ या सत्यापित नाहीं कीन जा सकत रहा। यहिके फाइल रखी गै बाय।
 account_write_error|खाता परिवर्तन का सहेजे नाहीं जा सकत रहा।
 cancel|रद्द करा
-backup_password|पासवर्ड
+password|पासवर्ड
 backup_working|काम करत...
 nodes|नोड
 node_add|नोड जोड़व
@@ -34,6 +34,9 @@ backup_code_wait|बहुत बेर कोसिस भइ। बाद म�
 sign_in|साइन इन करा
 username|यूजरनेम
 key_import|की फाइल आयात करा
+restore_copy|सर्वर कॉपी वापस लावा
+restore_hint|पुरान संस्करण से खाता बनाए रहा? आपन सर्वर कॉपी वापस लावा।
+key_reminder|आपन चाबी फाइल सहेज ल्या। नवा फोन का ई खाता मा साइन इन करै खातिर एकर जरूरत पड़ी।
 close|बंद करा
 signed_in_as|%s के रूप मा साइन इन भए
 copied|कॉपी होइ गवा

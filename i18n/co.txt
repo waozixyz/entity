@@ -20,7 +20,7 @@ account_changed|U contu sceltu cambiatu. Riapre sta schermu prima di cuntinuà.
 account_read_error|Ùn pudia leghje o cunvalidà u contu salvatu. I so schedari sò stati guardati.
 account_write_error|Ùn pudia salvà u cambiamentu contu.
 cancel|Cancella
-backup_password|Password
+password|Password
 backup_working|U travagliu ...
 nodes|Nodi
 node_add|Aghjunghje un nodu
@@ -34,6 +34,9 @@ backup_code_wait|Troppi tentativi. Pruvate torna più tardi.
 sign_in|Cunnettesi
 username|Nome d'utilizatore
 key_import|Impurtà un schedariu di chjave
+restore_copy|Ristabilisce a copia di u servore
+restore_hint|Arregistratu cù una versione più vechja? Ristabilisce a to copia di u servore.
+key_reminder|Salva u to schedariu di chjave. Un telefunu novu ne hà bisognu per cunnettesi à stu contu.
 close|Chjode
 signed_in_as|Cunnessu cum'è %s
 copied|Cupiatu

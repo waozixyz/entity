@@ -20,7 +20,7 @@ account_changed|An canza asusun da aka zaɓa. Sake buɗe wannan allon kafin a ci
 account_read_error|Ba a iya karantawa ko inganta asusun da aka ajiye ba. An adana fayilolinsa.
 account_write_error|Ba a iya ajiye canjin asusun ba.
 cancel|Soke
-backup_password|Kalmar sirri
+password|Kalmar sirri
 backup_working|Yana aiki…
 nodes|Node-node
 node_add|Ƙara node
@@ -34,6 +34,9 @@ backup_code_wait|An yi ƙoƙari da yawa. Sake gwadawa daga baya.
 sign_in|Shiga
 username|Sunan mai amfani
 key_import|Shigo da fayil ɗin maɓalli
+restore_copy|Maido da kwafin sabar
+restore_hint|Kun yi rajista da tsohuwar siga? Maido da kwafin sabar ku.
+key_reminder|Ajiye fayil ɗin makullinku. Sabuwar waya na buƙatarsa don shiga wannan asusu.
 close|Rufe
 signed_in_as|An shiga a matsayin %s
 copied|An kwafa

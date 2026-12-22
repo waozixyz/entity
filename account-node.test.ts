@@ -6,13 +6,20 @@ import { print, randomId } from "ziran";
 import { start, poll, cancel } from "ziran/argon2id/derive";
 import type { Picker, Result as FileResult } from "ziran/files/text";
 import { start as startHttp, poll as pollHttp, cancel as cancelHttp } from "ziran/http/text";
+import type { Result as HttpResult } from "ziran/http/text";
+import { hmacSha1 } from "ziran/crypto/hmac";
 import { clientIdentity } from "ziran/mesh/client-id";
 import type { BoundSession } from "ziran/mesh/login";
+import type { AccountKeys } from "ziran/mesh/keys";
 import { readRecovery } from "ziran/mesh/recovery";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { now } from "ziran/time/time";
 import { accountStore } from "./account/store";
+import { startOnlineBackupSave } from "./account/encrypted/backup-online";
+import type { OnlineSaveResult } from "./account/encrypted/backup-online";
+import { startSealBackup } from "./account/encrypted/backup-operation";
+import type { BackupOperation, BackupResult } from "./account/encrypted/backup-operation";
 import { startPairing } from "./account/pairing/api";
 import type { PairingOperation } from "./account/pairing/api";
 import { boundTransport } from "./account/pairing/bound";
@@ -24,6 +31,7 @@ import {
   confirmSignOut,
   openAddDevice,
   openPairDevice,
+  openRestore,
   pairCode,
   pairComparison,
   pairInput,
@@ -33,6 +41,8 @@ import {
   exportKey,
   importKey,
   importedId,
+  keyPasswordInput,
+  keyReminder,
   nameText,
   newPasswordInput,
   openChangePassword,
@@ -47,6 +57,8 @@ import {
   serverNotice,
   serverScreen,
   submitChangePassword,
+  submitKeyPassword,
+  submitRestore,
   submitSignIn,
   submitSignUp
 } from "./account/server";
@@ -255,6 +267,7 @@ export function main(): void {
   check(errorText() === "", "login with grant: " + errorText());
   check(accountOwner.value === owner, "device B signed in");
   check(b.session.value !== undefined, "device B session");
+  check(!keyReminder.value, "a key file sign-in needs no reminder");
   // The public ID also works as a sign-in name.
   form(openSignIn, origin, owner.toUpperCase(), "x");
   submitSignIn();
@@ -317,4 +330,236 @@ export function main(): void {
   check(errorText() === "unavailable", "old node: " + errorText());
   check(c.storage.files["account-enrollment.json"] === undefined, "nothing pending");
   print("PASS Entity account management on a private node");
+  serverCopies();
+  print("PASS Entity server copy restore on a private node");
+}
+
+function sealed(operation: BackupOperation): BackupResult {
+  const deadline = Date.now() + 60000;
+  while (Date.now() < deadline) {
+    const result = operation.poll();
+    if (result.state !== "pending") {
+      return result;
+    }
+  }
+  operation.cancel();
+  throw new Error("sealing did not finish");
+}
+
+function request(path: string, token: string, body: string): { status: number; body: string } {
+  const started = startHttp({
+    url: origin + path,
+    method: "POST",
+    headers: [
+      { name: "Authorization", value: "Bearer " + token },
+      { name: "Content-Type", value: "application/json" }
+    ],
+    body,
+    timeout: 10000,
+    maxBytes: 65536
+  });
+  check(started.state === "started", "request " + path);
+  const id = (started as { id: number }).id;
+  const deadline = Date.now() + 15000;
+  while (Date.now() < deadline) {
+    const result: HttpResult = pollHttp(id);
+    if (result.state === "done") {
+      return { status: result.status, body: result.body };
+    }
+    check(result.state === "pending", path + ": " + JSON.stringify(result));
+  }
+  cancelHttp(id);
+  throw new Error("request timed out: " + path);
+}
+
+// RFC 6238 with SHA-1, six digits and 30-second steps, as the node checks it.
+function totp(secret: string, step: number): string {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const key: number[] = [];
+  let buffer = 0,
+    bits = 0;
+  for (let i = 0; i < secret.length; i++) {
+    const value = alphabet.indexOf(secret.charAt(i));
+    if (value < 0) {
+      continue;
+    }
+    buffer = ((buffer << 5) | value) & 0xffff;
+    bits += 5;
+    if (bits >= 8) {
+      bits -= 8;
+      key.push((buffer >> bits) & 255);
+    }
+  }
+  const counter = [0, 0, 0, 0, (step >>> 24) & 255, (step >>> 16) & 255, (step >>> 8) & 255, step & 255];
+  const digest = hmacSha1(key, counter);
+  check(digest !== undefined && digest.length === 20, "hmac");
+  const mac = digest as number[];
+  const offset = mac[19] & 15;
+  const number =
+    (((mac[offset] & 127) << 24) | (mac[offset + 1] << 16) | (mac[offset + 2] << 8) | mac[offset + 3]) %
+    1000000;
+  return ("00000" + number).slice(-6);
+}
+
+function stored(target: Device): { keys: AccountKeys; context: string } {
+  const selected = target.store.read();
+  if (!selected.ok || selected.keys === undefined) {
+    throw new Error("no account on this device");
+  }
+  return { keys: selected.keys, context: selected.context };
+}
+
+// The 2.2.0 server copy: sealed with the copy password, saved for the account.
+function saveServerCopy(target: Device, password: string): string {
+  const selected = stored(target);
+  const account = selected.keys;
+  const result = sealed(
+    startSealBackup(selected, password, { start, poll, cancel }, randomId, true)
+  );
+  check(result.state === "sealed", "sealed copy: " + JSON.stringify(result));
+  const copy = result as { state: "sealed"; text: string; verifier?: string };
+  check(copy.verifier !== undefined, "copy verifier");
+  const saving = startOnlineBackupSave(
+    {
+      origin,
+      keys: account,
+      provider: keys,
+      client: clientIdentity(target.storage, randomId).poll,
+      now,
+      current: () => true,
+      twoFactor: "",
+      session: target.session,
+      text: copy.text,
+      verifier: copy.verifier as string
+    },
+    transport
+  );
+  const deadline = Date.now() + 30000;
+  let saved: OnlineSaveResult = { state: "pending" };
+  while (saved.state === "pending" && Date.now() < deadline) {
+    saved = saving.poll();
+  }
+  check(saved.state === "saved", "server copy saved: " + JSON.stringify(saved));
+  return account.accountId;
+}
+
+function restore(at: string, name: string, password: string) {
+  openSignIn();
+  check(serverScreen.value === "sign-in", "sign-in open");
+  openRestore();
+  check(serverScreen.value === "restore", "restore from sign-in");
+  check(passwordInput.value === "", "restore never reuses the sign-in password");
+  originText.value = at;
+  nameText.value = name;
+  passwordInput.value = password;
+  submitRestore();
+  settle();
+}
+
+function serverCopies() {
+  const copyPassword = "Kopie 🌱 2.2.0",
+    signInPassword = "server sign-in";
+  const name = "copy_" + randomId().slice(0, 8);
+  // The account and its copy as Entity 2.2.0 left them.
+  const old = device();
+  use(old);
+  form(openSignUp, origin, name, signInPassword);
+  submitSignUp();
+  settle();
+  check(errorText() === "", "copy account: " + errorText());
+  const owner = saveServerCopy(old, copyPassword);
+  // A password key file as 2.2.0 exported it.
+  const file = sealed(
+    startSealBackup(
+      stored(old),
+      copyPassword,
+      { start, poll, cancel },
+      randomId,
+      false
+    )
+  );
+  check(file.state === "sealed", "sealed file");
+  // The account turns on two-factor sign-in afterwards.
+  const token = (old.session.value as BoundSession).value.token;
+  const setup = request("/api/v1/account/2fa/totp/setup", token, "{}");
+  check(setup.status === 200, "2fa setup: " + setup.status);
+  const secret = String((JSON.parse(setup.body) as { secret: string }).secret);
+  const confirmed = request(
+    "/api/v1/account/2fa/totp/confirm",
+    token,
+    JSON.stringify({ code: totp(secret, Math.floor(Date.now() / 1000 / 30)) })
+  );
+  check(confirmed.status === 200, "2fa confirm: " + confirmed.status + " " + confirmed.body);
+  // An empty device shows no key file reminder while signed out.
+  const fresh = device();
+  use(fresh);
+  check(!keyReminder.value, "no reminder while signed out");
+  // The server sign-in password is not the copy password.
+  restore(origin, name, signInPassword);
+  check(errorText() === "password", "wrong copy password: " + errorText());
+  check(accountOwner.value === "" && serverScreen.value === "restore", "nothing opened");
+  // A name without an account answers exactly like a wrong password.
+  restore(origin, "none_" + randomId().slice(0, 8), copyPassword);
+  check(errorText() === "password", "no account: " + errorText());
+  // An account without a copy answers the same way.
+  const plain = "plain_" + randomId().slice(0, 8);
+  const other = device();
+  use(other);
+  form(openSignUp, origin, plain, signInPassword);
+  submitSignUp();
+  settle();
+  check(errorText() === "", "plain account: " + errorText());
+  use(fresh);
+  restore(origin, plain, signInPassword);
+  check(errorText() === "password", "no copy: " + errorText());
+  // No node answers on this port.
+  restore("http://127.0.0.1:8939", name, copyPassword);
+  check(errorText() === "node", "no connection: " + errorText());
+  // The copy password opens the same account and key on the empty device.
+  restore(origin, name, copyPassword);
+  check(errorText() === "", "restore: " + errorText());
+  check(serverScreen.value === "import" && importedId.value === owner, "copy for this account");
+  confirmImport();
+  settle();
+  check(errorText() === "", "use restored key: " + errorText());
+  check(accountOwner.value === owner, "restored account selected");
+  const restored = stored(fresh),
+    original = stored(old);
+  check(
+    restored.keys.privateKey === original.keys.privateKey && restored.context === original.context,
+    "same key and context"
+  );
+  // A copy restored from the server leaves the reminder to save a key file.
+  check(keyReminder.value, "reminder after server copy");
+  exportKey(picker);
+  settle();
+  check(notice() === "key_saved" && !keyReminder.value, "saving the file ends the reminder");
+  use(fresh);
+  check(!keyReminder.value, "reminder stays gone");
+  // The sealed 2.2.0 file still opens through Import key.
+  const byFile = device();
+  use(byFile);
+  openSignIn();
+  nextOpen = (file as { text: string }).text;
+  importKey(picker);
+  settle();
+  check(serverScreen.value === "key-password", "file asks for its password: " + serverScreen.value);
+  keyPasswordInput.value = copyPassword;
+  submitKeyPassword();
+  settle();
+  check(serverScreen.value === "import" && importedId.value === owner, "file for this account");
+  confirmImport();
+  settle();
+  check(accountOwner.value === owner, "file import selects the account: " + errorText());
+  check(!keyReminder.value, "file import needs no reminder");
+  // Five wrong copy passwords lock the copy; the next try says to wait.
+  const locked = device();
+  use(locked);
+  for (let i = 0; i < 5; i++) {
+    restore(origin, name, "wrong " + i);
+    check(errorText() === "password", "wrong try " + i + ": " + errorText());
+  }
+  restore(origin, name, copyPassword);
+  check(errorText() === "rate-limit", "too many tries: " + errorText());
+  check(accountOwner.value === "", "locked copy opens nothing");
 }

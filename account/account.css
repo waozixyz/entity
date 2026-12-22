@@ -49,6 +49,11 @@
   flex-direction: column;
   gap: 12px;
 }
+.entity-account-link {
+  align-self: flex-start;
+  text-align: start;
+  white-space: normal;
+}
 .entity-field {
   display: flex;
   flex-direction: column;

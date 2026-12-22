@@ -20,7 +20,7 @@ account_changed|Akaunti yakasalwa yakasanduka. Jula alimwi chipekupeku eechi kat
 account_read_error|Tachikonzyi kubala naa kusinizya akaunti yakabamba. Mafayela aayo akabambwa.
 account_write_error|Tachikonzeka kubamba kusanduka kwaakkawunti.
 cancel|Kuleka
-backup_password|Pasiwedi
+password|Pasiwedi
 backup_working|Kubeleka...
 nodes|Ma node
 node_add|Yungizya node
@@ -34,6 +34,9 @@ backup_code_wait|Maedza kakawanda. Edzai zvakare pava paya.
 sign_in|Njila
 username|Zina lyakubelesya
 key_import|Leta fayela lya cijaluzyo
+restore_copy|Pilusya kopi ya server
+restore_hint|Wakanyorwa ne version yakaluma? Pilusya kopi yako ya server.
+key_reminder|Bamba fayilo ya kiyi yako. Foni mpya ilaiyanda kuti unjile mu akaunti eyi.
 close|Jala
 signed_in_as|Mwanjila kali %s
 copied|Kopiwa

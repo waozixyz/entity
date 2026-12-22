@@ -20,7 +20,7 @@ account_changed|Hautatutako kontua aldatu da. Ireki berriro pantaila hau jarrait
 account_read_error|Ezin izan da gordetako kontua irakurri edo balioztatu. Bere fitxategiak gorde dira.
 account_write_error|Ezin izan da kontu aldaketa gorde.
 cancel|Utzi
-backup_password|Pasahitza
+password|Pasahitza
 backup_working|Lan egiten…
 nodes|Nodoak
 node_add|Gehitu nodoa
@@ -34,6 +34,9 @@ backup_code_wait|Saiakera gehiegi. Saiatu berriro geroago.
 sign_in|Hasi saioa
 username|Erabiltzaile-izena
 key_import|Inportatu gako-fitxategia
+restore_copy|Berreskuratu zerbitzariko kopia
+restore_hint|Bertsio zaharrago batekin erregistratu zinen? Berreskuratu zure zerbitzariko kopia.
+key_reminder|Gorde zure gako-fitxategia. Telefono berri batek behar du kontu honetan saioa hasteko.
 close|Itxi
 signed_in_as|%s gisa saioa hasita
 copied|Kopiatuta

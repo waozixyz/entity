@@ -20,7 +20,7 @@ account_changed|Akun sane kapilih punika kauwah. Bukak malih layar puniki saduru
 account_read_error|Tan prasida ngwacen utawi ngevalidasi akun sane kasimpen. Berkas-berkasnyané sampun kasimpen.
 account_write_error|Tan prasida nyimpen pauwahan akun.
 cancel|Ngingsirang
-backup_password|Sandi
+password|Sandi
 backup_working|Makarya...
 nodes|Simpul
 node_add|Wewehin simpul
@@ -34,6 +34,9 @@ backup_code_wait|Akeh pisan pacobaan. Coba malih benjang.
 sign_in|Mlebu
 username|Wasta pengguna
 key_import|Impor berkas kunci
+restore_copy|Wangsulang salinan server
+restore_hint|Madaftar nganggén vérsi sané lawas? Wangsulang salinan server ragané.
+key_reminder|Simpen fail kunci ragané. Telepon anyar merluang fail puniki anggén ngranjing ka akun puniki.
 close|Tutup
 signed_in_as|Sampun macelep pinaka %s
 copied|Sampun kasalin

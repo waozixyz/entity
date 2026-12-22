@@ -20,7 +20,7 @@ account_changed|Nagbago ang napiling account. Muling buksan ang screen na ito ba
 account_read_error|Hindi mabasa o mapatunayan ang naka-save na account. Ang mga file nito ay iniingatan.
 account_write_error|Hindi ma-save ang pagbabago ng account.
 cancel|Kanselahin
-backup_password|Password
+password|Password
 backup_working|Nagtatrabaho…
 nodes|Mga node
 node_add|Magdagdag ng node
@@ -34,6 +34,9 @@ backup_code_wait|Masyadong maraming pagsubok. Subukan ulit mamaya.
 sign_in|Mag-sign in
 username|Username
 key_import|I-import ang key file
+restore_copy|Ibalik ang kopya sa server
+restore_hint|Nag-sign up gamit ang mas lumang bersyon? Ibalik ang iyong kopya sa server.
+key_reminder|I-save ang iyong key file. Kailangan ito ng bagong telepono para makapag-sign in sa account na ito.
 close|Isara
 signed_in_as|Naka-sign in bilang %s
 copied|Nakopya

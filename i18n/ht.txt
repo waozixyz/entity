@@ -20,7 +20,7 @@ account_changed|Kont chwazi a chanje. Relouvri ekran sa a anvan ou kontinye.
 account_read_error|Pa t 'kapab li oswa valide kont ki te sove a. Dosye li yo te kenbe.
 account_write_error|Pa t 'kapab sove chanjman nan kont.
 cancel|Anile
-backup_password|Modpas
+password|Modpas
 backup_working|Travay...
 nodes|Nœuds
 node_add|Ajoute yon nœud
@@ -34,6 +34,9 @@ backup_code_wait|Twòp tantativ. Eseye ankò pita.
 sign_in|Konekte
 username|Non itilizatè
 key_import|Enpòte fichye kle
+restore_copy|Restore kopi sèvè a
+restore_hint|Ou te enskri ak yon ansyen vèsyon? Restore kopi sèvè ou a.
+key_reminder|Sove fichye kle ou a. Yon nouvo telefòn bezwen l pou konekte nan kont sa a.
 close|Fèmen
 signed_in_as|Konekte kòm %s
 copied|Kopye

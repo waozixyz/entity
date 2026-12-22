@@ -20,7 +20,7 @@ account_changed|Aciëŋ cï kuany acï rot waar. Dhuk ë thëm kënë nhom ke y�
 account_read_error|Acï lëu bï kueen ku gɛ̈t ë athör cï tɔ̈ɔ̈u. Fiilke aacï keek tɔ̈ɔ̈u.
 account_write_error|Acï lëu bï gël ë gɛ̈r ë wëu.
 cancel|Cɔl
-backup_password|Wɛ̈t ë gël
+password|Wɛ̈t ë gël
 backup_working|Luɔi...
 nodes|Node kɔ̈k
 node_add|Mat node
@@ -34,6 +34,9 @@ backup_code_wait|Them a juëc apɛi. Them kɔ̈k ciɛlic.
 sign_in|Lɔ̈ thïn
 username|Rin de raan
 key_import|Lɔ̈k fayil de kɛ̈ŋ
+restore_copy|Dhuɔ̈ɔ̈k kopi de server
+restore_hint|Ye cɔl rin kek version thɛɛr? Dhuɔ̈ɔ̈k kopi du de server.
+key_reminder|Muk file de kiir du. Telepon yam e kɔɔr ke bɛ lɔ akaunt kän.
 close|Thiök
 signed_in_as|Ca lɔ̈ thïn cit %s
 copied|Acï kɔpi

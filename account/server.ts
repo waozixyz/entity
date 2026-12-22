@@ -25,6 +25,7 @@ import type { ClientId } from "ziran/mesh/client-id";
 import type { DocumentStorage } from "ziran/storage/documents";
 import { editNodes, profile } from "../profile/state";
 import type { BackupOperation, Derivation } from "./encrypted/backup-operation";
+import { startOnlineBackupOpen } from "./encrypted/backup-online";
 import { keyFileKind, keyFileNeedsPassword, openKeyFile } from "./key-file";
 import { startPairing } from "./pairing/api";
 import type { PairingOperation, PairingSnapshot } from "./pairing/api";
@@ -117,7 +118,10 @@ interface Operation {
 type Result = { state: string; error?: string; [key: string]: unknown };
 
 export const serverAvailable = signal(false);
-/** "", sign-in, sign-up, need-key, key-password, import, two-factor,
+/** Shown while signed in until a key file was saved or imported on this
+ * device: a new device needs that file even with a server password. */
+export const keyReminder = signal(false);
+/** "", sign-in, sign-up, restore, need-key, key-password, import, two-factor,
  * change-password, sign-out, PIN screens, pair-show (this device sends its
  * account) or pair-scan (this device receives one). */
 export const serverScreen = signal(""),
@@ -168,6 +172,11 @@ let changing: { origin: string; operationId: string; newSalt: string } | undefin
 let keyText = "",
   opened: Recovery | undefined,
   importFor = "",
+  // A server copy made by Entity 2.2.0 or earlier: its node and typed name.
+  restoreOrigin = "",
+  restoreName = "",
+  // The account whose key was opened from a file the person holds.
+  fileKeyOwner = "",
   fileId = 0,
   fileMode = "";
 let session = accountSession();
@@ -204,6 +213,9 @@ function clearSecrets() {
   keyPasswordInput.value = "";
   keyText = "";
   opened = undefined;
+  restoreOrigin = "";
+  restoreName = "";
+  fileKeyOwner = "";
 }
 
 function stopPairing() {
@@ -283,6 +295,8 @@ export function connectServer(value: ServerServices) {
   reset();
   services = value;
   serverAvailable.value = true;
+  // New storage: read this device's server state on the next poll.
+  followedOrigin = "\n";
 }
 
 function preferredNode(): string {
@@ -342,8 +356,46 @@ function markEnrolled(owner: string, origin: string) {
   );
 }
 
+function keySavedFile(owner: string): string {
+  return "account-key-saved." + owner + ".json";
+}
+
+let reminderDismissed = "";
+
+function followKeyReminder(owner: string) {
+  const provider = services;
+  if (provider === undefined || !isHex(owner, 64) || reminderDismissed === owner) {
+    keyReminder.value = false;
+    return;
+  }
+  const saved = provider.storage.read(keySavedFile(owner));
+  keyReminder.value = saved.ok && saved.missing;
+}
+
+/** Records that this device saved or imported the account's key file. */
+function markKeySaved(owner: string) {
+  const provider = services;
+  if (provider === undefined || !isHex(owner, 64)) {
+    return;
+  }
+  const saved = provider.storage.read(keySavedFile(owner));
+  if (saved.ok && saved.missing) {
+    provider.storage.writeIf(keySavedFile(owner), JSON.stringify({ version: 1 }), {
+      missing: true
+    });
+  }
+  followKeyReminder(owner);
+}
+
+/** Hides the key file reminder until the app starts again. */
+export function dismissKeyReminder() {
+  reminderDismissed = accountOwner.value;
+  keyReminder.value = false;
+}
+
 /** Refreshes which server and PIN actions the account screen offers. */
 export function followServer(owner: string) {
+  followKeyReminder(owner);
   const origin = preferredNode();
   enrolledHere.value =
     owner !== "" && origin !== "" && enrolledOrigins(owner).indexOf(origin) >= 0;
@@ -650,7 +702,8 @@ function loggedIn(bound: BoundSession) {
   ) {
     return;
   }
-  const submitted = signInSubmitted;
+  const submitted = signInSubmitted,
+    fromFile = fileKeyOwner === pending.accountId;
   const finish = (changed: AccountChange) => {
     if (!changed.ok) {
       fail(changed.error === "changed" ? "changed" : "write");
@@ -662,6 +715,9 @@ function loggedIn(bound: BoundSession) {
     }
     const alias = bound.value.aliasKnown ? bound.value.alias : pending.alias;
     rememberAccount(pending.accountId, alias);
+    if (fromFile) {
+      markKeySaved(pending.accountId);
+    }
     signedInNotice(pending.accountId, alias);
     markEnrolled(pending.accountId, pending.origin);
     signInSubmitted = undefined;
@@ -1265,7 +1321,93 @@ function openKey(password: string) {
   begin("open-key", opening);
 }
 
+// Server copies: Entity 2.2.0 and earlier kept an encrypted copy of the key on
+// the node, opened with the account name and that copy's password. New copies
+// are no longer made; an existing one still restores the same account and key.
+// The person chooses this way: a failed password sign-in never tries it, and
+// neither way tells whether an account or a copy exists.
+
+/** Opens the restore form, from the account screen or from sign-in. */
+export function openRestore() {
+  if (services === undefined || fileId || serverBusy.value) {
+    return;
+  }
+  if (serverScreen.value === "sign-in") {
+    if (!current()) {
+      return;
+    }
+    stopOperation();
+    grant = undefined;
+    serverScreen.value = "restore";
+    serverError.value = "";
+    revealedField.value = "";
+  } else if (!open("restore")) {
+    return;
+  } else {
+    originText.value = preferredNode();
+    nameText.value = "";
+  }
+  passwordInput.value = "";
+  importFor = "";
+  opened = undefined;
+  restoreOrigin = "";
+  restoreName = "";
+}
+
+export function submitRestore() {
+  const provider = services;
+  if (
+    provider === undefined ||
+    !current() ||
+    serverBusy.value ||
+    serverScreen.value !== "restore"
+  ) {
+    return;
+  }
+  const origin = nodeOrigin(originText.value);
+  if (origin === "") {
+    serverError.value = "origin";
+    return;
+  }
+  if (passwordName(nameText.value) === undefined) {
+    serverError.value = "name";
+    return;
+  }
+  if (!passwordText(passwordInput.value)) {
+    serverError.value = "password-text";
+    return;
+  }
+  const password = passwordInput.value;
+  passwordInput.value = "";
+  restoreOrigin = origin;
+  restoreName = nameText.value.trim();
+  keyFileName.value = "";
+  begin(
+    "open-copy",
+    startOnlineBackupOpen(
+      {
+        origin,
+        account: nameText.value,
+        password,
+        derivation: provider.fileDerivation,
+        keys: provider.keys
+      },
+      provider.transport
+    )
+  );
+}
+
+// The node answers a missing account or copy exactly like a wrong password.
+const copyErrors: { [error: string]: string } = {
+  credentials: "password",
+  password: "password",
+  "rate-limit": "rate-limit",
+  "account-reference": "name",
+  "password-text": "password-text"
+};
+
 function keyOpened(recovery: Recovery) {
+  fileKeyOwner = restoreOrigin === "" ? recovery.keys.accountId : "";
   keyText = "";
   serverBusy.value = false;
   if (afterUnlock === "recover") {
@@ -1317,7 +1459,10 @@ function useKey(key: Recovery) {
     return;
   }
   serverBusy.value = true;
-  const recoveryNode = preferredNode();
+  // A restored server copy syncs first from the node that kept it.
+  const recoveryNode = restoreOrigin !== "" ? restoreOrigin : preferredNode(),
+    typedName = restoreName,
+    fromFile = fileKeyOwner === key.keys.accountId;
   const started = beginAccountChange(
     () =>
       selected.store.select(key.keys, {
@@ -1332,7 +1477,13 @@ function useKey(key: Recovery) {
         fail(changed.error === "changed" ? "changed" : "write");
         return;
       }
-      signedInNotice(key.keys.accountId, "");
+      if (typedName !== "") {
+        rememberAccount(key.keys.accountId, typedName);
+      }
+      if (fromFile) {
+        markKeySaved(key.keys.accountId);
+      }
+      signedInNotice(key.keys.accountId, typedName);
       finished();
     }
   );
@@ -1629,6 +1780,7 @@ function pollFile(provider: ServerServices): boolean {
   if (mode === "export") {
     if (result.state === "done") {
       serverNotice.value = "key_saved";
+      markKeySaved(accountOwner.value);
     }
     cancelAccount();
     return true;
@@ -1638,6 +1790,7 @@ function pollFile(provider: ServerServices): boolean {
     if (result.state === "done") {
       pinKeySaved.value = true;
       serverNotice.value = "key_saved";
+      markKeySaved(accountOwner.value);
     }
     return true;
   }
@@ -1717,6 +1870,17 @@ function handle(result: Result) {
       finished();
     } else if (!twoFactor(error, "change")) {
       fail(error, "change-password");
+    }
+    return;
+  }
+  if (finishedStep === "open-copy") {
+    if (result.state === "opened") {
+      keyOpened(result.recovery as Recovery);
+    } else {
+      restoreOrigin = "";
+      restoreName = "";
+      const known = copyErrors[error];
+      fail(known !== undefined ? known : "node", "restore");
     }
     return;
   }

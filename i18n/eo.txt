@@ -20,7 +20,7 @@ account_changed|La elektita konto ŝanĝiĝis. Remalfermu ĉi tiun ekranon anta�
 account_read_error|Ne eblis legi aŭ validigi la konservitan konton. Ĝiaj dosieroj estis konservitaj.
 account_write_error|Ne eblis konservi la kontan ŝanĝon.
 cancel|Nuligi
-backup_password|Pasvorto
+password|Pasvorto
 backup_working|Laborante...
 nodes|Nodoj
 node_add|Aldoni nodon
@@ -34,6 +34,9 @@ backup_code_wait|Tro multaj provoj. Reprovu poste.
 sign_in|Ensaluti
 username|Uzantnomo
 key_import|Importi ŝlosilan dosieron
+restore_copy|Restarigi servilan kopion
+restore_hint|Ĉu vi aliĝis per pli malnova versio? Restarigu vian servilan kopion.
+key_reminder|Konservu vian ŝlosilan dosieron. Nova telefono bezonas ĝin por ensaluti en ĉi tiun konton.
 close|Fermi
 signed_in_as|Ensalutinta kiel %s
 copied|Kopiita

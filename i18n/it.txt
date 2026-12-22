@@ -20,7 +20,7 @@ account_changed|L'account selezionato è cambiato. Riapri questa schermata prima
 account_read_error|Impossibile leggere o convalidare l'account salvato. I suoi file sono stati conservati.
 account_write_error|Impossibile salvare la modifica dell'account.
 cancel|Annulla
-backup_password|Parola d'ordine
+password|Parola d'ordine
 backup_working|Lavorare...
 nodes|Nodi
 node_add|Aggiungi nodo
@@ -34,6 +34,9 @@ backup_code_wait|Troppi tentativi. Riprova più tardi.
 sign_in|Accedi
 username|Nome utente
 key_import|Importa file chiave
+restore_copy|Ripristina copia del server
+restore_hint|Ti sei registrato con una versione precedente? Ripristina la tua copia del server.
+key_reminder|Salva il tuo file chiave. Un nuovo telefono ne ha bisogno per accedere a questo account.
 close|Chiudi
 signed_in_as|Accesso effettuato come %s
 copied|Copiato

@@ -20,7 +20,7 @@ account_changed|Akaunti ma juyero ulokore. Yab screen eni kendu mapodi imediri.
 account_read_error|Ecopu ngo kwanu nyo yiko akaunti ma jugwoku. Fail pare jugwoko.
 account_write_error|Ecopu ngo gwoko aloka loka mi akaunti.
 cancel|Wek
-backup_password|Lanyuth
+password|Lanyuth
 backup_working|Tic...
 nodes|Node
 node_add|Med node
@@ -34,6 +34,9 @@ backup_code_wait|Itemo mapol tutwal. Tem kendo lacen.
 sign_in|Donj
 username|Nying ma itiyo kude
 key_import|Kel fail ma cik
+restore_copy|Dwok kopi mi server
+restore_hint|I ndiko nyingi ku version ma con? Dwok kopi peri mi server.
+key_reminder|Gwok fayl mi kii peri. Simu manyen mito ie pi donjo i akaunt maeni.
 close|Ceg
 signed_in_as|Idonjo calu %s
 copied|Okopi

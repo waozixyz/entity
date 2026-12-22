@@ -20,7 +20,7 @@ account_changed|A kiválasztott fiók megváltozott. A folytatás előtt nyissa 
 account_read_error|Nem sikerült beolvasni vagy ellenőrizni a mentett fiókot. Az aktáit megőrizték.
 account_write_error|Nem sikerült menteni a fiókmódosítást.
 cancel|Mégsem
-backup_password|Jelszó
+password|Jelszó
 backup_working|Működik…
 nodes|Csomópontok
 node_add|Csomópont hozzáadása
@@ -34,6 +34,9 @@ backup_code_wait|Túl sok próbálkozás. Próbálja újra később.
 sign_in|Bejelentkezés
 username|Felhasználónév
 key_import|Kulcsfájl importálása
+restore_copy|Szervermásolat visszaállítása
+restore_hint|Régebbi verzióval regisztráltál? Állítsd vissza a szervermásolatodat.
+key_reminder|Mentsd el a kulcsfájlodat. Egy új telefonnak szüksége van rá, hogy bejelentkezzen ebbe a fiókba.
 close|Bezárás
 signed_in_as|Bejelentkezve mint %s
 copied|Másolva

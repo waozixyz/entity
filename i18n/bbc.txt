@@ -20,7 +20,7 @@ account_changed|Muba ma rekening na pinillit i. Buka ma muse layar on andorang s
 account_read_error|Ndang boi manjaha manang mangsahhon rekening na disimpan. Nunga disimpan berkasna.
 account_write_error|Ndang boi disimpan perubahan rekening.
 cancel|Batalhon .
-backup_password|Sandiwara .
+password|Sandiwara .
 backup_working|Mangula...
 nodes|Node
 node_add|Tambai node
@@ -34,6 +34,9 @@ backup_code_wait|Nunga godang situtu dicoba. Coba muse haduan.
 sign_in|Masuk
 username|Goar pangguna
 key_import|Impor file kunci
+restore_copy|Pulihhon salinan server
+restore_hint|Mandaftar dohot versi na robi? Pulihhon salinan server muna.
+key_reminder|Simpan file kunci muna. Telepon na baru porlu do i asa boi masuk tu akun on.
 close|Tutup
 signed_in_as|Nunga masuk songon %s
 copied|Nunga disalin

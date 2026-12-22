@@ -20,7 +20,7 @@ account_changed|Newidiwyd y cyfrif dewisedig. Ailagor y sgrin hon cyn parhau.
 account_read_error|Methu darllen na dilysu'r cyfrif a gadwyd. Mae ei ffeiliau wedi'u cadw.
 account_write_error|Methu cadw'r newid cyfrif.
 cancel|Diddymu
-backup_password|Cyfrinair
+password|Cyfrinair
 backup_working|Yn gweithio…
 nodes|Nodau
 node_add|Ychwanegu nod
@@ -34,6 +34,9 @@ backup_code_wait|Gormod o geisiadau. Rhowch gynnig arall arni yn nes ymlaen.
 sign_in|Mewngofnodi
 username|Enw defnyddiwr
 key_import|Mewnforio ffeil allwedd
+restore_copy|Adfer copi gweinydd
+restore_hint|Wedi cofrestru gyda fersiwn hŷn? Adferwch eich copi gweinydd.
+key_reminder|Cadwch eich ffeil allwedd. Mae ffôn newydd ei hangen i fewngofnodi i'r cyfrif hwn.
 close|Cau
 signed_in_as|Wedi mewngofnodi fel %s
 copied|Wedi copïo

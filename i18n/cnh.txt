@@ -20,7 +20,7 @@ account_changed|Thimmi account cu aa thleng. Pehzulh hlanah hi screen hi on ttha
 account_read_error|A chiahmi account kha rel khawh le fehter khawh a si lo. A file pawl cu chiah an si cang.
 account_write_error|Account thlennak kha chiah khawh a si lo.
 cancel|Cancel
-backup_password|Password
+password|Password
 backup_working|Riantuan...
 nodes|Node pawl
 node_add|Node chap
@@ -34,6 +34,9 @@ backup_code_wait|I zuam tuk. A hnu ah i zuam ṭhan.
 sign_in|Luh
 username|Hmangtu min
 key_import|Key file chuah
+restore_copy|Server kopi kirtter
+restore_hint|Version hlun in na min na ṭial maw? Na server kopi kha kirtter.
+key_reminder|Na key file kha khon. Phone thar nih hi account ah luh awkah a herh.
 close|Khar
 signed_in_as|%s in na lut cang
 copied|Kawpi a si cang

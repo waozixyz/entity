@@ -20,7 +20,7 @@ account_changed|Rekening si ipilih e berubah. Buka mulihi layar enda ope denga i
 account_read_error|La banci ibaca ntah pe isahken akun si isimpan. Berkas-berkasna enggo isimpan.
 account_write_error|La banci isimpan perubahen rekening.
 cancel|Batalken .
-backup_password|Kata sandi .
+password|Kata sandi .
 backup_working|Erdahin...
 nodes|Node
 node_add|Tambahken node
@@ -34,6 +34,9 @@ backup_code_wait|Enggo reh lalap icuba. Cuba mulak kari.
 sign_in|Masuk
 username|Gelar pengguna
 key_import|Impor file kunci
+restore_copy|Pulihken salinen server
+restore_hint|Ndaftar ras versi si ndekah? Pulihken salinen server-ndu.
+key_reminder|Simpan file kunci-ndu. Telepon si mbaru perlu e gelah banci masuk ku akun enda.
 close|Tutup
 signed_in_as|Enggo masuk bagi %s
 copied|Enggo isalin

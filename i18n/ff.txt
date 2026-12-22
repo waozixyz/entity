@@ -20,7 +20,7 @@ account_changed|Konte cuɓaaɗe ɗee mbayliima. Uddit ndee ekran hade maa jokkud
 account_read_error|Waawaa janngude walla tabitinde konte hisnaaɗe ɗee. Dosiyeeji mayre keɓaama.
 account_write_error|Waawaa hisnude waylo konte.
 cancel|Ɓooygol
-backup_password|Konngol
+password|Konngol
 backup_working|Golle...
 nodes|Nodeeji
 node_add|Ɓeydu node
@@ -34,6 +34,9 @@ backup_code_wait|Ƴeewtaade ɗuuɗi haa ɓurti. Eto kadi caggal.
 sign_in|Seŋo
 username|Innde kuutoroowo
 key_import|Naatnu fiilde coktirgal
+restore_copy|Artir kopi sarwoor
+restore_hint|A winndiima e yamre ɓooyunde? Artir kopi sarwoor maa.
+key_reminder|Danndu fiilde coktirgal maa. Telefon kesol ina sokli nde ngam naatde e konte ndee.
 close|Uddu
 signed_in_as|A naatii ko %s
 copied|Nataama

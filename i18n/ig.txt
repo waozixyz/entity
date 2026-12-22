@@ -20,7 +20,7 @@ account_changed|Akaụntụ ahọpụtara gbanwere. Mepee ihuenyo a tupu ịga n
 account_read_error|Enweghị ike ịgụ ma ọ bụ kwado akaụntụ echekwara. Edokwala faịlụ ya.
 account_write_error|Enweghị ike ịchekwa mgbanwe akaụntụ ahụ.
 cancel|Kagbuo
-backup_password|Okwuntughe
+password|Okwuntughe
 backup_working|Na-arụ ọrụ…
 nodes|Nọdụ
 node_add|Tinye nọọdụ
@@ -34,6 +34,9 @@ backup_code_wait|Ị nwara ọtụtụ ugboro. Gbalịa ọzọ ma emechaa.
 sign_in|Banye
 username|Aha njirimara
 key_import|Bubata faịlụ igodo
+restore_copy|Weghachi otu server
+restore_hint|Ị debara aha gị na ụdị ochie? Weghachi otu server gị.
+key_reminder|Chekwaa faịlụ igodo gị. Ekwentị ọhụrụ chọrọ ya iji banye n'akaụntụ a.
 close|Mechie
 signed_in_as|Abanyela dị ka %s
 copied|Edepụtala

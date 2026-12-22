@@ -20,7 +20,7 @@ account_changed|所选账户已更改。请重新打开此页面后再继续。
 account_read_error|无法读取或验证已保存的账户。其文件已保留。
 account_write_error|无法保存账户更改。
 cancel|取消
-backup_password|密码
+password|密码
 backup_working|正在处理…
 nodes|节点
 node_add|添加节点
@@ -34,6 +34,9 @@ backup_code_wait|尝试次数过多，请稍后再试。
 sign_in|登录
 username|用户名
 key_import|导入密钥文件
+restore_copy|恢复服务器副本
+restore_hint|使用旧版本注册的？请恢复你的服务器副本。
+key_reminder|请保存你的密钥文件。新手机需要它才能登录此账户。
 close|关闭
 signed_in_as|已以 %s 身份登录
 copied|已复制

@@ -3,14 +3,16 @@
 # network namespace: 127.0.0.1:8930 with passwords on, :8931 with them off.
 # Only loopback exists, so no live node is reachable. Synthetic data only.
 # Usage (from waozi/entity): tests/account-node.sh /path/to/mesh
+# ZIRAN names the ziran command (default ../../ziran/ziran).
 set -eu
 mesh=$(realpath "$1")
+ziran=${ZIRAN:-../../ziran/ziran}
 entity=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d "${TMPDIR:-/tmp}/entity-account-node.XXXXXX")
 trap 'rm -rf "$work"' EXIT INT TERM
 unshare -rn sh -c '
   set -eu
-  mesh=$1 entity=$2 work=$3
+  mesh=$1 entity=$2 work=$3 ziran=$4
   ip link set lo up
   node() {
     mkdir -p "$work/$1"
@@ -41,5 +43,5 @@ unshare -rn sh -c '
     done
   done
   cd "$entity"
-  ../../ziran/ziran run account-node.test.ts
-' sh "$mesh" "$entity" "$work"
+  "$ziran" run account-node.test.ts
+' sh "$mesh" "$entity" "$work" "$ziran"

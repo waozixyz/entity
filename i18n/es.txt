@@ -20,7 +20,7 @@ account_changed|La cuenta seleccionada ha cambiado. Vuelve a abrir esta pantalla
 account_read_error|No se pudo leer o validar la cuenta guardada. Se han conservado sus archivos.
 account_write_error|No se pudo guardar el cambio de cuenta.
 cancel|Cancelar
-backup_password|Contraseña
+password|Contraseña
 backup_working|Procesando…
 nodes|Nodos
 node_add|Añadir nodo
@@ -34,6 +34,9 @@ backup_code_wait|Demasiados intentos. Vuelve a intentarlo más tarde.
 sign_in|Iniciar sesión
 username|Nombre de usuario
 key_import|Importar archivo de clave
+restore_copy|Restaurar copia del servidor
+restore_hint|¿Te registraste con una versión anterior? Restaura tu copia del servidor.
+key_reminder|Guarda tu archivo de clave. Un teléfono nuevo lo necesita para iniciar sesión en esta cuenta.
 close|Cerrar
 signed_in_as|Sesión iniciada como %s
 copied|Copiado

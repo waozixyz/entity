@@ -20,7 +20,7 @@ account_changed|The selected account changed. Avaa tämä näyttö uudelleen enn
 account_read_error|Tallennettua tiliä ei voitu lukea tai vahvistaa. Its files have been kept.
 account_write_error|Could not save the account change.
 cancel|Peruuta
-backup_password|Salasana
+password|Salasana
 backup_working|Työskentelee…
 nodes|Solmut
 node_add|Lisää solmu
@@ -34,6 +34,9 @@ backup_code_wait|Liian monta yritystä. Yritä myöhemmin uudelleen.
 sign_in|Kirjaudu sisään
 username|Käyttäjänimi
 key_import|Tuo avaintiedosto
+restore_copy|Palauta palvelinkopio
+restore_hint|Rekisteröidyitkö vanhemmalla versiolla? Palauta palvelinkopiosi.
+key_reminder|Tallenna avaintiedostosi. Uusi puhelin tarvitsee sen kirjautuakseen tälle tilille.
 close|Sulje
 signed_in_as|Kirjauduttu käyttäjänä %s
 copied|Kopioitu

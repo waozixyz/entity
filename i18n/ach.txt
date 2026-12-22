@@ -20,7 +20,7 @@ account_changed|Akaunti ma ki yero ni oloko. Yab gin ma ki neno ni ma peya i med
 account_read_error|Pe kitwero kwano onyo moko akaunti ma ki gwoko ni. Ki gwoko karatac ne.
 account_write_error|Pe kitwero gwoko alokaloka me akaunti ni.
 cancel|Juko
-backup_password|Nying me donyo
+password|Nying me donyo
 backup_working|Tic...
 nodes|Node
 node_add|Med node
@@ -34,6 +34,9 @@ backup_code_wait|Item mapol tutwal. Tem dok lacen.
 sign_in|Donyo
 username|Nying latic
 key_import|Kel fail me kii
+restore_copy|Dwok kopi me server
+restore_hint|I coc nyingi ki verjon macon? Dwok kopi ni me server.
+key_reminder|Gwok fayil me kii ni. Cim manyen mito ne me donyo i akaunt man.
 close|Lor
 signed_in_as|Idonyo calo %s
 copied|Gikopo

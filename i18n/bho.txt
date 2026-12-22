@@ -20,7 +20,7 @@ account_changed|चुनल खाता बदल गइल। आगे ब�
 account_read_error|सहेजल खाता के पढ़ल भा मान्य ना कर सकल। एकर फाइल राखल गइल बा.
 account_write_error|खाता बदलाव के सहेजल ना जा सकल।
 cancel|रद्द कर दिहल जाला
-backup_password|पासवर्ड के बा
+password|पासवर्ड के बा
 backup_working|काम करत बानी...
 nodes|नोड
 node_add|नोड जोड़ीं
@@ -34,6 +34,9 @@ backup_code_wait|बहुत बेर कोसिस हो गइल। ब�
 sign_in|साइन इन करीं
 username|यूजरनेम
 key_import|की फाइल आयात करीं
+restore_copy|सर्वर कॉपी वापस लाईं
+restore_hint|पुरान संस्करण से खाता बनवले रहनी? आपन सर्वर कॉपी वापस लाईं।
+key_reminder|आपन चाबी फाइल सहेज लीं। नया फोन के ए खाता में साइन इन करे खातिर एकर जरूरत पड़ी।
 close|बंद करीं
 signed_in_as|%s के रूप में साइन इन भइल
 copied|कॉपी हो गइल

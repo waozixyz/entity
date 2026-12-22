@@ -20,7 +20,7 @@ account_changed|Die gekose rekening het verander. Maak hierdie skerm weer oop vo
 account_read_error|Kon nie die gestoorde rekening lees of valideer nie. Sy lêers is bewaar.
 account_write_error|Kon nie die rekeningverandering stoor nie.
 cancel|Kanselleer
-backup_password|Wagwoord
+password|Wagwoord
 backup_working|Werk …
 nodes|Nodusse
 node_add|Voeg nodus by
@@ -34,6 +34,9 @@ backup_code_wait|Te veel pogings. Probeer later weer.
 sign_in|Meld aan
 username|Gebruikersnaam
 key_import|Voer sleutellêer in
+restore_copy|Herstel bedienerkopie
+restore_hint|Met 'n ouer weergawe geregistreer? Herstel jou bedienerkopie.
+key_reminder|Stoor jou sleutellêer. 'n Nuwe foon het dit nodig om by hierdie rekening aan te meld.
 close|Maak toe
 signed_in_as|Aangemeld as %s
 copied|Gekopieer

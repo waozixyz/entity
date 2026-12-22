@@ -20,7 +20,7 @@ account_changed|Jatebɔ sugandilen jiginna. Aw bɛ nin ekran in da wuli kokura s
 account_read_error|A ma se ka jatebɔsɛbɛn maralen kalan walima k’a sɛmɛntiya. A ka dosiyew maralen don.
 account_write_error|A ma se ka jatebɔsɛbɛn caman cili mara.
 cancel|A ka kan ka ban
-backup_password|Daɲɛ dogolen
+password|Daɲɛ dogolen
 backup_working|Baarakɛlaw...
 nodes|Nɔdɔw
 node_add|Nɔdɔ dɔ fara a kan
@@ -34,6 +34,9 @@ backup_code_wait|I ka ɲinini ka ca kojugu. I ka segin ka a ɲini kɔfɛ.
 sign_in|Don
 username|Baarakɛla tɔgɔ
 key_import|Kile fisiye don
+restore_copy|Sɛriwɛri kopi segin
+restore_hint|I tun ye i tɔgɔ sɛbɛn ni yɛlɛmali kɔrɔ ye wa? I ka sɛriwɛri kopi segin.
+key_reminder|I ka kile fisiye mara. Telefɔni kura b'a mago ye walasa ka don nin jatebɔ in na.
 close|A datugu
 signed_in_as|I donna i n'a fɔ ko %s
 copied|A kopira

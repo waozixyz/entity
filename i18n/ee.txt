@@ -20,7 +20,7 @@ account_changed|Akɔntabubu si wotia la trɔ. Gbugbɔ ʋu screen sia hafi nàyi 
 account_read_error|Mete ŋu xlẽ alo da asi ɖe akɔntabubu si wodzra ɖo la dzi o. Wodzra eƒe faɛlwo ɖo.
 account_write_error|Mete ŋu dzra akɔnta ƒe tɔtrɔa ɖo o.
 cancel|Te fli ɖe eme
-backup_password|Nyagbe ɣaɣla
+password|Nyagbe ɣaɣla
 backup_working|Dɔwɔwɔ...
 nodes|Nodewo
 node_add|Tsɔ node kpee
@@ -34,6 +34,9 @@ backup_code_wait|Ète kpɔ zi geɖe akpa. Te kpɔ ake emegbe.
 sign_in|Ge ɖe eme
 username|Zãla ƒe ŋkɔ
 key_import|Tsɔ safui faɛl va
+restore_copy|Gbugbɔ server kɔpi la ɖo
+restore_hint|Èŋlɔ wò ŋkɔ kple tɔtrɔ xoxo aɖea? Gbugbɔ wò server kɔpi la ɖo.
+key_reminder|Dzra wò safui faɛl la ɖo. Fon yeye hiãe be wòage ɖe akɔnta sia me.
 close|Tu
 signed_in_as|Ège ɖe eme abe %s ene
 copied|Wokɔ eƒe tata

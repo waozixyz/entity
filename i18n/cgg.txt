@@ -20,7 +20,7 @@ account_changed|Akawunti eyatoorainwe ekahinduka. Garuka oigureho ekishushani ek
 account_read_error|Tibarikubaasa kushoma nari kuhamya akawunti ebiikire. Fayiro zaayo zibiikwa.
 account_write_error|Tibarikubaasa kubiika empindahinduka ya akawunti.
 cancel|Okusazamu
-backup_password|Ekigambo ky'okukingaho
+password|Ekigambo ky'okukingaho
 backup_working|Okukora...
 nodes|Node
 node_add|Ongeraho node
@@ -34,6 +34,9 @@ backup_code_wait|Ogezaho emirundi mingi munonga. Ogarukye ogereze bwanyima.
 sign_in|Taaha
 username|Eiziina ry'okukozesa
 key_import|Reeta fairo y'ekisumuruzo
+restore_copy|Garuka kopi ya server
+restore_hint|Okeyandikishize omu vaajoni enkuru? Garuka kopi yaawe ya server.
+key_reminder|Bika faire y'ekisumuruzo kyawe. Esimu nsya neegyetenga kutaaha omu akawunti egi.
 close|Kinga
 signed_in_as|Waataahamu nka %s
 copied|Yaakopwa

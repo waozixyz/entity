@@ -20,7 +20,7 @@ account_changed|Di akɔn we dɛn pik chenj. Opin dis skrin bak bifo yu kɔntinyu
 account_read_error|Nɔ ebul fɔ rid ɔ validet di akɔn we dɛn dɔn sev. Dɛn dɔn kip in fayl dɛn.
 account_write_error|Nɔ bin ebul fɔ sev di chenj na di akɔn.
 cancel|Kansel fɔ di wok
-backup_password|Paswɔd
+password|Paswɔd
 backup_working|We dɛn de wok...
 nodes|Dɛn nod
 node_add|Add nod
@@ -34,6 +34,9 @@ backup_code_wait|Yu dɔn tray bɔku tɛm. Tray bak afta.
 sign_in|Sayn in
 username|Yuz nem
 key_import|Impɔt ki fayl
+restore_copy|Ristor di server kopi
+restore_hint|Yu bin sayn ap wit di ol vɛshɔn? Ristor yu server kopi.
+key_reminder|Sev yu ki fayl. Nyu fon nid am fɔ sayn insay dis akawnt.
 close|Klos
 signed_in_as|Yu dɔn sayn in as %s
 copied|Dɔn kopi

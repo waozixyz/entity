@@ -20,7 +20,7 @@ account_changed|Ajllit cuentax mayjt’ayatawa. Aka pantallaxa mayampi jist’ar
 account_read_error|Janiw qhispiyat cuenta liyt’añjamäkiti jan ukax chiqapar uñjañjamäkiti. Ukan archivonakapajj imatäjjewa.
 account_write_error|Janiw cuenta mayjt’ayañax qhispiyañjamäkiti.
 cancel|Cancelar sañ muni
-backup_password|Contraseña ukat juk’ampinaka
+password|Contraseña ukat juk’ampinaka
 backup_working|Irnaqaña...
 nodes|Nodunakapa
 node_add|Nodu yapxataña
@@ -34,6 +34,9 @@ backup_code_wait|Walja kutiw yant'ata. Qhipat wasitat yant'am.
 sign_in|Mantaña
 username|Apnaqiri suti
 key_import|Llave qillqata apantaña
+restore_copy|Servidor copia kutt'ayaña
+restore_hint|Nayra versión ukamp qillqantasmati? Servidor copiamaxa kutt'ayam.
+key_reminder|Llave archivomaxa imaña. Machaq telefonox aka cuentar mantañatakix munarakiwa.
 close|Jist'antaña
 signed_in_as|%s ukham mantawayxta
 copied|Copiatäxiwa

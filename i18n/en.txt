@@ -20,7 +20,7 @@ account_changed|The selected account changed. Reopen this screen before continui
 account_read_error|Could not read or validate the saved account. Its files have been kept.
 account_write_error|Could not save the account change.
 cancel|Cancel
-backup_password|Password
+password|Password
 backup_working|Working…
 nodes|Nodes
 node_add|Add node
@@ -34,6 +34,9 @@ backup_code_wait|Too many attempts. Try again later.
 sign_in|Sign in
 username|Username
 key_import|Import key file
+restore_copy|Restore server copy
+restore_hint|Signed up with an older version? Restore your server copy.
+key_reminder|Save your key file. A new phone needs it to sign in to this account.
 close|Close
 signed_in_as|Signed in as %s
 copied|Copied

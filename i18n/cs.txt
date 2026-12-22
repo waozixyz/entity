@@ -20,7 +20,7 @@ account_changed|Vybraný účet se změnil. Než budeš pokračovat, otevři tut
 account_read_error|Uložený účet se nepodařilo přečíst nebo ověřit. Jeho soubory zůstaly zachovány.
 account_write_error|Změnu účtu se nepodařilo uložit.
 cancel|Zrušit
-backup_password|Heslo
+password|Heslo
 backup_working|Zpracovávání…
 nodes|Uzly
 node_add|Přidat uzel
@@ -34,6 +34,9 @@ backup_code_wait|Příliš mnoho pokusů. Zkuste to znovu později.
 sign_in|Přihlásit se
 username|Uživatelské jméno
 key_import|Importovat soubor s klíčem
+restore_copy|Obnovit kopii ze serveru
+restore_hint|Registrovali jste se ve starší verzi? Obnovte svou kopii ze serveru.
+key_reminder|Uložte si soubor s klíčem. Nový telefon ho potřebuje k přihlášení do tohoto účtu.
 close|Zavřít
 signed_in_as|Přihlášeno jako %s
 copied|Zkopírováno

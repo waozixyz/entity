@@ -20,7 +20,7 @@ account_changed|Ua hoololiia ka mooolelo i kohoia. E wehe hou i kēia pale ma mu
 account_read_error|ʻAʻole hiki ke heluhelu a hōʻoia i ka moʻokāki i mālama ʻia. Ua mālama ʻia kāna mau faila.
 account_write_error|ʻAʻole hiki ke mālama i ka hoʻololi moʻokāki.
 cancel|Hoopau
-backup_password|ʻŌlelo huna
+password|ʻŌlelo huna
 backup_working|Ke hana nei…
 nodes|Nā node
 node_add|Hoʻohui i node
@@ -34,6 +34,9 @@ backup_code_wait|Ua nui loa nā hoʻāʻo. E hoʻāʻo hou ma hope.
 sign_in|E komo
 username|Inoa mea hoʻohana
 key_import|Hoʻokomo i ka waihona kī
+restore_copy|Hoʻihoʻi i ke kope kikowaena
+restore_hint|Ua kākau inoa me kahi mana kahiko? Hoʻihoʻi i kou kope kikowaena.
+key_reminder|Mālama i kāu faila kī. Pono ke kelepona hou iā ia e komo ai i kēia moʻokāki.
 close|Pani
 signed_in_as|Ua komo ʻia ma ke ʻano ʻo %s
 copied|Ua kope ʻia

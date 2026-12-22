@@ -20,7 +20,7 @@ account_changed|Akun sing dipilih diganti. Bukak maneh layar iki sadurunge nerus
 account_read_error|Ora bisa maca utawa ngesyahke akun sing disimpen. File-file kasebut disimpen.
 account_write_error|Ora bisa nyimpen owah-owahan akun.
 cancel|Batal
-backup_password|Tembung sandhi
+password|Tembung sandhi
 backup_working|Kerja…
 nodes|Simpul
 node_add|Tambah simpul
@@ -34,6 +34,9 @@ backup_code_wait|Wis kakehan nyoba. Coba maneh mengko.
 sign_in|Mlebu
 username|Jeneng panganggo
 key_import|Impor file kunci
+restore_copy|Pulihake salinan server
+restore_hint|Ndaftar nganggo versi lawas? Pulihake salinan server sampeyan.
+key_reminder|Simpen file kunci sampeyan. Telpon anyar butuh iku kanggo mlebu menyang akun iki.
 close|Tutup
 signed_in_as|Mlebu minangka %s
 copied|Wis disalin

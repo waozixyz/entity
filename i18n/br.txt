@@ -20,7 +20,7 @@ account_changed|Cheñchet eo bet ar gont diuzet. Digeriñ ar skramm-mañ en-dro 
 account_read_error|N'haller ket lenn pe kadarnaat ar gont enrollet. Miret eo bet e restroù.
 account_write_error|N'haller ket enrollañ ar c'hemm kont.
 cancel|Nullañ
-backup_password|Ger-tremen
+password|Ger-tremen
 backup_working|O labourat…
 nodes|Skoulmoù
 node_add|Ouzhpennañ ur skoulm
@@ -34,6 +34,9 @@ backup_code_wait|Re a daolioù-esae. Klaskit en-dro diwezhatoc'h.
 sign_in|Kevreañ
 username|Anv implijer
 key_import|Enporzhiañ ur restr alc'hwez
+restore_copy|Adsevel an eilskouerenn servijer
+restore_hint|Enskrivet gant ur stumm koshoc'h? Adsavit hoc'h eilskouerenn servijer.
+key_reminder|Enrollit ho restr alc'hwez. Ezhomm he deus ur pellgomzer nevez anezhañ evit kevreañ ouzh ar gont-mañ.
 close|Serriñ
 signed_in_as|Kevreet evel %s
 copied|Eilet

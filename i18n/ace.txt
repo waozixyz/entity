@@ -20,7 +20,7 @@ account_changed|Akun nyang ka geupiléh nyan meu-ubah. Buka lom layar nyoe sigoh
 account_read_error|Hana jeuet tabaca atawa ta validasi akun nyang ka teusimpan. Berkas-berkas jih ka jikeubah.
 account_write_error|Hana jeuet tapeutheun perubahan akun.
 cancel|Peubatal
-backup_password|Kata sandi .
+password|Kata sandi .
 backup_working|Meukeurija...
 nodes|Node
 node_add|Tamah node
@@ -34,6 +34,9 @@ backup_code_wait|Leubeh that meucuba. Cuba lom singoh.
 sign_in|Tamöng
 username|Nan pengguna
 key_import|Impor file kunci
+restore_copy|Peuriwang salenan server
+restore_hint|Ka daftar ngon versi trép? Peuriwang salenan server droeneuh.
+key_reminder|Keubah fail kunci droeneuh. Telepon barô peureulee fail nyan keu tamöng u akun nyoe.
 close|Tutôp
 signed_in_as|Ka tamöng sibagoe %s
 copied|Ka jipeusalèn

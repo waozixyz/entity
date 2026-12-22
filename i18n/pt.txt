@@ -20,7 +20,7 @@ account_changed|A conta selecionada mudou. Abra esta tela novamente antes de con
 account_read_error|Não foi possível ler ou validar a conta salva. Seus arquivos foram preservados.
 account_write_error|Não foi possível salvar a mudança de conta.
 cancel|Cancelar
-backup_password|Senha
+password|Senha
 backup_working|Processando…
 nodes|Nós
 node_add|Adicionar nó
@@ -34,6 +34,9 @@ backup_code_wait|Muitas tentativas. Tente novamente mais tarde.
 sign_in|Entrar
 username|Nome de usuário
 key_import|Importar arquivo de chave
+restore_copy|Restaurar cópia do servidor
+restore_hint|Registou-se com uma versão anterior? Restaure a sua cópia do servidor.
+key_reminder|Guarde o seu ficheiro de chave. Um telemóvel novo precisa dele para entrar nesta conta.
 close|Fechar
 signed_in_as|Sessão iniciada como %s
 copied|Copiado

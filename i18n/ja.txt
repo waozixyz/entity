@@ -20,7 +20,7 @@ account_changed|選択中のアカウントが変更されました。この画�
 account_read_error|保存されたアカウントの読み込みまたは検証に失敗しました。ファイルは保持されています。
 account_write_error|アカウントの変更を保存できませんでした。
 cancel|キャンセル
-backup_password|パスワード
+password|パスワード
 backup_working|処理中…
 nodes|ノード
 node_add|ノードを追加
@@ -34,6 +34,9 @@ backup_code_wait|試行回数が多すぎます。しばらくしてから再試
 sign_in|サインイン
 username|ユーザー名
 key_import|鍵ファイルを読み込む
+restore_copy|サーバーのコピーを復元
+restore_hint|以前のバージョンで登録しましたか？サーバーのコピーを復元してください。
+key_reminder|鍵ファイルを保存してください。新しい端末でこのアカウントにサインインするには、このファイルが必要です。
 close|閉じる
 signed_in_as|%s としてサインインしました
 copied|コピーしました

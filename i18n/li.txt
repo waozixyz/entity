@@ -20,7 +20,7 @@ account_changed|‘t Geselecteerde account is veranderd. Maak dit scherm weer op
 account_read_error|Kon ‘t opgesjlage rekening neet leze of validere. De bestande zien bewaord.
 account_write_error|Kon de accountverandering neet opsjlaon.
 cancel|Annulere
-backup_password|Wachtwoord
+password|Wachtwoord
 backup_working|Werkende…
 nodes|Knuuppunte
 node_add|Knuuppunt toevoege
@@ -34,6 +34,9 @@ backup_code_wait|Te väöl poginge. Probeir 't later nog ins.
 sign_in|Aanmelde
 username|Gebroekersnaam
 key_import|Sleutelbestand importere
+restore_copy|Serverkopie trökzètte
+restore_hint|Aangemeld mèt 'n auwer versie? Zèt dien serverkopie trök.
+key_reminder|Bewaar dien sleutelbestandj. 'n Nuuj telefoon heet 't nuujig um aan te melle bie dit account.
 close|Sjloete
 signed_in_as|Aangemeld es %s
 copied|Gekopieerd
