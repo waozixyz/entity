@@ -24,6 +24,7 @@ import type { BackupOperation, BackupResult } from "./account/encrypted/backup-o
 import { startPairing } from "./account/pairing/api";
 import type { PairingOperation } from "./account/pairing/api";
 import { boundTransport } from "./account/pairing/bound";
+import { parseCode } from "./account/pairing/protocol";
 import type { AccountStore } from "./account/store";
 import { accountOwner, accountStatus, connectAccounts, pollAccounts, syncScope } from "./account/state";
 import {
@@ -45,6 +46,7 @@ import {
   keyPasswordInput,
   dismissKeyReminder,
   enrolledHere,
+  offerPairing,
   settingPassword,
   keyReminder,
   keyReminderOpen,
@@ -310,6 +312,7 @@ export function main(): void {
   check(notice() === "signed_out", "online sign-out: " + notice());
   check(accountOwner.value === "" && b.store.retained(owner) !== undefined, "key retained");
   check(token !== "", "had a session");
+  offerPairing({ start: startPairing, bound: boundTransport, parse: parseCode });
   // Pairing through the node's link relay. Device D signs in with the
   // password and receives the key from device A instead of a file.
   const d = device();

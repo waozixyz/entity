@@ -21,6 +21,7 @@ import {
   openAddDevice,
   openChangePassword,
   openPairDevice,
+  pairingOffered,
   openSignIn,
   openSignOut,
   openSignUp,
@@ -185,6 +186,7 @@ export function AccountSection(props: {
         <button
           className="entity-account-action entity-account-text"
           id="entity-pair-device"
+          when={pairingOffered.value}
           disabled={busy()}
           onClick={openPairDevice}
         >
@@ -256,6 +258,7 @@ export function AccountSection(props: {
           <button
             className="entity-account-action"
             id="entity-add-device"
+            when={pairingOffered.value}
             disabled={busy()}
             onClick={openAddDevice}
           >

@@ -7,7 +7,10 @@ import {
   systemLanguage
 } from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
-import { connectPairingScanner } from "./account/server";
+import { connectPairingScanner, offerPairing } from "./account/server";
+import { startPairing } from "./account/pairing/api";
+import { boundTransport } from "./account/pairing/bound";
+import { parseCode } from "./account/pairing/protocol";
 import type { ScanStatus } from "./account/server";
 import * as camera from "ziran/camera/camera";
 import { decodeImage } from "ziran/qr/frame";
@@ -18,6 +21,8 @@ import { copyPicture } from "./pictures/choice";
 
 const appearance = profileTheme();
 const frameAccounts = startStandaloneAccounts();
+// Only the Entity app offers pairing; hosts that embed Entity leave it off.
+offerPairing({ start: startPairing, bound: boundTransport, parse: parseCode });
 // Only the Entity app ships the camera; hosts that embed Entity pair by
 // pasting the code.
 function scanStatus(status: camera.Status): ScanStatus {

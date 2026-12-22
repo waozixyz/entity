@@ -13,6 +13,7 @@ import {
   confirmPairing,
   openCameraSettings,
   openPairDevice,
+  pairingOffered,
   pairCamera,
   pairCameraReason,
   pairCode,
@@ -654,7 +655,7 @@ export function ServerDialog(props: { locale: () => number }) {
           <button
             id="entity-server-pair"
             disabled={busy()}
-            when={screen("need-key")()}
+            when={screen("need-key")() && pairingOffered.value}
             onClick={openPairDevice}
           >
             {t(props.locale(), "pair_device")}

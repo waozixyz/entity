@@ -16,6 +16,7 @@
 - Opening the account page shows a toast to save the key file, once per start, until this device has saved or imported it.
 - An account without a server password offers "Set a password", which keeps its key. The page shows the result at once.
 - The restore form says where to find the full account ID.
+- Only the Entity app offers pairing. Apps that embed Entity show no pairing buttons and leave out its key exchange.
 - Appearance and picture dialogs stay open in the standalone app.
 - Optional Walt Pay checkout with exact BTC quotes and recovery after an interruption.
 - Lumi chat and voice requests go through the connected account server.

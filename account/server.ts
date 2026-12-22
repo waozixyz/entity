@@ -27,10 +27,8 @@ import { editNodes, profile } from "../profile/state";
 import type { BackupOperation, Derivation } from "./encrypted/backup-operation";
 import { startOnlineBackupOpen } from "./encrypted/backup-online";
 import { keyFileKind, keyFileNeedsPassword, openKeyFile } from "./key-file";
-import { startPairing } from "./pairing/api";
-import type { PairingOperation, PairingSnapshot } from "./pairing/api";
-import { boundTransport } from "./pairing/bound";
-import { parseCode } from "./pairing/protocol";
+import type { PairingOperation, PairingOptions, PairingSnapshot } from "./pairing/api";
+import type { LinkCode } from "./pairing/protocol";
 import { accountUsername, rememberAccount, signedInNotice } from "./known";
 import { validPin } from "./pin";
 import {
@@ -124,6 +122,21 @@ export const keyReminder = signal(false);
 /** The reminder toast: offered once per app start, when the account screen
  * opens, and open until dismissed. */
 export const keyReminderOpen = signal(false);
+/** The pairing protocol. Only an app that hands it in (the Entity app) offers
+ * pairing; hosts that embed Entity leave it, and its key exchange, out. */
+export interface PairingProtocol {
+  start: (options: PairingOptions, transport: Transport) => PairingOperation;
+  bound: (origin: string, transport: Transport) => Transport | undefined;
+  parse: (text: string) => LinkCode | undefined;
+}
+
+let protocol: PairingProtocol | undefined;
+export const pairingOffered = signal(false);
+
+export function offerPairing(value: PairingProtocol) {
+  protocol = value;
+  pairingOffered.value = true;
+}
 /** "", sign-in, sign-up, restore, need-key, key-password, import, two-factor,
  * change-password, sign-out, PIN screens, pair-show (this device sends its
  * account) or pair-scan (this device receives one). */
@@ -1532,7 +1545,7 @@ function useKey(key: Recovery) {
 
 /** "Add a device" on a signed-in, unlocked device. */
 export function openAddDevice() {
-  if (services === undefined || pairing !== undefined || fileId) {
+  if (!pairingOffered.value || services === undefined || pairing !== undefined || fileId) {
     return;
   }
   // As for export, a set PIN is asked again before the key leaves the device.
@@ -1549,19 +1562,20 @@ export function openAddDevice() {
 
 function startShow() {
   const provider = services,
-    selected = session;
-  if (provider === undefined || selected === undefined) {
+    selected = session,
+    pairs = protocol;
+  if (provider === undefined || selected === undefined || pairs === undefined) {
     return;
   }
   serverScreen.value = "pair-show";
   serverError.value = "";
   const origin = preferredNode();
-  const bound = boundTransport(origin, provider.transport);
+  const bound = pairs.bound(origin, provider.transport);
   if (selected.owner === "" || bound === undefined) {
     serverError.value = "pair";
     return;
   }
-  pairing = startPairing(
+  pairing = pairs.start(
     {
       mode: "show",
       origin,
@@ -1577,7 +1591,13 @@ function startShow() {
 
 /** "Pair with another device" from the need-key screen or account entry. */
 export function openPairDevice() {
-  if (services === undefined || pairing !== undefined || fileId || serverBusy.value) {
+  if (
+    !pairingOffered.value ||
+    services === undefined ||
+    pairing !== undefined ||
+    fileId ||
+    serverBusy.value
+  ) {
     return;
   }
   if (serverScreen.value === "need-key" && grant !== undefined) {
@@ -1634,11 +1654,12 @@ export function submitPairCode() {
 
 function beginReceive(text: string) {
   const provider = services,
-    selected = session;
-  if (provider === undefined || selected === undefined) {
+    selected = session,
+    pairs = protocol;
+  if (provider === undefined || selected === undefined || pairs === undefined) {
     return;
   }
-  const code = parseCode(text);
+  const code = pairs.parse(text);
   // A sign-in pairs through its node. Account entry accepts any node this
   // device already uses, never one only the code names.
   const known = profile.value.nodes;
@@ -1648,7 +1669,7 @@ function beginReceive(text: string) {
       : code !== undefined && known.indexOf(code.server) >= 0
         ? code.server
         : preferredNode();
-  const bound = boundTransport(origin, provider.transport);
+  const bound = pairs.bound(origin, provider.transport);
   // Only a code from a device that sends its account, for this exact node.
   if (code === undefined || !code.sends || code.server !== origin || bound === undefined) {
     serverError.value = "pair-code";
@@ -1659,7 +1680,7 @@ function beginReceive(text: string) {
   serverError.value = "";
   paired = undefined;
   pairRefused = false;
-  pairing = startPairing(
+  pairing = pairs.start(
     {
       mode: "scan",
       code: text,

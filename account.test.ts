@@ -19,6 +19,8 @@ import type { RemovableDocuments } from "ziran/storage/documents";
 import { accountStore } from "./account/store";
 import { editNodes, profile } from "./profile/state";
 import { startPairing } from "./account/pairing/api";
+import { boundTransport } from "./account/pairing/bound";
+import { parseCode } from "./account/pairing/protocol";
 import type { PairingOperation } from "./account/pairing/api";
 import { keyFileKind, openKeyFile } from "./account/key-file";
 import { keyFormats } from "./tests/key-formats";
@@ -80,7 +82,9 @@ import {
   submitCode,
   submitSignIn,
   submitSignUp,
-  usernameLocked
+  usernameLocked,
+  offerPairing,
+  pairingOffered
 } from "./account/server";
 
 // Signals change behind calls; read them through a function, not a narrowed path.
@@ -1288,6 +1292,13 @@ export function main(): void {
   connectExisting();
   signInNewDevice(owner);
   exportRoundTrip(owner);
+  // Hosts that embed Entity offer no pairing; only the Entity app turns it on.
+  check(!pairingOffered.value, "pairing off by default");
+  const before = serverScreen.value;
+  openAddDevice();
+  openPairDevice();
+  check(serverScreen.value === before, "no pairing screen unless offered");
+  offerPairing({ start: startPairing, bound: boundTransport, parse: parseCode });
   addDevice(owner);
   changePassword(owner);
   signOutKeepsKey(owner);
