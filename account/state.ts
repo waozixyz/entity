@@ -7,6 +7,7 @@ import {
   profile,
   profileEditable,
   profileStatus,
+  profileUnread,
   profileWriting,
   selectProfile
 } from "../profile/state";
@@ -70,6 +71,7 @@ let generation = 0,
 let profileOwner: string | undefined;
 let nextRefresh = 0;
 const refreshInterval = 250;
+let seen: string | undefined;
 let temporaryAllowed = false,
   nextTemporary = 0;
 let pending:
@@ -222,6 +224,24 @@ export function beginAccountChange(
   return true;
 }
 
+// Another process can change the account or its profile. Read them only when
+// their files changed, or when the last read is not a settled answer.
+function followAccount(): boolean {
+  const version = store?.version(accountOwner.value);
+  if (
+    version !== undefined &&
+    version === seen &&
+    accountStatus.value === "ok" &&
+    !accountLocked.value &&
+    !profileUnread()
+  ) {
+    return false;
+  }
+  seen = version;
+  const refreshed = refreshAccount();
+  return followProfile() || refreshed;
+}
+
 export function pollAccounts(): boolean {
   const changedAccount = pollAccountChange();
   const changedProfile = pollProfile();
@@ -236,8 +256,7 @@ export function pollAccounts(): boolean {
       time < nextRefresh - refreshInterval)
   ) {
     nextRefresh = time + refreshInterval;
-    refreshed = refreshAccount();
-    refreshed = followProfile() || refreshed;
+    refreshed = followAccount();
   }
   const created = startTemporaryAccount(time);
   const previousSync = profileSyncStatus.value;
@@ -333,6 +352,7 @@ export function connectAccounts(value: AccountStore) {
   accountStatus.value = "pending";
   accountError.value = "";
   nextRefresh = 0;
+  seen = undefined;
   accountsAvailable.value = true;
   if (!refreshAccount()) {
     notify();

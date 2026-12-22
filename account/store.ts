@@ -8,7 +8,7 @@ import { createKeys, validate } from "ziran/mesh/keys";
 import type { AccountKeys, KeyProvider } from "ziran/mesh/keys";
 import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import type { Recovery } from "ziran/mesh/recovery";
-import { profileStore } from "../profile/store";
+import { profileFile, profileStore } from "../profile/store";
 import { readRetained, retainedKey, writeRetained } from "./retained";
 import type { PinRecord } from "./pin";
 import {
@@ -32,7 +32,8 @@ import {
   isTemporary,
   keepTemporary,
   pendingJoin,
-  readTemporary
+  readTemporary,
+  temporaryFile
 } from "./temporary";
 
 // `locked` is the owner of a PIN-locked selection whose key is not unlocked
@@ -101,6 +102,8 @@ export interface AccountStore {
   failed: () => boolean;
   read: () => AccountRead;
   profile: (owner: string) => ProfileStore;
+  /** Differs after the selection or this owner's profile changed; undefined is unknown. */
+  version: (owner: string) => string | undefined;
   select: (keys: AccountKeys, choice: Selection) => AccountOperation;
   create: (expectedOwner: string, keepProfile: boolean) => AccountOperation;
   restore: (
@@ -275,6 +278,12 @@ export function accountStore(
           locked: selection.keys === undefined ? selection.locked : ""
         }
       : selection;
+  }
+
+  function version(owner: string): string | undefined {
+    return storage.version === undefined
+      ? undefined
+      : storage.version(["account.key", temporaryFile, profileFile(owner)]);
   }
 
   function profile(owner: string) {
@@ -818,6 +827,7 @@ export function accountStore(
     failed: storage.failed,
     read,
     profile,
+    version,
     select,
     create,
     restore,

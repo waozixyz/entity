@@ -63,11 +63,19 @@ export function clearProfile(status: string) {
   draftIntention.value = "";
 }
 
+let unread = false;
+
+/** The last followProfile() could not read the profile, so it must try again. */
+export function profileUnread(): boolean {
+  return unread;
+}
+
 export function followProfile(): boolean {
   if (store === undefined || pending !== undefined || profileStatus.value !== "ok") {
     return false;
   }
   const next = store.read();
+  unread = !next.ok;
   if (!next.ok || JSON.stringify(next.value) === JSON.stringify(profile.value)) {
     return false;
   }

@@ -17,7 +17,7 @@ import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { accountStore } from "./account/store";
-import { editNodes } from "./profile/state";
+import { editNodes, profile } from "./profile/state";
 import { startPairing } from "./account/pairing/api";
 import type { PairingOperation } from "./account/pairing/api";
 import { keyFileKind, openKeyFile } from "./account/key-file";
@@ -579,6 +579,68 @@ function newAccount(): AccountKeys {
   return keys as AccountKeys;
 }
 
+// Polls long enough for several account checks, 250 ms apart.
+function pollFor(milliseconds: number) {
+  const end = Date.now() + milliseconds;
+  while (Date.now() < end) {
+    pollAccounts();
+  }
+}
+
+function followOutsideChanges() {
+  device();
+  const made = createKeys(keys);
+  check(made.ok, "outside identity");
+  if (!made.ok) {
+    return;
+  }
+  const guest = storage.files;
+  let reads = 0,
+    failing = false;
+  const counted: RemovableDocuments = {
+    ...storage,
+    read: (name) => {
+      reads++;
+      return failing ? { ok: false, missing: false, text: "" } : storage.read(name);
+    },
+    version: (names) => JSON.stringify(names.map((name) => guest[name] ?? null))
+  };
+  connectAccounts(accountStore(counted, keys, vault));
+  pollFor(600);
+  reads = 0;
+  pollFor(1200);
+  check(reads === 0, "unchanged files are not read: " + reads);
+
+  // Another process selects an account and edits its profile.
+  guest["account.key"] = writeRecovery({ keys: made.keys, context: "" }) as string;
+  pollFor(600);
+  check(accountOwner.value === made.keys.accountId, "outside account followed");
+  editNodes((value) => {
+    value.nodes.push("https://first.example");
+    return true;
+  });
+  pollFor(600);
+  const file = "entity." + made.keys.accountId + ".json";
+  guest[file] = guest[file].replace("first.example", "other.example");
+  pollFor(600);
+  check(
+    profile.value.nodes.indexOf("https://other.example") >= 0,
+    "outside profile change followed"
+  );
+
+  // A failed read is retried although the files did not change again.
+  failing = true;
+  guest["account.key"] += "\n";
+  pollFor(600);
+  check(accountStatus.value === "read", "failed read reported");
+  failing = false;
+  pollFor(600);
+  check(accountStatus.value !== "read", "failed read retried");
+  storage.remove("account.key");
+  pollFor(600);
+  check(accountOwner.value === "", "outside sign-out followed");
+}
+
 function collision() {
   device();
   signUp("mira", "another");
@@ -1080,6 +1142,7 @@ function pairFromGuest(owner: AccountKeys) {
 
 export function main(): void {
   keyFiles();
+  followOutsideChanges();
   const owner = newAccount();
   collision();
   connectExisting();

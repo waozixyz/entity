@@ -21,11 +21,11 @@ export interface TemporaryAccounts {
   version: DocumentVersion;
 }
 
-const file = "account-temporary.json";
+export const temporaryFile = "account-temporary.json";
 const limit = 8;
 
 export function readTemporary(storage: DocumentStorage): TemporaryAccounts | undefined {
-  const saved = storage.read(file);
+  const saved = storage.read(temporaryFile);
   if (!saved.ok) {
     return undefined;
   }
@@ -98,7 +98,7 @@ function write(
   version: DocumentVersion
 ): DocumentWrite | undefined {
   return storage.writeIf(
-    file,
+    temporaryFile,
     JSON.stringify({ version: 1, accounts, joins }),
     version
   );

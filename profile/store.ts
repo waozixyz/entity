@@ -52,11 +52,15 @@ function readSnapshot(text: string, owner: string): Profile | undefined {
   };
 }
 
+export function profileFile(owner: string): string {
+  return owner === "" ? "entity.json" : "entity." + owner + ".json";
+}
+
 // The host supplies a scope. This store never chooses an account, reads keys
 // or copies a guest profile into an account.
 export function profileStore(storage: DocumentStorage, owner = ""): ProfileStore {
   const valid = owner === "" || isHex(owner, 64),
-    name = owner === "" ? "entity.json" : "entity." + owner + ".json";
+    name = profileFile(owner);
   function read(): ProfileRead {
     if (!valid) {
       return { ok: false };
