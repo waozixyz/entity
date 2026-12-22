@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- "Key saved" in the PIN setup is only a toast.
 - "Import key file" can choose a saved .key file on Android again.
 - Input fields inside a game have an edge that stands out from the page, whatever border color the game uses.
 - Names, tabs and headings in the accent color stay readable in dark themes.

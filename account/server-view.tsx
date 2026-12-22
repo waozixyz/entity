@@ -520,7 +520,6 @@ export function ServerDialog(props: { locale: () => number }) {
             >
               {t(props.locale(), "export_key")}
             </button>
-            <p when={pinKeySaved.value}>{t(props.locale(), "key_saved")}</p>
             <PasswordField
               id="entity-pin-new"
               label={() => t(props.locale(), "pin")}
