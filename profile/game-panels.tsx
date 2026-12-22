@@ -111,6 +111,7 @@ export function GamePanels(props: {
     ranksReady = false,
     lastPoll = 0,
     fundingRefreshAt = 0,
+    addressRefreshAt = 0,
     refreshed = false;
   let account: DewAccount | undefined,
     funding: Funding | undefined,
@@ -147,6 +148,7 @@ export function GamePanels(props: {
     account = undefined;
     funding = undefined;
     deposits = undefined;
+    addressRefreshAt = 0;
     ranks = undefined;
     rankError = false;
     dewError = false;
@@ -178,11 +180,16 @@ export function GamePanels(props: {
     if (section.value === "dew" && origin === DewNode) {
       panelRequest("dew-account", "", true);
       if (buying() && direct()) {
-        panelRequest(
-          paymentMethod.value === "bitcoin" ? "dew-bitcoin-address" : "dew-address",
-          "",
-          true
-        );
+        // The address and rate rarely change and nodes limit how often they are
+        // asked for, so only the receipts follow every refresh.
+        if (Date.now() >= addressRefreshAt) {
+          panelRequest(
+            paymentMethod.value === "bitcoin" ? "dew-bitcoin-address" : "dew-address",
+            "",
+            true
+          );
+          addressRefreshAt = Date.now() + 300000;
+        }
         panelRequest(
           paymentMethod.value === "bitcoin" ? "dew-bitcoin-deposits" : "dew-deposits",
           "",
@@ -388,13 +395,19 @@ export function GamePanels(props: {
             changed = changed || JSON.stringify(funding) !== JSON.stringify(value);
             funding = value;
           }
-          addressError =
-            address.status === "failed" ||
-            (address.status === "done" && value === undefined);
-          if (addressError) {
+          // A Monero address and its rate stay valid when a renewal fails. An
+          // answer that is wrong, or a Bitcoin rate that cannot be renewed, ends
+          // the offer.
+          if (
+            (address.status === "failed" && bitcoin) ||
+            (address.status === "done" && value === undefined)
+          ) {
             funding = undefined;
             deposits = undefined;
           }
+          addressError =
+            funding === undefined &&
+            (address.status === "failed" || address.status === "done");
           const receipt = panelReply(
             panelRequest(bitcoin ? "dew-bitcoin-deposits" : "dew-deposits", "", false)
           );
@@ -664,6 +677,7 @@ export function GamePanels(props: {
                     }
                     funding = undefined;
                     deposits = undefined;
+                    addressRefreshAt = 0;
                     addressError = false;
                     refreshed = false;
                     copied = false;
@@ -710,6 +724,7 @@ export function GamePanels(props: {
                       closeLabel={() => t(props.locale(), "close")}
                       action={() => word("elist_refresh")}
                       onAction={() => {
+                        addressRefreshAt = 0;
                         refreshed = false;
                       }}
                       autoHideDuration={0}
