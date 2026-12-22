@@ -108,7 +108,8 @@ export function keyPicker(locale: number, save: boolean): Picker {
     title: t(locale, save ? "export_key" : "key_import"),
     confirm: t(locale, save ? "save" : "key_import"),
     cancel: t(locale, "cancel"),
-    types: ["application/octet-stream", "application/json", "text/plain"]
+    // Phones report different types for .key files, so opening shows every file.
+    types: ["application/octet-stream", save ? "text/plain" : "*/*"]
   };
 }
 
