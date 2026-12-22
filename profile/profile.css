@@ -239,7 +239,7 @@
 #entity-language {
   appearance: none;
   background: var(--mui-surface-container);
-  border: 1px solid var(--mui-divider);
+  border: 1px solid var(--mui-outline);
   color: var(--mui-text);
 }
 .mui-platform-browser #entity-language {

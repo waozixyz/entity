@@ -1,3 +1,4 @@
+import { contrastRatio, mixColor } from "ziran/mui/colors";
 import {
   levelRecordsService,
   pumpLevelRecords,
@@ -166,6 +167,22 @@ function token(name: string, value: string): string {
   return "--mui-" + name + ":" + value + ";";
 }
 
+// A field is found by its edge, which needs three to one against what is around it.
+// Hosts choose their border for decoration, so it moves toward the text until it does.
+function fieldEdge(colors: HostedProfile): string {
+  let edge = colors.border;
+  for (let step = 1; step <= 10; step++) {
+    if (
+      contrastRatio(edge, colors.surface) >= 3 &&
+      contrastRatio(edge, colors.background) >= 3
+    ) {
+      break;
+    }
+    edge = mixColor(colors.border, colors.text, step / 10);
+  }
+  return edge;
+}
+
 function hostStyle(colors: HostedProfile): string {
   return (
     token("background", colors.background) +
@@ -177,7 +194,7 @@ function hostStyle(colors: HostedProfile): string {
     token("field", colors.surface) +
     token("field-text", colors.text) +
     token("divider", colors.border) +
-    token("outline", colors.border) +
+    token("outline", fieldEdge(colors)) +
     token("primary-contrast", colors.accentText) +
     "background:" +
     colors.background +
