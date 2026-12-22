@@ -100,12 +100,9 @@
   border-radius: 0;
   box-shadow: none;
   background: transparent;
-  color: var(--mui-primary-main);
+  color: var(--mui-primary-ink, var(--mui-primary-main));
   text-align: center;
   overflow-wrap: anywhere;
-}
-.mui-dark .entity-account-identity > a.entity-account-name {
-  color: var(--mui-primary-light);
 }
 .entity-account-identity > a {
   display: flex;

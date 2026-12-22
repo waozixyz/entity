@@ -95,7 +95,7 @@
 }
 .entity-game-selected {
   border-color: var(--mui-primary-main);
-  color: var(--mui-primary-main);
+  color: var(--mui-primary-ink, var(--mui-primary-main));
 }
 .entity-game-payment {
   display: flex;
@@ -134,7 +134,7 @@
   border-radius: 10px;
 }
 .entity-game-heading {
-  color: var(--mui-primary-main);
+  color: var(--mui-text);
   font-size: 14px;
 }
 .entity-game-place {
@@ -149,7 +149,7 @@
 }
 .entity-game-own {
   background: var(--mui-hover);
-  color: var(--mui-primary-main);
+  color: var(--mui-primary-ink, var(--mui-primary-main));
 }
 .entity-invite-code {
   margin: 0;

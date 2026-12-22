@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Names, tabs and headings in the accent color stay readable in dark themes.
 - Dialog buttons stay at the bottom with equal widths; Reset theme is one of them. Import key file and Pair device are links in the sign-in text.
 - A chosen theme, color or text size applies at once in apps that keep their own colors.
 - A PIN entry is counted before it is checked, so quitting never gives an attempt back.

@@ -18,7 +18,7 @@
 }
 #entity-achievement-tabs button.mui-tab[aria-selected="true"] {
   border-bottom: 3px solid var(--mui-primary-main);
-  color: var(--mui-primary-main);
+  color: var(--mui-primary-ink, var(--mui-primary-main));
   font-weight: 600;
 }
 .entity-achievement {
