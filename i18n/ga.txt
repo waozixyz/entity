@@ -36,6 +36,8 @@ username|Ainm úsáideora
 key_import|Iompórtáil comhad eochrach
 restore_copy|Athchóirigh an chóip chúltaca ar líne
 restore_hint|Ar chláraigh tú le leagan níos sine? Athchóirigh do chóip chúltaca ar líne.
+restore_name_help|D'ainm úsáideora nó aitheantas iomlán an chuntais. Ar ghléas ina bhfuil tú logáilte isteach fós, tapáil an t-aitheantas gearr ar an bpróifíl chun é a chóipeáil.
+set_password|Socraigh pasfhocal
 key_reminder|Sábháil do chomhad eochrach. Teastaíonn sé ó fhón nua chun síniú isteach sa chuntas seo.
 close|Dún
 signed_in_as|Sínithe isteach mar %s

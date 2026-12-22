@@ -36,6 +36,8 @@ username|Nomme d'utente
 key_import|Importâ o file da ciave
 restore_copy|Repiggia a còpia de seguessa in linia
 restore_hint|T'ê registrou con 'na verscion ciù vegia? Repiggia a teu còpia de seguessa in linia.
+restore_name_help|O teu nomme d'utente ò l'ID intrego do conto. Into 'n dispoxitivo donde t'ê ancon introu, tocca l'ID cùrto into profî pe copialo.
+set_password|Imposta 'na password
 key_reminder|Sarva o teu file da ciave. Un telefono nêuvo o n'à de bezeugno pe intrâ in sto conto.
 close|Særa
 signed_in_as|Intræ comme %s

@@ -36,6 +36,8 @@ username|用户名
 key_import|导入密钥文件
 restore_copy|恢复在线备份
 restore_hint|使用旧版本注册的？请恢复你的在线备份。
+restore_name_help|你的用户名或完整的账户 ID。在仍已登录的设备上，点按个人资料中的短 ID 即可复制。
+set_password|设置密码
 key_reminder|请保存你的密钥文件。新手机需要它才能登录此账户。
 close|关闭
 signed_in_as|已以 %s 身份登录

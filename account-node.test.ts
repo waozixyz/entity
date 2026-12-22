@@ -16,6 +16,7 @@ import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { now } from "ziran/time/time";
 import { accountStore } from "./account/store";
+import { editNodes } from "./profile/state";
 import { startOnlineBackupSave } from "./account/encrypted/backup-online";
 import type { OnlineSaveResult } from "./account/encrypted/backup-online";
 import { startSealBackup } from "./account/encrypted/backup-operation";
@@ -43,6 +44,8 @@ import {
   importedId,
   keyPasswordInput,
   dismissKeyReminder,
+  enrolledHere,
+  settingPassword,
   keyReminder,
   keyReminderOpen,
   nameText,
@@ -85,8 +88,11 @@ function errorText(): string {
   return serverError.value;
 }
 
-function memory(): RemovableDocuments & { files: { [name: string]: string } } {
+// Writes to names starting with lagging become readable only some reads
+// later, as with the storage service, which settles writes asynchronously.
+function memory(lagging = ""): RemovableDocuments & { files: { [name: string]: string } } {
   const files: { [name: string]: string } = {};
+  const queued: { name: string; text: string; reads: number }[] = [];
   const settled = { done: () => true, failed: () => false, conflict: () => false };
   const conflicted = { done: () => false, failed: () => false, conflict: () => true };
   function matches(name: string, expected: { missing?: boolean; text?: string }) {
@@ -97,10 +103,17 @@ function memory(): RemovableDocuments & { files: { [name: string]: string } } {
     files,
     ready: () => true,
     failed: () => false,
-    read: (name: string) =>
-      Object.prototype.hasOwnProperty.call(files, name)
+    read: (name: string) => {
+      for (let i = queued.length - 1; i >= 0; i--) {
+        if (--queued[i].reads <= 0) {
+          files[queued[i].name] = queued[i].text;
+          queued.splice(i, 1);
+        }
+      }
+      return Object.prototype.hasOwnProperty.call(files, name)
         ? { ok: true, missing: false, text: files[name] }
-        : { ok: true, missing: true, text: "" },
+        : { ok: true, missing: true, text: "" };
+    },
     write: (name: string, text: string) => {
       files[name] = text;
       return settled;
@@ -112,6 +125,15 @@ function memory(): RemovableDocuments & { files: { [name: string]: string } } {
     writeIf: (name: string, text: string, expected: { missing?: boolean; text?: string }) => {
       if (!matches(name, expected)) {
         return conflicted;
+      }
+      if (lagging !== "" && name.startsWith(lagging)) {
+        const entry = { name, text, reads: 200 };
+        queued.push(entry);
+        return {
+          done: () => queued.indexOf(entry) < 0,
+          failed: () => false,
+          conflict: () => false
+        };
       }
       files[name] = text;
       return settled;
@@ -153,8 +175,8 @@ interface Device {
   session: { value?: BoundSession };
 }
 
-function device(): Device {
-  const storage = memory();
+function device(lagging = ""): Device {
+  const storage = memory(lagging);
   return { storage, store: accountStore(storage, keys), session: {} };
 }
 
@@ -335,6 +357,8 @@ export function main(): void {
   print("PASS Entity account management on a private node");
   serverCopies();
   print("PASS Entity server copy restore on a private node");
+  passwordForKeyOnly();
+  print("PASS Entity password for a key-only account on a private node");
 }
 
 function sealed(operation: BackupOperation): BackupResult {
@@ -571,4 +595,50 @@ function serverCopies() {
   restore(origin, name, copyPassword);
   check(errorText() === "rate-limit", "too many tries: " + errorText());
   check(accountOwner.value === "", "locked copy opens nothing");
+}
+
+// An identity from Entity 2.2.0 has a key but no password on the node.
+// Setting one keeps the same key and account, and the server actions follow
+// without a restart.
+function passwordForKeyOnly() {
+  const k = device("account-server.");
+  const created = k.store.create("", false);
+  const deadline = Date.now() + 30000;
+  let change = created.poll();
+  while (change === undefined && Date.now() < deadline) {
+    change = created.poll();
+  }
+  check(change !== undefined && change.ok, "key-only identity");
+  use(k);
+  const owner = accountOwner.value;
+  check(owner.length === 64 && !enrolledHere.value, "signed in without a password");
+  // As in 2.2.0, the node is already the preferred one.
+  editNodes((value) => {
+    value.nodes = [origin];
+    value.preferred = 0;
+    return true;
+  });
+  settle();
+  const before = stored(k);
+  openSignUp();
+  check(settingPassword.value && serverScreen.value === "sign-up", "sets a password");
+  check(originText.value === origin, "node preferred: " + originText.value);
+  nameText.value = "key_" + randomId().slice(0, 8);
+  passwordInput.value = "pw for the old key";
+  submitSignUp();
+  settle();
+  check(errorText() === "", "set password: " + errorText());
+  check(accountOwner.value === owner, "same account");
+  const after = stored(k);
+  check(
+    after.keys.accountId === before.keys.accountId &&
+      after.keys.publicKey === before.keys.publicKey,
+    "same key"
+  );
+  check(enrolledHere.value, "server actions follow at once");
+  // A guest still creates a new account.
+  const guest = device();
+  use(guest);
+  openSignUp();
+  check(!settingPassword.value, "guest creates an account");
 }

@@ -36,6 +36,8 @@ username|Felhasználónév
 key_import|Kulcsfájl importálása
 restore_copy|Online biztonsági mentés visszaállítása
 restore_hint|Régebbi verzióval regisztráltál? Állítsd vissza az online biztonsági mentésedet.
+restore_name_help|A felhasználóneved vagy a teljes fiókazonosító. Egy még bejelentkezett eszközön koppints a profilban a rövid azonosítóra a másoláshoz.
+set_password|Jelszó beállítása
 key_reminder|Mentsd el a kulcsfájlodat. Egy új telefonnak szüksége van rá, hogy bejelentkezzen ebbe a fiókba.
 close|Bezárás
 signed_in_as|Bejelentkezve mint %s

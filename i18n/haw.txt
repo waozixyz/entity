@@ -36,6 +36,8 @@ username|Inoa mea hoʻohana
 key_import|Hoʻokomo i ka waihona kī
 restore_copy|Hoʻihoʻi i ke kope papaʻa ma ka pūnaewele
 restore_hint|Ua kākau inoa me kahi mana kahiko? Hoʻihoʻi i kou kope papaʻa ma ka pūnaewele.
+restore_name_help|Kou inoa mea hoʻohana a i ʻole ka ID moʻokāki piha. Ma ka mea hana e komo mau ana, kaomi i ka ID pōkole ma ka moʻolelo pilikino e kope ai.
+set_password|Hoʻonoho i ʻōlelo huna
 key_reminder|Mālama i kāu faila kī. Pono ke kelepona hou iā ia e komo ai i kēia moʻokāki.
 close|Pani
 signed_in_as|Ua komo ʻia ma ke ʻano ʻo %s

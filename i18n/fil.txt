@@ -36,6 +36,8 @@ username|Username
 key_import|I-import ang key file
 restore_copy|Ibalik ang online na backup
 restore_hint|Nag-sign up gamit ang mas lumang bersyon? Ibalik ang iyong online na backup.
+restore_name_help|Ang iyong username o ang buong account ID. Sa device na naka-sign in pa, i-tap ang maikling ID sa profile para kopyahin ito.
+set_password|Magtakda ng password
 key_reminder|I-save ang iyong key file. Kailangan ito ng bagong telepono para makapag-sign in sa account na ito.
 close|Isara
 signed_in_as|Naka-sign in bilang %s

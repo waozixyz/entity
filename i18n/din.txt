@@ -36,6 +36,8 @@ username|Rin de raan
 key_import|Lɔ̈k fayil de kɛ̈ŋ
 restore_copy|Dhuɔ̈ɔ̈k kɔpi tɔ̈ në intanet
 restore_hint|Ye cɔl rin kek version thɛɛr? Dhuɔ̈ɔ̈k kɔpi du tɔ̈ në intanet.
+restore_name_help|Rin de raan ka ID de akɔɔn ëbën. Në kä ë yïn ke ɣɔ̈r thïn, kuec ID ë kor në profile ba kɔpi.
+set_password|Tɔ̈ wɛ̈t ë gël
 key_reminder|Muk file de kiir du. Telepon yam e kɔɔr ke bɛ lɔ akaunt kän.
 close|Thiök
 signed_in_as|Ca lɔ̈ thïn cit %s

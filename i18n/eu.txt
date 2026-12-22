@@ -36,6 +36,8 @@ username|Erabiltzaile-izena
 key_import|Inportatu gako-fitxategia
 restore_copy|Berreskuratu lineako babeskopia
 restore_hint|Bertsio zaharrago batekin erregistratu zinen? Berreskuratu zure lineako babeskopia.
+restore_name_help|Zure erabiltzaile-izena edo kontuaren ID osoa. Oraindik saioa hasita duzun gailu batean, sakatu profileko ID laburra kopiatzeko.
+set_password|Ezarri pasahitza
 key_reminder|Gorde zure gako-fitxategia. Telefono berri batek behar du kontu honetan saioa hasteko.
 close|Itxi
 signed_in_as|%s gisa saioa hasita

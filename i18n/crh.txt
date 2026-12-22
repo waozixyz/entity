@@ -36,6 +36,8 @@ username|Qullanıcı adı
 key_import|Anahtar faylını import et
 restore_copy|Onlayn yedek nusqanı keri qaytar
 restore_hint|Eski versiyada qayd olğan ediñizmi? Onlayn yedek nusqañıznı keri qaytarıñız.
+restore_name_help|Qullanıcı adıñız ya da tam esap ID-si. Ale de kirilgen cihazda kopiyalamaq içün profildeki qısqa ID-ge basıñız.
+set_password|Parol qoy
 key_reminder|Anahtar faylıñıznı saqlañız. Yañı telefonğa bu hesapqa kirmek içün o kerek.
 close|Qapat
 signed_in_as|%s olaraq kirdiñiz

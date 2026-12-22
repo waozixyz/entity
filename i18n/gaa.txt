@@ -36,6 +36,8 @@ username|Mɔ ni kɛtsuɔ nii lɛ gbɛi
 key_import|Kɛ safi faili lɛ ba
 restore_copy|Ku kɔpi ni yɛ intanɛt nɔ lɛ sɛɛ
 restore_hint|Oŋma ogbɛi kɛ version momo? Ku okɔpi ni yɛ intanɛt nɔ lɛ sɛɛ.
+restore_name_help|Mɔ ni kɛtsuɔ nii lɛ gbɛi loo akɔntaabuu ID lɛ fɛɛ. Yɛ mashiin ni oyɔɔ mli lolo lɛ nɔ lɛ, nyɛ ID tsiaa ni yɔɔ profile lɛ nɔ kɛ kopi.
+set_password|Fɔ paswɛd
 key_reminder|Toɔ okii fael lɛ. Fon hee hiaa ni ebote akaunt nɛɛ mli.
 close|Ŋa
 signed_in_as|Obote mli akɛ %s

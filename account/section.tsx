@@ -213,8 +213,8 @@ export function AccountSection(props: {
             disabled={busy()}
             onClick={openSignUp}
           >
-            <ActionIcon path={createIcon} />
-            <span>{t(props.locale(), "account_create")}</span>
+            <ActionIcon path={passwordIcon} />
+            <span>{t(props.locale(), "set_password")}</span>
           </button>
           <button
             className="entity-account-action"

@@ -36,6 +36,8 @@ username|Hmangtu min
 key_import|Key file chuah
 restore_copy|Online backup kirtter
 restore_hint|Version hlun in na min na ṭial maw? Na online backup kha kirtter.
+restore_name_help|Na hmangtu min asiloah account ID kim. A lut rih mi device ah, profile i ID tawi kha hmet law copy tuah.
+set_password|Password tuah
 key_reminder|Na key file kha khon. Phone thar nih hi account ah luh awkah a herh.
 close|Khar
 signed_in_as|%s in na lut cang

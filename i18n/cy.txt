@@ -36,6 +36,8 @@ username|Enw defnyddiwr
 key_import|Mewnforio ffeil allwedd
 restore_copy|Adfer y copi wrth gefn ar-lein
 restore_hint|Wedi cofrestru gyda fersiwn hŷn? Adferwch eich copi wrth gefn ar-lein.
+restore_name_help|Eich enw defnyddiwr neu ID llawn y cyfrif. Ar ddyfais lle rydych wedi mewngofnodi o hyd, tapiwch yr ID byr ar y proffil i'w gopïo.
+set_password|Gosod cyfrinair
 key_reminder|Cadwch eich ffeil allwedd. Mae ffôn newydd ei hangen i fewngofnodi i'r cyfrif hwn.
 close|Cau
 signed_in_as|Wedi mewngofnodi fel %s

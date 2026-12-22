@@ -36,6 +36,8 @@ username|Gebruikersnaam
 key_import|Voer sleutellêer in
 restore_copy|Herstel aanlyn rugsteun
 restore_hint|Met 'n ouer weergawe geregistreer? Herstel jou aanlyn rugsteun.
+restore_name_help|Jou gebruikersnaam of die volle rekening-ID. Tik op 'n toestel wat nog aangemeld is op die kort ID in die profiel om dit te kopieer.
+set_password|Stel 'n wagwoord
 key_reminder|Stoor jou sleutellêer. 'n Nuwe foon het dit nodig om by hierdie rekening aan te meld.
 close|Maak toe
 signed_in_as|Aangemeld as %s

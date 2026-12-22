@@ -36,6 +36,8 @@ username|Apnaqiri suti
 key_import|Llave qillqata apantaña
 restore_copy|Internetan imata qillqat kutt'ayaña
 restore_hint|Nayra versión ukamp qillqantasmati? Internetan imata qillqatam kutt'ayam.
+restore_name_help|Apnaqiri sutima jan ukax taqpach cuenta ID. Mantataki dispositivonxa, perfilan jisk'a ID ch'iqt'am copiañataki.
+set_password|Contraseña uñstayaña
 key_reminder|Llave archivomaxa imaña. Machaq telefonox aka cuentar mantañatakix munarakiwa.
 close|Jist'antaña
 signed_in_as|%s ukham mantawayxta

@@ -36,6 +36,8 @@ username|Nama pengguna
 key_import|Impor file kunci
 restore_copy|Pulihin cadangan daring
 restore_hint|Daptar pake versi lama? Pulihin cadangan daring lu.
+restore_name_help|Nama pengguna lu atawa ID akun lengkap. Di perangkat yang masih masuk, ketok ID pendek di profil buat nyalin.
+set_password|Pasang kata sandi
 key_reminder|Simpen file kunci lu. Hape baru butuh itu buat masuk ke akun ini.
 close|Tutup
 signed_in_as|Udeh masuk sebagai %s

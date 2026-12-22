@@ -36,6 +36,8 @@ username|Uzantnomo
 key_import|Importi ŝlosilan dosieron
 restore_copy|Restarigi retan sekurkopion
 restore_hint|Ĉu vi aliĝis per pli malnova versio? Restarigu vian retan sekurkopion.
+restore_name_help|Via uzantnomo aŭ la tuta konta identigilo. En aparato, kie vi ankoraŭ estas ensalutinta, tuŝetu la mallongan identigilon en la profilo por kopii ĝin.
+set_password|Agordi pasvorton
 key_reminder|Konservu vian ŝlosilan dosieron. Nova telefono bezonas ĝin por ensaluti en ĉi tiun konton.
 close|Fermi
 signed_in_as|Ensalutinta kiel %s

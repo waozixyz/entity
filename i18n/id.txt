@@ -36,6 +36,8 @@ username|Nama pengguna
 key_import|Impor file kunci
 restore_copy|Pulihkan cadangan daring
 restore_hint|Mendaftar dengan versi lama? Pulihkan cadangan daring Anda.
+restore_name_help|Nama pengguna Anda atau ID akun lengkap. Di perangkat yang masih masuk, ketuk ID pendek di profil untuk menyalinnya.
+set_password|Tetapkan kata sandi
 key_reminder|Simpan file kunci Anda. Ponsel baru memerlukannya untuk masuk ke akun ini.
 close|Tutup
 signed_in_as|Masuk sebagai %s

@@ -36,6 +36,8 @@ username|사용자 이름
 key_import|키 파일 가져오기
 restore_copy|온라인 백업 복원
 restore_hint|이전 버전으로 가입하셨나요? 온라인 백업을 복원하세요.
+restore_name_help|사용자 이름 또는 전체 계정 ID입니다. 아직 로그인된 기기에서 프로필의 짧은 ID를 누르면 복사됩니다.
+set_password|비밀번호 설정
 key_reminder|키 파일을 저장하세요. 새 휴대폰에서 이 계정에 로그인하려면 이 파일이 필요합니다.
 close|닫기
 signed_in_as|%s(으)로 로그인됨

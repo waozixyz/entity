@@ -36,6 +36,8 @@ username|Aha njirimara
 key_import|Bubata faịlụ igodo
 restore_copy|Weghachi nkwado ndabere n’ịntanetị
 restore_hint|Ị debara aha gị na ụdị ochie? Weghachi nkwado ndabere gị n’ịntanetị.
+restore_name_help|Aha njirimara gị ma ọ bụ ID akaụntụ zuru oke. Na ngwaọrụ ị ka banyere, pịa ID dị mkpụmkpụ na profaịlụ iji detuo ya.
+set_password|Debe okwuntughe
 key_reminder|Chekwaa faịlụ igodo gị. Ekwentị ọhụrụ chọrọ ya iji banye n'akaụntụ a.
 close|Mechie
 signed_in_as|Abanyela dị ka %s

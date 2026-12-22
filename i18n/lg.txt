@@ -36,6 +36,8 @@ username|Erinnya ly'omukozesa
 key_import|Yingiza fayiro y'ekisumuluzo
 restore_copy|Zaawo kopi ya kutereka ku mutimbagano
 restore_hint|Wewandiisa ne vazoni enkadde? Zaawo kopi yo ey'okutereka ku mutimbagano.
+restore_name_help|Erinnya lyo ery'omukozesa oba ID ya akawunti yonna. Ku kyuma ky'okyalimu, nyiga ID ennyimpi ku profile okugikoppa.
+set_password|Teekawo ekigambo ky’okuyita
 key_reminder|Tereka fayiro y'ekisumuluzo kyo. Essimu empya egyetaaga okuyingira mu akawunti eno.
 close|Ggalawo
 signed_in_as|Oyingidde nga %s

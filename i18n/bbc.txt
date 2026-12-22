@@ -36,6 +36,8 @@ username|Goar pangguna
 key_import|Impor file kunci
 restore_copy|Pulihhon cadangan online
 restore_hint|Mandaftar dohot versi na robi? Pulihhon cadangan online muna.
+restore_name_help|Goar pangguna manang ID akun na gok. Di piranti na dope masuk, tuktuk ID na ponggol di profil laho manalin.
+set_password|Patupa sandiwara
 key_reminder|Simpan file kunci muna. Telepon na baru porlu do i asa boi masuk tu akun on.
 close|Tutup
 signed_in_as|Nunga masuk songon %s

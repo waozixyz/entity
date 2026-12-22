@@ -36,6 +36,8 @@ username|Innde kuutoroowo
 key_import|Naatnu fiilde coktirgal
 restore_copy|Artir ndeentol e enternet
 restore_hint|A winndiima e yamre ɓooyunde? Artir ndeentol maa e enternet.
+restore_name_help|Innde maa kuutoroowo walla ID konte timmuɗo. E kaɓirgol ngol aɗa naati tawo, ñoƴƴu ID raɓɓiɗo e profil ngam natde mo.
+set_password|Waɗ konngol
 key_reminder|Danndu fiilde coktirgal maa. Telefon kesol ina sokli nde ngam naatde e konte ndee.
 close|Uddu
 signed_in_as|A naatii ko %s

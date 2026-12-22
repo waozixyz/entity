@@ -36,6 +36,8 @@ username|Baarakɛla tɔgɔ
 key_import|Kile fisiye don
 restore_copy|Mara kopi lajɛ ɛntɛrinɛti kan segin
 restore_hint|I tun ye i tɔgɔ sɛbɛn ni yɛlɛmali kɔrɔ ye wa? I ka mara kopi lajɛ ɛntɛrinɛti kan segin.
+restore_name_help|I ka baarakɛla tɔgɔ walima jatebɔsɛbɛn ID dafalen. Minɛn min bɛ don fɔlɔ, profili kan ID surun digi ka a kopi.
+set_password|Daɲɛ dogolen sigi
 key_reminder|I ka kile fisiye mara. Telefɔni kura b'a mago ye walasa ka don nin jatebɔ in na.
 close|A datugu
 signed_in_as|I donna i n'a fɔ ko %s

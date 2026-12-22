@@ -36,6 +36,8 @@ username|Nkombo ya mosaleli
 key_import|Kotisa fichier ya fungola
 restore_copy|Zongisa kopi ya kobomba na internet
 restore_hint|Okomisaki nkombo na version ya kala? Zongisa kopi na yo ya kobomba na internet.
+restore_name_help|Nkombo na yo ya mosaleli to ID mobimba ya compte. Na esaleli oyo ozali naino kati, finá ID ya mokuse na profil mpo na kosala kopi.
+set_password|Tia mot ya nzela
 key_reminder|Bomba fisyé ya fungola na yo. Telefone ya sika esengeli yango mpo na kokɔta na compte oyo.
 close|Kanga
 signed_in_as|Okoti lokola %s

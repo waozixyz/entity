@@ -36,6 +36,8 @@ username|Brûkersnamme
 key_import|Kaaitriem ymportearje
 restore_copy|Online reservekopy werombringe
 restore_hint|Oanmeld mei in âldere ferzje? Bring dyn online reservekopy werom.
+restore_name_help|Dyn brûkersnamme of de folsleine account-ID. Tik op in apparaat dêr't do noch oanmeld bist op de koarte ID yn it profyl om him te kopiearjen.
+set_password|Wachtwurd ynstelle
 key_reminder|Bewarje dyn kaaibestân. In nije telefoan hat it nedich om oan te melden by dit akkount.
 close|Slute
 signed_in_as|Oanmeld as %s

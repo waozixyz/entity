@@ -36,6 +36,8 @@ username|Gebroekersnaam
 key_import|Sleutelbestand importere
 restore_copy|Online reservekopie trökzètte
 restore_hint|Aangemeld mèt 'n auwer versie? Zèt dien online reservekopie trök.
+restore_name_help|Diene gebroekersnaam of 't volledig rekening-ID. Tik op e toestel wo se nog aangemeld bis op 't kort ID in 't profiel om 't te kopiere.
+set_password|Wachtwoord instèlle
 key_reminder|Bewaar dien sleutelbestandj. 'n Nuuj telefoon heet 't nuujig um aan te melle bie dit account.
 close|Sjloete
 signed_in_as|Aangemeld es %s

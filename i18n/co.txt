@@ -36,6 +36,8 @@ username|Nome d'utilizatore
 key_import|Impurtà un schedariu di chjave
 restore_copy|Ristabilisce a copia di salvezza in linea
 restore_hint|Arregistratu cù una versione più vechja? Ristabilisce a to copia di salvezza in linea.
+restore_name_help|U vostru nome d'utilizatore o l'ID cumpletu di u contu. Nant'à un apparechju induve site sempre cunnessu, toccate l'ID cortu di u prufilu per cupiallu.
+set_password|Definisce una password
 key_reminder|Salva u to schedariu di chjave. Un telefunu novu ne hà bisognu per cunnettesi à stu contu.
 close|Chjode
 signed_in_as|Cunnessu cum'è %s

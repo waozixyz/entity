@@ -36,6 +36,8 @@ username|Hmangtu hming
 key_import|Key file lak lût rawh
 restore_copy|Online backup siam ṭha leh rawh
 restore_hint|Version hlui hmangin i in ziak lut em? I online backup siam ṭha leh rawh.
+restore_name_help|I hmangtu hming emaw account ID famkim. Device i la luh lai ah chuan, copy turin profile-a ID tawi kha hmet rawh.
+set_password|Password siam rawh
 key_reminder|I key file kha dah ṭha rawh. Phone thar chuan he account-a lut tur hian a mamawh.
 close|Khar rawh
 signed_in_as|%s angin i lut a

@@ -36,6 +36,8 @@ username|Yuz nem
 key_import|Impɔt ki fayl
 restore_copy|Ristor di bakɔp we de na intanɛt
 restore_hint|Yu bin sayn ap wit di ol vɛshɔn? Ristor yu bakɔp we de na intanɛt.
+restore_name_help|Yu yuz nem ɔ di ful akɔn ID. Na di divays we yu stil sayn in, tap di shɔt ID na di profayl fɔ kopi am.
+set_password|Put paswɔd
 key_reminder|Sev yu ki fayl. Nyu fon nid am fɔ sayn insay dis akawnt.
 close|Klos
 signed_in_as|Yu dɔn sayn in as %s

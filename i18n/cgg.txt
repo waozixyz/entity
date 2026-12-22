@@ -36,6 +36,8 @@ username|Eiziina ry'okukozesa
 key_import|Reeta fairo y'ekisumuruzo
 restore_copy|Garuka kopi eyabiikirwe aha Intaneeti
 restore_hint|Okeyandikishize omu vaajoni enkuru? Garuka kopi yaawe eyabiikirwe aha Intaneeti.
+restore_name_help|Eiziina ryawe ry'okukozesa nari ID ya akawunti yoona. Aha kyuma ekikyarimu, kanda ID ennyimpi aha profile okugikopa.
+set_password|Teraho ekigambo ky'okukingaho
 key_reminder|Bika faire y'ekisumuruzo kyawe. Esimu nsya neegyetenga kutaaha omu akawunti egi.
 close|Kinga
 signed_in_as|Waataahamu nka %s

@@ -36,6 +36,8 @@ username|Notandanafn
 key_import|Flytja inn lykilskrá
 restore_copy|Endurheimta öryggisafrit á netinu
 restore_hint|Skráðir þú þig með eldri útgáfu? Endurheimtu öryggisafritið þitt á netinu.
+restore_name_help|Notandanafnið þitt eða allt auðkenni reikningsins. Á tæki þar sem þú ert enn skráð/ur inn skaltu ýta á stutta auðkennið á prófílnum til að afrita það.
+set_password|Stilla lykilorð
 key_reminder|Vistaðu lykilskrána þína. Nýr sími þarf hana til að skrá sig inn á þennan reikning.
 close|Loka
 signed_in_as|Skráð(ur) inn sem %s

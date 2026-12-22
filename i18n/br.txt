@@ -36,6 +36,8 @@ username|Anv implijer
 key_import|Enporzhiañ ur restr alc'hwez
 restore_copy|Adsevel an eilad saveteet enlinenn
 restore_hint|Enskrivet gant ur stumm koshoc'h? Adsavit hoc'h eilad saveteet enlinenn.
+restore_name_help|Hoc'h anv implijer pe naoudi klok ar gont. War un trevnad kevreet c'hoazh, stokit an naoudi berr er profil evit e eilañ.
+set_password|Termeniñ ur ger-tremen
 key_reminder|Enrollit ho restr alc'hwez. Ezhomm he deus ur pellgomzer nevez anezhañ evit kevreañ ouzh ar gont-mañ.
 close|Serriñ
 signed_in_as|Kevreet evel %s

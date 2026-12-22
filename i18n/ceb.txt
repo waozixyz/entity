@@ -36,6 +36,8 @@ username|Username
 key_import|I-import ang key file
 restore_copy|Ibalik ang online nga kopya sa reserba
 restore_hint|Nagparehistro gamit ang mas karaang bersyon? Ibalik ang imong online nga kopya sa reserba.
+restore_name_help|Ang imong username o ang tibuok account ID. Sa device nga naka-sign in pa, i-tap ang mubo nga ID sa profile aron kopyahon.
+set_password|Pagbutang og password
 key_reminder|I-save ang imong key file. Kinahanglan kini sa bag-ong telepono aron maka-sign in niining account.
 close|Isira
 signed_in_as|Naka-sign in isip %s

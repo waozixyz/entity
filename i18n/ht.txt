@@ -36,6 +36,8 @@ username|Non itilizatè
 key_import|Enpòte fichye kle
 restore_copy|Restore kopi sovgad sou entènèt la
 restore_hint|Ou te enskri ak yon ansyen vèsyon? Restore kopi sovgad ou sou entènèt la.
+restore_name_help|Non itilizatè ou oswa ID kont lan an antye. Sou yon aparèy kote ou toujou konekte, tape ID kout la sou pwofil la pou kopye l.
+set_password|Mete yon modpas
 key_reminder|Sove fichye kle ou a. Yon nouvo telefòn bezwen l pou konekte nan kont sa a.
 close|Fèmen
 signed_in_as|Konekte kòm %s

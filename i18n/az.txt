@@ -36,6 +36,8 @@ username|İstifadəçi adı
 key_import|Açar faylını idxal et
 restore_copy|Onlayn ehtiyat nüsxəni bərpa et
 restore_hint|Köhnə versiya ilə qeydiyyatdan keçmisiniz? Onlayn ehtiyat nüsxənizi bərpa edin.
+restore_name_help|İstifadəçi adınız və ya tam hesab ID-si. Hələ daxil olunmuş cihazda kopyalamaq üçün profildəki qısa ID-yə toxunun.
+set_password|Şifrə təyin et
 key_reminder|Açar faylınızı saxlayın. Yeni telefonun bu hesaba daxil olmaq üçün ona ehtiyacı var.
 close|Bağla
 signed_in_as|%s kimi daxil olundu

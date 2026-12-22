@@ -36,6 +36,8 @@ username|Nomen usoris
 key_import|Importare limam clavis
 restore_copy|Restitue exemplar subsidiarium in interreti
 restore_hint|Cum versione vetustiore te inscripsisti? Restitue exemplar subsidiarium tuum in interreti.
+restore_name_help|Nomen usoris tuum aut ID rationis integrum. In instrumento ubi adhuc ingressus es, tange ID breve in profilo ut id exscribas.
+set_password|Password constituere
 key_reminder|Serva plicam clavis tuae. Novum telephonum ea eget ut in hanc rationem intret.
 close|Claude
 signed_in_as|Inisti ut %s

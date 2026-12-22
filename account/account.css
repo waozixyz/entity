@@ -64,6 +64,11 @@
   width: 100%;
   box-sizing: border-box;
 }
+.entity-server-form .entity-field-help {
+  margin: -4px 0 0;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
 .entity-field-control {
   display: flex;
   gap: 8px;

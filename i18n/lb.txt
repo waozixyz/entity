@@ -36,6 +36,8 @@ username|Benotzernumm
 key_import|Schlësseldatei importéieren
 restore_copy|Online-Sécherung zrécksetzen
 restore_hint|Mat enger eelerer Versioun registréiert? Setz deng Online-Sécherung zréck.
+restore_name_help|Däi Benotzernumm oder déi komplett Kont-ID. Op engem Apparat, op deem s du nach ugemellt bass, tipp am Profil op déi kuerz ID, fir se ze kopéieren.
+set_password|Passwuert festleeën
 key_reminder|Späicher deng Schlësseldatei. En neien Telefon brauch se fir sech an dëse Kont anzeloggen.
 close|Zoumaachen
 signed_in_as|Ageloggt als %s

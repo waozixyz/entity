@@ -36,6 +36,8 @@ username|Navê bikarhêner
 key_import|Pelê mifteyê têxe
 restore_copy|Kopiya ewlehiyê ya serhêl vegerîne
 restore_hint|Bi guhertoyeke kevntir tomar bûyî? Kopiya xwe ya ewlehiyê ya serhêl vegerîne.
+restore_name_help|Navê te yê bikarhêner an nasnameya hesabê ya tevahî. Li ser cîhazeke ku hîn tê de yî, ji bo kopîkirinê li ser nasnameya kurt a profîlê bitepîne.
+set_password|Şîfreyekê saz bike
 key_reminder|Pelê xwe yê mifteyê tomar bike. Telefoneke nû hewceyî wê ye da ku têkeve vê hesabê.
 close|Bigire
 signed_in_as|Wekî %s ketî hundir

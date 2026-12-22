@@ -36,6 +36,8 @@ username|Din a wode di dwuma
 key_import|Fa safe fael bra mu
 restore_copy|San fa kɔpi a wɔakora wɔ intanɛt so
 restore_hint|Wode tete nkyerɛkyerɛ na ɛkyerɛw wo din? San fa wo kɔpi a wɔakora wɔ intanɛt so.
+restore_name_help|Din a wode di dwuma anaa akontaabu ID no nyinaa. Wɔ afiri a woda so wɔ mu so, mia ID tiaa no wɔ profile so na yɛ bi.
+set_password|Hyɛ asɛmfua a wɔde hyɛ mu
 key_reminder|Kora wo safe fael no. Fon foforo hia no na ɛde akɔ akawnt yi mu.
 close|To mu
 signed_in_as|Wo akɔ mu sɛ %s

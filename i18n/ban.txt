@@ -36,6 +36,8 @@ username|Wasta pengguna
 key_import|Impor berkas kunci
 restore_copy|Wangsulang cadangan online
 restore_hint|Madaftar nganggén vérsi sané lawas? Wangsulang cadangan online ragané.
+restore_name_help|Wasta pengguna utawi ID akun sané jangkep. Ring piranti sané kantun macelep, tegul ID sané bawak ring profil anggén nyalin.
+set_password|Ngaryanin sandi
 key_reminder|Simpen fail kunci ragané. Telepon anyar merluang fail puniki anggén ngranjing ka akun puniki.
 close|Tutup
 signed_in_as|Sampun macelep pinaka %s

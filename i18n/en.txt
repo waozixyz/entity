@@ -36,6 +36,8 @@ username|Username
 key_import|Import key file
 restore_copy|Restore online backup
 restore_hint|Signed up with an older version? Restore your online backup.
+restore_name_help|Your username, or the full account ID. On a device that is still signed in, tap the short ID on the profile to copy it.
+set_password|Set a password
 key_reminder|Save your key file. A new phone needs it to sign in to this account.
 close|Close
 signed_in_as|Signed in as %s

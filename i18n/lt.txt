@@ -36,6 +36,8 @@ username|Naudotojo vardas
 key_import|Importuoti rakto failą
 restore_copy|Atkurti atsarginę kopiją iš interneto
 restore_hint|Registravotės senesne versija? Atkurkite savo atsarginę kopiją iš interneto.
+restore_name_help|Jūsų naudotojo vardas arba visas paskyros ID. Įrenginyje, kuriame vis dar esate prisijungę, bakstelėkite trumpą ID profilyje, kad jį nukopijuotumėte.
+set_password|Nustatyti slaptažodį
 key_reminder|Išsaugokite rakto failą. Naujam telefonui jo reikia norint prisijungti prie šios paskyros.
 close|Uždaryti
 signed_in_as|Prisijungta kaip %s

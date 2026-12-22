@@ -36,6 +36,8 @@ username|Nome de usuário
 key_import|Importar arquivo de chave
 restore_copy|Restaurar cópia de segurança online
 restore_hint|Registou-se com uma versão anterior? Restaure a sua cópia de segurança online.
+restore_name_help|Seu nome de usuário ou o ID completo da conta. Em um dispositivo ainda conectado, toque no ID curto do perfil para copiá-lo.
+set_password|Definir uma senha
 key_reminder|Guarde o seu ficheiro de chave. Um telemóvel novo precisa dele para entrar nesta conta.
 close|Fechar
 signed_in_as|Sessão iniciada como %s

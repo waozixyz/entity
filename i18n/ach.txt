@@ -36,6 +36,8 @@ username|Nying latic
 key_import|Kel fail me kii
 restore_copy|Dwok gwok ma i intanet
 restore_hint|I coc nyingi ki verjon macon? Dwok gwok ni ma i intanet.
+restore_name_help|Nying latic onyo ID me akaunti weng. I cim ma pud tye iye, dii ID matidi i profile me kope.
+set_password|Ket nying me donyo
 key_reminder|Gwok fayil me kii ni. Cim manyen mito ne me donyo i akaunt man.
 close|Lor
 signed_in_as|Idonyo calo %s

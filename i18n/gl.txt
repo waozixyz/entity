@@ -36,6 +36,8 @@ username|Nome de usuario
 key_import|Importar ficheiro de chave
 restore_copy|Restaurar a copia de seguranza en liña
 restore_hint|Rexistrácheste cunha versión anterior? Restaura a túa copia de seguranza en liña.
+restore_name_help|O teu nome de usuario ou o ID completo da conta. Nun dispositivo onde aínda tes a sesión iniciada, toca o ID curto do perfil para copialo.
+set_password|Definir un contrasinal
 key_reminder|Garda o teu ficheiro de chave. Un teléfono novo precísao para iniciar sesión nesta conta.
 close|Pechar
 signed_in_as|Sesión iniciada como %s

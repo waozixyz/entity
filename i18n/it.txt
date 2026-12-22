@@ -36,6 +36,8 @@ username|Nome utente
 key_import|Importa file chiave
 restore_copy|Ripristina il backup online
 restore_hint|Ti sei registrato con una versione precedente? Ripristina il tuo backup online.
+restore_name_help|Il tuo nome utente o l'ID completo dell'account. Su un dispositivo in cui hai ancora effettuato l'accesso, tocca l'ID breve nel profilo per copiarlo.
+set_password|Imposta una parola d'ordine
 key_reminder|Salva il tuo file chiave. Un nuovo telefono ne ha bisogno per accedere a questo account.
 close|Chiudi
 signed_in_as|Accesso effettuato come %s

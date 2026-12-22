@@ -36,6 +36,8 @@ username|Korisničko ime
 key_import|Uvezi datoteku ključa
 restore_copy|Vrati mrežnu sigurnosnu kopiju
 restore_hint|Registrirali ste se starijom verzijom? Vratite svoju mrežnu sigurnosnu kopiju.
+restore_name_help|Vaše korisničko ime ili cijeli ID računa. Na uređaju na kojem ste još prijavljeni dodirnite kratki ID na profilu da ga kopirate.
+set_password|Postavi lozinku
 key_reminder|Spremite datoteku ključa. Novi telefon je treba za prijavu na ovaj račun.
 close|Zatvori
 signed_in_as|Prijavljeni ste kao %s

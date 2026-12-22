@@ -36,6 +36,8 @@ username|Nom d'usuari
 key_import|Importa un fitxer de clau
 restore_copy|Restaura la còpia de seguretat en línia
 restore_hint|T'has registrat amb una versió anterior? Restaura la teva còpia de seguretat en línia.
+restore_name_help|El teu nom d'usuari o l'ID complet del compte. En un dispositiu on encara tens la sessió iniciada, toca l'ID curt del perfil per copiar-lo.
+set_password|Defineix una contrasenya
 key_reminder|Desa el teu fitxer de clau. Un telèfon nou el necessita per iniciar sessió en aquest compte.
 close|Tanca
 signed_in_as|Has iniciat la sessió com a %s

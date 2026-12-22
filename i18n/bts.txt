@@ -36,6 +36,8 @@ username|Goran pangguna
 key_import|Impor file kunci
 restore_copy|Pulihkon cadangan online
 restore_hint|Mandaftar marhitei versi na lambin? Pulihkon cadangan online-mu.
+restore_name_help|Goran pangguna atap ID akun na lengkap. I piranti na lape masuk, tuktuk ID na pondok i profil laho manalin.
+set_password|Patugah sandi
 key_reminder|Simpan file kunci-mu. Telepon na baru porlu ai ase boi masuk hu akun on.
 close|Tutup
 signed_in_as|Domma masuk songon %s

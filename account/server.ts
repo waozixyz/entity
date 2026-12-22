@@ -141,6 +141,8 @@ export const originText = signal(""),
   importedId = signal(""),
   usernameLocked = signal(false),
   enrolledHere = signal(false),
+  /** The sign-up screen sets a password for the identity already here. */
+  settingPassword = signal(false),
   exporting = signal(false),
   /** The one password field shown in clear text; cleared on every screen. */
   revealedField = signal("");
@@ -300,6 +302,7 @@ export function connectServer(value: ServerServices) {
   serverAvailable.value = true;
   // New storage: read this device's server state on the next poll.
   followedOrigin = "\n";
+  enrolledNow.length = 0;
 }
 
 function preferredNode(): string {
@@ -311,7 +314,10 @@ function serverFile(owner: string): string {
   return "account-server." + owner + ".json";
 }
 
-function enrolledOrigins(owner: string): string[] {
+/** Owner and origin of each password set or used in this run. */
+const enrolledNow: string[] = [];
+
+function savedOrigins(owner: string): string[] {
   const provider = services;
   if (provider === undefined || !isHex(owner, 64)) {
     return [];
@@ -336,6 +342,19 @@ function enrolledOrigins(owner: string): string[] {
   return origins;
 }
 
+function enrolledOrigins(owner: string): string[] {
+  const origins = savedOrigins(owner);
+  // Storage settles writes later; until then a read misses them.
+  for (let i = 0; i < enrolledNow.length; i++) {
+    const entry = enrolledNow[i];
+    const origin = entry.slice(owner.length + 1);
+    if (entry.startsWith(owner + " ") && origins.indexOf(origin) < 0) {
+      origins.push(origin);
+    }
+  }
+  return origins;
+}
+
 // Remember that this identity has a password on `origin`; the node stays the
 // authority, this only chooses which actions the account screen offers.
 function markEnrolled(owner: string, origin: string) {
@@ -343,7 +362,10 @@ function markEnrolled(owner: string, origin: string) {
   if (provider === undefined) {
     return;
   }
-  const origins = enrolledOrigins(owner);
+  if (enrolledNow.indexOf(owner + " " + origin) < 0) {
+    enrolledNow.push(owner + " " + origin);
+  }
+  const origins = savedOrigins(owner);
   if (origins.indexOf(origin) >= 0) {
     return;
   }
@@ -509,6 +531,7 @@ export function openSignUp() {
   const alias = owner === "" ? "" : knownAlias(owner);
   nameText.value = alias;
   usernameLocked.value = alias !== "";
+  settingPassword.value = owner !== "";
 }
 
 export function openChangePassword() {

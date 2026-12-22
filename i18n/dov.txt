@@ -36,6 +36,8 @@ username|Zina lyakubelesya
 key_import|Leta fayela lya cijaluzyo
 restore_copy|Pilusya kopi yakacingetwa paindaneti
 restore_hint|Wakanyorwa ne version yakaluma? Pilusya kopi yako yakacingetwa paindaneti.
+restore_name_help|Zina lyako lyakubelesya naa ID ya akaunti yoonse. Pa cibelesyo ncomucili mukati, kanda ID iifwaafwi pa profile kuti mukopi.
+set_password|Bika pasiwedi
 key_reminder|Bamba fayilo ya kiyi yako. Foni mpya ilaiyanda kuti unjile mu akaunti eyi.
 close|Jala
 signed_in_as|Mwanjila kali %s

@@ -36,6 +36,8 @@ username|Nom d'utilisateur
 key_import|Importer un fichier de clé
 restore_copy|Restaurer la sauvegarde en ligne
 restore_hint|Inscrit avec une ancienne version? Restaurez votre sauvegarde en ligne.
+restore_name_help|Votre nom d'utilisateur ou l'identifiant complet du compte. Sur un appareil encore connecté, touchez l'identifiant court du profil pour le copier.
+set_password|Définir un mot de passe
 key_reminder|Enregistrez votre fichier de clé. Un nouveau téléphone en a besoin pour se connecter à ce compte.
 close|Fermer
 signed_in_as|Connecté en tant que %s

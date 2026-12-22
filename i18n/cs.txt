@@ -36,6 +36,8 @@ username|Uživatelské jméno
 key_import|Importovat soubor s klíčem
 restore_copy|Obnovit online zálohu
 restore_hint|Registrovali jste se ve starší verzi? Obnovte svou online zálohu.
+restore_name_help|Vaše uživatelské jméno nebo celé ID účtu. Na zařízení, kde jste stále přihlášeni, ho zkopírujete klepnutím na krátké ID v profilu.
+set_password|Nastavit heslo
 key_reminder|Uložte si soubor s klíčem. Nový telefon ho potřebuje k přihlášení do tohoto účtu.
 close|Zavřít
 signed_in_as|Přihlášeno jako %s

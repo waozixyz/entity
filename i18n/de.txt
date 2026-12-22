@@ -36,6 +36,8 @@ username|Benutzername
 key_import|Schlüsseldatei importieren
 restore_copy|Online-Sicherung wiederherstellen
 restore_hint|Mit einer älteren Version registriert? Stelle deine Online-Sicherung wieder her.
+restore_name_help|Dein Benutzername oder die vollständige Konto-ID. Auf einem Gerät, auf dem du noch angemeldet bist, tippe im Profil auf die kurze ID, um sie zu kopieren.
+set_password|Passwort festlegen
 key_reminder|Speichere deine Schlüsseldatei. Ein neues Telefon braucht sie, um sich bei diesem Konto anzumelden.
 close|Schließen
 signed_in_as|Angemeldet als %s

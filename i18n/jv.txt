@@ -36,6 +36,8 @@ username|Jeneng panganggo
 key_import|Impor file kunci
 restore_copy|Pulihake serep online
 restore_hint|Ndaftar nganggo versi lawas? Pulihake serep online sampeyan.
+restore_name_help|Jeneng panganggo utawa ID akun lengkap. Ing piranti sing isih mlebu, tutul ID cekak ing profil kanggo nyalin.
+set_password|Setel tembung sandhi
 key_reminder|Simpen file kunci sampeyan. Telpon anyar butuh iku kanggo mlebu menyang akun iki.
 close|Tutup
 signed_in_as|Mlebu minangka %s

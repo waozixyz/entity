@@ -36,6 +36,8 @@ username|Zãla ƒe ŋkɔ
 key_import|Tsɔ safui faɛl va
 restore_copy|Gbugbɔ kɔpi si le Internet dzi la ɖo
 restore_hint|Èŋlɔ wò ŋkɔ kple tɔtrɔ xoxo aɖea? Gbugbɔ wò kɔpi si le Internet dzi la ɖo.
+restore_name_help|Wò zãla ƒe ŋkɔ alo akɔntabubu ƒe ID blibo. Le mɔ̃ si dzi nèle ko la dzi, zi ID kpui si le profile dzi la dzi nàkɔe.
+set_password|Ɖo nyagbe ɣaɣla
 key_reminder|Dzra wò safui faɛl la ɖo. Fon yeye hiãe be wòage ɖe akɔnta sia me.
 close|Tu
 signed_in_as|Ège ɖe eme abe %s ene

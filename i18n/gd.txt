@@ -36,6 +36,8 @@ username|Ainm-cleachdaiche
 key_import|Ion-phortaich faidhle iuchrach
 restore_copy|Aisig an lethbhreac-glèidhidh air loidhne
 restore_hint|An do chlàraich thu le tionndadh nas sine? Aisig an lethbhreac-glèidhidh air loidhne agad.
+restore_name_help|D' ainm-cleachdaiche no ID slàn a' chunntais. Air uidheam far a bheil thu fhathast air do chlàradh a-steach, thoir gnogag air an ID ghoirid sa phròifil airson lethbhreac a dhèanamh dheth.
+set_password|Suidhich facal-faire
 key_reminder|Sàbhail am faidhle iuchrach agad. Feumaidh fòn ùr e gus clàradh a-steach dhan chunntas seo.
 close|Dùin
 signed_in_as|Air clàradh a-steach mar %s

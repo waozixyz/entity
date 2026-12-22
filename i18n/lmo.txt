@@ -36,6 +36,8 @@ username|Nom d'utent
 key_import|Importa el file de la ciav
 restore_copy|Ripristina la copia de segureza in linea
 restore_hint|Te se registraa cont una version pussee vegia? Ripristina la toa copia de segureza in linea.
+restore_name_help|El tò nom d'utent o l'ID cumplet del cunt. Sù un dispusitiv indove te seet anmò dent, tòca l'ID curt in del profil per copiàl.
+set_password|Imposta una password
 key_reminder|Salva el tò file de la ciav. Un telefon noeuv el gh'ha bisogn per vegnì dent in quest cunt.
 close|Sara
 signed_in_as|Intraa 'me %s

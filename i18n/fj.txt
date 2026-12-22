@@ -36,6 +36,8 @@ username|Yaca ni vakayagataki
 key_import|Kauta mai na faile ni ki
 restore_copy|Vakalesuya mai na ilavelave e na initaneti
 restore_hint|O a vola na yacamu ena dua na version makawa? Vakalesuya mai na nomu ilavelave e na initaneti.
+restore_name_help|Nomu yaca ni vakayagataki se na ID taucoko ni akaude. Ena misini o se curu tiko kina, tabaka na ID lekaleka ena profile mo lavetaka.
+set_password|Tuvanaka e dua na vosanicuru
 key_reminder|Maroroya na nomu key file. E gadreva na talevoni vou me curu kina akaunti oqo.
 close|Sogota
 signed_in_as|O curu me vaka %s

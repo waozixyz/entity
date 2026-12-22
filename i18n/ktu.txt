@@ -36,6 +36,8 @@ username|Zina ya musadi
 key_import|Kotisa fichier ya fungula
 restore_copy|Vutula kopi ya kubumba na internet
 restore_hint|Nge sonikaka zina na version ya ntama? Vutula kopi na nge ya kubumba na internet.
+restore_name_help|Zina na nge ya musadi to ID ya konti ya mvimba. Na kima ya nge ke kota ntete, finda ID ya nkufi na profil sambu na kusala kopi.
+set_password|Tula mot de passe
 key_reminder|Bumbisa fisye ya nsapi na nge. Telefone ya mpa ke zola yo sambu na kukota na kompte yai.
 close|Kanga
 signed_in_as|Nge me kota bonso %s

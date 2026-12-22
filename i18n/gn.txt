@@ -36,6 +36,8 @@ username|Puruhára réra
 key_import|Egueru ñemboty marandurenda
 restore_copy|Emoĩjey ñongatuha internet-pe
 restore_hint|Rerehenói tembiapo tujavéva rupive? Emoĩjey ne ñongatuha internet-pe.
+restore_name_help|Nde puruhára réra térã cuenta ID tuichakue. Pe mba’e’okápe reikéva gueteri, eikutu ID mbykymi perfil-pe ekopia hag̃ua.
+set_password|Emoĩ ñe’ẽñemi
 key_reminder|Eñongatu ne llave archivo. Pumbyry pyahu oikotevẽ chupe oike hag̃ua ko cuenta-pe.
 close|Mboty
 signed_in_as|Ne'ẽmba ne rérape %s

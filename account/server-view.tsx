@@ -55,6 +55,7 @@ import {
   submitKeyPassword,
   submitSignIn,
   submitSignUp,
+  settingPassword,
   usernameLocked
 } from "./server";
 
@@ -194,7 +195,7 @@ function title(locale: number): string {
     "pair-show": "add_device",
     "pair-scan": "pair_device"
   };
-  const key = keys[screen];
+  const key = screen === "sign-up" && settingPassword.value ? "set_password" : keys[screen];
   return t(locale, key !== undefined ? key : "account");
 }
 
@@ -373,6 +374,9 @@ export function ServerDialog(props: { locale: () => number }) {
               autocomplete="username"
               maxlength={128}
             />
+            <p id="entity-restore-name-help" className="entity-field-help">
+              {t(props.locale(), "restore_name_help")}
+            </p>
             <PasswordField
               id="entity-restore-password"
               label={() => t(props.locale(), "password")}
@@ -711,7 +715,7 @@ export function ServerDialog(props: { locale: () => number }) {
             disabled={busy() || nameText.value === "" || passwordInput.value === ""}
             onClick={submitSignUp}
           >
-            {t(props.locale(), "account_create")}
+            {t(props.locale(), settingPassword.value ? "set_password" : "account_create")}
           </button>
           <button
             id="entity-server-need-key"

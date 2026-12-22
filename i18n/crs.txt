@@ -36,6 +36,8 @@ username|Non itilizater
 key_import|Enport fiser lakle
 restore_copy|Restor kopi sovgard lo Internet
 restore_hint|Ou ti enskri avek en vyen versyon? Restor ou kopi sovgard lo Internet.
+restore_name_help|Ou non itilizater oubyen ID kont konplet. Lo en aparey kot ou ankor konekte, tap ID kourt lo profil pour kopye.
+set_password|Met en modpas
 key_reminder|Sov ou fisye lakle. En nouvo telefonn i bezwen li pour konnekte avek sa kont.
 close|Ferme
 signed_in_as|Ou'n konekte konman %s

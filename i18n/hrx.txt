@@ -36,6 +36,8 @@ username|Benutzernoome
 key_import|Schlüsseldatei importiere
 restore_copy|Online-Sicherung zurückhole
 restore_hint|Mit en älterer Version reschistriert? Hol tein Online-Sicherung zurück.
+restore_name_help|Dei Benutzernoome orrer die ganze Konto-ID. Uff me Gereet, wo du noch aangemeld bischt, tipp im Profil uff die korze ID, for se zu kopiere.
+set_password|Passwort festleche
 key_reminder|Speicher tein Schlüsseldatei. En neies Telefon praucht se for in tem Konto inzuloge.
 close|Zumache
 signed_in_as|Ingeloggt als %s

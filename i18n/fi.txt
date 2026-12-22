@@ -36,6 +36,8 @@ username|Käyttäjänimi
 key_import|Tuo avaintiedosto
 restore_copy|Palauta verkkovarmuuskopio
 restore_hint|Rekisteröidyitkö vanhemmalla versiolla? Palauta verkkovarmuuskopiosi.
+restore_name_help|Käyttäjänimesi tai tilin koko tunnus. Laitteella, jolla olet vielä kirjautuneena, kopioi se napauttamalla profiilin lyhyttä tunnusta.
+set_password|Aseta salasana
 key_reminder|Tallenna avaintiedostosi. Uusi puhelin tarvitsee sen kirjautuakseen tälle tilille.
 close|Sulje
 signed_in_as|Kirjauduttu käyttäjänä %s
