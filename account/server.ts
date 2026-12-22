@@ -143,7 +143,10 @@ export const pinInput = signal(""),
   pinConfirmInput = signal(""),
   pinAvailable = signal(false),
   pinEnabled = signal(false),
-  pinFailures = signal(0);
+  pinFailures = signal(0),
+  /** Set once the key file was saved during this PIN setup. Five wrong PINs
+   * remove the key from the device, so a PIN needs the file first. */
+  pinKeySaved = signal(false);
 /** Local device pairing: the code to show, the six digits both screens
  * compare, the exchange state, the pasted code and the camera preview. */
 export const pairCode = signal(""),
@@ -1161,7 +1164,7 @@ export function exportKey(picker: Picker) {
   saveKey(provider, picker);
 }
 
-function saveKey(provider: ServerServices, picker: Picker) {
+function saveKey(provider: ServerServices, picker: Picker, mode = "export") {
   const key = selectedKeys();
   const text = key === undefined ? undefined : writeRecovery(key);
   if (key === undefined || text === undefined) {
@@ -1174,7 +1177,7 @@ function saveKey(provider: ServerServices, picker: Picker) {
   const started = provider.files.saveText(picker, name, text);
   if (started.state === "started") {
     fileId = started.id;
-    fileMode = "export";
+    fileMode = mode;
     exporting.value = true;
   } else if (started.state === "error") {
     fail(started.error);
@@ -1630,6 +1633,14 @@ function pollFile(provider: ServerServices): boolean {
     cancelAccount();
     return true;
   }
+  if (mode === "pin-export") {
+    // The PIN setup screen stays open; only a saved file enables the PIN.
+    if (result.state === "done") {
+      pinKeySaved.value = true;
+      serverNotice.value = "key_saved";
+    }
+    return true;
+  }
   if (result.state === "cancelled") {
     if (serverScreen.value === "import") {
       cancelAccount();
@@ -1815,7 +1826,17 @@ export function openUnlock() {
 export function openPin() {
   if (open(pinEnabled.value ? "pin-change" : "pin-setup")) {
     afterUnlock = "";
+    pinKeySaved.value = false;
   }
+}
+
+/** Saves the key file from the PIN setup screen, which stays open. */
+export function exportKeyForPin(picker: Picker) {
+  const provider = services;
+  if (provider === undefined || fileId || serverScreen.value !== "pin-setup") {
+    return;
+  }
+  saveKey(provider, picker, "pin-export");
 }
 
 function pinChange(start: () => AccountOperation, done: () => void) {
@@ -1857,6 +1878,9 @@ function pollPin(): boolean {
 export function submitPinSetup() {
   const selected = session;
   if (selected === undefined || !current() || serverBusy.value || serverScreen.value !== "pin-setup") {
+    return;
+  }
+  if (!pinKeySaved.value) {
     return;
   }
   if (!validPin(pinNewInput.value)) {

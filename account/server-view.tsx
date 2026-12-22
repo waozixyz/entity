@@ -22,6 +22,8 @@ import {
   closeServer,
   codeInput,
   disablePin,
+  exportKeyForPin,
+  pinKeySaved,
   forgotPin,
   pinConfirmInput,
   pinFailures,
@@ -79,6 +81,7 @@ const errorKeys: { [error: string]: string } = {
   read: "account_read_error",
   "pin-format": "error_pin_format",
   "pin-mismatch": "error_pin_mismatch",
+  "pin-attempt": "account_write_error",
   device: "error_device",
   locked: "locked_message",
   "pair-code": "error_pair_code",
@@ -431,6 +434,16 @@ export function ServerDialog(props: { locale: () => number }) {
           <p when={screen("sign-out")()}>{t(props.locale(), "sign_out_kept")}</p>
           <div className="entity-server-form" when={screen("pin-setup")()}>
             <p>{t(props.locale(), "pin_intro")}</p>
+            <button
+              id="entity-pin-export"
+              className="mui-filled"
+              when={!pinKeySaved.value}
+              disabled={busy()}
+              onClick={() => exportKeyForPin(keyPicker(props.locale(), true))}
+            >
+              {t(props.locale(), "export_key")}
+            </button>
+            <p when={pinKeySaved.value}>{t(props.locale(), "key_saved")}</p>
             <PasswordField
               id="entity-pin-new"
               label={() => t(props.locale(), "pin")}
@@ -698,7 +711,12 @@ export function ServerDialog(props: { locale: () => number }) {
             id="entity-pin-set"
             className="mui-filled"
             when={screen("pin-setup")()}
-            disabled={busy() || pinNewInput.value === "" || pinConfirmInput.value === ""}
+            disabled={
+              busy() ||
+              !pinKeySaved.value ||
+              pinNewInput.value === "" ||
+              pinConfirmInput.value === ""
+            }
             onClick={submitPinSetup}
           >
             {t(props.locale(), "set_pin")}

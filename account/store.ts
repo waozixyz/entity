@@ -662,18 +662,14 @@ export function accountStore(
     );
   }
 
-  // Counts a wrong PIN; the last allowed failure removes the protected key.
-  function wrongPin(pinned: PinRecord): AccountOperation {
-    const failures = pinned.failures + 1;
-    const owner = pinned.owner;
+  // A wrong PIN whose raised count is already stored. The last allowed
+  // failure removes the protected key; profiles and records stay.
+  function wrongPin(counted: PinRecord): AccountOperation {
+    const owner = counted.owner;
     verified = "";
     unlocked = undefined;
-    if (failures < pinAttempts) {
-      const text = withFailures(pinned, failures);
-      return sequence(owner, [() => storage.writeIf(pinFile, text, pinned.version)], () => ({
-        ok: false,
-        error: "pin"
-      }));
+    if (counted.failures < pinAttempts) {
+      return { poll: () => ({ ok: false, error: "pin" }) };
     }
     const steps: (() => DocumentWrite | undefined)[] = [];
     const saved = storage.read("account.key");
@@ -688,8 +684,45 @@ export function accountStore(
         steps.push(() => removal);
       }
     }
-    steps.push(() => storage.removeIf(pinFile, pinned.version));
+    steps.push(() => storage.removeIf(pinFile, counted.version));
     return sequence(owner, steps, () => ({ ok: false, error: "pin-locked" }));
+  }
+
+  // Every PIN entry first stores its raised failure count, conditional on the
+  // record it read, and only then compares. Quitting mid-check never returns
+  // an attempt, and two entries at once cannot share one. A record already at
+  // the limit, from an entry interrupted before its comparison, locks out.
+  function attempt(
+    pinned: PinRecord,
+    entered: string,
+    matched: (counted: PinRecord) => AccountOperation
+  ): AccountOperation {
+    if (pinned.failures >= pinAttempts) {
+      return wrongPin(pinned);
+    }
+    const failures = pinned.failures + 1;
+    const reserved = withFailures(pinned, failures);
+    const counting = sequence(pinned.owner, [
+      () => storage.writeIf(pinFile, reserved, pinned.version)
+    ]);
+    let next: AccountOperation | undefined;
+    return {
+      poll: () => {
+        if (next === undefined) {
+          const counted = counting.poll();
+          if (counted === undefined) {
+            return undefined;
+          }
+          if (!counted.ok) {
+            verified = "";
+            return { ok: false, error: counted.error === "changed" ? "changed" : "pin-attempt" };
+          }
+          const record = { ...pinned, failures, version: { text: reserved } };
+          next = pinMatches(pinned, entered) ? matched(record) : wrongPin(record);
+        }
+        return next.poll();
+      }
+    };
   }
 
   function unlock(entered: string): AccountOperation {
@@ -703,15 +736,16 @@ export function accountStore(
     if (pinned.hash === "") {
       return rejectedAccount("device");
     }
-    if (!pinMatches(pinned, entered)) {
-      return wrongPin(pinned);
-    }
-    verified = pinned.owner;
-    if (pinned.failures === 0) {
-      return { poll: () => ({ ok: true, owner: pinned.owner }) };
-    }
-    const text = withFailures(pinned, 0);
-    return sequence(pinned.owner, [() => storage.writeIf(pinFile, text, pinned.version)]);
+    return attempt(pinned, entered, (counted) =>
+      sequence(
+        counted.owner,
+        [() => storage.writeIf(pinFile, withFailures(counted, 0), counted.version)],
+        () => {
+          verified = counted.owner;
+          return { ok: true, owner: counted.owner };
+        }
+      )
+    );
   }
 
   function changePin(entered: string, next: string): AccountOperation {
@@ -725,15 +759,16 @@ export function accountStore(
     if (!validPin(next)) {
       return rejectedAccount("pin-format");
     }
-    if (!pinMatches(pinned, entered)) {
-      return wrongPin(pinned);
-    }
     const record = pinText(pinned.owner, next, 0, vault);
     if (record === undefined) {
       return rejectedAccount("device");
     }
-    verified = pinned.owner;
-    return sequence(pinned.owner, [() => storage.writeIf(pinFile, record, pinned.version)]);
+    return attempt(pinned, entered, (counted) =>
+      sequence(counted.owner, [() => storage.writeIf(pinFile, record, counted.version)], () => {
+        verified = counted.owner;
+        return { ok: true, owner: counted.owner };
+      })
+    );
   }
 
   // Turning the PIN off stores the selected key as a plain recovery document
@@ -746,28 +781,28 @@ export function accountStore(
     if (pinned.owner === "" || pinned.hash === "") {
       return rejectedAccount("device");
     }
-    if (!pinMatches(pinned, entered)) {
-      return wrongPin(pinned);
-    }
-    verified = pinned.owner;
-    const current = readSelection();
-    if (!current.ok) {
-      return rejectedAccount(current.error);
-    }
-    const steps: (() => DocumentWrite | undefined)[] = [];
-    if (current.keys !== undefined && current.keys.accountId === pinned.owner) {
-      const plain = writeRecovery({ keys: current.keys, context: current.context });
-      if (plain === undefined) {
-        return rejectedAccount("format");
+    return attempt(pinned, entered, (counted) => {
+      // The selected key opens only after the PIN matched.
+      verified = counted.owner;
+      const current = readSelection();
+      if (!current.ok) {
+        return rejectedAccount(current.error);
       }
-      const keyVersion = current.version;
-      steps.push(() => storage.writeIf("account.key", plain, keyVersion));
-    }
-    steps.push(() => storage.removeIf(pinFile, pinned.version));
-    return sequence(pinned.owner, steps, () => {
-      verified = "";
-      unlocked = undefined;
-      return { ok: true, owner: pinned.owner };
+      const steps: (() => DocumentWrite | undefined)[] = [];
+      if (current.keys !== undefined && current.keys.accountId === counted.owner) {
+        const plain = writeRecovery({ keys: current.keys, context: current.context });
+        if (plain === undefined) {
+          return rejectedAccount("format");
+        }
+        const keyVersion = current.version;
+        steps.push(() => storage.writeIf("account.key", plain, keyVersion));
+      }
+      steps.push(() => storage.removeIf(pinFile, counted.version));
+      return sequence(counted.owner, steps, () => {
+        verified = "";
+        unlocked = undefined;
+        return { ok: true, owner: counted.owner };
+      });
     });
   }
 

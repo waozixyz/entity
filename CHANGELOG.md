@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A PIN entry is counted before it is checked, so quitting never gives an attempt back.
+- Setting a device PIN first saves the key file, which five wrong PINs require.
 - Read the account and profile files again only after they changed.
 - Account, pairing, node, Dew and wallet statuses are toasts at the top right, without loading text.
 - Create an account or sign in with a server password. A new device also needs the account's key file, and 2FA still applies.

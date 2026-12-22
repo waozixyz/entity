@@ -22,7 +22,7 @@ import { startPairing } from "./account/pairing/api";
 import type { PairingOperation } from "./account/pairing/api";
 import { keyFileKind, openKeyFile } from "./account/key-file";
 import { keyFormats } from "./tests/key-formats";
-import type { AccountStore } from "./account/store";
+import type { AccountChange, AccountStore } from "./account/store";
 import {
   accountLocked,
   accountOwner,
@@ -45,12 +45,14 @@ import {
   pairState,
   submitPairCode,
   disablePin,
+  exportKeyForPin,
   forgotPin,
   openPin,
   openUnlock,
   pinConfirmInput,
   pinEnabled,
   pinInput,
+  pinKeySaved,
   pinNewInput,
   submitPinChange,
   submitPinSetup,
@@ -811,10 +813,37 @@ function oldServer() {
   node.capability = true;
 }
 
+// Five wrong PINs remove the key from the device, so PIN setup saves the
+// key file first and only then accepts a PIN.
+function saveKeyForPin(owner: AccountKeys) {
+  saved = "";
+  exportKeyForPin(picker);
+  settle();
+  check(pinKeySaved.value, "key file saved for the PIN");
+  const file = readRecovery(saved, keys);
+  check(file.ok && file.recovery.keys.accountId === owner.accountId, "the saved file is this account's key");
+  serverNotice.value = "";
+}
+
+// A restart: the same files, a new store and a new account state.
+function restart() {
+  store = accountStore(storage, keys, vault);
+  connectAccounts(store);
+  refreshAccount();
+  settle();
+}
+
 function pinFlows(owner: AccountKeys) {
   // Set: the key is sealed on disk and stays usable in this process.
   openPin();
   check(serverScreen.value === "pin-setup", "PIN setup opens");
+  pinNewInput.value = "4826";
+  pinConfirmInput.value = "4826";
+  submitPinSetup();
+  settle();
+  check(storage.files["account-pin.json"] === undefined && !pinEnabled.value,
+    "no PIN before the key file is saved");
+  saveKeyForPin(owner);
   pinNewInput.value = "12";
   pinConfirmInput.value = "12";
   submitPinSetup();
@@ -865,6 +894,7 @@ function pinFlows(owner: AccountKeys) {
   check(storage.files["account-pin.json"] === undefined, "PIN removed");
   // A PIN survives sign-out and guards the retained key.
   openPin();
+  saveKeyForPin(owner);
   pinNewInput.value = "2468";
   pinConfirmInput.value = "2468";
   submitPinSetup();
@@ -903,6 +933,7 @@ function pinFlows(owner: AccountKeys) {
   check(!accountLocked.value && readRecovery(storage.files["account.key"], keys).ok, "file key");
   // Five wrong PINs remove the protected key; profiles and records stay.
   openPin();
+  saveKeyForPin(owner);
   pinNewInput.value = "9999";
   pinConfirmInput.value = "9999";
   submitPinSetup();
@@ -913,10 +944,15 @@ function pinFlows(owner: AccountKeys) {
   refreshAccount();
   settle();
   for (let i = 0; i < 5; i++) {
+    // Each count is stored before its comparison, so restarts keep it.
+    restart();
     openUnlock();
     pinInput.value = "1111";
     submitUnlock();
     settle();
+    if (i < 4) {
+      check(store.pin().failures === i + 1, "count kept across restarts: " + store.pin().failures);
+    }
   }
   check(notice() === "pin_locked", "locked out");
   serverNotice.value = "";
@@ -924,6 +960,110 @@ function pinFlows(owner: AccountKeys) {
   check(storage.files["account-pin.json"] === undefined, "PIN removed after lockout");
   check(storage.files["entity-record.sample"] === "kept", "records kept");
   check(accountOwner.value === "", "device needs the key file again");
+}
+
+function run(operation: { poll: () => AccountChange | undefined }): AccountChange {
+  for (let i = 0; i < 1000; i++) {
+    const result = operation.poll();
+    if (result !== undefined) {
+      return result;
+    }
+  }
+  throw new Error("operation did not finish");
+}
+
+// PIN files that fail, or commit while their result never arrives: the app
+// quitting right after the raised count was stored.
+function pinTrap(base: RemovableDocuments & { files: { [name: string]: string } }) {
+  const trap = { mode: "" };
+  const wrapped = {
+    files: base.files,
+    ready: base.ready,
+    failed: base.failed,
+    read: base.read,
+    write: base.write,
+    remove: base.remove,
+    removeIf: base.removeIf,
+    writeIf: (name: string, text: string, expected: { missing?: boolean; text?: string }) => {
+      if (name === "account-pin.json" && trap.mode === "fail") {
+        return { done: () => false, failed: () => true, conflict: () => false };
+      }
+      const write = base.writeIf(name, text, expected);
+      if (name === "account-pin.json" && trap.mode === "quit") {
+        return { done: () => false, failed: () => false, conflict: () => false };
+      }
+      return write;
+    }
+  };
+  return { trap, storage: wrapped };
+}
+
+function pinAttemptChecks(owner: AccountKeys) {
+  const trapped = pinTrap(storage);
+  let pins = accountStore(trapped.storage, keys, vault);
+  check(run(pins.setPin(owner.accountId, "5172")).ok, "PIN for the attempt checks");
+  pins.lock();
+  // Quit after the raised count is stored, before the comparison.
+  trapped.trap.mode = "quit";
+  const quitting = pins.unlock("5172");
+  check(quitting.poll() === undefined, "the entry waits for its count");
+  check(!pins.pin().unlocked, "nothing opens before the comparison");
+  trapped.trap.mode = "";
+  pins = accountStore(trapped.storage, keys, vault);
+  check(pins.pin().failures === 1, "the interrupted entry stays counted");
+  // A failed count write: no comparison and a named error.
+  trapped.trap.mode = "fail";
+  const failed = run(pins.unlock("5172"));
+  check(!failed.ok && failed.error === "pin-attempt", "failed count write: " + JSON.stringify(failed));
+  check(pins.pin().failures === 1 && !pins.pin().unlocked, "no comparison without the count");
+  trapped.trap.mode = "";
+  // Two entries at once cannot share one attempt.
+  const first = pins.unlock("0000"),
+    second = pins.unlock("5172");
+  const a = run(first),
+    b = run(second);
+  check(!a.ok && a.error === "pin", "first entry counted: " + JSON.stringify(a));
+  check(!b.ok && b.error === "changed", "second entry refused: " + JSON.stringify(b));
+  check(pins.pin().failures === 2, "one attempt each");
+  // Changing or turning off the PIN counts the same way.
+  check(!run(pins.changePin("0000", "8642")).ok && pins.pin().failures === 3, "wrong PIN on change counted");
+  check(run(pins.unlock("5172")).ok && pins.pin().failures === 0, "the right PIN resets the count");
+  check(run(pins.disablePin("5172")).ok && storage.files["account-pin.json"] === undefined, "PIN off");
+  check(readRecovery(storage.files["account.key"], keys).ok, "plain key again");
+  restart();
+}
+
+// Breeze 2.2.0 (Entity bd3c47a, mesh 6a44594) kept a signed-in identity as
+// account.key in the same recovery format, beside accounts.json, its profile,
+// the sync device key and its records. After the update the identity must stay
+// selected and syncing, without any prompt, and every one of those files must
+// stay as it was.
+function releasedFiles(): { [name: string]: string } {
+  const released = ["account.key", "accounts.json", "device.mldsa44.key", "entity-record.sample"];
+  const old: { [name: string]: string } = {};
+  for (const name in storage.files) {
+    if (released.indexOf(name) >= 0 || (name.startsWith("entity.") && name.endsWith(".json"))) {
+      old[name] = storage.files[name];
+    }
+  }
+  return old;
+}
+
+function upgradeFrom220(owner: AccountKeys, old: { [name: string]: string }) {
+  check(old["account.key"] !== undefined && old["entity." + owner.accountId + ".json"] !== undefined,
+    "2.2.0 key and profile present: " + Object.keys(old).join(","));
+  device();
+  for (const name in old) {
+    storage.files[name] = old[name];
+  }
+  refreshAccount();
+  settle();
+  check(accountOwner.value === owner.accountId, "2.2.0 identity still selected");
+  check(!accountLocked.value && serverScreen.value === "", "no PIN or sign-in prompt");
+  check(syncScope() !== undefined, "sync continues after the update");
+  for (const name in old) {
+    check(storage.files[name] === old[name], "2.2.0 file unchanged: " + name);
+  }
 }
 
 function openFile(text: string, password: string) {
@@ -1161,9 +1301,14 @@ export function main(): void {
   settle();
   confirmImport();
   settle();
+  check(accountOwner.value === owner.accountId, "the key file brings the account back");
+  check(storage.files["entity-record.sample"] === "kept", "local records kept after the lockout");
+  pinAttemptChecks(owner);
+  const signedIn220 = releasedFiles();
   offlineSignOut(owner);
   pairDuringSignIn(owner);
   pairFromGuest(owner);
   oldServer();
+  upgradeFrom220(owner, signedIn220);
   print("PASS Entity account management flows");
 }
