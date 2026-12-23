@@ -63,7 +63,7 @@ dew_monero_only|Monero(XMR) 메인넷 전용입니다.
 dew_payment_method|결제 방법
 dew_other_coins|다른 코인
 dew_bitcoin_only|Bitcoin(BTC) 메인넷 전용입니다. Lightning이나 다른 네트워크를 사용하지 마세요.
-dew_direct_topup_help|이 주소는 계정의 수신 주소입니다. 최소 금액을 초과하는 금액을 보내면 %s회 확인 후 Dew가 자동 적립됩니다. 선택한 Dew 금액은 송금 예상액입니다.
+dew_direct_topup_help|이 주소는 계정의 수신 주소입니다. %s회 확인 후, 결제가 처음 감지된 시점의 환율로 Dew가 적립됩니다.
 dew_open_wallet|지갑 열기
 dew_coin_rate|%s = %s Dew
 dew_deposit_credited|적립됨

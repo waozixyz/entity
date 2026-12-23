@@ -63,7 +63,7 @@ dew_monero_only|Solo la red principal de Monero (XMR).
 dew_payment_method|Método de pago
 dew_other_coins|Otras monedas
 dew_bitcoin_only|Solo la red principal de Bitcoin (BTC): no uses Lightning ni otras redes.
-dew_direct_topup_help|Esta es la dirección de recepción de tu cuenta. Envía cualquier importe superior al mínimo; Dew se acredita automáticamente tras %s confirmaciones. El importe Dew seleccionado es una estimación de la transferencia.
+dew_direct_topup_help|Esta es la dirección de recepción de tu cuenta. Dew se acredita tras %s confirmaciones, al tipo de cambio del momento en que se detecta el pago.
 dew_open_wallet|Abrir cartera
 dew_coin_rate|%s = %s Dew
 dew_deposit_credited|Acreditado

@@ -63,7 +63,7 @@ dew_monero_only|Только основная сеть Monero (XMR).
 dew_payment_method|Способ оплаты
 dew_other_coins|Другие валюты
 dew_bitcoin_only|Только основная сеть Bitcoin (BTC) — не используй Lightning или другие сети.
-dew_direct_topup_help|Это адрес получения для твоего аккаунта. Отправь любую сумму выше минимума; Dew зачислится автоматически после %s подтверждений. Выбранная сумма Dew — оценка перевода.
+dew_direct_topup_help|Это адрес получения для твоего аккаунта. Dew зачислится после %s подтверждений по курсу на момент обнаружения платежа.
 dew_open_wallet|Открыть кошелёк
 dew_coin_rate|%s = %s Dew
 dew_deposit_credited|Зачислено

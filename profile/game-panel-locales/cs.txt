@@ -63,7 +63,7 @@ dew_monero_only|Pouze hlavní síť Monero (XMR).
 dew_payment_method|Způsob platby
 dew_other_coins|Ostatní měny
 dew_bitcoin_only|Pouze hlavní síť Bitcoin (BTC) — nepoužívej Lightning ani jiné sítě.
-dew_direct_topup_help|Toto je přijímací adresa tvého účtu. Pošli libovolnou částku nad minimum; Dew se připíše automaticky po %s potvrzeních. Vybraná částka Dew je odhad převodu.
+dew_direct_topup_help|Toto je přijímací adresa tvého účtu. Dew se připíše po %s potvrzeních podle směnného kurzu v okamžiku, kdy je platba poprvé zaznamenána.
 dew_open_wallet|Otevřít peněženku
 dew_coin_rate|%s = %s Dew
 dew_deposit_credited|Připsáno

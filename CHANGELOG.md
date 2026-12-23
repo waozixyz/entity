@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Dew can be bought with Bitcoin beside Monero, with exact amounts and codes; a minimum shows only where the server has one.
 - Button labels stay as written instead of turning into capitals.
 - "Key saved" in the PIN setup is only a toast.
 - "Import key file" can choose a saved .key file on Android again.
