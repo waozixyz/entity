@@ -34,7 +34,8 @@ import {
   sealEntityRecord
 } from "../account/encrypted/entity";
 import { decodeUtf8, encodeUtf8 } from "ziran/text/utf8";
-import { formatUtc, parseUtc } from "ziran/time/utc";
+import { parseRfc3339 } from "ziran/time/rfc3339";
+import { formatUtc } from "ziran/time/utc";
 import { appearanceId, appearanceSchema } from "../appearance";
 import type { Profile } from "./model";
 import type { ProfileStore, ProfileWrite } from "./store";
@@ -116,6 +117,8 @@ interface SyncState {
   games: { [id: string]: string };
   best: { [id: string]: number };
   levels: { [id: string]: number };
+  /** Set by versions that read the server's level times; earlier ones skipped every level. */
+  levelsRead: true;
   previouslyPulled?: true;
   registered?: RegistrationHint;
 }
@@ -185,7 +188,8 @@ function freshState(origin: string): SyncState {
     unlocks: 0,
     games: {},
     best: {},
-    levels: {}
+    levels: {},
+    levelsRead: true
   };
 }
 
@@ -235,7 +239,8 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
     unlocks,
     games: {},
     best: {},
-    levels: {}
+    levels: {},
+    levelsRead: true
   };
   if (isObject(v.games)) {
     const ids = Object.keys(v.games);
@@ -269,7 +274,12 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
       }
     }
   }
-  if (!isObject(v.games) || !isObject(v.best) || !isObject(v.levels)) {
+  if (
+    !isObject(v.games) ||
+    !isObject(v.best) ||
+    !isObject(v.levels) ||
+    v.levelsRead !== true
+  ) {
     // An older version skipped these records. Pull them once from the beginning
     // before acknowledging this device's own on the shared account.
     result.since = 0;
@@ -661,7 +671,7 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
         item.key_id === "entity-v1"
       ) {
         const changed =
-          typeof item.updated_at === "string" ? parseUtc(item.updated_at) : 0;
+          typeof item.updated_at === "string" ? parseRfc3339(item.updated_at) : 0;
         if (!(
           changed > 0 &&
           changed <= 9007199254740991 &&

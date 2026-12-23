@@ -144,6 +144,7 @@ def main():
                 print("PASS only released appearance/details IDs written; legacy details ID remains read only")
 
                 best_moves(root, origin, devices, document, run)
+                late_games(devices, run)
             finally:
                 node.terminate()
                 try:
@@ -153,6 +154,48 @@ def main():
                     node.communicate()
                     raise
                 assert node.returncode == 0, errors[-2000:]
+
+
+def late_games(devices, run):
+    """The old device played and drew levels offline; the new one sent its own first."""
+    old, new = devices
+    first, second, third, fourth = ("%032x" % number for number in range(1, 5))
+    run(old, "sync", level={"id": first, "name": "shared"})
+    run(old, "sync", level={"id": second, "name": "to delete"})
+    for _ in range(2):
+        shared = run(new, "sync")
+    assert set(shared["levels"]) == {first, second}, shared
+    # Offline on the old device: an edit of each shared level, a new one, and progress.
+    run(old, "inspect", level={"id": first, "name": "old edit"})
+    run(old, "inspect", level={"id": second, "name": "old edit"})
+    run(old, "inspect", level={"id": third, "name": "only old"}, progress={"unlocked": 4, "completed": "1010"})
+    # Later on the new device, sent at once.
+    run(new, "sync", level={"id": first, "name": "new edit"}, progress={"unlocked": 3, "completed": "0110001"})
+    run(new, "sync", level={"id": second, "deleted": True})
+    run(new, "sync", level={"id": fourth, "name": "only new"})
+    for _ in range(2):
+        run(old, "sync")
+        run(new, "sync")
+    left, right = (run(device, "inspect") for device in devices)
+    names = {key: value if value == "deleted" else json.loads(value)["name"] for key, value in left["levels"].items()}
+    assert names == {first: "new edit", second: "deleted", third: "only old", fourth: "only new"}, names
+    assert left["levels"] == right["levels"], (left["levels"], right["levels"])
+    for result in (left, right):
+        assert (result["progress"]["unlocked"], result["progress"]["completed"]) == (4, "1110001"), result
+    # A version that skipped every level had moved its cursor past them.
+    owner = left["profile"]["owner_id"]
+    folder = old / "ziran/profile-sync-test"
+    state = folder / f"profile-sync.{owner}.json"
+    saved = json.loads(state.read_text())
+    saved.update(levels={})
+    del saved["levelsRead"]
+    state.write_text(json.dumps(saved))
+    for path in folder.glob("level-record*"):
+        path.unlink()
+    assert run(old, "inspect")["levels"] == {}
+    assert run(old, "sync")["levels"] == left["levels"]
+    print("PASS a device updated from a version that skipped levels reads them once")
+    print("PASS an old device that sends late keeps newer levels and deletions, and adds its own levels and progress")
 
 
 def best_moves(root, origin, devices, document, run):

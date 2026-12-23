@@ -16,6 +16,8 @@ import { connectProfileSync, pumpProfileSync, profileSyncStatus } from "../profi
 import { selectProfile, followProfile, profileLanguageReady } from "../profile/state";
 import { copyProfile, stampProfile } from "../profile/model";
 import { gameBestService, mergeGameBest, readGameBest } from "../profile/game-best";
+import { mergeGameProgress, readGameProgress } from "../profile/game-progress";
+import { levelRecordEntries, mergeLevelRecord, readLevelRecord } from "../profile/level-records";
 import type { DocumentWrite } from "ziran/storage/documents";
 
 function check(value: boolean, label: string): void {
@@ -29,6 +31,12 @@ function wait(write: DocumentWrite | undefined): void {
   }
 }
 const game = "shovey.classic";
+function levels(owner: string): { [id: string]: string } {
+  const found: { [id: string]: string } = {};
+  for (const entry of levelRecordEntries(owner))
+    found[entry.id] = entry.deleted ? "deleted" : readLevelRecord(owner, entry.id)!.document;
+  return found;
+}
 // The same service call a game makes after a won level.
 function play(owner: string, best: { [key: string]: number }): void {
   const document = { game, best };
@@ -98,6 +106,17 @@ export function main(): void {
     // best_clock stands for a device whose clock is wrong.
     if (control.best_clock === undefined) play(keys.accountId, control.best);
     else wait(mergeGameBest(keys.accountId, { game, best: control.best, updated_at: control.best_clock }));
+  }
+  if (control.progress !== undefined) {
+    wait(mergeGameProgress(keys.accountId, {
+      game, unlocked: control.progress.unlocked, completed: control.progress.completed, updated_at: Date.now()
+    }));
+  }
+  if (control.level !== undefined) {
+    wait(mergeLevelRecord(keys.accountId, {
+      id: control.level.id, schema: "entity.levels.v1", deleted: control.level.deleted === true,
+      document: control.level.deleted === true ? "{}" : JSON.stringify({ name: control.level.name }), changed: Date.now()
+    }));
   }
   check(selectProfile(store), "select profile");
   const before = store.read();
@@ -177,7 +196,8 @@ export function main(): void {
   check(selectProfile(guest) && profileLanguageReady(), "guest ready immediately");
   wait(storage.write("result.json", JSON.stringify({
     profile: current.value, readyBefore, readyAfter, requests, firstUploads, merges,
-    best: readGameBest(keys.accountId, game)?.best
+    best: readGameBest(keys.accountId, game)?.best,
+    progress: readGameProgress(keys.accountId, game), levels: levels(keys.accountId)
   })));
   print("PASS isolated Entity device " + control.mode);
 }
