@@ -754,9 +754,7 @@ export function GamePanels(props: {
                         )}
                       </section>
                     </div>
-                  ) : !payable ? (
-                    minimum
-                  ) : (
+                  ) : payable ? (
                     <div className="entity-game-payment">
                       <h3>
                         {word(
@@ -800,6 +798,8 @@ export function GamePanels(props: {
                       <a href={uri}>{word("dew_open_wallet")}</a>
                       {minimum}
                     </div>
+                  ) : (
+                    minimum
                   )}
                   {deposits !== undefined &&
                     deposits.map((deposit, index) => (
