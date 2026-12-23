@@ -44,6 +44,10 @@ EM_JS(char *, shared_browser, (const char *input), {
       }
       state.result={ok:success};state.pending=false;
     }, () => {state.result={ok:false};state.pending=false;});
+  } else if (request.op === 'withdraw' && !state.pending && globalThis.WaoziAccount && globalThis.WaoziAccount.withdraw) {
+    state.pending=true;state.result=null;
+    const done=ok => {state.result={ok};state.pending=false;};
+    globalThis.WaoziAccount.withdraw(request.key,request.owner).then(answer => done(!!(answer && answer.ok)), () => done(false));
   } else if (request.op === 'profile' && !state.pending) {
     const hub='https://account.waozi.xyz';
     const frame=Array.from(document.querySelectorAll('iframe')).find(frame => frame.src===hub+'/hub');
@@ -61,7 +65,7 @@ EM_JS(char *, shared_browser, (const char *input), {
   const sink=state.sink;
   const bytes = new TextEncoder().encode(JSON.stringify({available:state.available || sink.sharedAccountReady===true, pending:state.pending,
     result:state.result, key:sink.sharedAccountKey || "", owner:sink.sharedAccountOwner || "",
-    signed_out:sink.sharedAccountSignedOut || "", initialized:sink.sharedAccountInitialized===true,
+    signed_out:sink.sharedAccountSignedOut || "", withdraws:!!(globalThis.WaoziAccount && globalThis.WaoziAccount.withdraw), initialized:sink.sharedAccountInitialized===true,
     profile:sink.sharedProfileDocument || ""}));
   const output = _zx_web_alloc(bytes.length + 1);
   HEAPU8.set(bytes, output);

@@ -893,7 +893,12 @@ function sharedSignIn(owner: AccountKeys) {
     const shared = sharedBrowserAccounts(store, keys, (request) => {
       if (request.op !== "snapshot") {
         told.push(request);
-        if (request.op === "share") {
+        if (request.op === "withdraw") {
+          hub.initialized = false;
+          hub.key = "";
+          hub.owner = "";
+          hub.profile = "";
+        } else if (request.op === "share") {
           hub.initialized = true;
           hub.key = request.key ?? "";
           hub.owner = hub.key === "" ? "" : (request.owner ?? "");
@@ -979,10 +984,29 @@ function sharedSignIn(owner: AccountKeys) {
   check(accountOwner.value === owner.accountId, "taken over: " + serverError.value);
   check(asked.join() === elsewhere, "asks only that server: " + asked.join());
   check(told.length === 0, "tells the hub nothing: " + told.map((one) => one.op).join());
+  // A hub that can drop it does, once, and the account stays signed in.
+  hub.withdraws = true;
+  turns();
+  check(told.map((one) => one.op).join() === "withdraw", "the old key leaves the hub");
+  check(accountOwner.value === owner.accountId && hub.key === "", "nobody is signed out");
   openSignOut();
   confirmSignOut();
   turns();
-  check(told.length === 1 && told[0].key === "", "signing out removes the old key there");
+  check(told.length === 1, "signing out has nothing left to say");
+
+  turns = start("", "key", elsewhere);
+  acceptSharedAccount();
+  confirmImport();
+  turns();
+  openSignOut();
+  confirmSignOut();
+  turns();
+  check(told.length === 1 && told[0].key === "", "without that, signing out removes it");
+  // The Waozi server's accounts stay shared.
+  turns = start("", "key", defaultNode);
+  hub.withdraws = true;
+  turns();
+  check(!told.some((one) => one.op === "withdraw"), "a Waozi account is not withdrawn");
 }
 
 function exportRoundTrip(owner: AccountKeys) {

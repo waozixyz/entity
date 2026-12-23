@@ -44,6 +44,8 @@ export interface SharedSnapshot {
   key: string;
   signed_out: string;
   profile: string;
+  /** The hub can drop an account without signing it out anywhere. */
+  withdraws?: boolean;
   result?: { ok: boolean } | null;
 }
 
@@ -155,7 +157,8 @@ export function sharedBrowserAccounts(
   let sendingCurrent: (() => boolean) | undefined,
     failedCurrent: (() => boolean) | undefined;
   let localChange: SharedRequest | undefined;
-  let offerCleared = false;
+  let offerCleared = false,
+    withdrawn = false;
   let pendingProfile = "",
     failedProfile = "",
     profileCurrent: (() => boolean) | undefined;
@@ -178,8 +181,26 @@ export function sharedBrowserAccounts(
       saved.value.nodes[saved.value.preferred] === defaultNode
     );
   }
+  /** An account on another server that an older version has handed over. */
+  function handedOver(snapshot: SharedSnapshot, local: Recovery["keys"]): boolean {
+    if (snapshot.withdraws !== true || snapshot.owner !== local.accountId) {
+      return false;
+    }
+    const saved = accounts.profile(local.accountId).read();
+    const node = saved.ok ? saved.value.nodes[saved.value.preferred] : undefined;
+    if (!saved.ok || saved.missing || node === undefined || node === defaultNode) {
+      return false;
+    }
+    // Only a key that is safe in this app's own store may leave the hub.
+    const held = readRecovery(snapshot.key, keys);
+    return held.ok && held.recovery.keys.privateKey === local.privateKey;
+  }
   function send(request: SharedRequest) {
-    if (request.key !== "" && !takesPart(request.owner ?? "")) {
+    if (
+      request.op !== "withdraw" &&
+      request.key !== "" &&
+      !takesPart(request.owner ?? "")
+    ) {
       return false;
     }
     const response = transport(request);
@@ -319,7 +340,7 @@ export function sharedBrowserAccounts(
           if (sent.op === "profile") {
             sharedProfile = sent.profile || "";
           }
-        } else {
+        } else if (sent.op !== "withdraw") {
           failed = sent;
           failedCurrent = sendingCurrent;
           sharedAccountError.value = true;
@@ -363,6 +384,19 @@ export function sharedBrowserAccounts(
         localChange = undefined;
       } else if (send(change)) {
         localChange = undefined;
+        return true;
+      }
+    }
+    if (
+      !withdrawn &&
+      user !== "" &&
+      snapshot.key !== "" &&
+      local.keys !== undefined &&
+      handedOver(snapshot, local.keys)
+    ) {
+      // Once per start: an older app may put it back.
+      withdrawn = true;
+      if (send({ op: "withdraw", key: snapshot.key, owner })) {
         return true;
       }
     }

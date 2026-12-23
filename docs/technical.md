@@ -188,6 +188,8 @@ device vault every entry there is sealed under the device key.
   accounts whose preferred node is api.waozi.xyz. What the hub holds signs in by
   itself only when its profile names that node; otherwise the same page offers it. Signing out clears a key the hub still holds; the hub keeps
   its copy of the public profile.
+  A key of an account on another node, handed over by an older version, is withdrawn
+  at the start, once the hub can do that without signing the account out.
 - **Pair a device.** A signed-in, unlocked device offers "Add a device": it shows
   the `account/pairing` code as a QR code and as read-only text to copy, relayed only
   through its preferred node. The new device chooses "Pair with another device"
