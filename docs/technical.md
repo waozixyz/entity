@@ -186,10 +186,10 @@ device vault every entry there is sealed under the device key.
 - **Import and shared sign-in.** The key page names the node and asks nothing before
   it is confirmed. `account/shared-browser.ts` tells account.waozi.xyz only about
   accounts whose preferred node is api.waozi.xyz. What the hub holds signs in by
-  itself only when its profile names that node; otherwise the same page offers it. Signing out clears a key the hub still holds; the hub keeps
-  its copy of the public profile.
-  A key of an account on another node, handed over by an older version, is withdrawn
-  at the start, once the hub can do that without signing the account out.
+  itself only when its profile names that node; otherwise the same page offers it.
+  Signing out clears the key and the public profile from the hub. A key of an account
+  on another node, handed over by an older version, is withdrawn at the start without
+  signing the account out.
 - **Pair a device.** A signed-in, unlocked device offers "Add a device": it shows
   the `account/pairing` code as a QR code and as read-only text to copy, relayed only
   through its preferred node. The new device chooses "Pair with another device"
@@ -199,9 +199,10 @@ device vault every entry there is sealed under the device key.
   PIN is asked again before the account leaves the device. The received key
   continues like a key file: during a password sign-in only the verified account
   is accepted and the grant login follows; at account entry it is selected with
-  the preferred node. The code must name the sign-in's node, or at account entry a
-  node this device already uses. `account/pairing/bound.ts` limits the relay
-  transport to that origin.
+  the preferred node. During a sign-in the code must name that sign-in's node.
+  At account entry it may name any node: one this device doesn't use yet is shown
+  first and contacted only after a second Continue. `account/pairing/bound.ts` limits
+  the relay transport to that origin.
 - **Key import and export.** Export opens the native save picker directly
   with the released unencrypted `account-key-v1` recovery document. Import reads
   every format `account/key-file.ts` knows: plain `account-key-v1` and
@@ -229,9 +230,9 @@ Five wrong PINs remove the sealed key and its retained copy. Profiles and
 records stay, and the device needs the key file again. A forgotten PIN is
 replaced by importing the key file, which turns the PIN off.
 
-Entity no longer creates, uploads, checks or removes server copies, and it no
-longer restores from them. Existing copies and their routes stay on the node,
-and `account/encrypted/backup*` still read v3 files.
+Entity no longer creates, uploads, checks or removes server copies. "Restore online
+backup" still opens one that an older version stored, with its username and password,
+and then continues like a key file. `account/encrypted/backup*` read these v3 copies.
 
 `account.test.ts` runs these flows offline against a simulated node with real
 ML-DSA-44 keys and Argon2id: its header shows the commands.

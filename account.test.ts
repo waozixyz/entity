@@ -50,6 +50,9 @@ import {
   confirmPairing,
   openAddDevice,
   openPairDevice,
+  connectPairingScanner,
+  pairCamera,
+  pairCameraReason,
   pairCode,
   pairComparison,
   pairInput,
@@ -1832,6 +1835,96 @@ function pairFromGuest(owner: AccountKeys) {
   check(session.value === undefined, "no node session without a sign-in");
 }
 
+// The camera of the Entity app, held against what `shown` says is in front of it.
+function pairWithCamera(owner: AccountKeys) {
+  let state = "",
+    frame = 0,
+    shown = "",
+    decoded = 0;
+  const status = () => ({
+    state,
+    reason: state === "denied" ? "blocked" : "",
+    frame,
+    preview: undefined,
+    luma: state === "live" ? { __ziranImage: 1 } : undefined
+  });
+  connectPairingScanner({
+    open: () => {
+      state = "permission";
+      return status();
+    },
+    poll: () => {
+      frame++;
+      return status();
+    },
+    close: () => {
+      state = "";
+    },
+    settings: status,
+    decode: () => {
+      decoded++;
+      return shown;
+    }
+  });
+  const off = () => state === "";
+  const look = (text: string, frames: number) => {
+    shown = text;
+    for (let i = 0; i < frames; i++) {
+      pollServer();
+    }
+  };
+  device();
+  openPairDevice();
+  look("", 5);
+  check(pairCamera.value === "permission" && decoded === 0, "waits for the permission");
+  state = "denied";
+  look("", 1);
+  check(
+    pairCamera.value === "denied" && pairCameraReason.value === "blocked",
+    "refused"
+  );
+  closeServer();
+  settle();
+  openPairDevice();
+  state = "live";
+  look("", 9);
+  check(pairCamera.value === "live" && decoded === 3, "reads every third picture");
+  look("https://example.org\nWIFI:S:home;;", 3);
+  check(serverError.value === "" && !off(), "another code is ignored");
+  look("inbe-link:2:nonsense", 3);
+  check(
+    serverError.value === "pair-code" && !off(),
+    "a broken code keeps looking"
+  );
+  // Seen between other codes, for a server this device does not use.
+  const sender = pairWith(otherDevice(owner), "show", "");
+  look("https://example.org\n" + sender.snapshot().code, 3);
+  check(
+    serverError.value === "" && pairServer.value === origin,
+    "names the server first"
+  );
+  check(off() && pairState.value === "", "the camera is off, nothing is sent");
+  submitPairCode();
+  exchange(sender, () => sender.snapshot().state === "confirmation-ready", "seen code");
+  check(
+    sender.snapshot().comparison === pairComparison.value,
+    "same digits after a scan"
+  );
+  sender.confirm();
+  exchange(sender, () => pairState.value === "received", "account after a scan");
+  confirmPairing();
+  settle();
+  check(accountOwner.value === owner.accountId, "a scanned code brings the account");
+  // Leaving the page lets go of the camera.
+  device();
+  openPairDevice();
+  state = "live";
+  look("", 2);
+  closeServer();
+  settle();
+  check(off() && pairCamera.value === "", "the camera is off after leaving");
+}
+
 export function main(): void {
   keyFiles();
   followOutsideChanges();
@@ -1870,6 +1963,7 @@ export function main(): void {
   offlineSignOut(owner);
   pairDuringSignIn(owner);
   pairFromGuest(owner);
+  pairWithCamera(owner);
   oldServer();
   deletesAccount();
   deletesUnnamed();
