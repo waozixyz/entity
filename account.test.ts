@@ -1,6 +1,7 @@
 // Offline account-management flows against a simulated Mesh node: real ML-DSA
 // keys and Argon2id, in-memory documents, a scripted file picker. Synthetic
-// identities only. Run: ../../ziran/ziran run account.test.ts
+// identities only. Run:
+//   ../../ziran/tools/private-app ../../ziran/ziran run account.test.ts
 import { parseJson, print, randomId } from "ziran";
 import { start, poll, cancel } from "ziran/argon2id/derive";
 import { decodeHex, encodeHex } from "ziran/bytes/hex";

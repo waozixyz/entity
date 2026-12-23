@@ -80,6 +80,6 @@ password checks remain those of the released client.
 
 From this directory's project root, build `backup.test.ts` with
 `../../ziran/ziran build backup.test.ts --target native -o build/backup-test`
-and run `build/backup-test`. The test generates a disposable account and checks
+and run `../../ziran/tools/private-app build/backup-test`. The test generates a disposable account and checks
 fixed proof and verifier vectors, authenticated headers, wrong-key rejection,
 Argon2id sealing and recovery, and local rejection of an unconfigured node.

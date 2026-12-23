@@ -44,7 +44,7 @@ Verification is offline and synthetic:
 
 ```
 node --test tests/pairing.test.mjs
-../../ziran/ziran run tests/pairing-native.ts
+../../ziran/tools/private-app ../../ziran/ziran run tests/pairing-native.ts
 ```
 
 The Node suite injects the SDK's installed Noble implementations and an in-memory

@@ -43,5 +43,5 @@ unshare -rn sh -c '
     done
   done
   cd "$entity"
-  "$ziran" run account-node.test.ts
+  ../../ziran/tools/private-app --same-network "$ziran" run account-node.test.ts
 ' sh "$mesh" "$entity" "$work" "$ziran"

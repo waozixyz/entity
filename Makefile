@@ -1,11 +1,13 @@
 ZIRAN ?= ../../ziran/ziran
+# Folders, session and network of its own: a test must not open the user's records.
+PRIVATE = ../../ziran/tools/private-app
 .PHONY: test
 test:
 	node --experimental-strip-types --test tests/*.test.mjs
-	$(ZIRAN) run backup.test.ts
-	$(ZIRAN) run encryption.test.ts
-	$(ZIRAN) run theme.test.ts
-	$(ZIRAN) run game-best.test.ts
+	$(PRIVATE) $(ZIRAN) run backup.test.ts
+	$(PRIVATE) $(ZIRAN) run encryption.test.ts
+	$(PRIVATE) $(ZIRAN) run theme.test.ts
+	$(PRIVATE) $(ZIRAN) run game-best.test.ts
 
 .PHONY: check
 check:

@@ -221,7 +221,7 @@ longer restores from them. Existing copies and their routes stay on the node,
 and `account/encrypted/backup*` still read v3 files.
 
 `account.test.ts` runs these flows offline against a simulated node with real
-ML-DSA-44 keys and Argon2id: `../../ziran/ziran run account.test.ts`.
+ML-DSA-44 keys and Argon2id: its header shows the commands.
 
 `pictures/choice.ts` keeps the original public profile numbers, older node
 numbers, deterministic initial choices, and pending-choice adoption rules.
