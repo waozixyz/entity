@@ -403,7 +403,7 @@ export function ServerDialog(props: { locale: () => number }) {
             />
           </form>
           <form
-            id="entity-sign-up"
+            id="entity-sign-up-form"
             className="entity-server-form"
             when={screen("sign-up")()}
             onSubmit={() => submitSignUp()}
@@ -454,7 +454,7 @@ export function ServerDialog(props: { locale: () => number }) {
             </button>
           </div>
           <form
-            id="entity-open-key"
+            id="entity-open-key-form"
             className="entity-server-form"
             when={screen("key-password")()}
             onSubmit={() => submitKeyPassword()}
@@ -488,7 +488,7 @@ export function ServerDialog(props: { locale: () => number }) {
             </div>
           </div>
           <form
-            id="entity-two-factor"
+            id="entity-two-factor-form"
             className="entity-server-form"
             when={screen("two-factor")()}
             onSubmit={() => submitCode()}
@@ -505,7 +505,7 @@ export function ServerDialog(props: { locale: () => number }) {
             />
           </form>
           <form
-            id="entity-change-password"
+            id="entity-change-password-form"
             className="entity-server-form"
             when={screen("change-password")()}
             onSubmit={() => submitChangePassword()}
@@ -533,7 +533,7 @@ export function ServerDialog(props: { locale: () => number }) {
           </form>
           <p when={screen("sign-out")()}>{t(props.locale(), "sign_out_kept")}</p>
           <form
-            id="entity-pin-setup"
+            id="entity-pin-setup-form"
             className="entity-server-form"
             when={screen("pin-setup")()}
             onSubmit={() => submitPinSetup()}
@@ -573,7 +573,7 @@ export function ServerDialog(props: { locale: () => number }) {
             />
           </form>
           <form
-            id="entity-pin-change"
+            id="entity-pin-change-form"
             className="entity-server-form"
             when={screen("pin-change")()}
             onSubmit={() => submitPinChange()}
@@ -622,7 +622,7 @@ export function ServerDialog(props: { locale: () => number }) {
             {t(props.locale(), "turn_off_pin")}
           </button>
           <form
-            id="entity-unlock"
+            id="entity-unlock-form"
             className="entity-server-form"
             when={screen("unlock")()}
             onSubmit={() => submitUnlock()}
@@ -760,7 +760,7 @@ export function ServerDialog(props: { locale: () => number }) {
             when={screen("sign-up")()}
             disabled={busy() || nameText.value === "" || passwordInput.value === ""}
             type="submit"
-            form="entity-sign-up"
+            form="entity-sign-up-form"
           >
             {t(props.locale(), settingPassword.value ? "set_password" : "account_create")}
           </button>
@@ -779,7 +779,7 @@ export function ServerDialog(props: { locale: () => number }) {
             when={screen("key-password")()}
             disabled={busy() || keyPasswordInput.value === ""}
             type="submit"
-            form="entity-open-key"
+            form="entity-open-key-form"
           >
             {t(props.locale(), "key_import")}
           </button>
@@ -798,7 +798,7 @@ export function ServerDialog(props: { locale: () => number }) {
             when={screen("two-factor")()}
             disabled={busy() || codeInput.value === ""}
             type="submit"
-            form="entity-two-factor"
+            form="entity-two-factor-form"
           >
             {t(props.locale(), "verify")}
           </button>
@@ -810,7 +810,7 @@ export function ServerDialog(props: { locale: () => number }) {
               busy() || passwordInput.value === "" || newPasswordInput.value === ""
             }
             type="submit"
-            form="entity-change-password"
+            form="entity-change-password-form"
           >
             {t(props.locale(), "save_password")}
           </button>
@@ -834,7 +834,7 @@ export function ServerDialog(props: { locale: () => number }) {
               pinConfirmInput.value === ""
             }
             type="submit"
-            form="entity-pin-setup"
+            form="entity-pin-setup-form"
           >
             {t(props.locale(), "set_pin")}
           </button>
@@ -849,7 +849,7 @@ export function ServerDialog(props: { locale: () => number }) {
               pinConfirmInput.value === ""
             }
             type="submit"
-            form="entity-pin-change"
+            form="entity-pin-change-form"
           >
             {t(props.locale(), "save_pin")}
           </button>
@@ -867,7 +867,7 @@ export function ServerDialog(props: { locale: () => number }) {
             when={screen("unlock")()}
             disabled={busy() || pinInput.value === ""}
             type="submit"
-            form="entity-unlock"
+            form="entity-unlock-form"
           >
             {t(props.locale(), "unlock")}
           </button>
