@@ -19,6 +19,7 @@ import {
   pairCode,
   pairComparison,
   pairInput,
+  pairServer,
   pairPreview,
   pairState,
   submitPairCode,
@@ -700,18 +701,28 @@ export function ServerDialog(props: { locale: () => number }) {
               src={pairPreview.value}
               alt={t(props.locale(), "pair_code")}
             />
-            <div className="entity-server-form" when={pairState.value === ""}>
+            <form
+              id="entity-pair-form"
+              className="entity-server-form"
+              when={pairState.value === ""}
+              onSubmit={() => submitPairCode()}
+            >
               <TextField
                 id="entity-pair-input"
                 label={() => t(props.locale(), "pair_code")}
                 value={() => pairInput.value}
                 onInput={(value) => {
                   pairInput.value = value;
+                  pairServer.value = "";
                 }}
                 autocomplete="off"
                 maxlength={640}
               />
-            </div>
+              <div when={pairServer.value !== ""} className="entity-field">
+                <label htmlFor="entity-pair-server">{t(props.locale(), "server")}</label>
+                <p id="entity-pair-server">{pairServer.value}</p>
+              </div>
+            </form>
             <Comparison locale={props.locale} />
           </div>
         </DialogBody>
@@ -766,7 +777,8 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-filled"
             when={screen("pair-scan")() && pairState.value === ""}
             disabled={busy() || pairInput.value.trim() === ""}
-            onClick={submitPairCode}
+            type="submit"
+            form="entity-pair-form"
           >
             {t(props.locale(), "pair_continue")}
           </button>

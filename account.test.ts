@@ -49,6 +49,7 @@ import {
   pairCode,
   pairComparison,
   pairInput,
+  pairServer,
   pairState,
   submitPairCode,
   disablePin,
@@ -1612,14 +1613,23 @@ function pairDuringSignIn(owner: AccountKeys) {
 
 function pairFromGuest(owner: AccountKeys) {
   device();
-  // A code for a node this device does not use is refused.
+  // A code for a node this device does not use shows it before contacting it.
   openPairDevice();
   const unknown = pairWith(otherDevice(owner), "show", "");
   pairInput.value = unknown.snapshot().code;
   submitPairCode();
-  check(serverError.value === "pair-code", "unknown node refused");
+  settle();
+  check(
+    serverError.value === "" && pairServer.value === origin && pairState.value === "",
+    "unknown node shown first"
+  );
+  submitPairCode();
+  exchange(unknown, () => unknown.snapshot().state === "confirmation-ready", "agreed node");
+  check(unknown.snapshot().comparison === pairComparison.value, "same digits there");
   unknown.cancel();
   closeServer();
+  settle();
+  check(pairServer.value === "", "asks again next time");
   editNodes((value) => {
     value.nodes.push(origin);
     return true;

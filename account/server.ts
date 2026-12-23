@@ -181,6 +181,8 @@ export const pairCode = signal(""),
   pairComparison = signal(""),
   pairState = signal(""),
   pairInput = signal(""),
+  // The unknown server a code names, shown before anything is sent there.
+  pairServer = signal(""),
   pairCamera = signal(""),
   pairCameraReason = signal("");
 export const pairPreview = signal<Resource | undefined>(undefined);
@@ -262,6 +264,7 @@ function stopPairing() {
   pairComparison.value = "";
   pairState.value = "";
   pairInput.value = "";
+  pairServer.value = "";
 }
 
 function stopScan() {
@@ -1723,6 +1726,7 @@ export function openPairDevice() {
   serverScreen.value = "pair-scan";
   serverError.value = "";
   pairInput.value = "";
+  pairServer.value = "";
   startScan();
 }
 
@@ -1770,12 +1774,25 @@ function beginReceive(text: string) {
   }
   const code = pairs.parse(text);
   // A sign-in pairs through its node. Account entry accepts any node this
-  // device already uses, never one only the code names.
-  const known = profile.value.nodes;
+  // device already uses; one that only the code names is shown first.
+  const signingIn = importFor !== "" && grant !== undefined;
+  if (
+    !signingIn &&
+    code !== undefined &&
+    code.sends &&
+    profile.value.nodes.indexOf(code.server) < 0 &&
+    pairServer.value !== code.server
+  ) {
+    stopScan();
+    serverError.value = "";
+    pairInput.value = text;
+    pairServer.value = code.server;
+    return;
+  }
   const origin =
     importFor !== "" && grant !== undefined
       ? grant.origin
-      : code !== undefined && known.indexOf(code.server) >= 0
+      : code !== undefined
         ? code.server
         : preferredNode();
   const bound = pairs.bound(origin, provider.transport);
@@ -1786,6 +1803,7 @@ function beginReceive(text: string) {
   }
   stopScan();
   pairInput.value = "";
+  pairServer.value = "";
   serverError.value = "";
   paired = undefined;
   pairedNode = origin;
