@@ -20,6 +20,7 @@ import { ProfileScreen as Screen } from "../screens/native-profile";
 import {
   chooseProfileLanguage as chooseLanguage,
   migrateProfileLanguage as migrateLanguage,
+  migrateProfileStyle as migrateStyle,
   profile as current,
   profileLanguage as language,
   profileLanguageReady as languageReady,
@@ -74,6 +75,7 @@ export const profileLanguage = language;
 export const profileLanguageReady = languageReady;
 export const chooseProfileLanguage = chooseLanguage;
 export const migrateProfileLanguage = migrateLanguage;
+export const migrateProfileStyle = migrateStyle;
 export const profileStore = store;
 import {
   askLumi as ask,
