@@ -3,6 +3,7 @@
 ## Unreleased
 
 - A key file that can't be read or saved says so, instead of "The server could not be reached".
+- Enter confirms a PIN, a new password, a code and a key password, as it does at sign-in.
 - Fixed: your own game levels, their changes and deletions reach your other devices.
 - The fewest moves of every level reach all devices of an account, so stars stay after a new install.
 - Dew can be bought with Bitcoin beside Monero, with exact amounts and codes; a minimum shows only where the server has one.

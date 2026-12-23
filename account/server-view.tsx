@@ -139,6 +139,7 @@ function PasswordField(props: {
         />
         <button
           className="entity-field-reveal"
+          type="button"
           aria-controls={props.id}
           aria-pressed={revealedField.value === props.id}
           aria-label={t(
@@ -401,7 +402,12 @@ export function ServerDialog(props: { locale: () => number }) {
               autocomplete="current-password"
             />
           </form>
-          <div className="entity-server-form" when={screen("sign-up")()}>
+          <form
+            id="entity-sign-up"
+            className="entity-server-form"
+            when={screen("sign-up")()}
+            onSubmit={() => submitSignUp()}
+          >
             <TextField
               id="entity-server-origin-new"
               label={() => t(props.locale(), "server")}
@@ -433,7 +439,7 @@ export function ServerDialog(props: { locale: () => number }) {
               }}
               autocomplete="new-password"
             />
-          </div>
+          </form>
           <div className="entity-server-form" when={screen("need-key")()}>
             <p>{t(props.locale(), "need_key_message")}</p>
             <button
@@ -447,7 +453,12 @@ export function ServerDialog(props: { locale: () => number }) {
               {t(props.locale(), "pair_device")}
             </button>
           </div>
-          <div className="entity-server-form" when={screen("key-password")()}>
+          <form
+            id="entity-open-key"
+            className="entity-server-form"
+            when={screen("key-password")()}
+            onSubmit={() => submitKeyPassword()}
+          >
             <p className="entity-account-id">{keyFileName.value}</p>
             <PasswordField
               id="entity-key-password"
@@ -459,7 +470,7 @@ export function ServerDialog(props: { locale: () => number }) {
               }}
               autocomplete="off"
             />
-          </div>
+          </form>
           <div when={screen("import")()}>
             <p when={importedId.value === ""}>{t(props.locale(), "import_choose")}</p>
             <div
@@ -476,7 +487,12 @@ export function ServerDialog(props: { locale: () => number }) {
               </p>
             </div>
           </div>
-          <div className="entity-server-form" when={screen("two-factor")()}>
+          <form
+            id="entity-two-factor"
+            className="entity-server-form"
+            when={screen("two-factor")()}
+            onSubmit={() => submitCode()}
+          >
             <TextField
               id="entity-server-code"
               label={() => t(props.locale(), "two_factor_code")}
@@ -487,8 +503,13 @@ export function ServerDialog(props: { locale: () => number }) {
               autocomplete="one-time-code"
               maxlength={32}
             />
-          </div>
-          <div className="entity-server-form" when={screen("change-password")()}>
+          </form>
+          <form
+            id="entity-change-password"
+            className="entity-server-form"
+            when={screen("change-password")()}
+            onSubmit={() => submitChangePassword()}
+          >
             <PasswordField
               id="entity-current-password"
               label={() => t(props.locale(), "current_password")}
@@ -509,13 +530,19 @@ export function ServerDialog(props: { locale: () => number }) {
               }}
               autocomplete="new-password"
             />
-          </div>
+          </form>
           <p when={screen("sign-out")()}>{t(props.locale(), "sign_out_kept")}</p>
-          <div className="entity-server-form" when={screen("pin-setup")()}>
+          <form
+            id="entity-pin-setup"
+            className="entity-server-form"
+            when={screen("pin-setup")()}
+            onSubmit={() => submitPinSetup()}
+          >
             <p>{t(props.locale(), "pin_intro")}</p>
             <button
               id="entity-pin-export"
               className="mui-filled"
+              type="button"
               when={!pinKeySaved.value}
               disabled={busy()}
               onClick={() => exportKeyForPin(keyPicker(props.locale(), true))}
@@ -544,8 +571,13 @@ export function ServerDialog(props: { locale: () => number }) {
               autocomplete="off"
               numeric={true}
             />
-          </div>
-          <div className="entity-server-form" when={screen("pin-change")()}>
+          </form>
+          <form
+            id="entity-pin-change"
+            className="entity-server-form"
+            when={screen("pin-change")()}
+            onSubmit={() => submitPinChange()}
+          >
             <PasswordField
               id="entity-pin-current"
               label={() => t(props.locale(), "pin_current")}
@@ -579,7 +611,7 @@ export function ServerDialog(props: { locale: () => number }) {
               autocomplete="off"
               numeric={true}
             />
-          </div>
+          </form>
           <button
             id="entity-pin-off"
             className="entity-dialog-wide"
@@ -589,7 +621,12 @@ export function ServerDialog(props: { locale: () => number }) {
           >
             {t(props.locale(), "turn_off_pin")}
           </button>
-          <div className="entity-server-form" when={screen("unlock")()}>
+          <form
+            id="entity-unlock"
+            className="entity-server-form"
+            when={screen("unlock")()}
+            onSubmit={() => submitUnlock()}
+          >
             <PasswordField
               id="entity-pin-unlock"
               label={() => t(props.locale(), "device_pin")}
@@ -601,7 +638,7 @@ export function ServerDialog(props: { locale: () => number }) {
               autocomplete="off"
               numeric={true}
             />
-          </div>
+          </form>
           <p when={screen("pin-recovery")()}>{t(props.locale(), "pin_recovery_message")}</p>
           <div className="entity-pair" when={screen("pair-show")()}>
             <p when={pairState.value === "pending" && pairComparison.value === ""}>
@@ -722,7 +759,8 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-filled"
             when={screen("sign-up")()}
             disabled={busy() || nameText.value === "" || passwordInput.value === ""}
-            onClick={submitSignUp}
+            type="submit"
+            form="entity-sign-up"
           >
             {t(props.locale(), settingPassword.value ? "set_password" : "account_create")}
           </button>
@@ -740,7 +778,8 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-filled"
             when={screen("key-password")()}
             disabled={busy() || keyPasswordInput.value === ""}
-            onClick={submitKeyPassword}
+            type="submit"
+            form="entity-open-key"
           >
             {t(props.locale(), "key_import")}
           </button>
@@ -758,7 +797,8 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-filled"
             when={screen("two-factor")()}
             disabled={busy() || codeInput.value === ""}
-            onClick={submitCode}
+            type="submit"
+            form="entity-two-factor"
           >
             {t(props.locale(), "verify")}
           </button>
@@ -769,7 +809,8 @@ export function ServerDialog(props: { locale: () => number }) {
             disabled={
               busy() || passwordInput.value === "" || newPasswordInput.value === ""
             }
-            onClick={submitChangePassword}
+            type="submit"
+            form="entity-change-password"
           >
             {t(props.locale(), "save_password")}
           </button>
@@ -792,7 +833,8 @@ export function ServerDialog(props: { locale: () => number }) {
               pinNewInput.value === "" ||
               pinConfirmInput.value === ""
             }
-            onClick={submitPinSetup}
+            type="submit"
+            form="entity-pin-setup"
           >
             {t(props.locale(), "set_pin")}
           </button>
@@ -806,7 +848,8 @@ export function ServerDialog(props: { locale: () => number }) {
               pinNewInput.value === "" ||
               pinConfirmInput.value === ""
             }
-            onClick={submitPinChange}
+            type="submit"
+            form="entity-pin-change"
           >
             {t(props.locale(), "save_pin")}
           </button>
@@ -823,7 +866,8 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-filled"
             when={screen("unlock")()}
             disabled={busy() || pinInput.value === ""}
-            onClick={submitUnlock}
+            type="submit"
+            form="entity-unlock"
           >
             {t(props.locale(), "unlock")}
           </button>
