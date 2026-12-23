@@ -21,10 +21,13 @@ import {
   pairComparison,
   pairInput,
   pairServer,
+  pairLeaving,
   pairPreview,
   pairState,
   submitPairCode,
   closeServer,
+  leaveServer,
+  stayPairing,
   deletionRunning,
   codeInput,
   disablePin,
@@ -311,7 +314,8 @@ export function ServerDialog(props: { locale: () => number }) {
         open={shown}
         label={() => title(props.locale())}
         closeLabel={() => t(props.locale(), "close")}
-        onCancel={closeServer}
+        onCancel={leaveServer}
+        closedby={() => (pairState.value === "" ? "any" : "closerequest")}
         scrollable={true}
         width={() => Math.max(1, Math.min(440, viewport().width - 32))}
       >
@@ -1012,6 +1016,24 @@ export function ServerDialog(props: { locale: () => number }) {
           }
         }}
       />
+      <Dialog
+        id="entity-pair-leave"
+        open={() => shown() && pairLeaving.value}
+        label={() => title(props.locale())}
+        closeLabel={() => t(props.locale(), "close")}
+        onCancel={stayPairing}
+        width={() => Math.max(1, Math.min(400, viewport().width - 32))}
+      >
+        <h2>{title(props.locale())}</h2>
+        <DialogActions>
+          <button id="entity-pair-stop" className="mui-outlined" onClick={closeServer}>
+            {t(props.locale(), "cancel")}
+          </button>
+          <button id="entity-pair-stay" className="mui-filled" onClick={stayPairing}>
+            {t(props.locale(), "pair_continue")}
+          </button>
+        </DialogActions>
+      </Dialog>
       <Snackbar
         id="entity-server-busy"
         open={() => shown() && busy()}

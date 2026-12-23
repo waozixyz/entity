@@ -12,6 +12,7 @@
 - Importing a key shows the server it will use; it can be changed, and nothing is sent before confirming.
 - A mistyped PIN keeps the page open and says how many attempts are left, also when exporting the key or changing the PIN.
 - Pairing a new device works with an own server too: the page shows the server from the code and contacts it only after "Continue". Enter works there.
+- A pairing no longer ends by accident: a tap beside the window leaves it open, and Escape, Back and the X ask first once both devices show the number.
 - "Forgot PIN?" explains first what happens and opens the file chooser only with "Import key file".
 - Setting a device PIN no longer sometimes locks the account right away.
 - After a key download the app asks whether the file is there; only Yes ends the reminder.

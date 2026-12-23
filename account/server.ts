@@ -188,6 +188,8 @@ export const pairCode = signal(""),
   pairInput = signal(""),
   // The unknown server a code names, shown before anything is sent there.
   pairServer = signal(""),
+  // Whether the page asks before it ends a pairing.
+  pairLeaving = signal(false),
   pairCamera = signal(""),
   pairCameraReason = signal("");
 export const pairPreview = signal<Resource | undefined>(undefined);
@@ -270,6 +272,7 @@ function stopPairing() {
     }
   }
   stopScan();
+  pairLeaving.value = false;
   pairCode.value = "";
   pairComparison.value = "";
   pairState.value = "";
@@ -612,6 +615,20 @@ export function wantDeviceKey(): boolean {
     keyReminderOpen.value = true;
   }
   return false;
+}
+
+/** Escape, Back or the X: once two devices have found each other, it asks first. */
+export function leaveServer() {
+  if (pairComparison.value !== "") {
+    pairLeaving.value = true;
+    return;
+  }
+  closeServer();
+}
+
+/** Back from the question to the pairing, which went on meanwhile. */
+export function stayPairing() {
+  pairLeaving.value = false;
 }
 
 export function closeServer() {
@@ -2135,6 +2152,9 @@ function showPairing(snapshot: PairingSnapshot): boolean {
   pairCode.value = snapshot.code;
   pairComparison.value = snapshot.comparison;
   pairState.value = snapshot.state;
+  if (snapshot.state === "error" || snapshot.state === "completed") {
+    pairLeaving.value = false;
+  }
   if (snapshot.state === "error") {
     const refused = pairRefused,
       receiving = serverScreen.value === "pair-scan";

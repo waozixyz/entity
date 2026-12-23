@@ -195,7 +195,9 @@ device vault every entry there is sealed under the device key.
   through its preferred node. The new device chooses "Pair with another device"
   on the need-key screen or at account entry, then scans the code where the app
   has a camera, or pastes it. Embedding hosts get no camera, only paste. Both
-  screens show the same six digits; the sender confirms, then the receiver. A set
+  screens show the same six digits; the sender confirms, then the receiver. While
+  the code shows, a press beside the window doesn't close it; once the digits show,
+  Escape, Back and the X ask before they end the pairing. A set
   PIN is asked again before the account leaves the device. The received key
   continues like a key file: during a password sign-in only the verified account
   is accepted and the grant login follows; at account entry it is selected with

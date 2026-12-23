@@ -43,6 +43,9 @@ import {
 } from "./account/state";
 import {
   closeServer,
+  leaveServer,
+  stayPairing,
+  pairLeaving,
   codeInput,
   confirmImport,
   confirmKeyFile,
@@ -1910,17 +1913,25 @@ function pairWithCamera(owner: AccountKeys) {
     sender.snapshot().comparison === pairComparison.value,
     "same digits after a scan"
   );
+  // Escape asks; the pairing goes on behind the question.
+  leaveServer();
+  check(pairLeaving.value && pairState.value !== "", "asks before a pairing ends");
+  stayPairing();
+  check(!pairLeaving.value && serverScreen.value === "pair-scan", "stays");
+  leaveServer();
   sender.confirm();
   exchange(sender, () => pairState.value === "received", "account after a scan");
   confirmPairing();
   settle();
   check(accountOwner.value === owner.accountId, "a scanned code brings the account");
+  check(!pairLeaving.value, "a finished pairing takes the question along");
   // Leaving the page lets go of the camera.
   device();
   openPairDevice();
   state = "live";
   look("", 2);
-  closeServer();
+  leaveServer();
+  check(!pairLeaving.value, "nothing to ask before a device was found");
   settle();
   check(off() && pairCamera.value === "", "the camera is off after leaving");
 }
