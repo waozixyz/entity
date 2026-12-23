@@ -95,6 +95,7 @@ error_format|Hierdie lêer is nie 'n Entity-sleutel nie.
 error_file_read|Kon nie die lêer lees nie.
 error_node|Die bediener kon nie bereik word nie. Probeer weer.
 key_saved|Sleutel gestoor
+key_downloaded|Soek die sleutellêer in jou blaaier se aflaaie.
 password_changed|Wagwoord verander. Ander toestelle is uitgeteken.
 signed_out|Uitgeteken
 signed_out_offline|Op hierdie toestel uitgeteken. Die bediener kon nie bereik word om die sessie te beëindig nie.

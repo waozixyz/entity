@@ -95,6 +95,7 @@ error_format|Faili nɛɛ jeee Entity safi.
 error_file_read|Enyɛɛɛ ekane faili lɛ.
 error_node|Anyɛɛɛ ashɛɛɛ sɛva lɛ. Kaa ekoŋŋ.
 key_saved|Akpɔ̃ɔ safi lɛ
+key_downloaded|Taomɔ okii fael lɛ yɛ o browser lɛ downloads lɛ amli.
 password_changed|Atsake paswɛd lɛ. Nɔ krokomɛi lɛ eje kpo.
 signed_out|Oje kpo
 signed_out_offline|Oje kpo yɛ nɔ nɛɛ nɔ. Anyɛɛɛ ashɛɛɛ sɛva lɛ koni anaa be lɛ naagbee.

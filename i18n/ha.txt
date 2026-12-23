@@ -95,6 +95,7 @@ error_format|Wannan fayil ba maɓallin Entity ba ne.
 error_file_read|Ba a iya karanta fayil ɗin ba.
 error_node|Ba a iya isa ga sabar ba. Sake gwadawa.
 key_saved|An ajiye maɓalli
+key_downloaded|Nemi fayil ɗin makullin a cikin abubuwan da burauzarku ta sauke.
 password_changed|An canza kalmar sirri. An fitar da sauran na'urori.
 signed_out|An fita
 signed_out_offline|An fita a wannan na'urar. Ba a iya isa ga sabar don kammala zaman ba.

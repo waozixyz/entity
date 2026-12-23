@@ -95,6 +95,7 @@ error_format|Nid allwedd Entity yw'r ffeil hon.
 error_file_read|Methu darllen y ffeil.
 error_node|Doedd dim modd cyrraedd y gweinydd. Rhowch gynnig arall arni.
 key_saved|Allwedd wedi'i chadw
+key_downloaded|Chwiliwch am y ffeil allwedd yn lawrlwythiadau eich porwr.
 password_changed|Cyfrinair wedi'i newid. Mae dyfeisiau eraill wedi'u hallgofnodi.
 signed_out|Wedi allgofnodi
 signed_out_offline|Wedi allgofnodi ar y ddyfais hon. Doedd dim modd cyrraedd y gweinydd i orffen y sesiwn.

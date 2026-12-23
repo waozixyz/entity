@@ -95,6 +95,7 @@ error_format|Aquest fitxer no és una clau d'Entity.
 error_file_read|No s'ha pogut llegir el fitxer.
 error_node|No s'ha pogut contactar amb el servidor. Torna-ho a provar.
 key_saved|Clau desada
+key_downloaded|Busca el fitxer de clau a les baixades del navegador.
 password_changed|Contrasenya canviada. S'ha tancat la sessió als altres dispositius.
 signed_out|Sessió tancada
 signed_out_offline|Sessió tancada en aquest dispositiu. No s'ha pogut contactar amb el servidor per acabar la sessió.

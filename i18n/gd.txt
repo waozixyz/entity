@@ -95,6 +95,7 @@ error_format|Chan e iuchair Entity a tha san fhaidhle seo.
 error_file_read|Cha b' urrainn dhuinn am faidhle a leughadh.
 error_node|Cha b' urrainn dhuinn am frithealaiche a ruigsinn. Feuch a-rithist.
 key_saved|Chaidh an iuchair a shàbhaladh
+key_downloaded|Lorg am faidhle iuchrach sna luchdaidhean a-nuas aig a' bhrabhsair agad.
 password_changed|Chaidh am facal-faire atharrachadh. Chaidh uidheaman eile a chlàradh a-mach.
 signed_out|Air clàradh a-mach
 signed_out_offline|Air clàradh a-mach air an uidheam seo. Cha b' urrainn dhuinn am frithealaiche a ruigsinn gus an seisean a chrìochnachadh.

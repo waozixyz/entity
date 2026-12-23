@@ -95,6 +95,7 @@ error_format|Bu fayl Entity anahtarı degil.
 error_file_read|Файлны окъуп оламады.
 error_node|Serverge bağlanmaq mümkün olmadı. Yañıdan deñeñiz.
 key_saved|Anahtar saqlandı
+key_downloaded|Anahtar faylını brauzeriñizniñ endirmelerinde qıdırıñız.
 password_changed|Parol deñiştirildi. Diger cihazlardan çıqıldı.
 signed_out|Çıqtıñız
 signed_out_offline|Bu cihazdan çıqtıñız. Seansnı bitirmek içün serverge bağlanmaq mümkün olmadı.

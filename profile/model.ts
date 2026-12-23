@@ -46,6 +46,29 @@ export const defaultNode = "https://api.waozi.xyz";
 export const nodeLimit = 8;
 export const nodesControl = 32;
 
+/**
+ * Makes `origin` the node of an account. An account that is new on this device
+ * takes only nodes that somebody chose, never the preset.
+ */
+export function chooseNode(value: Profile, origin: string, fresh: boolean): boolean {
+  const at = value.nodes.indexOf(origin);
+  if (at >= 0) {
+    value.preferred = at;
+    return true;
+  }
+  if (fresh && (value.nodes_changed === 0 || value.nodes.length >= nodeLimit)) {
+    value.nodes = [origin];
+    value.preferred = 0;
+    return true;
+  }
+  if (value.nodes.length >= nodeLimit) {
+    return false;
+  }
+  value.nodes.push(origin);
+  value.preferred = value.nodes.length - 1;
+  return true;
+}
+
 export function defaultProfile(): Profile {
   const picture = defaultAppearance();
   return {

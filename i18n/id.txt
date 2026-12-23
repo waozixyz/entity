@@ -95,6 +95,7 @@ error_format|File ini bukan kunci Entity.
 error_file_read|Tidak dapat membaca file.
 error_node|Server tidak dapat dijangkau. Coba lagi.
 key_saved|Kunci disimpan
+key_downloaded|Cari file kunci di unduhan browser Anda.
 password_changed|Kata sandi diubah. Perangkat lain telah dikeluarkan.
 signed_out|Sudah keluar
 signed_out_offline|Sudah keluar di perangkat ini. Server tidak dapat dijangkau untuk mengakhiri sesi.

@@ -95,6 +95,7 @@ error_format|Ndee fiilde wonaa coktirgal Entity.
 error_file_read|Waawaa janngude fiilde ndee.
 error_node|Sarwoor heɓaaka. Eto kadi.
 key_saved|Coktirgal hisnaama
+key_downloaded|Yiilu fiilde coktirgal nder gaawte wanngorde maa.
 password_changed|Konngol waylaama. Kaɓirɗe goɗɗe njaltinaama.
 signed_out|A yaltii
 signed_out_offline|A yaltii e ndee kaɓirgol. Sarwoor heɓaaka ngam gasnude jonte nden.

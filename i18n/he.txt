@@ -95,6 +95,7 @@ error_format|הקובץ הזה אינו מפתח של Entity.
 error_file_read|לא ניתן היה לקרוא את הקובץ.
 error_node|לא ניתן להגיע לשרת. נסה שוב.
 key_saved|המפתח נשמר
+key_downloaded|חפש את קובץ המפתח בהורדות של הדפדפן שלך.
 password_changed|הסיסמה שונתה. מכשירים אחרים נותקו.
 signed_out|התנתקת
 signed_out_offline|התנתקת במכשיר הזה. לא ניתן היה להגיע לשרת כדי לסיים את ההפעלה.

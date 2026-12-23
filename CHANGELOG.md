@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Whoever signs up or signs in on a server of their own no longer has api.waozi.xyz in that account, and nothing is sent there; the Nodes page offers it.
+- Firefox and Safari download the key file; before, it could not be saved there.
+- A key that can't be saved from the profile page says so.
 - An update from an older version keeps the chosen theme, color, text size and contrast.
 - A key file that can't be read or saved says so, instead of "The server could not be reached".
 - Enter confirms a PIN, a new password, a code and a key password, as it does at sign-in.

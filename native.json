@@ -3,6 +3,7 @@
   "sources": [
     "screens/profile.c",
     "account/shared-browser.c",
+    "account/key-download.c",
     "profile/inbe.c",
     "profile/inbe_sync.c",
     "account/encrypted/backup.c",

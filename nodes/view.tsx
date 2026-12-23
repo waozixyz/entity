@@ -4,7 +4,7 @@ import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { nodeOrigin } from "ziran/mesh/origin";
 import { byteLength } from "ziran/text/utf8";
 import { t } from "../locale";
-import { nodesControl, nodeLimit } from "../profile/model";
+import { defaultNode, nodesControl, nodeLimit } from "../profile/model";
 import {
   editNodes,
   profile,
@@ -82,6 +82,11 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
       return;
     }
     submitted.value = origin;
+    append(origin);
+    finishAdd();
+  }
+
+  function append(origin: string) {
     editNodes((value) => {
       if (nodeIndex(value.nodes, origin) >= 0) {
         return true;
@@ -92,7 +97,6 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
       value.nodes.push(origin);
       return true;
     });
-    finishAdd();
   }
 
   function makeDefault() {
@@ -235,6 +239,19 @@ export function Nodes(props: { active: () => boolean; locale: () => number }) {
               }}
             >
               {label("node_add")}
+            </button>
+            <button
+              id="entity-node-offer"
+              className="entity-node-add"
+              when={
+                !adding.value &&
+                nodeIndex(profile.value.nodes, defaultNode) < 0 &&
+                profile.value.nodes.length < nodeLimit
+              }
+              disabled={!editable()}
+              onClick={() => append(defaultNode)}
+            >
+              {() => label("node_add") + ": " + defaultNode}
             </button>
           </div>
           <div when={adding.value} onFrame={finishAdd}>

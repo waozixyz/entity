@@ -95,6 +95,7 @@ error_format|Faɛl sia menye Entity safui o.
 error_file_read|Mete ŋu xlẽ faɛl la o.
 error_node|Womete ŋu ɖo dɔwɔɖui gbɔ o. Gate kpɔ.
 key_saved|Wodzra safui ɖo
+key_downloaded|Di safui faɛl la le wò browser ƒe nusiwo nèɖi me.
 password_changed|Wotrɔ nyagbe ɣaɣla. Mɔ̃ bubuwo do go.
 signed_out|Èdo go
 signed_out_offline|Èdo go le mɔ̃ sia dzi. Womete ŋu ɖo dɔwɔɖui gbɔ be woawu dɔwɔɣia nu o.

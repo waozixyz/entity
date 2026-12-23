@@ -95,6 +95,7 @@ error_format|Šis failas nėra Entity raktas.
 error_file_read|Nepavyko perskaityti failo.
 error_node|Nepavyko pasiekti serverio. Bandykite dar kartą.
 key_saved|Raktas išsaugotas
+key_downloaded|Rakto failo ieškokite naršyklės atsisiuntimuose.
 password_changed|Slaptažodis pakeistas. Kiti įrenginiai atjungti.
 signed_out|Atsijungta
 signed_out_offline|Atsijungta šiame įrenginyje. Nepavyko pasiekti serverio, kad būtų baigtas seansas.

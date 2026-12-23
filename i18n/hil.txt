@@ -95,6 +95,7 @@ error_format|Ini nga file indi Entity key.
 error_file_read|Indi mabasa ang file.
 error_node|Indi maabot ang server. Tilawi liwat.
 key_saved|Naluwas ang key
+key_downloaded|Pangitaa ang key file sa mga download sang imo browser.
 password_changed|Nabag-o ang password. Na-sign out ang iban nga device.
 signed_out|Naka-sign out
 signed_out_offline|Naka-sign out sa sini nga device. Indi maabot ang server agod tapuson ang session.

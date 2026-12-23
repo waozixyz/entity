@@ -95,6 +95,7 @@ error_format|File on ndada kunci Entity.
 error_file_read|Ndang boi manjaha file.
 error_node|Ndang tarjangkau server. Coba ma muse.
 key_saved|Nunga disimpan kunci
+key_downloaded|Jalahi file kunci di unduhan browser muna.
 password_changed|Nunga diganti hata sandi. Perangkat na asing nunga dipakaluar.
 signed_out|Nunga kaluar
 signed_out_offline|Nunga kaluar di perangkat on. Ndang tarjangkau server laho manuhuphon sesi.

@@ -95,6 +95,7 @@ error_format|This file is not an Entity key.
 error_file_read|Could not read the file.
 error_node|The server could not be reached. Try again.
 key_saved|Key saved
+key_downloaded|Look for the key file in your browser's downloads.
 password_changed|Password changed. Other devices were signed out.
 signed_out|Signed out
 signed_out_offline|Signed out on this device. The server could not be reached to end the session.

@@ -95,6 +95,7 @@ error_format|Ce fichier n'est pas une clé Entity.
 error_file_read|Impossible de lire le fichier.
 error_node|Impossible de joindre le serveur. Réessayez.
 key_saved|Clé enregistrée
+key_downloaded|Cherchez le fichier de clé dans les téléchargements de votre navigateur.
 password_changed|Mot de passe changé. Les autres appareils ont été déconnectés.
 signed_out|Déconnecté
 signed_out_offline|Déconnecté sur cet appareil. Le serveur était injoignable pour fermer la session.

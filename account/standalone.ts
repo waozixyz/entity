@@ -1,6 +1,6 @@
 import { setStyleHost } from "../profile/local-style";
 import type { ProfileEvents } from "../profile/live";
-import { randomId } from "ziran";
+import { native, randomId } from "ziran";
 import { start, poll, cancel } from "ziran/argon2id/derive";
 import {
   openText,
@@ -96,6 +96,7 @@ export function startStandaloneAccounts(
     session,
     now,
     files: { openText, saveText, poll: pollFile, cancel: cancelFile },
+    download: native("entity.downloadKey"),
     vault
   });
   due = () => {

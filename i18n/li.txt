@@ -95,6 +95,7 @@ error_format|Dit bestand is gein Entity-sleutel.
 error_file_read|Kon 't bestand neet leze.
 error_node|De server waas neet te bereike. Perbeer 't opnuuj.
 key_saved|Sleutel opgesjlage
+key_downloaded|Zeuk 't sleutelbestandj in de downloads van diene browser.
 password_changed|Wachtwoord verangerd. Anger apparate zien aafgemeld.
 signed_out|Aafgemeld
 signed_out_offline|Op dit apparaat aafgemeld. De server waas neet te bereike om de sessie te beëindige.

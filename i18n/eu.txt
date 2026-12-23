@@ -95,6 +95,7 @@ error_format|Fitxategi hau ez da Entity gako bat.
 error_file_read|Ezin izan da fitxategia irakurri.
 error_node|Ezin izan da zerbitzariarekin konektatu. Saiatu berriro.
 key_saved|Gakoa gorde da
+key_downloaded|Bilatu gako-fitxategia nabigatzailearen deskargetan.
 password_changed|Pasahitza aldatu da. Beste gailuetako saioak amaitu dira.
 signed_out|Saioa amaitu da
 signed_out_offline|Gailu honetako saioa amaitu da. Ezin izan da zerbitzariarekin konektatu saioa ixteko.

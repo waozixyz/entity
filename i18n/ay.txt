@@ -95,6 +95,7 @@ error_format|Aka archivox janiw Entity llavekiti.
 error_file_read|Janiw archivo uñakipt’añjamäkiti.
 error_node|Servidorar janiw puriñjamäkiti. Mayampi yant’am.
 key_saved|Llavex imatawa
+key_downloaded|Llave archivo navegadoraman descarganakapan thaqham.
 password_changed|Contraseñax mayjt’ayatawa. Yaqha aparatonakax mistuyatawa.
 signed_out|Mistxtawa
 signed_out_offline|Aka aparatot mistxtawa. Sesión tukuyañatakix janiw servidorar puriñjamäkänti.

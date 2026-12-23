@@ -95,6 +95,7 @@ error_format|ይህ ፋይል የEntity ቁልፍ አይደለም።
 error_file_read|ፋይሉን ማንበብ አልተቻለም።
 error_node|አገልጋዩን ማግኘት አልተቻለም። እንደገና ይሞክሩ።
 key_saved|ቁልፉ ተቀምጧል
+key_downloaded|የቁልፍ ፋይሉን በአሳሽዎ ማውረዶች ውስጥ ይፈልጉ።
 password_changed|የይለፍ ቃሉ ተቀይሯል። ሌሎች መሣሪያዎች ዘግተው ወጥተዋል።
 signed_out|ዘግተው ወጥተዋል
 signed_out_offline|በዚህ መሣሪያ ላይ ዘግተው ወጥተዋል። ክፍለ ጊዜውን ለመጨረስ አገልጋዩን ማግኘት አልተቻለም።

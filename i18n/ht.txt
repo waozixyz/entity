@@ -95,6 +95,7 @@ error_format|Fichye sa a se pa yon kle Entity.
 error_file_read|Pa t 'kapab li fichye a.
 error_node|Nou pa t ka jwenn sèvè a. Eseye ankò.
 key_saved|Kle a sove
+key_downloaded|Chèche fichye kle a nan telechajman navigatè ou a.
 password_changed|Modpas la chanje. Lòt aparèy yo dekonekte.
 signed_out|Ou dekonekte
 signed_out_offline|Ou dekonekte sou aparèy sa a. Nou pa t ka jwenn sèvè a pou fini sesyon an.

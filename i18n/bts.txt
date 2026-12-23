@@ -95,6 +95,7 @@ error_format|File on lang kunci Entity.
 error_file_read|Lang boi mambasa file ai.
 error_node|Server lang tarjangkau. Coba ma use.
 key_saved|Kunci domma isimpan
+key_downloaded|Lului file kunci i unduhan browser-mu.
 password_changed|Sandi domma igantih. Perangkat na legan domma ipakaluar.
 signed_out|Domma kaluar
 signed_out_offline|Domma kaluar i perangkat on. Server lang tarjangkau laho mangkesuhkon sesi.

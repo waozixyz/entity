@@ -95,6 +95,7 @@ error_format|Dizze triem is gjin Entity-kaai.
 error_file_read|Koe it triem net lêze.
 error_node|De tsjinner wie net te berikken. Besykje it opnij.
 key_saved|Kaai bewarre
+key_downloaded|Sykje it kaaibestân yn de downloads fan dyn browser.
 password_changed|Wachtwurd wizige. Oare apparaten binne ôfmeld.
 signed_out|Ofmeld
 signed_out_offline|Op dit apparaat ôfmeld. De tsjinner wie net te berikken om de sesje te einigjen.

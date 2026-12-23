@@ -23,6 +23,7 @@ import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import type { Recovery } from "ziran/mesh/recovery";
 import type { ClientId } from "ziran/mesh/client-id";
 import type { DocumentStorage } from "ziran/storage/documents";
+import { chooseNode } from "../profile/model";
 import { editNodes, profile } from "../profile/state";
 import type { BackupOperation, Derivation } from "./encrypted/backup-operation";
 import { startOnlineBackupOpen } from "./encrypted/backup-online";
@@ -67,6 +68,8 @@ export interface ServerServices {
     poll: (id: number) => FileResult;
     cancel: (id: number) => FileResult;
   };
+  /** The download of a browser that has no file picker; false elsewhere. */
+  download?: (name: string, text: string) => boolean;
   /** The device key; asked for when PIN or sign-out screens open. */
   vault?: KeyVault;
 }
@@ -421,9 +424,17 @@ function markKeySaved(owner: string) {
   }
   const saved = provider.storage.read(keySavedFile(owner));
   if (saved.ok && saved.missing) {
-    provider.storage.writeIf(keySavedFile(owner), JSON.stringify({ version: 1 }), {
-      missing: true
-    });
+    const write = provider.storage.writeIf(
+      keySavedFile(owner),
+      JSON.stringify({ version: 1 }),
+      { missing: true }
+    );
+    if (write !== undefined) {
+      // A browser settles the write later, and a read misses it until then.
+      keyReminder.value = false;
+      keyReminderOpen.value = false;
+      return;
+    }
   }
   followKeyReminder(owner);
 }
@@ -765,7 +776,7 @@ function loggedIn(bound: BoundSession) {
       return;
     }
     provider.session.value = bound;
-    if (preferredNode() !== pending.origin) {
+    if (selected.owner === pending.accountId && preferredNode() !== pending.origin) {
       preferNode(pending.origin);
     }
     const alias = bound.value.aliasKnown ? bound.value.alias : pending.alias;
@@ -787,14 +798,14 @@ function loggedIn(bound: BoundSession) {
   }
   stopOperation();
   serverBusy.value = true;
-  const recoveryNode = pending.origin;
+  const node = pending.origin;
   const started = beginAccountChange(
     () =>
       selected.store.select(key.keys, {
         expectedOwner: selected.owner,
         keepProfile: false,
         created: false,
-        recoveryNode,
+        node,
         context: key.context
       }),
     finish
@@ -1097,13 +1108,14 @@ function enrolled(bound: BoundSession) {
   if (provider === undefined || pending === undefined || selected === undefined) {
     return;
   }
+  const created = pending.recovery;
   const finish = (changed: AccountChange) => {
     if (!changed.ok) {
       fail(changed.error === "changed" ? "changed" : "write");
       return;
     }
     provider.session.value = bound;
-    if (preferredNode() !== pending.origin) {
+    if (created === undefined && preferredNode() !== pending.origin) {
       preferNode(pending.origin);
     }
     const alias = bound.value.aliasKnown ? bound.value.alias : "";
@@ -1116,7 +1128,6 @@ function enrolled(bound: BoundSession) {
   stopOperation();
   serverBusy.value = true;
   const store = selected.store;
-  const created = pending.recovery;
   const owner = selected.owner;
   let started: boolean;
   if (created !== undefined) {
@@ -1125,7 +1136,8 @@ function enrolled(bound: BoundSession) {
         store.select(created.keys, {
           expectedOwner: owner,
           keepProfile: true,
-          created: true
+          created: true,
+          node: pending.origin
         }),
       finish
     );
@@ -1286,6 +1298,21 @@ function saveKey(provider: ServerServices, picker: Picker, mode = "export") {
   const name =
     "entity-" + (alias !== "" ? alias : key.keys.accountId.slice(0, 12)) + ".key";
   const started = provider.files.saveText(picker, name, text);
+  if (
+    started.state === "error" &&
+    started.error === "unavailable" &&
+    provider.download?.(name, text) === true
+  ) {
+    // The browser never tells whether the file arrived, so the text only says where.
+    serverNotice.value = "key_downloaded";
+    markKeySaved(accountOwner.value);
+    if (mode === "pin-export") {
+      pinKeySaved.value = true;
+    } else {
+      cancelAccount();
+    }
+    return;
+  }
   if (started.state === "started") {
     fileId = started.id;
     fileMode = mode;
@@ -2272,18 +2299,6 @@ export function dismissNotice() {
 
 // Sign-in and enrollment on another server make it the preferred node.
 function preferNode(origin: string) {
-  editNodes((value) => {
-    const at = value.nodes.indexOf(origin);
-    if (at >= 0) {
-      value.preferred = at;
-      return true;
-    }
-    if (value.nodes.length >= 8) {
-      return false;
-    }
-    value.nodes.push(origin);
-    value.preferred = value.nodes.length - 1;
-    return true;
-  });
+  editNodes((value) => chooseNode(value, origin, false));
 }
 

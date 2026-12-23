@@ -95,6 +95,7 @@ error_format|Fayil kënë acïï kɛ̈ŋ de Entity.
 error_file_read|Acï lëu bï fayil kueen.
 error_node|Server acïï yök. Them ëtënë.
 key_saved|Kɛ̈ŋ acï tɔ̈ɔ̈u
+key_downloaded|Gɔ̈ɔ̈r file de kiir në download ke browser du yiic.
 password_changed|Wɛ̈t ë gël acï waar. Käk kɔ̈k aacï gät bei.
 signed_out|Ca gät bei
 signed_out_offline|Ca gät bei ë kënë yic. Server acïï yök bï thaa thök.

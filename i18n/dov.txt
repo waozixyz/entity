@@ -95,6 +95,7 @@ error_format|Fayela eeli tali cijaluzyo ca Entity.
 error_file_read|Teewakakonzya kubala fayela.
 error_node|Seva taikonzyi kusikilwa. Sola alimwi.
 key_saved|Cijaluzyo cabambwa
+key_downloaded|Langula fayilo ya kiyi mu ma download a browser yako.
 password_changed|Pasiwedi yacincwa. Zibelesyo zimbi zyagusyigwa.
 signed_out|Mwazwa
 signed_out_offline|Mwazwa mucibelesyo eeci. Seva taikonzyi kusikilwa kumanizya ciindi cakubeleka.

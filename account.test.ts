@@ -18,6 +18,7 @@ import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { accountStore } from "./account/store";
+import { defaultNode } from "./profile/model";
 import { editNodes, profile } from "./profile/state";
 import { startPairing } from "./account/pairing/api";
 import { boundTransport } from "./account/pairing/bound";
@@ -461,6 +462,9 @@ const files = {
     return { state: "started", id: pickerId };
   },
   saveText: (_: Picker, name: string, text: string): FileResult => {
+    if (noPicker) {
+      return { state: "error", error: "unavailable" };
+    }
     saved = text;
     savedName = name;
     pickerResults.push({ state: "done", name, text: "" });
@@ -494,7 +498,16 @@ let storage = memory();
 let store: AccountStore = accountStore(storage, keys, vault);
 const session: { value?: BoundSession } = {};
 
+// A browser without a file picker, and whether it can download.
+let noPicker = false,
+  downloads = false,
+  downloaded = "";
+
+// Every node that the selected account would have asked.
+let asked: string[] = [];
+
 function device() {
+  asked = [];
   storage = memory();
   store = accountStore(storage, keys, vault);
   session.value = undefined;
@@ -511,6 +524,10 @@ function device() {
     session,
     now: () => node.time,
     files,
+    download: (name, text) => {
+      downloaded = name + "\n" + text;
+      return downloads;
+    },
     vault
   });
   settle();
@@ -520,6 +537,10 @@ function settle() {
   for (let i = 0; i < 200000; i++) {
     pollAccounts();
     pollServer();
+    const scope = syncScope();
+    if (scope !== undefined && asked.indexOf(scope.origin) < 0) {
+      asked.push(scope.origin);
+    }
     if (!serverBusy.value && accountStatus.value === "ok") {
       // Let any write started in this round commit.
       pollAccounts();
@@ -585,6 +606,8 @@ function newAccount(): AccountKeys {
   check(storage.files["account-enrollment.json"] === undefined, "pending cleared");
   check(session.value !== undefined && session.value.accountId === owner, "session kept");
   check(enrolledHere.value, "enrolled on the preferred node");
+  check(asked.join() === origin, "only the chosen node is asked: " + asked.join());
+  check(profile.value.nodes.join() === origin, "the preset is not taken over");
   return keys as AccountKeys;
 }
 
@@ -746,6 +769,8 @@ function signInNewDevice(owner: AccountKeys) {
   settle();
   check(serverError.value === "", "signed in: " + serverError.value);
   check(accountOwner.value === owner.accountId, "key selected after login");
+  check(asked.join() === origin, "sign-in asks only its node: " + asked.join());
+  check(profile.value.nodes.join() === origin, "sign-in takes over no preset");
   check(
     formSubmissions === submissionsBefore + 1,
     "successful sign-in submits the form once"
@@ -757,6 +782,30 @@ function signInNewDevice(owner: AccountKeys) {
   }
 }
 
+// The account was here before, with another node. It keeps that one, unasked.
+function signInKnownAccount(owner: AccountKeys) {
+  device();
+  const known = store.profile(owner.accountId).update((value) => {
+    value.name = "Mira";
+    return true;
+  });
+  check(known.ok, "known profile");
+  signIn("mira", " short ");
+  nextOpen = writeRecovery({ keys: owner, context: "" }) as string;
+  nextName = "entity-mira.key";
+  importKey(picker);
+  settle();
+  confirmImport();
+  settle();
+  check(accountOwner.value === owner.accountId, "known account: " + serverError.value);
+  check(asked.join() === origin, "its other node is not asked: " + asked.join());
+  check(
+    profile.value.nodes.join() === defaultNode + "," + origin,
+    "nothing is removed: " + profile.value.nodes.join()
+  );
+  check(profile.value.name === "Mira", "profile kept");
+}
+
 function exportRoundTrip(owner: AccountKeys) {
   exportKey(picker);
   settle();
@@ -764,6 +813,17 @@ function exportRoundTrip(owner: AccountKeys) {
   const read = readRecovery(saved, keys);
   check(read.ok && read.recovery.keys.privateKey === owner.privateKey, "export round-trip");
   check(savedName === "entity-mira.key", "export name " + savedName);
+  serverNotice.value = "";
+  noPicker = true;
+  exportKey(picker);
+  check(serverError.value === "file-write", "no picker and no download");
+  downloads = true;
+  exportKey(picker);
+  settle();
+  check(notice() === "key_downloaded", "a download is not called saved");
+  check(downloaded === "entity-mira.key\n" + saved, "downloaded key");
+  check(serverError.value === "" && serverScreen.value === "", "nothing stays open");
+  noPicker = false;
   serverNotice.value = "";
 }
 
@@ -1304,6 +1364,7 @@ export function main(): void {
   const owner = newAccount();
   collision();
   connectExisting();
+  signInKnownAccount(owner);
   signInNewDevice(owner);
   exportRoundTrip(owner);
   // Hosts that embed Entity offer no pairing; only the Entity app turns it on.

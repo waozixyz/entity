@@ -8,6 +8,7 @@ import { createKeys, validate } from "ziran/mesh/keys";
 import type { AccountKeys, KeyProvider } from "ziran/mesh/keys";
 import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import type { Recovery } from "ziran/mesh/recovery";
+import { chooseNode, copyProfile, stampProfile } from "../profile/model";
 import { profileFile, profileStore } from "../profile/store";
 import { readRetained, retainedKey, writeRetained } from "./retained";
 import type { PinRecord } from "./pin";
@@ -93,6 +94,8 @@ export interface Selection {
   keepProfile: boolean;
   created: boolean;
   recoveryNode?: string;
+  /** The node that the account was opened on: written with it, so no other is asked. */
+  node?: string;
   context?: string;
   temporary?: boolean;
 }
@@ -341,7 +344,10 @@ export function accountStore(
       return rejectedAccount("profile");
     }
     let profileWrite: DocumentWrite | undefined;
-    if (previous !== owner && (saved.missing || choice.keepProfile)) {
+    const moves =
+      choice.node !== undefined &&
+      saved.value.nodes[saved.value.preferred] !== choice.node;
+    if (previous !== owner && (saved.missing || choice.keepProfile || moves)) {
       let value = saved.value;
       if (choice.keepProfile) {
         const local = profile(previous).read();
@@ -355,6 +361,16 @@ export function accountStore(
         // Leave nodes_changed at zero so the account's synced preference wins.
         value.nodes = [choice.recoveryNode];
         value.preferred = 0;
+      }
+      if (choice.node !== undefined) {
+        const before = copyProfile(value);
+        if (!chooseNode(value, choice.node, saved.missing)) {
+          return rejectedAccount("write");
+        }
+        // A profile that is not known here yet leaves the clock to the account's own.
+        if (!saved.missing || choice.created) {
+          stampProfile(before, value, Date.now());
+        }
       }
       const write = target.write(value, saved.version);
       if (!write.ok) {

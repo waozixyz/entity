@@ -95,6 +95,7 @@ error_format|Kini nga file dili Entity key.
 error_file_read|Dili mabasa ang file.
 error_node|Dili maabot ang server. Sulayi pag-usab.
 key_saved|Natipigan ang key
+key_downloaded|Pangitaa ang key file sa mga download sa imong browser.
 password_changed|Nausab ang password. Na-sign out ang ubang mga device.
 signed_out|Naka-sign out
 signed_out_offline|Naka-sign out niini nga device. Dili maabot ang server aron tapuson ang session.

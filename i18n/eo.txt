@@ -95,6 +95,7 @@ error_format|Ĉi tiu dosiero ne estas Entity-ŝlosilo.
 error_file_read|Ne eblis legi la dosieron.
 error_node|Ne eblis atingi la servilon. Reprovu.
 key_saved|Ŝlosilo konservita
+key_downloaded|Serĉu la ŝlosilan dosieron en la elŝutoj de via retumilo.
 password_changed|Pasvorto ŝanĝita. Aliaj aparatoj estis elsalutigitaj.
 signed_out|Elsalutita
 signed_out_offline|Elsalutita en ĉi tiu aparato. Ne eblis atingi la servilon por fini la seancon.

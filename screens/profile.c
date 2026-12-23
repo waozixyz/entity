@@ -117,6 +117,7 @@ static ZxValue profile_screen(ZxRuntime *r, ZxValue self, const ZxValue *args,
 }
 
 void zx_entity_shared_register(ZxRuntime *r);
+void zx_entity_download_register(ZxRuntime *r);
 
 static ZxValue profile_header(ZxRuntime *r, ZxValue self, const ZxValue *args,
                               size_t count) {
@@ -132,6 +133,7 @@ void zx_entity_register(ZxRuntime *r, void *host) {
   zx_register_native(r, "entity.profile", profile_screen);
   zx_register_native(r, "entity.profileHeader", profile_header);
   zx_entity_shared_register(r);
+  zx_entity_download_register(r);
   zx_entity_register_record(r);
   zx_entity_register_entity(r);
   zx_entity_register_seed(r);

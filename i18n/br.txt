@@ -95,6 +95,7 @@ error_format|N'eo ket ar restr-mañ un alc'hwez Entity.
 error_file_read|N'haller ket lenn ar restr.
 error_node|N'haller ket tizhout ar servijer. Klaskit en-dro.
 key_saved|Alc'hwez enrollet
+key_downloaded|Klaskit ar restr alc'hwez e pellgargadurioù ho merdeer.
 password_changed|Ger-tremen kemmet. Digevreet eo bet ar benvegoù all.
 signed_out|Digevreet
 signed_out_offline|Digevreet war ar benveg-mañ. N'eus ket bet gallet tizhout ar servijer evit echuiñ an estez.

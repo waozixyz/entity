@@ -95,6 +95,7 @@ error_format|Fail man pe obedo kii me Entity.
 error_file_read|Pe atwero kwano fail.
 error_node|Pe ki twero nongo server. Tem doki.
 key_saved|Ki gwoko kii
+key_downloaded|Yeny fayil me kii i download me browser ni.
 password_changed|Ki loko nying me donyo. Jami mukene ki kwanyo woko.
 signed_out|Idony woko
 signed_out_offline|Idony woko i jami man. Pe ki twero nongo server me tyeko kare me tic.

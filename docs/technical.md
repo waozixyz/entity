@@ -177,6 +177,11 @@ device vault every entry there is sealed under the device key.
   key for that account, or asks for its key file, accepting only a file with the
   verified public ID. The signed login carries the grant and any 2FA code. The
   key is selected afterwards, and the first sync pulls before publishing.
+- **Chosen nodes only.** The node of a sign-up or sign-in is written together with
+  the account, so no other node learns its ID. An account that is new on the device
+  does not take over the preset node; a known account keeps its nodes.
+- **Key file in a browser.** Without a file picker (Firefox, Safari) the key file is
+  an ordinary download (`account/key-download.c`), and the notice says where to look.
 - **Pair a device.** A signed-in, unlocked device offers "Add a device": it shows
   the `account/pairing` code as a QR code and as read-only text to copy, relayed only
   through its preferred node. The new device chooses "Pair with another device"

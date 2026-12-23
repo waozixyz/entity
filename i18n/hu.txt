@@ -95,6 +95,7 @@ error_format|Ez a fájl nem Entity-kulcs.
 error_file_read|Nem sikerült elolvasni a fájlt.
 error_node|A szerver nem érhető el. Próbáld újra.
 key_saved|Kulcs mentve
+key_downloaded|A kulcsfájlt a böngésződ letöltései között keresd.
 password_changed|Jelszó módosítva. A többi eszköz ki lett jelentkeztetve.
 signed_out|Kijelentkeztél
 signed_out_offline|Kijelentkeztél ezen az eszközön. A szerver nem volt elérhető a munkamenet lezárásához.

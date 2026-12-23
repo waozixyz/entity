@@ -95,6 +95,7 @@ error_format|Quell file chì l'è minga una ciav de Entity.
 error_file_read|Pudeva minga legg el file.
 error_node|S'è minga poduu rivà al server. Preuva anmò.
 key_saved|Ciav salvada
+key_downloaded|Cerca el file de la ciav in di download del tò browser.
 password_changed|Password cambiada. I alter dispositiv hinn staa desconettaa.
 signed_out|Desconettaa
 signed_out_offline|Desconettaa su quell dispositiv chì. S'è minga poduu rivà al server per serrà la session.

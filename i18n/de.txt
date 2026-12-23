@@ -95,6 +95,7 @@ error_format|Diese Datei ist kein Entity-Schlüssel.
 error_file_read|Die Datei konnte nicht gelesen werden.
 error_node|Der Server ist nicht erreichbar. Versuche es erneut.
 key_saved|Schlüssel gespeichert
+key_downloaded|Die Schlüsseldatei findest du in den Downloads deines Browsers.
 password_changed|Passwort geändert. Andere Geräte wurden abgemeldet.
 signed_out|Abgemeldet
 signed_out_offline|Auf diesem Gerät abgemeldet. Der Server war nicht erreichbar, um die Sitzung zu beenden.

@@ -95,6 +95,7 @@ error_format|Cov ntaub ntawv no tsis yog tus yuam sij Entity.
 error_file_read|Tsis tuaj yeem nyeem cov ntaub ntawv.
 error_node|Tsis tuaj yeem txuas rau lub server. Sim dua.
 key_saved|Tau khaws tus yuam sij
+key_downloaded|Nrhiav cov ntaub ntawv yuam sij hauv koj lub browser cov downloads.
 password_changed|Tau hloov tus password. Lwm lub cuab yeej raug tawm lawm.
 signed_out|Tau tawm lawm
 signed_out_offline|Tau tawm hauv lub cuab yeej no. Tsis tuaj yeem txuas rau lub server los xaus qhov kev nkag.

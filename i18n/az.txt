@@ -95,6 +95,7 @@ error_format|Bu fayl Entity açarı deyil.
 error_file_read|Faylı oxumaq mümkün olmadı.
 error_node|Serverə qoşulmaq mümkün olmadı. Yenidən cəhd edin.
 key_saved|Açar saxlanıldı
+key_downloaded|Açar faylını brauzerinizin endirmələrində axtarın.
 password_changed|Şifrə dəyişdirildi. Digər cihazlardan çıxış edildi.
 signed_out|Çıxış edildi
 signed_out_offline|Bu cihazda çıxış edildi. Sessiyanı bitirmək üçün serverə qoşulmaq mümkün olmadı.

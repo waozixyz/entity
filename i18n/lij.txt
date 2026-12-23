@@ -95,6 +95,7 @@ error_format|Questo file o no l'é 'na ciave de Entity.
 error_file_read|No l'é stæto poscibile leze o file.
 error_node|No s'é posciuo arrivâ a-o server. Preuva torna.
 key_saved|Ciave sarvâ
+key_downloaded|Çerca o file da ciave inti download do teu navegatô.
 password_changed|Password cangiâ. I atri dispoxitivi son stæti desconnessi.
 signed_out|Desconnesso
 signed_out_offline|Desconnesso in sce questo dispoxitivo. No s'é posciuo arrivâ a-o server pe serrâ a sescion.

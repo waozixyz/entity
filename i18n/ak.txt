@@ -95,6 +95,7 @@ error_format|Saa fael yi nyɛ Entity safe.
 error_file_read|Wantumi ankenkan fael no.
 error_node|Yɛantumi anduru sɛva no ho. San bɔ mmɔden.
 key_saved|Wɔakora safe no so
+key_downloaded|Hwehwɛ safe fael no wɔ wo browser no downloads mu.
 password_changed|Wɔasesa asɛmfua no. Afiri afoforo no afi mu.
 signed_out|Woafi mu
 signed_out_offline|Woafi mu wɔ afiri yi so. Yɛantumi anduru sɛva no ho sɛ yɛbɛwie nhyiamu no.

@@ -95,6 +95,7 @@ error_format|Faịlụ a abụghị igodo Entity.
 error_file_read|Enweghị ike ịgụ faịlụ ahụ.
 error_node|Enweghị ike iru sava. Nwaa ọzọ.
 key_saved|Echekwala igodo
+key_downloaded|Chọọ faịlụ igodo ahụ na nbudata nke ihe nchọgharị gị.
 password_changed|Agbanwela okwuntughe. Ewepụla ngwaọrụ ndị ọzọ.
 signed_out|Ewepụla gị
 signed_out_offline|Ewepụla gị na ngwaọrụ a. Enweghị ike iru sava iji kwụsị nnọkọ ahụ.

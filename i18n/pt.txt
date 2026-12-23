@@ -95,6 +95,7 @@ error_format|Este arquivo não é uma chave do Entity.
 error_file_read|Não foi possível ler o arquivo.
 error_node|Não foi possível acessar o servidor. Tente novamente.
 key_saved|Chave salva
+key_downloaded|Procure o ficheiro de chave nas transferências do seu navegador.
 password_changed|Senha alterada. Os outros dispositivos foram desconectados.
 signed_out|Você saiu
 signed_out_offline|Você saiu neste dispositivo. Não foi possível acessar o servidor para encerrar a sessão.

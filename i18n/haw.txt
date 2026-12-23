@@ -95,6 +95,7 @@ error_format|ʻAʻole he kī Entity kēia waihona.
 error_file_read|ʻAʻole hiki ke heluhelu i ka waihona.
 error_node|ʻAʻole i hiki ke hōʻea i ke kikowaena. E hoʻāʻo hou.
 key_saved|Ua mālama ʻia ke kī
+key_downloaded|E ʻimi i ka faila kī ma nā hoʻoiho o kāu polokalamu kele pūnaewele.
 password_changed|Ua hoʻololi ʻia ka ʻōlelo huna. Ua haʻalele nā hāmeʻa ʻē aʻe.
 signed_out|Ua haʻalele
 signed_out_offline|Ua haʻalele ma kēia hāmeʻa. ʻAʻole i hiki ke hōʻea i ke kikowaena e hoʻopau i ka hālāwai.

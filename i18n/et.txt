@@ -95,6 +95,7 @@ error_format|See fail pole Entity võti.
 error_file_read|Faili ei saanud lugeda.
 error_node|Serveriga ei saadud ühendust. Proovi uuesti.
 key_saved|Võti salvestatud
+key_downloaded|Otsi võtmefaili oma brauseri allalaadimistest.
 password_changed|Parool muudetud. Teised seadmed logiti välja.
 signed_out|Välja logitud
 signed_out_offline|Selles seadmes välja logitud. Serveriga ei saadud ühendust, et seanss lõpetada.

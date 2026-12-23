@@ -95,6 +95,7 @@ error_format|He file hi Entity key a ni lo.
 error_file_read|File a chhiar thei lo.
 error_node|Server a pan theih loh. Ti leh rawh.
 key_saved|Key save a ni ta
+key_downloaded|I browser download-ah key file kha zawng rawh.
 password_changed|Password thlak a ni ta. Device dangte chu chhuah tîr an ni ta.
 signed_out|I chhuak ta
 signed_out_offline|He device-ah hian i chhuak ta. Session tihtawp nan server a pan theih loh.
