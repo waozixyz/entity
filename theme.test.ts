@@ -47,7 +47,11 @@ if (ownColor()) {
 }
 // Larger text changes no color: links and hints keep the ones the desktop reads well.
 function token(name: string): string {
-  return appearance.style().split("--mui-" + name + ":").pop()!.split(";")[0];
+  return appearance
+    .style()
+    .split("--mui-" + name + ":")
+    .pop()!
+    .split(";")[0];
 }
 const colors = ["primary-main", "primary-ink", "placeholder"];
 const before = colors.map(token).join(" ");
