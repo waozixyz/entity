@@ -29,6 +29,7 @@ import {
   pinKeySaved,
   downloadKeyAgain,
   forgotPin,
+  openPinRecovery,
   pinConfirmInput,
   pinFailures,
   pinInput,
@@ -905,7 +906,7 @@ export function ServerDialog(props: { locale: () => number }) {
             id="entity-pin-forgot"
             when={screen("unlock")()}
             disabled={busy()}
-            onClick={() => forgotPin(keyPicker(props.locale(), false))}
+            onClick={forgotPin}
           >
             {t(props.locale(), "forgot_pin")}
           </button>
@@ -924,7 +925,7 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-filled"
             when={screen("pin-recovery")()}
             disabled={busy()}
-            onClick={() => forgotPin(keyPicker(props.locale(), false))}
+            onClick={() => openPinRecovery(keyPicker(props.locale(), false))}
           >
             {t(props.locale(), "key_import")}
           </button>

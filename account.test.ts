@@ -54,6 +54,7 @@ import {
   disablePin,
   exportKeyForPin,
   forgotPin,
+  openPinRecovery,
   openPin,
   openUnlock,
   pinConfirmInput,
@@ -1266,7 +1267,25 @@ function pinFlows(owner: AccountKeys) {
   openUnlock();
   nextOpen = writeRecovery({ keys: owner, context: "" }) as string;
   nextName = "entity-mira.key";
-  forgotPin(picker);
+  forgotPin();
+  settle();
+  check(
+    serverScreen.value === "pin-recovery" && accountLocked.value,
+    "says first what it takes"
+  );
+  check(storage.files["account-pin.json"] !== undefined, "and changes nothing yet");
+  // The key of another account is refused.
+  const stranger = createKeys(keys);
+  check(stranger.ok, "another account");
+  if (!stranger.ok) {
+    return;
+  }
+  nextOpen = writeRecovery({ keys: stranger.keys, context: "" }) as string;
+  openPinRecovery(picker);
+  settle();
+  check(serverError.value === "wrong-key" && accountLocked.value, "another account's key");
+  nextOpen = writeRecovery({ keys: owner, context: "" }) as string;
+  openPinRecovery(picker);
   settle();
   check(notice() === "pin_off", "forgot PIN: " + serverError.value);
   serverNotice.value = "";

@@ -2338,10 +2338,10 @@ export function submitUnlock() {
 }
 
 /** Forgotten PIN: the owner's key file replaces the protected key. */
-export function forgotPin(picker: Picker) {
-  const provider = services,
-    selected = session;
-  if (provider === undefined || selected === undefined || !current() || serverBusy.value) {
+// Says what a forgotten PIN takes, before anything opens or changes.
+export function forgotPin() {
+  const selected = session;
+  if (selected === undefined || !current() || serverBusy.value) {
     return;
   }
   const owner = selected.store.pin().owner;
@@ -2350,7 +2350,21 @@ export function forgotPin(picker: Picker) {
   }
   afterUnlock = "recover";
   importFor = owner;
+  pinInput.value = "";
   serverScreen.value = "pin-recovery";
+  serverError.value = "";
+}
+
+export function openPinRecovery(picker: Picker) {
+  const provider = services;
+  if (
+    provider === undefined ||
+    !current() ||
+    serverBusy.value ||
+    serverScreen.value !== "pin-recovery"
+  ) {
+    return;
+  }
   serverError.value = "";
   const started = provider.files.openText(picker, 17663);
   if (started.state === "started") {
