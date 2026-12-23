@@ -4,7 +4,7 @@ import { Snackbar } from "ziran/mui/snackbar";
 import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { t } from "../locale";
 import { qrDrawing } from "./qr";
-import { accountAction, accountWriting } from "./state";
+import { accountAction, accountWriting, cancelAccount } from "./state";
 import {
   backFromPairing,
   backToSignIn,
@@ -893,12 +893,16 @@ export function ServerDialog(props: { locale: () => number }) {
       />
       <Snackbar
         id="entity-server-error"
-        open={() => shown() && serverError.value !== ""}
+        open={() => accountAction.value === "server" && serverError.value !== ""}
         message={() => errorText(props.locale(), serverError.value)}
         closeLabel={() => t(props.locale(), "close")}
         autoHideDuration={8000}
         onClose={() => {
           serverError.value = "";
+          // A key saved from the profile page has no page of its own to close.
+          if (serverScreen.value === "") {
+            cancelAccount();
+          }
         }}
       />
       <Snackbar
