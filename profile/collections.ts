@@ -67,7 +67,8 @@ export function defineCollections(options: {
   }
   return Object.freeze(result);
 }
-// Profile also carries appearance and picture-unlock schemas (see sync.ts).
+// Profile also carries appearance and picture-unlock schemas, game-progress the best
+// moves (see sync.ts).
 export const entityCollections = defineCollections({
   app: "entity",
   version: 1,

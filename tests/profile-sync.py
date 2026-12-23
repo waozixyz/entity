@@ -16,6 +16,10 @@ MESH = PROJECT.parent / "mesh-server"
 BINARY = PROJECT / "build/profile-sync-device"
 
 
+# A program built from the version before best moves, to test beside the new one.
+OLD = os.environ.get("ENTITY_OLD_DEVICE")
+
+
 def main():
     if len(sys.argv) == 1:
         original = os.readlink("/proc/self/ns/net")
@@ -42,11 +46,11 @@ def main():
         def document(device, name):
             return device / "ziran/profile-sync-test" / name
 
-        def run(device, mode, **values):
+        def run(device, mode, binary=BINARY, **values):
             control = document(device, "control.json")
             control.parent.mkdir(parents=True, exist_ok=True)
             control.write_text(json.dumps(dict(mode=mode, origin=origin, **values)))
-            output = subprocess.run([str(BINARY)], env=dict(env, XDG_DATA_HOME=str(device)),
+            output = subprocess.run([str(binary)], env=dict(env, XDG_DATA_HOME=str(device)),
                                     text=True, capture_output=True, timeout=35)
             assert output.returncode == 0, output.stdout[-2000:] + output.stderr[-2000:]
             if mode != "init":
@@ -125,6 +129,8 @@ def main():
                     ids = database.execute("SELECT id FROM server_encrypted_records WHERE collection='private.entity.v1.profile'").fetchall()
                     assert {row[0] for row in ids} == {"0" * 31 + "1", "0" * 31 + "8"}, ids
                 print("PASS only released appearance/details IDs written; legacy details ID remains read only")
+
+                best_moves(root, origin, devices, document, run)
             finally:
                 node.terminate()
                 try:
@@ -134,6 +140,75 @@ def main():
                     node.communicate()
                     raise
                 assert node.returncode == 0, errors[-2000:]
+
+
+def best_moves(root, origin, devices, document, run):
+    a, b = devices
+    owner = json.loads(document(a, "result.json").read_text())["profile"]["owner_id"]
+    state = f"profile-sync.{owner}.json"
+
+    def rows():
+        with sqlite3.connect(root / "mesh.db") as database:
+            return database.execute("SELECT id, updated_at, content_hash, server_version FROM server_encrypted_records "
+                                    "WHERE collection='private.entity.v1.game-progress'").fetchall()
+
+    def settle():
+        """Every device syncs until none has news; both must agree."""
+        for device in (a, b, a, b):
+            run(device, "sync")
+        left, right = (run(device, "inspect")["best"] for device in devices)
+        assert left == right, (left, right)
+        return left
+
+    # Without the node nothing is lost; each device keeps its own.
+    run(a, "inspect", best={"1.7": 51, "2.7": 40})
+    run(b, "inspect", best={"1.7": 60, "3.7": 70})
+    assert settle() == {"1.7": 51, "2.7": 40, "3.7": 70}
+    assert len(rows()) == 1, rows()
+    print("PASS two devices end with the fewest moves of both and every level")
+
+    # Repeating the same or a worse result changes nothing, neither here nor on the node.
+    before = rows()
+    run(a, "sync", best={"1.7": 51})
+    run(b, "sync", best={"1.7": 99, "2.7": 41})
+    assert settle() == {"1.7": 51, "2.7": 40, "3.7": 70} and rows() == before, (before, rows())
+    print("PASS repeated and worse results change nothing")
+
+    # Both have pulled everything, then play apart and send without reading each other first.
+    # B's clock is an hour behind, so its better result has the older time.
+    hour = int(time.time() * 1000) - 3600000
+    run(a, "inspect", best={"4.7": 30})
+    run(b, "inspect", best={"1.7": 45, "5.7": 20}, best_clock=hour)
+    assert settle() == {"1.7": 45, "2.7": 40, "3.7": 70, "4.7": 30, "5.7": 20}
+    print("PASS a device whose clock is behind still brings its better result")
+
+    # A released version skipped the record and moved its cursor past it.
+    saved = json.loads(document(b, state).read_text())
+    del saved["best"]
+    document(b, state).write_text(json.dumps(saved))
+    for path in document(b, "x").parent.glob("game-best.*"):
+        path.unlink()
+    assert saved["since"] > 0
+    assert run(b, "inspect")["best"] == {}
+    assert run(b, "sync")["best"] == settle() == {"1.7": 45, "2.7": 40, "3.7": 70, "4.7": 30, "5.7": 20}
+    print("PASS a device updated from a version without best moves reads them once")
+
+    if OLD:
+        before = document(b, "game-best.x").parent
+        document(b, state).unlink()
+        saved = {path: path.read_text() for path in before.glob("game-best.*")}
+        node = rows()
+        run(b, "sync", binary=OLD)
+        assert rows() == node and {path: path.read_text() for path in saved} == saved, (node, rows())
+        assert settle() == {"1.7": 45, "2.7": 40, "3.7": 70, "4.7": 30, "5.7": 20}
+        print("PASS the version before best moves syncs without touching them")
+
+    # A device that cannot reach the node, and one the node turns away, keep their results.
+    offline = document(a, state).read_text()
+    failed = run(a, "refused", best={"6.7": 11})
+    assert failed["best"]["6.7"] == 11 and document(a, state).read_text() == offline, failed
+    assert settle()["6.7"] == 11
+    print("PASS a refused upload stays on the device and is sent again")
 
 
 if __name__ == "__main__":

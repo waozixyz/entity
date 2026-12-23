@@ -5,6 +5,7 @@ test:
 	$(ZIRAN) run backup.test.ts
 	$(ZIRAN) run encryption.test.ts
 	$(ZIRAN) run theme.test.ts
+	$(ZIRAN) run game-best.test.ts
 
 .PHONY: check
 check:

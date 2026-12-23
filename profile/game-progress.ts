@@ -154,18 +154,23 @@ export function readGameProgress(
   return value !== undefined && value.game === game ? value : undefined;
 }
 
-// Retry a durable compare-and-write after conflicts, always unioning the
+/** Merges into one saved document, or writes nothing. */
+export interface DocumentMerge<T> {
+  name: string;
+  /** What a missing document stands for. */
+  empty: T;
+  read: (text: string) => T | undefined;
+  text: (value: T) => string;
+  /** The saved value with the news, or undefined when they do not fit together. */
+  merge: (saved: T) => T | undefined;
+}
+
+// Retry a durable compare-and-write after conflicts, always merging into the
 // newest snapshot. An accepted write is never a durable acknowledgement.
-export function mergeGameProgress(
-  owner: string,
-  incoming: GameProgress
-): DocumentWrite | undefined {
-  if (storage === undefined || !gameNameValid(incoming.game)) {
-    return undefined;
-  }
-  const source: DocumentStorage = storage;
-  remember(incoming.game);
-  const name = recordName(owner, incoming.game);
+export function mergeDocument<T>(
+  source: DocumentStorage,
+  document: DocumentMerge<T>
+): DocumentWrite {
   let pending: DocumentWrite | undefined;
   let settled = false,
     failed = false;
@@ -183,27 +188,25 @@ export function mergeGameProgress(
       }
       pending = undefined;
     }
-    const read = source.read(name);
+    const read = source.read(document.name);
     if (!read.ok) {
       failed = true;
       return false;
     }
-    const previous = read.missing
-      ? { game: incoming.game, unlocked: 1, completed: "", updated_at: 0 }
-      : readGameDocument(read.text);
-    if (previous === undefined || previous.game !== incoming.game) {
+    const previous = read.missing ? document.empty : document.read(read.text);
+    const merged = previous === undefined ? undefined : document.merge(previous);
+    if (previous === undefined || merged === undefined) {
       failed = true;
       return false;
     }
-    const merged = unionGameProgress(previous, incoming) as GameProgress;
-    const text = gameDocument(merged);
-    if (!read.missing && text === gameDocument(previous)) {
+    const text = document.text(merged);
+    if (!read.missing && text === document.text(previous)) {
       settled = true;
       revision++;
       return true;
     }
     pending = source.writeIf(
-      name,
+      document.name,
       text,
       read.missing ? { missing: true } : { text: read.text }
     );
@@ -213,6 +216,27 @@ export function mergeGameProgress(
     return false;
   }
   return { done, failed: () => failed, conflict: () => false };
+}
+
+export function gameRevision(): number {
+  return revision;
+}
+
+export function mergeGameProgress(
+  owner: string,
+  incoming: GameProgress
+): DocumentWrite | undefined {
+  if (storage === undefined || !gameNameValid(incoming.game)) {
+    return undefined;
+  }
+  remember(incoming.game);
+  return mergeDocument<GameProgress>(storage, {
+    name: recordName(owner, incoming.game),
+    empty: { game: incoming.game, unlocked: 1, completed: "", updated_at: 0 },
+    read: readGameDocument,
+    text: gameDocument,
+    merge: (saved) => unionGameProgress(saved, incoming)
+  });
 }
 
 export function gameProgressService(

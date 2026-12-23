@@ -8,12 +8,14 @@ import type { AccountKeys } from "ziran/mesh/keys";
 import { clientIdentity } from "ziran/mesh/client-id";
 import { randomId } from "ziran";
 import { login } from "ziran/mesh/http";
+import type { BoundSession } from "ziran/mesh/login";
 import { sync } from "ziran/mesh/sync-http";
 import { now } from "ziran/time/time";
 import { profileStore } from "../profile/store";
 import { connectProfileSync, pumpProfileSync, profileSyncStatus } from "../profile/sync";
 import { selectProfile, followProfile, profileLanguageReady } from "../profile/state";
 import { copyProfile, stampProfile } from "../profile/model";
+import { gameBestService, mergeGameBest, readGameBest } from "../profile/game-best";
 import type { DocumentWrite } from "ziran/storage/documents";
 
 function check(value: boolean, label: string): void {
@@ -24,6 +26,19 @@ function wait(write: DocumentWrite | undefined): void {
   const deadline = Date.now() + 10000;
   while (!write!.done()) {
     check(!write!.failed() && !write!.conflict() && Date.now() < deadline, "durable write");
+  }
+}
+const game = "shovey.classic";
+// The same service call a game makes after a won level.
+function play(owner: string, best: { [key: string]: number }): void {
+  const document = { game, best };
+  const deadline = Date.now() + 10000;
+  for (;;) {
+    const reply = JSON.parse(gameBestService(owner, {
+      operation: "put", kind: "game-best", schema: "entity.game-best.v1", document
+    }));
+    if (reply.status === "done") return;
+    check(reply.status === "pending" && Date.now() < deadline, "best moves saved: " + reply.status);
   }
 }
 export function main(): void {
@@ -45,16 +60,45 @@ export function main(): void {
   const keys = JSON.parse(keyRead.text) as AccountKeys;
   const store = profileStore(storage, keys.accountId);
   const client = clientIdentity(storage, randomId);
+  let last = "no answer";
+  // Every run is a new process. The node limits logins, so a device keeps its session.
+  const session: { value?: BoundSession } = {};
+  const kept = storage.read("session.json");
+  if (kept.ok && !kept.missing) session.value = JSON.parse(kept.text) as BoundSession;
   let requests = 0, firstUploads = -1, merges = 0;
   connectProfileSync({
-    storage, client: client.poll, session: {}, keys: provider, device: provider, now, login,
+    storage, client: client.poll, session, keys: provider, device: provider, now,
+    login: (options) => {
+      const attempt = login(options);
+      return { cancel: attempt.cancel, poll: () => {
+        const result = attempt.poll();
+        if (result.state !== "pending") last = "login " + JSON.stringify({ ...result, session: undefined });
+        return result;
+      } };
+    },
     sync: (options) => {
       const body = JSON.parse(options.body!);
       if (requests === 0) firstUploads = body.encrypted_records.length;
       requests++;
-      return sync(options, null);
+      if (control.mode === "refused") {
+        const refused = { state: "ready", status: 413, body: '{"error":"too large"}', registration: null };
+        return { poll: () => refused, cancel: () => refused } as unknown as ReturnType<typeof sync>;
+      }
+      const request = sync(options, null);
+      return { cancel: request.cancel, poll: () => {
+        const result = request.poll();
+        if (result.state === "error") last = "error " + result.code;
+        if (result.state === "ready") last = "status " + result.status + (result.status === 200 ? "" : " " + result.body);
+        return result;
+      } };
     }
   });
+  check(readGameBest(keys.accountId, game) !== undefined, "best moves readable");
+  if (control.best !== undefined) {
+    // best_clock stands for a device whose clock is wrong.
+    if (control.best_clock === undefined) play(keys.accountId, control.best);
+    else wait(mergeGameBest(keys.accountId, { game, best: control.best, updated_at: control.best_clock }));
+  }
   check(selectProfile(store), "select profile");
   const before = store.read();
   check(before.ok, "read profile");
@@ -96,7 +140,7 @@ export function main(): void {
   }
   check(selectProfile(store), "select edited profile");
   const readyBefore = profileLanguageReady();
-  if (control.mode === "sync") {
+  if (control.mode === "sync" || control.mode === "refused") {
     const value = store.read();
     check(value.ok, "sync profile");
     if (!value.ok) return;
@@ -108,10 +152,12 @@ export function main(): void {
     while (Date.now() < deadline) {
       if (pumpProfileSync(scope)) { merges++; followProfile(); }
       if (requests > 0 && profileSyncStatus.value === "synced") break;
-      check(profileSyncStatus.value !== "failed", "private node sync failed");
+      if (control.mode === "refused" && requests > 0 && profileSyncStatus.value === "failed") break;
+      check(profileSyncStatus.value !== "failed", "private node sync failed: " + last);
     }
-    check(requests > 0 && profileSyncStatus.value === "synced", "sync completed");
+    check(control.mode === "refused" ? profileSyncStatus.value === "failed" : requests > 0 && profileSyncStatus.value === "synced", "sync completed");
   }
+  if (session.value !== undefined) wait(storage.write("session.json", JSON.stringify(session.value)));
   check(selectProfile(store), "refresh result");
   const current = store.read();
   check(current.ok, "result profile");
@@ -130,7 +176,8 @@ export function main(): void {
   const guest = profileStore(storage);
   check(selectProfile(guest) && profileLanguageReady(), "guest ready immediately");
   wait(storage.write("result.json", JSON.stringify({
-    profile: current.value, readyBefore, readyAfter, requests, firstUploads, merges
+    profile: current.value, readyBefore, readyAfter, requests, firstUploads, merges,
+    best: readGameBest(keys.accountId, game)?.best
   })));
   print("PASS isolated Entity device " + control.mode);
 }

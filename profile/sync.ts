@@ -70,6 +70,16 @@ import {
   readGameDocument,
   readGameProgress
 } from "./game-progress";
+import {
+  bestDocument,
+  bestRecordId,
+  connectGameBest,
+  gameBestNames,
+  gameBestSchema,
+  mergeGameBest,
+  readBestDocument,
+  readGameBest
+} from "./game-best";
 
 export interface ProfileSyncDeps {
   events?: ProfileEvents;
@@ -104,6 +114,7 @@ interface SyncState {
   profile: number;
   unlocks: number;
   games: { [id: string]: string };
+  best: { [id: string]: number };
   levels: { [id: string]: number };
   previouslyPulled?: true;
   registered?: RegistrationHint;
@@ -127,6 +138,8 @@ let uploadedLevels: { [id: string]: number } = {};
 let receivedLevels: { [id: string]: number } = {};
 let uploadedGames: { [id: string]: string } = {};
 let receivedGames: { [game: string]: string } = {};
+let uploadedBest: { [id: string]: number } = {};
+let receivedBest: { [game: string]: number } = {};
 let gameMerges: DocumentWrite[] = [];
 let nextRound = 0;
 let inspectChanges = 0;
@@ -145,6 +158,7 @@ export function connectProfileSync(value: ProfileSyncDeps) {
   connectLevelRecords(value.storage);
   connectLevelPublications(value);
   connectGameProgress(value.storage);
+  connectGameBest(value.storage);
   connectGameServices(
     value,
     undefined,
@@ -170,6 +184,7 @@ function freshState(origin: string): SyncState {
     profile: 0,
     unlocks: 0,
     games: {},
+    best: {},
     levels: {}
   };
 }
@@ -219,6 +234,7 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
     profile,
     unlocks,
     games: {},
+    best: {},
     levels: {}
   };
   if (isObject(v.games)) {
@@ -233,13 +249,15 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
         }
       }
     }
-  } else {
-    // Older profile-only cursors skipped game-progress records. Pull them
-    // before acknowledging local earned progress on the shared account.
-    result.since = 0;
-    result.cursor = "";
-    result.previouslyPulled = result.pulled ? true : undefined;
-    result.pulled = false;
+  }
+  if (isObject(v.best)) {
+    const ids = Object.keys(v.best);
+    for (let i = 0; i < ids.length; i++) {
+      const clock = number(v.best[ids[i]]);
+      if (clock > 0) {
+        result.best[ids[i]] = clock;
+      }
+    }
   }
   if (isObject(v.levels)) {
     const ids = Object.keys(v.levels);
@@ -250,7 +268,10 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
         result.levels[id] = clock;
       }
     }
-  } else {
+  }
+  if (!isObject(v.games) || !isObject(v.best) || !isObject(v.levels)) {
+    // An older version skipped these records. Pull them once from the beginning
+    // before acknowledging this device's own on the shared account.
     result.since = 0;
     result.cursor = "";
     result.previouslyPulled = result.pulled ? true : undefined;
@@ -370,6 +391,7 @@ function body(
   }
   uploads = { appearance: -1, profile: -1, unlocks: 0 };
   uploadedGames = {};
+  uploadedBest = {};
   uploadedLevels = {};
   let records = "";
   let recordCount = 0;
@@ -461,6 +483,32 @@ function body(
         records += (records === "" ? "" : ",") + record;
         recordCount++;
         uploadedGames[id] = text;
+      }
+    }
+    for (const name of gameBestNames()) {
+      const best = readGameBest(scope.owner, name);
+      const id = bestRecordId(name);
+      if (
+        recordCount >= 16 ||
+        best === undefined ||
+        best.updated_at === 0 ||
+        current.best[id] === best.updated_at
+      ) {
+        continue;
+      }
+      const record = sealed(
+        privateKey,
+        scope.owner,
+        id,
+        gameBestSchema,
+        bestDocument(best),
+        best.updated_at,
+        gameProgressKind
+      );
+      if (record !== undefined) {
+        records += (records === "" ? "" : ",") + record;
+        recordCount++;
+        uploadedBest[id] = best.updated_at;
       }
     }
   }
@@ -570,7 +618,7 @@ function openRecord(
       levelRecordId(id) &&
       schema === levelRecordSchema) ||
     (entityRecordKind(collection) === gameProgressKind &&
-      schema === gameProgressSchema) ||
+      (schema === gameProgressSchema || schema === gameBestSchema)) ||
     (entityRecordKind(collection) === profileKind &&
       ((id === appearanceId && schema === appearanceSchema) ||
         ((id === profileRecordId || id === previousProfileRecordId) &&
@@ -591,6 +639,7 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
   const found: ProfileRecord[] = [];
   received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
   receivedGames = {};
+  receivedBest = {};
   receivedLevels = {};
   gameMerges = [];
   const changes = response.changes;
@@ -653,6 +702,18 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
         if (change !== undefined) {
           gameMerges.push(change);
           receivedGames[game.game] = gameDocument(game);
+        }
+        continue;
+      }
+      if (opened.schema === gameBestSchema) {
+        const best = readBestDocument(opened.document);
+        if (best === undefined || bestRecordId(best.game) !== opened.id) {
+          continue;
+        }
+        const change = mergeGameBest(scope.owner, best);
+        if (change !== undefined) {
+          gameMerges.push(change);
+          receivedBest[best.game] = best.updated_at;
         }
         continue;
       }
@@ -785,6 +846,16 @@ function finish(
       current.games[gameProgressId(name)] = receivedGames[name];
     }
   }
+  for (const id of Object.keys(uploadedBest)) {
+    current.best[id] = uploadedBest[id];
+  }
+  for (const name of Object.keys(receivedBest)) {
+    const best = readGameBest(scope.owner, name);
+    // A merge that added something has a newer time and is sent next.
+    if (best !== undefined && best.updated_at === receivedBest[name]) {
+      current.best[bestRecordId(name)] = best.updated_at;
+    }
+  }
   const levelIds = Object.keys(uploadedLevels);
   for (let i = 0; i < levelIds.length; i++) {
     current.levels[levelIds[i]] = uploadedLevels[levelIds[i]];
@@ -801,6 +872,8 @@ function finish(
   receivedLevels = {};
   uploadedGames = {};
   receivedGames = {};
+  uploadedBest = {};
+  receivedBest = {};
   current.unlocks |= uploads.unlocks | received.unlocks;
   received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
   const cursor = response.record_cursor;
@@ -859,7 +932,14 @@ function progressDirty(value: Profile, current: SyncState): boolean {
       return true;
     }
   }
-  return false;
+  return gameBestNames().some((name) => {
+    const best = readGameBest(value.owner_id, name);
+    return (
+      best !== undefined &&
+      best.updated_at > 0 &&
+      current.best[bestRecordId(name)] !== best.updated_at
+    );
+  });
 }
 
 function stop() {

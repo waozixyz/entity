@@ -53,6 +53,7 @@ import { isHex } from "ziran/bytes/hex";
 import { isObject } from "ziran/json/json";
 import { profile } from "./profile/state";
 import { profileSyncReady, profileSyncStatus } from "./profile/sync";
+import { gameBestKind, gameBestService } from "./profile/game-best";
 import { gameProgressService } from "./profile/game-progress";
 import { parseJson, type Element } from "ziran";
 import { createAchievements, type Achievement } from "./profile/achievements";
@@ -140,6 +141,9 @@ export function records(request: string): string {
     return joinedTemporary(owner, account)
       ? '{"status":"done"}'
       : '{"status":"failed"}';
+  }
+  if (parsed.ok && isObject(parsed.value) && parsed.value.kind === gameBestKind) {
+    return gameBestService(owner, parsed.value);
   }
   const value = profile.value;
   const origin = value.nodes[value.preferred];

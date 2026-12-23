@@ -296,7 +296,10 @@ at declaration time. Input objects are copied before freezing.
 
 `entityCollections` declares profile, game-progress, levels, photos and albums.
 Profile also carries appearance and picture-unlock documents; its primary
-schema is `entity.profile.v1`. These are descriptive declarations: existing
+schema is `entity.profile.v1`. Game-progress also carries `entity.game-best.v1`,
+the fewest moves per level and map version of a game. Versions that do not know
+that schema skip its record, and it has its own ID, so they never replace it.
+These are descriptive declarations: existing
 record APIs still encode, validate, seal and open records. The registry makes
 no migrations or wire changes. Habits keeps its existing seven collection,
 group and schema positions. Fixed synthetic-key vectors exercise the released
