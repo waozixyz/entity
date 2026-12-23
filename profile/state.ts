@@ -256,7 +256,7 @@ export function chooseProfileLanguage(code: string) {
 }
 
 export function displayedAppearance() {
-  return localStyle(profile.value.owner_id);
+  return localStyle(profile.value.owner_id, profile.value);
 }
 
 export function chooseProfileStyle(key: string, setting: number) {
@@ -265,7 +265,7 @@ export function chooseProfileStyle(key: string, setting: number) {
     profileStatus.value !== "pending" &&
     profileStatus.value !== "read-error"
   ) {
-    saveLocalStyle(profile.value.owner_id, key, setting);
+    saveLocalStyle(profile.value.owner_id, profile.value, key, setting);
   }
 }
 
