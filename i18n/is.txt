@@ -96,6 +96,9 @@ error_file_read|Gat ekki lesið skrána.
 error_node|Ekki náðist í þjóninn. Reyndu aftur.
 key_saved|Lykill vistaður
 key_downloaded|Leitaðu að lykilskránni í niðurhali vafrans þíns.
+key_check|Fannstu skrána?
+yes|Já
+try_again|Reyna aftur
 password_changed|Lykilorði breytt. Önnur tæki voru skráð út.
 signed_out|Skráð(ur) út
 signed_out_offline|Skráð(ur) út í þessu tæki. Ekki náðist í þjóninn til að ljúka lotunni.

@@ -96,6 +96,9 @@ error_file_read|Nekarî pelê bixwîne.
 error_node|Gihîştina serverê nebû. Dîsa biceribîne.
 key_saved|Mifte hate tomarkirin
 key_downloaded|Li pelê mifteyê di daxistinên geroka xwe de bigere.
+key_check|Te pel dît?
+yes|Erê
+try_again|Dîsa biceribîne
 password_changed|Şîfre hate guhertin. Cîhazên din hatin derxistin.
 signed_out|Tu derketî
 signed_out_offline|Tu li ser vê cîhazê derketî. Ji bo bidawîkirina danişînê gihîştina serverê nebû.

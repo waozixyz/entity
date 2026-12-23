@@ -96,6 +96,9 @@ error_file_read|Non se puido ler o ficheiro.
 error_node|Non se puido contactar co servidor. Téntao de novo.
 key_saved|Chave gardada
 key_downloaded|Busca o ficheiro de chave nas descargas do teu navegador.
+key_check|Atopaches o ficheiro?
+yes|Si
+try_again|Tentar de novo
 password_changed|Contrasinal cambiado. Pechouse a sesión nos outros dispositivos.
 signed_out|Sesión pechada
 signed_out_offline|Sesión pechada neste dispositivo. Non se puido contactar co servidor para rematar a sesión.

@@ -96,6 +96,9 @@ error_file_read|Konnt d'Datei net liesen.
 error_node|De Server war net ze erreechen. Probéier nach eng Kéier.
 key_saved|Schlëssel gespäichert
 key_downloaded|Sich d'Schlësseldatei an den Downloads vun dengem Browser.
+key_check|Hutt Dir de Fichier fonnt?
+yes|Jo
+try_again|Nach eng Kéier probéieren
 password_changed|Passwuert geännert. Aner Apparater goufen ausgeloggt.
 signed_out|Ausgeloggt
 signed_out_offline|Op dësem Apparat ausgeloggt. De Server war net ze erreechen, fir d'Sessioun ofzeschléissen.

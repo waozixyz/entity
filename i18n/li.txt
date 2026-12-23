@@ -96,6 +96,9 @@ error_file_read|Kon 't bestand neet leze.
 error_node|De server waas neet te bereike. Perbeer 't opnuuj.
 key_saved|Sleutel opgesjlage
 key_downloaded|Zeuk 't sleutelbestandj in de downloads van diene browser.
+key_check|Höbs se 't bestandj gevonje?
+yes|Jao
+try_again|Opnuuj perbere
 password_changed|Wachtwoord verangerd. Anger apparate zien aafgemeld.
 signed_out|Aafgemeld
 signed_out_offline|Op dit apparaat aafgemeld. De server waas neet te bereike om de sessie te beëindige.

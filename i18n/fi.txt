@@ -96,6 +96,9 @@ error_file_read|Tiedostoa ei voitu lukea.
 error_node|Palvelimeen ei saatu yhteyttä. Yritä uudelleen.
 key_saved|Avain tallennettu
 key_downloaded|Etsi avaintiedosto selaimesi latauksista.
+key_check|Löysitkö tiedoston?
+yes|Kyllä
+try_again|Yritä uudelleen
 password_changed|Salasana vaihdettu. Muut laitteet kirjattiin ulos.
 signed_out|Kirjauduttu ulos
 signed_out_offline|Kirjauduttu ulos tällä laitteella. Palvelimeen ei saatu yhteyttä istunnon päättämiseksi.

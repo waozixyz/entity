@@ -96,6 +96,9 @@ error_file_read|A ma se ka fisiye kalan.
 error_node|Sɛriwɛri ma se ka sɔrɔ. A lajɛ tugun.
 key_saved|Kile maralen don
 key_downloaded|Kile fisiye ɲini i ka navigatɛri telesarzeliw la.
+key_check|Yala i ye dosiye sɔrɔ wa?
+yes|Awɔ
+try_again|A lasegin
 password_changed|Daɲɛ dogolen yɛlɛmana. Minɛn wɛrɛw bɔra.
 signed_out|I bɔra
 signed_out_offline|I bɔra nin minɛn kan. Sɛriwɛri ma se ka sɔrɔ ka baarakɛwaati ban.

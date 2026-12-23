@@ -96,6 +96,9 @@ error_file_read|La banci ngoge filena.
 error_node|Server la banci isehi. Cuba mulihi.
 key_saved|Kunci enggo isimpan
 key_downloaded|Darami file kunci i bas unduhan browser-ndu.
+key_check|Enggo kin jumpa file e?
+yes|Enggo
+try_again|Coba ka nari
 password_changed|Kata sandi enggo iganti. Perangkat si deban enggo ipekenca ndarat.
 signed_out|Enggo kenca ndarat
 signed_out_offline|Enggo kenca ndarat i perangkat enda. Server la banci isehi guna ngkeleweti sesi.

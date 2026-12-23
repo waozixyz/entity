@@ -96,6 +96,9 @@ error_file_read|Ndaikatúi omoñe’ẽ pe marandurenda.
 error_node|Ndaikatúi oñeg̃uahẽ servidor-pe. Eñeha’ã jey.
 key_saved|Ñemboty oñeñongatúma
 key_downloaded|Eheka llave archivo ne navegador descarga-kuérape.
+key_check|¿Rejuhúpa pe marandurenda?
+yes|Heẽ
+try_again|Eha'ã jey
 password_changed|Ñe’ẽñemi oñemoambuéma. Ambue mba’e’oka osẽma.
 signed_out|Resẽma
 signed_out_offline|Resẽma ko mba’e’okágui. Ndaikatúi oñeg̃uahẽ servidor-pe oñemohu’ã hag̃ua sesión.

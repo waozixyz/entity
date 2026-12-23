@@ -96,6 +96,9 @@ error_file_read|Soubor se nepodařilo načíst.
 error_node|Server není dostupný. Zkuste to znovu.
 key_saved|Klíč uložen
 key_downloaded|Soubor s klíčem hledejte ve stažených souborech prohlížeče.
+key_check|Našli jste soubor?
+yes|Ano
+try_again|Zkusit znovu
 password_changed|Heslo změněno. Ostatní zařízení byla odhlášena.
 signed_out|Odhlášeno
 signed_out_offline|Odhlášeno na tomto zařízení. Server nebyl dostupný, aby relaci ukončil.

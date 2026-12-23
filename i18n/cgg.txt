@@ -96,6 +96,9 @@ error_file_read|Tibarikubaasa kushoma fairo.
 error_node|Seva teyabaasize kuhikwaho. Ogarukye ogyereze.
 key_saved|Ekisumuruzo kyabiikwa
 key_downloaded|Ronda faire y'ekisumuruzo omu downloads za browser yaawe.
+key_check|Waashanga fayiro?
+yes|Eego
+try_again|Gezaho kandi
 password_changed|Ekigambo ky'okukingaho kyahindurwa. Ebyoma ebindi byarugwaho.
 signed_out|Waarugaho
 signed_out_offline|Waarugaho aha kyoma eki. Seva teyabaasize kuhikwaho kumaririza obwire bw'okukora.

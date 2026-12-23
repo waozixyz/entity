@@ -96,6 +96,9 @@ error_file_read|Níorbh fhéidir an comhad a léamh.
 error_node|Níorbh fhéidir teagmháil a dhéanamh leis an bhfreastalaí. Bain triail eile as.
 key_saved|Eochair sábháilte
 key_downloaded|Cuardaigh an comhad eochrach in íoslódálacha do bhrabhsálaí.
+key_check|Ar aimsigh tú an comhad?
+yes|D'aimsigh
+try_again|Bain triail eile as
 password_changed|Athraíodh an pasfhocal. Síníodh gléasanna eile amach.
 signed_out|Sínithe amach
 signed_out_offline|Sínithe amach ar an ngléas seo. Níorbh fhéidir teagmháil a dhéanamh leis an bhfreastalaí chun an seisiún a chríochnú.

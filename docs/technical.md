@@ -181,7 +181,13 @@ device vault every entry there is sealed under the device key.
   the account, so no other node learns its ID. An account that is new on the device
   does not take over the preset node; a known account keeps its nodes.
 - **Key file in a browser.** Without a file picker (Firefox, Safari) the key file is
-  an ordinary download (`account/key-download.c`), and the notice says where to look.
+  an ordinary download (`account/key-download.c`). The browser does not say whether
+  it arrived, so the person is asked; only their Yes ends the reminder.
+- **Import and shared sign-in.** The key page names the node and asks nothing before
+  it is confirmed. `account/shared-browser.ts` tells account.waozi.xyz only about
+  accounts whose preferred node is api.waozi.xyz, and offers what the hub holds
+  through the same page. Signing out clears a key the hub still holds; the hub keeps
+  its copy of the public profile.
 - **Pair a device.** A signed-in, unlocked device offers "Add a device": it shows
   the `account/pairing` code as a QR code and as read-only text to copy, relayed only
   through its preferred node. The new device chooses "Pair with another device"

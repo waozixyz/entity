@@ -96,6 +96,9 @@ error_file_read|Nɔ bin ebul fɔ rid di fayl.
 error_node|Wi nɔ ebul rich di sɔva. Tray bak.
 key_saved|Ki dɔn sev
 key_downloaded|Luk fɔ di ki fayl na yu brawza in dawnlod dɛn.
+key_check|Yu dɔn si di fayl?
+yes|Yɛs
+try_again|Tray bak
 password_changed|Paswɔd dɔn chenj. Di ɔda divays dɛn dɔn sayn aut.
 signed_out|Yu dɔn sayn aut
 signed_out_offline|Yu dɔn sayn aut na dis divays. Wi nɔ ebul rich di sɔva fɔ dɔn di sɛshɔn.

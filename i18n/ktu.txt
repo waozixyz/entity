@@ -96,6 +96,9 @@ error_file_read|Kutanga ve fichier.
 error_node|Bo me kuka ve kukuma na serveur. Meka diaka.
 key_saved|Bo me bumba fungula
 key_downloaded|Sosa fisye ya nsapi na ba téléchargement ya navigateur na nge.
+key_check|Nge monaka fisie?
+yes|Ee
+try_again|Meka diaka
 password_changed|Bo me soba mot de passe. Baparele yankaka me basika.
 signed_out|Nge me basika
 signed_out_offline|Nge me basika na aparele yai. Bo me kuka ve kukuma na serveur sambu na kumanisa session.

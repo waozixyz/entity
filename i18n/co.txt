@@ -96,6 +96,9 @@ error_file_read|Ùn pudia leghje u schedariu.
 error_node|Impussibule di ghjunghje u servitore. Pruvate torna.
 key_saved|Chjave salvata
 key_downloaded|Cercate u schedariu di chjave in i scaricamenti di u navigatore.
+key_check|Avete trovu u schedariu?
+yes|Iè
+try_again|Pruvà torna
 password_changed|Parolla d'intesa cambiata. L'altri apparechji sò stati scunnettati.
 signed_out|Scunnettatu
 signed_out_offline|Scunnettatu nant'à stu apparechju. Impussibule di ghjunghje u servitore per compie a sessione.

@@ -96,6 +96,9 @@ error_file_read|Acopo kwanu ngo fail.
 error_node|Juromo ngo nwang'o server. Tem kendo.
 key_saved|Jugwoko cik
 key_downloaded|Yeny fayl mi kii i download mi browser peri.
+key_check|Inwang'u fayil?
+yes|Eyo
+try_again|Tem kendo
 password_changed|Julokho lanyuth. Jamtic mukune juwoyo woko.
 signed_out|Iwok woko
 signed_out_offline|Iwok woko i jamtic maeni. Juromo ngo nwang'o server pi tyeko sawa pa tic.

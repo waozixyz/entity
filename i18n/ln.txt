@@ -96,6 +96,9 @@ error_file_read|Akokaki kotanga fichier te.
 error_node|Ekoki kokoma na serveur te. Meka lisusu.
 key_saved|Fungola ebombami
 key_downloaded|Luká fisyé ya fungola na ba téléchargement ya navigateur na yo.
+key_check|Ozwi fisyé?
+yes|Ee
+try_again|Meka lisusu
 password_changed|Mot ya nzela ebongwani. Ba appareils mosusu ebimisami.
 signed_out|Obimi
 signed_out_offline|Obimi na appareil oyo. Ekoki kokoma na serveur te mpo na kosilisa session.

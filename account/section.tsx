@@ -115,7 +115,7 @@ export function AccountSection(props: {
       <div when={ready() && sharedAccountOwner.value !== ""}>
         <p>account.waozi.xyz</p>
         <p>{sharedAccountName.value}</p>
-        <code>{sharedAccountOwner.value}</code>
+        <p className="entity-account-id">{sharedAccountOwner.value}</p>
         <div className="entity-account-actions">
           <button disabled={busy()} onClick={acceptSharedAccount}>
             {t(props.locale(), "sign_in")}

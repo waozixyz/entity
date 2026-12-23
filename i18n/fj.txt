@@ -96,6 +96,9 @@ error_file_read|E sega ni rawa ni wiliki na faile.
 error_node|E sega ni rawa ni yacovi na seva. Tovolea tale.
 key_saved|Sa maroroi na ki
 key_downloaded|Vaqara na key file ena downloads ni nomu browser.
+key_check|O sa kunea na faile?
+yes|Io
+try_again|Tovolea tale
 password_changed|Sa veisau na vosanicuru. Sa saini mai na veimisini tale eso.
 signed_out|Sa saini mai
 signed_out_offline|Sa saini mai ena misini oqo. E sega ni rawa ni yacovi na seva me vakaotia na gauna ni curu.

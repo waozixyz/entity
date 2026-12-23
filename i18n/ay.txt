@@ -96,6 +96,9 @@ error_file_read|Janiw archivo uñakipt’añjamäkiti.
 error_node|Servidorar janiw puriñjamäkiti. Mayampi yant’am.
 key_saved|Llavex imatawa
 key_downloaded|Llave archivo navegadoraman descarganakapan thaqham.
+key_check|¿Archivo jikxataxa?
+yes|Jisa
+try_again|Wasitat yant’am
 password_changed|Contraseñax mayjt’ayatawa. Yaqha aparatonakax mistuyatawa.
 signed_out|Mistxtawa
 signed_out_offline|Aka aparatot mistxtawa. Sesión tukuyañatakix janiw servidorar puriñjamäkänti.

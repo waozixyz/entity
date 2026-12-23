@@ -140,8 +140,8 @@ export function offerPairing(value: PairingProtocol) {
   protocol = value;
   pairingOffered.value = true;
 }
-/** "", sign-in, sign-up, restore, need-key, key-password, import, two-factor,
- * change-password, sign-out, PIN screens, pair-show (this device sends its
+/** "", sign-in, sign-up, restore, need-key, key-password, import, key-check
+ * (whether a downloaded key file is there), two-factor, change-password, sign-out, PIN screens, pair-show (this device sends its
  * account) or pair-scan (this device receives one). */
 export const serverScreen = signal(""),
   serverBusy = signal(false),
@@ -155,6 +155,8 @@ export const originText = signal(""),
   keyPasswordInput = signal(""),
   keyFileName = signal(""),
   importedId = signal(""),
+  /** The key page asks which server the account syncs with. */
+  importServer = signal(false),
   usernameLocked = signal(false),
   enrolledHere = signal(false),
   /** The sign-up screen sets a password for the identity already here. */
@@ -212,6 +214,8 @@ let pinOperation: { change: AccountOperation; done: () => void } | undefined;
 // What continues after a successful PIN entry: "", "grant", "export" or "pin-change".
 let afterUnlock = "",
   exportPicker: Picker | undefined;
+// The page behind the question whether the downloaded key file is there.
+let checkFor = "";
 let signInSubmitted: (() => void) | undefined;
 // One pairing exchange at a time; a cancelled one keeps closing its mailbox.
 let scanner: PairingScanner | undefined;
@@ -219,6 +223,7 @@ let pairing: PairingOperation | undefined,
   pairingClosing: PairingOperation | undefined,
   closingSteps = 0,
   paired: Recovery | undefined,
+  pairedNode = "",
   pairRefused = false,
   scanFrame = 0,
   scanCount = 0;
@@ -302,6 +307,8 @@ function reset() {
   serverError.value = "";
   keyFileName.value = "";
   importedId.value = "";
+  importServer.value = false;
+  checkFor = "";
   usernameLocked.value = false;
   session = undefined;
 }
@@ -1287,30 +1294,61 @@ export function exportKey(picker: Picker) {
   saveKey(provider, picker);
 }
 
-function saveKey(provider: ServerServices, picker: Picker, mode = "export") {
+function keyFile(): { name: string; text: string } | undefined {
   const key = selectedKeys();
   const text = key === undefined ? undefined : writeRecovery(key);
   if (key === undefined || text === undefined) {
+    return undefined;
+  }
+  const alias = knownAlias(key.keys.accountId);
+  return {
+    name:
+      "entity-" + (alias !== "" ? alias : key.keys.accountId.slice(0, 12)) + ".key",
+    text
+  };
+}
+
+/** The person found the downloaded key file. */
+export function confirmKeyFile() {
+  if (!current() || serverScreen.value !== "key-check") {
+    return;
+  }
+  markKeySaved(accountOwner.value);
+  if (checkFor === "pin-export") {
+    checkFor = "";
+    pinKeySaved.value = true;
+    serverScreen.value = "pin-setup";
+  } else {
+    cancelAccount();
+  }
+}
+
+/** The file is not there: the browser downloads it once more. */
+export function downloadKeyAgain() {
+  if (!current() || serverScreen.value !== "key-check") {
+    return;
+  }
+  const file = keyFile();
+  if (file === undefined || services?.download?.(file.name, file.text) !== true) {
+    serverError.value = "file-write";
+  }
+}
+
+function saveKey(provider: ServerServices, picker: Picker, mode = "export") {
+  const file = keyFile();
+  if (file === undefined) {
     fail("changed");
     return;
   }
-  const alias = knownAlias(key.keys.accountId);
-  const name =
-    "entity-" + (alias !== "" ? alias : key.keys.accountId.slice(0, 12)) + ".key";
-  const started = provider.files.saveText(picker, name, text);
+  const started = provider.files.saveText(picker, file.name, file.text);
   if (
     started.state === "error" &&
     started.error === "unavailable" &&
-    provider.download?.(name, text) === true
+    provider.download?.(file.name, file.text) === true
   ) {
-    // The browser never tells whether the file arrived, so the text only says where.
-    serverNotice.value = "key_downloaded";
-    markKeySaved(accountOwner.value);
-    if (mode === "pin-export") {
-      pinKeySaved.value = true;
-    } else {
-      cancelAccount();
-    }
+    // The browser never tells whether the file arrived: only the person can.
+    checkFor = mode;
+    serverScreen.value = "key-check";
     return;
   }
   if (started.state === "started") {
@@ -1503,9 +1541,38 @@ function keyOpened(recovery: Recovery) {
     serverError.value = "wrong-key";
     return;
   }
+  showKey(recovery, restoreOrigin !== "" ? restoreOrigin : preferredNode());
+}
+
+// Nothing is asked of a server before the person has seen which one it is.
+function showKey(recovery: Recovery, node: string) {
+  const owner = recovery.keys.accountId,
+    selected = session;
   opened = recovery;
-  importedId.value = recovery.keys.accountId;
+  importedId.value = owner;
+  importServer.value =
+    selected !== undefined &&
+    selected.owner !== owner &&
+    (importFor === "" || grant === undefined);
+  if (selected !== undefined && importServer.value) {
+    const known = selected.store.profile(owner).read();
+    originText.value =
+      known.ok && !known.missing
+        ? (known.value.nodes[known.value.preferred] ?? node)
+        : node;
+  }
   serverScreen.value = "import";
+}
+
+/** Shows an account offered by another place, such as the shared sign-in. */
+export function offerKey(recovery: Recovery, node: string) {
+  if (serverBusy.value || fileId || !open("import")) {
+    return;
+  }
+  importFor = "";
+  fileKeyOwner = "";
+  keyFileName.value = "";
+  showKey(recovery, node !== "" ? node : preferredNode());
 }
 
 export function confirmImport() {
@@ -1522,12 +1589,18 @@ export function confirmImport() {
   ) {
     return;
   }
-  useKey(key);
+  const origin = importServer.value ? nodeOrigin(originText.value) : "";
+  if (importServer.value && origin === "") {
+    serverError.value = "origin";
+    return;
+  }
+  useKey(key, origin, importServer.value);
 }
 
 // A confirmed key from a file or another device: it continues a password
-// sign-in, or becomes this device's account.
-function useKey(key: Recovery) {
+// sign-in, or becomes this device's account. It syncs first with `node`, which
+// a known account only moves to when the person `chose` it.
+function useKey(key: Recovery, node: string, chose: boolean) {
   const selected = session;
   if (selected === undefined) {
     return;
@@ -1541,9 +1614,7 @@ function useKey(key: Recovery) {
     return;
   }
   serverBusy.value = true;
-  // A restored server copy syncs first from the node that kept it.
-  const recoveryNode = restoreOrigin !== "" ? restoreOrigin : preferredNode(),
-    typedName = restoreName,
+  const typedName = restoreName,
     fromFile = fileKeyOwner === key.keys.accountId;
   const started = beginAccountChange(
     () =>
@@ -1551,7 +1622,8 @@ function useKey(key: Recovery) {
         expectedOwner: selected.owner,
         keepProfile: false,
         created: false,
-        recoveryNode: recoveryNode === "" ? undefined : recoveryNode,
+        recoveryNode: node === "" ? undefined : node,
+        node: chose ? node : undefined,
         context: key.context
       }),
     (changed) => {
@@ -1715,6 +1787,7 @@ function beginReceive(text: string) {
   pairInput.value = "";
   serverError.value = "";
   paired = undefined;
+  pairedNode = origin;
   pairRefused = false;
   pairing = pairs.start(
     {
@@ -1802,7 +1875,7 @@ function showPairing(snapshot: PairingSnapshot): boolean {
   paired = undefined;
   if (key !== undefined) {
     opened = key;
-    useKey(key);
+    useKey(key, pairedNode, false);
   }
   return true;
 }

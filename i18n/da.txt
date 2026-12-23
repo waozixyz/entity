@@ -96,6 +96,9 @@ error_file_read|Kunne ikke læse filen.
 error_node|Serveren kunne ikke nås. Prøv igen.
 key_saved|Nøgle gemt
 key_downloaded|Find nøglefilen i din browsers overførsler.
+key_check|Fandt du filen?
+yes|Ja
+try_again|Prøv igen
 password_changed|Adgangskoden er ændret. Andre enheder er logget ud.
 signed_out|Logget ud
 signed_out_offline|Logget ud på denne enhed. Serveren kunne ikke nås for at afslutte sessionen.

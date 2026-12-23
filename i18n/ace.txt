@@ -96,6 +96,9 @@ error_file_read|Hana jeuet tabaca file.
 error_node|Server hana jeuet geuhubông. Cuba lom.
 key_saved|Kunci ka teusimpan
 key_downloaded|Kalon file kunci lam unduhan browser droeneuh.
+key_check|Peue ka neuteumee file nyan?
+yes|Nyo
+try_again|Ci lom
 password_changed|Kata sandi ka meugantoe. Perangkat laén ka geupeuteubiet.
 signed_out|Ka teubiet
 signed_out_offline|Ka teubiet bak perangkat nyoe. Server hana jeuet geuhubông keu peuabéh sesi.

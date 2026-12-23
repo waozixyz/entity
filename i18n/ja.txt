@@ -96,6 +96,9 @@ error_file_read|ファイルを読み込めませんでした。
 error_node|サーバーに接続できませんでした。もう一度お試しください。
 key_saved|鍵を保存しました
 key_downloaded|鍵ファイルは、ブラウザーのダウンロードで確認してください。
+key_check|ファイルは見つかりましたか？
+yes|はい
+try_again|もう一度試す
 password_changed|パスワードを変更しました。他のデバイスはサインアウトされました。
 signed_out|サインアウトしました
 signed_out_offline|このデバイスでサインアウトしました。サーバーに接続できなかったため、セッションは終了していません。

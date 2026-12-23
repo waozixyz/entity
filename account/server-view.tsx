@@ -27,6 +27,7 @@ import {
   disablePin,
   exportKeyForPin,
   pinKeySaved,
+  downloadKeyAgain,
   forgotPin,
   pinConfirmInput,
   pinFailures,
@@ -36,9 +37,11 @@ import {
   submitPinSetup,
   submitUnlock,
   confirmImport,
+  confirmKeyFile,
   confirmSignOut,
   dismissNotice,
   importedId,
+  importServer,
   importKey,
   keyFileName,
   keyPasswordInput,
@@ -190,6 +193,7 @@ function title(locale: number): string {
     "need-key": "need_key_title",
     "key-password": "key_import",
     import: "key_import",
+    "key-check": "key_check",
     "two-factor": "two_factor_title",
     "change-password": "change_password",
     "sign-out": "sign_out_title",
@@ -200,7 +204,14 @@ function title(locale: number): string {
     "pair-show": "add_device",
     "pair-scan": "pair_device"
   };
-  const key = screen === "sign-up" && settingPassword.value ? "set_password" : keys[screen];
+  const offered =
+    screen === "import" && importedId.value !== "" && keyFileName.value === "";
+  const key =
+    screen === "sign-up" && settingPassword.value
+      ? "set_password"
+      : offered
+        ? "sign_in"
+        : keys[screen];
   return t(locale, key !== undefined ? key : "account");
 }
 
@@ -471,7 +482,13 @@ export function ServerDialog(props: { locale: () => number }) {
               autocomplete="off"
             />
           </form>
-          <div when={screen("import")()}>
+          <p when={screen("key-check")()}>{t(props.locale(), "key_downloaded")}</p>
+          <form
+            id="entity-import-form"
+            className="entity-server-form"
+            when={screen("import")()}
+            onSubmit={() => confirmImport()}
+          >
             <p when={importedId.value === ""}>{t(props.locale(), "import_choose")}</p>
             <div
               when={importedId.value !== "" && keyFileName.value !== ""}
@@ -486,7 +503,19 @@ export function ServerDialog(props: { locale: () => number }) {
                 {importedId.value}
               </p>
             </div>
-          </div>
+            <div when={importedId.value !== "" && importServer.value}>
+              <TextField
+                id="entity-import-origin"
+                label={() => t(props.locale(), "server")}
+                value={() => originText.value}
+                onInput={(value) => {
+                  originText.value = value;
+                }}
+                autocomplete="url"
+                maxlength={256}
+              />
+            </div>
+          </form>
           <form
             id="entity-two-factor-form"
             className="entity-server-form"
@@ -690,10 +719,28 @@ export function ServerDialog(props: { locale: () => number }) {
             id="entity-server-cancel"
             className="mui-outlined"
             disabled={accountWriting.value}
-            when={!screen("need-key")() && !screen("pair-scan")()}
+            when={
+              !screen("need-key")() && !screen("pair-scan")() && !screen("key-check")()
+            }
             onClick={closeServer}
           >
             {t(props.locale(), "cancel")}
+          </button>
+          <button
+            id="entity-key-again"
+            className="mui-outlined"
+            when={screen("key-check")()}
+            onClick={downloadKeyAgain}
+          >
+            {t(props.locale(), "try_again")}
+          </button>
+          <button
+            id="entity-key-found"
+            className="mui-filled"
+            when={screen("key-check")()}
+            onClick={confirmKeyFile}
+          >
+            {t(props.locale(), "yes")}
           </button>
           <button
             id="entity-server-back"
@@ -788,7 +835,8 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-filled"
             when={screen("import")() && importedId.value !== ""}
             disabled={busy()}
-            onClick={confirmImport}
+            type="submit"
+            form="entity-import-form"
           >
             {t(props.locale(), "import_confirm")}
           </button>

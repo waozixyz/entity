@@ -96,6 +96,9 @@ error_file_read|Tan prasida ngwacen berkas.
 error_node|Server nénten prasida kagapai. Cobain malih.
 key_saved|Kunci kasimpen
 key_downloaded|Rereh fail kunci ring unduhan browser ragané.
+key_check|Sampun kapanggih filené?
+yes|Inggih
+try_again|Cobak malih
 password_changed|Sandi sampun kauwah. Piranti lianan sampun kamedalang.
 signed_out|Sampun medal
 signed_out_offline|Sampun medal ring piranti puniki. Server nénten prasida kagapai anggén muputang sesi.

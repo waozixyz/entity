@@ -96,6 +96,9 @@ error_file_read|Lima legi non potuit.
 error_node|Minister attingi non potuit. Iterum conare.
 key_saved|Clavis servata
 key_downloaded|Plicam clavis inter res a navigatro tuo depromptas quaere.
+key_check|Invenistine fasciculum?
+yes|Ita
+try_again|Iterum conare
 password_changed|Tessera mutata. Alia instrumenta exierunt.
 signed_out|Exiisti
 signed_out_offline|In hoc instrumento exiisti. Minister attingi non potuit ut sessionem finiret.

@@ -96,6 +96,9 @@ error_file_read|Gak bisa baca filenya.
 error_node|Servernya kagak bisa dihubungin. Coba lagi.
 key_saved|Kunci udah disimpen
 key_downloaded|Cari file kunci di unduhan browser lu.
+key_check|Udah ketemu filenye?
+yes|Iye
+try_again|Coba lagi
 password_changed|Kata sandi udah diganti. Perangkat laen udah dikeluarin.
 signed_out|Udah keluar
 signed_out_offline|Udah keluar di perangkat ini. Servernya kagak bisa dihubungin buat nutup sesi.

@@ -96,6 +96,9 @@ error_file_read|File rel khawh a si lo.
 error_node|Server phan khawh a si lo. Zuam tthan.
 key_saved|Key khumh a si cang
 key_downloaded|Na browser i download chungah key file kha kawl.
+key_check|File kha na hmuh maw?
+yes|Hmuh
+try_again|Zuam ṭhan
 password_changed|Password thlen a si cang. Device dang pawl chuahter an si cang.
 signed_out|Na chuak cang
 signed_out_offline|Hi device ah na chuak cang. Session dihter awkah server phan khawh a si lo.

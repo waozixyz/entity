@@ -96,6 +96,9 @@ error_file_read|Pa ti kapab lir sa fiser.
 error_node|Pa'n kapab zwenn server. Esey ankor.
 key_saved|Lakle in ganny prezerve
 key_downloaded|Rod fisye lakle dan bann telesarzman ou navigater.
+key_check|Ou'n trouv fisye?
+yes|Wi
+try_again|Eseye ankor
 password_changed|Modpas in sanze. Lezot aparey in ganny dekonekte.
 signed_out|Ou'n sorti
 signed_out_offline|Ou'n sorti lo sa aparey. Pa'n kapab zwenn server pour fini sesyon.

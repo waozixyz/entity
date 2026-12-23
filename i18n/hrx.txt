@@ -96,6 +96,9 @@ error_file_read|Khont net die Datei leese.
 error_node|Der Server woor net zu erreiche. Prowier's noch emol.
 key_saved|Schlüssel gespeichert
 key_downloaded|Die Schlüsseldatei finnst tu in te Downloads von teinem Browser.
+key_check|Host du die Datei gefun?
+yes|Jo
+try_again|Nochmol prowiere
 password_changed|Passwort geännert. Annre Geräte sinn ausgemellt.
 signed_out|Ausgemellt
 signed_out_offline|Uf dem Gerät ausgemellt. Der Server woor net zu erreiche, fer die Sitzung zu beenne.

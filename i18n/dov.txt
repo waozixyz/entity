@@ -96,6 +96,9 @@ error_file_read|Teewakakonzya kubala fayela.
 error_node|Seva taikonzyi kusikilwa. Sola alimwi.
 key_saved|Cijaluzyo cabambwa
 key_downloaded|Langula fayilo ya kiyi mu ma download a browser yako.
+key_check|Mwaiwana faela?
+yes|Inde
+try_again|Yezyani futi
 password_changed|Pasiwedi yacincwa. Zibelesyo zimbi zyagusyigwa.
 signed_out|Mwazwa
 signed_out_offline|Mwazwa mucibelesyo eeci. Seva taikonzyi kusikilwa kumanizya ciindi cakubeleka.

@@ -40,6 +40,8 @@ import {
   closeServer,
   codeInput,
   confirmImport,
+  confirmKeyFile,
+  downloadKeyAgain,
   confirmPairing,
   openAddDevice,
   openPairDevice,
@@ -67,6 +69,7 @@ import {
   exportKey,
   importKey,
   importedId,
+  importServer,
   nameText,
   newPasswordInput,
   openChangePassword,
@@ -88,6 +91,14 @@ import {
   offerPairing,
   pairingOffered
 } from "./account/server";
+
+import {
+  acceptSharedAccount,
+  sharedAccountError,
+  sharedAccountOwner,
+  sharedBrowserAccounts
+} from "./account/shared-browser";
+import type { SharedRequest, SharedSnapshot } from "./account/shared-browser";
 
 // Signals change behind calls; read them through a function, not a narrowed path.
 function notice(): string {
@@ -806,6 +817,155 @@ function signInKnownAccount(owner: AccountKeys) {
   check(profile.value.name === "Mira", "profile kept");
 }
 
+const elsewhere = "https://own.example";
+
+function chooseFile(owner: AccountKeys) {
+  nextOpen = writeRecovery({ keys: owner, context: "" }) as string;
+  nextName = "entity-mira.key";
+  importKey(picker);
+  settle();
+  check(serverScreen.value === "import" && importServer.value, "import names the server");
+}
+
+// A key file opened without signing in: the person sees and chooses the server first.
+function importAsksForServer(owner: AccountKeys) {
+  device();
+  chooseFile(owner);
+  check(originText.value === defaultNode, "the preset is offered: " + originText.value);
+  check(asked.length === 0, "nothing is asked before confirming");
+  originText.value = "not a server";
+  confirmImport();
+  check(serverError.value === "origin" && accountOwner.value === "", "a server is needed");
+  originText.value = elsewhere;
+  confirmImport();
+  settle();
+  check(accountOwner.value === owner.accountId, "imported: " + serverError.value);
+  check(asked.join() === elsewhere, "only the chosen server: " + asked.join());
+  check(profile.value.nodes.join() === elsewhere, "no preset: " + profile.value.nodes.join());
+
+  // An account known here offers its own server instead of the preset.
+  device();
+  const known = store.profile(owner.accountId).update((value) => {
+    value.nodes = [elsewhere, defaultNode];
+    return true;
+  });
+  check(known.ok, "known profile");
+  chooseFile(owner);
+  check(originText.value === elsewhere, "its own server: " + originText.value);
+  confirmImport();
+  settle();
+  check(asked.join() === elsewhere, "known account asks its server: " + asked.join());
+  check(profile.value.nodes.length === 2, "and keeps its list");
+}
+
+// The shared sign-in of the Waozi sites, with a hub that records what it is told.
+function sharedSignIn(owner: AccountKeys) {
+  const key = writeRecovery({ keys: owner, context: "" }) as string;
+  let told: SharedRequest[] = [];
+  let hub: SharedSnapshot = {
+    available: true,
+    pending: false,
+    initialized: false,
+    owner: "",
+    key: "",
+    signed_out: "",
+    profile: "",
+    result: null
+  };
+  let clock = 1000;
+  function start(chosen: string, held: string, node = "") {
+    device();
+    told = [];
+    hub = {
+      available: true,
+      pending: false,
+      initialized: held !== "none",
+      owner: held === "key" ? owner.accountId : "",
+      key: held === "key" ? key : "",
+      signed_out: held === "signed-out" ? owner.accountId : "",
+      profile:
+        node === ""
+          ? ""
+          : JSON.stringify({ owner_id: owner.accountId, nodes: [node], preferred: 0 }),
+      result: null
+    };
+    const shared = sharedBrowserAccounts(store, keys, (request) => {
+      if (request.op !== "snapshot") {
+        told.push(request);
+        if (request.op === "share") {
+          hub.initialized = true;
+          hub.key = request.key ?? "";
+          hub.owner = hub.key === "" ? "" : (request.owner ?? "");
+        }
+        // The real hub answers like this too.
+        const sent =
+          request.op === "profile" ? JSON.parse(request.profile ?? "") : undefined;
+        hub.result = {
+          ok:
+            sent === undefined ||
+            (sent.version === 1 && sent.owner_id === hub.owner && hub.owner !== "")
+        };
+      }
+      return hub;
+    }, () => clock);
+    const turns = () => {
+      for (let i = 0; i < 12; i++) {
+        settle();
+        clock += 1000;
+        shared.frame();
+      }
+      settle();
+    };
+    turns();
+    if (chosen !== "") {
+      chooseFile(owner);
+      originText.value = chosen;
+      confirmImport();
+      turns();
+      check(accountOwner.value === owner.accountId, "signed in: " + serverError.value);
+    }
+    return turns;
+  }
+
+  // On an own server neither signing in nor a later start nor signing out says a word.
+  for (const held of ["none", "signed-out"]) {
+    const turns = start(elsewhere, held);
+    check(told.length === 0, held + ": told " + told.map((one) => one.op).join());
+    check(accountOwner.value === owner.accountId, "the hub signs nobody out there");
+    openSignOut();
+    confirmSignOut();
+    turns();
+    check(accountOwner.value === "" && told.length === 0, held + ": silent sign-out");
+  }
+
+  // On the Waozi server the sign-in is shared as before.
+  let turns = start(defaultNode, "none");
+  check(told.length > 0 && told[0].op === "share" && told[0].key === key, "shared");
+  check(told.some((one) => one.op === "profile"), "with its public profile");
+  check(!sharedAccountError.value, "which the hub accepts");
+  openSignOut();
+  confirmSignOut();
+  turns();
+  check(hub.key === "", "signing out clears the hub");
+
+  // A key handed over before: it is offered with its server, never taken by itself.
+  turns = start("", "key", elsewhere);
+  check(accountOwner.value === "" && asked.length === 0, "not taken over by itself");
+  check(sharedAccountOwner.value === owner.accountId, "offered");
+  acceptSharedAccount();
+  check(serverScreen.value === "import", "on the key page");
+  check(originText.value === elsewhere, "with its server: " + originText.value);
+  confirmImport();
+  turns();
+  check(accountOwner.value === owner.accountId, "taken over: " + serverError.value);
+  check(asked.join() === elsewhere, "asks only that server: " + asked.join());
+  check(told.length === 0, "tells the hub nothing: " + told.map((one) => one.op).join());
+  openSignOut();
+  confirmSignOut();
+  turns();
+  check(told.length === 1 && told[0].key === "", "signing out removes the old key there");
+}
+
 function exportRoundTrip(owner: AccountKeys) {
   exportKey(picker);
   settle();
@@ -820,8 +980,22 @@ function exportRoundTrip(owner: AccountKeys) {
   downloads = true;
   exportKey(picker);
   settle();
-  check(notice() === "key_downloaded", "a download is not called saved");
+  check(serverScreen.value === "key-check", "asks whether the download is there");
   check(downloaded === "entity-mira.key\n" + saved, "downloaded key");
+  check(notice() === "" && serverError.value === "", "a download is not called saved");
+  downloaded = "";
+  downloadKeyAgain();
+  check(downloaded === "entity-mira.key\n" + saved, "downloaded again");
+  check(serverScreen.value === "key-check", "and asks again");
+  const mark = "account-key-saved." + owner.accountId + ".json";
+  delete storage.files[mark];
+  closeServer();
+  settle();
+  check(storage.files[mark] === undefined, "closing the question keeps the reminder");
+  exportKey(picker);
+  confirmKeyFile();
+  settle();
+  check(storage.files[mark] !== undefined, "only Yes ends the reminder");
   check(serverError.value === "" && serverScreen.value === "", "nothing stays open");
   noPicker = false;
   serverNotice.value = "";
@@ -1365,6 +1539,8 @@ export function main(): void {
   collision();
   connectExisting();
   signInKnownAccount(owner);
+  importAsksForServer(owner);
+  sharedSignIn(owner);
   signInNewDevice(owner);
   exportRoundTrip(owner);
   // Hosts that embed Entity offer no pairing; only the Entity app turns it on.

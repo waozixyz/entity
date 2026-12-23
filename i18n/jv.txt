@@ -96,6 +96,9 @@ error_file_read|Ora bisa maca file.
 error_node|Server ora bisa digayuh. Coba maneh.
 key_saved|Kunci disimpen
 key_downloaded|Golekana file kunci ing undhuhan browser sampeyan.
+key_check|Apa filené wis ketemu?
+yes|Uwis
+try_again|Coba manèh
 password_changed|Tembung sandhi diganti. Piranti liyane wis metu.
 signed_out|Wis metu
 signed_out_offline|Wis metu ing piranti iki. Server ora bisa digayuh kanggo mungkasi sesi.

@@ -96,6 +96,9 @@ error_file_read|Mete ŋu xlẽ faɛl la o.
 error_node|Womete ŋu ɖo dɔwɔɖui gbɔ o. Gate kpɔ.
 key_saved|Wodzra safui ɖo
 key_downloaded|Di safui faɛl la le wò browser ƒe nusiwo nèɖi me.
+key_check|Èke ɖe faɛl la ŋua?
+yes|Ɛ̃
+try_again|Gate kpɔ
 password_changed|Wotrɔ nyagbe ɣaɣla. Mɔ̃ bubuwo do go.
 signed_out|Èdo go
 signed_out_offline|Èdo go le mɔ̃ sia dzi. Womete ŋu ɖo dɔwɔɖui gbɔ be woawu dɔwɔɣia nu o.

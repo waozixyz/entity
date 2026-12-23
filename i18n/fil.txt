@@ -96,6 +96,9 @@ error_file_read|Hindi mabasa ang file.
 error_node|Hindi maabot ang server. Subukang muli.
 key_saved|Na-save ang key
 key_downloaded|Hanapin ang key file sa mga download ng iyong browser.
+key_check|Nahanap mo ba ang file?
+yes|Oo
+try_again|Subukan muli
 password_changed|Napalitan ang password. Na-sign out ang ibang device.
 signed_out|Naka-sign out
 signed_out_offline|Naka-sign out sa device na ito. Hindi naabot ang server para tapusin ang session.

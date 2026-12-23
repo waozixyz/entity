@@ -96,6 +96,9 @@ error_file_read|Teyasobodde kusoma fayiro.
 error_node|Seva tesobose kutuukibwako. Gezaako nate.
 key_saved|Ekisumuluzo kiterekeddwa
 key_downloaded|Noonya fayiro y'ekisumuluzo mu bye browser yo ewanudde.
+key_check|Fayiro ogizudde?
+yes|Ye
+try_again|Gezaako nate
 password_changed|Ekigambo ky'okuyita kikyusiddwa. Ebyuma ebirala bifulumiziddwa.
 signed_out|Ofulumye
 signed_out_offline|Ofulumye ku kyuma kino. Seva tesobose kutuukibwako okumaliriza olutuula.

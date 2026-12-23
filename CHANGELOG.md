@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The key of an account on a server of your own is never handed to account.waozi.xyz; only accounts on api.waozi.xyz take part in the shared sign-in.
+- A shared account is offered, with its server, instead of being taken over by itself.
+- Importing a key shows the server it will use; it can be changed, and nothing is sent before confirming.
+- After a key download the app asks whether the file is there; only Yes ends the reminder.
+- The shared sign-in accepts the public profile again, without "Could not save the account change".
 - Whoever signs up or signs in on a server of their own no longer has api.waozi.xyz in that account, and nothing is sent there; the Nodes page offers it.
 - Firefox and Safari download the key file; before, it could not be saved there.
 - A key that can't be saved from the profile page says so.

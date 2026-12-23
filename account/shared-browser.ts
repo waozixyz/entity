@@ -6,7 +6,8 @@ import type { DocumentWrite } from "ziran/storage/documents";
 import type { AccountStore } from "./store";
 import { accountSession, beginAccountChange } from "./state";
 import { profile, profileStatus, profileWriting } from "../profile/state";
-import { readProfile, writeProfile } from "../profile/model";
+import { defaultNode, readProfile, writeProfile } from "../profile/model";
+import { offerKey } from "./server";
 
 const sharedNative: (request: string) => string | undefined =
   native("entity.sharedAccount");
@@ -104,7 +105,8 @@ function preferences(text: string, owner: string): string | undefined {
     ) {
       return undefined;
     }
-    const result: Record<string, unknown> = {};
+    // The hub refuses a profile without its version.
+    const result: Record<string, unknown> = { version: 1 };
     for (let i = 0; i < publicFields.length; i++) {
       const name = publicFields[i];
       if (value[name] !== undefined) {
@@ -117,10 +119,22 @@ function preferences(text: string, owner: string): string | undefined {
   }
 }
 
+/** The server the shared account last used, or "" when the hub has no profile. */
+function sharedNode(text: string, owner: string): string {
+  const info = preferences(text, owner);
+  const value = info === undefined ? undefined : JSON.parse(info);
+  const node =
+    value !== undefined && Array.isArray(value.nodes)
+      ? value.nodes[typeof value.preferred === "number" ? value.preferred : 0]
+      : undefined;
+  return typeof node === "string" ? node : "";
+}
+
 export function sharedBrowserAccounts(
   accounts: AccountStore,
   keys: KeyProvider,
-  transport: SharedTransport = browser
+  transport: SharedTransport = browser,
+  clock: () => number = Date.now
 ): { frame: () => boolean; due: () => number } {
   // Only a browser page has the shared account hub.
   let hub: boolean | undefined;
@@ -141,18 +155,33 @@ export function sharedBrowserAccounts(
   let sendingCurrent: (() => boolean) | undefined,
     failedCurrent: (() => boolean) | undefined;
   let localChange: SharedRequest | undefined;
+  let offerCleared = false;
   let pendingProfile = "",
     failedProfile = "",
     profileCurrent: (() => boolean) | undefined;
 
   function clearOffer() {
+    offerCleared = offerCleared || sharedAccountOwner.value !== "";
     incoming = undefined;
     incomingText = "";
     offerToken = "";
     sharedAccountOwner.value = "";
     sharedAccountName.value = "";
   }
+  /** Only an account that syncs with the Waozi server takes part. The key of an
+   * account on another server never reaches the hub, nor does its number. */
+  function takesPart(owner: string): boolean {
+    const saved = accounts.profile(owner).read();
+    return (
+      saved.ok &&
+      !saved.missing &&
+      saved.value.nodes[saved.value.preferred] === defaultNode
+    );
+  }
   function send(request: SharedRequest) {
+    if (request.key !== "" && !takesPart(request.owner ?? "")) {
+      return false;
+    }
     const response = transport(request);
     if (response === undefined) {
       return false;
@@ -182,33 +211,6 @@ export function sharedBrowserAccounts(
     skipped = offerToken;
     clearOffer();
   };
-  function adopt(recovery: Recovery, expectedOwner: string) {
-    return beginAccountChange(
-      () =>
-        accounts.select(recovery.keys, {
-          expectedOwner,
-          keepProfile: false,
-          created: false,
-          context: recovery.context
-        }),
-      (result) => {
-        if (result.ok) {
-          observed = result.owner;
-          importedProfile = "";
-          sharedProfile = "";
-          seen = "";
-          validToken = "";
-          failedProfile = "";
-          failed = undefined;
-          failedCurrent = undefined;
-          profileWrite = undefined;
-          localChange = undefined;
-          sharedAccountError.value = false;
-          clearOffer();
-        }
-      }
-    );
-  }
   accept = () => {
     const session = accountSession(),
       offered = incoming;
@@ -224,11 +226,12 @@ export function sharedBrowserAccounts(
     ) {
       return;
     }
-    adopt(offered, session.owner);
+    // The person sees which server the account uses before it is asked anything.
+    offerKey(offered, sharedNode(current.profile, current.owner));
   };
 
   function frame(): boolean {
-    const now = Date.now();
+    const now = clock();
     if (hub === false || (now < next && now >= next - 250)) {
       return false;
     }
@@ -256,7 +259,8 @@ export function sharedBrowserAccounts(
       return false;
     }
     const user = temporary ? "" : owner;
-    let changed = false;
+    let changed = offerCleared;
+    offerCleared = false;
     if (observed === undefined) {
       observed = user;
     } else if (observed !== user) {
@@ -336,11 +340,19 @@ export function sharedBrowserAccounts(
     if (snapshot.pending) {
       return changed;
     }
-    if (localChange !== undefined) {
-      if (send(localChange)) {
+    const change = localChange;
+    if (change !== undefined) {
+      // A sign-out concerns the hub only while it still holds that account.
+      const settled =
+        change.key === ""
+          ? snapshot.owner !== change.owner
+          : snapshot.key === change.key;
+      if (settled) {
         localChange = undefined;
+      } else if (send(change)) {
+        localChange = undefined;
+        return true;
       }
-      return true;
     }
     if (failed !== undefined && failed.op === "share") {
       return changed;
@@ -357,7 +369,12 @@ export function sharedBrowserAccounts(
     const token = snapshot.owner + "\n" + snapshot.key + "\n" + snapshot.signed_out;
     if (!snapshot.key) {
       clearOffer();
-      if (user !== "" && snapshot.signed_out === owner && token !== seen) {
+      if (
+        user !== "" &&
+        snapshot.signed_out === owner &&
+        token !== seen &&
+        takesPart(owner)
+      ) {
         if (
           beginAccountChange(
             () => accounts.signOut(owner),
@@ -387,16 +404,13 @@ export function sharedBrowserAccounts(
       incoming = decoded.recovery;
       incomingText = snapshot.key;
       offerToken = token;
-      if (user === "") {
-        if (adopt(decoded.recovery, owner)) {
-          seen = token;
-          return true;
-        }
-      } else if (owner !== snapshot.owner && token !== skipped) {
+      if (owner !== snapshot.owner && token !== skipped) {
         sharedAccountOwner.value = snapshot.owner;
         const info = preferences(snapshot.profile, snapshot.owner);
         const name = info === undefined ? undefined : JSON.parse(info).name;
         sharedAccountName.value = typeof name === "string" ? name : "";
+        // Nothing else redraws the page for the offer.
+        changed = true;
       } else {
         clearOffer();
       }
@@ -407,7 +421,8 @@ export function sharedBrowserAccounts(
       user === "" ||
       owner !== snapshot.owner ||
       profileStatus.value !== "ok" ||
-      profileWriting.value
+      profileWriting.value ||
+      !takesPart(owner)
     ) {
       return changed;
     }

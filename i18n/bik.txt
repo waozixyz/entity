@@ -96,6 +96,9 @@ error_file_read|Dai nabasa an file.
 error_node|Dai maabot an server. Probaran giraray.
 key_saved|Na-save an key
 key_downloaded|Hanapon an key file sa mga download kan saimong browser.
+key_check|Nahanap mo an file?
+yes|Iyo
+try_again|Probaran giraray
 password_changed|Naribayan an password. Na-sign out an ibang mga device.
 signed_out|Nakaluwas na
 signed_out_offline|Nakaluwas na sa device na ini. Dai naabot an server tanganing tapuson an session.

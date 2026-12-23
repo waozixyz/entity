@@ -96,6 +96,9 @@ error_file_read|Ne eblis legi la dosieron.
 error_node|Ne eblis atingi la servilon. Reprovu.
 key_saved|Ŝlosilo konservita
 key_downloaded|Serĉu la ŝlosilan dosieron en la elŝutoj de via retumilo.
+key_check|Ĉu vi trovis la dosieron?
+yes|Jes
+try_again|Provi denove
 password_changed|Pasvorto ŝanĝita. Aliaj aparatoj estis elsalutigitaj.
 signed_out|Elsalutita
 signed_out_offline|Elsalutita en ĉi tiu aparato. Ne eblis atingi la servilon por fini la seancon.

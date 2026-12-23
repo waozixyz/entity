@@ -96,6 +96,9 @@ error_file_read|Nije moguće pročitati datoteku.
 error_node|Server nije dostupan. Pokušajte ponovo.
 key_saved|Ključ je sačuvan
 key_downloaded|Potražite datoteku ključa u preuzimanjima preglednika.
+key_check|Jeste li pronašli datoteku?
+yes|Da
+try_again|Pokušaj ponovo
 password_changed|Lozinka je promijenjena. Ostali uređaji su odjavljeni.
 signed_out|Odjavljeni ste
 signed_out_offline|Odjavljeni ste na ovom uređaju. Server nije bio dostupan da završi sesiju.
