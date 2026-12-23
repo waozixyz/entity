@@ -238,7 +238,8 @@ and then continues like a key file. `account/encrypted/backup*` read these v3 co
 ML-DSA-44 keys and Argon2id: its header shows the commands.
 
 `pictures/choice.ts` keeps the original public profile numbers, older node
-numbers, deterministic initial choices, and pending-choice adoption rules.
+numbers, the starting choice that follows from the account number, and
+pending-choice adoption rules. Without an account the starting picture is random.
 `pictures/sets.ts` declares the six original app collections, all 48 original persisted
 image indices and seven appended Practice choices, desktop identities and account
 unlock record IDs. Existing Breeze unlock records still open the Practice sheet.

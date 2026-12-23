@@ -1,5 +1,10 @@
 import { randomId, readData, writeData } from "ziran";
-import { copyPicture, withSetPicture, type PictureChoice } from "./choice";
+import {
+  accountIndex,
+  copyPicture,
+  withSetPicture,
+  type PictureChoice
+} from "./choice";
 import { pictureSets } from "./sets";
 
 interface SavedDefault {
@@ -74,7 +79,13 @@ export function appDefaultPicture(
       owner === "" ? "profile-picture-default" : "profile-picture-default-" + owner;
     picture = readData<number>(app, key, -1);
     if (!includes(choices, picture)) {
-      picture = choices[randomIndex(choices.length)];
+      // An account shows the same picture on a new device. Without one, it is random.
+      picture =
+        choices[
+          owner === ""
+            ? randomIndex(choices.length)
+            : accountIndex(owner, choices.length)
+        ];
       writeData(app, key, picture);
     }
     if (saved === undefined) {

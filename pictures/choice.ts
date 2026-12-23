@@ -125,17 +125,9 @@ export function friendIcon(icon: number, id: string): number {
   return 127 + abstract;
 }
 
-export function initialPicture(owner: string, allowed: number): number {
+/** A place in a list of `count` that is the same for an account on every device. */
+export function accountIndex(owner: string, count: number): number {
   const bytes = encodeUtf8(owner);
-  let count = 0;
-  for (let i = 0; i < 28; i++) {
-    if ((allowed & (1 << i)) !== 0) {
-      count++;
-    }
-  }
-  if (count === 0 || bytes.length !== 64) {
-    return 0;
-  }
   let hash = 2166136261;
   for (let i = 0; i < bytes.length; i++) {
     const value = hash ^ bytes[i];
@@ -149,14 +141,5 @@ export function initialPicture(owner: string, allowed: number): number {
         (value << 24)) >>>
       0;
   }
-  let choice = hash % count;
-  for (let i = 0; i < 28; i++) {
-    if ((allowed & (1 << i)) !== 0) {
-      if (choice === 0) {
-        return i;
-      }
-      choice--;
-    }
-  }
-  return 0;
+  return hash % count;
 }
