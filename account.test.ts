@@ -28,6 +28,7 @@ import { keyFileKind, openKeyFile } from "./account/key-file";
 import { keyFormats } from "./tests/key-formats";
 import type { AccountChange, AccountStore } from "./account/store";
 import {
+  accountAction,
   accountLocked,
   accountOwner,
   accountStatus,
@@ -1144,6 +1145,37 @@ function pinFlows(owner: AccountKeys) {
   submitUnlock();
   settle();
   check(!accountLocked.value && store.pin().failures === 0, "unlocked");
+  // A wrong PIN for the export locks the account, asks again and then exports.
+  saved = "";
+  exportKey(picker);
+  check(serverScreen.value === "unlock", "export asks for the PIN");
+  for (const wrong of ["1111", "2222"]) {
+    pinInput.value = wrong;
+    submitUnlock();
+    settle();
+    check(accountLocked.value, "a wrong PIN locks");
+    check(accountAction.value === "server", "the page stays open");
+    check(serverScreen.value === "unlock" && serverError.value === "pin", "and says so");
+  }
+  pinInput.value = "4826";
+  submitUnlock();
+  settle();
+  check(!accountLocked.value && notice() === "key_saved", "then exports: " + serverError.value);
+  check(readRecovery(saved, keys).ok, "the key");
+  serverNotice.value = "";
+  // The same on the page that changes the PIN.
+  openPin();
+  pinInput.value = "1111";
+  pinNewInput.value = "135790";
+  pinConfirmInput.value = "135790";
+  submitPinChange();
+  settle();
+  check(serverScreen.value === "unlock" && serverError.value === "pin", "asks for the old PIN");
+  pinInput.value = "4826";
+  submitUnlock();
+  settle();
+  check(serverScreen.value === "pin-change", "back to changing it");
+  closeServer();
   // Change, then turn off.
   openPin();
   check(serverScreen.value === "pin-change", "change opens");

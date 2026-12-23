@@ -34,6 +34,7 @@ import { accountUsername, rememberAccount, signedInNotice } from "./known";
 import { validPin } from "./pin";
 import {
   accountAction,
+  accountLocked,
   accountOwner,
   accountSession,
   beginAccountChange,
@@ -2195,6 +2196,8 @@ function pollPin(): boolean {
   pinInput.value = "";
   pinNewInput.value = "";
   pinConfirmInput.value = "";
+  const next = serverScreen.value === "pin-change" ? "pin-change" : afterUnlock,
+    picker = exportPicker;
   refreshAccount();
   followPin(accountOwner.value);
   if (!changed.ok) {
@@ -2203,6 +2206,12 @@ function pollPin(): boolean {
       serverNotice.value = "pin_locked";
       finished();
       return true;
+    }
+    // A wrong PIN locks an unlocked account, which closes every page. Ask again
+    // and go on afterwards with what was wanted.
+    if (accountLocked.value && session === undefined && open("unlock")) {
+      afterUnlock = next;
+      exportPicker = picker;
     }
     serverError.value = changed.error;
     return true;
@@ -2290,7 +2299,8 @@ export function submitUnlock() {
     return;
   }
   const entered = pinInput.value;
-  const next = afterUnlock;
+  const next = afterUnlock,
+    picker = exportPicker;
   pinChange(
     () => selected.store.unlock(entered),
     () => {
@@ -2305,17 +2315,21 @@ export function submitUnlock() {
         startGrantLogin(key);
         return;
       }
-      if (next === "pair") {
+      // Unlocking a locked account closed the page: open the next one afresh.
+      if (next === "pair" && open("pair-show")) {
         afterUnlock = "";
         startShow();
         return;
       }
-      if (next === "export" && exportPicker !== undefined) {
-        const picker = exportPicker;
+      if (next === "export" && picker !== undefined && open("")) {
         exportPicker = undefined;
         afterUnlock = "";
-        serverScreen.value = "";
         saveKey(provider, picker);
+        return;
+      }
+      if (next === "pin-change") {
+        afterUnlock = "";
+        openPin();
         return;
       }
       finished();
