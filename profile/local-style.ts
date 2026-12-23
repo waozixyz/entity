@@ -7,6 +7,11 @@ const defaults = { theme: 0, accent: 0, text_scale: 100, theme_flags: 0 };
 const current = signal(defaults);
 let host = "entity";
 let loaded = "";
+let chosen = false;
+
+type Style = typeof defaults;
+// Until December 2026 the account document held the choice, with its time.
+type Stored = Style & { theme_changed: number };
 
 export function setStyleHost(app: string) {
   host = app;
@@ -22,31 +27,49 @@ function valid(value: unknown, low: number, high: number): value is number {
   );
 }
 
-export function localStyle(owner: string) {
+// An app nobody has chosen a style in shows the choice from the account document.
+export function localStyle(owner: string, stored: Stored): Style {
   const key = "display-" + host + "-" + (owner || "guest");
   if (loaded !== key) {
     const saved = readData<string>("entity", key, "");
     const value = saved ? parseJson(saved).value : undefined;
-    current.value =
+    chosen = false;
+    current.value = defaults;
+    if (
       isObject(value) &&
       valid(value.theme, 0, 2) &&
       valid(value.accent, 0, 15) &&
       valid(value.text_scale, 85, 130) &&
       valid(value.theme_flags, 0, 3)
-        ? {
-            theme: value.theme,
-            accent: value.accent,
-            text_scale: value.text_scale,
-            theme_flags: value.theme_flags
-          }
-        : defaults;
+    ) {
+      chosen = true;
+      current.value = {
+        theme: value.theme,
+        accent: value.accent,
+        text_scale: value.text_scale,
+        theme_flags: value.theme_flags
+      };
+    }
     loaded = key;
   }
-  return current.value;
+  const own = current.value;
+  return chosen || stored.theme_changed <= 0
+    ? own
+    : {
+        theme: stored.theme,
+        accent: stored.accent,
+        text_scale: stored.text_scale,
+        theme_flags: stored.theme_flags
+      };
 }
 
-export function saveLocalStyle(owner: string, key: string, setting: number) {
-  const next = { ...localStyle(owner) };
+export function saveLocalStyle(
+  owner: string,
+  stored: Stored,
+  key: string,
+  setting: number
+) {
+  const next = { ...localStyle(owner, stored) };
   if (key === "mode" && valid(setting, 0, 2)) {
     next.theme = setting;
   } else if (key === "accent" && valid(setting, 0, 15)) {
@@ -61,5 +84,6 @@ export function saveLocalStyle(owner: string, key: string, setting: number) {
   }
   const value = key === "reset" ? defaults : next;
   writeData("entity", loaded, JSON.stringify(value));
+  chosen = true;
   current.value = value;
 }

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- An update from an older version keeps the chosen theme, color, text size and contrast.
 - A key file that can't be read or saved says so, instead of "The server could not be reached".
 - Fixed: your own game levels, their changes and deletions reach your other devices.
 - The fewest moves of every level reach all devices of an account, so stars stay after a new install.
