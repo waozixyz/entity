@@ -149,3 +149,6 @@ delete_server|Server bu hesabı profili, sinxronlaşdırılmış məlumatları v
 delete_device|Açar bu cihazdan silinir. Tətbiqlərin burada saxladığı məlumatlar qalır.
 delete_others|Əvvəlcə digər cihazlarında hesabdan çıx, yoxsa onlar hesabı yenidən yaradacaq.
 account_deleted|Hesab silindi
+restore_question|Bu hesab silinib. Bərpa edilsin?
+restore_account|Bərpa et
+account_restored|Hesab bərpa edildi

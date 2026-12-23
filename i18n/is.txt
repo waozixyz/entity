@@ -149,3 +149,6 @@ delete_server|Þjónninn eyðir þessum reikningi með prófíl, samstilltum gö
 delete_device|Lykillinn er fjarlægður af þessu tæki. Gögn sem forrit vistuðu hér verða áfram.
 delete_others|Skráðu þig fyrst út á hinum tækjunum þínum, annars búa þau reikninginn til aftur.
 account_deleted|Reikningi eytt
+restore_question|Þessum reikningi var eytt. Viltu endurheimta hann?
+restore_account|Endurheimta
+account_restored|Reikningur endurheimtur

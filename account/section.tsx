@@ -7,7 +7,7 @@ import {
   accountLocked,
   accountWriting
 } from "./state";
-import { accountTemporary, signedInAccount } from "./temporary";
+import { accountLocal, accountTemporary, signedInAccount } from "./temporary";
 import { profile, profileWriting } from "../profile/state";
 import { Snackbar } from "ziran/mui/snackbar";
 import { accountNotice } from "./known";
@@ -23,6 +23,7 @@ import {
   openPairDevice,
   pairingOffered,
   openSignIn,
+  askDeleted,
   openDeleteAccount,
   openSignOut,
   openSignUp,
@@ -103,6 +104,7 @@ export function AccountSection(props: {
     <section
       when={accountsAvailable.value}
       className="entity-account"
+      onFrame={askDeleted}
       aria-label={t(props.locale(), "account")}
     >
       <h2 className="mui-h6" when={props.heading !== false}>
@@ -198,7 +200,7 @@ export function AccountSection(props: {
         <button
           className="entity-account-action entity-account-text"
           id="entity-delete-unnamed"
-          when={accountTemporary.value}
+          when={accountTemporary.value && !accountLocal.value}
           disabled={busy()}
           onClick={openDeleteAccount}
         >

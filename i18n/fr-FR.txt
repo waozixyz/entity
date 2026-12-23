@@ -149,3 +149,6 @@ delete_server|Le serveur supprime ce compte avec son profil, ses données synchr
 delete_device|La clé est retirée de cet appareil. Les données enregistrées ici par les applis restent.
 delete_others|Déconnecte d’abord tes autres appareils, sinon ils recréeront le compte.
 account_deleted|Compte supprimé
+restore_question|Ce compte a été supprimé. Le restaurer ?
+restore_account|Restaurer
+account_restored|Compte restauré

@@ -149,3 +149,6 @@ delete_server|El servidor suprimeix aquest compte amb el perfil, les dades sincr
 delete_device|La clau s'elimina d'aquest dispositiu. Les dades que les aplicacions han desat aquí es queden.
 delete_others|Tanca primer la sessió als teus altres dispositius o tornaran a crear el compte.
 account_deleted|Compte suprimit
+restore_question|Aquest compte s'ha suprimit. El vols restaurar?
+restore_account|Restaura
+account_restored|Compte restaurat

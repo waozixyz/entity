@@ -149,3 +149,6 @@ delete_server|La servilo forigas ĉi tiun konton kun ĝia profilo, sinkronigitaj
 delete_device|La ŝlosilo estas forigata de ĉi tiu aparato. Datumoj, kiujn aplikaĵoj konservis ĉi tie, restas.
 delete_others|Unue elsalutu ĉe viaj aliaj aparatoj, aŭ ili rekreos la konton.
 account_deleted|Konto forigita
+restore_question|Ĉi tiu konto estis forigita. Ĉu restarigi ĝin?
+restore_account|Restarigi
+account_restored|Konto restarigita

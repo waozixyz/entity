@@ -149,3 +149,6 @@ delete_server|Palvelin poistaa tämän tilin sekä sen profiilin, synkronoidut t
 delete_device|Avain poistetaan tältä laitteelta. Sovellusten tänne tallentamat tiedot jäävät.
 delete_others|Kirjaudu ensin ulos muilla laitteillasi, tai ne luovat tilin uudelleen.
 account_deleted|Tili poistettu
+restore_question|Tämä tili on poistettu. Palautetaanko se?
+restore_account|Palauta
+account_restored|Tili palautettu

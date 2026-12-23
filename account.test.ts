@@ -18,7 +18,7 @@ import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { accountStore } from "./account/store";
-import { accountTemporary } from "./account/temporary";
+import { accountLocal, accountTemporary } from "./account/temporary";
 import { defaultNode } from "./profile/model";
 import { editNodes, profile } from "./profile/state";
 import { startPairing } from "./account/pairing/api";
@@ -34,6 +34,8 @@ import {
   accountOwner,
   accountStatus,
   allowTemporaryAccounts,
+  joinedTemporary,
+  temporaryStatus,
   connectAccounts,
   pollAccounts,
   refreshAccount,
@@ -1207,6 +1209,56 @@ function deletesUnnamed() {
   serverNotice.value = "";
 }
 
+// A host that makes accounts by itself makes one that stays on the device, takes
+// over the records and asks no server until the person signs up.
+function staysLocalAfterDeletion() {
+  device();
+  signUp("stays", "pw");
+  const id = accountOwner.value;
+  allowTemporaryAccounts(true);
+  openDeleteAccount();
+  confirmDeleteAccount();
+  settle();
+  nextTemporaryAccount();
+  const local = accountOwner.value;
+  check(local !== "" && local !== id, "a new account on the device");
+  check(accountTemporary.value && accountLocal.value, "made after a deletion");
+  check(temporaryStatus(local).join === id, "takes over the records");
+  check(joinedTemporary(local, id), "records taken");
+  settle();
+  check(temporaryStatus(local).join === "", "once");
+  check(traces(id).length === 0, "left on the device: " + traces(id).join(", "));
+  const asks = node.log.length;
+  check(syncScope() === undefined, "nothing syncs");
+  // The same after a restart.
+  store = accountStore(storage, keys, vault);
+  connectAccounts(store);
+  settle();
+  check(accountOwner.value === local && accountLocal.value, "still local after a restart");
+  check(syncScope() === undefined && node.log.length === asks, "still nothing syncs");
+  serverNotice.value = "";
+  signUp("again", "pw");
+  check(accountOwner.value === local && !accountTemporary.value, "becomes the account");
+  check(!accountLocal.value && syncScope() !== undefined, "and syncs from now on");
+  // A later sign-out is no deletion.
+  openSignOut();
+  confirmSignOut();
+  settle();
+  nextTemporaryAccount();
+  check(accountTemporary.value && !accountLocal.value, "a sign-out makes a normal one");
+  allowTemporaryAccounts(false);
+  serverNotice.value = "";
+}
+
+// The next account made by itself waits two seconds after the last one.
+function nextTemporaryAccount() {
+  const until = Date.now() + 5000;
+  while (accountOwner.value === "" && Date.now() < until) {
+    pollAccounts();
+    pollServer();
+  }
+}
+
 function deletesWithPin() {
   device();
   signUp("pinned", "pw");
@@ -1821,6 +1873,7 @@ export function main(): void {
   oldServer();
   deletesAccount();
   deletesUnnamed();
+  staysLocalAfterDeletion();
   deletesWithPin();
   upgradeFrom220(owner, signedIn220);
   print("PASS Entity account management flows");

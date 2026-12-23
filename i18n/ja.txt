@@ -149,3 +149,6 @@ delete_server|サーバーはこのアカウントを、プロフィール、同
 delete_device|この端末から鍵が削除されます。アプリがここに保存したデータは残ります。
 delete_others|先に他の端末でサインアウトしてください。そうしないと、アカウントが再び作成されます。
 account_deleted|アカウントを削除しました
+restore_question|このアカウントは削除されました。復元しますか？
+restore_account|復元
+account_restored|アカウントを復元しました

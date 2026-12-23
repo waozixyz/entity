@@ -16,6 +16,7 @@ import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { now } from "ziran/time/time";
 import { accountStore } from "./account/store";
+import { accountLogin, deletedAccount } from "./account/deleted";
 import { editNodes } from "./profile/state";
 import { startOnlineBackupSave } from "./account/encrypted/backup-online";
 import type { OnlineSaveResult } from "./account/encrypted/backup-online";
@@ -54,7 +55,10 @@ import {
   newPasswordInput,
   openChangePassword,
   openSignIn,
+  askDeleted,
   confirmDeleteAccount,
+  confirmRestoreAccount,
+  keepDeleted,
   openDeleteAccount,
   openSignOut,
   openSignUp,
@@ -368,6 +372,82 @@ export function main(): void {
   print("PASS Entity account deletion on a private node");
 }
 
+// A login in the background is refused and changes nothing; the person restores.
+function restoresOnlyWhenAsked() {
+  const username = "back_" + randomId().slice(0, 8);
+  const a = device();
+  use(a);
+  form(openSignUp, origin, username, "pw");
+  submitSignUp();
+  settle();
+  const owner = accountOwner.value;
+  const read = a.store.read();
+  const held = (read as { keys: AccountKeys }).keys;
+  deleteSelected("to restore");
+  const b = device();
+  use(b);
+  const change = b.store.select(held, {
+    expectedOwner: "",
+    keepProfile: false,
+    created: false,
+    node: origin
+  });
+  while (change.poll() === undefined) {}
+  use(b);
+  check(!askDeleted(), "nothing to ask yet");
+  const refusedLogin = () => {
+    const login = accountLogin(
+      {
+        origin,
+        identity: {
+          accountId: owner,
+          publicKey: held.publicKey,
+          clientId: randomId(),
+          restore: false
+        },
+        sign: (message) => {
+          const signed = keys.sign(held.privateKey, message);
+          return signed.ok ? signed.signature : undefined;
+        },
+        now
+      },
+      transport
+    );
+    const deadline = Date.now() + 15000;
+    while (login.poll().state === "pending" && Date.now() < deadline) {}
+    check(login.poll().state === "error", "a background login is refused");
+    check(deletedAccount.value === owner, "and says why");
+  };
+  refusedLogin();
+  refusedLogin();
+  check(askDeleted() && serverScreen.value === "deleted", "asks the person");
+  confirmRestoreAccount();
+  settle();
+  check(notice() === "account_restored", "restored: " + notice() + errorText());
+  const back = b.session.value as BoundSession;
+  check(back.value.alias === username, "with its name: " + back.value.alias);
+  check(deletedAccount.value === "" && accountOwner.value === owner, "and goes on");
+  // The other answer signs out and leaves it deleted.
+  deleteSelected("again");
+  const c = device();
+  use(c);
+  const other = c.store.select(held, {
+    expectedOwner: "",
+    keepProfile: false,
+    created: false,
+    node: origin
+  });
+  while (other.poll() === undefined) {}
+  use(c);
+  refusedLogin();
+  check(askDeleted(), "asks again after a new deletion");
+  keepDeleted();
+  settle();
+  check(accountOwner.value === "" && c.store.retained(owner) !== undefined, "signed out");
+  deletedAccount.value = "";
+  serverNotice.value = "";
+}
+
 function deleteSelected(what: string) {
   serverNotice.value = "";
   openDeleteAccount();
@@ -414,6 +494,7 @@ function deleteAccounts() {
   check(accountOwner.value === owner, "device B holds the key");
   deleteSelected("already deleted");
   check(accountOwner.value === "", "device B is empty");
+  restoresOnlyWhenAsked();
   // An account without a name that the node never saw.
   const c = device();
   use(c);

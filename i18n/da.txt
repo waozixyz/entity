@@ -149,3 +149,6 @@ delete_server|Serveren sletter denne konto med profil, synkroniserede data og m�
 delete_device|Nøglen fjernes fra denne enhed. Data, som apps har gemt her, bliver.
 delete_others|Log først ud på dine andre enheder, ellers opretter de kontoen igen.
 account_deleted|Konto slettet
+restore_question|Denne konto er slettet. Vil du gendanne den?
+restore_account|Gendan
+account_restored|Konto gendannet

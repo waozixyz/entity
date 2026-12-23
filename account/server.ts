@@ -43,8 +43,11 @@ import {
   onAccountCancel,
   pauseSync,
   refreshAccount,
-  requestAccount
+  requestAccount,
+  temporaryAccountsAllowed
 } from "./state";
+import { accountLogin, deletedAccount, keepReply } from "./deleted";
+import { accountTemporary } from "./temporary";
 import type { AccountChange, AccountOperation } from "./store";
 import type { KeyVault } from "./retained";
 
@@ -210,8 +213,8 @@ let keyText = "",
 // The account being deleted. Its sync stays paused until the deletion failed or
 // its key left this device; `gone` says that the server no longer has it.
 let deleting: { owner: string; origin: string; gone: boolean } | undefined,
-  // The body of the deletion's last reply, which names the reason.
-  deleteReply = "";
+  // Reads why the server refused the deletion.
+  deleteReason: () => string = () => "";
 let session = accountSession();
 let retry = "";
 // Revocation outlives the dialog and never touches the selection.
@@ -1352,10 +1355,10 @@ function startDelete() {
   }
   const code = normalizeTwoFactorCode(codeInput.value);
   codeInput.value = "";
-  deleteReply = "";
   pauseSync(pending.owner);
-  const wire = provider.transport,
+  const wire = keepReply(provider.transport),
     signer = key.keys.privateKey;
+  deleteReason = wire.error;
   begin(
     "delete",
     startDeletion(
@@ -1373,17 +1376,7 @@ function startDelete() {
         },
         twoFactor: code
       },
-      {
-        start: (request) => wire.start(request),
-        poll: (id) => {
-          const reply = wire.poll(id);
-          if (reply.state === "done") {
-            deleteReply = reply.body;
-          }
-          return reply;
-        },
-        cancel: (id) => wire.cancel(id)
-      }
+      wire
     )
   );
 }
@@ -1393,9 +1386,7 @@ function deleteAnswered(result: Result) {
   if (pending === undefined) {
     return;
   }
-  const parsed = result.state === "error" ? parseJson(deleteReply) : undefined;
-  const reason =
-    parsed !== undefined && parsed.ok && isObject(parsed.value) ? parsed.value.error : "";
+  const reason = result.state === "error" ? deleteReason() : "";
   // A server without this account asks for its key as at a first sync: an earlier
   // reply was lost, or the account never reached this server.
   if (
@@ -1433,7 +1424,7 @@ function forgetDeleted() {
     documents.push(enrollmentFile);
   }
   const started = beginAccountChange(
-    () => selected.store.forget(owner, documents),
+    () => selected.store.forget(owner, documents, temporaryAccountsAllowed()),
     (changed) => {
       step = "";
       if (!changed.ok) {
@@ -1446,6 +1437,7 @@ function forgetDeleted() {
         }
       }
       forgetKnownAccount(owner);
+      deletedAccount.value = "";
       resumeSync();
       finished();
       serverNotice.value = "account_deleted";
@@ -1456,6 +1448,103 @@ function forgetDeleted() {
     step = "";
     fail("write");
   }
+}
+
+// The server reported that this account was deleted, by another device or by an
+// earlier request from here. Only the person's own "Restore" brings it back.
+
+let askedDeleted = "";
+
+/** Asks once per start when an account page is open. */
+export function askDeleted(): boolean {
+  const owner = deletedAccount.value;
+  if (
+    owner === "" ||
+    owner === askedDeleted ||
+    owner !== accountOwner.value ||
+    accountAction.value !== "" ||
+    deleting !== undefined
+  ) {
+    return false;
+  }
+  if (!open("deleted")) {
+    return false;
+  }
+  askedDeleted = owner;
+  originText.value = preferredNode();
+  return true;
+}
+
+export function confirmRestoreAccount() {
+  if (!current() || serverBusy.value || serverScreen.value !== "deleted") {
+    return;
+  }
+  startRestore();
+}
+
+function startRestore() {
+  const provider = services,
+    selected = session,
+    key = selectedKeys(),
+    origin = nodeOrigin(preferredNode());
+  if (provider === undefined || selected === undefined) {
+    return;
+  }
+  if (key === undefined || origin === "") {
+    serverError.value = key === undefined ? "changed" : "origin";
+    return;
+  }
+  const client = clientId();
+  if (client === undefined) {
+    if (serverError.value === "") {
+      step = "client-restore";
+      serverBusy.value = true;
+    }
+    return;
+  }
+  const signer = key.keys.privateKey;
+  begin(
+    "restore",
+    accountLogin(
+      {
+        origin,
+        identity: {
+          accountId: selected.owner,
+          publicKey: key.keys.publicKey,
+          clientId: client,
+          restore: true
+        },
+        sign: (message: string) => {
+          const signed = provider.keys.sign(signer, message);
+          return signed.ok ? signed.signature : undefined;
+        },
+        now: provider.now
+      },
+      provider.transport
+    )
+  );
+}
+
+/** Leaves the account deleted: one without a name goes from this device, one with
+ * a name is signed out and its key stays for a later restore. */
+export function keepDeleted() {
+  const selected = session;
+  if (
+    selected === undefined ||
+    !current() ||
+    serverBusy.value ||
+    serverScreen.value !== "deleted"
+  ) {
+    return;
+  }
+  if (accountTemporary.value) {
+    deleting = { owner: selected.owner, origin: preferredNode(), gone: true };
+    pauseSync(selected.owner);
+    forgetDeleted();
+    return;
+  }
+  serverScreen.value = "sign-out";
+  confirmSignOut();
 }
 
 // Key export writes the released unencrypted recovery document directly
@@ -2237,6 +2326,21 @@ function handle(result: Result) {
     }
     return;
   }
+  if (finishedStep === "restore") {
+    if (result.state !== "ready") {
+      fail("node", "deleted");
+      return;
+    }
+    const provider = services;
+    if (provider !== undefined) {
+      provider.session.value = result.session as BoundSession;
+    }
+    askedDeleted = "";
+    deletedAccount.value = "";
+    serverNotice.value = "account_restored";
+    finished();
+    return;
+  }
   if (finishedStep === "delete") {
     deleteAnswered(result);
     return;
@@ -2333,13 +2437,20 @@ export function pollServer(): boolean {
     }
     return true;
   }
-  if (step === "client-verify" || step === "client-enroll" || step === "client-change") {
+  if (
+    step === "client-verify" ||
+    step === "client-enroll" ||
+    step === "client-change" ||
+    step === "client-restore"
+  ) {
     const waiting = step;
     step = "";
     if (waiting === "client-verify") {
       startVerify();
     } else if (waiting === "client-enroll") {
       startEnroll();
+    } else if (waiting === "client-restore") {
+      startRestore();
     } else {
       startChange();
     }

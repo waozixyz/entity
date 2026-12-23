@@ -149,3 +149,6 @@ delete_server|A szerver törli ezt a fiókot a profillal, a szinkronizált adato
 delete_device|A kulcs lekerül erről az eszközről. Az alkalmazások által itt mentett adatok megmaradnak.
 delete_others|Előbb jelentkezz ki a többi eszközödön, különben újra létrehozzák a fiókot.
 account_deleted|Fiók törölve
+restore_question|Ezt a fiókot törölték. Visszaállítod?
+restore_account|Visszaállítás
+account_restored|Fiók visszaállítva

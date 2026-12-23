@@ -1,5 +1,6 @@
 import { profileEvents } from "./live";
 import type { ProfileEvents } from "./live";
+import { deletedAccount } from "../account/deleted";
 import {
   connectLevelRecords,
   levelRecordEntries,
@@ -1102,7 +1103,13 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
     }
   }
   const time = Date.now();
-  if (scope === undefined || state === undefined || !scope.current()) {
+  if (
+    scope === undefined ||
+    state === undefined ||
+    !scope.current() ||
+    // A deleted account waits for the person's answer.
+    deletedAccount.value === scope.owner
+  ) {
     live?.poll(undefined, time, d.now, false);
     return false;
   }
@@ -1152,7 +1159,7 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
       nextRound = 0;
     } else {
       profileSyncStatus.value = "failed";
-      nextRound = time + retryDelay;
+      nextRound = deletedAccount.value === scope.owner ? 0 : time + retryDelay;
     }
     return false;
   }

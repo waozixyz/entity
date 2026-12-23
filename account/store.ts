@@ -29,6 +29,7 @@ import type { ProfileStore } from "../profile/store";
 import {
   addJoin,
   addTemporary,
+  endLocal,
   forgetJoin,
   forgetTemporary,
   hasMarks,
@@ -119,8 +120,15 @@ export interface AccountStore {
     keepProfile: boolean
   ) => AccountOperation;
   signOut: (expectedOwner: string) => AccountOperation;
-  /** Removes a deleted account's key, PIN, profile and marks, and the named documents. */
-  forget: (expectedOwner: string, documents: string[]) => AccountOperation;
+  /** Removes a deleted account's key, PIN, profile and marks, and the named documents.
+   * With `replace` the next account made here takes over its records and stays local. */
+  forget: (
+    expectedOwner: string,
+    documents: string[],
+    replace: boolean
+  ) => AccountOperation;
+  /** The selected account was made after a deletion and stays on this device. */
+  local: (owner: string) => boolean;
   origin: (owner: string) => string;
   temporary: (owner: string) => boolean | undefined;
   join: (owner: string) => string;
@@ -437,6 +445,11 @@ export function accountStore(
       if (markWrite === undefined) {
         return rejectedAccount("write");
       }
+    } else if (marks.local) {
+      markWrite = endLocal(storage, marks);
+      if (markWrite === undefined) {
+        return rejectedAccount("write");
+      }
     }
     // Publish the selection only after its profile and origin writes commit.
     const version = current.version;
@@ -634,7 +647,16 @@ export function accountStore(
     };
   }
 
-  function forget(expectedOwner: string, documents: string[]): AccountOperation {
+  function local(owner: string): boolean {
+    const marks = readTemporary(storage);
+    return marks !== undefined && marks.local && isTemporary(marks, owner);
+  }
+
+  function forget(
+    expectedOwner: string,
+    documents: string[],
+    replace: boolean
+  ): AccountOperation {
     const current = readSelection();
     if (!current.ok) {
       return rejectedAccount(current.error);
@@ -671,8 +693,8 @@ export function accountStore(
     if (pinned.owner === owner) {
       steps.push(() => storage.removeIf(pinFile, pinned.version));
     }
-    if (hasMarks(marks, owner)) {
-      steps.push(() => forgetTemporary(storage, marks, owner));
+    if (replace || hasMarks(marks, owner)) {
+      steps.push(() => forgetTemporary(storage, marks, owner, replace));
     }
     return sequence("", steps, () => {
       verified = "";
@@ -947,6 +969,7 @@ export function accountStore(
     restore,
     signOut,
     forget,
+    local,
     origin,
     temporary,
     join,

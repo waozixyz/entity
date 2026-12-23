@@ -149,3 +149,6 @@ delete_server|O servidor exclui esta conta com o perfil, os dados sincronizados 
 delete_device|A chave é removida deste dispositivo. Os dados que os apps salvaram aqui permanecem.
 delete_others|Saia primeiro nos seus outros dispositivos, ou eles criarão a conta de novo.
 account_deleted|Conta excluída
+restore_question|Esta conta foi excluída. Restaurar?
+restore_account|Restaurar
+account_restored|Conta restaurada

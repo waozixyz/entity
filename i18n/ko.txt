@@ -149,3 +149,6 @@ delete_server|서버에서 이 계정과 프로필, 동기화된 데이터, 코�
 delete_device|이 기기에서 키가 제거됩니다. 앱이 여기에 저장한 데이터는 남습니다.
 delete_others|먼저 다른 기기에서 로그아웃하세요. 그러지 않으면 계정이 다시 만들어집니다.
 account_deleted|계정이 삭제되었습니다
+restore_question|이 계정은 삭제되었습니다. 복원할까요?
+restore_account|복원
+account_restored|계정이 복원되었습니다

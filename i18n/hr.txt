@@ -149,3 +149,6 @@ delete_server|Poslužitelj briše ovaj račun s profilom, sinkroniziranim podaci
 delete_device|Ključ se uklanja s ovog uređaja. Podaci koje su aplikacije ovdje spremile ostaju.
 delete_others|Najprije se odjavi na svojim drugim uređajima, inače će ponovno stvoriti račun.
 account_deleted|Račun je izbrisan
+restore_question|Ovaj je račun izbrisan. Vratiti ga?
+restore_account|Vrati
+account_restored|Račun je vraćen

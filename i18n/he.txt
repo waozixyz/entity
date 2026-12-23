@@ -149,3 +149,6 @@ delete_server|השרת מוחק את החשבון הזה עם הפרופיל, ה
 delete_device|המפתח מוסר מהמכשיר הזה. נתונים שאפליקציות שמרו כאן נשארים.
 delete_others|יש להתנתק קודם במכשירים האחרים שלך, אחרת הם ייצרו את החשבון מחדש.
 account_deleted|החשבון נמחק
+restore_question|החשבון הזה נמחק. לשחזר אותו?
+restore_account|שחזור
+account_restored|החשבון שוחזר

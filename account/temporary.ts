@@ -8,7 +8,10 @@ import type {
 } from "ziran/storage/documents";
 
 export const signedInAccount = signal(""),
-  accountTemporary = signal(false);
+  accountTemporary = signal(false),
+  /** The account made after a deletion: nothing of it reaches a server until the
+   * person signs in or creates an account. */
+  accountLocal = signal(false);
 
 export interface TemporaryJoin {
   account: string;
@@ -18,6 +21,10 @@ export interface TemporaryJoin {
 export interface TemporaryAccounts {
   accounts: string[];
   joins: TemporaryJoin[];
+  /** An account was deleted here and the person has not signed in since. */
+  local: boolean;
+  /** The deleted account whose records the next local account takes over. */
+  deleted: string;
   version: DocumentVersion;
 }
 
@@ -32,6 +39,8 @@ export function readTemporary(storage: DocumentStorage): TemporaryAccounts | und
   const value: TemporaryAccounts = {
     accounts: [],
     joins: [],
+    local: false,
+    deleted: "",
     version: saved.missing ? { missing: true } : { text: saved.text }
   };
   if (saved.missing) {
@@ -46,6 +55,11 @@ export function readTemporary(storage: DocumentStorage): TemporaryAccounts | und
     !Array.isArray(parsed.value.joins)
   ) {
     return undefined;
+  }
+  value.local = parsed.value.local === true;
+  const deleted = parsed.value.deleted;
+  if (typeof deleted === "string" && isHex(deleted, 64)) {
+    value.deleted = deleted;
   }
   const accounts = parsed.value.accounts,
     joins = parsed.value.joins;
@@ -80,7 +94,7 @@ export function isTemporary(saved: TemporaryAccounts, owner: string): boolean {
 }
 
 export function pendingJoin(saved: TemporaryAccounts, owner: string): string {
-  if (owner === "" || isTemporary(saved, owner)) {
+  if (owner === "") {
     return "";
   }
   for (let i = 0; i < saved.joins.length; i++) {
@@ -95,13 +109,18 @@ function write(
   storage: DocumentStorage,
   accounts: string[],
   joins: TemporaryJoin[],
-  version: DocumentVersion
+  version: DocumentVersion,
+  local = false,
+  deleted = ""
 ): DocumentWrite | undefined {
-  return storage.writeIf(
-    temporaryFile,
-    JSON.stringify({ version: 1, accounts, joins }),
-    version
-  );
+  const value: { [key: string]: unknown } = { version: 1, accounts, joins };
+  if (local) {
+    value.local = true;
+  }
+  if (deleted !== "") {
+    value.deleted = deleted;
+  }
+  return storage.writeIf(temporaryFile, JSON.stringify(value), version);
 }
 
 export function addTemporary(
@@ -119,7 +138,19 @@ export function addTemporary(
     accounts.shift();
   }
   accounts.push(owner);
-  return write(storage, accounts, saved.joins, saved.version);
+  const joins = saved.joins.slice();
+  if (saved.deleted !== "") {
+    joins.push({ account: saved.deleted, into: owner });
+  }
+  return write(storage, accounts, joins, saved.version, saved.local);
+}
+
+/** The person signed in: accounts made here may use the server again. */
+export function endLocal(
+  storage: DocumentStorage,
+  saved: TemporaryAccounts
+): DocumentWrite | undefined {
+  return write(storage, saved.accounts, saved.joins, saved.version);
 }
 
 export function addJoin(
@@ -171,11 +202,13 @@ export function hasMarks(saved: TemporaryAccounts, owner: string): boolean {
   return isTemporary(saved, owner);
 }
 
-/** Drops every mark of an account that no longer exists. */
+/** Drops every mark of an account that no longer exists. With `replace` the next
+ * account made here takes over its records and stays on this device. */
 export function forgetTemporary(
   storage: DocumentStorage,
   saved: TemporaryAccounts,
-  owner: string
+  owner: string,
+  replace: boolean
 ): DocumentWrite | undefined {
   const accounts: string[] = [],
     joins: TemporaryJoin[] = [];
@@ -190,7 +223,7 @@ export function forgetTemporary(
       joins.push(item);
     }
   }
-  return write(storage, accounts, joins, saved.version);
+  return write(storage, accounts, joins, saved.version, replace, replace ? owner : "");
 }
 
 export function forgetJoin(
@@ -206,5 +239,12 @@ export function forgetJoin(
       joins.push(item);
     }
   }
-  return write(storage, saved.accounts, joins, saved.version);
+  return write(
+    storage,
+    saved.accounts,
+    joins,
+    saved.version,
+    saved.local,
+    saved.deleted
+  );
 }

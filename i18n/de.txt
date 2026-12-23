@@ -149,3 +149,6 @@ delete_server|Der Server löscht dieses Konto mit Profil, synchronisierten Daten
 delete_device|Der Schlüssel wird von diesem Gerät entfernt. Daten, die Apps hier gespeichert haben, bleiben.
 delete_others|Melde dich zuerst auf deinen anderen Geräten ab, sonst legen sie das Konto wieder an.
 account_deleted|Konto gelöscht
+restore_question|Dieses Konto wurde gelöscht. Wiederherstellen?
+restore_account|Wiederherstellen
+account_restored|Konto wiederhergestellt

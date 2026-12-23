@@ -149,3 +149,6 @@ delete_server|Zerbitzariak kontu hau ezabatzen du, bere profil, datu sinkronizat
 delete_device|Gakoa gailu honetatik kentzen da. Aplikazioek hemen gordetako datuak geratzen dira.
 delete_others|Itxi saioa lehenik zure beste gailuetan, bestela kontua berriro sortuko dute.
 account_deleted|Kontua ezabatuta
+restore_question|Kontu hau ezabatu egin da. Berreskuratu nahi duzu?
+restore_account|Berreskuratu
+account_restored|Kontua berreskuratuta

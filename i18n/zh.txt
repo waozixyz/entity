@@ -149,3 +149,6 @@ delete_server|服务器会删除此账户及其资料、同步数据和硬币。
 delete_device|密钥会从此设备移除。应用保存在这里的数据会保留。
 delete_others|请先在其他设备上退出登录，否则它们会重新创建此账户。
 account_deleted|账户已删除
+restore_question|此账户已被删除。要恢复吗？
+restore_account|恢复
+account_restored|账户已恢复

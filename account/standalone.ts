@@ -30,7 +30,7 @@ import {
   cancel as cancelHttp
 } from "ziran/http/text";
 import { now } from "ziran/time/time";
-import { login } from "ziran/mesh/http";
+import { accountLogin } from "./deleted";
 import { sync } from "ziran/mesh/sync-http";
 import { connectProfileSync } from "../profile/sync";
 import { recordPictureAppUse } from "../profile/state";
@@ -79,7 +79,7 @@ export function startStandaloneAccounts(
     storage,
     client: client.poll,
     session,
-    login,
+    login: (options) => accountLogin(options, transport),
     sync: (options) => sync(options, null),
     keys,
     device: keys,

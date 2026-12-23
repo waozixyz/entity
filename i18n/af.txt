@@ -149,3 +149,6 @@ delete_server|Die bediener vee hierdie rekening uit, met sy profiel, gesinkronis
 delete_device|Die sleutel word van hierdie toestel verwyder. Data wat apps hier gestoor het, bly.
 delete_others|Meld eers op jou ander toestelle af, anders skep hulle die rekening weer.
 account_deleted|Rekening uitgevee
+restore_question|Hierdie rekening is uitgevee. Herstel dit?
+restore_account|Herstel
+account_restored|Rekening herstel

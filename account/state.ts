@@ -15,7 +15,7 @@ import type { ProfileStore } from "../profile/store";
 import { profileSyncDue, profileSyncStatus, pumpProfileSync } from "../profile/sync";
 import type { ProfileSyncScope } from "../profile/sync";
 import type { AccountChange, AccountOperation, AccountStore } from "./store";
-import { accountTemporary, signedInAccount } from "./temporary";
+import { accountLocal, accountTemporary, signedInAccount } from "./temporary";
 
 let syncAccount: { owner: string; keys: AccountKeys; store: ProfileStore } | undefined;
 
@@ -46,6 +46,7 @@ export function syncScope(): ProfileSyncScope | undefined {
   if (
     session === undefined ||
     accountLocked.value ||
+    accountLocal.value ||
     (pausedOwner !== "" && session.owner === pausedOwner)
   ) {
     syncAccount = undefined;
@@ -140,6 +141,7 @@ function unreadable(status: string): boolean {
   clearProfile("read-error");
   accountStatus.value = status;
   accountTemporary.value = false;
+  accountLocal.value = false;
   signedInAccount.value = "";
   notify();
   return true;
@@ -162,8 +164,10 @@ export function refreshAccount(): boolean {
   if (temporary === undefined) {
     return unreadable("read");
   }
+  const local = temporary && store.local(owner);
   const changed =
     owner !== accountOwner.value ||
+    local !== accountLocal.value ||
     current.context !== context ||
     accountStatus.value !== "ok" ||
     temporary !== accountTemporary.value ||
@@ -183,6 +187,7 @@ export function refreshAccount(): boolean {
   accountStatus.value = "ok";
   accountOwner.value = owner;
   accountTemporary.value = temporary;
+  accountLocal.value = local;
   signedInAccount.value = temporary ? "" : owner;
   profileEditable.value = true;
   if (changed || needsProfile) {
@@ -319,6 +324,10 @@ export function accountsDue(): number {
   );
 }
 
+export function temporaryAccountsAllowed(): boolean {
+  return temporaryAllowed;
+}
+
 export function allowTemporaryAccounts(allowed: boolean) {
   temporaryAllowed = allowed;
 }
@@ -391,6 +400,7 @@ export function connectAccounts(value: AccountStore) {
   accountLocked.value = false;
   accountOwner.value = "";
   accountTemporary.value = false;
+  accountLocal.value = false;
   signedInAccount.value = "";
   accountStatus.value = "pending";
   accountError.value = "";

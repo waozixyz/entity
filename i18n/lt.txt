@@ -149,3 +149,6 @@ delete_server|Serveris ištrina šią paskyrą su profiliu, sinchronizuotais duo
 delete_device|Raktas pašalinamas iš šio įrenginio. Programų čia išsaugoti duomenys lieka.
 delete_others|Pirmiausia atsijunk kituose savo įrenginiuose, kitaip jie vėl sukurs paskyrą.
 account_deleted|Paskyra ištrinta
+restore_question|Ši paskyra ištrinta. Atkurti ją?
+restore_account|Atkurti
+account_restored|Paskyra atkurta

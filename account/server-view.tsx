@@ -43,6 +43,8 @@ import {
   confirmImport,
   confirmKeyFile,
   confirmDeleteAccount,
+  confirmRestoreAccount,
+  keepDeleted,
   confirmSignOut,
   dismissNotice,
   importedId,
@@ -203,6 +205,7 @@ function title(locale: number): string {
     "change-password": "change_password",
     "sign-out": "sign_out_title",
     delete: "delete_account",
+    deleted: "account_deleted",
     "pin-setup": "pin_setup_title",
     "pin-change": "pin_change_title",
     unlock: "unlock_title",
@@ -567,6 +570,9 @@ export function ServerDialog(props: { locale: () => number }) {
             />
           </form>
           <p when={screen("sign-out")()}>{t(props.locale(), "sign_out_kept")}</p>
+          <p id="entity-restore-text" when={screen("deleted")()}>
+            {t(props.locale(), "restore_question")}
+          </p>
           <div id="entity-delete-text" when={screen("delete")()}>
             <p className="entity-server-origin">{origin()}</p>
             <p>{t(props.locale(), "delete_server")}</p>
@@ -742,7 +748,10 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-outlined"
             disabled={accountWriting.value || deletionRunning()}
             when={
-              !screen("need-key")() && !screen("pair-scan")() && !screen("key-check")()
+              !screen("need-key")() &&
+              !screen("pair-scan")() &&
+              !screen("key-check")() &&
+              !screen("deleted")()
             }
             onClick={closeServer}
           >
@@ -893,6 +902,24 @@ export function ServerDialog(props: { locale: () => number }) {
             onClick={confirmSignOut}
           >
             {t(props.locale(), "account_sign_out")}
+          </button>
+          <button
+            id="entity-keep-deleted"
+            className="mui-outlined"
+            when={screen("deleted")()}
+            disabled={busy()}
+            onClick={keepDeleted}
+          >
+            {t(props.locale(), "account_sign_out")}
+          </button>
+          <button
+            id="entity-restore-account"
+            className="mui-filled"
+            when={screen("deleted")()}
+            disabled={busy()}
+            onClick={confirmRestoreAccount}
+          >
+            {t(props.locale(), "restore_account")}
           </button>
           <button
             id="entity-server-delete"

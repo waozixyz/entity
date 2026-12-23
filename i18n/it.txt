@@ -149,3 +149,6 @@ delete_server|Il server elimina questo account con il profilo, i dati sincronizz
 delete_device|La chiave viene rimossa da questo dispositivo. I dati salvati qui dalle app restano.
 delete_others|Esci prima dagli altri tuoi dispositivi, altrimenti creeranno di nuovo l’account.
 account_deleted|Account eliminato
+restore_question|Questo account è stato eliminato. Ripristinarlo?
+restore_account|Ripristina
+account_restored|Account ripristinato

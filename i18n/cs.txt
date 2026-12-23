@@ -149,3 +149,6 @@ delete_server|Server smaže tento účet s profilem, synchronizovanými daty a m
 delete_device|Klíč se z tohoto zařízení odstraní. Data, která sem uložily aplikace, zůstanou.
 delete_others|Nejdřív se odhlas na svých ostatních zařízeních, jinak účet znovu vytvoří.
 account_deleted|Účet smazán
+restore_question|Tento účet byl smazán. Obnovit ho?
+restore_account|Obnovit
+account_restored|Účet obnoven

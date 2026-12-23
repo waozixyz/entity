@@ -149,3 +149,6 @@ delete_server|Server menghapus akun ini beserta profil, data tersinkron, dan koi
 delete_device|Kunci dihapus dari perangkat ini. Data yang disimpan aplikasi di sini tetap ada.
 delete_others|Keluar dulu di perangkatmu yang lain, atau akun ini akan dibuat lagi.
 account_deleted|Akun dihapus
+restore_question|Akun ini sudah dihapus. Pulihkan?
+restore_account|Pulihkan
+account_restored|Akun dipulihkan
