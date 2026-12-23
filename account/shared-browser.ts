@@ -211,6 +211,18 @@ export function sharedBrowserAccounts(
     skipped = offerToken;
     clearOffer();
   };
+  function adopt(recovery: Recovery, expectedOwner: string) {
+    return beginAccountChange(
+      () =>
+        accounts.select(recovery.keys, {
+          expectedOwner,
+          keepProfile: false,
+          created: false,
+          context: recovery.context
+        }),
+      () => {}
+    );
+  }
   accept = () => {
     const session = accountSession(),
       offered = incoming;
@@ -366,7 +378,9 @@ export function sharedBrowserAccounts(
       }
       return changed;
     }
-    const token = snapshot.owner + "\n" + snapshot.key + "\n" + snapshot.signed_out;
+    const node = sharedNode(snapshot.profile, snapshot.owner);
+    const token =
+      snapshot.owner + "\n" + snapshot.key + "\n" + snapshot.signed_out + "\n" + node;
     if (!snapshot.key) {
       clearOffer();
       if (
@@ -404,6 +418,16 @@ export function sharedBrowserAccounts(
       incoming = decoded.recovery;
       incomingText = snapshot.key;
       offerToken = token;
+      if (user === "" && node === defaultNode && token !== skipped) {
+        // An account on the Waozi server signs in on all Waozi sites by itself. Any
+        // other server is shown first.
+        clearOffer();
+        if (adopt(decoded.recovery, owner)) {
+          seen = token;
+          return true;
+        }
+        return changed;
+      }
       if (owner !== snapshot.owner && token !== skipped) {
         sharedAccountOwner.value = snapshot.owner;
         const info = preferences(snapshot.profile, snapshot.owner);

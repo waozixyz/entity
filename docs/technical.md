@@ -185,8 +185,8 @@ device vault every entry there is sealed under the device key.
   it arrived, so the person is asked; only their Yes ends the reminder.
 - **Import and shared sign-in.** The key page names the node and asks nothing before
   it is confirmed. `account/shared-browser.ts` tells account.waozi.xyz only about
-  accounts whose preferred node is api.waozi.xyz, and offers what the hub holds
-  through the same page. Signing out clears a key the hub still holds; the hub keeps
+  accounts whose preferred node is api.waozi.xyz. What the hub holds signs in by
+  itself only when its profile names that node; otherwise the same page offers it. Signing out clears a key the hub still holds; the hub keeps
   its copy of the public profile.
 - **Pair a device.** A signed-in, unlocked device offers "Add a device": it shows
   the `account/pairing` code as a QR code and as read-only text to copy, relayed only

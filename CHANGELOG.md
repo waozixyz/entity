@@ -3,7 +3,7 @@
 ## Unreleased
 
 - The key of an account on a server of your own is never handed to account.waozi.xyz; only accounts on api.waozi.xyz take part in the shared sign-in.
-- A shared account is offered, with its server, instead of being taken over by itself.
+- A shared account that uses a server other than api.waozi.xyz is offered, with its server, instead of being taken over by itself.
 - Importing a key shows the server it will use; it can be changed, and nothing is sent before confirming.
 - After a key download the app asks whether the file is there; only Yes ends the reminder.
 - The shared sign-in accepts the public profile again, without "Could not save the account change".

@@ -948,7 +948,25 @@ function sharedSignIn(owner: AccountKeys) {
   turns();
   check(hub.key === "", "signing out clears the hub");
 
-  // A key handed over before: it is offered with its server, never taken by itself.
+  // An account on the Waozi server is signed in by itself, once its server is known.
+  turns = start("", "key", defaultNode);
+  check(accountOwner.value === owner.accountId, "signed in from the hub");
+  check(asked.join() === defaultNode, "on the Waozi server: " + asked.join());
+  check(!told.some((one) => one.op === "share"), "nothing to share back");
+  turns = start("", "key");
+  check(accountOwner.value === "", "no profile, no silent sign-in");
+  check(sharedAccountOwner.value === owner.accountId, "but an offer");
+  hub.profile = JSON.stringify({
+    version: 1,
+    owner_id: owner.accountId,
+    nodes: [defaultNode],
+    preferred: 0
+  });
+  turns();
+  check(accountOwner.value === owner.accountId, "signed in when the profile arrives");
+  check(sharedAccountOwner.value === "", "and the offer is gone");
+
+  // On another server it is offered with that server, never taken by itself.
   turns = start("", "key", elsewhere);
   check(accountOwner.value === "" && asked.length === 0, "not taken over by itself");
   check(sharedAccountOwner.value === owner.accountId, "offered");
