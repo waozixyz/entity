@@ -18,7 +18,7 @@ dbus-run-session -- sh -c '
   eval "$(printf "test-only\n" | HOME="$1" gnome-keyring-daemon --replace \
     --daemonize --unlock --components=secrets 2> "$1/keyring.log")"
   export GNOME_KEYRING_CONTROL
-  ../../ziran/ziran run tests/device-key-native.ts
+  ../../ziran/tools/refuse-user-data ../../ziran/ziran run tests/device-key-native.ts
   status=$?
   kill "$GNOME_KEYRING_PID" 2>/dev/null || true
   exit $status

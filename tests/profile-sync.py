@@ -14,6 +14,7 @@ import time
 PROJECT = Path(__file__).resolve().parents[1]
 MESH = PROJECT.parent / "mesh-server"
 BINARY = PROJECT / "build/profile-sync-device"
+REFUSE = PROJECT.parents[1] / "ziran/tools/refuse-user-data"
 
 
 # A program built from the version before best moves, to test beside the new one.
@@ -50,7 +51,7 @@ def main():
             control = document(device, "control.json")
             control.parent.mkdir(parents=True, exist_ok=True)
             control.write_text(json.dumps(dict(mode=mode, origin=origin, **values)))
-            output = subprocess.run([str(binary)], env=dict(env, XDG_DATA_HOME=str(device)),
+            output = subprocess.run([str(REFUSE), str(binary)], env=dict(env, XDG_DATA_HOME=str(device)),
                                     text=True, capture_output=True, timeout=35)
             assert output.returncode == 0, output.stdout[-2000:] + output.stderr[-2000:]
             if mode != "init":
@@ -100,6 +101,18 @@ def main():
                     assert result["profile"]["abstract_picture"] == 3, result
                     assert result["profile"]["identity_changed"] == offline_b["profile"]["identity_changed"], result
                 print("PASS later clocks win after offline edits and conflict")
+
+                # An old device with edits that never left it starts after a newer one has sent its own.
+                stale = run(devices[0], "edit", name="old-computer", language="it", picture=5)
+                newer = run(devices[1], "edit", name="phone", language="ja", picture=6)
+                run(devices[1], "sync")
+                late = run(devices[0], "sync")
+                assert late["firstUploads"] > 0 and stale["profile"]["identity_changed"] < newer["profile"]["identity_changed"]
+                for result in (late, run(devices[1], "sync"), run(devices[0], "sync")):
+                    kept = result["profile"]
+                    assert (kept["name"], kept["language"], kept["abstract_picture"]) == ("phone", "ja", 6), result
+                offline_b = newer
+                print("PASS an old device that sends late does not replace newer values")
 
                 # Put a distinct local value at exactly the remote clock. A full
                 # pull must retain it, even when the server has a different value.
