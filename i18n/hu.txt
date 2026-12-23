@@ -135,6 +135,8 @@ pair_show_message|Az új eszközön válaszd a „Párosítás másik eszközzel
 pair_scan_message|A bejelentkezett eszközön válaszd az „Eszköz hozzáadása” lehetőséget. Olvasd be a kódját, vagy illeszd be ide.
 pair_code|Párosítási kód
 pair_continue|Tovább
+pair_stop_question|Leállítod az eszköz párosítását?
+pair_stop|Leállítás
 pair_compare|Ellenőrizd, hogy mindkét eszköz ezt a számot mutatja.
 pair_waiting|Várakozás a másik eszközre…
 pair_received|A fiók megérkezett. Erősítsd meg, hogy ezen az eszközön használd.

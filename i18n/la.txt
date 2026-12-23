@@ -135,6 +135,8 @@ pair_show_message|In novo instrumento elige «Cum alio instrumento coniunge» et
 pair_scan_message|In instrumento ubi iniisti elige «Instrumentum adde». Codicem eius lege aut hic insere.
 pair_code|Codex coniunctionis
 pair_continue|Perge
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Inspice utrum utrumque instrumentum hunc numerum ostendat.
 pair_waiting|Alterum instrumentum exspectatur…
 pair_received|Ratio accepta. Confirma ut ea in hoc instrumento utaris.

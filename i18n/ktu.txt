@@ -135,6 +135,8 @@ pair_show_message|Na aparele ya mpa, pona "Kuwakanisa ti aparele yankaka" ebuna 
 pair_scan_message|Na aparele na nge yina me kota, pona "Yika aparele". Tala kode na yo to tula yo awa.
 pair_code|Kode ya kuwakanisa
 pair_continue|Landa
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Tala nde baparele zole ke monisa ntalu yai.
 pair_waiting|Ke vingila aparele yankaka…
 pair_received|Bo me baka konti. Ndima sambu na kusadila yo na aparele yai.

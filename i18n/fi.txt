@@ -135,6 +135,8 @@ pair_show_message|Valitse uudella laitteella ”Muodosta pari toisen laitteen ka
 pair_scan_message|Valitse kirjautuneella laitteellasi ”Lisää laite”. Skannaa sen koodi tai liitä se tähän.
 pair_code|Parinmuodostuskoodi
 pair_continue|Jatka
+pair_stop_question|Lopetetaanko tämän laitteen parinmuodostus?
+pair_stop|Lopeta
 pair_compare|Varmista, että molemmat laitteet näyttävät tämän luvun.
 pair_waiting|Odotetaan toista laitetta…
 pair_received|Tili vastaanotettu. Vahvista, niin voit käyttää sitä tällä laitteella.

@@ -135,6 +135,8 @@ pair_show_message|Na di nyu divays, pik "Kɔnekt to ɔda divays" ɛn skan dis ko
 pair_scan_message|Na yu divays we dɔn sayn in, pik "Ad divays". Skan in kod ɔ pes am ya.
 pair_code|Kɔnɛkshɔn kod
 pair_continue|Kɔntinyu
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Chɛk se di tu divays dɛn de sho dis nɔmba.
 pair_waiting|De wet fɔ di ɔda divays…
 pair_received|Akɔn dɔn kam. Kɔnfam fɔ yuz am na dis divays.

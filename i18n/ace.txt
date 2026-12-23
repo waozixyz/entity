@@ -135,6 +135,8 @@ pair_show_message|Bak perangkat barô, piléh "Sambông ngon perangkat laén" lh
 pair_scan_message|Bak perangkat droeneuh nyang ka tamöng, piléh "Tamah perangkat". Pindai kode jih atawa tempel disinoe.
 pair_code|Kode sambông
 pair_continue|Lanjut
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Pastikan dua-dua perangkat jipeuleumah angka nyoe.
 pair_waiting|Teungoh preh perangkat laén…
 pair_received|Akun ka geuteurimong. Konfirmasi mangat jeuet neungui bak perangkat nyoe.

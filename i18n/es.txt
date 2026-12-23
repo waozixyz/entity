@@ -135,6 +135,8 @@ pair_show_message|En el dispositivo nuevo, elige «Vincular con otro dispositivo
 pair_scan_message|En tu dispositivo con sesión iniciada, elige «Añadir un dispositivo». Escanea su código o pégalo aquí.
 pair_code|Código de vinculación
 pair_continue|Continuar
+pair_stop_question|¿Dejar de vincular este dispositivo?
+pair_stop|Detener
 pair_compare|Comprueba que ambos dispositivos muestran este número.
 pair_waiting|Esperando al otro dispositivo…
 pair_received|Cuenta recibida. Confirma para usarla en este dispositivo.

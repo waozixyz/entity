@@ -135,6 +135,8 @@ pair_show_message|በአዲሱ መሣሪያ ላይ "ከሌላ መሣሪያ ጋ�
 pair_scan_message|በገቡበት መሣሪያ ላይ "መሣሪያ አክል"ን ይምረጡ። ኮዱን ይቃኙ ወይም እዚህ ይለጥፉ።
 pair_code|የማጣመሪያ ኮድ
 pair_continue|ቀጥል
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|ሁለቱም መሣሪያዎች ይህን ቁጥር እንደሚያሳዩ ያረጋግጡ።
 pair_waiting|ሌላውን መሣሪያ በመጠበቅ ላይ…
 pair_received|መለያው ደርሷል። በዚህ መሣሪያ ላይ ለመጠቀም ያረጋግጡ።

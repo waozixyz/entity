@@ -135,6 +135,8 @@ pair_show_message|Sa bag-o nga device, pilia ang "Ipares sa iban nga device" kag
 pair_scan_message|Sa imo device nga naka-sign in, pilia ang "Magdugang sang device". I-scan ang code sini ukon i-paste diri.
 pair_code|Code sang pagpares
 pair_continue|Padayon
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Siguroha nga ang duha ka device nagapakita sini nga numero.
 pair_waiting|Nagahulat sa isa ka device…
 pair_received|Nabaton ang account. Kumpirmaha agod magamit ini sa sini nga device.

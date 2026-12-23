@@ -135,6 +135,8 @@ pair_show_message|នៅលើឧបករណ៍ថ្មី សូមជ្រ�
 pair_scan_message|នៅលើឧបករណ៍ដែលអ្នកបានចូល សូមជ្រើស "បន្ថែមឧបករណ៍"។ ស្កេនកូដរបស់វា ឬបិទភ្ជាប់នៅទីនេះ។
 pair_code|កូដផ្គូផ្គង
 pair_continue|បន្ត
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|សូមពិនិត្យថាឧបករណ៍ទាំងពីរបង្ហាញលេខនេះ។
 pair_waiting|កំពុងរង់ចាំឧបករណ៍ម្ខាងទៀត…
 pair_received|បានទទួលគណនី។ សូមបញ្ជាក់ ដើម្បីប្រើវានៅលើឧបករណ៍នេះ។

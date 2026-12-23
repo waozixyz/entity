@@ -135,6 +135,8 @@ pair_show_message|Na appareil ya sika, pona "Kangisa na appareil mosusu" mpe tan
 pair_scan_message|Na appareil na yo oyo okoti, pona "Bakisa appareil". Tanga code na yango to tia yango awa.
 pair_code|Code ya kokangisa
 pair_continue|Kokoba
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Tala ete ba appareils mibale ezali kolakisa motuya oyo.
 pair_waiting|Ezali kozela appareil mosusu…
 pair_received|Compte ezwami. Ndima mpo na kosalela yango na appareil oyo.

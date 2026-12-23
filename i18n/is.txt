@@ -135,6 +135,8 @@ pair_show_message|Veldu „Para við annað tæki“ í nýja tækinu og skanna�
 pair_scan_message|Veldu „Bæta við tæki“ í innskráða tækinu. Skannaðu kóðann þess eða límdu hann hér.
 pair_code|Pörunarkóði
 pair_continue|Halda áfram
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Gakktu úr skugga um að bæði tækin sýni þessa tölu.
 pair_waiting|Bíður eftir hinu tækinu…
 pair_received|Reikningur móttekinn. Staðfestu til að nota hann í þessu tæki.

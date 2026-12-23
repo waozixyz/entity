@@ -135,6 +135,8 @@ pair_show_message|Yeni cihazda "Başqa cihazla qoşalaşdır" seçin və bu kodu
 pair_scan_message|Daxil olduğunuz cihazda "Cihaz əlavə et" seçin. Onun kodunu skan edin və ya bura yapışdırın.
 pair_code|Qoşalaşdırma kodu
 pair_continue|Davam et
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Hər iki cihazın bu rəqəmi göstərdiyini yoxlayın.
 pair_waiting|Digər cihaz gözlənilir…
 pair_received|Hesab alındı. Bu cihazda istifadə etmək üçün təsdiqləyin.

@@ -135,6 +135,8 @@ pair_show_message|नया डिवाइस पर "दोसर डिवा
 pair_scan_message|आपन साइन इन वाला डिवाइस पर "डिवाइस जोड़ीं" चुनीं। ओकर कोड स्कैन करीं भा इहाँ पेस्ट करीं।
 pair_code|जोड़े के कोड
 pair_continue|आगे बढ़ीं
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|देखीं कि दूनो डिवाइस पर इहे संख्या देखाई देत बा।
 pair_waiting|दोसर डिवाइस के इंतजार बा…
 pair_received|खाता मिल गइल। एह डिवाइस पर इस्तेमाल करे खातिर पक्का करीं।

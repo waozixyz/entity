@@ -135,6 +135,8 @@ pair_show_message|Sur le nouvel appareil, choisis « Associer à un autre appare
 pair_scan_message|Sur ton appareil connecté, choisis « Ajouter un appareil ». Scanne son code ou colle-le ici.
 pair_code|Code d’association
 pair_continue|Continuer
+pair_stop_question|Arrêter l’association de cet appareil ?
+pair_stop|Arrêter
 pair_compare|Vérifie que les deux appareils affichent ce nombre.
 pair_waiting|En attente de l’autre appareil…
 pair_received|Compte reçu. Confirme pour l’utiliser sur cet appareil.

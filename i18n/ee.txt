@@ -135,6 +135,8 @@ pair_show_message|Le mɔ̃ yeye la dzi, tia "Tsɔ mɔ̃ bubu kpe ɖe eŋu" eye n
 pair_scan_message|Le wò mɔ̃ si nège ɖe eme la dzi, tia "Tsɔ mɔ̃ kpe ɖe eŋu". Kpɔ eƒe kɔd alo tsɔe de afi sia.
 pair_code|Kpeɖeŋu ƒe kɔd
 pair_continue|Yi edzi
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Kpɔe be mɔ̃ eveawo siaa le xexlẽdzesi sia fiam.
 pair_waiting|Le mɔ̃ bubu la lalam…
 pair_received|Woxɔ akɔntabubu la. Kpɔe ɖa be nàzãe le mɔ̃ sia dzi.

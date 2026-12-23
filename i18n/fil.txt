@@ -135,6 +135,8 @@ pair_show_message|Sa bagong device, piliin ang "Ipares sa ibang device" at i-sca
 pair_scan_message|Sa device na naka-sign in, piliin ang "Magdagdag ng device". I-scan ang code nito o i-paste dito.
 pair_code|Code ng pagpapares
 pair_continue|Magpatuloy
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Tiyaking ipinapakita ng dalawang device ang numerong ito.
 pair_waiting|Hinihintay ang kabilang device…
 pair_received|Natanggap ang account. Kumpirmahin para magamit ito sa device na ito.

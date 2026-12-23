@@ -1025,9 +1025,10 @@ export function ServerDialog(props: { locale: () => number }) {
         width={() => Math.max(1, Math.min(400, viewport().width - 32))}
       >
         <h2>{title(props.locale())}</h2>
+        <p>{t(props.locale(), "pair_stop_question")}</p>
         <DialogActions>
           <button id="entity-pair-stop" className="mui-outlined" onClick={closeServer}>
-            {t(props.locale(), "cancel")}
+            {t(props.locale(), "pair_stop")}
           </button>
           <button id="entity-pair-stay" className="mui-filled" onClick={stayPairing}>
             {t(props.locale(), "pair_continue")}

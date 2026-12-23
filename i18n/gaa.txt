@@ -135,6 +135,8 @@ pair_show_message|Yɛ nɔ hee lɛ nɔ, hala "Kɛ nɔ kroko atsa" ni okwɛ kood n
 pair_scan_message|Yɛ o-nɔ ni obote mli lɛ nɔ, hala "Fa nɔ ko he". Kwɛ ekood lɛ loo owo biɛ.
 pair_code|Kood ni akɛtsaa
 pair_continue|Ya nɔ
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Kwɛmɔ akɛ nɔ enyɔ lɛ fɛɛ tsɔɔ nɔmba nɛɛ.
 pair_waiting|Miimɛ nɔ kroko lɛ…
 pair_received|Ana akɔntaabuu lɛ. Kwɛmɔ koni okɛtsu nii yɛ nɔ nɛɛ nɔ.

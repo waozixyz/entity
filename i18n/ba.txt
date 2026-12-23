@@ -135,6 +135,8 @@ pair_show_message|Яңы ҡоролмала «Башҡа ҡоролма менә
 pair_scan_message|Инеү башҡарылған ҡоролмала «Ҡоролма өҫтәү» тигәнде һайлағыҙ. Уның кодын сканерлағыҙ йәки бында ҡуйығыҙ.
 pair_code|Бәйләү коды
 pair_continue|Дауам итеү
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Ике ҡоролмала ла был һан күренеүен тикшерегеҙ.
 pair_waiting|Икенсе ҡоролма көтөлә…
 pair_received|Иҫәп яҙмаһы алынды. Уны был ҡоролмала ҡулланыу өсөн раҫлағыҙ.

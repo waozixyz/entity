@@ -135,6 +135,8 @@ pair_show_message|Ing piranti anyar, pilih "Sambungake karo piranti liya" banjur
 pair_scan_message|Ing piranti sing wis mlebu, pilih "Tambah piranti". Pindai kodene utawa tempel ing kene.
 pair_code|Kode sambungan
 pair_continue|Terusake
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Priksa manawa piranti loro-lorone nuduhake angka iki.
 pair_waiting|Ngenteni piranti liyane…
 pair_received|Akun wis ditampa. Konfirmasi kanggo nggunakake ing piranti iki.

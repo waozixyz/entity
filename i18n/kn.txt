@@ -135,6 +135,8 @@ pair_show_message|ಹೊಸ ಸಾಧನದಲ್ಲಿ "ಇನ್ನೊಂದ�
 pair_scan_message|ನೀವು ಸೈನ್ ಇನ್ ಆಗಿರುವ ಸಾಧನದಲ್ಲಿ "ಸಾಧನ ಸೇರಿಸಿ" ಆಯ್ಕೆಮಾಡಿ. ಅದರ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಇಲ್ಲಿ ಅಂಟಿಸಿ.
 pair_code|ಜೋಡಣೆ ಕೋಡ್
 pair_continue|ಮುಂದುವರಿಸಿ
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|ಎರಡೂ ಸಾಧನಗಳು ಈ ಸಂಖ್ಯೆಯನ್ನು ತೋರಿಸುತ್ತಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.
 pair_waiting|ಇನ್ನೊಂದು ಸಾಧನಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ…
 pair_received|ಖಾತೆ ಸಿಕ್ಕಿದೆ. ಈ ಸಾಧನದಲ್ಲಿ ಬಳಸಲು ದೃಢೀಕರಿಸಿ.

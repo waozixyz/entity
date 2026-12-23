@@ -135,6 +135,8 @@ pair_show_message|Ma ka hāmeʻa hou, e koho i "Hoʻopili me kekahi hāmeʻa ʻ�
 pair_scan_message|Ma kāu hāmeʻa i komo ʻia, e koho i "Hoʻohui i hāmeʻa". E kāpana i kona helu a i ʻole e hoʻopili ma ʻaneʻi.
 pair_code|Helu hoʻopili
 pair_continue|Hoʻomau
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|E nānā i ka hōʻike ʻana o nā hāmeʻa ʻelua i kēia helu.
 pair_waiting|E kali ana i kekahi hāmeʻa…
 pair_received|Ua loaʻa ka moʻokāki. E hōʻoia no ka hoʻohana ʻana ma kēia hāmeʻa.

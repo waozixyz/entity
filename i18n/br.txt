@@ -135,6 +135,8 @@ pair_show_message|War ar benveg nevez, dibabit «Koublañ gant ur benveg all» h
 pair_scan_message|War ho penveg kevreet, dibabit «Ouzhpennañ ur benveg». Skanit e god pe pegit anezhañ amañ.
 pair_code|Kod koublañ
 pair_continue|Kenderc'hel
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Gwiriit e tiskouez an daou venveg an niver-mañ.
 pair_waiting|O c'hortoz ar benveg all…
 pair_received|Kont resevet. Kadarnait evit he implijout war ar benveg-mañ.

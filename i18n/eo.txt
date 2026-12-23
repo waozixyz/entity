@@ -135,6 +135,8 @@ pair_show_message|En la nova aparato elektu „Parigi kun alia aparato“ kaj sk
 pair_scan_message|En via ensalutinta aparato elektu „Aldoni aparaton“. Skanu ĝian kodon aŭ algluu ĝin ĉi tie.
 pair_code|Pariga kodo
 pair_continue|Daŭrigi
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Kontrolu, ke ambaŭ aparatoj montras ĉi tiun nombron.
 pair_waiting|Atendante la alian aparaton…
 pair_received|Konto ricevita. Konfirmu por uzi ĝin en ĉi tiu aparato.

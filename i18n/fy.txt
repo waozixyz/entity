@@ -135,6 +135,8 @@ pair_show_message|Kies op it nije apparaat "Keppelje mei in oar apparaat" en sca
 pair_scan_message|Kies op dyn oanmelde apparaat "Apparaat tafoegje". Scan de koade dêrfan of plak him hjir.
 pair_code|Keppelkoade
 pair_continue|Trochgean
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Kontrolearje dat beide apparaten dit nûmer sjen litte.
 pair_waiting|Wachtsje op it oare apparaat…
 pair_received|Account ûntfongen. Befêstigje om it op dit apparaat te brûken.

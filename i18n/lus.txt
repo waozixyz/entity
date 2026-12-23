@@ -135,6 +135,8 @@ pair_show_message|Device thar-ah "Device dang nen zawm rawh" thlang la, he code 
 pair_scan_message|I lût tawhna device-ah "Device belh rawh" thlang rawh. A code kha scan rawh emaw hetah paste rawh.
 pair_code|Zawmna code
 pair_continue|Chhunzawm rawh
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Device pahnih hian he number hi an lantir tih enfiah rawh.
 pair_waiting|Device dang nghak mek…
 pair_received|Account dawn a ni ta. He device-ah hman turin nemnghet rawh.

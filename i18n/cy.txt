@@ -135,6 +135,8 @@ pair_show_message|Ar y ddyfais newydd, dewiswch "Paru â dyfais arall" a sganiwc
 pair_scan_message|Ar eich dyfais sydd wedi mewngofnodi, dewiswch "Ychwanegu dyfais". Sganiwch ei god neu ei ludo yma.
 pair_code|Cod paru
 pair_continue|Parhau
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Gwiriwch fod y ddwy ddyfais yn dangos y rhif hwn.
 pair_waiting|Yn aros am y ddyfais arall…
 pair_received|Cyfrif wedi'i dderbyn. Cadarnhewch i'w ddefnyddio ar y ddyfais hon.

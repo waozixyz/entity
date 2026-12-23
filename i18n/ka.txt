@@ -135,6 +135,8 @@ pair_show_message|ახალ მოწყობილობაზე აირ
 pair_scan_message|მოწყობილობაზე, სადაც შესული ხართ, აირჩიეთ „მოწყობილობის დამატება“. დაასკანერეთ მისი კოდი ან ჩასვით აქ.
 pair_code|დაწყვილების კოდი
 pair_continue|გაგრძელება
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|შეამოწმეთ, რომ ორივე მოწყობილობა ამ რიცხვს აჩვენებს.
 pair_waiting|ველოდებით მეორე მოწყობილობას…
 pair_received|ანგარიში მიღებულია. დაადასტურეთ, რომ ამ მოწყობილობაზე გამოიყენოთ.

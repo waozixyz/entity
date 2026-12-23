@@ -135,6 +135,8 @@ pair_show_message|Wähle auf dem neuen Gerät „Mit einem anderen Gerät koppel
 pair_scan_message|Wähle auf deinem angemeldeten Gerät „Gerät hinzufügen“. Scanne den Code dort oder füge ihn hier ein.
 pair_code|Kopplungscode
 pair_continue|Weiter
+pair_stop_question|Kopplung dieses Geräts abbrechen?
+pair_stop|Abbrechen
 pair_compare|Prüfe, dass beide Geräte diese Zahl anzeigen.
 pair_waiting|Warte auf das andere Gerät…
 pair_received|Konto empfangen. Bestätige, um es auf diesem Gerät zu verwenden.

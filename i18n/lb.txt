@@ -135,6 +135,8 @@ pair_show_message|Wiel um neien Apparat „Mat engem aneren Apparat koppelen“ 
 pair_scan_message|Wiel op dengem ageloggten Apparat „Apparat derbäisetzen“. Scann säi Code oder fëg en hei an.
 pair_code|Koppelungscode
 pair_continue|Weider
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Kuck, datt béid Apparater dës Zuel weisen.
 pair_waiting|Waart op deen aneren Apparat…
 pair_received|Kont kritt. Confirméier, fir en op dësem Apparat ze benotzen.

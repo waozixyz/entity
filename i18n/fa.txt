@@ -135,6 +135,8 @@ pair_show_message|در دستگاه جدید، «جفت کردن با دستگا
 pair_scan_message|در دستگاهی که وارد حساب شده‌اید، «افزودن دستگاه» را انتخاب کنید. کد آن را اسکن کنید یا اینجا جای‌گذاری کنید.
 pair_code|کد جفت‌سازی
 pair_continue|ادامه
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|مطمئن شوید هر دو دستگاه این عدد را نشان می‌دهند.
 pair_waiting|در انتظار دستگاه دیگر…
 pair_received|حساب دریافت شد. برای استفاده در این دستگاه تأیید کنید.

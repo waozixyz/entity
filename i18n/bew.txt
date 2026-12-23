@@ -135,6 +135,8 @@ pair_show_message|Di perangkat baru, pilih "Sambungin ama perangkat laen" terus 
 pair_scan_message|Di perangkat lu yang udah masuk, pilih "Tambahin perangkat". Pindai kodenya atawa tempel di sini.
 pair_code|Kode sambungan
 pair_continue|Lanjut
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Pastiin dua-dua perangkat nunjukin angka ini.
 pair_waiting|Nungguin perangkat laen…
 pair_received|Akun udah diterima. Konfirmasi buat pake di perangkat ini.

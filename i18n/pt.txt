@@ -135,6 +135,8 @@ pair_show_message|No novo dispositivo, escolha "Parear com outro dispositivo" e 
 pair_scan_message|No seu dispositivo conectado, escolha "Adicionar um dispositivo". Escaneie o código dele ou cole aqui.
 pair_code|Código de pareamento
 pair_continue|Continuar
+pair_stop_question|Parar o pareamento deste dispositivo?
+pair_stop|Parar
 pair_compare|Confira se os dois dispositivos mostram este número.
 pair_waiting|Aguardando o outro dispositivo…
 pair_received|Conta recebida. Confirme para usá-la neste dispositivo.

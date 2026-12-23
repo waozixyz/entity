@@ -135,6 +135,8 @@ pair_show_message|Sur le nouvel appareil, choisissez « Jumeler avec un autre ap
 pair_scan_message|Sur votre appareil connecté, choisissez « Ajouter un appareil ». Balayez son code ou collez-le ici.
 pair_code|Code de jumelage
 pair_continue|Continuer
+pair_stop_question|Arrêter le jumelage de cet appareil?
+pair_stop|Arrêter
 pair_compare|Vérifiez que les deux appareils affichent ce nombre.
 pair_waiting|En attente de l'autre appareil…
 pair_received|Compte reçu. Confirmez pour l'utiliser sur cet appareil.

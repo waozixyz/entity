@@ -135,6 +135,8 @@ pair_show_message|Kies "Koppel met 'n ander toestel" op die nuwe toestel en skan
 pair_scan_message|Kies "Voeg 'n toestel by" op jou aangemelde toestel. Skandeer sy kode of plak dit hier.
 pair_code|Koppelkode
 pair_continue|Gaan voort
+pair_stop_question|Hou op om hierdie toestel te koppel?
+pair_stop|Stop
 pair_compare|Maak seker albei toestelle wys hierdie getal.
 pair_waiting|Wag vir die ander toestel…
 pair_received|Rekening ontvang. Bevestig om dit op hierdie toestel te gebruik.

@@ -135,6 +135,8 @@ pair_show_message|Sa bagong device, pilion an "Ipares sa ibang device" asin i-sc
 pair_scan_message|Sa saimong device na naka-sign in, pilion an "Magdagdag nin device". I-scan an code kaini o i-paste digdi.
 pair_code|Code kan pagpares
 pair_continue|Magpadagos
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Siguraduhon na an duwang device nagpapahiling kan numerong ini.
 pair_waiting|Naghahalat sa ibang device…
 pair_received|Inako an account. Kumpirmaron tanganing magamit ini sa device na ini.

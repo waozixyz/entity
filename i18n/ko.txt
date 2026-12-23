@@ -135,6 +135,8 @@ pair_show_message|새 기기에서 '다른 기기와 페어링'을 선택하고 
 pair_scan_message|로그인된 기기에서 '기기 추가'를 선택하세요. 그 코드를 스캔하거나 여기에 붙여 넣으세요.
 pair_code|페어링 코드
 pair_continue|계속
+pair_stop_question|이 기기의 페어링을 중단할까요?
+pair_stop|중단
 pair_compare|두 기기에 이 숫자가 표시되는지 확인하세요.
 pair_waiting|다른 기기를 기다리는 중…
 pair_received|계정을 받았습니다. 이 기기에서 사용하려면 확인하세요.

@@ -135,6 +135,8 @@ pair_show_message|Vælg "Par med en anden enhed" på den nye enhed, og scan denn
 pair_scan_message|Vælg "Tilføj en enhed" på din enhed, der er logget ind. Scan dens kode, eller indsæt den her.
 pair_code|Parringskode
 pair_continue|Fortsæt
+pair_stop_question|Vil du stoppe parringen af denne enhed?
+pair_stop|Stop
 pair_compare|Tjek, at begge enheder viser dette tal.
 pair_waiting|Venter på den anden enhed…
 pair_received|Kontoen er modtaget. Bekræft for at bruge den på denne enhed.

@@ -135,6 +135,8 @@ pair_show_message|Նոր սարքում ընտրեք «Զուգակցել այլ
 pair_scan_message|Մուտք գործած սարքում ընտրեք «Ավելացնել սարք»։ Սկանավորեք դրա կոդը կամ տեղադրեք այստեղ։
 pair_code|Զուգակցման կոդ
 pair_continue|Շարունակել
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Ստուգեք, որ երկու սարքերն էլ ցույց են տալիս այս թիվը։
 pair_waiting|Սպասում ենք մյուս սարքին…
 pair_received|Հաշիվը ստացված է։ Հաստատեք՝ այն այս սարքում օգտագործելու համար։

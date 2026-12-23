@@ -135,6 +135,8 @@ pair_show_message|I perangkat na baru, pilih ma "Sambungkon pakon perangkat na l
 pair_scan_message|I perangkat na domma masuk, pilih ma "Tambahi perangkat". Pindai kodeni atap tempel i son.
 pair_code|Kode sambungan
 pair_continue|Lanjutkon
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Pastihon dua perangkat ai patuduhkon angka on.
 pair_waiting|Manatap perangkat na legan…
 pair_received|Akun domma itarima. Konfirmasi ase igunahon i perangkat on.

@@ -135,6 +135,8 @@ pair_show_message|У устройствышто «Вес устройство д
 pair_scan_message|Пурымо устройствышто «Устройствым ешараш» ойыраш. Тудын кодшым сканироватлыза але тышке пуртыза.
 pair_code|Кылдыме код
 pair_continue|Умбакыже
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Кок устройствышто тиде чот койымым тергыза.
 pair_waiting|Вес устройствым вучена…
 pair_received|Шот налме. Тудым тиде устройствышто кучылташ пеҥгыдемдыза.

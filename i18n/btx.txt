@@ -135,6 +135,8 @@ pair_show_message|I perangkat mbaru, pilih "Sambungken ras perangkat si deban" k
 pair_scan_message|I perangkat si enggo masuk, pilih "Tambahi perangkat". Pindai kodena ntah pe tempel i jenda.
 pair_code|Kode sambungen
 pair_continue|Lanjutken
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Pastiken dua perangkat e nuduhken angka enda.
 pair_waiting|Nimai perangkat si deban…
 pair_received|Akun enggo iterima. Konfirmasi gelah ipake i perangkat enda.

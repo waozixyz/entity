@@ -135,6 +135,8 @@ pair_show_message|On the new device, choose Pair with another device and scan th
 pair_scan_message|On your signed-in device, choose Add a device. Scan its code or paste it here.
 pair_code|Pairing code
 pair_continue|Continue
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Check that both devices show this number.
 pair_waiting|Waiting for the other device…
 pair_received|Account received. Confirm to use it on this device.

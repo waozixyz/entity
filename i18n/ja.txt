@@ -135,6 +135,8 @@ pair_show_message|新しいデバイスで「別のデバイスとペアリン�
 pair_scan_message|サインイン済みのデバイスで「デバイスを追加」を選んでください。そのコードをスキャンするか、ここに貼り付けます。
 pair_code|ペアリングコード
 pair_continue|続行
+pair_stop_question|このデバイスのペアリングを中止しますか？
+pair_stop|中止
 pair_compare|両方のデバイスにこの数字が表示されていることを確認してください。
 pair_waiting|もう一方のデバイスを待っています…
 pair_received|アカウントを受信しました。このデバイスで使うには確認してください。

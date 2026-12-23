@@ -135,6 +135,8 @@ pair_show_message|Na novom uređaju odaberite „Upari s drugim uređajem” i s
 pair_scan_message|Na uređaju na kojem ste prijavljeni odaberite „Dodaj uređaj”. Skenirajte njegov kôd ili ga zalijepite ovdje.
 pair_code|Kôd za uparivanje
 pair_continue|Nastavi
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Provjerite prikazuju li oba uređaja ovaj broj.
 pair_waiting|Čeka se drugi uređaj…
 pair_received|Račun je primljen. Potvrdite da biste ga koristili na ovom uređaju.

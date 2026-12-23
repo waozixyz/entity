@@ -135,6 +135,8 @@ pair_show_message|Vali uues seadmes „Seo teise seadmega“ ja skanni see kood.
 pair_scan_message|Vali sisselogitud seadmes „Lisa seade“. Skanni selle kood või kleebi see siia.
 pair_code|Sidumiskood
 pair_continue|Jätka
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Veendu, et mõlemad seadmed näitavad seda numbrit.
 pair_waiting|Ootan teist seadet…
 pair_received|Konto on vastu võetud. Kinnita, et seda selles seadmes kasutada.

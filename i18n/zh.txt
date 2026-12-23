@@ -135,6 +135,8 @@ pair_show_message|在新设备上选择“与其他设备配对”，然后扫�
 pair_scan_message|在已登录的设备上选择“添加设备”。扫描它的代码，或粘贴到这里。
 pair_code|配对代码
 pair_continue|继续
+pair_stop_question|要停止配对此设备吗？
+pair_stop|停止
 pair_compare|请确认两台设备显示相同的数字。
 pair_waiting|正在等待另一台设备…
 pair_received|已收到账户。确认后即可在此设备上使用。

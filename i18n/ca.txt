@@ -135,6 +135,8 @@ pair_show_message|Al dispositiu nou, tria «Vincula amb un altre dispositiu» i 
 pair_scan_message|Al dispositiu amb la sessió iniciada, tria «Afegeix un dispositiu». Escaneja’n el codi o enganxa’l aquí.
 pair_code|Codi de vinculació
 pair_continue|Continua
+pair_stop_question|Vols deixar de vincular aquest dispositiu?
+pair_stop|Atura
 pair_compare|Comprova que tots dos dispositius mostren aquest número.
 pair_waiting|S’està esperant l’altre dispositiu…
 pair_received|Compte rebut. Confirma per fer-lo servir en aquest dispositiu.

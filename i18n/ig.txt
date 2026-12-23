@@ -135,6 +135,8 @@ pair_show_message|Na ngwaọrụ ọhụrụ, họrọ "Jikọọ na ngwaọrụ
 pair_scan_message|Na ngwaọrụ gị ebanyere, họrọ "Tinye ngwaọrụ". Nyochaa koodu ya ma ọ bụ mado ya ebe a.
 pair_code|Koodu njikọ
 pair_continue|Gaa n'ihu
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Lelee na ngwaọrụ abụọ ahụ na-egosi ọnụọgụ a.
 pair_waiting|Na-echere ngwaọrụ nke ọzọ…
 pair_received|Anatala akaụntụ. Kwado iji ya na ngwaọrụ a.

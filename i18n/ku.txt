@@ -135,6 +135,8 @@ pair_show_message|Li ser cîhaza nû "Bi cîhazeke din re girê bide" hilbijêre
 pair_scan_message|Li ser cîhaza xwe ya têketî "Cîhazekê zêde bike" hilbijêre. Koda wê bişopîne an li vir bipêçe.
 pair_code|Koda girêdanê
 pair_continue|Bidomîne
+pair_stop_question|Stop connecting this device?
+pair_stop|Stop
 pair_compare|Kontrol bike ku her du cîhaz vê hejmarê nîşan didin.
 pair_waiting|Li benda cîhaza din…
 pair_received|Hesab hate wergirtin. Ji bo bikaranîna li ser vê cîhazê piştrast bike.

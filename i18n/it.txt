@@ -135,6 +135,8 @@ pair_show_message|Sul nuovo dispositivo, scegli «Associa a un altro dispositivo
 pair_scan_message|Sul dispositivo con accesso effettuato, scegli «Aggiungi un dispositivo». Scansiona il suo codice o incollalo qui.
 pair_code|Codice di associazione
 pair_continue|Continua
+pair_stop_question|Interrompere l’associazione di questo dispositivo?
+pair_stop|Interrompi
 pair_compare|Verifica che entrambi i dispositivi mostrino questo numero.
 pair_waiting|In attesa dell’altro dispositivo…
 pair_received|Account ricevuto. Conferma per usarlo su questo dispositivo.
