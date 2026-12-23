@@ -675,7 +675,12 @@ export function accountStore(
       expectedOwner,
       [
         () => storage.writeIf(pinFile, record, pinned.version),
-        () => storage.writeIf("account.key", locked, keyVersion)
+        () => {
+          // The sealed text can be read before its write reports back. It is open
+          // from the start, or a look in between would find a locked account.
+          unlocked = { text: locked, keys: current.keys as AccountKeys, context: current.context };
+          return storage.writeIf("account.key", locked, keyVersion);
+        }
       ],
       () => {
         verified = expectedOwner;

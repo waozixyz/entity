@@ -6,6 +6,7 @@
 - A shared account that uses a server other than api.waozi.xyz is offered, with its server, instead of being taken over by itself.
 - Importing a key shows the server it will use; it can be changed, and nothing is sent before confirming.
 - A mistyped PIN keeps the page open and says how many attempts are left, also when exporting the key or changing the PIN.
+- Setting a device PIN no longer sometimes locks the account right away.
 - After a key download the app asks whether the file is there; only Yes ends the reminder.
 - The shared sign-in accepts the public profile again, without "Could not save the account change".
 - Whoever signs up or signs in on a server of their own no longer has api.waozi.xyz in that account, and nothing is sent there; the Nodes page offers it.

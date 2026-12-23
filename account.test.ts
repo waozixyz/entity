@@ -117,9 +117,15 @@ const origin = "http://127.0.0.1:8930";
 
 // ---- In-memory private documents --------------------------------------------
 
+// How often each write answers "not yet"; its text can be read at once.
+let delay = 0;
+
 function memory(): RemovableDocuments & { files: { [name: string]: string } } {
   const files: { [name: string]: string } = {};
-  const settled = { done: () => true, failed: () => false, conflict: () => false };
+  const written = () => {
+    let left = delay;
+    return { done: () => left-- <= 0, failed: () => false, conflict: () => false };
+  };
   const conflicted = { done: () => false, failed: () => false, conflict: () => true };
   function matches(name: string, expected: { missing?: boolean; text?: string }) {
     const present = Object.prototype.hasOwnProperty.call(files, name);
@@ -135,25 +141,25 @@ function memory(): RemovableDocuments & { files: { [name: string]: string } } {
         : { ok: true, missing: true, text: "" },
     write: (name: string, text: string) => {
       files[name] = text;
-      return settled;
+      return written();
     },
     remove: (name: string) => {
       delete files[name];
-      return settled;
+      return written();
     },
     writeIf: (name: string, text: string, expected: { missing?: boolean; text?: string }) => {
       if (!matches(name, expected)) {
         return conflicted;
       }
       files[name] = text;
-      return settled;
+      return written();
     },
     removeIf: (name: string, expected: { missing?: boolean; text?: string }) => {
       if (!matches(name, expected)) {
         return conflicted;
       }
       delete files[name];
-      return settled;
+      return written();
     }
   };
 }
@@ -1146,7 +1152,15 @@ function pinFlows(owner: AccountKeys) {
   check(serverError.value === "pin-format", "short PIN refused");
   pinNewInput.value = "4826";
   pinConfirmInput.value = "4826";
+  // The account is looked at again while the sealed key is still being written.
+  delay = 3;
   submitPinSetup();
+  for (let i = 0; i < 12; i++) {
+    refreshAccount();
+    check(!accountLocked.value, "setting a PIN locks nobody out");
+    pollServer();
+  }
+  delay = 0;
   settle();
   check(notice() === "pin_set", "PIN set: " + serverError.value);
   serverNotice.value = "";
