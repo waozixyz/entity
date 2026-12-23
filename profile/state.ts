@@ -1,4 +1,4 @@
-import { localStyle, saveLocalStyle } from "./local-style";
+import { localStyle, migrateLocalStyle, saveLocalStyle } from "./local-style";
 import { signal } from "ziran";
 import type { DocumentWrite } from "ziran/storage/documents";
 import { byteLength } from "ziran/text/utf8";
@@ -267,6 +267,18 @@ export function chooseProfileStyle(key: string, setting: number) {
   ) {
     saveLocalStyle(profile.value.owner_id, profile.value, key, setting);
   }
+}
+
+export function migrateProfileStyle(theme: number, scale: number): boolean {
+  if (
+    !profileEditable.value ||
+    profileStatus.value === "pending" ||
+    profileStatus.value === "read-error"
+  ) {
+    return false;
+  }
+  migrateLocalStyle(profile.value.owner_id, profile.value, theme, scale);
+  return true;
 }
 
 let migrating = "";

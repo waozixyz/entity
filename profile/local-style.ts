@@ -87,3 +87,17 @@ export function saveLocalStyle(
   chosen = true;
   current.value = value;
 }
+
+// The look of the native Breeze (up to 2.1.62), unless there is any later choice.
+export function migrateLocalStyle(
+  owner: string,
+  stored: Stored,
+  theme: number,
+  scale: number
+) {
+  localStyle(owner, stored);
+  if (!chosen && stored.theme_changed <= 0) {
+    saveLocalStyle(owner, stored, "mode", theme);
+    saveLocalStyle(owner, stored, "scale", Math.min(130, Math.max(85, scale)));
+  }
+}

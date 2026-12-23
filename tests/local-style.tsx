@@ -1,5 +1,10 @@
 import { print, writeData } from "ziran";
-import { localStyle, saveLocalStyle, setStyleHost } from "../profile/local-style";
+import {
+  localStyle,
+  migrateLocalStyle,
+  saveLocalStyle,
+  setStyleHost
+} from "../profile/local-style";
 
 // Build it with --target native, then: ziran/tools/private-app stdbuf -oL PROGRAM
 const plain = { theme: 0, accent: 0, text_scale: 100, theme_flags: 0 };
@@ -36,6 +41,19 @@ function check(): boolean {
   same("another account", localStyle("b", old), taken);
   writeData("entity", "display-breeze-c", JSON.stringify({ ...plain, theme: 1 }));
   same("own choice wins", localStyle("c", old), { ...plain, theme: 1 });
+  same("guest", localStyle("", old), taken);
+  migrateLocalStyle("c", never, 2, 100);
+  same("2.1.62 after an own choice", localStyle("c", never), { ...plain, theme: 1 });
+  migrateLocalStyle("b", old, 1, 100);
+  same("2.1.62 after a later version", localStyle("b", old), taken);
+  migrateLocalStyle("d", never, 2, 200);
+  same("2.1.62", localStyle("d", never), { ...plain, theme: 2, text_scale: 130 });
+  setStyleHost("breeze");
+  same("2.1.62, read again", localStyle("d", never), {
+    ...plain,
+    theme: 2,
+    text_scale: 130
+  });
   print("PASS style of an older version is kept until another is chosen");
   return false;
 }
