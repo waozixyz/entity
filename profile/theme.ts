@@ -168,7 +168,12 @@ export function profileTheme(host?: Customize): SystemThemeController {
         fontFamily: base.fontFamily
       }
     };
-    theme.value = fromSystemTheme(result.value.theme);
+    const own = fromSystemTheme(result.value.theme);
+    // Without this class a desktop paints filled buttons in its own accent.
+    if (own !== undefined && accent !== base.colors.accent) {
+      own.className += " mui-own-primary";
+    }
+    theme.value = own;
   }
   function displayTheme(): Theme | undefined {
     const current = result.value;

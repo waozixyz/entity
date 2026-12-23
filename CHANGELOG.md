@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- On a Linux desktop filled buttons, switches and sliders have the chosen accent colour, too.
 - The key of an account on a server of your own is never handed to account.waozi.xyz; only accounts on api.waozi.xyz take part in the shared sign-in.
 - A shared account that uses a server other than api.waozi.xyz is offered, with its server, instead of being taken over by itself.
 - Importing a key shows the server it will use; it can be changed, and nothing is sent before confirming.
