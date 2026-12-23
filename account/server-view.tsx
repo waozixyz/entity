@@ -5,6 +5,7 @@ import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { t } from "../locale";
 import { qrDrawing } from "./qr";
 import { accountAction, accountWriting, cancelAccount } from "./state";
+import { signedInAccount } from "./temporary";
 import {
   backFromPairing,
   backToSignIn,
@@ -24,6 +25,7 @@ import {
   pairState,
   submitPairCode,
   closeServer,
+  deletionRunning,
   codeInput,
   disablePin,
   exportKeyForPin,
@@ -40,6 +42,7 @@ import {
   submitUnlock,
   confirmImport,
   confirmKeyFile,
+  confirmDeleteAccount,
   confirmSignOut,
   dismissNotice,
   importedId,
@@ -199,6 +202,7 @@ function title(locale: number): string {
     "two-factor": "two_factor_title",
     "change-password": "change_password",
     "sign-out": "sign_out_title",
+    delete: "delete_account",
     "pin-setup": "pin_setup_title",
     "pin-change": "pin_change_title",
     unlock: "unlock_title",
@@ -563,6 +567,12 @@ export function ServerDialog(props: { locale: () => number }) {
             />
           </form>
           <p when={screen("sign-out")()}>{t(props.locale(), "sign_out_kept")}</p>
+          <div id="entity-delete-text" when={screen("delete")()}>
+            <p className="entity-server-origin">{origin()}</p>
+            <p>{t(props.locale(), "delete_server")}</p>
+            <p>{t(props.locale(), "delete_device")}</p>
+            <p when={signedInAccount.value !== ""}>{t(props.locale(), "delete_others")}</p>
+          </div>
           <form
             id="entity-pin-setup-form"
             className="entity-server-form"
@@ -730,7 +740,7 @@ export function ServerDialog(props: { locale: () => number }) {
           <button
             id="entity-server-cancel"
             className="mui-outlined"
-            disabled={accountWriting.value}
+            disabled={accountWriting.value || deletionRunning()}
             when={
               !screen("need-key")() && !screen("pair-scan")() && !screen("key-check")()
             }
@@ -883,6 +893,15 @@ export function ServerDialog(props: { locale: () => number }) {
             onClick={confirmSignOut}
           >
             {t(props.locale(), "account_sign_out")}
+          </button>
+          <button
+            id="entity-server-delete"
+            className="mui-filled"
+            when={screen("delete")()}
+            disabled={busy()}
+            onClick={confirmDeleteAccount}
+          >
+            {t(props.locale(), "delete_account")}
           </button>
           <button
             id="entity-pin-set"

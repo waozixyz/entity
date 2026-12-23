@@ -144,3 +144,8 @@ pair_camera_denied|Luba kaameral koodi skannida või kleebi see.
 camera_settings|Kaamera seaded
 error_pair_code|See pole selle serveri sidumiskood.
 error_pair|Sidumine katkes. Alusta mõlemas seadmes uuesti.
+delete_account|Kustuta konto
+delete_server|Server kustutab selle konto koos profiili, sünkroonitud andmete ja müntidega. Koopia säilib seal 30 päeva ja kustutatakse siis samuti.
+delete_device|Võti eemaldatakse sellest seadmest. Rakenduste siia salvestatud andmed jäävad alles.
+delete_others|Logi esmalt oma teistes seadmetes välja, muidu loovad need konto uuesti.
+account_deleted|Konto kustutatud

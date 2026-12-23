@@ -144,3 +144,8 @@ pair_camera_denied|Leyfðu myndavélinni að skanna kóðann, eða límdu hann i
 camera_settings|Stillingar myndavélar
 error_pair_code|Þetta er ekki pörunarkóði fyrir þennan þjón.
 error_pair|Pörun stöðvaðist. Byrjaðu aftur í báðum tækjum.
+delete_account|Eyða reikningi
+delete_server|Þjónninn eyðir þessum reikningi með prófíl, samstilltum gögnum og myntum. Hann geymir afrit í 30 daga og eyðir því svo líka.
+delete_device|Lykillinn er fjarlægður af þessu tæki. Gögn sem forrit vistuðu hér verða áfram.
+delete_others|Skráðu þig fyrst út á hinum tækjunum þínum, annars búa þau reikninginn til aftur.
+account_deleted|Reikningi eytt

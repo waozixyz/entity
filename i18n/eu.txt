@@ -144,3 +144,8 @@ pair_camera_denied|Utzi kamerari kodea eskaneatzen, edo itsatsi.
 camera_settings|Kameraren ezarpenak
 error_pair_code|Hau ez da zerbitzari honetako parekatze-kode bat.
 error_pair|Parekatzea gelditu da. Hasi berriro bi gailuetan.
+delete_account|Ezabatu kontua
+delete_server|Zerbitzariak kontu hau ezabatzen du, bere profil, datu sinkronizatu eta txanponekin. Kopia bat 30 egunez gordetzen du, eta gero hura ere ezabatzen du.
+delete_device|Gakoa gailu honetatik kentzen da. Aplikazioek hemen gordetako datuak geratzen dira.
+delete_others|Itxi saioa lehenik zure beste gailuetan, bestela kontua berriro sortuko dute.
+account_deleted|Kontua ezabatuta

@@ -144,3 +144,8 @@ pair_camera_denied|Povolte fotoaparátu naskenovat kód, nebo ho vložte.
 camera_settings|Nastavení fotoaparátu
 error_pair_code|Toto není párovací kód pro tento server.
 error_pair|Párování se zastavilo. Začněte znovu na obou zařízeních.
+delete_account|Smazat účet
+delete_server|Server smaže tento účet s profilem, synchronizovanými daty a mincemi. Kopii uchová 30 dní a pak ji také smaže.
+delete_device|Klíč se z tohoto zařízení odstraní. Data, která sem uložily aplikace, zůstanou.
+delete_others|Nejdřív se odhlas na svých ostatních zařízeních, jinak účet znovu vytvoří.
+account_deleted|Účet smazán

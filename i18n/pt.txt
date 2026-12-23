@@ -144,3 +144,8 @@ pair_camera_denied|Permita que a câmera escaneie o código ou cole-o.
 camera_settings|Configurações da câmera
 error_pair_code|Este não é um código de pareamento para este servidor.
 error_pair|Pareamento interrompido. Comece de novo nos dois dispositivos.
+delete_account|Excluir conta
+delete_server|O servidor exclui esta conta com o perfil, os dados sincronizados e as moedas. Ele guarda uma cópia por 30 dias e depois também a exclui.
+delete_device|A chave é removida deste dispositivo. Os dados que os apps salvaram aqui permanecem.
+delete_others|Saia primeiro nos seus outros dispositivos, ou eles criarão a conta de novo.
+account_deleted|Conta excluída

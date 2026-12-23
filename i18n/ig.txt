@@ -144,3 +144,8 @@ pair_camera_denied|Kwe ka igwefoto nyochaa koodu ahụ, ma ọ bụ mado ya.
 camera_settings|Ntọala igwefoto
 error_pair_code|Nke a abụghị koodu njikọ maka sava a.
 error_pair|Njikọ kwụsịrị. Malite ọzọ na ngwaọrụ abụọ ahụ.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

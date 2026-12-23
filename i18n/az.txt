@@ -144,3 +144,8 @@ pair_camera_denied|Kameraya kodu skan etməyə icazə verin və ya kodu yapışd
 camera_settings|Kamera ayarları
 error_pair_code|Bu, bu server üçün qoşalaşdırma kodu deyil.
 error_pair|Qoşalaşdırma dayandı. Hər iki cihazda yenidən başlayın.
+delete_account|Hesabı sil
+delete_server|Server bu hesabı profili, sinxronlaşdırılmış məlumatları və sikkələri ilə birlikdə silir. Surətini 30 gün saxlayır, sonra onu da silir.
+delete_device|Açar bu cihazdan silinir. Tətbiqlərin burada saxladığı məlumatlar qalır.
+delete_others|Əvvəlcə digər cihazlarında hesabdan çıx, yoxsa onlar hesabı yenidən yaradacaq.
+account_deleted|Hesab silindi

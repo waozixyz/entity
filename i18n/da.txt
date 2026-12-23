@@ -144,3 +144,8 @@ pair_camera_denied|Giv kameraet lov til at scanne koden, eller indsæt den.
 camera_settings|Kameraindstillinger
 error_pair_code|Dette er ikke en parringskode til denne server.
 error_pair|Parringen stoppede. Start forfra på begge enheder.
+delete_account|Slet konto
+delete_server|Serveren sletter denne konto med profil, synkroniserede data og mønter. Den gemmer en kopi i 30 dage og sletter derefter også den.
+delete_device|Nøglen fjernes fra denne enhed. Data, som apps har gemt her, bliver.
+delete_others|Log først ud på dine andre enheder, ellers opretter de kontoen igen.
+account_deleted|Konto slettet

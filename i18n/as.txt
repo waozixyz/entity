@@ -144,3 +144,8 @@ pair_camera_denied|কেমেৰাক ক'ড স্কেন কৰিবল
 camera_settings|কেমেৰাৰ ছেটিং
 error_pair_code|এইটো এই ছাৰ্ভাৰৰ সংযোগৰ ক'ড নহয়।
 error_pair|সংযোগ বন্ধ হ'ল। দুয়োটা ডিভাইচত পুনৰ আৰম্ভ কৰক।
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

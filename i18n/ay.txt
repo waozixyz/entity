@@ -144,3 +144,8 @@ pair_camera_denied|Camarar código escaneañapatak jaysam, jan ukax código ucha
 camera_settings|Camara wakicht'awinaka
 error_pair_code|Akax janiw aka servidorataki mayachañ códigokiti.
 error_pair|Mayachañax sayt'iwa. Pä aparatonakan mayampi qalltam.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

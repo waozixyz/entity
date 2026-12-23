@@ -144,3 +144,8 @@ pair_camera_denied|Peuizin kamera jipindai kode, atawa tempel kode jih.
 camera_settings|Atôran kamera
 error_pair_code|Nyoe kon kode sambông keu server nyoe.
 error_pair|Sambông ka meuhenti. Peumulai lom bak dua-dua perangkat.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

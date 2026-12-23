@@ -144,3 +144,8 @@ pair_camera_denied|Lassa che la fotocamera la scansiona el codes, o incolel.
 camera_settings|Impostazion de la fotocamera
 error_pair_code|Quell chì l'è minga un codes de colegament per quell server chì.
 error_pair|Colegament fermaa. Comincia de noeuv su tucc i duu dispositiv.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

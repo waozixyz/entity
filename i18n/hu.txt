@@ -144,3 +144,8 @@ pair_camera_denied|Engedd, hogy a kamera beolvassa a kódot, vagy illeszd be.
 camera_settings|Kamerabeállítások
 error_pair_code|Ez nem párosítási kód ehhez a szerverhez.
 error_pair|A párosítás leállt. Kezdd újra mindkét eszközön.
+delete_account|Fiók törlése
+delete_server|A szerver törli ezt a fiókot a profillal, a szinkronizált adatokkal és az érmékkel együtt. Egy másolatot 30 napig megőriz, majd azt is törli.
+delete_device|A kulcs lekerül erről az eszközről. Az alkalmazások által itt mentett adatok megmaradnak.
+delete_others|Előbb jelentkezz ki a többi eszközödön, különben újra létrehozzák a fiókot.
+account_deleted|Fiók törölve

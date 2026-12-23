@@ -144,3 +144,8 @@ pair_camera_denied|ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಕ್�
 camera_settings|ಕ್ಯಾಮೆರಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು
 error_pair_code|ಇದು ಈ ಸರ್ವರ್‌ನ ಜೋಡಣೆ ಕೋಡ್ ಅಲ್ಲ.
 error_pair|ಜೋಡಣೆ ನಿಂತಿದೆ. ಎರಡೂ ಸಾಧನಗಳಲ್ಲಿ ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

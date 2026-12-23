@@ -144,3 +144,8 @@ pair_camera_denied|Kite kamera a eskane kòd la, oswa kole l.
 camera_settings|Paramèt kamera
 error_pair_code|Sa a se pa yon kòd koneksyon pou sèvè sa a.
 error_pair|Koneksyon an kanpe. Rekòmanse sou tou de aparèy yo.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

@@ -144,3 +144,8 @@ pair_camera_denied|Թույլ տվեք տեսախցիկին սկանավորել
 camera_settings|Տեսախցիկի կարգավորումներ
 error_pair_code|Սա այս սերվերի զուգակցման կոդ չէ։
 error_pair|Զուգակցումը դադարեց։ Սկսեք նորից երկու սարքերում։
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

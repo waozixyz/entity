@@ -144,3 +144,8 @@ pair_camera_denied|Laat die kamera toe om die kode te skandeer, of plak dit.
 camera_settings|Kamera-instellings
 error_pair_code|Dit is nie 'n koppelkode vir hierdie bediener nie.
 error_pair|Koppeling het gestop. Begin weer op albei toestelle.
+delete_account|Vee rekening uit
+delete_server|Die bediener vee hierdie rekening uit, met sy profiel, gesinkroniseerde data en munte. Dit hou 30 dae lank 'n kopie en vee dit dan ook uit.
+delete_device|Die sleutel word van hierdie toestel verwyder. Data wat apps hier gestoor het, bly.
+delete_others|Meld eers op jou ander toestelle af, anders skep hulle die rekening weer.
+account_deleted|Rekening uitgevee

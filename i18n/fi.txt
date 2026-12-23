@@ -144,3 +144,8 @@ pair_camera_denied|Salli kameran skannata koodi tai liitä se.
 camera_settings|Kameran asetukset
 error_pair_code|Tämä ei ole tämän palvelimen parinmuodostuskoodi.
 error_pair|Parinmuodostus keskeytyi. Aloita alusta molemmilla laitteilla.
+delete_account|Poista tili
+delete_server|Palvelin poistaa tämän tilin sekä sen profiilin, synkronoidut tiedot ja kolikot. Kopio säilyy siellä 30 päivää, minkä jälkeen sekin poistetaan.
+delete_device|Avain poistetaan tältä laitteelta. Sovellusten tänne tallentamat tiedot jäävät.
+delete_others|Kirjaudu ensin ulos muilla laitteillasi, tai ne luovat tilin uudelleen.
+account_deleted|Tili poistettu

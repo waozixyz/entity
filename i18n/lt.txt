@@ -144,3 +144,8 @@ pair_camera_denied|Leiskite kamerai nuskaityti kodą arba jį įklijuokite.
 camera_settings|Kameros nustatymai
 error_pair_code|Tai nėra šio serverio susiejimo kodas.
 error_pair|Susiejimas sustabdytas. Pradėkite iš naujo abiejuose įrenginiuose.
+delete_account|Ištrinti paskyrą
+delete_server|Serveris ištrina šią paskyrą su profiliu, sinchronizuotais duomenimis ir monetomis. Kopija saugoma 30 dienų, tada ištrinama ir ji.
+delete_device|Raktas pašalinamas iš šio įrenginio. Programų čia išsaugoti duomenys lieka.
+delete_others|Pirmiausia atsijunk kituose savo įrenginiuose, kitaip jie vėl sukurs paskyrą.
+account_deleted|Paskyra ištrinta

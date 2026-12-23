@@ -144,3 +144,8 @@ pair_camera_denied|Accu kamera ƴeewta kod, walla wattu kod.
 camera_settings|Teelte kamera
 error_pair_code|Ɗum wonaa kod jokkondiral ndee sarwoor.
 error_pair|Jokkondiral darii. Fuɗɗito e kaɓirɗe ɗiɗi ɗee.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

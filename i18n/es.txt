@@ -144,3 +144,8 @@ pair_camera_denied|Permite que la cámara escanee el código o pégalo.
 camera_settings|Ajustes de la cámara
 error_pair_code|Este no es un código de vinculación para este servidor.
 error_pair|Vinculación detenida. Empieza de nuevo en ambos dispositivos.
+delete_account|Eliminar cuenta
+delete_server|El servidor elimina esta cuenta con su perfil, sus datos sincronizados y sus monedas. Guarda una copia durante 30 días y después también la elimina.
+delete_device|La clave se quita de este dispositivo. Los datos que las apps guardaron aquí se quedan.
+delete_others|Cierra primero la sesión en tus otros dispositivos o volverán a crear la cuenta.
+account_deleted|Cuenta eliminada

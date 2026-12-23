@@ -3,7 +3,8 @@ import type { Resource } from "ziran";
 import { isHex } from "ziran/bytes/hex";
 import { isObject } from "ziran/json/json";
 import type { Picker, Result as FileResult } from "ziran/files/text";
-import { normalizeTwoFactorCode } from "ziran/mesh/auth";
+import { startDeletion } from "ziran/mesh/account";
+import { normalizeTwoFactorCode, twoFactorRejection } from "ziran/mesh/auth";
 import { createKeys } from "ziran/mesh/keys";
 import type { KeyProvider } from "ziran/mesh/keys";
 import { startLogin } from "ziran/mesh/login";
@@ -30,7 +31,7 @@ import { startOnlineBackupOpen } from "./encrypted/backup-online";
 import { keyFileKind, keyFileNeedsPassword, openKeyFile } from "./key-file";
 import type { PairingOperation, PairingOptions, PairingSnapshot } from "./pairing/api";
 import type { LinkCode } from "./pairing/protocol";
-import { accountUsername, rememberAccount, signedInNotice } from "./known";
+import { accountUsername, forgetKnownAccount, rememberAccount, signedInNotice } from "./known";
 import { validPin } from "./pin";
 import {
   accountAction,
@@ -40,6 +41,7 @@ import {
   beginAccountChange,
   cancelAccount,
   onAccountCancel,
+  pauseSync,
   refreshAccount,
   requestAccount
 } from "./state";
@@ -205,6 +207,11 @@ let keyText = "",
   fileKeyOwner = "",
   fileId = 0,
   fileMode = "";
+// The account being deleted. Its sync stays paused until the deletion failed or
+// its key left this device; `gone` says that the server no longer has it.
+let deleting: { owner: string; origin: string; gone: boolean } | undefined,
+  // The body of the deletion's last reply, which names the reason.
+  deleteReply = "";
 let session = accountSession();
 let retry = "";
 // Revocation outlives the dialog and never touches the selection.
@@ -294,6 +301,9 @@ function stopOperation() {
 }
 
 function reset() {
+  if (deleting !== undefined && !deleting.gone) {
+    resumeSync();
+  }
   signInSubmitted = undefined;
   stopOperation();
   clearSecrets();
@@ -602,7 +612,8 @@ export function wantDeviceKey(): boolean {
 }
 
 export function closeServer() {
-  if (pendingWrite !== undefined) {
+  // A deletion on its way cannot be taken back.
+  if (pendingWrite !== undefined || deletionRunning()) {
     return;
   }
   cancelAccount();
@@ -855,6 +866,8 @@ export function submitCode() {
     startEnroll();
   } else if (retry === "change") {
     startChange();
+  } else if (retry === "delete") {
+    startDelete();
   }
 }
 
@@ -1273,6 +1286,175 @@ export function confirmSignOut() {
   );
   if (!started) {
     fail("changed");
+  }
+}
+
+// Deleting an account: the server first, then its key on this device. Records of
+// the apps stay here. Any login with the key would start the account again, so
+// nothing syncs meanwhile.
+
+export function openDeleteAccount() {
+  if (pinEnabled.value) {
+    if (open("unlock")) {
+      afterUnlock = "delete";
+    }
+    return;
+  }
+  if (open("delete")) {
+    originText.value = preferredNode();
+  }
+}
+
+/** The question cannot close while the server is being asked. */
+export function deletionRunning(): boolean {
+  return serverBusy.value && (step === "delete" || step === "forget");
+}
+
+function resumeSync() {
+  deleting = undefined;
+  pauseSync("");
+}
+
+export function confirmDeleteAccount() {
+  const selected = session;
+  if (
+    selected === undefined ||
+    selected.owner === "" ||
+    !current() ||
+    serverBusy.value ||
+    serverScreen.value !== "delete"
+  ) {
+    return;
+  }
+  if (deleting !== undefined && deleting.gone && deleting.owner === selected.owner) {
+    forgetDeleted();
+    return;
+  }
+  const origin = nodeOrigin(preferredNode());
+  if (origin === "") {
+    serverError.value = "origin";
+    return;
+  }
+  deleting = { owner: selected.owner, origin, gone: false };
+  startDelete();
+}
+
+function startDelete() {
+  const provider = services,
+    pending = deleting,
+    key = selectedKeys();
+  if (provider === undefined || pending === undefined) {
+    return;
+  }
+  if (key === undefined || key.keys.accountId !== pending.owner) {
+    fail("changed");
+    return;
+  }
+  const code = normalizeTwoFactorCode(codeInput.value);
+  codeInput.value = "";
+  deleteReply = "";
+  pauseSync(pending.owner);
+  const wire = provider.transport,
+    signer = key.keys.privateKey;
+  begin(
+    "delete",
+    startDeletion(
+      {
+        origin: pending.origin,
+        identity: {
+          accountId: pending.owner,
+          publicKey: key.keys.publicKey,
+          clientId: "",
+          restore: false
+        },
+        sign: (message: string) => {
+          const signed = provider.keys.sign(signer, message);
+          return signed.ok ? signed.signature : undefined;
+        },
+        twoFactor: code
+      },
+      {
+        start: (request) => wire.start(request),
+        poll: (id) => {
+          const reply = wire.poll(id);
+          if (reply.state === "done") {
+            deleteReply = reply.body;
+          }
+          return reply;
+        },
+        cancel: (id) => wire.cancel(id)
+      }
+    )
+  );
+}
+
+function deleteAnswered(result: Result) {
+  const pending = deleting;
+  if (pending === undefined) {
+    return;
+  }
+  const parsed = result.state === "error" ? parseJson(deleteReply) : undefined;
+  const reason =
+    parsed !== undefined && parsed.ok && isObject(parsed.value) ? parsed.value.error : "";
+  // A server without this account asks for its key as at a first sync: an earlier
+  // reply was lost, or the account never reached this server.
+  if (
+    result.state === "ready" ||
+    (result.status === 400 && reason === "public_key required for first sync")
+  ) {
+    pending.gone = true;
+    forgetDeleted();
+    return;
+  }
+  pauseSync("");
+  const rejected = twoFactorRejection(result.status as number, reason);
+  if (rejected !== undefined && twoFactor(rejected, "delete")) {
+    return;
+  }
+  deleting = undefined;
+  fail(result.status === 429 ? "rate-limit" : "node", "delete");
+}
+
+function forgetDeleted() {
+  const provider = services,
+    selected = session,
+    pending = deleting;
+  if (provider === undefined || selected === undefined || pending === undefined) {
+    return;
+  }
+  const owner = pending.owner;
+  provider.session.value = undefined;
+  serverBusy.value = true;
+  serverError.value = "";
+  step = "forget";
+  const enrolling = readEnrollment(provider);
+  const documents = [serverFile(owner), keySavedFile(owner)];
+  if (enrolling !== undefined && enrolling.accountId === owner) {
+    documents.push(enrollmentFile);
+  }
+  const started = beginAccountChange(
+    () => selected.store.forget(owner, documents),
+    (changed) => {
+      step = "";
+      if (!changed.ok) {
+        fail(changed.error === "changed" ? "changed" : "write");
+        return;
+      }
+      for (let i = enrolledNow.length - 1; i >= 0; i--) {
+        if (enrolledNow[i].startsWith(owner + " ")) {
+          enrolledNow.splice(i, 1);
+        }
+      }
+      forgetKnownAccount(owner);
+      resumeSync();
+      finished();
+      serverNotice.value = "account_deleted";
+    }
+  );
+  if (!started) {
+    // Another write is finishing; "Delete account" goes on from here.
+    step = "";
+    fail("write");
   }
 }
 
@@ -2055,6 +2237,10 @@ function handle(result: Result) {
     }
     return;
   }
+  if (finishedStep === "delete") {
+    deleteAnswered(result);
+    return;
+  }
   if (finishedStep === "open-copy") {
     if (result.state === "opened") {
       keyOpened(result.recovery as Recovery);
@@ -2337,6 +2523,14 @@ export function submitUnlock() {
       if (next === "pair" && open("pair-show")) {
         afterUnlock = "";
         startShow();
+        return;
+      }
+      if (next === "delete") {
+        afterUnlock = "";
+        if (serverScreen.value === "unlock" || open("delete")) {
+          originText.value = preferredNode();
+          serverScreen.value = "delete";
+        }
         return;
       }
       if (next === "export" && picker !== undefined && open("")) {

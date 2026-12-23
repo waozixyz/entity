@@ -18,6 +18,7 @@ import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { accountStore } from "./account/store";
+import { accountTemporary } from "./account/temporary";
 import { defaultNode } from "./profile/model";
 import { editNodes, profile } from "./profile/state";
 import { startPairing } from "./account/pairing/api";
@@ -32,6 +33,7 @@ import {
   accountLocked,
   accountOwner,
   accountStatus,
+  allowTemporaryAccounts,
   connectAccounts,
   pollAccounts,
   refreshAccount,
@@ -66,6 +68,7 @@ import {
   submitPinChange,
   submitPinSetup,
   submitUnlock,
+  confirmDeleteAccount,
   confirmSignOut,
   connectServer,
   enrolledHere,
@@ -77,6 +80,7 @@ import {
   newPasswordInput,
   openChangePassword,
   openSignIn,
+  openDeleteAccount,
   openSignOut,
   openSignUp,
   originText,
@@ -432,6 +436,26 @@ function handle(request: Request): { status: number; body: string } {
     }
     const data = link[slot];
     return data === undefined ? json(404, { error: "not found" }) : json(200, { data });
+  }
+  if (path === "/api/v1/account/delete") {
+    const id = body.user_id_hash as string;
+    const account = node.accounts[id];
+    check(syncScope() === undefined, "nothing syncs during a deletion");
+    if (account === undefined) {
+      return json(400, { error: "public_key required for first sync" });
+    }
+    if (!signedBy(request, path, id, account.publicKey)) {
+      return json(401, { error: "signature rejected" });
+    }
+    if (account.twoFactor && header(request, "X-Mesh-2FA") === "") {
+      return json(401, { error: "2fa_required" });
+    }
+    delete node.accounts[id];
+    if (node.dropNext === "delete") {
+      node.dropNext = "";
+      return { status: 502, body: "" };
+    }
+    return json(200, { status: "deleted" });
   }
   if (path === "/api/v1/sync/logout") {
     const token = header(request, "Authorization").slice(7);
@@ -1106,6 +1130,113 @@ function offlineSignOut(owner: AccountKeys) {
   check(store.retained(owner.accountId) !== undefined, "key kept offline");
 }
 
+// Every document that names the account, apart from app records.
+function traces(id: string): string[] {
+  const found: string[] = [];
+  for (const name in storage.files) {
+    if (
+      !name.startsWith("entity-record") &&
+      (name.indexOf(id) >= 0 || storage.files[name].indexOf(id) >= 0)
+    ) {
+      found.push(name);
+    }
+  }
+  return found;
+}
+
+function deletesAccount() {
+  device();
+  signUp("gone", "pw");
+  const id = accountOwner.value;
+  check(id !== "" && node.accounts[id] !== undefined, "account to delete");
+  storage.files["entity-record.sample"] = "kept";
+  // Cancelling asks the server nothing.
+  let asks = node.log.length;
+  openDeleteAccount();
+  check(serverScreen.value === "delete", "asks first");
+  closeServer();
+  check(node.log.length === asks && accountOwner.value === id, "cancel keeps the account");
+  // Offline nothing changes, and sync goes on.
+  node.down = true;
+  openDeleteAccount();
+  confirmDeleteAccount();
+  settle();
+  node.down = false;
+  check(serverError.value === "node" && serverScreen.value === "delete", "offline says so");
+  check(accountOwner.value === id && syncScope() !== undefined, "offline keeps all");
+  // A two-step code is asked for; the lost reply is settled by trying again.
+  node.accounts[id].twoFactor = true;
+  confirmDeleteAccount();
+  settle();
+  check(serverScreen.value === "two-factor", "asks for the code: " + serverError.value);
+  node.dropNext = "delete";
+  codeInput.value = "123456";
+  submitCode();
+  settle();
+  check(node.accounts[id] === undefined, "server deleted it");
+  check(serverError.value === "node" && accountOwner.value === id, "reply lost");
+  asks = node.log.length;
+  confirmDeleteAccount();
+  settle();
+  check(node.log.length > asks, "asks the server again");
+  check(accountOwner.value === "", "no account selected");
+  check(notice() === "account_deleted", "says so: " + notice());
+  check(session.value === undefined, "session dropped");
+  check(traces(id).length === 0, "left on the device: " + traces(id).join(", "));
+  check(storage.files["entity-record.sample"] === "kept", "app data stays");
+  check(node.accounts[id] === undefined, "nothing created it again");
+  serverNotice.value = "";
+}
+
+function deletesUnnamed() {
+  device();
+  allowTemporaryAccounts(true);
+  settle();
+  for (let i = 0; i < 100 && accountOwner.value === ""; i++) {
+    pollAccounts();
+  }
+  allowTemporaryAccounts(false);
+  const id = accountOwner.value;
+  check(id !== "" && accountTemporary.value, "account without a name");
+  // It never reached the server, which then has nothing to delete.
+  openDeleteAccount();
+  confirmDeleteAccount();
+  settle();
+  check(accountOwner.value === "" && notice() === "account_deleted", "unnamed deleted");
+  check(traces(id).length === 0, "left on the device: " + traces(id).join(", "));
+  serverNotice.value = "";
+}
+
+function deletesWithPin() {
+  device();
+  signUp("pinned", "pw");
+  const id = accountOwner.value;
+  openPin();
+  exportKeyForPin(picker);
+  settle();
+  pinNewInput.value = "2468";
+  pinConfirmInput.value = "2468";
+  submitPinSetup();
+  settle();
+  check(pinEnabled.value, "PIN set: " + serverError.value);
+  serverNotice.value = "";
+  openDeleteAccount();
+  check(serverScreen.value === "unlock", "asks for the PIN first");
+  pinInput.value = "1111";
+  submitUnlock();
+  settle();
+  check(node.accounts[id] !== undefined && serverScreen.value === "unlock", "wrong PIN");
+  pinInput.value = "2468";
+  submitUnlock();
+  settle();
+  check(serverScreen.value === "delete", "then the question: " + serverScreen.value);
+  confirmDeleteAccount();
+  settle();
+  check(accountOwner.value === "" && notice() === "account_deleted", "deleted with a PIN");
+  check(traces(id).length === 0 && !pinEnabled.value, "left: " + traces(id).join(", "));
+  serverNotice.value = "";
+}
+
 function oldServer() {
   device();
   node.capability = false;
@@ -1688,6 +1819,9 @@ export function main(): void {
   pairDuringSignIn(owner);
   pairFromGuest(owner);
   oldServer();
+  deletesAccount();
+  deletesUnnamed();
+  deletesWithPin();
   upgradeFrom220(owner, signedIn220);
   print("PASS Entity account management flows");
 }

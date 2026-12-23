@@ -144,3 +144,8 @@ pair_camera_denied|Permet que la càmera escanegi el codi, o enganxa’l.
 camera_settings|Configuració de la càmera
 error_pair_code|Aquest no és un codi de vinculació per a aquest servidor.
 error_pair|La vinculació s’ha aturat. Torna a començar als dos dispositius.
+delete_account|Suprimeix el compte
+delete_server|El servidor suprimeix aquest compte amb el perfil, les dades sincronitzades i les monedes. En guarda una còpia durant 30 dies i després també la suprimeix.
+delete_device|La clau s'elimina d'aquest dispositiu. Les dades que les aplicacions han desat aquí es queden.
+delete_others|Tanca primer la sessió als teus altres dispositius o tornaran a crear el compte.
+account_deleted|Compte suprimit

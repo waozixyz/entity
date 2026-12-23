@@ -162,6 +162,37 @@ export function keepTemporary(
   return write(storage, accounts, joins, saved.version);
 }
 
+export function hasMarks(saved: TemporaryAccounts, owner: string): boolean {
+  for (let i = 0; i < saved.joins.length; i++) {
+    if (saved.joins[i].account === owner || saved.joins[i].into === owner) {
+      return true;
+    }
+  }
+  return isTemporary(saved, owner);
+}
+
+/** Drops every mark of an account that no longer exists. */
+export function forgetTemporary(
+  storage: DocumentStorage,
+  saved: TemporaryAccounts,
+  owner: string
+): DocumentWrite | undefined {
+  const accounts: string[] = [],
+    joins: TemporaryJoin[] = [];
+  for (let i = 0; i < saved.accounts.length; i++) {
+    if (saved.accounts[i] !== owner) {
+      accounts.push(saved.accounts[i]);
+    }
+  }
+  for (let i = 0; i < saved.joins.length; i++) {
+    const item = saved.joins[i];
+    if (item.account !== owner && item.into !== owner) {
+      joins.push(item);
+    }
+  }
+  return write(storage, accounts, joins, saved.version);
+}
+
 export function forgetJoin(
   storage: DocumentStorage,
   saved: TemporaryAccounts,

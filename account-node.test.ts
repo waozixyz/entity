@@ -54,6 +54,8 @@ import {
   newPasswordInput,
   openChangePassword,
   openSignIn,
+  confirmDeleteAccount,
+  openDeleteAccount,
   openSignOut,
   openSignUp,
   originText,
@@ -362,6 +364,71 @@ export function main(): void {
   print("PASS Entity server copy restore on a private node");
   passwordForKeyOnly();
   print("PASS Entity password for a key-only account on a private node");
+  deleteAccounts();
+  print("PASS Entity account deletion on a private node");
+}
+
+function deleteSelected(what: string) {
+  serverNotice.value = "";
+  openDeleteAccount();
+  check(serverScreen.value === "delete", what + ": the question");
+  confirmDeleteAccount();
+  settle();
+  check(notice() === "account_deleted", what + ": " + notice() + " " + errorText());
+}
+
+// The node really deletes: the name is free to nobody's key, the old password
+// opens nothing, and a second request finds no account and still finishes.
+function deleteAccounts() {
+  const username = "del_" + randomId().slice(0, 8);
+  const a = device();
+  use(a);
+  form(openSignUp, origin, username, "pw");
+  submitSignUp();
+  settle();
+  check(errorText() === "", "sign-up: " + errorText());
+  const owner = accountOwner.value;
+  const token = (a.session.value as BoundSession).value.token;
+  const key = a.store.read();
+  check(key.ok && key.keys !== undefined, "the key before");
+  deleteSelected("named");
+  check(accountOwner.value === "" && a.store.retained(owner) === undefined, "key gone");
+  const old = request("/api/v1/sync/logout", token, "{}");
+  check(old.status === 401, "the session ended: " + old.status);
+  form(openSignIn, origin, username, "pw");
+  submitSignIn();
+  settle();
+  check(errorText() === "password", "the password opens nothing: " + errorText());
+  // Another device still holds the key; the node has no such account any more.
+  const b = device();
+  use(b);
+  const change = b.store.select((key as { keys: AccountKeys }).keys, {
+    expectedOwner: "",
+    keepProfile: false,
+    created: false,
+    node: origin
+  });
+  while (change.poll() === undefined) {}
+  pollAccounts();
+  use(b);
+  check(accountOwner.value === owner, "device B holds the key");
+  deleteSelected("already deleted");
+  check(accountOwner.value === "", "device B is empty");
+  // An account without a name that the node never saw.
+  const c = device();
+  use(c);
+  const made = c.store.createTemporary("");
+  while (made.poll() === undefined) {}
+  use(c);
+  check(accountOwner.value !== "", "unnamed account");
+  editNodes((value) => {
+    value.nodes = [origin];
+    value.preferred = 0;
+    return true;
+  });
+  settle();
+  deleteSelected("unnamed");
+  check(accountOwner.value === "", "unnamed account gone");
 }
 
 function sealed(operation: BackupOperation): BackupResult {

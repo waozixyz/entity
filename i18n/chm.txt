@@ -144,3 +144,8 @@ pair_camera_denied|Камералан кодым сканироватлаш кӧ
 camera_settings|Камеран келыштарымаш-влак
 error_pair_code|Тиде сервер верч кылдыме код огыл.
 error_pair|Кылдымаш чарнен. Кок устройствышто угыч тӱҥалза.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

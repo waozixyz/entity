@@ -144,3 +144,8 @@ pair_camera_denied|Dopustite kameri da skenira kôd ili ga zalijepite.
 camera_settings|Postavke kamere
 error_pair_code|Ovo nije kôd za uparivanje za ovaj poslužitelj.
 error_pair|Uparivanje je zaustavljeno. Počnite ponovno na oba uređaja.
+delete_account|Izbriši račun
+delete_server|Poslužitelj briše ovaj račun s profilom, sinkroniziranim podacima i novčićima. Kopiju čuva 30 dana, a zatim briše i nju.
+delete_device|Ključ se uklanja s ovog uređaja. Podaci koje su aplikacije ovdje spremile ostaju.
+delete_others|Najprije se odjavi na svojim drugim uređajima, inače će ponovno stvoriti račun.
+account_deleted|Račun je izbrisan

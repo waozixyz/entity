@@ -144,3 +144,8 @@ pair_camera_denied|Izinkan kamera memindai kode, atau tempel kodenya.
 camera_settings|Setelan kamera
 error_pair_code|Ini bukan kode penyambungan untuk server ini.
 error_pair|Penyambungan berhenti. Mulai lagi di kedua perangkat.
+delete_account|Hapus akun
+delete_server|Server menghapus akun ini beserta profil, data tersinkron, dan koinnya. Salinannya disimpan selama 30 hari, lalu ikut dihapus.
+delete_device|Kunci dihapus dari perangkat ini. Data yang disimpan aplikasi di sini tetap ada.
+delete_others|Keluar dulu di perangkatmu yang lain, atau akun ini akan dibuat lagi.
+account_deleted|Akun dihapus

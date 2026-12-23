@@ -144,3 +144,8 @@ pair_camera_denied|Erlaube der Kamera, den Code zu scannen, oder füge ihn ein.
 camera_settings|Kameraeinstellungen
 error_pair_code|Das ist kein Kopplungscode für diesen Server.
 error_pair|Kopplung abgebrochen. Starte auf beiden Geräten neu.
+delete_account|Konto löschen
+delete_server|Der Server löscht dieses Konto mit Profil, synchronisierten Daten und Münzen. Eine Kopie bleibt dort 30 Tage und wird dann auch gelöscht.
+delete_device|Der Schlüssel wird von diesem Gerät entfernt. Daten, die Apps hier gespeichert haben, bleiben.
+delete_others|Melde dich zuerst auf deinen anderen Geräten ab, sonst legen sie das Konto wieder an.
+account_deleted|Konto gelöscht

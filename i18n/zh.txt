@@ -144,3 +144,8 @@ pair_camera_denied|请允许相机扫描代码，或直接粘贴。
 camera_settings|相机设置
 error_pair_code|这不是此服务器的配对代码。
 error_pair|配对已中止。请在两台设备上重新开始。
+delete_account|删除账户
+delete_server|服务器会删除此账户及其资料、同步数据和硬币。副本会保留 30 天，之后也会删除。
+delete_device|密钥会从此设备移除。应用保存在这里的数据会保留。
+delete_others|请先在其他设备上退出登录，否则它们会重新创建此账户。
+account_deleted|账户已删除

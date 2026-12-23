@@ -144,3 +144,8 @@ pair_camera_denied|Permesu al la fotilo skani la kodon, aŭ algluu ĝin.
 camera_settings|Agordoj de fotilo
 error_pair_code|Ĉi tio ne estas pariga kodo por ĉi tiu servilo.
 error_pair|Parigo ĉesis. Rekomencu en ambaŭ aparatoj.
+delete_account|Forigi konton
+delete_server|La servilo forigas ĉi tiun konton kun ĝia profilo, sinkronigitaj datumoj kaj moneroj. Ĝi konservas kopion dum 30 tagoj kaj poste forigas ankaŭ ĝin.
+delete_device|La ŝlosilo estas forigata de ĉi tiu aparato. Datumoj, kiujn aplikaĵoj konservis ĉi tie, restas.
+delete_others|Unue elsalutu ĉe viaj aliaj aparatoj, aŭ ili rekreos la konton.
+account_deleted|Konto forigita

@@ -144,3 +144,8 @@ pair_camera_denied|Payagan ang camera na i-scan ang code, o i-paste ito.
 camera_settings|Mga setting ng camera
 error_pair_code|Hindi ito code ng pagpapares para sa server na ito.
 error_pair|Huminto ang pagpapares. Magsimulang muli sa dalawang device.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

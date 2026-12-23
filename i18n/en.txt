@@ -144,3 +144,8 @@ pair_camera_denied|Allow the camera to scan the code, or paste it.
 camera_settings|Camera settings
 error_pair_code|This is not a pairing code for this server.
 error_pair|Pairing stopped. Start again on both devices.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

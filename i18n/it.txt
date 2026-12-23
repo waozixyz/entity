@@ -144,3 +144,8 @@ pair_camera_denied|Consenti alla fotocamera di scansionare il codice, oppure inc
 camera_settings|Impostazioni fotocamera
 error_pair_code|Questo non è un codice di associazione per questo server.
 error_pair|Associazione interrotta. Ricomincia su entrambi i dispositivi.
+delete_account|Elimina account
+delete_server|Il server elimina questo account con il profilo, i dati sincronizzati e le monete. Ne conserva una copia per 30 giorni, poi elimina anche quella.
+delete_device|La chiave viene rimossa da questo dispositivo. I dati salvati qui dalle app restano.
+delete_others|Esci prima dagli altri tuoi dispositivi, altrimenti creeranno di nuovo l’account.
+account_deleted|Account eliminato

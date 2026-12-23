@@ -144,3 +144,8 @@ pair_camera_denied|Pesa nswa na kamera sambu na kutala kode, to tula kode.
 camera_settings|Bansoba ya kamera
 error_pair_code|Yai kele ve kode ya kuwakanisa sambu na serveur yai.
 error_pair|Kuwakanisa me kanga. Yantika diaka na baparele zole.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

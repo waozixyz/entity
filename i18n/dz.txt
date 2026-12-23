@@ -144,3 +144,8 @@ pair_camera_denied|པར་ཆས་ལུ་ ཨང་རྟགས་ཞིབ
 camera_settings|པར་ཆས་ཀྱི་སྒྲིག་སྟངས།
 error_pair_code|འདི་ སར་བར་འདི་གི་ཟུང་སྦྲེལ་ཨང་རྟགས་མེན།
 error_pair|ཟུང་སྦྲེལ་བཀག་ཡི། གློག་རིག་གཉིས་ཆ་རའི་གུ་ ལོག་འགོ་བཙུགས།
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

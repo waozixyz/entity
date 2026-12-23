@@ -144,3 +144,8 @@ pair_camera_denied|Autorisez la caméra à scanner le code, ou collez-le.
 camera_settings|Réglages de la caméra
 error_pair_code|Ce n'est pas un code d'association pour ce serveur.
 error_pair|Association interrompue. Recommencez sur les deux appareils.
+delete_account|Supprimer le compte
+delete_server|Le serveur supprime ce compte avec son profil, ses données synchronisées et ses pièces. Il en garde une copie pendant 30 jours, puis la supprime aussi.
+delete_device|La clé est retirée de cet appareil. Les données enregistrées ici par les applis restent.
+delete_others|Déconnecte d’abord tes autres appareils, sinon ils recréeront le compte.
+account_deleted|Compte supprimé

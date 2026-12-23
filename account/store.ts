@@ -10,7 +10,7 @@ import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import type { Recovery } from "ziran/mesh/recovery";
 import { chooseNode, copyProfile, stampProfile } from "../profile/model";
 import { profileFile, profileStore } from "../profile/store";
-import { readRetained, retainedKey, writeRetained } from "./retained";
+import { readRetained, retainedKey, retainedOwners, writeRetained } from "./retained";
 import type { PinRecord } from "./pin";
 import {
   lockText,
@@ -30,6 +30,8 @@ import {
   addJoin,
   addTemporary,
   forgetJoin,
+  forgetTemporary,
+  hasMarks,
   isTemporary,
   keepTemporary,
   pendingJoin,
@@ -117,6 +119,8 @@ export interface AccountStore {
     keepProfile: boolean
   ) => AccountOperation;
   signOut: (expectedOwner: string) => AccountOperation;
+  /** Removes a deleted account's key, PIN, profile and marks, and the named documents. */
+  forget: (expectedOwner: string, documents: string[]) => AccountOperation;
   origin: (owner: string) => string;
   temporary: (owner: string) => boolean | undefined;
   join: (owner: string) => string;
@@ -630,6 +634,53 @@ export function accountStore(
     };
   }
 
+  function forget(expectedOwner: string, documents: string[]): AccountOperation {
+    const current = readSelection();
+    if (!current.ok) {
+      return rejectedAccount(current.error);
+    }
+    if (current.keys === undefined || current.keys.accountId !== expectedOwner) {
+      return rejectedAccount("changed");
+    }
+    const owner = expectedOwner;
+    const kept = readRetained(storage, provider, vault),
+      pinned = readPin(storage, vault),
+      marks = readTemporary(storage);
+    if (kept === undefined || pinned === undefined || marks === undefined) {
+      return rejectedAccount("read");
+    }
+    // The key goes after the documents, so a failed step can be tried again.
+    const steps: (() => DocumentWrite | undefined)[] = [];
+    const names = documents.concat([originName(owner), profileFile(owner)]);
+    for (let i = 0; i < names.length; i++) {
+      const name = names[i],
+        saved = storage.read(name);
+      if (!saved.ok) {
+        return rejectedAccount("read");
+      }
+      if (!saved.missing) {
+        const text = saved.text;
+        steps.push(() => storage.removeIf(name, { text }));
+      }
+    }
+    if (retainedOwners(kept).indexOf(owner) >= 0) {
+      steps.push(() => writeRetained(storage, kept, undefined, owner, vault) ?? undefined);
+    }
+    const version = current.version;
+    steps.push(() => storage.removeIf("account.key", version));
+    if (pinned.owner === owner) {
+      steps.push(() => storage.removeIf(pinFile, pinned.version));
+    }
+    if (hasMarks(marks, owner)) {
+      steps.push(() => forgetTemporary(storage, marks, owner));
+    }
+    return sequence("", steps, () => {
+      verified = "";
+      unlocked = undefined;
+      return { ok: true, owner: "" };
+    });
+  }
+
   function retained(owner: string): Recovery | undefined {
     const pinned = readPin(storage, vault);
     if (pinned === undefined || (pinned.owner === owner && verified !== owner)) {
@@ -895,6 +946,7 @@ export function accountStore(
     create,
     restore,
     signOut,
+    forget,
     origin,
     temporary,
     join,

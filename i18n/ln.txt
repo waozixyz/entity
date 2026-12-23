@@ -144,3 +144,8 @@ pair_camera_denied|Pesa kamera nzela ya kotanga code, to tia code.
 camera_settings|Mibongiseli ya kamera
 error_pair_code|Oyo ezali code ya kokangisa ya serveur oyo te.
 error_pair|Kokangisa etelemi. Banda lisusu na ba appareils mibale.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

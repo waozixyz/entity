@@ -144,3 +144,8 @@ pair_camera_denied|कैमरे गी कोड स्कैन करन �
 camera_settings|कैमरा सेटिंग
 error_pair_code|एह् इस सर्वर दा जोड़ने दा कोड नेईं ऐ।
 error_pair|जोड़ना रुकी गेआ। दौनें डिवाइसें उप्पर फ्ही शुरू करो।
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

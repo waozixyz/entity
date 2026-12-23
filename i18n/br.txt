@@ -144,3 +144,8 @@ pair_camera_denied|Aotreit ar c'hamera da skaniñ ar c'hod, pe pegit anezhañ.
 camera_settings|Arventennoù ar c'hamera
 error_pair_code|N'eo ket ur c'hod koublañ evit ar servijer-mañ.
 error_pair|Paouezet eo ar c'houblañ. Adkrogit war an daou venveg.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

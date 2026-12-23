@@ -144,3 +144,8 @@ pair_camera_denied|Erlaab der Kamera, de Code ze scannen, oder fëg en an.
 camera_settings|Kamerastellungen
 error_pair_code|Dat ass kee Koppelungscode fir dëse Server.
 error_pair|Koppelung ofgebrach. Fänk op béiden Apparater nei un.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

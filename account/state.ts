@@ -33,9 +33,21 @@ function syncKeys(accounts: AccountStore, owner: string) {
   return fresh;
 }
 
+// While an account is being deleted nothing may log in with its key: a login
+// would start the account again on the server.
+let pausedOwner = "";
+
+export function pauseSync(owner: string) {
+  pausedOwner = owner;
+}
+
 export function syncScope(): ProfileSyncScope | undefined {
   const session = accountSession();
-  if (session === undefined || accountLocked.value) {
+  if (
+    session === undefined ||
+    accountLocked.value ||
+    (pausedOwner !== "" && session.owner === pausedOwner)
+  ) {
     syncAccount = undefined;
     return undefined;
   }

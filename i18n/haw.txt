@@ -144,3 +144,8 @@ pair_camera_denied|E ʻae i ke kāmela e kāpana i ka helu, a i ʻole e hoʻopil
 camera_settings|Nā hoʻonohonoho kāmela
 error_pair_code|ʻAʻole kēia he helu hoʻopili no kēia kikowaena.
 error_pair|Ua kū ka hoʻopili ʻana. E hoʻomaka hou ma nā hāmeʻa ʻelua.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

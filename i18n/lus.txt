@@ -144,3 +144,8 @@ pair_camera_denied|Camera-in code a scan theih nan phalna pe rawh, emaw code pas
 camera_settings|Camera siamrem
 error_pair_code|Hei hi he server tana zawmna code a ni lo.
 error_pair|Zawmna a tâwp ta. Device pahnih-ah tan ṭhar leh rawh.
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted

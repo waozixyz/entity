@@ -7,7 +7,7 @@ import {
   accountLocked,
   accountWriting
 } from "./state";
-import { signedInAccount } from "./temporary";
+import { accountTemporary, signedInAccount } from "./temporary";
 import { profile, profileWriting } from "../profile/state";
 import { Snackbar } from "ziran/mui/snackbar";
 import { accountNotice } from "./known";
@@ -23,6 +23,7 @@ import {
   openPairDevice,
   pairingOffered,
   openSignIn,
+  openDeleteAccount,
   openSignOut,
   openSignUp,
   openPin,
@@ -74,6 +75,7 @@ const keyIcon =
 const exportIcon = "M12 3v12M8 11l4 4 4-4M5 21h14";
 const cloudIcon = "M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18M12 11v9M9 17l3 3 3-3";
 const passwordIcon = "M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5zM12 15v2";
+const deleteIcon = "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5";
 const signOutIcon = "M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M9 12h12M16 7l5 5-5 5";
 const deviceIcon = "M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M11 18h2";
 const pinIcon = "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M9 16h.01M12 16h.01M15 16h.01";
@@ -193,6 +195,16 @@ export function AccountSection(props: {
           <ActionIcon path={deviceIcon} />
           <span>{t(props.locale(), "pair_device")}</span>
         </button>
+        <button
+          className="entity-account-action entity-account-text"
+          id="entity-delete-unnamed"
+          when={accountTemporary.value}
+          disabled={busy()}
+          onClick={openDeleteAccount}
+        >
+          <ActionIcon path={deleteIcon} />
+          <span>{t(props.locale(), "delete_account")}</span>
+        </button>
       </div>
       <div className="entity-account-group" when={signed() && serverAvailable.value}>
         <h3>{t(props.locale(), "server")}</h3>
@@ -236,6 +248,15 @@ export function AccountSection(props: {
           >
             <ActionIcon path={signOutIcon} />
             <span>{t(props.locale(), "account_sign_out")}</span>
+          </button>
+          <button
+            className="entity-account-action"
+            id="entity-delete-account"
+            disabled={busy()}
+            onClick={openDeleteAccount}
+          >
+            <ActionIcon path={deleteIcon} />
+            <span>{t(props.locale(), "delete_account")}</span>
           </button>
         </div>
       </div>

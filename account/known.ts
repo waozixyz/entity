@@ -115,6 +115,23 @@ export function rememberAccount(id: string, username: string) {
   }
 }
 
+/** A deleted account is no longer offered on this device. */
+export function forgetKnownAccount(id: string) {
+  const saved = read();
+  if (saved === undefined || storage === undefined || saved.missing) {
+    return;
+  }
+  const accounts: KnownAccount[] = [];
+  for (let i = 0; i < saved.list.length; i++) {
+    if (saved.list[i].id !== id) {
+      accounts.push(saved.list[i]);
+    }
+  }
+  if (accounts.length < saved.list.length) {
+    storage.writeIf(file, JSON.stringify({ version: 1, accounts }), { text: saved.text });
+  }
+}
+
 export function recentUsername(): string {
   const saved = read();
   if (saved === undefined) {

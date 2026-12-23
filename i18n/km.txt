@@ -144,3 +144,8 @@ pair_camera_denied|អនុញ្ញាតឱ្យកាមេរ៉ាស្�
 camera_settings|ការកំណត់កាមេរ៉ា
 error_pair_code|នេះមិនមែនជាកូដផ្គូផ្គងសម្រាប់ម៉ាស៊ីនមេនេះទេ។
 error_pair|ការផ្គូផ្គងបានឈប់។ សូមចាប់ផ្ដើមម្ដងទៀតនៅលើឧបករណ៍ទាំងពីរ។
+delete_account|Delete account
+delete_server|The server deletes this account with its profile, synced data and coins. It keeps a copy for 30 days, then deletes that too.
+delete_device|The key is removed from this device. Data that apps saved here stays.
+delete_others|Sign out on your other devices first, or they create the account again.
+account_deleted|Account deleted
