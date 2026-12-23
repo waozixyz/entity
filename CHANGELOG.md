@@ -5,6 +5,7 @@
 - "Delete account" removes the account from the server and its key from the device; the ID of an account without a name shows in the profile.
 - After a deletion nothing new is uploaded until you sign in or create an account; what the app saved on the device stays.
 - A deleted account comes back within 30 days only when you choose "Restore".
+- Links and field hints keep their readable colours when only the text size or contrast is changed.
 - On a Linux desktop filled buttons, switches and sliders have the chosen accent colour, too.
 - An account without a chosen picture starts with the same one on every new device.
 - The key of an account on a server of your own is never handed to account.waozi.xyz; only accounts on api.waozi.xyz take part in the shared sign-in.

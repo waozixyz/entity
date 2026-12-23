@@ -149,6 +149,9 @@ export function profileTheme(host?: Customize): SystemThemeController {
       border: contrast ? text : custom ? mixColor(bg, text, 0.33) : base.colors.border,
       accent,
       accentText: custom ? contrastText(accent) : base.colors.accentText,
+      // The pairs above are legible as text, a desktop's fill color often isn't.
+      accentInk: accent === base.colors.accent ? base.colors.accentInk : accent,
+      placeholder: custom || contrast ? undefined : base.colors.placeholder,
       selection,
       selectionText: custom ? contrastText(selection) : base.colors.selectionText,
       disabledText: custom ? mixColor(bg, text, 0.55) : base.colors.disabledText
