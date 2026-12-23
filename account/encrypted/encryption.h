@@ -7,4 +7,7 @@ ZxValue zx_entity_seal_record_v1(ZxRuntime *, ZxValue, ZxValue, ZxValue, ZxValue
 void zx_entity_register_record(ZxRuntime *);
 void zx_entity_register_entity(ZxRuntime *);
 void zx_entity_register_seed(ZxRuntime *);
+/* Starts sealing SOURCE, whose SHA-256 is HASH, into TARGET; returns its poll. */
+ZxValue zx_entity_seal_file(ZxRuntime *, const uint8_t key[32], ZxValue aad,
+                            const char *hash, ZxValue source, ZxValue target);
 #endif

@@ -30,10 +30,12 @@ export interface AccountSync {
   stop: () => void;
   session: () => BoundSession | undefined;
   // The argument selects the blob storage namespace. Authorization uses this
-  // sync's original inbe app, account, session and held device identity.
+  // sync's original inbe app, account, session and held device identity. Without
+  // an action it reads the blob; storing sends exactly the bytes of that address.
   authorizeBlob: (
     appId: "entity" | "inbe",
-    address: string
+    address: string,
+    action?: "store" | "trash"
   ) => BlobReadAuthorizationOperation | undefined;
 }
 

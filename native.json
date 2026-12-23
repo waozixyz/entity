@@ -11,6 +11,7 @@
     "account/encrypted/passphrase.c",
     "account/encrypted/record.c",
     "account/encrypted/entity.c",
+    "account/encrypted/seal_file.c",
     "account/encrypted/seed.c"
   ],
   "dependencies": [

@@ -54,6 +54,22 @@ export const sealEntityChunk: (
   plaintext: number[]
 ) => number[] | undefined = native("entity.sealEntityChunk");
 
+export type FileSealing =
+  | { state: "pending" }
+  | { state: "failed" }
+  | { state: "sealed"; address: string; size: number };
+
+/** Seals a file of at most one chunk into another file, away from the program's own
+ * thread. Call the answer until it is no longer pending. It fails when a file can't be
+ * read or written or its content doesn't have this hash. */
+export const sealEntityFile: (
+  privateKey: number[],
+  kind: string,
+  hash: string,
+  source: string,
+  target: string
+) => (() => FileSealing) | undefined = native("entity.sealEntityFile");
+
 export const openEntityChunk: (
   privateKey: number[],
   kind: string,

@@ -569,6 +569,9 @@ static ZxValue authorize_blob(ZxRuntime *r, ZxValue self, const ZxValue *args,
     return zx_void();
   }
   ZxValue app = n ? args[0] : zx_void(), address = n > 1 ? args[1] : zx_void();
+  /* Without an action the blob is read. */
+  ZxValue action = n > 2 ? args[2] : zx_void();
+  int storing = text_is(action, "store"), trashing = text_is(action, "trash");
   ZxValue held[2] = {zx_utf8(r, ""), zx_void()};
   ZxRoots root = {r->roots, held, 2};
   r->roots = &root;
@@ -577,6 +580,9 @@ static ZxValue authorize_blob(ZxRuntime *r, ZxValue self, const ZxValue *args,
     held[0] = zx_binary(r, 0, zx_utf8(r, "/api/v1/blobs/"), app);
     held[0] = zx_binary(r, 0, held[0], zx_utf8(r, "/"));
     held[0] = zx_binary(r, 0, held[0], address);
+    if (trashing) {
+      held[0] = zx_binary(r, 0, held[0], zx_utf8(r, "/trash"));
+    }
   }
   const char *account_keys[] = {"accountId", "clientId"};
   ZxValue account_values[] = {get(r, state, "accountId"), get(r, state, "client")};
@@ -592,6 +598,12 @@ static ZxValue authorize_blob(ZxRuntime *r, ZxValue self, const ZxValue *args,
                       zx_native_closure(r, random_pair, NULL, 0),
                       held[0]};
   held[0] = zx_mesh_object(r, keys, values, 9);
+  if (storing || trashing) {
+    set(r, held[0], "method", zx_utf8(r, storing ? "PUT" : "POST"));
+  }
+  if (storing) {
+    set(r, held[0], "bodySha256", address);
+  }
   held[1] = zx_mesh_start_blob_authorization(
       r, held[0], get(r, get(r, state, "deps"), "blobTransport"));
   ZxValue blobs = get(r, state, "blobOperations");

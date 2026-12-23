@@ -168,6 +168,12 @@ static ZxValue seal_record(ZxRuntime *r, ZxValue record, ZxValue key, ZxValue no
   if (!accepts(r, policy, collection, id)) {
     return zx_void();
   }
+  ZxValue sealer = member(r, policy, "seal");
+  ZxValue foreign = sealer.type == ZX_VOID ? sealer : zx_call(r, sealer, &record, 1);
+  if (foreign.type != ZX_VOID) {
+    return zx_truth(member(r, foreign, "ok")) ? member(r, foreign, "record")
+                                              : zx_void();
+  }
   ZxValue updated = member(r, record, "updated_at"),
           deleted = member(r, record, "deleted_at");
   if (!valid_id(id) || !integer(updated) || updated.number <= 0 ||

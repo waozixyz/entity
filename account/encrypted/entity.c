@@ -2,7 +2,9 @@
 #include "zx/heap.h"
 #include "json-wire.h"
 #include "zx/json.h"
+#include "ziran_crypto.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 static const char entity_collection[] = "private.entity.v1.";
 static const char entity_app[] = "entity";
@@ -131,6 +133,28 @@ static ZxValue crypt_chunk(ZxRuntime *r, const ZxValue *a, int opening) {
                     zx_mesh_encode_utf8(r, aad)};
   return native_call(r, opening ? "crypto.openChacha20" : "crypto.sealChacha20", args,
                      4);
+}
+
+/* Seals a file that is one chunk on a thread of its own. */
+static ZxValue seal_file(ZxRuntime *r, const ZxValue *a) {
+  ZxValue parts[] = {a[0], a[1], a[2], zx_number(0)};
+  ZxValue key = a[3].type == ZX_STRING && a[4].type == ZX_STRING ? chunk_key(r, parts)
+                                                                 : zx_void();
+  if (array_size(key) != 32) {
+    return zx_void();
+  }
+  uint8_t secret[32];
+  for (size_t i = 0; i < sizeof secret; i++) {
+    secret[i] = (uint8_t)key.heap->items[i].number;
+    key.heap->items[i] = zx_number(0);
+  }
+  char *hash = zx_to_utf8(r, a[2]);
+  ZxValue result =
+      zx_entity_seal_file(r, secret, kind_label(r, "daochi-entity-v1/blob/", a[1], 0),
+                          hash, a[3], a[4]);
+  zx_crypto_clear(secret, sizeof secret);
+  free(hash);
+  return result;
 }
 
 typedef struct {
@@ -271,6 +295,7 @@ BINDING(key_for_blob, 3, blob_key(r, a[0], a[1], a[2]))
 BINDING(key_for_chunk, 4, chunk_key(r, a))
 BINDING(chunk_seal, 5, crypt_chunk(r, a, 0))
 BINDING(chunk_open, 5, crypt_chunk(r, a, 1))
+BINDING(chunk_seal_file, 5, seal_file(r, a))
 BINDING(record_collection, 1,
         valid_kind(a[0]) ? kind_label(r, entity_collection, a[0], -1) : zx_void())
 BINDING(record_nonce_text, 1,
@@ -311,6 +336,7 @@ void zx_entity_register_entity(ZxRuntime *r) {
   zx_register_native(r, "entity.entityChunkKey", key_for_chunk);
   zx_register_native(r, "entity.sealEntityChunk", chunk_seal);
   zx_register_native(r, "entity.openEntityChunk", chunk_open);
+  zx_register_native(r, "entity.sealEntityFile", chunk_seal_file);
   zx_register_native(r, "entity.entityRecordMetadataValid", metadata_valid);
   zx_register_native(r, "entity.entityRecordCollection", record_collection);
   zx_register_native(r, "entity.entityRecordKind", record_kind);

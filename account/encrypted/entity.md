@@ -20,6 +20,10 @@ all opened chunks. As in the original, sealing a short first chunk verifies its
 hash immediately. A full first chunk or subsequent chunk requires the caller's
 whole-content hash; the codec cannot verify that hash from one chunk.
 
+`sealEntityFile` seals a file of one chunk into another file on a thread of its own,
+so a picture never passes through the program. It answers with a poll, then the
+sealed bytes' SHA-256 and size.
+
 `sealEntityRecord` returns the exact unpadded Base64url encoding of the released
 v1 JSON envelope. Records use app `entity`, collection `private.entity.v1.<kind>`,
 the caller's fresh 24-byte nonce, XChaCha20-Poly1305, and canonical metadata AAD.

@@ -9,9 +9,15 @@ export type RecordOpener = (
   value: Record<string, unknown>
 ) => { ok: boolean; record: RemoteWrite | undefined } | undefined;
 
+/** Seals a record that is not Inner Breeze's own; undefined leaves it to the caller. */
+export type RecordSealer = (
+  record: Upload
+) => { ok: boolean; record: EncryptedRecord | undefined } | undefined;
+
 export interface RecordPolicy {
   accepts: RecordScope;
   open?: RecordOpener;
+  seal?: RecordSealer;
   freeNoteCollection?: string;
 }
 
