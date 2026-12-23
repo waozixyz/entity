@@ -35,7 +35,7 @@ export interface AccountSync {
   authorizeBlob: (
     appId: "entity" | "inbe",
     address: string,
-    action?: "store" | "trash"
+    action?: "store" | "trash" | "restore"
   ) => BlobReadAuthorizationOperation | undefined;
 }
 

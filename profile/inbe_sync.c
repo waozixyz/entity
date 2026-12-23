@@ -571,7 +571,8 @@ static ZxValue authorize_blob(ZxRuntime *r, ZxValue self, const ZxValue *args,
   ZxValue app = n ? args[0] : zx_void(), address = n > 1 ? args[1] : zx_void();
   /* Without an action the blob is read. */
   ZxValue action = n > 2 ? args[2] : zx_void();
-  int storing = text_is(action, "store"), trashing = text_is(action, "trash");
+  int storing = text_is(action, "store"), trashing = text_is(action, "trash"),
+      moving = trashing || text_is(action, "restore");
   ZxValue held[2] = {zx_utf8(r, ""), zx_void()};
   ZxRoots root = {r->roots, held, 2};
   r->roots = &root;
@@ -580,8 +581,9 @@ static ZxValue authorize_blob(ZxRuntime *r, ZxValue self, const ZxValue *args,
     held[0] = zx_binary(r, 0, zx_utf8(r, "/api/v1/blobs/"), app);
     held[0] = zx_binary(r, 0, held[0], zx_utf8(r, "/"));
     held[0] = zx_binary(r, 0, held[0], address);
-    if (trashing) {
-      held[0] = zx_binary(r, 0, held[0], zx_utf8(r, "/trash"));
+    if (moving) {
+      held[0] =
+          zx_binary(r, 0, held[0], zx_utf8(r, trashing ? "/trash" : "/restore"));
     }
   }
   const char *account_keys[] = {"accountId", "clientId"};
@@ -598,7 +600,7 @@ static ZxValue authorize_blob(ZxRuntime *r, ZxValue self, const ZxValue *args,
                       zx_native_closure(r, random_pair, NULL, 0),
                       held[0]};
   held[0] = zx_mesh_object(r, keys, values, 9);
-  if (storing || trashing) {
+  if (storing || moving) {
     set(r, held[0], "method", zx_utf8(r, storing ? "PUT" : "POST"));
   }
   if (storing) {
