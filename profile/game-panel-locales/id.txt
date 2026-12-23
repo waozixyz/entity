@@ -63,7 +63,7 @@ dew_monero_only|Hanya jaringan utama Monero (XMR).
 dew_payment_method|Metode pembayaran
 dew_other_coins|Koin lain
 dew_bitcoin_only|Hanya jaringan utama Bitcoin (BTC) — jangan gunakan Lightning atau jaringan lain.
-dew_direct_topup_help|Ini alamat penerimaan akunmu. Kirim berapa pun di atas batas minimum; Dew dikreditkan otomatis setelah %s konfirmasi. Jumlah Dew yang dipilih adalah perkiraan transfer.
+dew_direct_topup_help|Ini alamat penerimaan akunmu. Dew dikreditkan setelah %s konfirmasi, dengan kurs saat pembayaran pertama kali terdeteksi.
 dew_open_wallet|Buka dompet
 dew_coin_rate|%s = %s Dew
 dew_deposit_credited|Dikreditkan

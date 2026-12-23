@@ -63,7 +63,7 @@ dew_monero_only|Nur Monero (XMR) im Hauptnetz.
 dew_payment_method|Zahlungsmethode
 dew_other_coins|Andere Währungen
 dew_bitcoin_only|Nur Bitcoin (BTC) im Hauptnetz — kein Lightning oder andere Netzwerke verwenden.
-dew_direct_topup_help|Dies ist die Empfangsadresse deines Kontos. Sende einen beliebigen Betrag über dem Minimum; Dew wird nach %s Bestätigungen automatisch gutgeschrieben. Der gewählte Dew-Betrag ist eine Überweisungsschätzung.
+dew_direct_topup_help|Dies ist die Empfangsadresse deines Kontos. Dew wird nach %s Bestätigungen gutgeschrieben, zum Wechselkurs in dem Moment, in dem die Zahlung zuerst gesehen wird.
 dew_open_wallet|Wallet öffnen
 dew_coin_rate|%s = %s Dew
 dew_deposit_credited|Gutgeschrieben

@@ -3,10 +3,6 @@ export const DewUnits = 1000000;
 export const DewNode = "https://api.waozi.xyz";
 export const Piconero = 1000000000000;
 export const Satoshi = 100000000;
-// The next direct top-up window: Bitcoin beside Monero, send amounts rounded to
-// few digits, and the address shown before an amount is chosen. Off, the window
-// offers Monero with the exact amount and only names the minimum below it.
-export const NextTopups: boolean = false;
 export const PackSizes = [10, 100, 500, 1000, 5000];
 const OtherCoinAtomic = 10000000000;
 const MaxExact = 9007199254740991;
@@ -152,7 +148,12 @@ export function parseAccount(value: unknown, owner: string): DewAccount | undefi
       if (limit < 0 || monthly < 0 || yearly < 0) {
         return undefined;
       }
-      offer = { size, limitBytes: limit, monthlyUnits: monthly, yearlyUnits: yearly };
+      offer = {
+        size,
+        limitBytes: limit,
+        monthlyUnits: monthly,
+        yearlyUnits: yearly
+      };
     }
     if (
       data.enabled &&
@@ -406,41 +407,10 @@ export function typedDew(value: string): number {
   return usesAlphabet(value, "0123456789", 1, 7) ? Number(value) : 0;
 }
 
-// Optional receiving estimates only. Keep the exact quote and credit arithmetic
-// separate: choose the fewest significant digits with an upward change <= 1%.
-export function cleanSendAtomic(atomic: number): number {
-  if (amount(atomic) <= 0) {
-    return -1;
-  }
-  let step = 1;
-  while (atomic / step >= 100) {
-    step *= 10;
-  }
-  while (step > 1) {
-    const remainder = atomic % step;
-    const extra = remainder === 0 ? 0 : step - remainder;
-    if (extra <= Math.floor(atomic / 100) && extra <= MaxExact - atomic) {
-      return atomic + extra;
-    }
-    step /= 10;
-  }
-  return atomic;
-}
-
-function sendAtomic(funding: Funding, dew: number): number {
-  const exact = packAtomic(dew, funding.rate);
-  return exact >= funding.minimumAtomic ? cleanSendAtomic(exact) : exact;
-}
-
-function estimatedUnits(atomic: number, rate: Rate): number {
-  return ceilProduct(atomic, rate.units, rate.atomic, false);
-}
-
 export function bitcoinIntent(funding: Funding, dew: number) {
-  const atomic = sendAtomic(funding, dew);
+  const atomic = packAtomic(dew, funding.rate);
   return {
     atomic,
-    estimatedUnits: estimatedUnits(atomic, funding.rate),
     uri:
       "bitcoin:" +
       funding.address +
@@ -455,7 +425,6 @@ export type TopupIntent = {
   rate: Rate;
   confirmations: number;
   atomic: number;
-  estimatedUnits: number;
   minimumDew: number;
   monero: string;
   trocador: string;
@@ -465,26 +434,24 @@ export function topupIntent(
   funding: Funding,
   dew: number,
   language: string,
-  paymentAllowed: boolean,
-  rounded = NextTopups
+  paymentAllowed: boolean
 ): TopupIntent | undefined {
   if (!paymentAllowed || !usesAlphabet(funding.address, lettersAndDigits, 95, 106)) {
     return undefined;
   }
-  const exact = packAtomic(dew, funding.rate);
-  const atomic = rounded ? sendAtomic(funding, dew) : exact;
+  const atomic = packAtomic(dew, funding.rate);
   const minimumDew = otherCoinMinimum(funding.rate);
-  const decimal = DewFormat(exact, Piconero);
+  const decimal = DewFormat(atomic, Piconero);
   const address = funding.address;
   const locale = language === "de" || language === "es" ? language + "/" : "";
   const monero =
     "monero:" +
     address +
     (atomic >= funding.minimumAtomic
-      ? "?tx_amount=" + DewFormat(atomic, Piconero) + "&tx_description=Dew"
+      ? "?tx_amount=" + decimal + "&tx_description=Dew"
       : "");
   const trocador =
-    exact >= OtherCoinAtomic && minimumDew > 0 && dew >= minimumDew
+    atomic >= OtherCoinAtomic && minimumDew > 0 && dew >= minimumDew
       ? "https://trocador.app/" +
         locale +
         "anonpay/?ticker_to=xmr&network_to=Mainnet&address=" +
@@ -500,7 +467,6 @@ export function topupIntent(
     rate: funding.rate,
     confirmations: funding.confirmations,
     atomic,
-    estimatedUnits: estimatedUnits(atomic, funding.rate),
     minimumDew,
     monero,
     trocador
@@ -718,11 +684,16 @@ export function rankingRows(
     const friend = fields(friendsById[id]),
       handle = text(row.alias) || text(friend.alias) || text(friend.username),
       name = text(friend.display_name) || text(row.display_name) || text(friend.name),
-      icon = amount(row.profile_icon) > 0 ? amount(row.profile_icon) : amount(friend.profile_icon),
+      icon =
+        amount(row.profile_icon) > 0
+          ? amount(row.profile_icon)
+          : amount(friend.profile_icon),
       gameIcon = amount(row.game_icon);
     rows.push({
       id,
-      name: name || (handle ? (handle.startsWith("@") ? handle : "@" + handle) : id.slice(0, 12)),
+      name:
+        name ||
+        (handle ? (handle.startsWith("@") ? handle : "@" + handle) : id.slice(0, 12)),
       value,
       icon: icon >= 0 && icon <= 142 ? icon : 0,
       gameIcon: gameIcon >= 1 && gameIcon <= 8 ? gameIcon : 0,

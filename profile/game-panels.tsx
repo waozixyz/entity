@@ -23,7 +23,6 @@ import {
   DewNode,
   DewFormat,
   Piconero,
-  NextTopups,
   Satoshi,
   PackSizes,
   amount,
@@ -50,8 +49,6 @@ import { WalletFunding } from "./wallet-funding-disabled";
 import "./game-panels.css";
 
 const billing = service("play-billing");
-
-const FirstMethod = NextTopups ? "bitcoin" : "monero";
 
 function object(raw: unknown): unknown {
   if (typeof raw !== "string") {
@@ -100,7 +97,7 @@ export function GamePanels(props: {
       : "profile"
   );
   const dewPage = signal("overview");
-  const paymentMethod = signal(FirstMethod);
+  const paymentMethod = signal("monero");
   const buying = () => section.value === "dew" && dewPage.value === "buy";
   const revision = signal(0),
     selected = signal("500"),
@@ -156,7 +153,7 @@ export function GamePanels(props: {
     refreshed = false;
     ranksReady = false;
     dewPage.value = "overview";
-    paymentMethod.value = FirstMethod;
+    paymentMethod.value = "monero";
     selected.value = "500";
     confirming.value = "";
     copied = false;
@@ -570,12 +567,17 @@ export function GamePanels(props: {
     const divisor = paymentMethod.value === "bitcoin" ? Satoshi : Piconero;
     const ticker = paymentMethod.value === "bitcoin" ? "BTC" : "XMR";
     const atomic = bitcoin !== undefined ? bitcoin.atomic : (intent?.atomic ?? -1);
-    const estimate =
-      bitcoin !== undefined ? bitcoin.estimatedUnits : (intent?.estimatedUnits ?? -1);
     const uri = bitcoin !== undefined ? bitcoin.uri : (intent?.monero ?? "");
     const payable = address !== undefined && atomic >= address.minimumAtomic;
+    // One atomic unit is the smallest payment there is, so it needs no mention.
+    const minimum = address !== undefined && address.minimumAtomic > 1 && (
+      <p>
+        {word("profile_dew_minimum")} · {DewFormat(address.minimumAtomic, divisor)}{" "}
+        {ticker}
+      </p>
+    );
     // Drawn together with the amount and address it carries, never a step later.
-    if (paymentMethod.value !== "other" && uri !== "" && (NextTopups || payable)) {
+    if (paymentMethod.value !== "other" && payable) {
       updateQr(uri);
     }
     const state = fields(playState),
@@ -666,8 +668,8 @@ export function GamePanels(props: {
                   id="entity-dew-method"
                   label={() => word("dew_payment_method")}
                   items={() => [
-                    ...(NextTopups ? [{ id: "bitcoin", label: "Bitcoin" }] : []),
                     { id: "monero", label: "Monero" },
+                    { id: "bitcoin", label: "Bitcoin" },
                     { id: "other", label: word("dew_other_coins") }
                   ]}
                   value={() => paymentMethod.value}
@@ -752,11 +754,8 @@ export function GamePanels(props: {
                         )}
                       </section>
                     </div>
-                  ) : !NextTopups && !payable ? (
-                    <p>
-                      {word("profile_dew_minimum")} ·{" "}
-                      {DewFormat(address.minimumAtomic, divisor)} {ticker}
-                    </p>
+                  ) : !payable ? (
+                    minimum
                   ) : (
                     <div className="entity-game-payment">
                       <h3>
@@ -766,15 +765,9 @@ export function GamePanels(props: {
                             : "dew_monero_only"
                         )}
                       </h3>
-                      {payable && (
-                        <strong>
-                          {DewFormat(atomic, divisor)} {ticker} ·{" "}
-                          {NextTopups
-                            ? "≈" + DewFormat(Math.floor(estimate / 10000 + 0.5), 100)
-                            : selected.value}{" "}
-                          Dew
-                        </strong>
-                      )}
+                      <strong>
+                        {DewFormat(atomic, divisor)} {ticker} · {selected.value} Dew
+                      </strong>
                       <p>
                         {word("dew_direct_topup_help", String(address.confirmations))}
                       </p>
@@ -805,10 +798,7 @@ export function GamePanels(props: {
                           : word("profile_copy_address")}
                       </button>
                       <a href={uri}>{word("dew_open_wallet")}</a>
-                      <p>
-                        {word("profile_dew_minimum")} ·{" "}
-                        {DewFormat(address.minimumAtomic, divisor)} {ticker}
-                      </p>
+                      {minimum}
                     </div>
                   )}
                   {deposits !== undefined &&

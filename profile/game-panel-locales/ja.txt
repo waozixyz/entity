@@ -63,7 +63,7 @@ dew_monero_only|Monero（XMR）のメインネット専用です。
 dew_payment_method|支払い方法
 dew_other_coins|他の通貨
 dew_bitcoin_only|Bitcoin（BTC）のメインネット専用です。Lightningや他のネットワークは使用しないでください。
-dew_direct_topup_help|これはアカウント専用の受取アドレスです。最低額を超える任意の額を送金すると、%s回の承認後にDewが自動で加算されます。選択したDew額は送金額の目安です。
+dew_direct_topup_help|これはアカウント専用の受取アドレスです。%s回の承認後、送金が最初に検出された時点の為替レートでDewが加算されます。
 dew_open_wallet|ウォレットを開く
 dew_coin_rate|%s = %s Dew
 dew_deposit_credited|加算済み

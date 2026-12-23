@@ -63,7 +63,7 @@ dew_monero_only|仅限Monero（XMR）主网。
 dew_payment_method|付款方式
 dew_other_coins|其他币种
 dew_bitcoin_only|仅限Bitcoin（BTC）主网，请勿使用Lightning或其他网络。
-dew_direct_topup_help|这是你的账户专属收款地址。发送任意高于最低限额的金额，%s次确认后将自动记入Dew。所选Dew数量为转账估算值。
+dew_direct_topup_help|这是你的账户专属收款地址。%s次确认后，将按首次检测到付款时的汇率记入Dew。
 dew_open_wallet|打开钱包
 dew_coin_rate|%s = %s Dew
 dew_deposit_credited|已记入

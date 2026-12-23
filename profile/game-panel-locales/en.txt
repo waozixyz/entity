@@ -63,7 +63,7 @@ dew_monero_only|Monero (XMR) mainnet only.
 dew_payment_method|Payment method
 dew_other_coins|Other coins
 dew_bitcoin_only|Bitcoin (BTC) mainnet only — do not use Lightning or other networks.
-dew_direct_topup_help|This is your account’s receiving address. Send any amount above the minimum; Dew is credited automatically after %s confirmations. The selected Dew amount is a transfer estimate.
+dew_direct_topup_help|This is your account’s receiving address. Dew is credited at the exchange rate when the payment is first seen, after %s confirmations.
 dew_open_wallet|Open wallet
 dew_coin_rate|%s = %s Dew
 dew_deposit_credited|Credited
