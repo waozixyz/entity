@@ -92,6 +92,7 @@ error_no_password|Konti yai kele ntete ve ti mot de passe na serveur yai. Sala m
 error_wrong_key|Fungula yai kele ya konti yankaka.
 error_expired|Kukota me baka ntangu mingi. Sonika diaka mot de passe na nge.
 error_format|Fichier yai kele ve fungula ya Entity.
+error_file_read|Kutanga ve fichier.
 error_node|Bo me kuka ve kukuma na serveur. Meka diaka.
 key_saved|Bo me bumba fungula
 password_changed|Bo me soba mot de passe. Baparele yankaka me basika.

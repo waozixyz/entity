@@ -80,6 +80,8 @@ const errorKeys: { [error: string]: string } = {
   expired: "error_expired",
   format: "error_format",
   "file-password": "error_file_password",
+  "file-read": "error_file_read",
+  "file-write": "save_error",
   changed: "account_changed",
   write: "account_write_error",
   read: "account_read_error",

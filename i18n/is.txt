@@ -92,6 +92,7 @@ error_no_password|Þessi reikningur er ekki enn með lykilorð á þessum þjón
 error_wrong_key|Þessi lykill tilheyrir öðrum reikningi.
 error_expired|Innskráningin tók of langan tíma. Sláðu lykilorðið inn aftur.
 error_format|Þessi skrá er ekki Entity-lykill.
+error_file_read|Gat ekki lesið skrána.
 error_node|Ekki náðist í þjóninn. Reyndu aftur.
 key_saved|Lykill vistaður
 password_changed|Lykilorði breytt. Önnur tæki voru skráð út.

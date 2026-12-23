@@ -92,6 +92,7 @@ error_no_password|Bu hesabın bu serverdə hələ şifrəsi yoxdur. Əvvəlcə b
 error_wrong_key|Bu açar başqa hesaba aiddir.
 error_expired|Giriş çox uzun çəkdi. Şifrənizi yenidən daxil edin.
 error_format|Bu fayl Entity açarı deyil.
+error_file_read|Faylı oxumaq mümkün olmadı.
 error_node|Serverə qoşulmaq mümkün olmadı. Yenidən cəhd edin.
 key_saved|Açar saxlanıldı
 password_changed|Şifrə dəyişdirildi. Digər cihazlardan çıxış edildi.

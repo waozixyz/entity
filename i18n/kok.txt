@@ -92,6 +92,7 @@ error_no_password|ह्या खात्याक ह्या सर्व�
 error_wrong_key|ही चावी दुसऱ्या खात्याची.
 error_expired|सायन इनाक खूब वेळ लागलो. तुमचो पासवर्ड परत घालात.
 error_format|ही फायल Entity चावी न्हय.
+error_file_read|फायल वाचूंक शकलो ना.
 error_node|सर्वरा मेरेन पावूंक जालें ना. परत यत्न करात.
 key_saved|चावी सांबाळ्ळी
 password_changed|पासवर्ड बदललो. हेर डिव्हायस सायन आउट जाले.

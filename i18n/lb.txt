@@ -92,6 +92,7 @@ error_no_password|Dëse Kont huet op dësem Server nach keen Passwuert. Maach fi
 error_wrong_key|Dëse Schlëssel gehéiert zu engem anere Kont.
 error_expired|D'Aloggen huet ze laang gedauert. Gëff däi Passwuert nach eng Kéier an.
 error_format|Dës Datei ass keen Entity-Schlëssel.
+error_file_read|Konnt d'Datei net liesen.
 error_node|De Server war net ze erreechen. Probéier nach eng Kéier.
 key_saved|Schlëssel gespäichert
 password_changed|Passwuert geännert. Aner Apparater goufen ausgeloggt.

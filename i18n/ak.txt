@@ -92,6 +92,7 @@ error_no_password|Saa akontaabu yi nni asɛmfua wɔ saa sɛva yi so nnya. Yɛ ba
 error_wrong_key|Saa safe yi yɛ akontaabu foforo dea.
 error_expired|Wura mu no dii bere tenten dodo. San hyɛ wo asɛmfua no.
 error_format|Saa fael yi nyɛ Entity safe.
+error_file_read|Wantumi ankenkan fael no.
 error_node|Yɛantumi anduru sɛva no ho. San bɔ mmɔden.
 key_saved|Wɔakora safe no so
 password_changed|Wɔasesa asɛmfua no. Afiri afoforo no afi mu.

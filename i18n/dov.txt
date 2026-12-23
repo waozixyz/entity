@@ -92,6 +92,7 @@ error_no_password|Akaunti eeyi taicijisi pasiwedi aseva eeyi. Kusaanguna panga i
 error_wrong_key|Cijaluzyo eeci ncaakaunti imbi.
 error_expired|Kunjila kwatola ciindi cilamfu kapati. Njizya pasiwedi yako alimwi.
 error_format|Fayela eeli tali cijaluzyo ca Entity.
+error_file_read|Teewakakonzya kubala fayela.
 error_node|Seva taikonzyi kusikilwa. Sola alimwi.
 key_saved|Cijaluzyo cabambwa
 password_changed|Pasiwedi yacincwa. Zibelesyo zimbi zyagusyigwa.

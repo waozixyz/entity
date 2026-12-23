@@ -92,6 +92,7 @@ error_no_password|Ovaj račun još nema lozinku na ovom poslužitelju. Najprije 
 error_wrong_key|Ovaj ključ pripada drugom računu.
 error_expired|Prijava je trajala predugo. Ponovno unesite lozinku.
 error_format|Ova datoteka nije ključ za Entity.
+error_file_read|Nije moguće pročitati datoteku.
 error_node|Poslužitelj nije dostupan. Pokušajte ponovno.
 key_saved|Ključ je spremljen
 password_changed|Lozinka je promijenjena. Ostali uređaji su odjavljeni.

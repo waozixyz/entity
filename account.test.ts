@@ -452,6 +452,8 @@ const files = {
     pickerResults.push(
       nextOpen === ""
         ? { state: "cancelled" }
+        : nextOpen.startsWith("error:")
+        ? { state: "error", error: nextOpen.slice(6) }
         : { state: "done", name: nextName, text: nextOpen }
     );
     pickerId = pickerResults.length;
@@ -722,6 +724,17 @@ function signInNewDevice(owner: AccountKeys) {
     settle();
     check(serverError.value === "wrong-key", "wrong key refused");
     check(accountOwner.value === "", "selection untouched");
+  }
+  // A file that is gone is no trouble with the server.
+  for (const [error, shown] of [
+    ["io", "file-read"],
+    ["unavailable", "file-read"],
+    ["utf8", "format"]
+  ]) {
+    nextOpen = "error:" + error;
+    importKey(picker);
+    settle();
+    check(serverError.value === shown, error + ": " + serverError.value);
   }
   nextOpen = writeRecovery({ keys: owner, context: "" }) as string;
   nextName = "entity-mira.key";

@@ -92,6 +92,7 @@ error_no_password|Compte oyo ezali naino na mot ya nzela te na serveur oyo. Sal√
 error_wrong_key|Fungola oyo ezali ya compte mosusu.
 error_expired|Kokota ezwi ntango mingi koleka. Koma lisusu mot ya nzela na yo.
 error_format|Fichier oyo ezali fungola ya Entity te.
+error_file_read|Akokaki kotanga fichier te.
 error_node|Ekoki kokoma na serveur te. Meka lisusu.
 key_saved|Fungola ebombami
 password_changed|Mot ya nzela ebongwani. Ba appareils mosusu ebimisami.

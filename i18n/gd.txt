@@ -92,6 +92,7 @@ error_no_password|Chan eil facal-faire aig a' chunntas seo air an fhrithealaiche
 error_wrong_key|Buinidh an iuchair seo do chunntas eile.
 error_expired|Thug an clàradh a-steach ro fhada. Cuir a-steach am facal-faire agad a-rithist.
 error_format|Chan e iuchair Entity a tha san fhaidhle seo.
+error_file_read|Cha b' urrainn dhuinn am faidhle a leughadh.
 error_node|Cha b' urrainn dhuinn am frithealaiche a ruigsinn. Feuch a-rithist.
 key_saved|Chaidh an iuchair a shàbhaladh
 password_changed|Chaidh am facal-faire atharrachadh. Chaidh uidheaman eile a chlàradh a-mach.

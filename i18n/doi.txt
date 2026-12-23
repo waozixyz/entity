@@ -92,6 +92,7 @@ error_no_password|इस खाते दा इस सर्वर उप्प
 error_wrong_key|एह् चाबी कुसै होर खाते दी ऐ।
 error_expired|साइन इन च बड़ा चिर लग्गी गेआ। अपना पासवर्ड फ्ही पाओ।
 error_format|एह् फाइल Entity चाबी नेईं ऐ।
+error_file_read|फाइल नेईं पढ़ी सकेआ।
 error_node|सर्वर तगर नेईं पुज्जी सकेआ। फ्ही कोशश करो।
 key_saved|चाबी बचाई गेई
 password_changed|पासवर्ड बदली गेआ। दूए डिवाइस साइन आउट होई गे।

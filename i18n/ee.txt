@@ -92,6 +92,7 @@ error_no_password|Nyagbe ɣaɣla mele akɔntabubu sia si le dɔwɔɖui sia dzi h
 error_wrong_key|Safui sia nye akɔntabubu bubu tɔ.
 error_expired|Geɖeeme xɔ ɣeyiɣi didi akpa. Gaŋlɔ wò nyagbe ɣaɣla.
 error_format|Faɛl sia menye Entity safui o.
+error_file_read|Mete ŋu xlẽ faɛl la o.
 error_node|Womete ŋu ɖo dɔwɔɖui gbɔ o. Gate kpɔ.
 key_saved|Wodzra safui ɖo
 password_changed|Wotrɔ nyagbe ɣaɣla. Mɔ̃ bubuwo do go.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A key file that can't be read or saved says so, instead of "The server could not be reached".
 - The fewest moves of every level reach all devices of an account, so stars stay after a new install.
 - Dew can be bought with Bitcoin beside Monero, with exact amounts and codes; a minimum shows only where the server has one.
 - Button labels stay as written instead of turning into capitals.

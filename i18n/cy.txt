@@ -92,6 +92,7 @@ error_no_password|Does gan y cyfrif hwn ddim cyfrinair ar y gweinydd hwn eto. Cr
 error_wrong_key|Mae'r allwedd hon yn perthyn i gyfrif arall.
 error_expired|Cymerodd y mewngofnodi ormod o amser. Rhowch eich cyfrinair eto.
 error_format|Nid allwedd Entity yw'r ffeil hon.
+error_file_read|Methu darllen y ffeil.
 error_node|Doedd dim modd cyrraedd y gweinydd. Rhowch gynnig arall arni.
 key_saved|Allwedd wedi'i chadw
 password_changed|Cyfrinair wedi'i newid. Mae dyfeisiau eraill wedi'u hallgofnodi.

@@ -92,6 +92,7 @@ error_no_password|Akawunti egi terikagira kigambo ky'okukingaho aha seva egi. Ba
 error_wrong_key|Ekisumuruzo eki n'ekya akawunti endiijo.
 error_expired|Okutaaha kwatwara obwire bwingi. Garuka otaahemu ekigambo kyawe eky'okukingaho.
 error_format|Fairo egi ti kisumuruzo kya Entity.
+error_file_read|Tibarikubaasa kushoma fairo.
 error_node|Seva teyabaasize kuhikwaho. Ogarukye ogyereze.
 key_saved|Ekisumuruzo kyabiikwa
 password_changed|Ekigambo ky'okukingaho kyahindurwa. Ebyoma ebindi byarugwaho.

@@ -92,6 +92,7 @@ error_no_password|Stu contu ùn hà ancu parolla d'intesa nant'à stu servitore.
 error_wrong_key|Sta chjave appartene à un altru contu.
 error_expired|A cunnessione hà duratu troppu. Scrivite torna a vostra parolla d'intesa.
 error_format|Stu schedariu ùn hè micca una chjave Entity.
+error_file_read|Ùn pudia leghje u schedariu.
 error_node|Impussibule di ghjunghje u servitore. Pruvate torna.
 key_saved|Chjave salvata
 password_changed|Parolla d'intesa cambiata. L'altri apparechji sò stati scunnettati.

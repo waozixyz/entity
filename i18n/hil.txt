@@ -92,6 +92,7 @@ error_no_password|Ini nga account wala pa sing password sa sini nga server. Magh
 error_wrong_key|Ini nga key iya sang iban nga account.
 error_expired|Madugay gid ang pag-sign in. Isulod liwat ang imo password.
 error_format|Ini nga file indi Entity key.
+error_file_read|Indi mabasa ang file.
 error_node|Indi maabot ang server. Tilawi liwat.
 key_saved|Naluwas ang key
 password_changed|Nabag-o ang password. Na-sign out ang iban nga device.

@@ -92,6 +92,7 @@ error_no_password|Wala pang password ang account na ito sa server na ito. Gumawa
 error_wrong_key|Pag-aari ng ibang account ang key na ito.
 error_expired|Masyadong natagalan ang pag-sign in. Ilagay muli ang iyong password.
 error_format|Hindi Entity key ang file na ito.
+error_file_read|Hindi mabasa ang file.
 error_node|Hindi maabot ang server. Subukang muli.
 key_saved|Na-save ang key
 password_changed|Napalitan ang password. Na-sign out ang ibang device.

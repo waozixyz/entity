@@ -92,6 +92,7 @@ error_no_password|Akɔɔn kënë akëc wɛ̈t ë gël ë server kënë yic. Loi 
 error_wrong_key|Kɛ̈ŋ kënë ee kë de akɔɔn dɛ̈t.
 error_expired|Lɔ̈ thïn acï thaa juëc nɔm. Gɔ̈t wɛ̈t ë gël du ëtënë.
 error_format|Fayil kënë acïï kɛ̈ŋ de Entity.
+error_file_read|Acï lëu bï fayil kueen.
 error_node|Server acïï yök. Them ëtënë.
 key_saved|Kɛ̈ŋ acï tɔ̈ɔ̈u
 password_changed|Wɛ̈t ë gël acï waar. Käk kɔ̈k aacï gät bei.

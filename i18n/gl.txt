@@ -92,6 +92,7 @@ error_no_password|Esta conta aínda non ten contrasinal neste servidor. Crea un 
 error_wrong_key|Esta chave pertence a outra conta.
 error_expired|O inicio de sesión tardou demasiado. Introduce de novo o contrasinal.
 error_format|Este ficheiro non é unha chave de Entity.
+error_file_read|Non se puido ler o ficheiro.
 error_node|Non se puido contactar co servidor. Téntao de novo.
 key_saved|Chave gardada
 password_changed|Contrasinal cambiado. Pechouse a sesión nos outros dispositivos.

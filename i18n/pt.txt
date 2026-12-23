@@ -92,6 +92,7 @@ error_no_password|Esta conta ainda não tem senha neste servidor. Crie uma prime
 error_wrong_key|Esta chave pertence a outra conta.
 error_expired|O acesso demorou demais. Digite sua senha novamente.
 error_format|Este arquivo não é uma chave do Entity.
+error_file_read|Não foi possível ler o arquivo.
 error_node|Não foi possível acessar o servidor. Tente novamente.
 key_saved|Chave salva
 password_changed|Senha alterada. Os outros dispositivos foram desconectados.

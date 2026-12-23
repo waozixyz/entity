@@ -92,6 +92,7 @@ error_no_password|This account has no password on this server yet. Create one fi
 error_wrong_key|This key belongs to a different account.
 error_expired|The sign-in took too long. Enter your password again.
 error_format|This file is not an Entity key.
+error_file_read|Could not read the file.
 error_node|The server could not be reached. Try again.
 key_saved|Key saved
 password_changed|Password changed. Other devices were signed out.

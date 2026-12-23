@@ -92,6 +92,7 @@ error_no_password|此账户在该服务器上还没有密码。请先创建一�
 error_wrong_key|此密钥属于其他账户。
 error_expired|登录耗时过长。请重新输入密码。
 error_format|此文件不是 Entity 密钥。
+error_file_read|无法读取文件。
 error_node|无法连接服务器。请重试。
 key_saved|密钥已保存
 password_changed|密码已更改。其他设备已退出登录。

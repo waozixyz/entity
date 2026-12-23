@@ -466,6 +466,15 @@ function current(): boolean {
   return false;
 }
 
+/** The picker's codes are not about the account: "unavailable" also names a server. */
+function fileError(error: string, saving: boolean): string {
+  if (saving) {
+    return "file-write";
+  }
+  // No key file is as large as the limit, and all are text.
+  return error === "size" || error === "utf8" ? "format" : "file-read";
+}
+
 function fail(error: string, screen?: string) {
   stopOperation();
   serverBusy.value = false;
@@ -1282,7 +1291,7 @@ function saveKey(provider: ServerServices, picker: Picker, mode = "export") {
     fileMode = mode;
     exporting.value = true;
   } else if (started.state === "error") {
-    fail(started.error);
+    fail(fileError(started.error, true));
   } else {
     cancelAccount();
   }
@@ -1315,7 +1324,7 @@ export function importKey(picker: Picker) {
     fileId = started.id;
     fileMode = "import";
   } else if (started.state === "error") {
-    serverError.value = started.error;
+    serverError.value = fileError(started.error, false);
   } else if (serverScreen.value === "import") {
     cancelAccount();
   }
@@ -1828,7 +1837,7 @@ function pollFile(provider: ServerServices): boolean {
   fileMode = "";
   exporting.value = false;
   if (result.state === "error") {
-    fail(result.error);
+    fail(fileError(result.error, mode !== "import"));
     return true;
   }
   if (mode === "export") {
@@ -2234,7 +2243,7 @@ export function forgotPin(picker: Picker) {
     fileId = started.id;
     fileMode = "import";
   } else if (started.state === "error") {
-    serverError.value = started.error;
+    serverError.value = fileError(started.error, false);
   }
 }
 

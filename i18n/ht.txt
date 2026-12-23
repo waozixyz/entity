@@ -92,6 +92,7 @@ error_no_password|Kont sa a poko gen modpas sou sèvè sa a. Kreye youn anvan.
 error_wrong_key|Kle sa a se pou yon lòt kont.
 error_expired|Koneksyon an pran twòp tan. Antre modpas ou ankò.
 error_format|Fichye sa a se pa yon kle Entity.
+error_file_read|Pa t 'kapab li fichye a.
 error_node|Nou pa t ka jwenn sèvè a. Eseye ankò.
 key_saved|Kle a sove
 password_changed|Modpas la chanje. Lòt aparèy yo dekonekte.

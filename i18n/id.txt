@@ -92,6 +92,7 @@ error_no_password|Akun ini belum memiliki kata sandi di server ini. Buat dulu.
 error_wrong_key|Kunci ini milik akun lain.
 error_expired|Proses masuk terlalu lama. Masukkan kata sandi Anda lagi.
 error_format|File ini bukan kunci Entity.
+error_file_read|Tidak dapat membaca file.
 error_node|Server tidak dapat dijangkau. Coba lagi.
 key_saved|Kunci disimpan
 password_changed|Kata sandi diubah. Perangkat lain telah dikeluarkan.

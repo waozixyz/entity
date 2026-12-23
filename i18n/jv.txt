@@ -92,6 +92,7 @@ error_no_password|Akun iki durung duwe tembung sandhi ing server iki. Gawe dhisi
 error_wrong_key|Kunci iki duweke akun liya.
 error_expired|Mlebune kesuwen. Lebokake tembung sandhimu maneh.
 error_format|File iki dudu kunci Entity.
+error_file_read|Ora bisa maca file.
 error_node|Server ora bisa digayuh. Coba maneh.
 key_saved|Kunci disimpen
 password_changed|Tembung sandhi diganti. Piranti liyane wis metu.

@@ -92,6 +92,7 @@ error_no_password|ʻAʻohe ʻōlelo huna o kēia moʻokāki ma kēia kikowaena. 
 error_wrong_key|No kekahi moʻokāki ʻē aʻe kēia kī.
 error_expired|Ua lōʻihi loa ke komo ʻana. E kākau hou i kāu ʻōlelo huna.
 error_format|ʻAʻole he kī Entity kēia waihona.
+error_file_read|ʻAʻole hiki ke heluhelu i ka waihona.
 error_node|ʻAʻole i hiki ke hōʻea i ke kikowaena. E hoʻāʻo hou.
 key_saved|Ua mālama ʻia ke kī
 password_changed|Ua hoʻololi ʻia ka ʻōlelo huna. Ua haʻalele nā hāmeʻa ʻē aʻe.

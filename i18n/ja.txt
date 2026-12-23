@@ -92,6 +92,7 @@ error_no_password|このアカウントにはこのサーバーでまだパス�
 error_wrong_key|この鍵は別のアカウントのものです。
 error_expired|サインインに時間がかかりすぎました。もう一度パスワードを入力してください。
 error_format|このファイルは Entity の鍵ではありません。
+error_file_read|ファイルを読み込めませんでした。
 error_node|サーバーに接続できませんでした。もう一度お試しください。
 key_saved|鍵を保存しました
 password_changed|パスワードを変更しました。他のデバイスはサインアウトされました。

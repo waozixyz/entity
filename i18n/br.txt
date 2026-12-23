@@ -92,6 +92,7 @@ error_no_password|N'en deus ar gont-mañ ger-tremen ebet war ar servijer-mañ c'
 error_wrong_key|D'ur gont all eo an alc'hwez-mañ.
 error_expired|Re hir eo bet ar c'hevreañ. Roit ho ker-tremen en-dro.
 error_format|N'eo ket ar restr-mañ un alc'hwez Entity.
+error_file_read|N'haller ket lenn ar restr.
 error_node|N'haller ket tizhout ar servijer. Klaskit en-dro.
 key_saved|Alc'hwez enrollet
 password_changed|Ger-tremen kemmet. Digevreet eo bet ar benvegoù all.

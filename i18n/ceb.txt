@@ -92,6 +92,7 @@ error_no_password|Kini nga account wala pay password niini nga server. Paghimo u
 error_wrong_key|Kini nga key iya sa laing account.
 error_expired|Dugay kaayo ang pag-sign in. Isulod pag-usab ang imong password.
 error_format|Kini nga file dili Entity key.
+error_file_read|Dili mabasa ang file.
 error_node|Dili maabot ang server. Sulayi pag-usab.
 key_saved|Natipigan ang key
 password_changed|Nausab ang password. Na-sign out ang ubang mga device.

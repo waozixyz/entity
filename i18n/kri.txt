@@ -92,6 +92,7 @@ error_no_password|Dis akɔn nɔ gɛt paswɔd na dis sɔva yet. Mek wan fɔs.
 error_wrong_key|Dis ki na ɔda akɔn yon.
 error_expired|Di sayn in tek tumɔs tɛm. Rayt yu paswɔd bak.
 error_format|Dis fayl nɔto Entity ki.
+error_file_read|Nɔ bin ebul fɔ rid di fayl.
 error_node|Wi nɔ ebul rich di sɔva. Tray bak.
 key_saved|Ki dɔn sev
 password_changed|Paswɔd dɔn chenj. Di ɔda divays dɛn dɔn sayn aut.

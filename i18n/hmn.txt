@@ -92,6 +92,7 @@ error_no_password|Tus account no tseem tsis tau muaj password hauv lub server no
 error_wrong_key|Tus yuam sij no yog lwm tus account li.
 error_expired|Kev nkag siv sij hawm ntev dhau. Ntaus koj tus password dua.
 error_format|Cov ntaub ntawv no tsis yog tus yuam sij Entity.
+error_file_read|Tsis tuaj yeem nyeem cov ntaub ntawv.
 error_node|Tsis tuaj yeem txuas rau lub server. Sim dua.
 key_saved|Tau khaws tus yuam sij
 password_changed|Tau hloov tus password. Lwm lub cuab yeej raug tawm lawm.

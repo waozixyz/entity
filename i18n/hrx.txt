@@ -92,6 +92,7 @@ error_no_password|Das Konto hot uf dem Server noch ken Passwort. Mach zuerscht e
 error_wrong_key|Der Schlüssel geheert zu en annre Konto.
 error_expired|Es Aanmelle hot zu lang gedauert. Geb dayn Passwort noch emol ein.
 error_format|Die Datei iss ken Entity-Schlüssel.
+error_file_read|Khont net die Datei leese.
 error_node|Der Server woor net zu erreiche. Prowier's noch emol.
 key_saved|Schlüssel gespeichert
 password_changed|Passwort geännert. Annre Geräte sinn ausgemellt.

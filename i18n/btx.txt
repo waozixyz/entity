@@ -92,6 +92,7 @@ error_no_password|Akun enda denga la lit kata sandi i server enda. Bahan lebe.
 error_wrong_key|Kunci enda kepunyan akun si deban.
 error_expired|Masuk e ndekah kal. Ketik mulihi kata sandindu.
 error_format|File enda labo kunci Entity.
+error_file_read|La banci ngoge filena.
 error_node|Server la banci isehi. Cuba mulihi.
 key_saved|Kunci enggo isimpan
 password_changed|Kata sandi enggo iganti. Perangkat si deban enggo ipekenca ndarat.

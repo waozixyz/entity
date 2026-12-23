@@ -92,6 +92,7 @@ error_no_password|Akaunti maeni nwang' ni ngo ki lanyuth i server maeni. Cak ace
 error_wrong_key|Cik maeni mbe pa akaunti mukune.
 error_expired|Donjo ugam kawang' malac tutwal. Ket lanyuth peri kendo.
 error_format|Fail maeni ni ngo cik pa Entity.
+error_file_read|Acopo kwanu ngo fail.
 error_node|Juromo ngo nwang'o server. Tem kendo.
 key_saved|Jugwoko cik
 password_changed|Julokho lanyuth. Jamtic mukune juwoyo woko.

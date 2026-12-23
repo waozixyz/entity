@@ -92,6 +92,7 @@ error_no_password|Ndee konte jogaaki konngol e ndee sarwoor tawo. Sos gooto adan
 error_wrong_key|Ngal coktirgal ko ngal konte goɗɗo.
 error_expired|Seŋo ngoo juutii no feewi. Naatnu konngol maa kadi.
 error_format|Ndee fiilde wonaa coktirgal Entity.
+error_file_read|Waawaa janngude fiilde ndee.
 error_node|Sarwoor heɓaaka. Eto kadi.
 key_saved|Coktirgal hisnaama
 password_changed|Konngol waylaama. Kaɓirɗe goɗɗe njaltinaama.

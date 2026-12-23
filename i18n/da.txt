@@ -92,6 +92,7 @@ error_no_password|Denne konto har endnu ingen adgangskode på denne server. Opre
 error_wrong_key|Denne nøgle tilhører en anden konto.
 error_expired|Log ind tog for lang tid. Angiv din adgangskode igen.
 error_format|Denne fil er ikke en Entity-nøgle.
+error_file_read|Kunne ikke læse filen.
 error_node|Serveren kunne ikke nås. Prøv igen.
 key_saved|Nøgle gemt
 password_changed|Adgangskoden er ændret. Andre enheder er logget ud.

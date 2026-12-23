@@ -92,6 +92,7 @@ error_no_password|Questo conto o no l'à ancon 'na password in sce questo server
 error_wrong_key|Questa ciave a l'é de 'n atro conto.
 error_expired|L'intrâ a l'à misso tròppo tempo. Inserisci torna a teu password.
 error_format|Questo file o no l'é 'na ciave de Entity.
+error_file_read|No l'é stæto poscibile leze o file.
 error_node|No s'é posciuo arrivâ a-o server. Preuva torna.
 key_saved|Ciave sarvâ
 password_changed|Password cangiâ. I atri dispoxitivi son stæti desconnessi.

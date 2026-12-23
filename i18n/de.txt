@@ -92,6 +92,7 @@ error_no_password|Dieses Konto hat auf diesem Server noch kein Passwort. Erstell
 error_wrong_key|Dieser Schlüssel gehört zu einem anderen Konto.
 error_expired|Die Anmeldung hat zu lange gedauert. Gib dein Passwort erneut ein.
 error_format|Diese Datei ist kein Entity-Schlüssel.
+error_file_read|Die Datei konnte nicht gelesen werden.
 error_node|Der Server ist nicht erreichbar. Versuche es erneut.
 key_saved|Schlüssel gespeichert
 password_changed|Passwort geändert. Andere Geräte wurden abgemeldet.

@@ -92,6 +92,7 @@ error_no_password|Bu esapnıñ bu serverde daa paroli yoq. Evelâ birini yaratı
 error_wrong_key|Bu anahtar başqa esapqa ait.
 error_expired|Kiriş pek uzun sürdi. Parolüñizni yañıdan kirsetiñiz.
 error_format|Bu fayl Entity anahtarı degil.
+error_file_read|Файлны окъуп оламады.
 error_node|Serverge bağlanmaq mümkün olmadı. Yañıdan deñeñiz.
 key_saved|Anahtar saqlandı
 password_changed|Parol deñiştirildi. Diger cihazlardan çıqıldı.

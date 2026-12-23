@@ -92,6 +92,7 @@ error_no_password|Ce compte n’a pas encore de mot de passe sur ce serveur. Cr�
 error_wrong_key|Cette clé appartient à un autre compte.
 error_expired|La connexion a pris trop de temps. Saisis à nouveau ton mot de passe.
 error_format|Ce fichier n’est pas une clé Entity.
+error_file_read|Impossible de lire le fichier.
 error_node|Impossible de joindre le serveur. Réessaie.
 key_saved|Clé enregistrée
 password_changed|Mot de passe changé. Les autres appareils ont été déconnectés.

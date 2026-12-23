@@ -92,6 +92,7 @@ error_no_password|Quell cunt chì el gh'ha anmò nissuna password su quell serve
 error_wrong_key|Questa ciav la ghe va a un alter cunt.
 error_expired|L'intrada l'ha ciappaa tròpp temp. Scriv anmò la toa password.
 error_format|Quell file chì l'è minga una ciav de Entity.
+error_file_read|Pudeva minga legg el file.
 error_node|S'è minga poduu rivà al server. Preuva anmò.
 key_saved|Ciav salvada
 password_changed|Password cambiada. I alter dispositiv hinn staa desconettaa.

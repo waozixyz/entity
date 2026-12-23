@@ -92,6 +92,7 @@ error_no_password|Questo account non ha ancora una password su questo server. Cr
 error_wrong_key|Questa chiave appartiene a un altro account.
 error_expired|L’accesso ha richiesto troppo tempo. Inserisci di nuovo la password.
 error_format|Questo file non è una chiave di Entity.
+error_file_read|Impossibile leggere il file.
 error_node|Impossibile raggiungere il server. Riprova.
 key_saved|Chiave salvata
 password_changed|Password cambiata. Gli altri dispositivi sono stati disconnessi.

@@ -92,6 +92,7 @@ error_no_password|Sellel kontol pole selles serveris veel parooli. Loo see kõig
 error_wrong_key|See võti kuulub teisele kontole.
 error_expired|Sisselogimine võttis liiga kaua aega. Sisesta parool uuesti.
 error_format|See fail pole Entity võti.
+error_file_read|Faili ei saanud lugeda.
 error_node|Serveriga ei saadud ühendust. Proovi uuesti.
 key_saved|Võti salvestatud
 password_changed|Parool muudetud. Teised seadmed logiti välja.

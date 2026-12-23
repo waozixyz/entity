@@ -92,6 +92,7 @@ error_no_password|Ennek a fióknak még nincs jelszava ezen a szerveren. Előbb 
 error_wrong_key|Ez a kulcs egy másik fiókhoz tartozik.
 error_expired|A bejelentkezés túl sokáig tartott. Add meg újra a jelszavadat.
 error_format|Ez a fájl nem Entity-kulcs.
+error_file_read|Nem sikerült elolvasni a fájlt.
 error_node|A szerver nem érhető el. Próbáld újra.
 key_saved|Kulcs mentve
 password_changed|Jelszó módosítva. A többi eszköz ki lett jelentkeztetve.

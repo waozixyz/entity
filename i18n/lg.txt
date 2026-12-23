@@ -92,6 +92,7 @@ error_no_password|Akawunti eno tennaba kubeera na kigambo kya kuyita ku seva eno
 error_wrong_key|Ekisumuluzo kino kya akawunti endala.
 error_expired|Okuyingira kwatwala obudde bungi nnyo. Ddamu oyingize ekigambo kyo eky'okuyita.
 error_format|Fayiro eno si kisumuluzo kya Entity.
+error_file_read|Teyasobodde kusoma fayiro.
 error_node|Seva tesobose kutuukibwako. Gezaako nate.
 key_saved|Ekisumuluzo kiterekeddwa
 password_changed|Ekigambo ky'okuyita kikyusiddwa. Ebyuma ebirala bifulumiziddwa.

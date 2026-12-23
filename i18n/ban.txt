@@ -92,6 +92,7 @@ error_no_password|Akun puniki durung madué sandi ring server puniki. Kardi riin
 error_wrong_key|Kunci puniki druén akun lianan.
 error_expired|Mlebuné kaliwat suwé. Ketik sandi ragané malih.
 error_format|Berkas puniki nénten kunci Entity.
+error_file_read|Tan prasida ngwacen berkas.
 error_node|Server nénten prasida kagapai. Cobain malih.
 key_saved|Kunci kasimpen
 password_changed|Sandi sampun kauwah. Piranti lianan sampun kamedalang.

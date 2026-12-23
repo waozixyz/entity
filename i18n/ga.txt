@@ -92,6 +92,7 @@ error_no_password|Níl pasfhocal ag an gcuntas seo ar an bhfreastalaí seo fós.
 error_wrong_key|Baineann an eochair seo le cuntas eile.
 error_expired|Thóg an síniú isteach rófhada. Cuir isteach do phasfhocal arís.
 error_format|Ní eochair Entity é an comhad seo.
+error_file_read|Níorbh fhéidir an comhad a léamh.
 error_node|Níorbh fhéidir teagmháil a dhéanamh leis an bhfreastalaí. Bain triail eile as.
 key_saved|Eochair sábháilte
 password_changed|Athraíodh an pasfhocal. Síníodh gléasanna eile amach.

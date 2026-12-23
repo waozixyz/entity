@@ -92,6 +92,7 @@ error_no_password|Wannan asusun ba shi da kalmar sirri a wannan sabar tukuna. Ƙ
 error_wrong_key|Wannan maɓallin na wani asusu ne daban.
 error_expired|Shiga ya ɗauki lokaci mai tsawo. Sake shigar da kalmar sirrinka.
 error_format|Wannan fayil ba maɓallin Entity ba ne.
+error_file_read|Ba a iya karanta fayil ɗin ba.
 error_node|Ba a iya isa ga sabar ba. Sake gwadawa.
 key_saved|An ajiye maɓalli
 password_changed|An canza kalmar sirri. An fitar da sauran na'urori.

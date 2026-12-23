@@ -92,6 +92,7 @@ error_no_password|Akun nyoe goh lom na kata sandi bak server nyoe. Peugot dilèe
 error_wrong_key|Kunci nyoe milék akun laén.
 error_expired|Tamöng that trép. Pasoe lom kata sandi droeneuh.
 error_format|File nyoe kon kunci Entity.
+error_file_read|Hana jeuet tabaca file.
 error_node|Server hana jeuet geuhubông. Cuba lom.
 key_saved|Kunci ka teusimpan
 password_changed|Kata sandi ka meugantoe. Perangkat laén ka geupeuteubiet.

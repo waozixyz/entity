@@ -92,6 +92,7 @@ error_no_password|Ši paskyra dar neturi slaptažodžio šiame serveryje. Pirmia
 error_wrong_key|Šis raktas priklauso kitai paskyrai.
 error_expired|Prisijungimas užtruko per ilgai. Įveskite slaptažodį dar kartą.
 error_format|Šis failas nėra Entity raktas.
+error_file_read|Nepavyko perskaityti failo.
 error_node|Nepavyko pasiekti serverio. Bandykite dar kartą.
 key_saved|Raktas išsaugotas
 password_changed|Slaptažodis pakeistas. Kiti įrenginiai atjungti.

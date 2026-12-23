@@ -92,6 +92,7 @@ error_no_password|Awan pay ti kontrasenias daytoy nga account iti daytoy a serve
 error_wrong_key|Kukua ti sabali nga account daytoy a key.
 error_expired|Nabayag unay ti panagserrek. Ikabil manen ti kontraseniasmo.
 error_format|Saan nga Entity key daytoy a file.
+error_file_read|Saan a mabasa ti file.
 error_node|Saan a madanon ti server. Padasem manen.
 key_saved|Naisalakan ti key
 password_changed|Nabaliwan ti kontrasenias. Nairuar dagiti sabali a device.

@@ -92,6 +92,7 @@ error_no_password|Ko cuenta ndoguerekói gueteri ñe’ẽñemi ko servidor-pe. 
 error_wrong_key|Ko ñemboty ambue cuenta mba’e.
 error_expired|Jeike ohupyty are eterei. Ehai jey ne ñe’ẽñemi.
 error_format|Ko marandurenda ndaha’éi Entity ñemboty.
+error_file_read|Ndaikatúi omoñe’ẽ pe marandurenda.
 error_node|Ndaikatúi oñeg̃uahẽ servidor-pe. Eñeha’ã jey.
 key_saved|Ñemboty oñeñongatúma
 password_changed|Ñe’ẽñemi oñemoambuéma. Ambue mba’e’oka osẽma.

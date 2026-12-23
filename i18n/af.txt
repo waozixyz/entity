@@ -92,6 +92,7 @@ error_no_password|Hierdie rekening het nog nie 'n wagwoord op hierdie bediener n
 error_wrong_key|Hierdie sleutel behoort aan 'n ander rekening.
 error_expired|Die aanmelding het te lank geneem. Voer jou wagwoord weer in.
 error_format|Hierdie lêer is nie 'n Entity-sleutel nie.
+error_file_read|Kon nie die lêer lees nie.
 error_node|Die bediener kon nie bereik word nie. Probeer weer.
 key_saved|Sleutel gestoor
 password_changed|Wagwoord verander. Ander toestelle is uitgeteken.

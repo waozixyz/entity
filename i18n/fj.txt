@@ -92,6 +92,7 @@ error_no_password|E se sega ni tiko na vosanicuru ni akaude oqo ena seva oqo. Bu
 error_wrong_key|Na ki oqo e nei dua tale na akaude.
 error_expired|E dede sara na curu. Vakacuruma tale na nomu vosanicuru.
 error_format|Na faile oqo e sega ni ki ni Entity.
+error_file_read|E sega ni rawa ni wiliki na faile.
 error_node|E sega ni rawa ni yacovi na seva. Tovolea tale.
 key_saved|Sa maroroi na ki
 password_changed|Sa veisau na vosanicuru. Sa saini mai na veimisini tale eso.

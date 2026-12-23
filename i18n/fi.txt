@@ -92,6 +92,7 @@ error_no_password|Tällä tilillä ei ole vielä salasanaa tällä palvelimella.
 error_wrong_key|Tämä avain kuuluu toiselle tilille.
 error_expired|Kirjautuminen kesti liian kauan. Anna salasanasi uudelleen.
 error_format|Tämä tiedosto ei ole Entity-avain.
+error_file_read|Tiedostoa ei voitu lukea.
 error_node|Palvelimeen ei saatu yhteyttä. Yritä uudelleen.
 key_saved|Avain tallennettu
 password_changed|Salasana vaihdettu. Muut laitteet kirjattiin ulos.

@@ -92,6 +92,7 @@ error_no_password|Vî hesabî hîn li ser vê serverê şîfre tune. Pêşî yek
 error_wrong_key|Ev mifte aîdî hesabekî din e.
 error_expired|Têketin pir dirêj kişand. Şîfreya xwe dîsa binivîse.
 error_format|Ev pel ne mifteya Entity ye.
+error_file_read|Nekarî pelê bixwîne.
 error_node|Gihîştina serverê nebû. Dîsa biceribîne.
 key_saved|Mifte hate tomarkirin
 password_changed|Şîfre hate guhertin. Cîhazên din hatin derxistin.

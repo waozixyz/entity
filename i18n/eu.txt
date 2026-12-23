@@ -92,6 +92,7 @@ error_no_password|Kontu honek oraindik ez du pasahitzik zerbitzari honetan. Sort
 error_wrong_key|Gako hau beste kontu batena da.
 error_expired|Saio-hasierak gehiegi iraun du. Idatzi berriro pasahitza.
 error_format|Fitxategi hau ez da Entity gako bat.
+error_file_read|Ezin izan da fitxategia irakurri.
 error_node|Ezin izan da zerbitzariarekin konektatu. Saiatu berriro.
 key_saved|Gakoa gorde da
 password_changed|Pasahitza aldatu da. Beste gailuetako saioak amaitu dira.

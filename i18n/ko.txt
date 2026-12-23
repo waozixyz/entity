@@ -92,6 +92,7 @@ error_no_password|이 계정은 이 서버에 아직 비밀번호가 없습니�
 error_wrong_key|이 키는 다른 계정의 키입니다.
 error_expired|로그인 시간이 너무 오래 걸렸습니다. 비밀번호를 다시 입력하세요.
 error_format|이 파일은 Entity 키가 아닙니다.
+error_file_read|파일을 읽을 수 없습니다.
 error_node|서버에 연결할 수 없습니다. 다시 시도하세요.
 key_saved|키 저장됨
 password_changed|비밀번호가 변경되었습니다. 다른 기기는 로그아웃되었습니다.

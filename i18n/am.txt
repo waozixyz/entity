@@ -92,6 +92,7 @@ error_no_password|ይህ መለያ በዚህ አገልጋይ ላይ ገና የ�
 error_wrong_key|ይህ ቁልፍ የሌላ መለያ ነው።
 error_expired|መግባቱ በጣም ረጅም ጊዜ ወሰደ። የይለፍ ቃልዎን እንደገና ያስገቡ።
 error_format|ይህ ፋይል የEntity ቁልፍ አይደለም።
+error_file_read|ፋይሉን ማንበብ አልተቻለም።
 error_node|አገልጋዩን ማግኘት አልተቻለም። እንደገና ይሞክሩ።
 key_saved|ቁልፉ ተቀምጧል
 password_changed|የይለፍ ቃሉ ተቀይሯል። ሌሎች መሣሪያዎች ዘግተው ወጥተዋል።

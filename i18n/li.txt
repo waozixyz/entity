@@ -92,6 +92,7 @@ error_no_password|Deze rekening haet nog gei wachtwoord op deze server. Maak ier
 error_wrong_key|Deze sleutel huurt bie ein anger rekening.
 error_expired|'t Aanmelde doerde te lang. Gaef dien wachtwoord opnuuj in.
 error_format|Dit bestand is gein Entity-sleutel.
+error_file_read|Kon 't bestand neet leze.
 error_node|De server waas neet te bereike. Perbeer 't opnuuj.
 key_saved|Sleutel opgesjlage
 password_changed|Wachtwoord verangerd. Anger apparate zien aafgemeld.

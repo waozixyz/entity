@@ -92,6 +92,7 @@ error_no_password|Esta cuenta aún no tiene contraseña en este servidor. Crea u
 error_wrong_key|Esta clave pertenece a otra cuenta.
 error_expired|El inicio de sesión tardó demasiado. Vuelve a introducir tu contraseña.
 error_format|Este archivo no es una clave de Entity.
+error_file_read|No se pudo leer el archivo.
 error_node|No se pudo conectar con el servidor. Inténtalo de nuevo.
 key_saved|Clave guardada
 password_changed|Contraseña cambiada. Se cerró la sesión en los demás dispositivos.

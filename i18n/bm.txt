@@ -92,6 +92,7 @@ error_no_password|Nin jatebɔsɛbɛn tɛ ni daɲɛ dogolen ye nin sɛriwɛri kan
 error_wrong_key|Nin kile ye jatebɔsɛbɛn wɛrɛ ta ye.
 error_expired|Donni mɛnna kosɛbɛ. I ka daɲɛ dogolen sɛbɛn tugun.
 error_format|Nin fisiye tɛ Entity kile ye.
+error_file_read|A ma se ka fisiye kalan.
 error_node|Sɛriwɛri ma se ka sɔrɔ. A lajɛ tugun.
 key_saved|Kile maralen don
 password_changed|Daɲɛ dogolen yɛlɛmana. Minɛn wɛrɛw bɔra.

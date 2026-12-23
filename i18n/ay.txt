@@ -92,6 +92,7 @@ error_no_password|Aka cuentax janiw aka servidoran contraseñanïkiti. Nayraqat 
 error_wrong_key|Aka llavex yaqha cuentankiwa.
 error_expired|Mantañax walja pachaw apasi. Contraseñam mayampi qillqt’am.
 error_format|Aka archivox janiw Entity llavekiti.
+error_file_read|Janiw archivo uñakipt’añjamäkiti.
 error_node|Servidorar janiw puriñjamäkiti. Mayampi yant’am.
 key_saved|Llavex imatawa
 password_changed|Contraseñax mayjt’ayatawa. Yaqha aparatonakax mistuyatawa.

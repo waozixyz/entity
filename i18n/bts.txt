@@ -92,6 +92,7 @@ error_no_password|Akun on lape dong sandi i server on. Bahen ma parlobei.
 error_wrong_key|Kunci on punya ni akun na legan.
 error_expired|Masuk ai lambat tumang. Bahen ma use sandimu.
 error_format|File on lang kunci Entity.
+error_file_read|Lang boi mambasa file ai.
 error_node|Server lang tarjangkau. Coba ma use.
 key_saved|Kunci domma isimpan
 password_changed|Sandi domma igantih. Perangkat na legan domma ipakaluar.

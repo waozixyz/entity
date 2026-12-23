@@ -92,6 +92,7 @@ error_no_password|एह खाता के एह सर्वर पर अ�
 error_wrong_key|ई चाभी कवनो दोसर खाता के ह।
 error_expired|साइन इन में बहुत देर लाग गइल। आपन पासवर्ड फेर से डालीं।
 error_format|ई फाइल Entity चाभी ना ह।
+error_file_read|फाइल ना पढ़ पावल।
 error_node|सर्वर तक ना पहुँचल जा सकल। फेर से कोसिस करीं।
 key_saved|चाभी बचा लिहल गइल
 password_changed|पासवर्ड बदल गइल। दोसर डिवाइस साइन आउट हो गइलें।

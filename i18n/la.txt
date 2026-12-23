@@ -92,6 +92,7 @@ error_no_password|Haec ratio nondum tesseram in hoc ministro habet. Primum unam 
 error_wrong_key|Haec clavis ad aliam rationem pertinet.
 error_expired|Aditus nimis diu duravit. Tesseram tuam iterum inscribe.
 error_format|Haec lima clavis Entity non est.
+error_file_read|Lima legi non potuit.
 error_node|Minister attingi non potuit. Iterum conare.
 key_saved|Clavis servata
 password_changed|Tessera mutata. Alia instrumenta exierunt.

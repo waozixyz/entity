@@ -92,6 +92,7 @@ error_no_password|He account hian he server-ah hian password a la nei lo. A hmas
 error_wrong_key|He key hi account dang ta a ni.
 error_expired|Lûtna hian hun a rei lutuk. I password ziak leh rawh.
 error_format|He file hi Entity key a ni lo.
+error_file_read|File a chhiar thei lo.
 error_node|Server a pan theih loh. Ti leh rawh.
 key_saved|Key save a ni ta
 password_changed|Password thlak a ni ta. Device dangte chu chhuah tîr an ni ta.

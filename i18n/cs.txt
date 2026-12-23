@@ -92,6 +92,7 @@ error_no_password|Tento účet zatím nemá na tomto serveru heslo. Nejdřív ho
 error_wrong_key|Tento klíč patří k jinému účtu.
 error_expired|Přihlášení trvalo příliš dlouho. Zadejte heslo znovu.
 error_format|Tento soubor není klíč Entity.
+error_file_read|Soubor se nepodařilo načíst.
 error_node|Server není dostupný. Zkuste to znovu.
 key_saved|Klíč uložen
 password_changed|Heslo změněno. Ostatní zařízení byla odhlášena.

@@ -92,6 +92,7 @@ error_no_password|Akaunti man pud pe ki nying me donyo i server man. Yub acel mu
 error_wrong_key|Kii man obedo pa akaunti mukene.
 error_expired|Donyo ogik kare malac twatwal. Ket nying me donyo ni doki.
 error_format|Fail man pe obedo kii me Entity.
+error_file_read|Pe atwero kwano fail.
 error_node|Pe ki twero nongo server. Tem doki.
 key_saved|Ki gwoko kii
 password_changed|Ki loko nying me donyo. Jami mukene ki kwanyo woko.

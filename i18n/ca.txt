@@ -92,6 +92,7 @@ error_no_password|Aquest compte encara no té contrasenya en aquest servidor. Cr
 error_wrong_key|Aquesta clau pertany a un altre compte.
 error_expired|L'inici de sessió ha trigat massa. Torna a introduir la contrasenya.
 error_format|Aquest fitxer no és una clau d'Entity.
+error_file_read|No s'ha pogut llegir el fitxer.
 error_node|No s'ha pogut contactar amb el servidor. Torna-ho a provar.
 key_saved|Clau desada
 password_changed|Contrasenya canviada. S'ha tancat la sessió als altres dispositius.

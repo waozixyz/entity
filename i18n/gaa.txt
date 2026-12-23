@@ -92,6 +92,7 @@ error_no_password|Akɔntaabuu nɛɛ bɛ paswɛd yɛ sɛva nɛɛ nɔ kɛbɔ. Fee 
 error_wrong_key|Safi nɛɛ ji akɔntaabuu kroko nɔ.
 error_expired|Bote mli lɛ he gbɛ waa. Ŋma o-paswɛd lɛ ekoŋŋ.
 error_format|Faili nɛɛ jeee Entity safi.
+error_file_read|Enyɛɛɛ ekane faili lɛ.
 error_node|Anyɛɛɛ ashɛɛɛ sɛva lɛ. Kaa ekoŋŋ.
 key_saved|Akpɔ̃ɔ safi lɛ
 password_changed|Atsake paswɛd lɛ. Nɔ krokomɛi lɛ eje kpo.

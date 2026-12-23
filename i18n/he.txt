@@ -92,6 +92,7 @@ error_no_password|לחשבון הזה עדיין אין סיסמה בשרת הז
 error_wrong_key|המפתח הזה שייך לחשבון אחר.
 error_expired|ההתחברות נמשכה זמן רב מדי. הזן שוב את הסיסמה.
 error_format|הקובץ הזה אינו מפתח של Entity.
+error_file_read|לא ניתן היה לקרוא את הקובץ.
 error_node|לא ניתן להגיע לשרת. נסה שוב.
 key_saved|המפתח נשמר
 password_changed|הסיסמה שונתה. מכשירים אחרים נותקו.

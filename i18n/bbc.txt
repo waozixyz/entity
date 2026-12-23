@@ -92,6 +92,7 @@ error_no_password|Dang dope adong hata sandi ni akun on di server on. Bahen ma j
 error_wrong_key|Kunci on punya ni akun na asing.
 error_expired|Leleng hian masuk. Bahen ma muse hata sandim.
 error_format|File on ndada kunci Entity.
+error_file_read|Ndang boi manjaha file.
 error_node|Ndang tarjangkau server. Coba ma muse.
 key_saved|Nunga disimpan kunci
 password_changed|Nunga diganti hata sandi. Perangkat na asing nunga dipakaluar.

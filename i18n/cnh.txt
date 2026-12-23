@@ -92,6 +92,7 @@ error_no_password|Hi account nih hi server ah password a ngei rih lo. A hmasa bi
 error_wrong_key|Hi key hi account dang ta a si.
 error_expired|Luhnak nih caan a sau tuk. Na password tial tthan.
 error_format|Hi file hi Entity key a si lo.
+error_file_read|File rel khawh a si lo.
 error_node|Server phan khawh a si lo. Zuam tthan.
 key_saved|Key khumh a si cang
 password_changed|Password thlen a si cang. Device dang pawl chuahter an si cang.
