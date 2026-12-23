@@ -47,7 +47,6 @@ import "ziran/mui/navigation.css";
 import "ziran/mui/layout.css";
 import "ziran/mui/progress.css";
 import "ziran/mui/accordion.css";
-import "ziran/mui/platform.css";
 import "../profile/profile.css";
 
 const buildProfile = native("entity.profile") as (controls: unknown) => Element;
