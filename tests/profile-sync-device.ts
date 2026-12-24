@@ -149,7 +149,7 @@ export function main(): void {
     const after = store.read();
     check(after.ok, "read offline edit");
     if (after.ok) {
-      const previous = Math.max(before.value.identity_changed, before.value.nodes_changed, before.value.language_changed);
+      const previous = Math.max(before.value.identity_changed, before.value.nodes_changed, before.value.language_changed, before.value.profile_changed ?? 0);
       check(after.value.identity_changed >= Math.max(started, previous + 1) &&
         after.value.identity_changed <= Math.max(Date.now(), previous + 1), "local store monotonic clock");
       const appearance = store.choose({ ...after.value, picture_kind: 0, abstract_picture: control.picture }, Date.now());
@@ -181,12 +181,14 @@ export function main(): void {
   const current = store.read();
   check(current.ok, "result profile");
   if (!current.ok) return;
-  // Check both a running clock and a clock rollback against the released rule.
+  // A joined record can be newer than either peer’s individual fields.
+  const previous = Math.max(current.value.identity_changed, current.value.nodes_changed,
+    current.value.language_changed, current.value.profile_changed ?? 0);
   for (const time of [current.value.identity_changed + 100, current.value.identity_changed - 100]) {
     const next = copyProfile(current.value);
     next.name = current.value.name + "!";
     stampProfile(current.value, next, time);
-    check(next.identity_changed === Math.max(time, Math.max(current.value.identity_changed, current.value.nodes_changed, current.value.language_changed) + 1), "max(now, previous+1)");
+    check(next.identity_changed === Math.max(time, previous + 1), "max(now, previous+1)");
   }
   const readyAfter = profileLanguageReady();
   const other = createKeys(provider);
