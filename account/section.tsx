@@ -84,6 +84,7 @@ const pinIcon = "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M9 16h.01M12 16h.01M15 16h
 export function AccountSection(props: {
   locale: () => number;
   heading?: boolean;
+  appName?: string;
   actions?: Element;
 }) {
   const ready = () => accountStatus.value === "ok";
@@ -282,7 +283,7 @@ export function AccountSection(props: {
           <p className="entity-account-note">{t(props.locale(), "export_note")}</p>
         </div>
       </div>
-      <ServerDialog locale={props.locale} />
+      <ServerDialog locale={props.locale} appName={props.appName} />
       <Snackbar
         id="entity-account-notice"
         open={() => accountNotice.value !== ""}

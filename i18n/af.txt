@@ -62,7 +62,7 @@ hide_password|Versteek wagwoord
 need_key_title|Bring jou privaat sleutel
 need_key_message|Wagwoord aanvaar. Voer jou sleutel in om jou data op hierdie toestel oop te maak.
 back_to_sign_in|Terug na aanmelding
-import_choose|Kies jou Entity-sleutellêer.
+import_choose|Kies jou %s-sleutellêer.
 import_file|Gekose lêer
 import_confirm|Gebruik hierdie sleutel
 key_file_password|Lêerwagwoord
@@ -91,7 +91,7 @@ error_password_exists|Hierdie rekening het reeds 'n wagwoord op hierdie bediener
 error_no_password|Hierdie rekening het nog nie 'n wagwoord op hierdie bediener nie. Skep eers een.
 error_wrong_key|Hierdie sleutel behoort aan 'n ander rekening.
 error_expired|Die aanmelding het te lank geneem. Voer jou wagwoord weer in.
-error_format|Hierdie lêer is nie 'n Entity-sleutel nie.
+error_format|Hierdie lêer is nie 'n %s-sleutel nie.
 error_file_read|Kon nie die lêer lees nie.
 error_node|Die bediener kon nie bereik word nie. Probeer weer.
 key_saved|Sleutel gestoor
@@ -107,8 +107,11 @@ pin_on|Aan
 pin_off_state|Af
 pin_setup_title|Stel toestel-PIN
 pin_change_title|Verander toestel-PIN
-unlock_title|Ontsluit Entity
-pin_intro|Ontsluit Entity op hierdie toestel. Ná 5 verkeerde PIN'e het hierdie toestel weer jou sleutellêer nodig.
+unlock_title|Ontsluit %s
+pin_intro|Ontsluit %s op hierdie toestel.
+pin_limit|Wrong PIN limit
+pin_limit_note|Ná %s verkeerde PIN'e het hierdie toestel weer jou sleutellêer nodig.
+error_pin_unlimited|Verkeerde PIN.
 pin|PIN
 pin_confirm|Bevestig PIN
 pin_current|Huidige PIN

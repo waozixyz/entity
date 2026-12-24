@@ -62,7 +62,7 @@ hide_password|Password thup rawh
 need_key_title|I key thup kha rawn keng rawh
 need_key_message|Password pawm a ni. He device-ah hian i data hawn turin i key kha lak lût rawh.
 back_to_sign_in|Lût lehna-ah kîr leh rawh
-import_choose|I Entity key file thlang rawh.
+import_choose|I %s key file thlang rawh.
 import_file|File thlan
 import_confirm|He key hi hmang rawh
 key_file_password|File hawnna password
@@ -91,7 +91,7 @@ error_password_exists|He account hian he server-ah hian password a nei tawh. A a
 error_no_password|He account hian he server-ah hian password a la nei lo. A hmasain pakhat siam rawh.
 error_wrong_key|He key hi account dang ta a ni.
 error_expired|Lûtna hian hun a rei lutuk. I password ziak leh rawh.
-error_format|He file hi Entity key a ni lo.
+error_format|He file hi %s key a ni lo.
 error_file_read|File a chhiar thei lo.
 error_node|Server a pan theih loh. Ti leh rawh.
 key_saved|Key save a ni ta
@@ -107,8 +107,11 @@ pin_on|On
 pin_off_state|Off
 pin_setup_title|Device PIN siam rawh
 pin_change_title|Device PIN thlak rawh
-unlock_title|Entity hawng rawh
-pin_intro|He device-ah hian Entity a hawng thin. PIN dik lo 5 hnuah chuan he device hian i key file a mamawh leh ang.
+unlock_title|%s hawng rawh
+pin_intro|He device-ah hian %s a hawng thin.
+pin_limit|Wrong PIN limit
+pin_limit_note|PIN dik lo %s hnuah chuan he device hian i key file a mamawh leh ang.
+error_pin_unlimited|PIN a dik lo.
 pin|PIN
 pin_confirm|PIN nemnghet rawh
 pin_current|Tûna PIN

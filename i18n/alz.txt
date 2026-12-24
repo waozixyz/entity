@@ -62,7 +62,7 @@ hide_password|Kan lanyuth
 need_key_title|Kel cik peri ma mungu
 need_key_message|Jumaku lanyuth. Kel cik peri kara iyab lembe peri i jamtic maeni.
 back_to_sign_in|Dok i donjo
-import_choose|Yer fail pa cik peri pa Entity.
+import_choose|Yer fail pa cik peri pa %s.
 import_file|Fail ma juyero
 import_confirm|Tii ki cik maeni
 key_file_password|Lanyuth pa fail
@@ -91,7 +91,7 @@ error_password_exists|Akaunti maeni dong ni ki lanyuth i server maeni. Donj ama.
 error_no_password|Akaunti maeni nwang' ni ngo ki lanyuth i server maeni. Cak acel con.
 error_wrong_key|Cik maeni mbe pa akaunti mukune.
 error_expired|Donjo ugam kawang' malac tutwal. Ket lanyuth peri kendo.
-error_format|Fail maeni ni ngo cik pa Entity.
+error_format|Fail maeni ni ngo cik pa %s.
 error_file_read|Acopo kwanu ngo fail.
 error_node|Juromo ngo nwang'o server. Tem kendo.
 key_saved|Jugwoko cik
@@ -107,8 +107,11 @@ pin_on|Ni i tic
 pin_off_state|Ni ngo i tic
 pin_setup_title|Ket PIN pa jamtic
 pin_change_title|Lok PIN pa jamtic
-unlock_title|Yab Entity
-pin_intro|Yabo Entity i jamtic maeni. I ng'eye PIN ma ber ngo 5, jamtic maeni bimito fail pa cik peri kendo.
+unlock_title|Yab %s
+pin_intro|Yabo %s i jamtic maeni.
+pin_limit|Wrong PIN limit
+pin_limit_note|I ng'eye PIN ma ber ngo %s, jamtic maeni bimito fail pa cik peri kendo.
+error_pin_unlimited|PIN ber ngo.
 pin|PIN
 pin_confirm|Yik PIN
 pin_current|PIN ma nindo maeni

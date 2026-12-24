@@ -62,7 +62,7 @@ hide_password|পাছৱৰ্ড লুকুৱাওক
 need_key_title|আপোনাৰ ব্যক্তিগত কি আনক
 need_key_message|পাছৱৰ্ড গ্ৰহণ কৰা হ'ল। এই ডিভাইচত আপোনাৰ ডেটা খুলিবলৈ আপোনাৰ কি আমদানি কৰক।
 back_to_sign_in|ছাইন ইনলৈ উভতি যাওক
-import_choose|আপোনাৰ Entity কি ফাইল বাছক।
+import_choose|আপোনাৰ %s কি ফাইল বাছক।
 import_file|বাছনি কৰা ফাইল
 import_confirm|এই কি ব্যৱহাৰ কৰক
 key_file_password|ফাইলৰ পাছৱৰ্ড
@@ -91,7 +91,7 @@ error_password_exists|এই একাউণ্টৰ এই ছাৰ্ভা�
 error_no_password|এই একাউণ্টৰ এই ছাৰ্ভাৰত এতিয়াও পাছৱৰ্ড নাই। প্ৰথমে এটা সৃষ্টি কৰক।
 error_wrong_key|এই কি আন এটা একাউণ্টৰ।
 error_expired|ছাইন ইনত বহুত সময় লাগিল। আপোনাৰ পাছৱৰ্ড পুনৰ দিয়ক।
-error_format|এই ফাইলটো Entity কি নহয়।
+error_format|এই ফাইলটো %s কি নহয়।
 error_file_read|ফাইলটো পঢ়িব পৰা নগ'ল।
 error_node|ছাৰ্ভাৰলৈ সংযোগ কৰিব পৰা নগ'ল। পুনৰ চেষ্টা কৰক।
 key_saved|কি সংৰক্ষণ কৰা হ'ল
@@ -107,8 +107,11 @@ pin_on|অন
 pin_off_state|অফ
 pin_setup_title|ডিভাইচ পিন ছেট কৰক
 pin_change_title|ডিভাইচ পিন সলনি কৰক
-unlock_title|Entity আনলক কৰক
-pin_intro|এই ডিভাইচত Entity আনলক কৰে। 5 বাৰ ভুল পিনৰ পিছত এই ডিভাইচক পুনৰ আপোনাৰ কি ফাইল লাগিব।
+unlock_title|%s আনলক কৰক
+pin_intro|এই ডিভাইচত %s আনলক কৰে।
+pin_limit|Wrong PIN limit
+pin_limit_note|%s বাৰ ভুল পিনৰ পিছত এই ডিভাইচক পুনৰ আপোনাৰ কি ফাইল লাগিব।
+error_pin_unlimited|ভুল পিন।
 pin|পিন
 pin_confirm|পিন নিশ্চিত কৰক
 pin_current|বৰ্তমানৰ পিন

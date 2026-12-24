@@ -62,7 +62,7 @@ hide_password|Piilota salasana
 need_key_title|Tuo yksityinen avaimesi
 need_key_message|Salasana hyväksytty. Tuo avaimesi, jotta voit avata tietosi tällä laitteella.
 back_to_sign_in|Takaisin kirjautumiseen
-import_choose|Valitse Entity-avaintiedostosi.
+import_choose|Valitse %s-avaintiedostosi.
 import_file|Valittu tiedosto
 import_confirm|Käytä tätä avainta
 key_file_password|Tiedoston salasana
@@ -91,7 +91,7 @@ error_password_exists|Tällä tilillä on jo salasana tällä palvelimella. Kirj
 error_no_password|Tällä tilillä ei ole vielä salasanaa tällä palvelimella. Luo se ensin.
 error_wrong_key|Tämä avain kuuluu toiselle tilille.
 error_expired|Kirjautuminen kesti liian kauan. Anna salasanasi uudelleen.
-error_format|Tämä tiedosto ei ole Entity-avain.
+error_format|Tämä tiedosto ei ole %s-avain.
 error_file_read|Tiedostoa ei voitu lukea.
 error_node|Palvelimeen ei saatu yhteyttä. Yritä uudelleen.
 key_saved|Avain tallennettu
@@ -107,8 +107,11 @@ pin_on|Päällä
 pin_off_state|Pois
 pin_setup_title|Aseta laitteen PIN-koodi
 pin_change_title|Vaihda laitteen PIN-koodi
-unlock_title|Avaa Entity
-pin_intro|Avaa Entityn lukituksen tällä laitteella. Viiden väärän PIN-koodin jälkeen laite tarvitsee taas avaintiedostosi.
+unlock_title|Avaa %s
+pin_intro|Avaa %sn lukituksen tällä laitteella.
+pin_limit|Virheellisten PIN-koodien raja
+pin_limit_note|%s väärän PIN-koodin jälkeen laite tarvitsee taas avaintiedostosi.
+error_pin_unlimited|Väärä PIN-koodi.
 pin|PIN-koodi
 pin_confirm|Vahvista PIN-koodi
 pin_current|Nykyinen PIN-koodi

@@ -62,7 +62,7 @@ hide_password|Паролде йәшереү
 need_key_title|Шәхси асҡысығыҙҙы алып килегеҙ
 need_key_message|Пароль ҡабул ителде. Был ҡоролмала мәғлүмәттәрегеҙҙе асыу өсөн асҡысығыҙҙы импортлағыҙ.
 back_to_sign_in|Инеүгә кире ҡайтыу
-import_choose|Entity асҡыс файлығыҙҙы һайлағыҙ.
+import_choose|%s асҡыс файлығыҙҙы һайлағыҙ.
 import_file|Һайланған файл
 import_confirm|Был асҡысты ҡулланыу
 key_file_password|Файл пароле
@@ -91,7 +91,7 @@ error_password_exists|Был иҫәп яҙмаһының был серверҙа
 error_no_password|Был иҫәп яҙмаһының был серверҙа әлегә пароле юҡ. Башта уны булдырығыҙ.
 error_wrong_key|Был асҡыс башҡа иҫәп яҙмаһына ҡарай.
 error_expired|Инеү бик оҙаҡҡа һуҙылды. Паролегеҙҙе ҡабаттан индерегеҙ.
-error_format|Был файл Entity асҡысы түгел.
+error_format|Был файл %s асҡысы түгел.
 error_file_read|Файлды уҡый алманы.
 error_node|Серверға тоташып булманы. Ҡабатлап ҡарағыҙ.
 key_saved|Асҡыс һаҡланды
@@ -107,8 +107,11 @@ pin_on|Ҡабыҙылған
 pin_off_state|Һүндерелгән
 pin_setup_title|Ҡоролма PIN-кодын ҡуйыу
 pin_change_title|Ҡоролма PIN-кодын үҙгәртеү
-unlock_title|Entity йоҙағын асыу
-pin_intro|Был ҡоролмала Entity йоҙағын аса. 5 хаталы PIN-кодтан һуң был ҡоролмаға асҡыс файлығыҙ яңынан кәрәк буласаҡ.
+unlock_title|%s йоҙағын асыу
+pin_intro|Был ҡоролмала %s йоҙағын аса.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s хаталы PIN-кодтан һуң был ҡоролмаға асҡыс файлығыҙ яңынан кәрәк буласаҡ.
+error_pin_unlimited|PIN-код хаталы.
 pin|PIN-код
 pin_confirm|PIN-кодты раҫлау
 pin_current|Хәҙерге PIN-код

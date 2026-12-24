@@ -62,7 +62,7 @@ hide_password|ಪಾಸ್ವರ್ಡ್ ಮರೆಮಾಡಿ
 need_key_title|ನಿಮ್ಮ ಖಾಸಗಿ ಕೀ ತನ್ನಿ
 need_key_message|ಪಾಸ್ವರ್ಡ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ. ಈ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಡೇಟಾ ತೆರೆಯಲು ನಿಮ್ಮ ಕೀ ಆಮದು ಮಾಡಿ.
 back_to_sign_in|ಸೈನ್ ಇನ್‌ಗೆ ಹಿಂತಿರುಗಿ
-import_choose|ನಿಮ್ಮ Entity ಕೀ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.
+import_choose|ನಿಮ್ಮ %s ಕೀ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.
 import_file|ಆಯ್ಕೆಮಾಡಿದ ಫೈಲ್
 import_confirm|ಈ ಕೀ ಬಳಸಿ
 key_file_password|ಫೈಲ್ ಪಾಸ್ವರ್ಡ್
@@ -91,7 +91,7 @@ error_password_exists|ಈ ಖಾತೆಗೆ ಈ ಸರ್ವರ್‌ನಲ್�
 error_no_password|ಈ ಖಾತೆಗೆ ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಇನ್ನೂ ಪಾಸ್ವರ್ಡ್ ಇಲ್ಲ. ಮೊದಲು ಒಂದನ್ನು ರಚಿಸಿ.
 error_wrong_key|ಈ ಕೀ ಬೇರೆ ಖಾತೆಗೆ ಸೇರಿದೆ.
 error_expired|ಸೈನ್ ಇನ್‌ಗೆ ತುಂಬಾ ಸಮಯ ಹಿಡಿಯಿತು. ನಿಮ್ಮ ಪಾಸ್ವರ್ಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ.
-error_format|ಈ ಫೈಲ್ Entity ಕೀ ಅಲ್ಲ.
+error_format|ಈ ಫೈಲ್ %s ಕೀ ಅಲ್ಲ.
 error_file_read|ಫೈಲ್ ಅನ್ನು ಓದಲಾಗಲಿಲ್ಲ.
 error_node|ಸರ್ವರ್ ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
 key_saved|ಕೀ ಉಳಿಸಲಾಗಿದೆ
@@ -107,8 +107,11 @@ pin_on|ಆನ್
 pin_off_state|ಆಫ್
 pin_setup_title|ಸಾಧನದ PIN ಹೊಂದಿಸಿ
 pin_change_title|ಸಾಧನದ PIN ಬದಲಿಸಿ
-unlock_title|Entity ಅನ್‌ಲಾಕ್ ಮಾಡಿ
-pin_intro|ಈ ಸಾಧನದಲ್ಲಿ Entity ಅನ್‌ಲಾಕ್ ಮಾಡುತ್ತದೆ. 5 ತಪ್ಪು PIN ಗಳ ನಂತರ ಈ ಸಾಧನಕ್ಕೆ ಮತ್ತೆ ನಿಮ್ಮ ಕೀ ಫೈಲ್ ಬೇಕಾಗುತ್ತದೆ.
+unlock_title|%s ಅನ್‌ಲಾಕ್ ಮಾಡಿ
+pin_intro|ಈ ಸಾಧನದಲ್ಲಿ %s ಅನ್‌ಲಾಕ್ ಮಾಡುತ್ತದೆ.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s ತಪ್ಪು PIN ಗಳ ನಂತರ ಈ ಸಾಧನಕ್ಕೆ ಮತ್ತೆ ನಿಮ್ಮ ಕೀ ಫೈಲ್ ಬೇಕಾಗುತ್ತದೆ.
+error_pin_unlimited|ತಪ್ಪು PIN.
 pin|PIN
 pin_confirm|PIN ದೃಢೀಕರಿಸಿ
 pin_current|ಪ್ರಸ್ತುತ PIN

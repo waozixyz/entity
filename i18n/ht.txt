@@ -62,7 +62,7 @@ hide_password|Kache modpas la
 need_key_title|Pote kle prive ou
 need_key_message|Modpas la aksepte. Enpòte kle ou pou louvri done ou sou aparèy sa a.
 back_to_sign_in|Retounen nan koneksyon
-import_choose|Chwazi fichye kle Entity ou.
+import_choose|Chwazi fichye kle %s ou.
 import_file|Fichye ou chwazi a
 import_confirm|Sèvi ak kle sa a
 key_file_password|Modpas fichye a
@@ -91,7 +91,7 @@ error_password_exists|Kont sa a gen yon modpas sou sèvè sa a deja. Konekte pit
 error_no_password|Kont sa a poko gen modpas sou sèvè sa a. Kreye youn anvan.
 error_wrong_key|Kle sa a se pou yon lòt kont.
 error_expired|Koneksyon an pran twòp tan. Antre modpas ou ankò.
-error_format|Fichye sa a se pa yon kle Entity.
+error_format|Fichye sa a se pa yon kle %s.
 error_file_read|Pa t 'kapab li fichye a.
 error_node|Nou pa t ka jwenn sèvè a. Eseye ankò.
 key_saved|Kle a sove
@@ -107,8 +107,11 @@ pin_on|Aktive
 pin_off_state|Dezaktive
 pin_setup_title|Mete PIN aparèy la
 pin_change_title|Chanje PIN aparèy la
-unlock_title|Debloke Entity
-pin_intro|Li debloke Entity sou aparèy sa a. Apre 5 move PIN, aparèy sa a ap bezwen fichye kle ou ankò.
+unlock_title|Debloke %s
+pin_intro|Li debloke %s sou aparèy sa a.
+pin_limit|Wrong PIN limit
+pin_limit_note|Apre %s move PIN, aparèy sa a ap bezwen fichye kle ou ankò.
+error_pin_unlimited|Move PIN.
 pin|PIN
 pin_confirm|Konfime PIN
 pin_current|PIN aktyèl

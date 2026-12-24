@@ -62,7 +62,7 @@ hide_password|Tesseram cela
 need_key_title|Affer clavem tuam privatam
 need_key_message|Tessera accepta. Clavem tuam importa ut data tua in hoc instrumento aperias.
 back_to_sign_in|Redi ad aditum
-import_choose|Elige limam clavis Entity tuam.
+import_choose|Elige limam clavis %s tuam.
 import_file|Lima electa
 import_confirm|Hac clave utere
 key_file_password|Tessera limae
@@ -91,7 +91,7 @@ error_password_exists|Haec ratio iam tesseram in hoc ministro habet. Potius init
 error_no_password|Haec ratio nondum tesseram in hoc ministro habet. Primum unam crea.
 error_wrong_key|Haec clavis ad aliam rationem pertinet.
 error_expired|Aditus nimis diu duravit. Tesseram tuam iterum inscribe.
-error_format|Haec lima clavis Entity non est.
+error_format|Haec lima clavis %s non est.
 error_file_read|Lima legi non potuit.
 error_node|Minister attingi non potuit. Iterum conare.
 key_saved|Clavis servata
@@ -107,8 +107,11 @@ pin_on|Activum
 pin_off_state|Inactivum
 pin_setup_title|PIN instrumenti constitue
 pin_change_title|PIN instrumenti muta
-unlock_title|Entity resera
-pin_intro|Entity in hoc instrumento reserat. Post 5 PIN falsos, hoc instrumentum limam clavis tuam iterum requiret.
+unlock_title|%s resera
+pin_intro|%s in hoc instrumento reserat.
+pin_limit|Wrong PIN limit
+pin_limit_note|Post %s PIN falsos, hoc instrumentum limam clavis tuam iterum requiret.
+error_pin_unlimited|PIN falsus.
 pin|PIN
 pin_confirm|PIN confirma
 pin_current|PIN hodiernus

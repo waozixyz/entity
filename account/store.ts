@@ -15,7 +15,6 @@ import type { PinRecord } from "./pin";
 import {
   lockText,
   lockedOwner,
-  pinAttempts,
   pinFile,
   pinMatches,
   pinText,
@@ -50,6 +49,7 @@ export interface PinState {
   /** The identity the device PIN protects, or "" when no PIN is set. */
   owner: string;
   failures: number;
+  limit: number;
   /** True when this process has the PIN-protected key unlocked. */
   unlocked: boolean;
   /** False until the device keystore answers; no PIN without it. */
@@ -139,10 +139,10 @@ export interface AccountStore {
   retained: (owner: string) => Recovery | undefined;
   pin: () => PinState;
   /** Sets the device PIN for the selected, unlocked identity. */
-  setPin: (expectedOwner: string, pin: string) => AccountOperation;
-  /** Checks the PIN; five wrong answers remove the protected key. */
+  setPin: (expectedOwner: string, pin: string, limit?: number) => AccountOperation;
+  /** Checks the PIN and applies the device’s optional recovery limit. */
   unlock: (pin: string) => AccountOperation;
-  changePin: (current: string, next: string) => AccountOperation;
+  changePin: (current: string, next: string, limit?: number) => AccountOperation;
   disablePin: (pin: string) => AccountOperation;
   /** Forgotten PIN: the owner's key file replaces the protected key. */
   recoverPin: (recovery: Recovery) => AccountOperation;
@@ -718,12 +718,13 @@ export function accountStore(
     return {
       owner,
       failures: pinned === undefined ? 0 : pinned.failures,
+      limit: pinned?.limit ?? 0,
       unlocked: owner !== "" && verified === owner,
       available: vault !== undefined && vault.ready()
     };
   }
 
-  function setPin(expectedOwner: string, next: string): AccountOperation {
+  function setPin(expectedOwner: string, next: string, limit = 0): AccountOperation {
     const current = readSelection();
     if (!current.ok) {
       return rejectedAccount(current.error);
@@ -738,7 +739,7 @@ export function accountStore(
     if (vault === undefined || !validPin(next) || (pinned.owner !== "" && pinned.owner !== expectedOwner)) {
       return rejectedAccount(validPin(next) ? "device" : "pin-format");
     }
-    const record = pinText(expectedOwner, next, 0, vault);
+    const record = pinText(expectedOwner, next, limit, vault);
     const locked = lockText({ keys: current.keys, context: current.context }, vault);
     if (record === undefined || locked === undefined) {
       return rejectedAccount("device");
@@ -768,7 +769,7 @@ export function accountStore(
     const owner = counted.owner;
     verified = "";
     unlocked = undefined;
-    if (counted.failures < pinAttempts) {
+    if (!counted.limit || counted.failures < counted.limit) {
       return { poll: () => ({ ok: false, error: "pin" }) };
     }
     const steps: (() => DocumentWrite | undefined)[] = [];
@@ -797,7 +798,7 @@ export function accountStore(
     entered: string,
     matched: (counted: PinRecord) => AccountOperation
   ): AccountOperation {
-    if (pinned.failures >= pinAttempts) {
+    if (pinned.limit && pinned.failures >= pinned.limit) {
       return wrongPin(pinned);
     }
     const failures = pinned.failures + 1;
@@ -848,7 +849,7 @@ export function accountStore(
     );
   }
 
-  function changePin(entered: string, next: string): AccountOperation {
+  function changePin(entered: string, next: string, limit?: number): AccountOperation {
     const pinned = readPin(storage, vault);
     if (pinned === undefined) {
       return rejectedAccount("read");
@@ -859,7 +860,7 @@ export function accountStore(
     if (!validPin(next)) {
       return rejectedAccount("pin-format");
     }
-    const record = pinText(pinned.owner, next, 0, vault);
+    const record = pinText(pinned.owner, next, limit ?? pinned.limit, vault);
     if (record === undefined) {
       return rejectedAccount("device");
     }

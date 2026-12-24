@@ -62,7 +62,7 @@ hide_password|Umpetin kata sandi
 need_key_title|Bawa kunci pribadi lu
 need_key_message|Kata sandinya diterima. Impor kunci lu buat buka data lu di perangkat ini.
 back_to_sign_in|Balik ke masuk
-import_choose|Pilih file kunci Entity lu.
+import_choose|Pilih file kunci %s lu.
 import_file|File yang dipilih
 import_confirm|Pake kunci ini
 key_file_password|Kata sandi file
@@ -91,7 +91,7 @@ error_password_exists|Akun ini udah punya kata sandi di server ini. Masuk aja.
 error_no_password|Akun ini belon punya kata sandi di server ini. Bikin dulu.
 error_wrong_key|Kunci ini punya akun laen.
 error_expired|Masuknya kelamaan. Masukin kata sandi lu lagi.
-error_format|File ini bukan kunci Entity.
+error_format|File ini bukan kunci %s.
 error_file_read|Gak bisa baca filenya.
 error_node|Servernya kagak bisa dihubungin. Coba lagi.
 key_saved|Kunci udah disimpen
@@ -107,8 +107,11 @@ pin_on|Nyala
 pin_off_state|Mati
 pin_setup_title|Atur PIN perangkat
 pin_change_title|Ganti PIN perangkat
-unlock_title|Buka kunci Entity
-pin_intro|Buka kunci Entity di perangkat ini. Abis 5 kali PIN salah, perangkat ini butuh file kunci lu lagi.
+unlock_title|Buka kunci %s
+pin_intro|Buka kunci %s di perangkat ini.
+pin_limit|Wrong PIN limit
+pin_limit_note|Abis %s kali PIN salah, perangkat ini butuh file kunci lu lagi.
+error_pin_unlimited|PIN salah.
 pin|PIN
 pin_confirm|Konfirmasi PIN
 pin_current|PIN sekarang

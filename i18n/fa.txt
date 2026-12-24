@@ -62,7 +62,7 @@ hide_password|پنهان کردن رمز عبور
 need_key_title|کلید خصوصی خود را بیاورید
 need_key_message|رمز عبور پذیرفته شد. برای باز کردن داده‌هایتان در این دستگاه، کلید خود را وارد کنید.
 back_to_sign_in|بازگشت به ورود
-import_choose|فایل کلید Entity خود را انتخاب کنید.
+import_choose|فایل کلید %s خود را انتخاب کنید.
 import_file|فایل انتخاب‌شده
 import_confirm|استفاده از این کلید
 key_file_password|رمز عبور فایل
@@ -91,7 +91,7 @@ error_password_exists|این حساب از قبل در این سرور رمز ع
 error_no_password|این حساب هنوز در این سرور رمز عبور ندارد. ابتدا یکی بسازید.
 error_wrong_key|این کلید متعلق به حساب دیگری است.
 error_expired|ورود بیش از حد طول کشید. رمز عبور خود را دوباره وارد کنید.
-error_format|این فایل کلید Entity نیست.
+error_format|این فایل کلید %s نیست.
 error_file_read|نمی توان فایل را خواند.
 error_node|دسترسی به سرور ممکن نشد. دوباره تلاش کنید.
 key_saved|کلید ذخیره شد
@@ -107,8 +107,11 @@ pin_on|روشن
 pin_off_state|خاموش
 pin_setup_title|تنظیم پین دستگاه
 pin_change_title|تغییر پین دستگاه
-unlock_title|باز کردن قفل Entity
-pin_intro|قفل Entity را در این دستگاه باز می‌کند. پس از 5 پین نادرست، این دستگاه دوباره به فایل کلید شما نیاز دارد.
+unlock_title|باز کردن قفل %s
+pin_intro|قفل %s را در این دستگاه باز می‌کند.
+pin_limit|حد مجاز ورود پین اشتباه
+pin_limit_note|پس از %s پین نادرست، این دستگاه دوباره به فایل کلید شما نیاز دارد.
+error_pin_unlimited|پین نادرست است.
 pin|پین
 pin_confirm|تأیید پین
 pin_current|پین فعلی

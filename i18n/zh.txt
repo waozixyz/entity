@@ -62,7 +62,7 @@ hide_password|隐藏密码
 need_key_title|请提供你的私钥
 need_key_message|密码已通过。导入你的密钥，即可在此设备上打开你的数据。
 back_to_sign_in|返回登录
-import_choose|选择你的 Entity 密钥文件。
+import_choose|选择你的 %s 密钥文件。
 import_file|已选文件
 import_confirm|使用此密钥
 key_file_password|文件密码
@@ -91,7 +91,7 @@ error_password_exists|此账户在该服务器上已有密码。请直接登录�
 error_no_password|此账户在该服务器上还没有密码。请先创建一个。
 error_wrong_key|此密钥属于其他账户。
 error_expired|登录耗时过长。请重新输入密码。
-error_format|此文件不是 Entity 密钥。
+error_format|此文件不是 %s 密钥。
 error_file_read|无法读取文件。
 error_node|无法连接服务器。请重试。
 key_saved|密钥已保存
@@ -107,8 +107,11 @@ pin_on|开
 pin_off_state|关
 pin_setup_title|设置设备 PIN 码
 pin_change_title|更改设备 PIN 码
-unlock_title|解锁 Entity
-pin_intro|用于在此设备上解锁 Entity。输错 5 次 PIN 码后，此设备将需要你重新导入密钥文件。
+unlock_title|解锁 %s
+pin_intro|用于在此设备上解锁 %s。
+pin_limit|PIN 码错误次数上限
+pin_limit_note|输错 %s 次 PIN 码后，此设备将需要你重新导入密钥文件。
+error_pin_unlimited|PIN 码错误。
 pin|PIN 码
 pin_confirm|确认 PIN 码
 pin_current|当前 PIN 码

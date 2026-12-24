@@ -3,6 +3,7 @@ import type { Picker } from "ziran/files/text";
 import { Snackbar } from "ziran/mui/snackbar";
 import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { t } from "../locale";
+import { pinLimits } from "./pin";
 import { qrDrawing } from "./qr";
 import { accountAction, accountWriting, cancelAccount } from "./state";
 import { signedInAccount } from "./temporary";
@@ -31,13 +32,14 @@ import {
   deletionRunning,
   codeInput,
   disablePin,
-  exportKeyForPin,
-  pinKeySaved,
+  keyReminder,
   downloadKeyAgain,
   forgotPin,
   openPinRecovery,
   pinConfirmInput,
   pinFailures,
+  pinLimit,
+  pinLimitInput,
   pinInput,
   pinNewInput,
   submitPinChange,
@@ -91,7 +93,6 @@ const errorKeys: { [error: string]: string } = {
   "no-password": "error_no_password",
   "wrong-key": "error_wrong_key",
   expired: "error_expired",
-  format: "error_format",
   "file-password": "error_file_password",
   "file-read": "error_file_read",
   "file-write": "save_error",
@@ -107,12 +108,18 @@ const errorKeys: { [error: string]: string } = {
   pair: "error_pair"
 };
 
-function errorText(locale: number, error: string): string {
+function insert(text: string, value: string): string {
+  const at = text.indexOf("%s");
+  return at < 0 ? text : text.slice(0, at) + value + text.slice(at + 2);
+}
+
+function errorText(locale: number, error: string, app: string): string {
+  if (error === "pin-backup") return t(locale, "key_reminder");
+  if (error === "format") return insert(t(locale, "error_format"), app);
   if (error === "pin") {
-    const phrase = t(locale, "error_pin");
-    const left = String(Math.max(0, 5 - pinFailures.value));
-    const at = phrase.indexOf("%s");
-    return at < 0 ? phrase : phrase.slice(0, at) + left + phrase.slice(at + 2);
+    if (!pinLimit.value) return t(locale, "error_pin_unlimited");
+    const left = Math.max(0, pinLimit.value - pinFailures.value);
+    return insert(t(locale, "error_pin"), String(left));
   }
   const key = errorKeys[error];
   return t(locale, key !== undefined ? key : "error_node");
@@ -157,13 +164,22 @@ function PasswordField(props: {
           aria-pressed={revealedField.value === props.id}
           aria-label={t(
             props.locale(),
-            revealedField.value === props.id ? "hide_password" : "show_password"
+            props.numeric ? (revealedField.value === props.id ? "hide" : "show") :
+              (revealedField.value === props.id ? "hide_password" : "show_password")
           )}
           onClick={() => {
             revealedField.value = revealedField.value === props.id ? "" : props.id;
           }}
         >
-          {t(props.locale(), revealedField.value === props.id ? "hide" : "show")}
+          <svg width={22} height={22} viewBox="0 0 24 24" aria-hidden={true}>
+            <path
+              d={revealedField.value === props.id
+                ? "M3 3l18 18M9 5.5a11 11 0 0 1 3-.5c6.5 0 10 7 10 7a18 18 0 0 1-3.1 4.2M6 6.8A18 18 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"
+                : "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0z"}
+              fill="none" stroke="currentColor" stroke-width={1.8}
+              stroke-linecap="round" stroke-linejoin="round"
+            />
+          </svg>
         </button>
       </div>
     </div>
@@ -194,7 +210,7 @@ function TextField(props: {
   );
 }
 
-function title(locale: number): string {
+function title(locale: number, app: string): string {
   const screen = serverScreen.value;
   const keys: { [screen: string]: string } = {
     "sign-in": "sign_in",
@@ -224,7 +240,7 @@ function title(locale: number): string {
       : offered
         ? "sign_in"
         : keys[screen];
-  return t(locale, key !== undefined ? key : "account");
+  return insert(t(locale, key !== undefined ? key : "account"), app);
 }
 
 // The six comparison digits, split in two groups for reading aloud.
@@ -286,7 +302,34 @@ function Comparison(props: { locale: () => number }) {
   );
 }
 
-export function ServerDialog(props: { locale: () => number }) {
+function PinLimitField(props: { id: string; locale: () => number }) {
+  return (
+    <div className="entity-field">
+      <label htmlFor={props.id}>{t(props.locale(), "pin_limit")}</label>
+      <select
+        id={props.id}
+        value={String(pinLimitInput.value)}
+        disabled={serverBusy.value || accountWriting.value}
+        onChange={(value) => { pinLimitInput.value = Number(value); }}
+      >
+        {pinLimits.map((limit) => (
+          <option key={String(limit)} value={String(limit)}>
+            {limit ? String(limit) : t(props.locale(), "pin_off_state")}
+          </option>
+        ))}
+      </select>
+      <p className="entity-field-help" when={pinLimitInput.value > 0 && keyReminder.value}>
+        {t(props.locale(), "key_reminder")} {t(props.locale(), "profile")} › {t(props.locale(), "export_key")}
+      </p>
+      <p className="entity-field-help" when={pinLimitInput.value > 0}>
+        {insert(t(props.locale(), "pin_limit_note"), String(pinLimitInput.value))}
+      </p>
+    </div>
+  );
+}
+
+export function ServerDialog(props: { locale: () => number; appName?: string }) {
+  const app = props.appName ?? "Entity";
   const screen = (name: string) => () => serverScreen.value === name;
   const busy = () => serverBusy.value || accountWriting.value;
   const shown = () => accountAction.value === "server" && serverScreen.value !== "";
@@ -312,14 +355,14 @@ export function ServerDialog(props: { locale: () => number }) {
       <Dialog
         id="entity-server"
         open={shown}
-        label={() => title(props.locale())}
+        label={() => title(props.locale(), app)}
         closeLabel={() => t(props.locale(), "close")}
         onCancel={leaveServer}
         closedby={() => (pairState.value === "" ? "any" : "closerequest")}
         scrollable={true}
         width={() => Math.max(1, Math.min(440, viewport().width - 32))}
       >
-        <h2>{title(props.locale())}</h2>
+        <h2>{title(props.locale(), app)}</h2>
         <p
           className="entity-server-origin"
           when={
@@ -502,7 +545,7 @@ export function ServerDialog(props: { locale: () => number }) {
             when={screen("import")()}
             onSubmit={() => confirmImport()}
           >
-            <p when={importedId.value === ""}>{t(props.locale(), "import_choose")}</p>
+            <p when={importedId.value === ""}>{insert(t(props.locale(), "import_choose"), app)}</p>
             <div
               when={importedId.value !== "" && keyFileName.value !== ""}
               className="entity-server-chosen"
@@ -589,17 +632,7 @@ export function ServerDialog(props: { locale: () => number }) {
             when={screen("pin-setup")()}
             onSubmit={() => submitPinSetup()}
           >
-            <p>{t(props.locale(), "pin_intro")}</p>
-            <button
-              id="entity-pin-export"
-              className="mui-filled"
-              type="button"
-              when={!pinKeySaved.value}
-              disabled={busy()}
-              onClick={() => exportKeyForPin(keyPicker(props.locale(), true))}
-            >
-              {t(props.locale(), "export_key")}
-            </button>
+            <p>{insert(t(props.locale(), "pin_intro"), app)}</p>
             <PasswordField
               id="entity-pin-new"
               label={() => t(props.locale(), "pin")}
@@ -622,6 +655,7 @@ export function ServerDialog(props: { locale: () => number }) {
               autocomplete="off"
               numeric={true}
             />
+            <PinLimitField id="entity-pin-limit" locale={props.locale} />
           </form>
           <form
             id="entity-pin-change-form"
@@ -662,6 +696,7 @@ export function ServerDialog(props: { locale: () => number }) {
               autocomplete="off"
               numeric={true}
             />
+            <PinLimitField id="entity-pin-change-limit" locale={props.locale} />
           </form>
           <button
             id="entity-pin-off"
@@ -939,8 +974,7 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-filled"
             when={screen("pin-setup")()}
             disabled={
-              busy() ||
-              !pinKeySaved.value ||
+              busy() || (pinLimitInput.value > 0 && keyReminder.value) ||
               pinNewInput.value === "" ||
               pinConfirmInput.value === ""
             }
@@ -954,15 +988,15 @@ export function ServerDialog(props: { locale: () => number }) {
             className="mui-filled"
             when={screen("pin-change")()}
             disabled={
-              busy() ||
+              busy() || (pinLimitInput.value > 0 && keyReminder.value) ||
               pinInput.value === "" ||
-              pinNewInput.value === "" ||
-              pinConfirmInput.value === ""
+              ((pinNewInput.value === "" || pinConfirmInput.value === "") &&
+                (pinNewInput.value !== pinConfirmInput.value || pinLimitInput.value === pinLimit.value))
             }
             type="submit"
             form="entity-pin-change-form"
           >
-            {t(props.locale(), "save_pin")}
+            {t(props.locale(), "save")}
           </button>
           <button
             id="entity-pin-forgot"
@@ -1005,7 +1039,7 @@ export function ServerDialog(props: { locale: () => number }) {
       <Snackbar
         id="entity-server-error"
         open={() => accountAction.value === "server" && serverError.value !== ""}
-        message={() => errorText(props.locale(), serverError.value)}
+        message={() => errorText(props.locale(), serverError.value, app)}
         closeLabel={() => t(props.locale(), "close")}
         autoHideDuration={8000}
         onClose={() => {
@@ -1019,12 +1053,12 @@ export function ServerDialog(props: { locale: () => number }) {
       <Dialog
         id="entity-pair-leave"
         open={() => shown() && pairLeaving.value}
-        label={() => title(props.locale())}
+        label={() => title(props.locale(), app)}
         closeLabel={() => t(props.locale(), "close")}
         onCancel={stayPairing}
         width={() => Math.max(1, Math.min(400, viewport().width - 32))}
       >
-        <h2>{title(props.locale())}</h2>
+        <h2>{title(props.locale(), app)}</h2>
         <p>{t(props.locale(), "pair_stop_question")}</p>
         <DialogActions>
           <button id="entity-pair-stop" className="mui-outlined" onClick={closeServer}>

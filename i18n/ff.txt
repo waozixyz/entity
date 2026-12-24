@@ -62,7 +62,7 @@ hide_password|Suuɗ konngol
 need_key_title|Addu coktirgal maa keeriingal
 need_key_message|Konngol jaɓaama. Naatnu coktirgal maa ngam uddude keɓe maa e ndee kaɓirgol.
 back_to_sign_in|Rutto e seŋo
-import_choose|Suɓo fiilde coktirgal maa Entity.
+import_choose|Suɓo fiilde coktirgal maa %s.
 import_file|Fiilde suɓaande
 import_confirm|Huutoro ngal coktirgal
 key_file_password|Konngol fiilde
@@ -91,7 +91,7 @@ error_password_exists|Ndee konte ina jogii konngol e ndee sarwoor gila. Seŋo ta
 error_no_password|Ndee konte jogaaki konngol e ndee sarwoor tawo. Sos gooto adan.
 error_wrong_key|Ngal coktirgal ko ngal konte goɗɗo.
 error_expired|Seŋo ngoo juutii no feewi. Naatnu konngol maa kadi.
-error_format|Ndee fiilde wonaa coktirgal Entity.
+error_format|Ndee fiilde wonaa coktirgal %s.
 error_file_read|Waawaa janngude fiilde ndee.
 error_node|Sarwoor heɓaaka. Eto kadi.
 key_saved|Coktirgal hisnaama
@@ -107,8 +107,11 @@ pin_on|Ina huuwa
 pin_off_state|Huuwataa
 pin_setup_title|Teeltin PIN kaɓirgol
 pin_change_title|Waylu PIN kaɓirgol
-unlock_title|Uddit Entity
-pin_intro|Ina uddita Entity e ndee kaɓirgol. Caggal PIN 5 ɗe moƴƴaani, ndee kaɓirgol maa ɗaɓɓit fiilde coktirgal maa kadi.
+unlock_title|Uddit %s
+pin_intro|Ina uddita %s e ndee kaɓirgol.
+pin_limit|Wrong PIN limit
+pin_limit_note|Caggal PIN %s ɗe moƴƴaani, ndee kaɓirgol maa ɗaɓɓit fiilde coktirgal maa kadi.
+error_pin_unlimited|PIN moƴƴaani.
 pin|PIN
 pin_confirm|Teeŋtin PIN
 pin_current|PIN jooni

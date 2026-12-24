@@ -62,7 +62,7 @@ hide_password|Парольне пытар
 need_key_title|Хӑвӑрӑн вӑрттӑн уҫӑра илсе килӗр
 need_key_message|Пароль йышӑннӑ. Ҫак хатӗрте хӑвӑр даннӑйсене уҫма уҫӑра импортлӑр.
 back_to_sign_in|Кӗрессине таврӑн
-import_choose|Entity уҫӑ файлне суйлӑр.
+import_choose|%s уҫӑ файлне суйлӑр.
 import_file|Суйланӑ файл
 import_confirm|Ҫак уҫӑпа усӑ кур
 key_file_password|Файл пароле
@@ -91,7 +91,7 @@ error_password_exists|Ҫак шутӑн ҫак серверта пароль п�
 error_no_password|Ҫак шутӑн ҫак серверта халлӗхе пароль ҫук. Малтан ӑна йӗркелӗр.
 error_wrong_key|Ҫак уҫӑ урӑх шута тивӗҫлӗ.
 error_expired|Кӗни ытла вӑрӑма тӑсӑлчӗ. Парольне тепӗр хут кӗртӗр.
-error_format|Ҫак файл Entity уҫи мар.
+error_format|Ҫак файл %s уҫи мар.
 error_file_read|Файла вулаймарӑмӑр.
 error_node|Сервера ҫитме май пулмарӗ. Тепӗр хут тӑрӑшӑр.
 key_saved|Уҫӑ упранчӗ
@@ -107,8 +107,11 @@ pin_on|Ҫутнӑ
 pin_off_state|Сӳнтернӗ
 pin_setup_title|Хатӗр PIN-кодне лартасси
 pin_change_title|Хатӗр PIN-кодне улӑштарасси
-unlock_title|Entity уҫасси
-pin_intro|Ҫак хатӗрте Entity-а уҫать. 5 йӑнӑш PIN-кодран кайран ҫак хатӗре сирӗн уҫӑ файлӗ каллех кирлӗ пулать.
+unlock_title|%s уҫасси
+pin_intro|Ҫак хатӗрте %s-а уҫать.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s йӑнӑш PIN-кодран кайран ҫак хатӗре сирӗн уҫӑ файлӗ каллех кирлӗ пулать.
+error_pin_unlimited|PIN-код йӑнӑш.
 pin|PIN-код
 pin_confirm|PIN-кода ҫирӗплет
 pin_current|Хальхи PIN-код

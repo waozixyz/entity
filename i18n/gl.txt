@@ -62,7 +62,7 @@ hide_password|Ocultar o contrasinal
 need_key_title|Trae a túa chave privada
 need_key_message|Contrasinal aceptado. Importa a túa chave para abrir os teus datos neste dispositivo.
 back_to_sign_in|Volver ao inicio de sesión
-import_choose|Escolle o teu ficheiro de chave de Entity.
+import_choose|Escolle o teu ficheiro de chave de %s.
 import_file|Ficheiro seleccionado
 import_confirm|Usar esta chave
 key_file_password|Contrasinal do ficheiro
@@ -91,7 +91,7 @@ error_password_exists|Esta conta xa ten contrasinal neste servidor. Inicia sesi�
 error_no_password|Esta conta aínda non ten contrasinal neste servidor. Crea un primeiro.
 error_wrong_key|Esta chave pertence a outra conta.
 error_expired|O inicio de sesión tardou demasiado. Introduce de novo o contrasinal.
-error_format|Este ficheiro non é unha chave de Entity.
+error_format|Este ficheiro non é unha chave de %s.
 error_file_read|Non se puido ler o ficheiro.
 error_node|Non se puido contactar co servidor. Téntao de novo.
 key_saved|Chave gardada
@@ -107,8 +107,11 @@ pin_on|Activado
 pin_off_state|Desactivado
 pin_setup_title|Definir o PIN do dispositivo
 pin_change_title|Cambiar o PIN do dispositivo
-unlock_title|Desbloquear Entity
-pin_intro|Desbloquea Entity neste dispositivo. Despois de 5 PIN incorrectos, este dispositivo volverá necesitar o teu ficheiro de chave.
+unlock_title|Desbloquear %s
+pin_intro|Desbloquea %s neste dispositivo.
+pin_limit|Wrong PIN limit
+pin_limit_note|Despois de %s PIN incorrectos, este dispositivo volverá necesitar o teu ficheiro de chave.
+error_pin_unlimited|PIN incorrecto.
 pin|PIN
 pin_confirm|Confirmar o PIN
 pin_current|PIN actual

@@ -62,7 +62,7 @@ hide_password|Ezkutatu pasahitza
 need_key_title|Ekarri zure gako pribatua
 need_key_message|Pasahitza onartu da. Inportatu zure gakoa gailu honetan zure datuak irekitzeko.
 back_to_sign_in|Itzuli saioa hastera
-import_choose|Aukeratu zure Entity gako-fitxategia.
+import_choose|Aukeratu zure %s gako-fitxategia.
 import_file|Hautatutako fitxategia
 import_confirm|Erabili gako hau
 key_file_password|Fitxategiaren pasahitza
@@ -91,7 +91,7 @@ error_password_exists|Kontu honek pasahitza du dagoeneko zerbitzari honetan. Has
 error_no_password|Kontu honek oraindik ez du pasahitzik zerbitzari honetan. Sortu bat lehenengo.
 error_wrong_key|Gako hau beste kontu batena da.
 error_expired|Saio-hasierak gehiegi iraun du. Idatzi berriro pasahitza.
-error_format|Fitxategi hau ez da Entity gako bat.
+error_format|Fitxategi hau ez da %s gako bat.
 error_file_read|Ezin izan da fitxategia irakurri.
 error_node|Ezin izan da zerbitzariarekin konektatu. Saiatu berriro.
 key_saved|Gakoa gorde da
@@ -107,8 +107,11 @@ pin_on|Aktibatuta
 pin_off_state|Desaktibatuta
 pin_setup_title|Ezarri gailuaren PINa
 pin_change_title|Aldatu gailuaren PINa
-unlock_title|Desblokeatu Entity
-pin_intro|Entity desblokeatzen du gailu honetan. 5 PIN oker sartu ondoren, gailu honek zure gako-fitxategia beharko du berriro.
+unlock_title|Desblokeatu %s
+pin_intro|%s desblokeatzen du gailu honetan.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s PIN oker sartu ondoren, gailu honek zure gako-fitxategia beharko du berriro.
+error_pin_unlimited|PIN okerra.
 pin|PINa
 pin_confirm|Berretsi PINa
 pin_current|Uneko PINa

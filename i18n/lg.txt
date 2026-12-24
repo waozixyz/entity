@@ -62,7 +62,7 @@ hide_password|Kweka ekigambo ky'okuyita
 need_key_title|Leeta ekisumuluzo kyo eky'ekyama
 need_key_message|Ekigambo ky'okuyita kikkiriziddwa. Yingiza ekisumuluzo kyo okuggulawo data yo ku kyuma kino.
 back_to_sign_in|Ddayo ku kuyingira
-import_choose|Londa fayiro y'ekisumuluzo kyo eya Entity.
+import_choose|Londa fayiro y'ekisumuluzo kyo eya %s.
 import_file|Fayiro elondeddwa
 import_confirm|Kozesa ekisumuluzo kino
 key_file_password|Ekigambo ky'okuyita ekya fayiro
@@ -91,7 +91,7 @@ error_password_exists|Akawunti eno erina dda ekigambo ky'okuyita ku seva eno. Yi
 error_no_password|Akawunti eno tennaba kubeera na kigambo kya kuyita ku seva eno. Sooka okole kimu.
 error_wrong_key|Ekisumuluzo kino kya akawunti endala.
 error_expired|Okuyingira kwatwala obudde bungi nnyo. Ddamu oyingize ekigambo kyo eky'okuyita.
-error_format|Fayiro eno si kisumuluzo kya Entity.
+error_format|Fayiro eno si kisumuluzo kya %s.
 error_file_read|Teyasobodde kusoma fayiro.
 error_node|Seva tesobose kutuukibwako. Gezaako nate.
 key_saved|Ekisumuluzo kiterekeddwa
@@ -107,8 +107,11 @@ pin_on|Ekola
 pin_off_state|Tekola
 pin_setup_title|Teekawo PIN y'ekyuma
 pin_change_title|Kyusa PIN y'ekyuma
-unlock_title|Ggulawo Entity
-pin_intro|Eggulawo Entity ku kyuma kino. Oluvannyuma lwa PIN enkyamu 5, ekyuma kino kijja kwetaaga nate fayiro y'ekisumuluzo kyo.
+unlock_title|Ggulawo %s
+pin_intro|Eggulawo %s ku kyuma kino.
+pin_limit|Wrong PIN limit
+pin_limit_note|Oluvannyuma lwa PIN enkyamu %s, ekyuma kino kijja kwetaaga nate fayiro y'ekisumuluzo kyo.
+error_pin_unlimited|PIN nkyamu.
 pin|PIN
 pin_confirm|Kakasa PIN
 pin_current|PIN eriwo

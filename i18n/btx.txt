@@ -62,7 +62,7 @@ hide_password|Ceda kata sandi
 need_key_title|Baba kunci pribadindu
 need_key_message|Kata sandi enggo iterima. Impor kuncindu gelah banci ibuka datandu i perangkat enda.
 back_to_sign_in|Mulihi ku masuk
-import_choose|Pilih file kunci Entity-ndu.
+import_choose|Pilih file kunci %s-ndu.
 import_file|File si ipilih
 import_confirm|Pake kunci enda
 key_file_password|Kata sandi file
@@ -91,7 +91,7 @@ error_password_exists|Akun enda enggo lit kata sandi i server enda. Masuk saja.
 error_no_password|Akun enda denga la lit kata sandi i server enda. Bahan lebe.
 error_wrong_key|Kunci enda kepunyan akun si deban.
 error_expired|Masuk e ndekah kal. Ketik mulihi kata sandindu.
-error_format|File enda labo kunci Entity.
+error_format|File enda labo kunci %s.
 error_file_read|La banci ngoge filena.
 error_node|Server la banci isehi. Cuba mulihi.
 key_saved|Kunci enggo isimpan
@@ -107,8 +107,11 @@ pin_on|Nggeluh
 pin_off_state|Mate
 pin_setup_title|Atur PIN perangkat
 pin_change_title|Ganti PIN perangkat
-unlock_title|Buka kunci Entity
-pin_intro|Mbuka kunci Entity i perangkat enda. Kenca 5 kali PIN salah, perangkat enda perlu mulihi file kuncindu.
+unlock_title|Buka kunci %s
+pin_intro|Mbuka kunci %s i perangkat enda.
+pin_limit|Wrong PIN limit
+pin_limit_note|Kenca %s kali PIN salah, perangkat enda perlu mulihi file kuncindu.
+error_pin_unlimited|PIN salah.
 pin|PIN
 pin_confirm|Konfirmasi PIN
 pin_current|PIN genduari

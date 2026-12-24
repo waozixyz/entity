@@ -62,7 +62,7 @@ hide_password|Թաքցնել գաղտնաբառը
 need_key_title|Բերեք ձեր անձնական բանալին
 need_key_message|Գաղտնաբառն ընդունված է։ Ներմուծեք ձեր բանալին՝ այս սարքում ձեր տվյալները բացելու համար։
 back_to_sign_in|Վերադառնալ մուտքին
-import_choose|Ընտրեք ձեր Entity բանալու ֆայլը։
+import_choose|Ընտրեք ձեր %s բանալու ֆայլը։
 import_file|Ընտրված ֆայլ
 import_confirm|Օգտագործել այս բանալին
 key_file_password|Ֆայլի գաղտնաբառ
@@ -91,7 +91,7 @@ error_password_exists|Այս հաշիվն արդեն ունի գաղտնաբառ
 error_no_password|Այս հաշիվը դեռ գաղտնաբառ չունի այս սերվերում։ Նախ ստեղծեք այն։
 error_wrong_key|Այս բանալին պատկանում է այլ հաշվի։
 error_expired|Մուտքը չափազանց երկար տևեց։ Կրկին մուտքագրեք գաղտնաբառը։
-error_format|Այս ֆայլը Entity բանալի չէ։
+error_format|Այս ֆայլը %s բանալի չէ։
 error_file_read|Չհաջողվեց կարդալ ֆայլը:
 error_node|Չհաջողվեց կապվել սերվերի հետ։ Կրկին փորձեք։
 key_saved|Բանալին պահպանված է
@@ -107,8 +107,11 @@ pin_on|Միացված
 pin_off_state|Անջատված
 pin_setup_title|Սահմանել սարքի PIN կոդը
 pin_change_title|Փոխել սարքի PIN կոդը
-unlock_title|Ապակողպել Entity-ն
-pin_intro|Ապակողպում է Entity-ն այս սարքում։ 5 սխալ PIN կոդից հետո այս սարքին կրկին պետք կլինի ձեր բանալու ֆայլը։
+unlock_title|Ապակողպել %s-ն
+pin_intro|Ապակողպում է %s-ն այս սարքում։
+pin_limit|Wrong PIN limit
+pin_limit_note|%s սխալ PIN կոդից հետո այս սարքին կրկին պետք կլինի ձեր բանալու ֆայլը։
+error_pin_unlimited|Սխալ PIN կոդ։
 pin|PIN կոդ
 pin_confirm|Հաստատել PIN կոդը
 pin_current|Ընթացիկ PIN կոդ

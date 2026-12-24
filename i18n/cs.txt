@@ -62,7 +62,7 @@ hide_password|Skrýt heslo
 need_key_title|Přineste svůj soukromý klíč
 need_key_message|Heslo přijato. Importujte svůj klíč, abyste otevřeli svá data na tomto zařízení.
 back_to_sign_in|Zpět k přihlášení
-import_choose|Vyberte soubor s klíčem Entity.
+import_choose|Vyberte soubor s klíčem %s.
 import_file|Vybraný soubor
 import_confirm|Použít tento klíč
 key_file_password|Heslo souboru
@@ -91,7 +91,7 @@ error_password_exists|Tento účet už má na tomto serveru heslo. Místo toho s
 error_no_password|Tento účet zatím nemá na tomto serveru heslo. Nejdřív ho vytvořte.
 error_wrong_key|Tento klíč patří k jinému účtu.
 error_expired|Přihlášení trvalo příliš dlouho. Zadejte heslo znovu.
-error_format|Tento soubor není klíč Entity.
+error_format|Tento soubor není klíč %s.
 error_file_read|Soubor se nepodařilo načíst.
 error_node|Server není dostupný. Zkuste to znovu.
 key_saved|Klíč uložen
@@ -107,8 +107,11 @@ pin_on|Zapnuto
 pin_off_state|Vypnuto
 pin_setup_title|Nastavit PIN zařízení
 pin_change_title|Změnit PIN zařízení
-unlock_title|Odemknout Entity
-pin_intro|Odemyká Entity na tomto zařízení. Po 5 chybných PIN bude toto zařízení znovu potřebovat váš soubor s klíčem.
+unlock_title|Odemknout %s
+pin_intro|Odemyká %s na tomto zařízení.
+pin_limit|Limit chybných pokusů
+pin_limit_note|Po %s chybných PIN bude toto zařízení znovu potřebovat váš soubor s klíčem.
+error_pin_unlimited|Chybný PIN.
 pin|PIN
 pin_confirm|Potvrdit PIN
 pin_current|Současný PIN

@@ -62,7 +62,7 @@ hide_password|Masquer le mot de passe
 need_key_title|Apportez votre clé privée
 need_key_message|Mot de passe accepté. Importez votre clé pour ouvrir vos données sur cet appareil.
 back_to_sign_in|Retour à la connexion
-import_choose|Choisissez votre fichier de clé Entity.
+import_choose|Choisissez votre fichier de clé %s.
 import_file|Fichier sélectionné
 import_confirm|Utiliser cette clé
 key_file_password|Mot de passe du fichier
@@ -91,7 +91,7 @@ error_password_exists|Ce compte a déjà un mot de passe sur ce serveur. Connect
 error_no_password|Ce compte n'a pas encore de mot de passe sur ce serveur. Créez-en un d'abord.
 error_wrong_key|Cette clé appartient à un autre compte.
 error_expired|La connexion a pris trop de temps. Entrez votre mot de passe de nouveau.
-error_format|Ce fichier n'est pas une clé Entity.
+error_format|Ce fichier n'est pas une clé %s.
 error_file_read|Impossible de lire le fichier.
 error_node|Impossible de joindre le serveur. Réessayez.
 key_saved|Clé enregistrée
@@ -107,8 +107,11 @@ pin_on|Activé
 pin_off_state|Désactivé
 pin_setup_title|Définir le NIP de l'appareil
 pin_change_title|Modifier le NIP de l'appareil
-unlock_title|Déverrouiller Entity
-pin_intro|Déverrouille Entity sur cet appareil. Après 5 NIP erronés, cet appareil aura de nouveau besoin de votre fichier de clé.
+unlock_title|Déverrouiller %s
+pin_intro|Déverrouille %s sur cet appareil.
+pin_limit|Nombre maximal de codes PIN erronés
+pin_limit_note|Après %s NIP erronés, cet appareil aura de nouveau besoin de votre fichier de clé.
+error_pin_unlimited|NIP erroné.
 pin|NIP
 pin_confirm|Confirmer le NIP
 pin_current|NIP actuel

@@ -62,7 +62,7 @@ hide_password|Fela lykilorð
 need_key_title|Komdu með einkalykilinn þinn
 need_key_message|Lykilorð samþykkt. Flyttu inn lykilinn þinn til að opna gögnin þín í þessu tæki.
 back_to_sign_in|Aftur í innskráningu
-import_choose|Veldu Entity-lykilskrána þína.
+import_choose|Veldu %s-lykilskrána þína.
 import_file|Valin skrá
 import_confirm|Nota þennan lykil
 key_file_password|Lykilorð skrárinnar
@@ -91,7 +91,7 @@ error_password_exists|Þessi reikningur er þegar með lykilorð á þessum þj�
 error_no_password|Þessi reikningur er ekki enn með lykilorð á þessum þjóni. Búðu það til fyrst.
 error_wrong_key|Þessi lykill tilheyrir öðrum reikningi.
 error_expired|Innskráningin tók of langan tíma. Sláðu lykilorðið inn aftur.
-error_format|Þessi skrá er ekki Entity-lykill.
+error_format|Þessi skrá er ekki %s-lykill.
 error_file_read|Gat ekki lesið skrána.
 error_node|Ekki náðist í þjóninn. Reyndu aftur.
 key_saved|Lykill vistaður
@@ -107,8 +107,11 @@ pin_on|Kveikt
 pin_off_state|Slökkt
 pin_setup_title|Stilla PIN-númer tækis
 pin_change_title|Breyta PIN-númeri tækis
-unlock_title|Taka Entity úr lás
-pin_intro|Tekur Entity úr lás í þessu tæki. Eftir 5 röng PIN-númer þarf tækið aftur lykilskrána þína.
+unlock_title|Taka %s úr lás
+pin_intro|Tekur %s úr lás í þessu tæki.
+pin_limit|Hámarksfjöldi rangra tilrauna
+pin_limit_note|Eftir %s röng PIN-númer þarf tækið aftur lykilskrána þína.
+error_pin_unlimited|Rangt PIN-númer.
 pin|PIN-númer
 pin_confirm|Staðfesta PIN-númer
 pin_current|Núverandi PIN-númer

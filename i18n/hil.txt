@@ -62,7 +62,7 @@ hide_password|Tagua ang password
 need_key_title|Dal-a ang imo private key
 need_key_message|Ginbaton ang password. I-import ang imo key agod mabuksan ang imo data sa sini nga device.
 back_to_sign_in|Balik sa pag-sign in
-import_choose|Pilia ang imo Entity key file.
+import_choose|Pilia ang imo %s key file.
 import_file|Napili nga file
 import_confirm|Gamita ini nga key
 key_file_password|Password sang file
@@ -91,7 +91,7 @@ error_password_exists|Ini nga account may password na sa sini nga server. Mag-si
 error_no_password|Ini nga account wala pa sing password sa sini nga server. Maghimo anay sang isa.
 error_wrong_key|Ini nga key iya sang iban nga account.
 error_expired|Madugay gid ang pag-sign in. Isulod liwat ang imo password.
-error_format|Ini nga file indi Entity key.
+error_format|Ini nga file indi %s key.
 error_file_read|Indi mabasa ang file.
 error_node|Indi maabot ang server. Tilawi liwat.
 key_saved|Naluwas ang key
@@ -107,8 +107,11 @@ pin_on|Naka-on
 pin_off_state|Naka-off
 pin_setup_title|Ibutang ang PIN sang device
 pin_change_title|Bag-uha ang PIN sang device
-unlock_title|Buksi ang Entity
-pin_intro|Nagabukas sang Entity sa sini nga device. Pagkatapos sang 5 ka sala nga PIN, kinahanglan liwat sang sini nga device ang imo key file.
+unlock_title|Buksi ang %s
+pin_intro|Nagabukas sang %s sa sini nga device.
+pin_limit|Wrong PIN limit
+pin_limit_note|Pagkatapos sang %s ka sala nga PIN, kinahanglan liwat sang sini nga device ang imo key file.
+error_pin_unlimited|Sala nga PIN.
 pin|PIN
 pin_confirm|Kumpirmaha ang PIN
 pin_current|Karon nga PIN

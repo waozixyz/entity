@@ -60,6 +60,7 @@
   flex-direction: column;
   gap: 4px;
 }
+.entity-field select,
 .entity-field input {
   width: 100%;
   box-sizing: border-box;
@@ -78,8 +79,19 @@
   flex: 1;
   min-width: 0;
 }
-.entity-field-reveal {
+.entity-field-control button.entity-field-reveal {
   flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--mui-text-secondary);
 }
 .entity-server-chosen {
   display: flex;

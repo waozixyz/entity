@@ -62,7 +62,7 @@ hide_password|Ɣla nyagbe ɣaɣla
 need_key_title|Tsɔ wò safui ɣaɣla vɛ
 need_key_message|Woxɔ nyagbe ɣaɣla. Tsɔ wò safui va be nàʋu wò nyatakakawo le mɔ̃ sia dzi.
 back_to_sign_in|Trɔ yi geɖeeme
-import_choose|Tia wò Entity safui faɛl.
+import_choose|Tia wò %s safui faɛl.
 import_file|Faɛl si wotia
 import_confirm|Zã safui sia
 key_file_password|Faɛl ƒe nyagbe ɣaɣla
@@ -91,7 +91,7 @@ error_password_exists|Nyagbe ɣaɣla le akɔntabubu sia si le dɔwɔɖui sia dzi
 error_no_password|Nyagbe ɣaɣla mele akɔntabubu sia si le dɔwɔɖui sia dzi haɖe o. Wɔ ɖeka gbã.
 error_wrong_key|Safui sia nye akɔntabubu bubu tɔ.
 error_expired|Geɖeeme xɔ ɣeyiɣi didi akpa. Gaŋlɔ wò nyagbe ɣaɣla.
-error_format|Faɛl sia menye Entity safui o.
+error_format|Faɛl sia menye %s safui o.
 error_file_read|Mete ŋu xlẽ faɛl la o.
 error_node|Womete ŋu ɖo dɔwɔɖui gbɔ o. Gate kpɔ.
 key_saved|Wodzra safui ɖo
@@ -107,8 +107,11 @@ pin_on|Le dɔ wɔm
 pin_off_state|Mele dɔ wɔm o
 pin_setup_title|Ɖo mɔ̃ ƒe PIN
 pin_change_title|Trɔ mɔ̃ ƒe PIN
-unlock_title|Ʋu Entity
-pin_intro|Eʋua Entity le mɔ̃ sia dzi. Ne èŋlɔ PIN si mesɔ o zi 5 la, mɔ̃ sia abia wò safui faɛl ake.
+unlock_title|Ʋu %s
+pin_intro|Eʋua %s le mɔ̃ sia dzi.
+pin_limit|Wrong PIN limit
+pin_limit_note|Ne èŋlɔ PIN si mesɔ o zi %s la, mɔ̃ sia abia wò safui faɛl ake.
+error_pin_unlimited|PIN mesɔ o.
 pin|PIN
 pin_confirm|Kpɔ PIN la ɖa
 pin_current|PIN si li fifia

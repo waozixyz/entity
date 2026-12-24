@@ -177,9 +177,8 @@ export const pinInput = signal(""),
   pinAvailable = signal(false),
   pinEnabled = signal(false),
   pinFailures = signal(0),
-  /** Set once the key file was saved during this PIN setup. Five wrong PINs
-   * remove the key from the device, so a PIN needs the file first. */
-  pinKeySaved = signal(false);
+  pinLimit = signal(0),
+  pinLimitInput = signal(0);
 /** Local device pairing: the code to show, the six digits both screens
  * compare, the exchange state, the pasted code and the camera preview. */
 export const pairCode = signal(""),
@@ -229,8 +228,6 @@ let pinOperation: { change: AccountOperation; done: () => void } | undefined;
 // What continues after a successful PIN entry: "", "grant", "export" or "pin-change".
 let afterUnlock = "",
   exportPicker: Picker | undefined;
-// The page behind the question whether the downloaded key file is there.
-let checkFor = "";
 let signInSubmitted: (() => void) | undefined;
 // One pairing exchange at a time; a cancelled one keeps closing its mailbox.
 let scanner: PairingScanner | undefined;
@@ -328,7 +325,6 @@ function reset() {
   keyFileName.value = "";
   importedId.value = "";
   importServer.value = false;
-  checkFor = "";
   usernameLocked.value = false;
   session = undefined;
 }
@@ -494,6 +490,7 @@ function followPin(owner: string) {
   pinAvailable.value = state.available;
   pinEnabled.value = owner !== "" && state.owner === owner;
   pinFailures.value = state.failures;
+  pinLimit.value = state.limit;
 }
 
 function current(): boolean {
@@ -1595,7 +1592,7 @@ function keyFile(): { name: string; text: string } | undefined {
   const alias = knownAlias(key.keys.accountId);
   return {
     name:
-      "entity-" + (alias !== "" ? alias : key.keys.accountId.slice(0, 12)) + ".key",
+      "account-" + (alias !== "" ? alias : key.keys.accountId.slice(0, 12)) + ".key",
     text
   };
 }
@@ -1606,13 +1603,7 @@ export function confirmKeyFile() {
     return;
   }
   markKeySaved(accountOwner.value);
-  if (checkFor === "pin-export") {
-    checkFor = "";
-    pinKeySaved.value = true;
-    serverScreen.value = "pin-setup";
-  } else {
-    cancelAccount();
-  }
+  cancelAccount();
 }
 
 /** The file is not there: the browser downloads it once more. */
@@ -1626,7 +1617,7 @@ export function downloadKeyAgain() {
   }
 }
 
-function saveKey(provider: ServerServices, picker: Picker, mode = "export") {
+function saveKey(provider: ServerServices, picker: Picker) {
   const file = keyFile();
   if (file === undefined) {
     fail("changed");
@@ -1639,13 +1630,12 @@ function saveKey(provider: ServerServices, picker: Picker, mode = "export") {
     provider.download?.(file.name, file.text) === true
   ) {
     // The browser never tells whether the file arrived: only the person can.
-    checkFor = mode;
     serverScreen.value = "key-check";
     return;
   }
   if (started.state === "started") {
     fileId = started.id;
-    fileMode = mode;
+    fileMode = "export";
     exporting.value = true;
   } else if (started.state === "error") {
     fail(fileError(started.error, true));
@@ -2258,15 +2248,6 @@ function pollFile(provider: ServerServices): boolean {
     cancelAccount();
     return true;
   }
-  if (mode === "pin-export") {
-    // The PIN setup screen stays open; only a saved file enables the PIN.
-    if (result.state === "done") {
-      pinKeySaved.value = true;
-      serverNotice.value = "key_saved";
-      markKeySaved(accountOwner.value);
-    }
-    return true;
-  }
   if (result.state === "cancelled") {
     if (serverScreen.value === "import") {
       cancelAccount();
@@ -2498,17 +2479,8 @@ export function openUnlock() {
 export function openPin() {
   if (open(pinEnabled.value ? "pin-change" : "pin-setup")) {
     afterUnlock = "";
-    pinKeySaved.value = false;
+    pinLimitInput.value = pinEnabled.value ? pinLimit.value : 0;
   }
-}
-
-/** Saves the key file from the PIN setup screen, which stays open. */
-export function exportKeyForPin(picker: Picker) {
-  const provider = services;
-  if (provider === undefined || fileId || serverScreen.value !== "pin-setup") {
-    return;
-  }
-  saveKey(provider, picker, "pin-export");
 }
 
 function pinChange(start: () => AccountOperation, done: () => void) {
@@ -2560,9 +2532,6 @@ export function submitPinSetup() {
   if (selected === undefined || !current() || serverBusy.value || serverScreen.value !== "pin-setup") {
     return;
   }
-  if (!pinKeySaved.value) {
-    return;
-  }
   if (!validPin(pinNewInput.value)) {
     serverError.value = "pin-format";
     return;
@@ -2571,10 +2540,14 @@ export function submitPinSetup() {
     serverError.value = "pin-mismatch";
     return;
   }
+  if (pinLimitInput.value && keyReminder.value) {
+    serverError.value = "pin-backup";
+    return;
+  }
   const next = pinNewInput.value,
     owner = selected.owner;
   pinChange(
-    () => selected.store.setPin(owner, next),
+    () => selected.store.setPin(owner, next, pinLimitInput.value),
     () => {
       serverNotice.value = "pin_set";
       finished();
@@ -2587,20 +2560,26 @@ export function submitPinChange() {
   if (selected === undefined || !current() || serverBusy.value || serverScreen.value !== "pin-change") {
     return;
   }
-  if (!validPin(pinNewInput.value)) {
+  const entered = pinInput.value;
+  const onlyLimit = pinNewInput.value === "" && pinConfirmInput.value === "" &&
+    pinLimitInput.value !== pinLimit.value;
+  const next = onlyLimit ? entered : pinNewInput.value;
+  if (!onlyLimit && !validPin(next)) {
     serverError.value = "pin-format";
     return;
   }
-  if (pinNewInput.value !== pinConfirmInput.value) {
+  if (!onlyLimit && next !== pinConfirmInput.value) {
     serverError.value = "pin-mismatch";
     return;
   }
-  const entered = pinInput.value,
-    next = pinNewInput.value;
+  if (pinLimitInput.value && keyReminder.value) {
+    serverError.value = "pin-backup";
+    return;
+  }
   pinChange(
-    () => selected.store.changePin(entered, next),
+    () => selected.store.changePin(entered, next, pinLimitInput.value),
     () => {
-      serverNotice.value = "pin_changed";
+      if (!onlyLimit) serverNotice.value = "pin_changed";
       finished();
     }
   );

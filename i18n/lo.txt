@@ -62,7 +62,7 @@ hide_password|ເຊື່ອງລະຫັດຜ່ານ
 need_key_title|ນຳກະແຈສ່ວນຕົວຂອງທ່ານມາ
 need_key_message|ຍອມຮັບລະຫັດຜ່ານແລ້ວ. ນຳເຂົ້າກະແຈຂອງທ່ານເພື່ອເປີດຂໍ້ມູນຂອງທ່ານໃນອຸປະກອນນີ້.
 back_to_sign_in|ກັບໄປເຂົ້າສູ່ລະບົບ
-import_choose|ເລືອກໄຟລ໌ກະແຈ Entity ຂອງທ່ານ.
+import_choose|ເລືອກໄຟລ໌ກະແຈ %s ຂອງທ່ານ.
 import_file|ໄຟລ໌ທີ່ເລືອກ
 import_confirm|ໃຊ້ກະແຈນີ້
 key_file_password|ລະຫັດຜ່ານໄຟລ໌
@@ -91,7 +91,7 @@ error_password_exists|ບັນຊີນີ້ມີລະຫັດຜ່ານ�
 error_no_password|ບັນຊີນີ້ຍັງບໍ່ມີລະຫັດຜ່ານໃນເຊີບເວີນີ້. ກະລຸນາສ້າງກ່ອນ.
 error_wrong_key|ກະແຈນີ້ເປັນຂອງບັນຊີອື່ນ.
 error_expired|ການເຂົ້າສູ່ລະບົບໃຊ້ເວລາດົນເກີນໄປ. ປ້ອນລະຫັດຜ່ານຂອງທ່ານອີກຄັ້ງ.
-error_format|ໄຟລ໌ນີ້ບໍ່ແມ່ນກະແຈ Entity.
+error_format|ໄຟລ໌ນີ້ບໍ່ແມ່ນກະແຈ %s.
 error_file_read|ບໍ່ສາມາດອ່ານໄຟລ໌ໄດ້.
 error_node|ບໍ່ສາມາດເຊື່ອມຕໍ່ເຊີບເວີໄດ້. ລອງໃໝ່ອີກຄັ້ງ.
 key_saved|ບັນທຶກກະແຈແລ້ວ
@@ -107,8 +107,11 @@ pin_on|ເປີດ
 pin_off_state|ປິດ
 pin_setup_title|ຕັ້ງ PIN ອຸປະກອນ
 pin_change_title|ປ່ຽນ PIN ອຸປະກອນ
-unlock_title|ປົດລັອກ Entity
-pin_intro|ປົດລັອກ Entity ໃນອຸປະກອນນີ້. ຫຼັງຈາກໃສ່ PIN ຜິດ 5 ຄັ້ງ, ອຸປະກອນນີ້ຈະຕ້ອງການໄຟລ໌ກະແຈຂອງທ່ານອີກຄັ້ງ.
+unlock_title|ປົດລັອກ %s
+pin_intro|ປົດລັອກ %s ໃນອຸປະກອນນີ້.
+pin_limit|Wrong PIN limit
+pin_limit_note|ຫຼັງຈາກໃສ່ PIN ຜິດ %s ຄັ້ງ, ອຸປະກອນນີ້ຈະຕ້ອງການໄຟລ໌ກະແຈຂອງທ່ານອີກຄັ້ງ.
+error_pin_unlimited|PIN ບໍ່ຖືກຕ້ອງ.
 pin|PIN
 pin_confirm|ຢືນຢັນ PIN
 pin_current|PIN ປັດຈຸບັນ

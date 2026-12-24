@@ -62,7 +62,7 @@ hide_password|Itago ang password
 need_key_title|Dalhin ang iyong private key
 need_key_message|Tinanggap ang password. I-import ang iyong key para mabuksan ang iyong data sa device na ito.
 back_to_sign_in|Bumalik sa pag-sign in
-import_choose|Piliin ang iyong Entity key file.
+import_choose|Piliin ang iyong %s key file.
 import_file|Napiling file
 import_confirm|Gamitin ang key na ito
 key_file_password|Password ng file
@@ -91,7 +91,7 @@ error_password_exists|May password na ang account na ito sa server na ito. Mag-s
 error_no_password|Wala pang password ang account na ito sa server na ito. Gumawa muna ng isa.
 error_wrong_key|Pag-aari ng ibang account ang key na ito.
 error_expired|Masyadong natagalan ang pag-sign in. Ilagay muli ang iyong password.
-error_format|Hindi Entity key ang file na ito.
+error_format|Hindi %s key ang file na ito.
 error_file_read|Hindi mabasa ang file.
 error_node|Hindi maabot ang server. Subukang muli.
 key_saved|Na-save ang key
@@ -107,8 +107,11 @@ pin_on|Naka-on
 pin_off_state|Naka-off
 pin_setup_title|Magtakda ng PIN ng device
 pin_change_title|Palitan ang PIN ng device
-unlock_title|I-unlock ang Entity
-pin_intro|Ina-unlock ang Entity sa device na ito. Pagkatapos ng 5 maling PIN, kakailanganin ulit ng device na ito ang iyong key file.
+unlock_title|I-unlock ang %s
+pin_intro|Ina-unlock ang %s sa device na ito.
+pin_limit|Wrong PIN limit
+pin_limit_note|Pagkatapos ng %s maling PIN, kakailanganin ulit ng device na ito ang iyong key file.
+error_pin_unlimited|Maling PIN.
 pin|PIN
 pin_confirm|Kumpirmahin ang PIN
 pin_current|Kasalukuyang PIN

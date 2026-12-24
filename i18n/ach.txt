@@ -62,7 +62,7 @@ hide_password|Kan nying me donyo
 need_key_title|Kel kii ni me mung
 need_key_message|Ki ye nying me donyo. Kel kii ni wek iyab lok ni i jami man.
 back_to_sign_in|Dok i donyo
-import_choose|Yer fail me kii ni me Entity.
+import_choose|Yer fail me kii ni me %s.
 import_file|Fail ma ki yero
 import_confirm|Ti ki kii man
 key_file_password|Nying me donyo me fail
@@ -91,7 +91,7 @@ error_password_exists|Akaunti man dong tye ki nying me donyo i server man. Donyo
 error_no_password|Akaunti man pud pe ki nying me donyo i server man. Yub acel mukwongo.
 error_wrong_key|Kii man obedo pa akaunti mukene.
 error_expired|Donyo ogik kare malac twatwal. Ket nying me donyo ni doki.
-error_format|Fail man pe obedo kii me Entity.
+error_format|Fail man pe obedo kii me %s.
 error_file_read|Pe atwero kwano fail.
 error_node|Pe ki twero nongo server. Tem doki.
 key_saved|Ki gwoko kii
@@ -107,8 +107,11 @@ pin_on|Tye ka tic
 pin_off_state|Pe tye ka tic
 pin_setup_title|Ket PIN me jami
 pin_change_title|Lok PIN me jami
-unlock_title|Yab Entity
-pin_intro|Yabo Entity i jami man. Ka i keto PIN ma pe atir tyen 5, jami man bimito fail me kii ni doki.
+unlock_title|Yab %s
+pin_intro|Yabo %s i jami man.
+pin_limit|Wrong PIN limit
+pin_limit_note|Ka i keto PIN ma pe atir tyen %s, jami man bimito fail me kii ni doki.
+error_pin_unlimited|PIN pe atir.
 pin|PIN
 pin_confirm|Moki PIN
 pin_current|PIN me kombedi

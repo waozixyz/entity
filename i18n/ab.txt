@@ -62,7 +62,7 @@ hide_password|Амаӡажәа аҵәахра
 need_key_title|Шәара шәхатәы ацаԥха шәааг
 need_key_message|Амаӡажәа адкылоуп. Ари ахархәагаҿы шәыдыррақәа шәыртларц азы шәыцаԥха аимпорт ҟашәҵа.
 back_to_sign_in|Аҭаларахь шьҭахьҟа
-import_choose|Entity ацаԥха афаил алышәх.
+import_choose|%s ацаԥха афаил алышәх.
 import_file|Иалху афаил
 import_confirm|Ари ацаԥха ахархәара
 key_file_password|Афаил амаӡажәа
@@ -91,7 +91,7 @@ error_password_exists|Ари ахыԥхьаӡара ари асервер аҿы
 error_no_password|Ари ахыԥхьаӡара ари асервер аҿы макьана амаӡажәа амам. Раԥхьа иаԥшәҵа.
 error_wrong_key|Ари ацаԥха даҽа хыԥхьаӡарак иатәуп.
 error_expired|Аҭалара аамҭа рацәа ангеит. Амаӡажәа еиҭа ишәҩы.
-error_format|Ари афаил Entity ацаԥха акәӡам.
+error_format|Ари афаил %s ацаԥха акәӡам.
 error_file_read|Афаил аԥхьара ауам.
 error_node|Асервер аназара ауамызт. Еиҭа шәҽазышәшәа.
 key_saved|Ацаԥха еиқәырхоуп
@@ -107,8 +107,11 @@ pin_on|Иаркуп
 pin_off_state|Иаԥыхуп
 pin_setup_title|Ахархәага PIN-код аргылара
 pin_change_title|Ахархәага PIN-код аԥсахра
-unlock_title|Entity аартра
-pin_intro|Ари ахархәагаҿы Entity аанартуеит. 5 PIN-код иашам ашьҭахь ари ахархәага шәыцаԥха афаил еиҭа иаҭахуп.
+unlock_title|%s аартра
+pin_intro|Ари ахархәагаҿы %s аанартуеит.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s PIN-код иашам ашьҭахь ари ахархәага шәыцаԥха афаил еиҭа иаҭахуп.
+error_pin_unlimited|PIN-код иашам.
 pin|PIN-код
 pin_confirm|PIN-код ашьақәырӷәӷәара
 pin_current|Уажәтәи PIN-код

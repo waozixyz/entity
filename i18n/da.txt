@@ -62,7 +62,7 @@ hide_password|Skjul adgangskode
 need_key_title|Hent din private nøgle
 need_key_message|Adgangskoden er godkendt. Importér din nøgle for at åbne dine data på denne enhed.
 back_to_sign_in|Tilbage til log ind
-import_choose|Vælg din Entity-nøglefil.
+import_choose|Vælg din %s-nøglefil.
 import_file|Valgt fil
 import_confirm|Brug denne nøgle
 key_file_password|Filens adgangskode
@@ -91,7 +91,7 @@ error_password_exists|Denne konto har allerede en adgangskode på denne server. 
 error_no_password|Denne konto har endnu ingen adgangskode på denne server. Opret en først.
 error_wrong_key|Denne nøgle tilhører en anden konto.
 error_expired|Log ind tog for lang tid. Angiv din adgangskode igen.
-error_format|Denne fil er ikke en Entity-nøgle.
+error_format|Denne fil er ikke en %s-nøgle.
 error_file_read|Kunne ikke læse filen.
 error_node|Serveren kunne ikke nås. Prøv igen.
 key_saved|Nøgle gemt
@@ -107,8 +107,11 @@ pin_on|Til
 pin_off_state|Fra
 pin_setup_title|Angiv enhedens pinkode
 pin_change_title|Skift enhedens pinkode
-unlock_title|Lås Entity op
-pin_intro|Låser Entity op på denne enhed. Efter 5 forkerte pinkoder skal enheden have din nøglefil igen.
+unlock_title|Lås %s op
+pin_intro|Låser %s op på denne enhed.
+pin_limit|Maksimalt antal forkerte pinkoder
+pin_limit_note|Efter %s forkerte pinkoder skal enheden have din nøglefil igen.
+error_pin_unlimited|Forkert pinkode.
 pin|Pinkode
 pin_confirm|Bekræft pinkode
 pin_current|Nuværende pinkode

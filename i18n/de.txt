@@ -62,7 +62,7 @@ hide_password|Passwort ausblenden
 need_key_title|Bring deinen privaten Schlüssel mit
 need_key_message|Passwort akzeptiert. Importiere deinen Schlüssel, um deine Daten auf diesem Gerät zu öffnen.
 back_to_sign_in|Zurück zur Anmeldung
-import_choose|Wähle deine Entity-Schlüsseldatei.
+import_choose|Wähle deine %s-Schlüsseldatei.
 import_file|Ausgewählte Datei
 import_confirm|Diesen Schlüssel verwenden
 key_file_password|Dateipasswort
@@ -91,7 +91,7 @@ error_password_exists|Dieses Konto hat auf diesem Server bereits ein Passwort. M
 error_no_password|Dieses Konto hat auf diesem Server noch kein Passwort. Erstelle zuerst eines.
 error_wrong_key|Dieser Schlüssel gehört zu einem anderen Konto.
 error_expired|Die Anmeldung hat zu lange gedauert. Gib dein Passwort erneut ein.
-error_format|Diese Datei ist kein Entity-Schlüssel.
+error_format|Diese Datei ist kein %s-Schlüssel.
 error_file_read|Die Datei konnte nicht gelesen werden.
 error_node|Der Server ist nicht erreichbar. Versuche es erneut.
 key_saved|Schlüssel gespeichert
@@ -107,8 +107,11 @@ pin_on|An
 pin_off_state|Aus
 pin_setup_title|Geräte-PIN festlegen
 pin_change_title|Geräte-PIN ändern
-unlock_title|Entity entsperren
-pin_intro|Entsperrt Entity auf diesem Gerät. Nach 5 falschen PINs braucht dieses Gerät wieder deine Schlüsseldatei.
+unlock_title|%s entsperren
+pin_intro|Entsperrt %s auf diesem Gerät.
+pin_limit|Maximale Fehlversuche
+pin_limit_note|Nach %s falschen PINs braucht dieses Gerät wieder deine Schlüsseldatei.
+error_pin_unlimited|Falsche PIN.
 pin|PIN
 pin_confirm|PIN bestätigen
 pin_current|Aktuelle PIN

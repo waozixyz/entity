@@ -62,7 +62,7 @@ hide_password|Құпия сөзді жасыру
 need_key_title|Жеке кілтіңізді әкеліңіз
 need_key_message|Құпия сөз қабылданды. Осы құрылғыда деректеріңізді ашу үшін кілтіңізді импорттаңыз.
 back_to_sign_in|Кіруге оралу
-import_choose|Entity кілт файлыңызды таңдаңыз.
+import_choose|%s кілт файлыңызды таңдаңыз.
 import_file|Таңдалған файл
 import_confirm|Осы кілтті пайдалану
 key_file_password|Файл құпия сөзі
@@ -91,7 +91,7 @@ error_password_exists|Бұл есептің осы серверде құпия �
 error_no_password|Бұл есептің осы серверде әлі құпия сөзі жоқ. Алдымен оны жасаңыз.
 error_wrong_key|Бұл кілт басқа есепке тиесілі.
 error_expired|Кіру тым ұзаққа созылды. Құпия сөзді қайта енгізіңіз.
-error_format|Бұл файл Entity кілті емес.
+error_format|Бұл файл %s кілті емес.
 error_file_read|Файлды оқу мүмкін емес.
 error_node|Серверге қосылу мүмкін болмады. Қайталап көріңіз.
 key_saved|Кілт сақталды
@@ -107,8 +107,11 @@ pin_on|Қосулы
 pin_off_state|Өшірулі
 pin_setup_title|Құрылғы PIN кодын орнату
 pin_change_title|Құрылғы PIN кодын өзгерту
-unlock_title|Entity құлпын ашу
-pin_intro|Осы құрылғыда Entity құлпын ашады. 5 қате PIN кодтан кейін бұл құрылғыға кілт файлыңыз қайта қажет болады.
+unlock_title|%s құлпын ашу
+pin_intro|Осы құрылғыда %s құлпын ашады.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s қате PIN кодтан кейін бұл құрылғыға кілт файлыңыз қайта қажет болады.
+error_pin_unlimited|PIN код қате.
 pin|PIN код
 pin_confirm|PIN кодты растау
 pin_current|Ағымдағы PIN код

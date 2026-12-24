@@ -62,7 +62,7 @@ hide_password|পাসওয়ার্ড লুকান
 need_key_title|আপনার প্রাইভেট কী আনুন
 need_key_message|পাসওয়ার্ড গৃহীত হয়েছে। এই ডিভাইসে আপনার ডেটা খুলতে আপনার কী আমদানি করুন।
 back_to_sign_in|সাইন ইনে ফিরে যান
-import_choose|আপনার Entity কী ফাইল বেছে নিন।
+import_choose|আপনার %s কী ফাইল বেছে নিন।
 import_file|নির্বাচিত ফাইল
 import_confirm|এই কী ব্যবহার করুন
 key_file_password|ফাইলের পাসওয়ার্ড
@@ -91,7 +91,7 @@ error_password_exists|এই অ্যাকাউন্টের এই সা�
 error_no_password|এই অ্যাকাউন্টের এই সার্ভারে এখনও কোনো পাসওয়ার্ড নেই। আগে একটি তৈরি করুন।
 error_wrong_key|এই কী অন্য একটি অ্যাকাউন্টের।
 error_expired|সাইন ইনে অনেক বেশি সময় লেগেছে। আবার পাসওয়ার্ড লিখুন।
-error_format|এই ফাইলটি Entity কী নয়।
+error_format|এই ফাইলটি %s কী নয়।
 error_file_read|ফাইলটি পড়া যায়নি.
 error_node|সার্ভারে পৌঁছানো যায়নি। আবার চেষ্টা করুন।
 key_saved|কী সংরক্ষিত হয়েছে
@@ -107,8 +107,11 @@ pin_on|চালু
 pin_off_state|বন্ধ
 pin_setup_title|ডিভাইস পিন সেট করুন
 pin_change_title|ডিভাইস পিন পরিবর্তন করুন
-unlock_title|Entity আনলক করুন
-pin_intro|এই ডিভাইসে Entity আনলক করে। 5 বার ভুল পিন দিলে এই ডিভাইসে আবার আপনার কী ফাইল লাগবে।
+unlock_title|%s আনলক করুন
+pin_intro|এই ডিভাইসে %s আনলক করে।
+pin_limit|Wrong PIN limit
+pin_limit_note|%s বার ভুল পিন দিলে এই ডিভাইসে আবার আপনার কী ফাইল লাগবে।
+error_pin_unlimited|ভুল পিন।
 pin|পিন
 pin_confirm|পিন নিশ্চিত করুন
 pin_current|বর্তমান পিন

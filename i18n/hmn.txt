@@ -62,7 +62,7 @@ hide_password|Zais tus password
 need_key_title|Coj koj tus yuam sij ntiag tug tuaj
 need_key_message|Tau txais tus password lawm. Muab koj tus yuam sij los qhib koj cov ntaub ntawv hauv lub cuab yeej no.
 back_to_sign_in|Rov qab mus nkag
-import_choose|Xaiv koj cov ntaub ntawv yuam sij Entity.
+import_choose|Xaiv koj cov ntaub ntawv yuam sij %s.
 import_file|Cov ntaub ntawv xaiv
 import_confirm|Siv tus yuam sij no
 key_file_password|Password ntawm cov ntaub ntawv
@@ -91,7 +91,7 @@ error_password_exists|Tus account no twb muaj password hauv lub server no lawm. 
 error_no_password|Tus account no tseem tsis tau muaj password hauv lub server no. Tsim ib tus ua ntej.
 error_wrong_key|Tus yuam sij no yog lwm tus account li.
 error_expired|Kev nkag siv sij hawm ntev dhau. Ntaus koj tus password dua.
-error_format|Cov ntaub ntawv no tsis yog tus yuam sij Entity.
+error_format|Cov ntaub ntawv no tsis yog tus yuam sij %s.
 error_file_read|Tsis tuaj yeem nyeem cov ntaub ntawv.
 error_node|Tsis tuaj yeem txuas rau lub server. Sim dua.
 key_saved|Tau khaws tus yuam sij
@@ -107,8 +107,11 @@ pin_on|Qhib
 pin_off_state|Kaw
 pin_setup_title|Teeb PIN ntawm lub cuab yeej
 pin_change_title|Hloov PIN ntawm lub cuab yeej
-unlock_title|Qhib Entity
-pin_intro|Qhib Entity hauv lub cuab yeej no. Tom qab 5 zaug PIN tsis raug, lub cuab yeej no yuav xav tau koj cov ntaub ntawv yuam sij dua.
+unlock_title|Qhib %s
+pin_intro|Qhib %s hauv lub cuab yeej no.
+pin_limit|Wrong PIN limit
+pin_limit_note|Tom qab %s zaug PIN tsis raug, lub cuab yeej no yuav xav tau koj cov ntaub ntawv yuam sij dua.
+error_pin_unlimited|PIN tsis raug.
 pin|PIN
 pin_confirm|Lees paub PIN
 pin_current|PIN tam sim no

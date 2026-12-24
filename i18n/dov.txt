@@ -62,7 +62,7 @@ hide_password|Fwisya pasiwedi
 need_key_title|Leta cijaluzyo cako caamaseseke
 need_key_message|Pasiwedi yatambulwa. Leta cijaluzyo cako kuti ujule makani aako mucibelesyo eeci.
 back_to_sign_in|Jokela kukunjila
-import_choose|Sala fayela lya cijaluzyo cako ca Entity.
+import_choose|Sala fayela lya cijaluzyo cako ca %s.
 import_file|Fayela lyasalwa
 import_confirm|Belesya cijaluzyo eeci
 key_file_password|Pasiwedi ya fayela
@@ -91,7 +91,7 @@ error_password_exists|Akaunti eeyi ilijisi kale pasiwedi aseva eeyi. Njila buyo.
 error_no_password|Akaunti eeyi taicijisi pasiwedi aseva eeyi. Kusaanguna panga imwi.
 error_wrong_key|Cijaluzyo eeci ncaakaunti imbi.
 error_expired|Kunjila kwatola ciindi cilamfu kapati. Njizya pasiwedi yako alimwi.
-error_format|Fayela eeli tali cijaluzyo ca Entity.
+error_format|Fayela eeli tali cijaluzyo ca %s.
 error_file_read|Teewakakonzya kubala fayela.
 error_node|Seva taikonzyi kusikilwa. Sola alimwi.
 key_saved|Cijaluzyo cabambwa
@@ -107,8 +107,11 @@ pin_on|Ilabeleka
 pin_off_state|Taibeleki
 pin_setup_title|Bikka PIN ya cibelesyo
 pin_change_title|Cinca PIN ya cibelesyo
-unlock_title|Jula Entity
-pin_intro|Ilajula Entity mucibelesyo eeci. Nomwamana kunjizya PIN zilubide zili 5, cibelesyo eeci ciyooyanda fayela lya cijaluzyo cako alimwi.
+unlock_title|Jula %s
+pin_intro|Ilajula %s mucibelesyo eeci.
+pin_limit|Wrong PIN limit
+pin_limit_note|Nomwamana kunjizya PIN zilubide zili %s, cibelesyo eeci ciyooyanda fayela lya cijaluzyo cako alimwi.
+error_pin_unlimited|PIN ilubide.
 pin|PIN
 pin_confirm|Syomezya PIN
 pin_current|PIN yasunu

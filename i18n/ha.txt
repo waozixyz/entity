@@ -62,7 +62,7 @@ hide_password|Ɓoye kalmar sirri
 need_key_title|Kawo maɓallinka na sirri
 need_key_message|An karɓi kalmar sirri. Shigo da maɓallinka don buɗe bayananka a wannan na'urar.
 back_to_sign_in|Koma zuwa shiga
-import_choose|Zaɓi fayil ɗin maɓallinka na Entity.
+import_choose|Zaɓi fayil ɗin maɓallinka na %s.
 import_file|Fayil ɗin da aka zaɓa
 import_confirm|Yi amfani da wannan maɓalli
 key_file_password|Kalmar sirrin fayil
@@ -91,7 +91,7 @@ error_password_exists|Wannan asusun yana da kalmar sirri a wannan sabar tuni. Sh
 error_no_password|Wannan asusun ba shi da kalmar sirri a wannan sabar tukuna. Ƙirƙiri ɗaya da farko.
 error_wrong_key|Wannan maɓallin na wani asusu ne daban.
 error_expired|Shiga ya ɗauki lokaci mai tsawo. Sake shigar da kalmar sirrinka.
-error_format|Wannan fayil ba maɓallin Entity ba ne.
+error_format|Wannan fayil ba maɓallin %s ba ne.
 error_file_read|Ba a iya karanta fayil ɗin ba.
 error_node|Ba a iya isa ga sabar ba. Sake gwadawa.
 key_saved|An ajiye maɓalli
@@ -107,8 +107,11 @@ pin_on|A kunne
 pin_off_state|A kashe
 pin_setup_title|Saita PIN na na'ura
 pin_change_title|Canza PIN na na'ura
-unlock_title|Buɗe Entity
-pin_intro|Yana buɗe Entity a wannan na'urar. Bayan PIN 5 marasa daidai, wannan na'urar za ta sake buƙatar fayil ɗin maɓallinka.
+unlock_title|Buɗe %s
+pin_intro|Yana buɗe %s a wannan na'urar.
+pin_limit|Wrong PIN limit
+pin_limit_note|Bayan PIN %s marasa daidai, wannan na'urar za ta sake buƙatar fayil ɗin maɓallinka.
+error_pin_unlimited|PIN ba daidai ba ne.
 pin|PIN
 pin_confirm|Tabbatar da PIN
 pin_current|PIN na yanzu

@@ -12,16 +12,17 @@ import type { KeyVault } from "./retained";
 // The device PIN. While it is set, `account.key` holds the recovery document
 // sealed under the device key (Android Keystore or Linux Secret Service), and
 // the PIN check is sealed the same way. The PIN only gates local unlocking:
-// it never derives or wraps a key. Five wrong PINs remove the sealed key and
-// the device needs the key file again; profiles and records stay.
+// it never derives or wraps a key. Requiring the key file again after a
+// chosen number of mistakes is an optional device preference.
 
 export const lockedHeader = "entity-account-locked-v1\n";
 export const pinFile = "account-pin.json";
-export const pinAttempts = 5;
+export const pinLimits = [0, 3, 5, 10, 15, 20];
 
 export interface PinRecord {
   owner: string;
   failures: number;
+  limit: number;
   salt: string;
   hash: string;
   version: DocumentVersion;
@@ -95,7 +96,7 @@ export function readPin(storage: DocumentStorage, vault: KeyVault | undefined): 
     return undefined;
   }
   if (saved.missing) {
-    return { owner: "", failures: 0, salt: "", hash: "", version: { missing: true } };
+    return { owner: "", failures: 0, limit: 0, salt: "", hash: "", version: { missing: true } };
   }
   const parsed = parseJson(saved.text);
   const value = parsed.ok && isObject(parsed.value) ? parsed.value : undefined;
@@ -105,6 +106,7 @@ export function readPin(storage: DocumentStorage, vault: KeyVault | undefined): 
     typeof value.owner !== "string" ||
     !isHex(value.owner, 64) ||
     typeof value.failures !== "number" ||
+    !Number.isSafeInteger(value.failures) || value.failures < 0 ||
     typeof value.check !== "string"
   ) {
     return undefined;
@@ -112,7 +114,12 @@ export function readPin(storage: DocumentStorage, vault: KeyVault | undefined): 
   const opened = vault === undefined ? undefined : vault.open(value.check);
   const check = opened === undefined ? undefined : parseJson(opened);
   const secret = check !== undefined && check.ok && isObject(check.value) ? check.value : undefined;
+  // A previous record had no user-selected limit. Keep the preference
+  // inside the sealed check so updating the counter cannot change it.
+  const limit = secret?.limit ?? 0;
+  if (typeof limit !== "number" || !pinLimits.includes(limit)) return undefined;
   return {
+    limit,
     owner: value.owner,
     failures: value.failures,
     salt: secret !== undefined && typeof secret.salt === "string" ? secret.salt : "",
@@ -124,14 +131,15 @@ export function readPin(storage: DocumentStorage, vault: KeyVault | undefined): 
 export function pinText(
   owner: string,
   pin: string,
-  failures: number,
+  limit: number,
   vault: KeyVault
 ): string | undefined {
+  if (!pinLimits.includes(limit)) return undefined;
   const salt = randomId();
-  const check = vault.seal(JSON.stringify({ salt, hash: pinHash(pin, salt) }));
+  const check = vault.seal(JSON.stringify({ salt, hash: pinHash(pin, salt), limit }));
   return check === undefined
     ? undefined
-    : JSON.stringify({ version: 1, owner, failures, check });
+    : JSON.stringify({ version: 1, owner, failures: 0, check });
 }
 
 export function withFailures(record: PinRecord, failures: number): string {

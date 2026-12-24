@@ -62,7 +62,7 @@ hide_password|הסתר סיסמה
 need_key_title|הבא את המפתח הפרטי שלך
 need_key_message|הסיסמה התקבלה. ייבא את המפתח שלך כדי לפתוח את הנתונים שלך במכשיר הזה.
 back_to_sign_in|חזרה להתחברות
-import_choose|בחר את קובץ המפתח של Entity.
+import_choose|בחר את קובץ המפתח של %s.
 import_file|הקובץ שנבחר
 import_confirm|השתמש במפתח הזה
 key_file_password|סיסמת הקובץ
@@ -91,7 +91,7 @@ error_password_exists|לחשבון הזה כבר יש סיסמה בשרת הזה
 error_no_password|לחשבון הזה עדיין אין סיסמה בשרת הזה. צור סיסמה קודם.
 error_wrong_key|המפתח הזה שייך לחשבון אחר.
 error_expired|ההתחברות נמשכה זמן רב מדי. הזן שוב את הסיסמה.
-error_format|הקובץ הזה אינו מפתח של Entity.
+error_format|הקובץ הזה אינו מפתח של %s.
 error_file_read|לא ניתן היה לקרוא את הקובץ.
 error_node|לא ניתן להגיע לשרת. נסה שוב.
 key_saved|המפתח נשמר
@@ -107,8 +107,11 @@ pin_on|פועל
 pin_off_state|כבוי
 pin_setup_title|הגדרת קוד PIN למכשיר
 pin_change_title|שינוי קוד PIN של המכשיר
-unlock_title|ביטול נעילה של Entity
-pin_intro|מבטל את נעילת Entity במכשיר הזה. אחרי 5 קודי PIN שגויים, המכשיר יזדקק שוב לקובץ המפתח שלך.
+unlock_title|ביטול נעילה של %s
+pin_intro|מבטל את נעילת %s במכשיר הזה.
+pin_limit|מגבלת ניסיונות שגויים
+pin_limit_note|אחרי %s קודי PIN שגויים, המכשיר יזדקק שוב לקובץ המפתח שלך.
+error_pin_unlimited|קוד PIN שגוי.
 pin|קוד PIN
 pin_confirm|אישור קוד PIN
 pin_current|קוד PIN נוכחי

@@ -62,7 +62,7 @@ hide_password|Passwort verstecke
 need_key_title|Breng dayn private Schlüssel
 need_key_message|Passwort aangenomm. Importier dayn Schlüssel, fer dayn Daten uf dem Gerät uffzumache.
 back_to_sign_in|Zurück zum Aanmelle
-import_choose|Wähl dayn Entity-Schlüsseldatei.
+import_choose|Wähl dayn %s-Schlüsseldatei.
 import_file|Gewählte Datei
 import_confirm|Den Schlüssel benutze
 key_file_password|Dateipasswort
@@ -91,7 +91,7 @@ error_password_exists|Das Konto hot uf dem Server schon en Passwort. Mell dich l
 error_no_password|Das Konto hot uf dem Server noch ken Passwort. Mach zuerscht eens.
 error_wrong_key|Der Schlüssel geheert zu en annre Konto.
 error_expired|Es Aanmelle hot zu lang gedauert. Geb dayn Passwort noch emol ein.
-error_format|Die Datei iss ken Entity-Schlüssel.
+error_format|Die Datei iss ken %s-Schlüssel.
 error_file_read|Khont net die Datei leese.
 error_node|Der Server woor net zu erreiche. Prowier's noch emol.
 key_saved|Schlüssel gespeichert
@@ -107,8 +107,11 @@ pin_on|Aan
 pin_off_state|Aus
 pin_setup_title|Geräte-PIN festleche
 pin_change_title|Geräte-PIN ännre
-unlock_title|Entity entspärre
-pin_intro|Entspärrt Entity uf dem Gerät. Noh 5 falsche PINs braucht das Gerät widder dayn Schlüsseldatei.
+unlock_title|%s entspärre
+pin_intro|Entspärrt %s uf dem Gerät.
+pin_limit|Wrong PIN limit
+pin_limit_note|Noh %s falsche PINs braucht das Gerät widder dayn Schlüsseldatei.
+error_pin_unlimited|Falsche PIN.
 pin|PIN
 pin_confirm|PIN bestätiche
 pin_current|Aktuelle PIN

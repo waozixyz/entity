@@ -62,7 +62,7 @@ hide_password|Hūnā i ka ʻōlelo huna
 need_key_title|E lawe mai i kāu kī pilikino
 need_key_message|Ua ʻae ʻia ka ʻōlelo huna. E hoʻokomo i kāu kī no ka wehe ʻana i kāu ʻikepili ma kēia hāmeʻa.
 back_to_sign_in|Hoʻi i ke komo ʻana
-import_choose|E koho i kāu waihona kī Entity.
+import_choose|E koho i kāu waihona kī %s.
 import_file|Waihona i koho ʻia
 import_confirm|E hoʻohana i kēia kī
 key_file_password|ʻŌlelo huna o ka waihona
@@ -91,7 +91,7 @@ error_password_exists|He ʻōlelo huna ko kēia moʻokāki ma kēia kikowaena. E
 error_no_password|ʻAʻohe ʻōlelo huna o kēia moʻokāki ma kēia kikowaena. E hana mua i hoʻokahi.
 error_wrong_key|No kekahi moʻokāki ʻē aʻe kēia kī.
 error_expired|Ua lōʻihi loa ke komo ʻana. E kākau hou i kāu ʻōlelo huna.
-error_format|ʻAʻole he kī Entity kēia waihona.
+error_format|ʻAʻole he kī %s kēia waihona.
 error_file_read|ʻAʻole hiki ke heluhelu i ka waihona.
 error_node|ʻAʻole i hiki ke hōʻea i ke kikowaena. E hoʻāʻo hou.
 key_saved|Ua mālama ʻia ke kī
@@ -107,8 +107,11 @@ pin_on|Hoʻā ʻia
 pin_off_state|Pio
 pin_setup_title|Hoʻonoho i ka PIN hāmeʻa
 pin_change_title|Hoʻololi i ka PIN hāmeʻa
-unlock_title|Wehe i ka laka o Entity
-pin_intro|Wehe i ka laka o Entity ma kēia hāmeʻa. Ma hope o 5 PIN hewa, pono kēia hāmeʻa i kāu waihona kī hou.
+unlock_title|Wehe i ka laka o %s
+pin_intro|Wehe i ka laka o %s ma kēia hāmeʻa.
+pin_limit|Wrong PIN limit
+pin_limit_note|Ma hope o %s PIN hewa, pono kēia hāmeʻa i kāu waihona kī hou.
+error_pin_unlimited|PIN hewa.
 pin|PIN
 pin_confirm|Hōʻoia i ka PIN
 pin_current|PIN o kēia manawa

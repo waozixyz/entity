@@ -62,7 +62,7 @@ hide_password|Ilemmeng ti kontrasenias
 need_key_title|Iyegmo ti private key-mo
 need_key_message|Naawat ti kontrasenias. I-import ti key-mo tapno maluktam ti datam iti daytoy a device.
 back_to_sign_in|Agsubli iti panagserrek
-import_choose|Pilien ti Entity key file-mo.
+import_choose|Pilien ti %s key file-mo.
 import_file|Napili a file
 import_confirm|Usaren daytoy a key
 key_file_password|Kontrasenias ti file
@@ -91,7 +91,7 @@ error_password_exists|Addaan daytoy nga account iti kontrasenias iti daytoy a se
 error_no_password|Awan pay ti kontrasenias daytoy nga account iti daytoy a server. Mangaramid pay laeng iti maysa.
 error_wrong_key|Kukua ti sabali nga account daytoy a key.
 error_expired|Nabayag unay ti panagserrek. Ikabil manen ti kontraseniasmo.
-error_format|Saan nga Entity key daytoy a file.
+error_format|Saan nga %s key daytoy a file.
 error_file_read|Saan a mabasa ti file.
 error_node|Saan a madanon ti server. Padasem manen.
 key_saved|Naisalakan ti key
@@ -107,8 +107,11 @@ pin_on|Nakasilpo
 pin_off_state|Naiddep
 pin_setup_title|Ikabil ti PIN ti device
 pin_change_title|Baliwan ti PIN ti device
-unlock_title|Lukatan ti Entity
-pin_intro|Lukatanna ti Entity iti daytoy a device. Kalpasan ti 5 a biddut a PIN, kasapulan manen daytoy a device ti key file-mo.
+unlock_title|Lukatan ti %s
+pin_intro|Lukatanna ti %s iti daytoy a device.
+pin_limit|Wrong PIN limit
+pin_limit_note|Kalpasan ti %s a biddut a PIN, kasapulan manen daytoy a device ti key file-mo.
+error_pin_unlimited|Biddut a PIN.
 pin|PIN
 pin_confirm|Patalgeden ti PIN
 pin_current|Agdama a PIN

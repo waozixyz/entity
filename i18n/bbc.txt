@@ -62,7 +62,7 @@ hide_password|Pabuni hata sandi
 need_key_title|Boan ma kunci pribadim
 need_key_message|Nunga dijalo hata sandi. Impor ma kuncim asa diungkap datam di perangkat on.
 back_to_sign_in|Mulak tu masuk
-import_choose|Pillit ma file kunci Entity-m.
+import_choose|Pillit ma file kunci %s-m.
 import_file|File na pinillit
 import_confirm|Pangke kunci on
 key_file_password|Hata sandi file
@@ -91,7 +91,7 @@ error_password_exists|Nunga adong hata sandi ni akun on di server on. Masuk ma.
 error_no_password|Dang dope adong hata sandi ni akun on di server on. Bahen ma jolo.
 error_wrong_key|Kunci on punya ni akun na asing.
 error_expired|Leleng hian masuk. Bahen ma muse hata sandim.
-error_format|File on ndada kunci Entity.
+error_format|File on ndada kunci %s.
 error_file_read|Ndang boi manjaha file.
 error_node|Ndang tarjangkau server. Coba ma muse.
 key_saved|Nunga disimpan kunci
@@ -107,8 +107,11 @@ pin_on|Mangolu
 pin_off_state|Mate
 pin_setup_title|Atur PIN perangkat
 pin_change_title|Ganti PIN perangkat
-unlock_title|Buka kunci Entity
-pin_intro|Mambuka kunci Entity di perangkat on. Dung 5 hali PIN sala, porlu muse file kuncim di perangkat on.
+unlock_title|Buka kunci %s
+pin_intro|Mambuka kunci %s di perangkat on.
+pin_limit|Wrong PIN limit
+pin_limit_note|Dung %s hali PIN sala, porlu muse file kuncim di perangkat on.
+error_pin_unlimited|PIN sala.
 pin|PIN
 pin_confirm|Konfirmasi PIN
 pin_current|PIN saonari

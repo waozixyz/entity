@@ -62,7 +62,7 @@ hide_password|Şîfreyê veşêre
 need_key_title|Mifteya xwe ya taybet bîne
 need_key_message|Şîfre hate qebûlkirin. Ji bo ku daneyên xwe li ser vê cîhazê vekî, mifteya xwe têxe.
 back_to_sign_in|Vegere têketinê
-import_choose|Pelê mifteya xwe ya Entity hilbijêre.
+import_choose|Pelê mifteya xwe ya %s hilbijêre.
 import_file|Pelê hilbijartî
 import_confirm|Vê mifteyê bikar bîne
 key_file_password|Şîfreya pelê
@@ -91,7 +91,7 @@ error_password_exists|Vî hesabî jixwe li ser vê serverê şîfreyek heye. Li 
 error_no_password|Vî hesabî hîn li ser vê serverê şîfre tune. Pêşî yekê çêke.
 error_wrong_key|Ev mifte aîdî hesabekî din e.
 error_expired|Têketin pir dirêj kişand. Şîfreya xwe dîsa binivîse.
-error_format|Ev pel ne mifteya Entity ye.
+error_format|Ev pel ne mifteya %s ye.
 error_file_read|Nekarî pelê bixwîne.
 error_node|Gihîştina serverê nebû. Dîsa biceribîne.
 key_saved|Mifte hate tomarkirin
@@ -107,8 +107,11 @@ pin_on|Vekirî
 pin_off_state|Girtî
 pin_setup_title|PIN-a cîhazê saz bike
 pin_change_title|PIN-a cîhazê biguherîne
-unlock_title|Kilîta Entity veke
-pin_intro|Kilîta Entity li ser vê cîhazê vedike. Piştî 5 PIN-ên şaş, ev cîhaz dîsa pelê mifteya te hewce dike.
+unlock_title|Kilîta %s veke
+pin_intro|Kilîta %s li ser vê cîhazê vedike.
+pin_limit|Wrong PIN limit
+pin_limit_note|Piştî %s PIN-ên şaş, ev cîhaz dîsa pelê mifteya te hewce dike.
+error_pin_unlimited|PIN şaş e.
 pin|PIN
 pin_confirm|PIN-ê piştrast bike
 pin_current|PIN-a niha

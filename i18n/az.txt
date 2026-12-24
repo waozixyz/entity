@@ -62,7 +62,7 @@ hide_password|Şifrəni gizlət
 need_key_title|Şəxsi açarınızı gətirin
 need_key_message|Şifrə qəbul edildi. Bu cihazda məlumatlarınızı açmaq üçün açarınızı idxal edin.
 back_to_sign_in|Girişə qayıt
-import_choose|Entity açar faylınızı seçin.
+import_choose|%s açar faylınızı seçin.
 import_file|Seçilmiş fayl
 import_confirm|Bu açardan istifadə et
 key_file_password|Fayl şifrəsi
@@ -91,7 +91,7 @@ error_password_exists|Bu hesabın bu serverdə artıq şifrəsi var. Bunun əvə
 error_no_password|Bu hesabın bu serverdə hələ şifrəsi yoxdur. Əvvəlcə birini yaradın.
 error_wrong_key|Bu açar başqa hesaba aiddir.
 error_expired|Giriş çox uzun çəkdi. Şifrənizi yenidən daxil edin.
-error_format|Bu fayl Entity açarı deyil.
+error_format|Bu fayl %s açarı deyil.
 error_file_read|Faylı oxumaq mümkün olmadı.
 error_node|Serverə qoşulmaq mümkün olmadı. Yenidən cəhd edin.
 key_saved|Açar saxlanıldı
@@ -107,8 +107,11 @@ pin_on|Aktiv
 pin_off_state|Deaktiv
 pin_setup_title|Cihaz PIN-ini təyin et
 pin_change_title|Cihaz PIN-ini dəyiş
-unlock_title|Entity-ni kilidini aç
-pin_intro|Bu cihazda Entity-nin kilidini açır. 5 yanlış PIN-dən sonra bu cihaza yenidən açar faylınız lazım olacaq.
+unlock_title|%s-ni kilidini aç
+pin_intro|Bu cihazda %s-nin kilidini açır.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s yanlış PIN-dən sonra bu cihaza yenidən açar faylınız lazım olacaq.
+error_pin_unlimited|Yanlış PIN.
 pin|PIN
 pin_confirm|PIN-i təsdiqləyin
 pin_current|Cari PIN

@@ -62,7 +62,7 @@ hide_password|Shereka ekigambo ky'okukingaho
 need_key_title|Reeta ekisumuruzo kyawe eky'ebanga
 need_key_message|Ekigambo ky'okukingaho kyaikirizibwa. Reeta ekisumuruzo kyawe okwiguraho ebyawe aha kyoma eki.
 back_to_sign_in|Garuka aha kutaaha
-import_choose|Toorana fairo y'ekisumuruzo kyawe eya Entity.
+import_choose|Toorana fairo y'ekisumuruzo kyawe eya %s.
 import_file|Fairo etoorainwe
 import_confirm|Kozesa ekisumuruzo eki
 key_file_password|Ekigambo ky'okukingaho ekya fairo
@@ -91,7 +91,7 @@ error_password_exists|Akawunti egi eine ekigambo ky'okukingaho aha seva egi. Taa
 error_no_password|Akawunti egi terikagira kigambo ky'okukingaho aha seva egi. Banza okore kimwe.
 error_wrong_key|Ekisumuruzo eki n'ekya akawunti endiijo.
 error_expired|Okutaaha kwatwara obwire bwingi. Garuka otaahemu ekigambo kyawe eky'okukingaho.
-error_format|Fairo egi ti kisumuruzo kya Entity.
+error_format|Fairo egi ti kisumuruzo kya %s.
 error_file_read|Tibarikubaasa kushoma fairo.
 error_node|Seva teyabaasize kuhikwaho. Ogarukye ogyereze.
 key_saved|Ekisumuruzo kyabiikwa
@@ -107,8 +107,11 @@ pin_on|Neekora
 pin_off_state|Teekora
 pin_setup_title|Teeraho PIN y'ekyoma
 pin_change_title|Hindura PIN y'ekyoma
-unlock_title|Igura Entity
-pin_intro|Neeigura Entity aha kyoma eki. Bwanyima ya PIN ezitahikire 5, ekyoma eki nikiza kwetenga fairo y'ekisumuruzo kyawe kandi.
+unlock_title|Igura %s
+pin_intro|Neeigura %s aha kyoma eki.
+pin_limit|Wrong PIN limit
+pin_limit_note|Bwanyima ya PIN ezitahikire %s, ekyoma eki nikiza kwetenga fairo y'ekisumuruzo kyawe kandi.
+error_pin_unlimited|PIN etahikire.
 pin|PIN
 pin_confirm|Hamya PIN
 pin_current|PIN eriho

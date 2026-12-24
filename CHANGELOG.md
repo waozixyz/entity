@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Device PIN setup names the app and uses an eye icon. Key export stays in Profile. Requiring the key file after wrong attempts is optional and off by default.
 - Signed-in profiles keep the server address in Nodes and hide sign-in and key import.
 - Dew rounds storage usage and plan limits up to whole MB.
 - Keep independent name, intention and server edits when devices sync.
@@ -38,7 +39,6 @@
 - Dialog buttons stay at the bottom with equal widths; Reset theme is one of them. Import key file and Pair device are links in the sign-in text.
 - A chosen theme, color or text size applies at once in apps that keep their own colors.
 - A PIN entry is counted before it is checked, so quitting never gives an attempt back.
-- Setting a device PIN first saves the key file, which five wrong PINs require.
 - Let an idle app sleep: accounts check their files only after storage reports a change.
 - Account, pairing, node, Dew and wallet statuses are toasts at the top right, without loading text.
 - Create an account or sign in with a server password. A new device also needs the account's key file, and 2FA still applies.

@@ -62,7 +62,7 @@ hide_password|Fa asɛmfua a wɔde hyɛ mu sie
 need_key_title|Fa wo safe a ɛyɛ kokoam bra
 need_key_message|Wɔagye asɛmfua a wɔde hyɛ mu no atom. Fa wo safe bra mu na bue wo data wɔ afiri yi so.
 back_to_sign_in|San kɔ wura mu
-import_choose|Paw wo Entity safe fael.
+import_choose|Paw wo %s safe fael.
 import_file|Fael a wopaw
 import_confirm|Fa saa safe yi di dwuma
 key_file_password|Fael no asɛmfua
@@ -91,7 +91,7 @@ error_password_exists|Saa akontaabu yi wɔ asɛmfua wɔ saa sɛva yi so dedaw. W
 error_no_password|Saa akontaabu yi nni asɛmfua wɔ saa sɛva yi so nnya. Yɛ baako kan.
 error_wrong_key|Saa safe yi yɛ akontaabu foforo dea.
 error_expired|Wura mu no dii bere tenten dodo. San hyɛ wo asɛmfua no.
-error_format|Saa fael yi nyɛ Entity safe.
+error_format|Saa fael yi nyɛ %s safe.
 error_file_read|Wantumi ankenkan fael no.
 error_node|Yɛantumi anduru sɛva no ho. San bɔ mmɔden.
 key_saved|Wɔakora safe no so
@@ -107,8 +107,11 @@ pin_on|Ɛredi dwuma
 pin_off_state|Ennyi dwuma
 pin_setup_title|Hyɛ afiri no PIN
 pin_change_title|Sesa afiri no PIN
-unlock_title|Bue Entity
-pin_intro|Ɛbue Entity wɔ afiri yi so. Sɛ wohyɛ PIN a ɛnteɛ mprɛ 5 a, afiri yi bɛhia wo safe fael bio.
+unlock_title|Bue %s
+pin_intro|Ɛbue %s wɔ afiri yi so.
+pin_limit|Wrong PIN limit
+pin_limit_note|Sɛ wohyɛ PIN a ɛnteɛ mprɛ %s a, afiri yi bɛhia wo safe fael bio.
+error_pin_unlimited|PIN no nteɛ.
 pin|PIN
 pin_confirm|Si PIN no so dua
 pin_current|PIN a ɛwɔ hɔ seesei

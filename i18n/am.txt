@@ -62,7 +62,7 @@ hide_password|የይለፍ ቃል ደብቅ
 need_key_title|የግል ቁልፍዎን ያምጡ
 need_key_message|የይለፍ ቃሉ ተቀባይነት አግኝቷል። በዚህ መሣሪያ ላይ ውሂብዎን ለመክፈት ቁልፍዎን ያስመጡ።
 back_to_sign_in|ወደ መግቢያ ተመለስ
-import_choose|የEntity ቁልፍ ፋይልዎን ይምረጡ።
+import_choose|የ%s ቁልፍ ፋይልዎን ይምረጡ።
 import_file|የተመረጠ ፋይል
 import_confirm|ይህን ቁልፍ ተጠቀም
 key_file_password|የፋይል ይለፍ ቃል
@@ -91,7 +91,7 @@ error_password_exists|ይህ መለያ በዚህ አገልጋይ ላይ አስ�
 error_no_password|ይህ መለያ በዚህ አገልጋይ ላይ ገና የይለፍ ቃል የለውም። መጀመሪያ አንድ ይፍጠሩ።
 error_wrong_key|ይህ ቁልፍ የሌላ መለያ ነው።
 error_expired|መግባቱ በጣም ረጅም ጊዜ ወሰደ። የይለፍ ቃልዎን እንደገና ያስገቡ።
-error_format|ይህ ፋይል የEntity ቁልፍ አይደለም።
+error_format|ይህ ፋይል የ%s ቁልፍ አይደለም።
 error_file_read|ፋይሉን ማንበብ አልተቻለም።
 error_node|አገልጋዩን ማግኘት አልተቻለም። እንደገና ይሞክሩ።
 key_saved|ቁልፉ ተቀምጧል
@@ -107,8 +107,11 @@ pin_on|በርቷል
 pin_off_state|ጠፍቷል
 pin_setup_title|የመሣሪያ ፒን ያዘጋጁ
 pin_change_title|የመሣሪያ ፒን ይቀይሩ
-unlock_title|Entityን ይክፈቱ
-pin_intro|በዚህ መሣሪያ ላይ Entityን ይከፍታል። ከ5 የተሳሳቱ ፒኖች በኋላ ይህ መሣሪያ የቁልፍ ፋይልዎን እንደገና ይፈልጋል።
+unlock_title|%sን ይክፈቱ
+pin_intro|በዚህ መሣሪያ ላይ %sን ይከፍታል።
+pin_limit|Wrong PIN limit
+pin_limit_note|ከ%s የተሳሳቱ ፒኖች በኋላ ይህ መሣሪያ የቁልፍ ፋይልዎን እንደገና ይፈልጋል።
+error_pin_unlimited|የተሳሳተ ፒን።
 pin|ፒን
 pin_confirm|ፒን ያረጋግጡ
 pin_current|የአሁኑ ፒን

@@ -62,7 +62,7 @@ hide_password|Falaich am facal-faire
 need_key_title|Thoir leat an iuchair phrìobhaideach agad
 need_key_message|Chaidh gabhail ris an fhacal-fhaire. Ion-phortaich an iuchair agad gus an dàta agad fhosgladh air an uidheam seo.
 back_to_sign_in|Air ais gu clàradh a-steach
-import_choose|Tagh am faidhle iuchrach Entity agad.
+import_choose|Tagh am faidhle iuchrach %s agad.
 import_file|Am faidhle a thagh thu
 import_confirm|Cleachd an iuchair seo
 key_file_password|Facal-faire an fhaidhle
@@ -91,7 +91,7 @@ error_password_exists|Tha facal-faire aig a' chunntas seo air an fhrithealaiche 
 error_no_password|Chan eil facal-faire aig a' chunntas seo air an fhrithealaiche seo fhathast. Cruthaich fear an toiseach.
 error_wrong_key|Buinidh an iuchair seo do chunntas eile.
 error_expired|Thug an clàradh a-steach ro fhada. Cuir a-steach am facal-faire agad a-rithist.
-error_format|Chan e iuchair Entity a tha san fhaidhle seo.
+error_format|Chan e iuchair %s a tha san fhaidhle seo.
 error_file_read|Cha b' urrainn dhuinn am faidhle a leughadh.
 error_node|Cha b' urrainn dhuinn am frithealaiche a ruigsinn. Feuch a-rithist.
 key_saved|Chaidh an iuchair a shàbhaladh
@@ -107,8 +107,11 @@ pin_on|Air
 pin_off_state|Dheth
 pin_setup_title|Suidhich PIN an uidheim
 pin_change_title|Atharraich PIN an uidheim
-unlock_title|Thoir a' ghlas far Entity
-pin_intro|Bheir seo a' ghlas far Entity air an uidheam seo. Às dèidh 5 PINichean ceàrr, bidh feum aig an uidheam seo air an fhaidhle iuchrach agad a-rithist.
+unlock_title|Thoir a' ghlas far %s
+pin_intro|Bheir seo a' ghlas far %s air an uidheam seo.
+pin_limit|Wrong PIN limit
+pin_limit_note|Às dèidh %s PINichean ceàrr, bidh feum aig an uidheam seo air an fhaidhle iuchrach agad a-rithist.
+error_pin_unlimited|PIN ceàrr.
 pin|PIN
 pin_confirm|Dearbhaich am PIN
 pin_current|Am PIN làithreach

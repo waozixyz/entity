@@ -62,7 +62,7 @@ hide_password|ޕާސްވޯޑް ފޮރުވާ
 need_key_title|ތިބާގެ ޕްރައިވެޓް ކީ ގެނެސްދީ
 need_key_message|ޕާސްވޯޑް ގަބޫލުކުރެވިއްޖެ. މި ޑިވައިސްގައި ތިބާގެ ޑޭޓާ ހުޅުވުމަށް ކީ އިމްޕޯޓް ކުރޭ.
 back_to_sign_in|ސައިން އިން އަށް އެނބުރި
-import_choose|ތިބާގެ Entity ކީ ފައިލް ހޮވާ.
+import_choose|ތިބާގެ %s ކީ ފައިލް ހޮވާ.
 import_file|ހޮވާފައިވާ ފައިލް
 import_confirm|މި ކީ ބޭނުންކުރޭ
 key_file_password|ފައިލްގެ ޕާސްވޯޑް
@@ -91,7 +91,7 @@ error_password_exists|މި އެކައުންޓަށް މި ސާވަރުގައި މ
 error_no_password|މި އެކައުންޓަށް މި ސާވަރުގައި އަދި ޕާސްވޯޑެއް ނެތް. ފުރަތަމަ އެއް ހަދާ.
 error_wrong_key|މި ކީއަކީ އެހެން އެކައުންޓެއްގެ ކީ.
 error_expired|ސައިން އިން ވުމަށް ވަރަށް ގިނަ ވަގުތު ނެގުނު. ޕާސްވޯޑް އަލުން ޖައްސަވާ.
-error_format|މި ފައިލަކީ Entity ކީއެއް ނޫން.
+error_format|މި ފައިލަކީ %s ކީއެއް ނޫން.
 error_file_read|ފައިލް ކިޔަން ނޭނގުނެވެ.
 error_node|ސާވަރާ ގުޅޭކަށް ނުވި. އަލުން މަސައްކަތް ކުރޭ.
 key_saved|ކީ ސޭވްކުރެވިއްޖެ
@@ -107,8 +107,11 @@ pin_on|ހުޅުވާ
 pin_off_state|ބަންދު
 pin_setup_title|ޑިވައިސްގެ PIN ހަމަޖައްސާ
 pin_change_title|ޑިވައިސްގެ PIN ބަދަލުކުރޭ
-unlock_title|Entity އަންލޮކް ކުރޭ
-pin_intro|މި ޑިވައިސްގައި Entity އަންލޮކް ކުރޭ. 5 ފަހަރު ގޯސް PIN ޖެއްސުމުން، މި ޑިވައިސްއަށް ތިބާގެ ކީ ފައިލް އަލުން ބޭނުންވާނެ.
+unlock_title|%s އަންލޮކް ކުރޭ
+pin_intro|މި ޑިވައިސްގައި %s އަންލޮކް ކުރޭ.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s ފަހަރު ގޯސް PIN ޖެއްސުމުން، މި ޑިވައިސްއަށް ތިބާގެ ކީ ފައިލް އަލުން ބޭނުންވާނެ.
+error_pin_unlimited|PIN ގޯސް.
 pin|PIN
 pin_confirm|PIN ޔަގީންކުރޭ
 pin_current|މިހާރުގެ PIN

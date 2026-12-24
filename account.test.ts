@@ -63,7 +63,6 @@ import {
   pairState,
   submitPairCode,
   disablePin,
-  exportKeyForPin,
   forgotPin,
   openPinRecovery,
   openPin,
@@ -71,7 +70,7 @@ import {
   pinConfirmInput,
   pinEnabled,
   pinInput,
-  pinKeySaved,
+  pinLimitInput,
   pinNewInput,
   submitPinChange,
   submitPinSetup,
@@ -1055,7 +1054,7 @@ function exportRoundTrip(owner: AccountKeys) {
   check(notice() === "key_saved", "export saved");
   const read = readRecovery(saved, keys);
   check(read.ok && read.recovery.keys.privateKey === owner.privateKey, "export round-trip");
-  check(savedName === "entity-mira.key", "export name " + savedName);
+  check(savedName === "account-mira.key", "export name " + savedName);
   serverNotice.value = "";
   noPicker = true;
   exportKey(picker);
@@ -1064,11 +1063,11 @@ function exportRoundTrip(owner: AccountKeys) {
   exportKey(picker);
   settle();
   check(serverScreen.value === "key-check", "asks whether the download is there");
-  check(downloaded === "entity-mira.key\n" + saved, "downloaded key");
+  check(downloaded === "account-mira.key\n" + saved, "downloaded key");
   check(notice() === "" && serverError.value === "", "a download is not called saved");
   downloaded = "";
   downloadKeyAgain();
-  check(downloaded === "entity-mira.key\n" + saved, "downloaded again");
+  check(downloaded === "account-mira.key\n" + saved, "downloaded again");
   check(serverScreen.value === "key-check", "and asks again");
   const mark = "account-key-saved." + owner.accountId + ".json";
   delete storage.files[mark];
@@ -1270,13 +1269,12 @@ function deletesWithPin() {
   signUp("pinned", "pw");
   const id = accountOwner.value;
   openPin();
-  exportKeyForPin(picker);
-  settle();
+  saved = "";
   pinNewInput.value = "2468";
   pinConfirmInput.value = "2468";
   submitPinSetup();
   settle();
-  check(pinEnabled.value, "PIN set: " + serverError.value);
+  check(pinEnabled.value && saved === "", "PIN set without exporting a key: " + serverError.value);
   serverNotice.value = "";
   openDeleteAccount();
   check(serverScreen.value === "unlock", "asks for the PIN first");
@@ -1305,18 +1303,6 @@ function oldServer() {
   node.capability = true;
 }
 
-// Five wrong PINs remove the key from the device, so PIN setup saves the
-// key file first and only then accepts a PIN.
-function saveKeyForPin(owner: AccountKeys) {
-  saved = "";
-  exportKeyForPin(picker);
-  settle();
-  check(pinKeySaved.value, "key file saved for the PIN");
-  const file = readRecovery(saved, keys);
-  check(file.ok && file.recovery.keys.accountId === owner.accountId, "the saved file is this account's key");
-  serverNotice.value = "";
-}
-
 // A restart: the same files, a new store and a new account state.
 function restart() {
   store = accountStore(storage, keys, vault);
@@ -1328,14 +1314,7 @@ function restart() {
 function pinFlows(owner: AccountKeys) {
   // Set: the key is sealed on disk and stays usable in this process.
   openPin();
-  check(serverScreen.value === "pin-setup", "PIN setup opens");
-  pinNewInput.value = "4826";
-  pinConfirmInput.value = "4826";
-  submitPinSetup();
-  settle();
-  check(storage.files["account-pin.json"] === undefined && !pinEnabled.value,
-    "no PIN before the key file is saved");
-  saveKeyForPin(owner);
+  check(serverScreen.value === "pin-setup" && pinLimitInput.value === 0, "PIN limit starts off");
   pinNewInput.value = "12";
   pinConfirmInput.value = "12";
   submitPinSetup();
@@ -1374,6 +1353,29 @@ function pinFlows(owner: AccountKeys) {
   submitUnlock();
   settle();
   check(!accountLocked.value && store.pin().failures === 0, "unlocked");
+  store.lock();
+  for (let i = 0; i < 6; i++) {
+    restart();
+    check(!run(store.unlock("0000")).ok && !store.pin().unlocked, "wrong PIN refused");
+  }
+  check(store.pin().limit === 0 && run(store.unlock("4826")).ok, "no default lockout");
+  refreshAccount();
+  settle();
+  openPin();
+  pinInput.value = "4826";
+  pinLimitInput.value = 10;
+  submitPinChange();
+  settle();
+  check(store.pin().limit === 10, "change limit without changing PIN");
+  serverNotice.value = "";
+  openPin();
+  check(pinLimitInput.value === 10, "limit shown when reopened");
+  pinLimitInput.value = 0;
+  pinInput.value = "4826";
+  submitPinChange();
+  settle();
+  check(store.pin().limit === 0, "turn limit back off");
+  serverNotice.value = "";
   // A wrong PIN for the export locks the account, asks again and then exports.
   saved = "";
   exportKey(picker);
@@ -1425,7 +1427,6 @@ function pinFlows(owner: AccountKeys) {
   check(storage.files["account-pin.json"] === undefined, "PIN removed");
   // A PIN survives sign-out and guards the retained key.
   openPin();
-  saveKeyForPin(owner);
   pinNewInput.value = "2468";
   pinConfirmInput.value = "2468";
   submitPinSetup();
@@ -1480,9 +1481,9 @@ function pinFlows(owner: AccountKeys) {
   check(notice() === "pin_off", "forgot PIN: " + serverError.value);
   serverNotice.value = "";
   check(!accountLocked.value && readRecovery(storage.files["account.key"], keys).ok, "file key");
-  // Five wrong PINs remove the protected key; profiles and records stay.
+  // Only an explicit limit requires the file again. Test a non-default count.
   openPin();
-  saveKeyForPin(owner);
+  pinLimitInput.value = 3;
   pinNewInput.value = "9999";
   pinConfirmInput.value = "9999";
   submitPinSetup();
@@ -1492,15 +1493,15 @@ function pinFlows(owner: AccountKeys) {
   store.lock();
   refreshAccount();
   settle();
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 3; i++) {
     // Each count is stored before its comparison, so restarts keep it.
     restart();
     openUnlock();
     pinInput.value = "1111";
     submitUnlock();
     settle();
-    if (i < 4) {
-      check(store.pin().failures === i + 1, "count kept across restarts: " + store.pin().failures);
+    if (i < 2) {
+      check(store.pin().limit === 3 && store.pin().failures === i + 1, "count kept across restarts: " + store.pin().failures);
     }
   }
   check(notice() === "pin_locked", "locked out");

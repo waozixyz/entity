@@ -62,7 +62,7 @@ hide_password|Peusom kata sandi
 need_key_title|Ba kunci pribadi droeneuh
 need_key_message|Kata sandi ka geuteurimong. Impor kunci droeneuh mangat jeuet neuhah data droeneuh bak perangkat nyoe.
 back_to_sign_in|Gisa u tamöng
-import_choose|Piléh file kunci Entity droeneuh.
+import_choose|Piléh file kunci %s droeneuh.
 import_file|File nyang ka geupiléh
 import_confirm|Ngui kunci nyoe
 key_file_password|Kata sandi file
@@ -91,7 +91,7 @@ error_password_exists|Akun nyoe ka na kata sandi bak server nyoe. Tamöng manton
 error_no_password|Akun nyoe goh lom na kata sandi bak server nyoe. Peugot dilèe.
 error_wrong_key|Kunci nyoe milék akun laén.
 error_expired|Tamöng that trép. Pasoe lom kata sandi droeneuh.
-error_format|File nyoe kon kunci Entity.
+error_format|File nyoe kon kunci %s.
 error_file_read|Hana jeuet tabaca file.
 error_node|Server hana jeuet geuhubông. Cuba lom.
 key_saved|Kunci ka teusimpan
@@ -107,8 +107,11 @@ pin_on|Udép
 pin_off_state|Maté
 pin_setup_title|Atô PIN perangkat
 pin_change_title|Gantoe PIN perangkat
-unlock_title|Buka kunci Entity
-pin_intro|Buka kunci Entity bak perangkat nyoe. Lheuh 5 go PIN salah, perangkat nyoe peureulee file kunci droeneuh lom.
+unlock_title|Buka kunci %s
+pin_intro|Buka kunci %s bak perangkat nyoe.
+pin_limit|Wrong PIN limit
+pin_limit_note|Lheuh %s go PIN salah, perangkat nyoe peureulee file kunci droeneuh lom.
+error_pin_unlimited|PIN salah.
 pin|PIN
 pin_confirm|Konfirmasi PIN
 pin_current|PIN jinoe

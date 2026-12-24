@@ -62,7 +62,7 @@ hide_password|Ayd di paswɔd
 need_key_title|Bring yu prayvet ki
 need_key_message|Dɛn dɔn gri wit di paswɔd. Impɔt yu ki fɔ opin yu data na dis divays.
 back_to_sign_in|Go bak na sayn in
-import_choose|Pik yu Entity ki fayl.
+import_choose|Pik yu %s ki fayl.
 import_file|Di fayl we yu pik
 import_confirm|Yuz dis ki
 key_file_password|Fayl paswɔd
@@ -91,7 +91,7 @@ error_password_exists|Dis akɔn dɔn gɛt paswɔd na dis sɔva. Sayn in insted.
 error_no_password|Dis akɔn nɔ gɛt paswɔd na dis sɔva yet. Mek wan fɔs.
 error_wrong_key|Dis ki na ɔda akɔn yon.
 error_expired|Di sayn in tek tumɔs tɛm. Rayt yu paswɔd bak.
-error_format|Dis fayl nɔto Entity ki.
+error_format|Dis fayl nɔto %s ki.
 error_file_read|Nɔ bin ebul fɔ rid di fayl.
 error_node|Wi nɔ ebul rich di sɔva. Tray bak.
 key_saved|Ki dɔn sev
@@ -107,8 +107,11 @@ pin_on|Ɔn
 pin_off_state|Ɔf
 pin_setup_title|Sɛt divays PIN
 pin_change_title|Chenj divays PIN
-unlock_title|Anlɔk Entity
-pin_intro|I de anlɔk Entity na dis divays. Afta 5 rɔng PIN, dis divays go nid yu ki fayl bak.
+unlock_title|Anlɔk %s
+pin_intro|I de anlɔk %s na dis divays.
+pin_limit|Wrong PIN limit
+pin_limit_note|Afta %s rɔng PIN, dis divays go nid yu ki fayl bak.
+error_pin_unlimited|Rɔng PIN.
 pin|PIN
 pin_confirm|Kɔnfam PIN
 pin_current|Di PIN we de naw

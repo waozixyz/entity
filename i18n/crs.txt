@@ -62,7 +62,7 @@ hide_password|Kasyet modpas
 need_key_title|Anmenn ou lakle prive
 need_key_message|Modpas in ganny aksepte. Enport ou lakle pour ouver ou bann done lo sa aparey.
 back_to_sign_in|Retourn lo konekte
-import_choose|Swazir ou fiser lakle Entity.
+import_choose|Swazir ou fiser lakle %s.
 import_file|Fiser ki'n ganny swazir
 import_confirm|Servi sa lakle
 key_file_password|Modpas fiser
@@ -91,7 +91,7 @@ error_password_exists|Sa kont i deza annan en modpas lo sa server. Konekte plito
 error_no_password|Sa kont pa ankor annan modpas lo sa server. Kree enn avan.
 error_wrong_key|Sa lakle i pour en lot kont.
 error_expired|Koneksyon in pran tro lontan. Antre ou modpas ankor.
-error_format|Sa fiser pa en lakle Entity.
+error_format|Sa fiser pa en lakle %s.
 error_file_read|Pa ti kapab lir sa fiser.
 error_node|Pa'n kapab zwenn server. Esey ankor.
 key_saved|Lakle in ganny prezerve
@@ -107,8 +107,11 @@ pin_on|Aktive
 pin_off_state|Dezaktive
 pin_setup_title|Met PIN aparey
 pin_change_title|Sanz PIN aparey
-unlock_title|Debloke Entity
-pin_intro|I debloke Entity lo sa aparey. Apre 5 move PIN, sa aparey pou bezwen ou fiser lakle ankor.
+unlock_title|Debloke %s
+pin_intro|I debloke %s lo sa aparey.
+pin_limit|Wrong PIN limit
+pin_limit_note|Apre %s move PIN, sa aparey pou bezwen ou fiser lakle ankor.
+error_pin_unlimited|Move PIN.
 pin|PIN
 pin_confirm|Konfirm PIN
 pin_current|PIN aktyel

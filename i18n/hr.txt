@@ -62,7 +62,7 @@ hide_password|Sakrij lozinku
 need_key_title|Donesite svoj privatni ključ
 need_key_message|Lozinka je prihvaćena. Uvezite svoj ključ kako biste otvorili svoje podatke na ovom uređaju.
 back_to_sign_in|Natrag na prijavu
-import_choose|Odaberite datoteku ključa za Entity.
+import_choose|Odaberite datoteku ključa za %s.
 import_file|Odabrana datoteka
 import_confirm|Koristi ovaj ključ
 key_file_password|Lozinka datoteke
@@ -91,7 +91,7 @@ error_password_exists|Ovaj račun već ima lozinku na ovom poslužitelju. Umjest
 error_no_password|Ovaj račun još nema lozinku na ovom poslužitelju. Najprije je izradite.
 error_wrong_key|Ovaj ključ pripada drugom računu.
 error_expired|Prijava je trajala predugo. Ponovno unesite lozinku.
-error_format|Ova datoteka nije ključ za Entity.
+error_format|Ova datoteka nije ključ za %s.
 error_file_read|Nije moguće pročitati datoteku.
 error_node|Poslužitelj nije dostupan. Pokušajte ponovno.
 key_saved|Ključ je spremljen
@@ -107,8 +107,11 @@ pin_on|Uključeno
 pin_off_state|Isključeno
 pin_setup_title|Postavi PIN uređaja
 pin_change_title|Promijeni PIN uređaja
-unlock_title|Otključaj Entity
-pin_intro|Otključava Entity na ovom uređaju. Nakon 5 pogrešnih PIN-ova ovaj će uređaj ponovno trebati vašu datoteku ključa.
+unlock_title|Otključaj %s
+pin_intro|Otključava %s na ovom uređaju.
+pin_limit|Ograničenje pogrešnih pokušaja
+pin_limit_note|Nakon %s pogrešnih PIN-ova ovaj će uređaj ponovno trebati vašu datoteku ključa.
+error_pin_unlimited|Pogrešan PIN.
 pin|PIN
 pin_confirm|Potvrdi PIN
 pin_current|Trenutačni PIN

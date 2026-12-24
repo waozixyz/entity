@@ -62,7 +62,7 @@ hide_password|Wachtwurd ferbergje
 need_key_title|Nim dyn privee kaai mei
 need_key_message|Wachtwurd akseptearre. Ymportearje dyn kaai om dyn gegevens op dit apparaat te iepenjen.
 back_to_sign_in|Werom nei oanmelden
-import_choose|Kies dyn Entity-kaaitriem.
+import_choose|Kies dyn %s-kaaitriem.
 import_file|Selektearre triem
 import_confirm|Dizze kaai brûke
 key_file_password|Triemwachtwurd
@@ -91,7 +91,7 @@ error_password_exists|Dit account hat al in wachtwurd op dizze tsjinner. Meld dy
 error_no_password|Dit account hat noch gjin wachtwurd op dizze tsjinner. Meitsje earst ien oan.
 error_wrong_key|Dizze kaai heart by in oar account.
 error_expired|It oanmelden duorre te lang. Fier dyn wachtwurd opnij yn.
-error_format|Dizze triem is gjin Entity-kaai.
+error_format|Dizze triem is gjin %s-kaai.
 error_file_read|Koe it triem net lêze.
 error_node|De tsjinner wie net te berikken. Besykje it opnij.
 key_saved|Kaai bewarre
@@ -107,8 +107,11 @@ pin_on|Oan
 pin_off_state|Út
 pin_setup_title|Apparaat-PIN ynstelle
 pin_change_title|Apparaat-PIN wizigje
-unlock_title|Entity ûntskoattelje
-pin_intro|Untskoattelet Entity op dit apparaat. Nei 5 ferkearde PIN's hat dit apparaat dyn kaaitriem wer nedich.
+unlock_title|%s ûntskoattelje
+pin_intro|Untskoattelet %s op dit apparaat.
+pin_limit|Wrong PIN limit
+pin_limit_note|Nei %s ferkearde PIN's hat dit apparaat dyn kaaitriem wer nedich.
+error_pin_unlimited|Ferkearde PIN.
 pin|PIN
 pin_confirm|PIN befêstigje
 pin_current|Hjoeddeiske PIN

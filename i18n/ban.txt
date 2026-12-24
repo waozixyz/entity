@@ -62,7 +62,7 @@ hide_password|Engkebang sandi
 need_key_title|Bakta kunci pribadin ragané
 need_key_message|Sandi sampun katampi. Impor kunci ragané anggen ngampakang data ragané ring piranti puniki.
 back_to_sign_in|Mawali ka mlebu
-import_choose|Pilih berkas kunci Entity ragané.
+import_choose|Pilih berkas kunci %s ragané.
 import_file|Berkas sané kapilih
 import_confirm|Anggén kunci puniki
 key_file_password|Sandi berkas
@@ -91,7 +91,7 @@ error_password_exists|Akun puniki sampun madué sandi ring server puniki. Mlebu 
 error_no_password|Akun puniki durung madué sandi ring server puniki. Kardi riin.
 error_wrong_key|Kunci puniki druén akun lianan.
 error_expired|Mlebuné kaliwat suwé. Ketik sandi ragané malih.
-error_format|Berkas puniki nénten kunci Entity.
+error_format|Berkas puniki nénten kunci %s.
 error_file_read|Tan prasida ngwacen berkas.
 error_node|Server nénten prasida kagapai. Cobain malih.
 key_saved|Kunci kasimpen
@@ -107,8 +107,11 @@ pin_on|Urip
 pin_off_state|Mati
 pin_setup_title|Atur PIN piranti
 pin_change_title|Uah PIN piranti
-unlock_title|Ampakang kunci Entity
-pin_intro|Ngampakang kunci Entity ring piranti puniki. Sasampun 5 PIN iwang, piranti puniki merluang berkas kunci ragané malih.
+unlock_title|Ampakang kunci %s
+pin_intro|Ngampakang kunci %s ring piranti puniki.
+pin_limit|Wrong PIN limit
+pin_limit_note|Sasampun %s PIN iwang, piranti puniki merluang berkas kunci ragané malih.
+error_pin_unlimited|PIN iwang.
 pin|PIN
 pin_confirm|Konfirmasi PIN
 pin_current|PIN mangkin

@@ -62,7 +62,7 @@ hide_password|Сырсөздү жашыруу
 need_key_title|Купуя ачкычыңызды алып келиңиз
 need_key_message|Сырсөз кабыл алынды. Бул түзмөктө маалыматтарыңызды ачуу үчүн ачкычыңызды импорттоңуз.
 back_to_sign_in|Кирүүгө кайтуу
-import_choose|Entity ачкыч файлыңызды тандаңыз.
+import_choose|%s ачкыч файлыңызды тандаңыз.
 import_file|Тандалган файл
 import_confirm|Бул ачкычты колдонуу
 key_file_password|Файлдын сырсөзү
@@ -91,7 +91,7 @@ error_password_exists|Бул эсептин бул серверде сырсөз
 error_no_password|Бул эсептин бул серверде азырынча сырсөзү жок. Адегенде аны түзүңүз.
 error_wrong_key|Бул ачкыч башка эсепке таандык.
 error_expired|Кирүү өтө узакка созулду. Сырсөзүңүздү кайра киргизиңиз.
-error_format|Бул файл Entity ачкычы эмес.
+error_format|Бул файл %s ачкычы эмес.
 error_file_read|Файлды окуй алган жок.
 error_node|Серверге туташуу мүмкүн болбоду. Кайра аракет кылыңыз.
 key_saved|Ачкыч сакталды
@@ -107,8 +107,11 @@ pin_on|Күйүк
 pin_off_state|Өчүк
 pin_setup_title|Түзмөктүн PIN кодун коюу
 pin_change_title|Түзмөктүн PIN кодун өзгөртүү
-unlock_title|Entity кулпусун ачуу
-pin_intro|Бул түзмөктө Entity кулпусун ачат. 5 жолу туура эмес PIN коддон кийин бул түзмөккө ачкыч файлыңыз кайра керек болот.
+unlock_title|%s кулпусун ачуу
+pin_intro|Бул түзмөктө %s кулпусун ачат.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s жолу туура эмес PIN коддон кийин бул түзмөккө ачкыч файлыңыз кайра керек болот.
+error_pin_unlimited|PIN код туура эмес.
 pin|PIN код
 pin_confirm|PIN кодду ырастоо
 pin_current|Учурдагы PIN код

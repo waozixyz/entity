@@ -62,7 +62,7 @@ hide_password|Delikake tembung sandhi
 need_key_title|Gawanen kunci pribadimu
 need_key_message|Tembung sandhi ditampa. Impor kuncimu kanggo mbukak datamu ing piranti iki.
 back_to_sign_in|Bali menyang mlebu
-import_choose|Pilih file kunci Entity-mu.
+import_choose|Pilih file kunci %s-mu.
 import_file|File sing dipilih
 import_confirm|Gunakake kunci iki
 key_file_password|Tembung sandhi file
@@ -91,7 +91,7 @@ error_password_exists|Akun iki wis duwe tembung sandhi ing server iki. Mlebu wae
 error_no_password|Akun iki durung duwe tembung sandhi ing server iki. Gawe dhisik.
 error_wrong_key|Kunci iki duweke akun liya.
 error_expired|Mlebune kesuwen. Lebokake tembung sandhimu maneh.
-error_format|File iki dudu kunci Entity.
+error_format|File iki dudu kunci %s.
 error_file_read|Ora bisa maca file.
 error_node|Server ora bisa digayuh. Coba maneh.
 key_saved|Kunci disimpen
@@ -107,8 +107,11 @@ pin_on|Urip
 pin_off_state|Mati
 pin_setup_title|Atur PIN piranti
 pin_change_title|Ganti PIN piranti
-unlock_title|Bukak kunci Entity
-pin_intro|Mbukak kunci Entity ing piranti iki. Sawise 5 PIN salah, piranti iki butuh file kuncimu maneh.
+unlock_title|Bukak kunci %s
+pin_intro|Mbukak kunci %s ing piranti iki.
+pin_limit|Wrong PIN limit
+pin_limit_note|Sawise %s PIN salah, piranti iki butuh file kuncimu maneh.
+error_pin_unlimited|PIN salah.
 pin|PIN
 pin_confirm|Konfirmasi PIN
 pin_current|PIN saiki

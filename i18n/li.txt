@@ -62,7 +62,7 @@ hide_password|Wachtwoord verberge
 need_key_title|Breng diene privee sleutel
 need_key_message|Wachtwoord aangenaome. Importeer diene sleutel om dien gegeves op dit apparaat te äöpene.
 back_to_sign_in|Trök nao aanmelde
-import_choose|Kees dien Entity-sleutelbestand.
+import_choose|Kees dien %s-sleutelbestand.
 import_file|Gekaoze bestand
 import_confirm|Deze sleutel gebroeke
 key_file_password|Bestandswachtwoord
@@ -91,7 +91,7 @@ error_password_exists|Deze rekening haet al ei wachtwoord op deze server. Meld d
 error_no_password|Deze rekening haet nog gei wachtwoord op deze server. Maak ierst ein aan.
 error_wrong_key|Deze sleutel huurt bie ein anger rekening.
 error_expired|'t Aanmelde doerde te lang. Gaef dien wachtwoord opnuuj in.
-error_format|Dit bestand is gein Entity-sleutel.
+error_format|Dit bestand is gein %s-sleutel.
 error_file_read|Kon 't bestand neet leze.
 error_node|De server waas neet te bereike. Perbeer 't opnuuj.
 key_saved|Sleutel opgesjlage
@@ -107,8 +107,11 @@ pin_on|Aan
 pin_off_state|Oet
 pin_setup_title|Apparaat-PIN insjtelle
 pin_change_title|Apparaat-PIN verangere
-unlock_title|Entity óntgrendele
-pin_intro|Óntgrendelt Entity op dit apparaat. Nao 5 verkeerde PIN's haet dit apparaat dien sleutelbestand weer nudig.
+unlock_title|%s óntgrendele
+pin_intro|Óntgrendelt %s op dit apparaat.
+pin_limit|Wrong PIN limit
+pin_limit_note|Nao %s verkeerde PIN's haet dit apparaat dien sleutelbestand weer nudig.
+error_pin_unlimited|Verkeerde PIN.
 pin|PIN
 pin_confirm|PIN bevestige
 pin_current|Hujige PIN

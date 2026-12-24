@@ -62,7 +62,7 @@ hide_password|Contraseña imaña
 need_key_title|Jumankir sapa llavema apanim
 need_key_message|Contraseñax katuqatawa. Llavem apantam aka aparatona datonakam jist’arañataki.
 back_to_sign_in|Mantañaru kutt’aña
-import_choose|Entity llave archivom ajllim.
+import_choose|%s llave archivom ajllim.
 import_file|Ajllit archivo
 import_confirm|Aka llave apnaqaña
 key_file_password|Archivon contraseñapa
@@ -91,7 +91,7 @@ error_password_exists|Aka cuentax aka servidoran contraseñaniwa. Ukhamax mantam
 error_no_password|Aka cuentax janiw aka servidoran contraseñanïkiti. Nayraqat maya luram.
 error_wrong_key|Aka llavex yaqha cuentankiwa.
 error_expired|Mantañax walja pachaw apasi. Contraseñam mayampi qillqt’am.
-error_format|Aka archivox janiw Entity llavekiti.
+error_format|Aka archivox janiw %s llavekiti.
 error_file_read|Janiw archivo uñakipt’añjamäkiti.
 error_node|Servidorar janiw puriñjamäkiti. Mayampi yant’am.
 key_saved|Llavex imatawa
@@ -107,8 +107,11 @@ pin_on|Naktayata
 pin_off_state|Jiwt’ayata
 pin_setup_title|Aparaton PIN uchaña
 pin_change_title|Aparaton PIN mayjt’ayaña
-unlock_title|Entity jist’araña
-pin_intro|Aka aparatonx Entity jist’arawayi. 5 jan chiqa PIN qhipatxa, aka aparatox llave archivom mayampiw munani.
+unlock_title|%s jist’araña
+pin_intro|Aka aparatonx %s jist’arawayi.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s jan chiqa PIN qhipatxa, aka aparatox llave archivom mayampiw munani.
+error_pin_unlimited|Jan chiqa PIN.
 pin|PIN
 pin_confirm|PIN chiqanchaña
 pin_current|Jichha PIN

@@ -62,7 +62,7 @@ hide_password|Vunitaka na vosanicuru
 need_key_title|Kauta mai na nomu ki vakaitaukei
 need_key_message|Sa ciqomi na vosanicuru. Kauta mai na nomu ki mo dolava kina na nomu itukutuku ena misini oqo.
 back_to_sign_in|Lesu ki na curu
-import_choose|Digitaka na nomu faile ni ki ni Entity.
+import_choose|Digitaka na nomu faile ni ki ni %s.
 import_file|Faile digitaki
 import_confirm|Vakayagataka na ki oqo
 key_file_password|Vosanicuru ni faile
@@ -91,7 +91,7 @@ error_password_exists|Sa tiko na vosanicuru ni akaude oqo ena seva oqo. Curu ga.
 error_no_password|E se sega ni tiko na vosanicuru ni akaude oqo ena seva oqo. Buli e dua taumada.
 error_wrong_key|Na ki oqo e nei dua tale na akaude.
 error_expired|E dede sara na curu. Vakacuruma tale na nomu vosanicuru.
-error_format|Na faile oqo e sega ni ki ni Entity.
+error_format|Na faile oqo e sega ni ki ni %s.
 error_file_read|E sega ni rawa ni wiliki na faile.
 error_node|E sega ni rawa ni yacovi na seva. Tovolea tale.
 key_saved|Sa maroroi na ki
@@ -107,8 +107,11 @@ pin_on|Waqa
 pin_off_state|Boko
 pin_setup_title|Tuvanaka na PIN ni misini
 pin_change_title|Veisautaka na PIN ni misini
-unlock_title|Dolava na Entity
-pin_intro|E dolava na Entity ena misini oqo. Ni oti e 5 na PIN cala, ena gadreva tale na misini oqo na nomu faile ni ki.
+unlock_title|Dolava na %s
+pin_intro|E dolava na %s ena misini oqo.
+pin_limit|Wrong PIN limit
+pin_limit_note|Ni oti e %s na PIN cala, ena gadreva tale na misini oqo na nomu faile ni ki.
+error_pin_unlimited|PIN cala.
 pin|PIN
 pin_confirm|Vakadeitaka na PIN
 pin_current|PIN ni kua

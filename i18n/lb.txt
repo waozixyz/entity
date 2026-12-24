@@ -62,7 +62,7 @@ hide_password|Passwuert verstoppen
 need_key_title|Bréng däi private Schlëssel
 need_key_message|Passwuert akzeptéiert. Importéier däi Schlëssel, fir deng Donnéeën op dësem Apparat opzemaachen.
 back_to_sign_in|Zréck bei d'Aloggen
-import_choose|Wiel deng Entity-Schlësseldatei.
+import_choose|Wiel deng %s-Schlësseldatei.
 import_file|Gewielte Datei
 import_confirm|Dëse Schlëssel benotzen
 key_file_password|Dateipasswuert
@@ -91,7 +91,7 @@ error_password_exists|Dëse Kont huet op dësem Server schonn e Passwuert. Log d
 error_no_password|Dëse Kont huet op dësem Server nach keen Passwuert. Maach fir d'éischt eent.
 error_wrong_key|Dëse Schlëssel gehéiert zu engem anere Kont.
 error_expired|D'Aloggen huet ze laang gedauert. Gëff däi Passwuert nach eng Kéier an.
-error_format|Dës Datei ass keen Entity-Schlëssel.
+error_format|Dës Datei ass keen %s-Schlëssel.
 error_file_read|Konnt d'Datei net liesen.
 error_node|De Server war net ze erreechen. Probéier nach eng Kéier.
 key_saved|Schlëssel gespäichert
@@ -107,8 +107,11 @@ pin_on|Un
 pin_off_state|Aus
 pin_setup_title|Apparat-PIN festleeën
 pin_change_title|Apparat-PIN änneren
-unlock_title|Entity entspären
-pin_intro|Entspärt Entity op dësem Apparat. No 5 falsche PINen brauch dësen Apparat erëm deng Schlësseldatei.
+unlock_title|%s entspären
+pin_intro|Entspärt %s op dësem Apparat.
+pin_limit|Wrong PIN limit
+pin_limit_note|No %s falsche PINen brauch dësen Apparat erëm deng Schlësseldatei.
+error_pin_unlimited|Falsch PIN.
 pin|PIN
 pin_confirm|PIN confirméieren
 pin_current|Aktuell PIN

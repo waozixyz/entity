@@ -62,7 +62,7 @@ hide_password|Pabuni sandi
 need_key_title|Boan ma kunci pribadimu
 need_key_message|Sandi domma itarima. Impor ma kuncimu ase iungkap datamu i perangkat on.
 back_to_sign_in|Mulak hu masuk
-import_choose|Pilih ma file kunci Entity-mu.
+import_choose|Pilih ma file kunci %s-mu.
 import_file|File na ipilih
 import_confirm|Gunahon kunci on
 key_file_password|Sandi file
@@ -91,7 +91,7 @@ error_password_exists|Akun on domma dong sandi i server on. Masuk ma.
 error_no_password|Akun on lape dong sandi i server on. Bahen ma parlobei.
 error_wrong_key|Kunci on punya ni akun na legan.
 error_expired|Masuk ai lambat tumang. Bahen ma use sandimu.
-error_format|File on lang kunci Entity.
+error_format|File on lang kunci %s.
 error_file_read|Lang boi mambasa file ai.
 error_node|Server lang tarjangkau. Coba ma use.
 key_saved|Kunci domma isimpan
@@ -107,8 +107,11 @@ pin_on|Manggoluh
 pin_off_state|Matei
 pin_setup_title|Atur PIN perangkat
 pin_change_title|Gantih PIN perangkat
-unlock_title|Buka kunci Entity
-pin_intro|Mambuka kunci Entity i perangkat on. Dob 5 hali PIN salah, porlu use file kuncimu i perangkat on.
+unlock_title|Buka kunci %s
+pin_intro|Mambuka kunci %s i perangkat on.
+pin_limit|Wrong PIN limit
+pin_limit_note|Dob %s hali PIN salah, porlu use file kuncimu i perangkat on.
+error_pin_unlimited|PIN salah.
 pin|PIN
 pin_confirm|Konfirmasi PIN
 pin_current|PIN sonari

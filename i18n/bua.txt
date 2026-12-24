@@ -62,7 +62,7 @@ hide_password|Нуурай үгэ нюуха
 need_key_title|Өөрынгөө хубиин түлхюурые абажа ерэгты
 need_key_message|Нуурай үгэ абтаба. Энэ түхеөрэмжэ дээрэ мэдээлэлээ нээхын тула түлхюурээ оруулагты.
 back_to_sign_in|Нэбтэрхэ руу бусаха
-import_choose|Entity түлхюурэй файлаа шэлэгты.
+import_choose|%s түлхюурэй файлаа шэлэгты.
 import_file|Шэлэгдэһэн файл
 import_confirm|Энэ түлхюур хэрэглэхэ
 key_file_password|Файлай нуурай үгэ
@@ -91,7 +91,7 @@ error_password_exists|Энэ данса энэ сервер дээрэ нуур�
 error_no_password|Энэ данса энэ сервер дээрэ хараахан нуурай үгэгүй. Эхилээд бии болгогты.
 error_wrong_key|Энэ түлхюур ондоо дансада хамаатай.
 error_expired|Нэбтэрэлгэ һаа удаан болобо. Нуурай үгөө дахин оруулагты.
-error_format|Энэ файл Entity түлхюур бэшэ.
+error_format|Энэ файл %s түлхюур бэшэ.
 error_file_read|Файл уншажа шадаагүй.
 error_node|Сервертэй холбогдожо шадаагүй. Дахин оролдогты.
 key_saved|Түлхюур хадагалагдаба
@@ -107,8 +107,11 @@ pin_on|Асаалтай
 pin_off_state|Унтараалтай
 pin_setup_title|Түхеөрэмжын PIN код тогтоохо
 pin_change_title|Түхеөрэмжын PIN код һэлгэхэ
-unlock_title|Entity нээхэ
-pin_intro|Энэ түхеөрэмжэ дээрэ Entity нээнэ. 5 буруу PIN кодой һүүлээр энэ түхеөрэмжэдэ таанай түлхюурэй файл дахин хэрэгтэй болоно.
+unlock_title|%s нээхэ
+pin_intro|Энэ түхеөрэмжэ дээрэ %s нээнэ.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s буруу PIN кодой һүүлээр энэ түхеөрэмжэдэ таанай түлхюурэй файл дахин хэрэгтэй болоно.
+error_pin_unlimited|PIN код буруу.
 pin|PIN код
 pin_confirm|PIN код баталха
 pin_current|Мүнөөнэй PIN код

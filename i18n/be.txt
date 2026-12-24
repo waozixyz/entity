@@ -62,7 +62,7 @@ hide_password|Схаваць пароль
 need_key_title|Патрэбны ваш закрыты ключ
 need_key_message|Пароль прыняты. Імпартуйце ключ, каб адкрыць свае даныя на гэтай прыладзе.
 back_to_sign_in|Назад да ўваходу
-import_choose|Выберыце файл ключа Entity.
+import_choose|Выберыце файл ключа %s.
 import_file|Выбраны файл
 import_confirm|Выкарыстаць гэты ключ
 key_file_password|Пароль файла
@@ -91,7 +91,7 @@ error_password_exists|У гэтага ўліковага запісу ўжо ё�
 error_no_password|У гэтага ўліковага запісу яшчэ няма пароля на гэтым серверы. Спачатку стварыце яго.
 error_wrong_key|Гэты ключ належыць іншаму ўліковаму запісу.
 error_expired|Уваход заняў занадта шмат часу. Увядзіце пароль яшчэ раз.
-error_format|Гэты файл не з'яўляецца ключом Entity.
+error_format|Гэты файл не з'яўляецца ключом %s.
 error_file_read|Немагчыма прачытаць файл.
 error_node|Не ўдалося звязацца з серверам. Паспрабуйце яшчэ раз.
 key_saved|Ключ захаваны
@@ -107,8 +107,11 @@ pin_on|Укл.
 pin_off_state|Выкл.
 pin_setup_title|Задаць PIN-код прылады
 pin_change_title|Змяніць PIN-код прылады
-unlock_title|Разблакаваць Entity
-pin_intro|Разблакуе Entity на гэтай прыладзе. Пасля 5 няправільных PIN-кодаў прыладзе зноў спатрэбіцца ваш файл ключа.
+unlock_title|Разблакаваць %s
+pin_intro|Разблакуе %s на гэтай прыладзе.
+pin_limit|Wrong PIN limit
+pin_limit_note|Пасля %s няправільных PIN-кодаў прыладзе зноў спатрэбіцца ваш файл ключа.
+error_pin_unlimited|Няправільны PIN-код.
 pin|PIN-код
 pin_confirm|Пацвердзіце PIN-код
 pin_current|Бягучы PIN-код

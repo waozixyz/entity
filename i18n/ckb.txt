@@ -62,7 +62,7 @@ hide_password|شاردنەوەی وشەی نهێنی
 need_key_title|کلیلە تایبەتەکەت بهێنە
 need_key_message|وشەی نهێنی پەسەند کرا. کلیلەکەت بهێنە بۆ کردنەوەی زانیارییەکانت لەسەر ئەم ئامێرە.
 back_to_sign_in|گەڕانەوە بۆ چوونەژوورەوە
-import_choose|فایلی کلیلی Entity ـەکەت هەڵبژێرە.
+import_choose|فایلی کلیلی %s ـەکەت هەڵبژێرە.
 import_file|فایلی هەڵبژێردراو
 import_confirm|بەکارهێنانی ئەم کلیلە
 key_file_password|وشەی نهێنی فایل
@@ -91,7 +91,7 @@ error_password_exists|ئەم ئەکاونتە پێشتر وشەی نهێنی ل�
 error_no_password|ئەم ئەکاونتە هێشتا وشەی نهێنی لەسەر ئەم ڕاژەکارە نییە. سەرەتا یەکێک دروست بکە.
 error_wrong_key|ئەم کلیلە هی ئەکاونتێکی ترە.
 error_expired|چوونەژوورەوە زۆری خایاند. دووبارە وشەی نهێنییەکەت بنووسە.
-error_format|ئەم فایلە کلیلی Entity نییە.
+error_format|ئەم فایلە کلیلی %s نییە.
 error_file_read|نەتوانرا فایلەکە بخوێنرێتەوە.
 error_node|نەتوانرا بگاتە ڕاژەکار. دووبارە هەوڵ بدەرەوە.
 key_saved|کلیل پاشەکەوت کرا
@@ -107,8 +107,11 @@ pin_on|کارا
 pin_off_state|ناکارا
 pin_setup_title|دانانی PIN ی ئامێر
 pin_change_title|گۆڕینی PIN ی ئامێر
-unlock_title|کردنەوەی قوفڵی Entity
-pin_intro|قوفڵی Entity لەسەر ئەم ئامێرە دەکاتەوە. دوای 5 PIN ی هەڵە، ئەم ئامێرە دووبارە پێویستی بە فایلی کلیلەکەت دەبێت.
+unlock_title|کردنەوەی قوفڵی %s
+pin_intro|قوفڵی %s لەسەر ئەم ئامێرە دەکاتەوە.
+pin_limit|Wrong PIN limit
+pin_limit_note|دوای %s PIN ی هەڵە، ئەم ئامێرە دووبارە پێویستی بە فایلی کلیلەکەت دەبێت.
+error_pin_unlimited|PIN هەڵەیە.
 pin|PIN
 pin_confirm|پشتڕاستکردنەوەی PIN
 pin_current|PIN ی ئێستا

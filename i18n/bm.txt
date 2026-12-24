@@ -62,7 +62,7 @@ hide_password|Daɲɛ dogolen dogo
 need_key_title|I ka kile gundolen lase
 need_key_message|Daɲɛ dogolen sɔnna. I ka kile don walasa ka i ka kunnafoniw da wuli nin minɛn kan.
 back_to_sign_in|Segin donni ma
-import_choose|I ka Entity kile fisiye sugandi.
+import_choose|I ka %s kile fisiye sugandi.
 import_file|Fisiye sugandilen
 import_confirm|Nin kile baara
 key_file_password|Fisiye daɲɛ dogolen
@@ -91,7 +91,7 @@ error_password_exists|Nin jatebɔsɛbɛn bɛ ni daɲɛ dogolen ye nin sɛriwɛri
 error_no_password|Nin jatebɔsɛbɛn tɛ ni daɲɛ dogolen ye nin sɛriwɛri kan fɔlɔ. Kelen dilan fɔlɔ.
 error_wrong_key|Nin kile ye jatebɔsɛbɛn wɛrɛ ta ye.
 error_expired|Donni mɛnna kosɛbɛ. I ka daɲɛ dogolen sɛbɛn tugun.
-error_format|Nin fisiye tɛ Entity kile ye.
+error_format|Nin fisiye tɛ %s kile ye.
 error_file_read|A ma se ka fisiye kalan.
 error_node|Sɛriwɛri ma se ka sɔrɔ. A lajɛ tugun.
 key_saved|Kile maralen don
@@ -107,8 +107,11 @@ pin_on|A bɛ baara la
 pin_off_state|A tɛ baara la
 pin_setup_title|Minɛn PIN sigi
 pin_change_title|Minɛn PIN yɛlɛma
-unlock_title|Entity da wuli
-pin_intro|A bɛ Entity da wuli nin minɛn kan. PIN filanen 5 kɔfɛ, nin minɛn bɛna i ka kile fisiye ɲini tugun.
+unlock_title|%s da wuli
+pin_intro|A bɛ %s da wuli nin minɛn kan.
+pin_limit|Wrong PIN limit
+pin_limit_note|PIN filanen %s kɔfɛ, nin minɛn bɛna i ka kile fisiye ɲini tugun.
+error_pin_unlimited|PIN filanen don.
 pin|PIN
 pin_confirm|PIN sɛgɛsɛgɛ
 pin_current|PIN sisan

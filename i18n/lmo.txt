@@ -62,7 +62,7 @@ hide_password|Scond la password
 need_key_title|Porta la toa ciav privada
 need_key_message|Password acetada. Importa la toa ciav per vierg i tò dati su quell dispositiv chì.
 back_to_sign_in|Torna a l'intrada
-import_choose|Sielg el tò file de la ciav de Entity.
+import_choose|Sielg el tò file de la ciav de %s.
 import_file|File sielt
 import_confirm|Dopera questa ciav
 key_file_password|Password del file
@@ -91,7 +91,7 @@ error_password_exists|Quell cunt chì el gh'ha giamò una password su quell serv
 error_no_password|Quell cunt chì el gh'ha anmò nissuna password su quell server chì. Creen vuna prima.
 error_wrong_key|Questa ciav la ghe va a un alter cunt.
 error_expired|L'intrada l'ha ciappaa tròpp temp. Scriv anmò la toa password.
-error_format|Quell file chì l'è minga una ciav de Entity.
+error_format|Quell file chì l'è minga una ciav de %s.
 error_file_read|Pudeva minga legg el file.
 error_node|S'è minga poduu rivà al server. Preuva anmò.
 key_saved|Ciav salvada
@@ -107,8 +107,11 @@ pin_on|Ativ
 pin_off_state|Disativ
 pin_setup_title|Imposta el PIN del dispositiv
 pin_change_title|Cambia el PIN del dispositiv
-unlock_title|Sbloca Entity
-pin_intro|El sbloca Entity su quell dispositiv chì. Dopo 5 PIN sbagliaa, quell dispositiv chì el gh'avarà anmò bisogn del tò file de la ciav.
+unlock_title|Sbloca %s
+pin_intro|El sbloca %s su quell dispositiv chì.
+pin_limit|Wrong PIN limit
+pin_limit_note|Dopo %s PIN sbagliaa, quell dispositiv chì el gh'avarà anmò bisogn del tò file de la ciav.
+error_pin_unlimited|PIN sbagliaa.
 pin|PIN
 pin_confirm|Conferma el PIN
 pin_current|PIN de adess

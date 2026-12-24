@@ -62,7 +62,7 @@ hide_password|पासवर्ड छिपावा
 need_key_title|आपन निजी चाभी लावा
 need_key_message|पासवर्ड मान लीन गवा। इ डिवाइस पै आपन डेटा खोलै खातिर आपन चाभी आयात करा।
 back_to_sign_in|साइन इन पै वापस जा
-import_choose|आपन Entity चाभी फाइल चुना।
+import_choose|आपन %s चाभी फाइल चुना।
 import_file|चुनी गै फाइल
 import_confirm|इ चाभी इस्तेमाल करा
 key_file_password|फाइल पासवर्ड
@@ -91,7 +91,7 @@ error_password_exists|इ खाता कै इ सर्वर पै पह�
 error_no_password|इ खाता कै इ सर्वर पै अबहीं कउनो पासवर्ड नाहीं अहै। पहिले एक बनावा।
 error_wrong_key|इ चाभी कउनो दूसर खाता कै अहै।
 error_expired|साइन इन मा बहुत देर लाग। आपन पासवर्ड फिर से डारा।
-error_format|इ फाइल Entity चाभी नाहीं अहै।
+error_format|इ फाइल %s चाभी नाहीं अहै।
 error_file_read|फाइल नाहीं पढ़ी जा सकत रही।
 error_node|सर्वर तक नाहीं पहुँचि पावा। फिर से कोसिस करा।
 key_saved|चाभी सहेजी गै
@@ -107,8 +107,11 @@ pin_on|चालू
 pin_off_state|बंद
 pin_setup_title|डिवाइस पिन सेट करा
 pin_change_title|डिवाइस पिन बदला
-unlock_title|Entity अनलॉक करा
-pin_intro|इ डिवाइस पै Entity अनलॉक करत है। 5 गलत पिन के बाद इ डिवाइस का फिर से तोहार चाभी फाइल चाही।
+unlock_title|%s अनलॉक करा
+pin_intro|इ डिवाइस पै %s अनलॉक करत है।
+pin_limit|Wrong PIN limit
+pin_limit_note|%s गलत पिन के बाद इ डिवाइस का फिर से तोहार चाभी फाइल चाही।
+error_pin_unlimited|गलत पिन।
 pin|पिन
 pin_confirm|पिन पक्का करा
 pin_current|अबहीं का पिन

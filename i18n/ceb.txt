@@ -62,7 +62,7 @@ hide_password|Itago ang password
 need_key_title|Dad-a ang imong private key
 need_key_message|Gidawat ang password. I-import ang imong key aron maablihan ang imong data niini nga device.
 back_to_sign_in|Balik sa pag-sign in
-import_choose|Pilia ang imong Entity key file.
+import_choose|Pilia ang imong %s key file.
 import_file|Napiling file
 import_confirm|Gamita kini nga key
 key_file_password|Password sa file
@@ -91,7 +91,7 @@ error_password_exists|Kini nga account aduna nay password niini nga server. Mag-
 error_no_password|Kini nga account wala pay password niini nga server. Paghimo una og usa.
 error_wrong_key|Kini nga key iya sa laing account.
 error_expired|Dugay kaayo ang pag-sign in. Isulod pag-usab ang imong password.
-error_format|Kini nga file dili Entity key.
+error_format|Kini nga file dili %s key.
 error_file_read|Dili mabasa ang file.
 error_node|Dili maabot ang server. Sulayi pag-usab.
 key_saved|Natipigan ang key
@@ -107,8 +107,11 @@ pin_on|Naka-on
 pin_off_state|Naka-off
 pin_setup_title|Ibutang ang PIN sa device
 pin_change_title|Usba ang PIN sa device
-unlock_title|Ablihi ang Entity
-pin_intro|Moabli sa Entity niini nga device. Human sa 5 ka sayop nga PIN, kinahanglan na usab niini nga device ang imong key file.
+unlock_title|Ablihi ang %s
+pin_intro|Moabli sa %s niini nga device.
+pin_limit|Wrong PIN limit
+pin_limit_note|Human sa %s ka sayop nga PIN, kinahanglan na usab niini nga device ang imong key file.
+error_pin_unlimited|Sayop nga PIN.
 pin|PIN
 pin_confirm|Kumpirmaha ang PIN
 pin_current|Kasamtangang PIN

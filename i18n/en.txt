@@ -62,7 +62,7 @@ hide_password|Hide password
 need_key_title|Bring your private key
 need_key_message|Password accepted. Import your key to open your data on this device.
 back_to_sign_in|Back to sign-in
-import_choose|Choose your Entity key file.
+import_choose|Choose your %s key file.
 import_file|Selected file
 import_confirm|Use this key
 key_file_password|File password
@@ -91,7 +91,7 @@ error_password_exists|This account already has a password on this server. Sign i
 error_no_password|This account has no password on this server yet. Create one first.
 error_wrong_key|This key belongs to a different account.
 error_expired|The sign-in took too long. Enter your password again.
-error_format|This file is not an Entity key.
+error_format|This file is not an %s key.
 error_file_read|Could not read the file.
 error_node|The server could not be reached. Try again.
 key_saved|Key saved
@@ -107,8 +107,11 @@ pin_on|On
 pin_off_state|Off
 pin_setup_title|Set device PIN
 pin_change_title|Change device PIN
-unlock_title|Unlock Entity
-pin_intro|Unlocks Entity on this device. After 5 wrong PINs, this device needs your key file again.
+unlock_title|Unlock %s
+pin_intro|Unlocks %s on this device.
+pin_limit|Wrong PIN limit
+pin_limit_note|After %s wrong PINs, the app removes the saved key from this device. You’ll need your key file to sign in again.
+error_pin_unlimited|Wrong PIN.
 pin|PIN
 pin_confirm|Confirm PIN
 pin_current|Current PIN

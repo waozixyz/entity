@@ -62,7 +62,7 @@ hide_password|Folaigh an pasfhocal
 need_key_title|Tabhair leat d'eochair phríobháideach
 need_key_message|Glacadh leis an bpasfhocal. Iompórtáil d'eochair chun do shonraí a oscailt ar an ngléas seo.
 back_to_sign_in|Ar ais chuig síniú isteach
-import_choose|Roghnaigh do chomhad eochrach Entity.
+import_choose|Roghnaigh do chomhad eochrach %s.
 import_file|Comhad roghnaithe
 import_confirm|Úsáid an eochair seo
 key_file_password|Pasfhocal an chomhaid
@@ -91,7 +91,7 @@ error_password_exists|Tá pasfhocal ag an gcuntas seo ar an bhfreastalaí seo ch
 error_no_password|Níl pasfhocal ag an gcuntas seo ar an bhfreastalaí seo fós. Cruthaigh ceann ar dtús.
 error_wrong_key|Baineann an eochair seo le cuntas eile.
 error_expired|Thóg an síniú isteach rófhada. Cuir isteach do phasfhocal arís.
-error_format|Ní eochair Entity é an comhad seo.
+error_format|Ní eochair %s é an comhad seo.
 error_file_read|Níorbh fhéidir an comhad a léamh.
 error_node|Níorbh fhéidir teagmháil a dhéanamh leis an bhfreastalaí. Bain triail eile as.
 key_saved|Eochair sábháilte
@@ -107,8 +107,11 @@ pin_on|Ar siúl
 pin_off_state|As
 pin_setup_title|Socraigh UAP an ghléis
 pin_change_title|Athraigh UAP an ghléis
-unlock_title|Díghlasáil Entity
-pin_intro|Díghlasálann sé Entity ar an ngléas seo. Tar éis 5 UAP mhícheart, beidh do chomhad eochrach ag teastáil ón ngléas seo arís.
+unlock_title|Díghlasáil %s
+pin_intro|Díghlasálann sé %s ar an ngléas seo.
+pin_limit|Wrong PIN limit
+pin_limit_note|Tar éis %s UAP mhícheart, beidh do chomhad eochrach ag teastáil ón ngléas seo arís.
+error_pin_unlimited|UAP mícheart.
 pin|UAP
 pin_confirm|Deimhnigh an UAP
 pin_current|UAP reatha

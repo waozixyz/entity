@@ -62,7 +62,7 @@ hide_password|Kuzhat ar ger-tremen
 need_key_title|Degasit hoc'h alc'hwez prevez
 need_key_message|Ger-tremen degemeret. Enporzhiit hoc'h alc'hwez evit digeriñ ho roadennoù war ar benveg-mañ.
 back_to_sign_in|Distreiñ d'ar c'hevreañ
-import_choose|Dibabit ho restr alc'hwez Entity.
+import_choose|Dibabit ho restr alc'hwez %s.
 import_file|Restr dibabet
 import_confirm|Implijout an alc'hwez-mañ
 key_file_password|Ger-tremen ar restr
@@ -91,7 +91,7 @@ error_password_exists|Ur ger-tremen en deus ar gont-mañ war ar servijer-mañ di
 error_no_password|N'en deus ar gont-mañ ger-tremen ebet war ar servijer-mañ c'hoazh. Krouit unan da gentañ.
 error_wrong_key|D'ur gont all eo an alc'hwez-mañ.
 error_expired|Re hir eo bet ar c'hevreañ. Roit ho ker-tremen en-dro.
-error_format|N'eo ket ar restr-mañ un alc'hwez Entity.
+error_format|N'eo ket ar restr-mañ un alc'hwez %s.
 error_file_read|N'haller ket lenn ar restr.
 error_node|N'haller ket tizhout ar servijer. Klaskit en-dro.
 key_saved|Alc'hwez enrollet
@@ -107,8 +107,11 @@ pin_on|Enaouet
 pin_off_state|Lazhet
 pin_setup_title|Termeniñ PIN ar benveg
 pin_change_title|Kemmañ PIN ar benveg
-unlock_title|Dibrennañ Entity
-pin_intro|Dibrennañ a ra Entity war ar benveg-mañ. Goude 5 PIN fall, ezhomm en do ar benveg-mañ eus ho restr alc'hwez en-dro.
+unlock_title|Dibrennañ %s
+pin_intro|Dibrennañ a ra %s war ar benveg-mañ.
+pin_limit|Wrong PIN limit
+pin_limit_note|Goude %s PIN fall, ezhomm en do ar benveg-mañ eus ho restr alc'hwez en-dro.
+error_pin_unlimited|PIN fall.
 pin|PIN
 pin_confirm|Kadarnaat ar PIN
 pin_current|PIN bremanel

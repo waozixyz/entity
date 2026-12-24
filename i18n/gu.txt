@@ -62,7 +62,7 @@ hide_password|પાસવર્ડ છુપાવો
 need_key_title|તમારી ખાનગી કી લાવો
 need_key_message|પાસવર્ડ સ્વીકારાયો. આ ઉપકરણ પર તમારો ડેટા ખોલવા માટે તમારી કી આયાત કરો.
 back_to_sign_in|સાઇન ઇન પર પાછા જાઓ
-import_choose|તમારી Entity કી ફાઇલ પસંદ કરો.
+import_choose|તમારી %s કી ફાઇલ પસંદ કરો.
 import_file|પસંદ કરેલી ફાઇલ
 import_confirm|આ કીનો ઉપયોગ કરો
 key_file_password|ફાઇલ પાસવર્ડ
@@ -91,7 +91,7 @@ error_password_exists|આ એકાઉન્ટનો આ સર્વર પર
 error_no_password|આ એકાઉન્ટનો આ સર્વર પર હજી કોઈ પાસવર્ડ નથી. પહેલાં એક બનાવો.
 error_wrong_key|આ કી બીજા એકાઉન્ટની છે.
 error_expired|સાઇન ઇનમાં ખૂબ સમય લાગ્યો. તમારો પાસવર્ડ ફરીથી દાખલ કરો.
-error_format|આ ફાઇલ Entity કી નથી.
+error_format|આ ફાઇલ %s કી નથી.
 error_file_read|ફાઇલ વાંચી શકાઈ નથી.
 error_node|સર્વર સુધી પહોંચી શકાયું નથી. ફરી પ્રયાસ કરો.
 key_saved|કી સાચવી
@@ -107,8 +107,11 @@ pin_on|ચાલુ
 pin_off_state|બંધ
 pin_setup_title|ઉપકરણ PIN સેટ કરો
 pin_change_title|ઉપકરણ PIN બદલો
-unlock_title|Entity અનલૉક કરો
-pin_intro|આ ઉપકરણ પર Entity અનલૉક કરે છે. 5 ખોટા PIN પછી આ ઉપકરણને ફરીથી તમારી કી ફાઇલની જરૂર પડશે.
+unlock_title|%s અનલૉક કરો
+pin_intro|આ ઉપકરણ પર %s અનલૉક કરે છે.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s ખોટા PIN પછી આ ઉપકરણને ફરીથી તમારી કી ફાઇલની જરૂર પડશે.
+error_pin_unlimited|ખોટો PIN.
 pin|PIN
 pin_confirm|PIN કન્ફર્મ કરો
 pin_current|વર્તમાન PIN

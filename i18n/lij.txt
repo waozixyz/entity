@@ -62,7 +62,7 @@ hide_password|Ascondi a password
 need_key_title|Pòrta a teu ciave privâ
 need_key_message|Password acetâ. Importa a teu ciave pe arvî i teu dæti in sce questo dispoxitivo.
 back_to_sign_in|Torna à l'intrâ
-import_choose|Çerni o teu file da ciave de Entity.
+import_choose|Çerni o teu file da ciave de %s.
 import_file|File çernûo
 import_confirm|Adeuvia questa ciave
 key_file_password|Password do file
@@ -91,7 +91,7 @@ error_password_exists|Questo conto o l'à za 'na password in sce questo server. 
 error_no_password|Questo conto o no l'à ancon 'na password in sce questo server. Creine unna primma.
 error_wrong_key|Questa ciave a l'é de 'n atro conto.
 error_expired|L'intrâ a l'à misso tròppo tempo. Inserisci torna a teu password.
-error_format|Questo file o no l'é 'na ciave de Entity.
+error_format|Questo file o no l'é 'na ciave de %s.
 error_file_read|No l'é stæto poscibile leze o file.
 error_node|No s'é posciuo arrivâ a-o server. Preuva torna.
 key_saved|Ciave sarvâ
@@ -107,8 +107,11 @@ pin_on|Ativo
 pin_off_state|Dizativo
 pin_setup_title|Inpòsta o PIN do dispoxitivo
 pin_change_title|Cangia o PIN do dispoxitivo
-unlock_title|Sblòcca Entity
-pin_intro|O sblòcca Entity in sce questo dispoxitivo. Dòppo 5 PIN sbagliæ, questo dispoxitivo o l'avià torna bezeugno do teu file da ciave.
+unlock_title|Sblòcca %s
+pin_intro|O sblòcca %s in sce questo dispoxitivo.
+pin_limit|Wrong PIN limit
+pin_limit_note|Dòppo %s PIN sbagliæ, questo dispoxitivo o l'avià torna bezeugno do teu file da ciave.
+error_pin_unlimited|PIN sbagliou.
 pin|PIN
 pin_confirm|Confermâ o PIN
 pin_current|PIN d'aoa

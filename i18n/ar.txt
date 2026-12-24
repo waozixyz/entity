@@ -62,7 +62,7 @@ hide_password|إخفاء كلمة المرور
 need_key_title|أحضر مفتاحك الخاص
 need_key_message|تم قبول كلمة المرور. استورد مفتاحك لفتح بياناتك على هذا الجهاز.
 back_to_sign_in|العودة إلى تسجيل الدخول
-import_choose|اختر ملف مفتاح Entity الخاص بك.
+import_choose|اختر ملف مفتاح %s الخاص بك.
 import_file|الملف المحدد
 import_confirm|استخدام هذا المفتاح
 key_file_password|كلمة مرور الملف
@@ -91,7 +91,7 @@ error_password_exists|لهذا الحساب كلمة مرور على هذا ال
 error_no_password|ليس لهذا الحساب كلمة مرور على هذا الخادم بعد. أنشئ واحدة أولًا.
 error_wrong_key|هذا المفتاح يخص حسابًا آخر.
 error_expired|استغرق تسجيل الدخول وقتًا طويلًا. أدخل كلمة المرور مرة أخرى.
-error_format|هذا الملف ليس مفتاح Entity.
+error_format|هذا الملف ليس مفتاح %s.
 error_file_read|لا يمكن قراءة الملف.
 error_node|تعذّر الوصول إلى الخادم. حاول مرة أخرى.
 key_saved|تم حفظ المفتاح
@@ -107,8 +107,11 @@ pin_on|مفعّل
 pin_off_state|متوقف
 pin_setup_title|تعيين رمز PIN للجهاز
 pin_change_title|تغيير رمز PIN للجهاز
-unlock_title|فتح قفل Entity
-pin_intro|يفتح قفل Entity على هذا الجهاز. بعد 5 محاولات خاطئة لرمز PIN، سيحتاج هذا الجهاز إلى ملف مفتاحك مرة أخرى.
+unlock_title|فتح قفل %s
+pin_intro|يفتح قفل %s على هذا الجهاز.
+pin_limit|الحد الأقصى لمحاولات إدخال رمز PIN الخاطئة
+pin_limit_note|بعد %s محاولات خاطئة لرمز PIN، سيحتاج هذا الجهاز إلى ملف مفتاحك مرة أخرى.
+error_pin_unlimited|رمز PIN غير صحيح.
 pin|رمز PIN
 pin_confirm|تأكيد رمز PIN
 pin_current|رمز PIN الحالي

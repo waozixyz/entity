@@ -62,7 +62,7 @@ hide_password|Jelszó elrejtése
 need_key_title|Hozd a privát kulcsodat
 need_key_message|A jelszó elfogadva. Importáld a kulcsodat, hogy megnyithasd az adataidat ezen az eszközön.
 back_to_sign_in|Vissza a bejelentkezéshez
-import_choose|Válaszd ki az Entity-kulcsfájlodat.
+import_choose|Válaszd ki az %s-kulcsfájlodat.
 import_file|Kiválasztott fájl
 import_confirm|Kulcs használata
 key_file_password|Fájl jelszava
@@ -91,7 +91,7 @@ error_password_exists|Ennek a fióknak már van jelszava ezen a szerveren. Inká
 error_no_password|Ennek a fióknak még nincs jelszava ezen a szerveren. Előbb hozz létre egyet.
 error_wrong_key|Ez a kulcs egy másik fiókhoz tartozik.
 error_expired|A bejelentkezés túl sokáig tartott. Add meg újra a jelszavadat.
-error_format|Ez a fájl nem Entity-kulcs.
+error_format|Ez a fájl nem %s-kulcs.
 error_file_read|Nem sikerült elolvasni a fájlt.
 error_node|A szerver nem érhető el. Próbáld újra.
 key_saved|Kulcs mentve
@@ -107,8 +107,11 @@ pin_on|Be
 pin_off_state|Ki
 pin_setup_title|Eszköz PIN-kódjának beállítása
 pin_change_title|Eszköz PIN-kódjának módosítása
-unlock_title|Entity feloldása
-pin_intro|Feloldja az Entityt ezen az eszközön. 5 hibás PIN-kód után az eszköznek ismét szüksége lesz a kulcsfájlodra.
+unlock_title|%s feloldása
+pin_intro|Feloldja az %st ezen az eszközön.
+pin_limit|Hibás PIN-kódok korlátja
+pin_limit_note|%s hibás PIN-kód után az eszköznek ismét szüksége lesz a kulcsfájlodra.
+error_pin_unlimited|Hibás PIN-kód.
 pin|PIN-kód
 pin_confirm|PIN-kód megerősítése
 pin_current|Jelenlegi PIN-kód

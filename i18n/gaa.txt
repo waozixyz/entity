@@ -62,7 +62,7 @@ hide_password|Teemɔ paswɛd lɛ
 need_key_title|Kɛ o-safi ni ji o-nɔŋ lɛ ba
 need_key_message|Akpɛlɛ paswɛd lɛ nɔ. Kɛ o-safi lɛ ba koni obele o-saji yɛ nɔ nɛɛ nɔ.
 back_to_sign_in|Ku sɛɛ kɛya bote mli
-import_choose|Hala o-Entity safi faili lɛ.
+import_choose|Hala o-%s safi faili lɛ.
 import_file|Faili ni ahala
 import_confirm|Kɛ safi nɛɛ tsu nii
 key_file_password|Faili lɛ paswɛd
@@ -91,7 +91,7 @@ error_password_exists|Akɔntaabuu nɛɛ yɛ paswɛd yɛ sɛva nɛɛ nɔ momo. Bo
 error_no_password|Akɔntaabuu nɛɛ bɛ paswɛd yɛ sɛva nɛɛ nɔ kɛbɔ. Fee ekome klɛŋklɛŋ.
 error_wrong_key|Safi nɛɛ ji akɔntaabuu kroko nɔ.
 error_expired|Bote mli lɛ he gbɛ waa. Ŋma o-paswɛd lɛ ekoŋŋ.
-error_format|Faili nɛɛ jeee Entity safi.
+error_format|Faili nɛɛ jeee %s safi.
 error_file_read|Enyɛɛɛ ekane faili lɛ.
 error_node|Anyɛɛɛ ashɛɛɛ sɛva lɛ. Kaa ekoŋŋ.
 key_saved|Akpɔ̃ɔ safi lɛ
@@ -107,8 +107,11 @@ pin_on|Etsuɔ nii
 pin_off_state|Etsuuu nii
 pin_setup_title|Fɔ nɔ lɛ PIN shi
 pin_change_title|Tsake nɔ lɛ PIN
-unlock_title|Bele Entity
-pin_intro|Ebeleɔ Entity yɛ nɔ nɛɛ nɔ. Kɛ oŋma PIN ni ejaaa shii 5 lɛ, nɔ nɛɛ baahia o-safi faili lɛ ekoŋŋ.
+unlock_title|Bele %s
+pin_intro|Ebeleɔ %s yɛ nɔ nɛɛ nɔ.
+pin_limit|Wrong PIN limit
+pin_limit_note|Kɛ oŋma PIN ni ejaaa shii %s lɛ, nɔ nɛɛ baahia o-safi faili lɛ ekoŋŋ.
+error_pin_unlimited|PIN lɛ ejaaa.
 pin|PIN
 pin_confirm|Kwɛmɔ PIN lɛ
 pin_current|PIN ni yɔɔ amrɔ nɛɛ

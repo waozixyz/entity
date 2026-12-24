@@ -62,7 +62,7 @@ hide_password|Piattà a parolla d'intesa
 need_key_title|Purtate a vostra chjave privata
 need_key_message|Parolla d'intesa accettata. Impurtate a vostra chjave per apre i vostri dati nant'à stu apparechju.
 back_to_sign_in|Ritornu à a cunnessione
-import_choose|Sceglite u vostru schedariu di chjave Entity.
+import_choose|Sceglite u vostru schedariu di chjave %s.
 import_file|Schedariu sceltu
 import_confirm|Impiegà sta chjave
 key_file_password|Parolla d'intesa di u schedariu
@@ -91,7 +91,7 @@ error_password_exists|Stu contu hà dighjà una parolla d'intesa nant'à stu ser
 error_no_password|Stu contu ùn hà ancu parolla d'intesa nant'à stu servitore. Createne una prima.
 error_wrong_key|Sta chjave appartene à un altru contu.
 error_expired|A cunnessione hà duratu troppu. Scrivite torna a vostra parolla d'intesa.
-error_format|Stu schedariu ùn hè micca una chjave Entity.
+error_format|Stu schedariu ùn hè micca una chjave %s.
 error_file_read|Ùn pudia leghje u schedariu.
 error_node|Impussibule di ghjunghje u servitore. Pruvate torna.
 key_saved|Chjave salvata
@@ -107,8 +107,11 @@ pin_on|Attivu
 pin_off_state|Disattivu
 pin_setup_title|Definisce u PIN di l'apparechju
 pin_change_title|Cambià u PIN di l'apparechju
-unlock_title|Sbluccà Entity
-pin_intro|Sblocca Entity nant'à stu apparechju. Dopu à 5 PIN sbagliati, st'apparechju hà torna bisognu di u vostru schedariu di chjave.
+unlock_title|Sbluccà %s
+pin_intro|Sblocca %s nant'à stu apparechju.
+pin_limit|Wrong PIN limit
+pin_limit_note|Dopu à %s PIN sbagliati, st'apparechju hà torna bisognu di u vostru schedariu di chjave.
+error_pin_unlimited|PIN sbagliatu.
 pin|PIN
 pin_confirm|Cunfirmà u PIN
 pin_current|PIN attuale

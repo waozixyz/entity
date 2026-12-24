@@ -62,7 +62,7 @@ hide_password|पासवर्ड छपाओ
 need_key_title|अपनी निजी चाबी लेई आओ
 need_key_message|पासवर्ड मन्नेआ गेआ। इस डिवाइस उप्पर अपना डेटा खोलने आस्तै अपनी चाबी आयात करो।
 back_to_sign_in|साइन इन पर वापस जाओ
-import_choose|अपनी Entity चाबी फाइल चुनो।
+import_choose|अपनी %s चाबी फाइल चुनो।
 import_file|चुनी दी फाइल
 import_confirm|एह् चाबी बरतो
 key_file_password|फाइल पासवर्ड
@@ -91,7 +91,7 @@ error_password_exists|इस खाते दा इस सर्वर उप�
 error_no_password|इस खाते दा इस सर्वर उप्पर अजें कोई पासवर्ड नेईं ऐ। पैह्लें इक बनाओ।
 error_wrong_key|एह् चाबी कुसै होर खाते दी ऐ।
 error_expired|साइन इन च बड़ा चिर लग्गी गेआ। अपना पासवर्ड फ्ही पाओ।
-error_format|एह् फाइल Entity चाबी नेईं ऐ।
+error_format|एह् फाइल %s चाबी नेईं ऐ।
 error_file_read|फाइल नेईं पढ़ी सकेआ।
 error_node|सर्वर तगर नेईं पुज्जी सकेआ। फ्ही कोशश करो।
 key_saved|चाबी बचाई गेई
@@ -107,8 +107,11 @@ pin_on|चालू
 pin_off_state|बंद
 pin_setup_title|डिवाइस पिन सेट करो
 pin_change_title|डिवाइस पिन बदलो
-unlock_title|Entity अनलॉक करो
-pin_intro|इस डिवाइस उप्पर Entity अनलॉक करदा ऐ। 5 गलत पिनें परैंत इस डिवाइस गी फ्ही तुंʼदी चाबी फाइल लोड़चग।
+unlock_title|%s अनलॉक करो
+pin_intro|इस डिवाइस उप्पर %s अनलॉक करदा ऐ।
+pin_limit|Wrong PIN limit
+pin_limit_note|%s गलत पिनें परैंत इस डिवाइस गी फ्ही तुंʼदी चाबी फाइल लोड़चग।
+error_pin_unlimited|गलत पिन।
 pin|पिन
 pin_confirm|पिन पक्का करो
 pin_current|मौजूदा पिन

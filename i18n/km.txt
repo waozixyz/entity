@@ -62,7 +62,7 @@ hide_password|លាក់ពាក្យសម្ងាត់
 need_key_title|សូមនាំយកសោឯកជនរបស់អ្នក
 need_key_message|ពាក្យសម្ងាត់ត្រូវបានទទួលយក។ នាំចូលសោរបស់អ្នក ដើម្បីបើកទិន្នន័យរបស់អ្នកនៅលើឧបករណ៍នេះ។
 back_to_sign_in|ត្រឡប់ទៅការចូល
-import_choose|ជ្រើសរើសឯកសារសោ Entity របស់អ្នក។
+import_choose|ជ្រើសរើសឯកសារសោ %s របស់អ្នក។
 import_file|ឯកសារដែលបានជ្រើស
 import_confirm|ប្រើសោនេះ
 key_file_password|ពាក្យសម្ងាត់ឯកសារ
@@ -91,7 +91,7 @@ error_password_exists|គណនីនេះមានពាក្យសម្ង�
 error_no_password|គណនីនេះមិនទាន់មានពាក្យសម្ងាត់នៅលើម៉ាស៊ីនមេនេះទេ។ សូមបង្កើតមួយជាមុនសិន។
 error_wrong_key|សោនេះជារបស់គណនីផ្សេង។
 error_expired|ការចូលចំណាយពេលយូរពេក។ សូមបញ្ចូលពាក្យសម្ងាត់របស់អ្នកម្ដងទៀត។
-error_format|ឯកសារនេះមិនមែនជាសោ Entity ទេ។
+error_format|ឯកសារនេះមិនមែនជាសោ %s ទេ។
 error_file_read|មិនអាចអានឯកសារបានទេ។
 error_node|មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ។ សូមព្យាយាមម្ដងទៀត។
 key_saved|បានរក្សាទុកសោ
@@ -107,8 +107,11 @@ pin_on|បើក
 pin_off_state|បិទ
 pin_setup_title|កំណត់ PIN ឧបករណ៍
 pin_change_title|ប្ដូរ PIN ឧបករណ៍
-unlock_title|ដោះសោ Entity
-pin_intro|ដោះសោ Entity នៅលើឧបករណ៍នេះ។ បន្ទាប់ពីបញ្ចូល PIN ខុស 5 ដង ឧបករណ៍នេះនឹងត្រូវការឯកសារសោរបស់អ្នកម្ដងទៀត។
+unlock_title|ដោះសោ %s
+pin_intro|ដោះសោ %s នៅលើឧបករណ៍នេះ។
+pin_limit|Wrong PIN limit
+pin_limit_note|បន្ទាប់ពីបញ្ចូល PIN ខុស %s ដង ឧបករណ៍នេះនឹងត្រូវការឯកសារសោរបស់អ្នកម្ដងទៀត។
+error_pin_unlimited|PIN ខុស។
 pin|PIN
 pin_confirm|បញ្ជាក់ PIN
 pin_current|PIN បច្ចុប្បន្ន

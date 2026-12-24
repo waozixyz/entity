@@ -62,7 +62,7 @@ hide_password|パスワードを隠す
 need_key_title|秘密鍵が必要です
 need_key_message|パスワードを確認しました。このデバイスでデータを開くには鍵を読み込んでください。
 back_to_sign_in|サインインに戻る
-import_choose|Entity の鍵ファイルを選択してください。
+import_choose|%s の鍵ファイルを選択してください。
 import_file|選択したファイル
 import_confirm|この鍵を使う
 key_file_password|ファイルのパスワード
@@ -91,7 +91,7 @@ error_password_exists|このアカウントにはこのサーバーで既にパ�
 error_no_password|このアカウントにはこのサーバーでまだパスワードがありません。先に作成してください。
 error_wrong_key|この鍵は別のアカウントのものです。
 error_expired|サインインに時間がかかりすぎました。もう一度パスワードを入力してください。
-error_format|このファイルは Entity の鍵ではありません。
+error_format|このファイルは %s の鍵ではありません。
 error_file_read|ファイルを読み込めませんでした。
 error_node|サーバーに接続できませんでした。もう一度お試しください。
 key_saved|鍵を保存しました
@@ -107,8 +107,11 @@ pin_on|オン
 pin_off_state|オフ
 pin_setup_title|デバイス PIN を設定
 pin_change_title|デバイス PIN を変更
-unlock_title|Entity のロックを解除
-pin_intro|このデバイスで Entity のロックを解除します。PIN を 5 回間違えると、このデバイスでは再び鍵ファイルが必要になります。
+unlock_title|%s のロックを解除
+pin_intro|このデバイスで %s のロックを解除します。
+pin_limit|PIN の試行回数の上限
+pin_limit_note|PIN を %s 回間違えると、このデバイスでは再び鍵ファイルが必要になります。
+error_pin_unlimited|PIN が違います。
 pin|PIN
 pin_confirm|PIN を確認
 pin_current|現在の PIN

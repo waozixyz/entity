@@ -62,7 +62,7 @@ hide_password|Cuddio cyfrinair
 need_key_title|Dewch â'ch allwedd breifat
 need_key_message|Cyfrinair wedi'i dderbyn. Mewnforiwch eich allwedd i agor eich data ar y ddyfais hon.
 back_to_sign_in|Yn ôl i fewngofnodi
-import_choose|Dewiswch eich ffeil allwedd Entity.
+import_choose|Dewiswch eich ffeil allwedd %s.
 import_file|Ffeil a ddewiswyd
 import_confirm|Defnyddio'r allwedd hon
 key_file_password|Cyfrinair y ffeil
@@ -91,7 +91,7 @@ error_password_exists|Mae gan y cyfrif hwn gyfrinair ar y gweinydd hwn yn barod.
 error_no_password|Does gan y cyfrif hwn ddim cyfrinair ar y gweinydd hwn eto. Crëwch un yn gyntaf.
 error_wrong_key|Mae'r allwedd hon yn perthyn i gyfrif arall.
 error_expired|Cymerodd y mewngofnodi ormod o amser. Rhowch eich cyfrinair eto.
-error_format|Nid allwedd Entity yw'r ffeil hon.
+error_format|Nid allwedd %s yw'r ffeil hon.
 error_file_read|Methu darllen y ffeil.
 error_node|Doedd dim modd cyrraedd y gweinydd. Rhowch gynnig arall arni.
 key_saved|Allwedd wedi'i chadw
@@ -107,8 +107,11 @@ pin_on|Ymlaen
 pin_off_state|I ffwrdd
 pin_setup_title|Gosod PIN y ddyfais
 pin_change_title|Newid PIN y ddyfais
-unlock_title|Datgloi Entity
-pin_intro|Yn datgloi Entity ar y ddyfais hon. Ar ôl 5 PIN anghywir, bydd angen eich ffeil allwedd ar y ddyfais hon eto.
+unlock_title|Datgloi %s
+pin_intro|Yn datgloi %s ar y ddyfais hon.
+pin_limit|Wrong PIN limit
+pin_limit_note|Ar ôl %s PIN anghywir, bydd angen eich ffeil allwedd ar y ddyfais hon eto.
+error_pin_unlimited|PIN anghywir.
 pin|PIN
 pin_confirm|Cadarnhau PIN
 pin_current|PIN presennol

@@ -62,7 +62,7 @@ hide_password|Mokañy ñe’ẽñemi
 need_key_title|Egueru ne ñemboty ñemiguáva
 need_key_message|Ñe’ẽñemi oñemoneĩma. Egueru ne ñemboty eipe’a hag̃ua ne marandu ko mba’e’okápe.
 back_to_sign_in|Ejevy eike hag̃ua
-import_choose|Eiporavo ne Entity ñemboty marandurenda.
+import_choose|Eiporavo ne %s ñemboty marandurenda.
 import_file|Marandurenda ojeporavóva
 import_confirm|Eipuru ko ñemboty
 key_file_password|Marandurenda ñe’ẽñemi
@@ -91,7 +91,7 @@ error_password_exists|Ko cuenta oguerekóma ñe’ẽñemi ko servidor-pe. Eike 
 error_no_password|Ko cuenta ndoguerekói gueteri ñe’ẽñemi ko servidor-pe. Ejapo peteĩ raẽ.
 error_wrong_key|Ko ñemboty ambue cuenta mba’e.
 error_expired|Jeike ohupyty are eterei. Ehai jey ne ñe’ẽñemi.
-error_format|Ko marandurenda ndaha’éi Entity ñemboty.
+error_format|Ko marandurenda ndaha’éi %s ñemboty.
 error_file_read|Ndaikatúi omoñe’ẽ pe marandurenda.
 error_node|Ndaikatúi oñeg̃uahẽ servidor-pe. Eñeha’ã jey.
 key_saved|Ñemboty oñeñongatúma
@@ -107,8 +107,11 @@ pin_on|Hendy
 pin_off_state|Ogue
 pin_setup_title|Emoĩ mba’e’oka PIN
 pin_change_title|Emoambue mba’e’oka PIN
-unlock_title|Eipe’a Entity
-pin_intro|Oipe’a Entity ko mba’e’okápe. 5 PIN vai rire, ko mba’e’oka oikotevẽta jey ne ñemboty marandurenda.
+unlock_title|Eipe’a %s
+pin_intro|Oipe’a %s ko mba’e’okápe.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s PIN vai rire, ko mba’e’oka oikotevẽta jey ne ñemboty marandurenda.
+error_pin_unlimited|PIN vai.
 pin|PIN
 pin_confirm|Emoneĩ PIN
 pin_current|PIN ko’ag̃agua

@@ -62,7 +62,7 @@ hide_password|Ocultar contraseña
 need_key_title|Trae tu clave privada
 need_key_message|Contraseña aceptada. Importa tu clave para abrir tus datos en este dispositivo.
 back_to_sign_in|Volver a iniciar sesión
-import_choose|Elige tu archivo de clave de Entity.
+import_choose|Elige tu archivo de clave de %s.
 import_file|Archivo seleccionado
 import_confirm|Usar esta clave
 key_file_password|Contraseña del archivo
@@ -91,7 +91,7 @@ error_password_exists|Esta cuenta ya tiene contraseña en este servidor. Inicia 
 error_no_password|Esta cuenta aún no tiene contraseña en este servidor. Crea una primero.
 error_wrong_key|Esta clave pertenece a otra cuenta.
 error_expired|El inicio de sesión tardó demasiado. Vuelve a introducir tu contraseña.
-error_format|Este archivo no es una clave de Entity.
+error_format|Este archivo no es una clave de %s.
 error_file_read|No se pudo leer el archivo.
 error_node|No se pudo conectar con el servidor. Inténtalo de nuevo.
 key_saved|Clave guardada
@@ -107,8 +107,11 @@ pin_on|Activado
 pin_off_state|Desactivado
 pin_setup_title|Configurar PIN del dispositivo
 pin_change_title|Cambiar PIN del dispositivo
-unlock_title|Desbloquear Entity
-pin_intro|Desbloquea Entity en este dispositivo. Tras 5 PIN incorrectos, este dispositivo volverá a necesitar tu archivo de clave.
+unlock_title|Desbloquear %s
+pin_intro|Desbloquea %s en este dispositivo.
+pin_limit|Límite de intentos fallidos
+pin_limit_note|Tras %s PIN incorrectos, este dispositivo volverá a necesitar tu archivo de clave.
+error_pin_unlimited|PIN incorrecto.
 pin|PIN
 pin_confirm|Confirmar PIN
 pin_current|PIN actual

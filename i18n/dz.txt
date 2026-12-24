@@ -62,7 +62,7 @@ hide_password|གསང་གྲངས་སྦ།
 need_key_title|ཁྱོད་རའི་སྒེར་གྱི་ལྡེ་མིག་འབག་ཤོག
 need_key_message|གསང་གྲངས་ངོས་ལེན་འབད་ཡི། གློག་རིག་འདི་གུ་ ཁྱོད་ཀྱི་གནས་སྡུད་ཁ་ཕྱེ་ནིའི་དོན་ལུ་ ལྡེ་མིག་ནང་འདྲེན་འབད།
 back_to_sign_in|ནང་བསྐྱོད་ལུ་ལོག
-import_choose|ཁྱོད་ཀྱི་ Entity ལྡེ་མིག་ཡིག་ཆ་གདམ་ཁ་རྐྱབ།
+import_choose|ཁྱོད་ཀྱི་ %s ལྡེ་མིག་ཡིག་ཆ་གདམ་ཁ་རྐྱབ།
 import_file|གདམ་ཁ་བརྐྱབ་མི་ཡིག་ཆ།
 import_confirm|ལྡེ་མིག་འདི་ལག་ལེན་འཐབ།
 key_file_password|ཡིག་ཆའི་གསང་གྲངས།
@@ -91,7 +91,7 @@ error_password_exists|རྩིས་ཁྲ་འདི་ལུ་ སར་བ
 error_no_password|རྩིས་ཁྲ་འདི་ལུ་ སར་བར་འདི་གུ་ གསང་གྲངས་ ད་ཚུན་མེད། དང་པ་ཅིག་བཟོ།
 error_wrong_key|ལྡེ་མིག་འདི་ རྩིས་ཁྲ་གཞན་ཅིག་གི་ཨིན།
 error_expired|ནང་བསྐྱོད་ལུ་ དུས་ཡུན་རིངམོ་ཅིག་ཕྱིན་ཡི། གསང་གྲངས་ལོག་བཙུགས།
-error_format|ཡིག་ཆ་འདི་ Entity ལྡེ་མིག་མེན།
+error_format|ཡིག་ཆ་འདི་ %s ལྡེ་མིག་མེན།
 error_file_read|ཡིག་ཆ་ལྷག་མ་ཚུགས།
 error_node|སར་བར་ལུ་ལྷོད་མ་ཚུགས། ལོག་འབད་རྩོལ་བསྐྱེད།
 key_saved|ལྡེ་མིག་སྲུང་ཡི།
@@ -107,8 +107,11 @@ pin_on|ཁ་ཕྱེ།
 pin_off_state|ཁ་བསྡམས།
 pin_setup_title|གློག་རིག་གི་ PIN གཞི་སྒྲིག
 pin_change_title|གློག་རིག་གི་ PIN སོར།
-unlock_title|Entity ཁ་ཕྱེ།
-pin_intro|གློག་རིག་འདི་གུ་ Entity ཁ་ཕྱེཝ་ཨིན། PIN ནོར་བ་ 5 ཤུལ་ལས་ གློག་རིག་འདི་ལུ་ ཁྱོད་ཀྱི་ལྡེ་མིག་ཡིག་ཆ་ ལོག་དགོཔ་འོང་།
+unlock_title|%s ཁ་ཕྱེ།
+pin_intro|གློག་རིག་འདི་གུ་ %s ཁ་ཕྱེཝ་ཨིན།
+pin_limit|Wrong PIN limit
+pin_limit_note|PIN ནོར་བ་ %s ཤུལ་ལས་ གློག་རིག་འདི་ལུ་ ཁྱོད་ཀྱི་ལྡེ་མིག་ཡིག་ཆ་ ལོག་དགོཔ་འོང་།
+error_pin_unlimited|PIN ནོར་བ།
 pin|PIN
 pin_confirm|PIN ངེས་དཔྱད།
 pin_current|ད་ལྟོའི་ PIN

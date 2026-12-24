@@ -62,7 +62,7 @@ hide_password|Bumba mot de passe
 need_key_title|Nata fungula na nge ya kinsweki
 need_key_message|Bo me ndima mot de passe. Kotisa fungula na nge sambu na kukangula bansangu na nge na aparele yai.
 back_to_sign_in|Vutuka na kukota
-import_choose|Pona fichier ya fungula na nge ya Entity.
+import_choose|Pona fichier ya fungula na nge ya %s.
 import_file|Fichier yina bo me pona
 import_confirm|Sadila fungula yai
 key_file_password|Mot de passe ya fichier
@@ -91,7 +91,7 @@ error_password_exists|Konti yai kele dezia ti mot de passe na serveur yai. Kota 
 error_no_password|Konti yai kele ntete ve ti mot de passe na serveur yai. Sala mosi ntete.
 error_wrong_key|Fungula yai kele ya konti yankaka.
 error_expired|Kukota me baka ntangu mingi. Sonika diaka mot de passe na nge.
-error_format|Fichier yai kele ve fungula ya Entity.
+error_format|Fichier yai kele ve fungula ya %s.
 error_file_read|Kutanga ve fichier.
 error_node|Bo me kuka ve kukuma na serveur. Meka diaka.
 key_saved|Bo me bumba fungula
@@ -107,8 +107,11 @@ pin_on|Ke sala
 pin_off_state|Ke sala ve
 pin_setup_title|Tula PIN ya aparele
 pin_change_title|Soba PIN ya aparele
-unlock_title|Kangula Entity
-pin_intro|Ke kangula Entity na aparele yai. Na nima ya PIN 5 ya mbi, aparele yai ta zola diaka fichier ya fungula na nge.
+unlock_title|Kangula %s
+pin_intro|Ke kangula %s na aparele yai.
+pin_limit|Wrong PIN limit
+pin_limit_note|Na nima ya PIN %s ya mbi, aparele yai ta zola diaka fichier ya fungula na nge.
+error_pin_unlimited|PIN ya mbi.
 pin|PIN
 pin_confirm|Ndima PIN
 pin_current|PIN ya ntangu yai

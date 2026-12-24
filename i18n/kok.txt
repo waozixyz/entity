@@ -62,7 +62,7 @@ hide_password|पासवर्ड लिपय
 need_key_title|तुमची खाजगी चावी हाडात
 need_key_message|पासवर्ड मान्य जालो. ह्या डिव्हायसाचेर तुमचो डेटा उगडपाक तुमची चावी आयात करात.
 back_to_sign_in|सायन इनाक परत वचात
-import_choose|तुमची Entity चावी फायल वेंचात.
+import_choose|तुमची %s चावी फायल वेंचात.
 import_file|वेंचिल्ली फायल
 import_confirm|ही चावी वापरात
 key_file_password|फायल पासवर्ड
@@ -91,7 +91,7 @@ error_password_exists|ह्या खात्याक ह्या सर्�
 error_no_password|ह्या खात्याक ह्या सर्वराचेर अजून पासवर्ड ना. पयलीं एक तयार करात.
 error_wrong_key|ही चावी दुसऱ्या खात्याची.
 error_expired|सायन इनाक खूब वेळ लागलो. तुमचो पासवर्ड परत घालात.
-error_format|ही फायल Entity चावी न्हय.
+error_format|ही फायल %s चावी न्हय.
 error_file_read|फायल वाचूंक शकलो ना.
 error_node|सर्वरा मेरेन पावूंक जालें ना. परत यत्न करात.
 key_saved|चावी सांबाळ्ळी
@@ -107,8 +107,11 @@ pin_on|चालू
 pin_off_state|बंद
 pin_setup_title|डिव्हायस पिन सेट करात
 pin_change_title|डिव्हायस पिन बदलात
-unlock_title|Entity अनलॉक करात
-pin_intro|ह्या डिव्हायसाचेर Entity अनलॉक करता. 5 चुकीचे पिन जाल्या उपरांत ह्या डिव्हायसाक परत तुमची चावी फायल जाय पडटली.
+unlock_title|%s अनलॉक करात
+pin_intro|ह्या डिव्हायसाचेर %s अनलॉक करता.
+pin_limit|Wrong PIN limit
+pin_limit_note|%s चुकीचे पिन जाल्या उपरांत ह्या डिव्हायसाक परत तुमची चावी फायल जाय पडटली.
+error_pin_unlimited|चुकीचो पिन.
 pin|पिन
 pin_confirm|पिन थारावात
 pin_current|सद्याचो पिन

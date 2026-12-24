@@ -62,7 +62,7 @@ hide_password|Slėpti slaptažodį
 need_key_title|Pateikite savo privatųjį raktą
 need_key_message|Slaptažodis priimtas. Importuokite raktą, kad atvertumėte savo duomenis šiame įrenginyje.
 back_to_sign_in|Grįžti į prisijungimą
-import_choose|Pasirinkite savo Entity rakto failą.
+import_choose|Pasirinkite savo %s rakto failą.
 import_file|Pasirinktas failas
 import_confirm|Naudoti šį raktą
 key_file_password|Failo slaptažodis
@@ -91,7 +91,7 @@ error_password_exists|Ši paskyra jau turi slaptažodį šiame serveryje. Verči
 error_no_password|Ši paskyra dar neturi slaptažodžio šiame serveryje. Pirmiausia jį sukurkite.
 error_wrong_key|Šis raktas priklauso kitai paskyrai.
 error_expired|Prisijungimas užtruko per ilgai. Įveskite slaptažodį dar kartą.
-error_format|Šis failas nėra Entity raktas.
+error_format|Šis failas nėra %s raktas.
 error_file_read|Nepavyko perskaityti failo.
 error_node|Nepavyko pasiekti serverio. Bandykite dar kartą.
 key_saved|Raktas išsaugotas
@@ -107,8 +107,11 @@ pin_on|Įjungta
 pin_off_state|Išjungta
 pin_setup_title|Nustatyti įrenginio PIN kodą
 pin_change_title|Keisti įrenginio PIN kodą
-unlock_title|Atrakinti Entity
-pin_intro|Atrakina Entity šiame įrenginyje. Po 5 neteisingų PIN kodų šiam įrenginiui vėl reikės jūsų rakto failo.
+unlock_title|Atrakinti %s
+pin_intro|Atrakina %s šiame įrenginyje.
+pin_limit|Klaidingų PIN bandymų riba
+pin_limit_note|Po %s neteisingų PIN kodų šiam įrenginiui vėl reikės jūsų rakto failo.
+error_pin_unlimited|Neteisingas PIN kodas.
 pin|PIN kodas
 pin_confirm|Patvirtinkite PIN kodą
 pin_current|Dabartinis PIN kodas

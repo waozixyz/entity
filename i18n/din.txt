@@ -62,7 +62,7 @@ hide_password|Thiaan wɛ̈t ë gël
 need_key_title|Bëër kɛ̈ŋdu de yïn rot
 need_key_message|Wɛ̈t ë gël acï gam. Lɔ̈k kɛ̈ŋdu thïn ba käkku ŋäär ë kënë yic.
 back_to_sign_in|Dhuk ë lɔ̈ thïn
-import_choose|Kuany fayil de kɛ̈ŋdu de Entity.
+import_choose|Kuany fayil de kɛ̈ŋdu de %s.
 import_file|Fayil cï kuany
 import_confirm|Looi ë kɛ̈ŋ kënë
 key_file_password|Wɛ̈t ë gël de fayil
@@ -91,7 +91,7 @@ error_password_exists|Akɔɔn kënë anɔŋ wɛ̈t ë gël ë server kënë yic.
 error_no_password|Akɔɔn kënë akëc wɛ̈t ë gël ë server kënë yic. Loi tök tueŋ.
 error_wrong_key|Kɛ̈ŋ kënë ee kë de akɔɔn dɛ̈t.
 error_expired|Lɔ̈ thïn acï thaa juëc nɔm. Gɔ̈t wɛ̈t ë gël du ëtënë.
-error_format|Fayil kënë acïï kɛ̈ŋ de Entity.
+error_format|Fayil kënë acïï kɛ̈ŋ de %s.
 error_file_read|Acï lëu bï fayil kueen.
 error_node|Server acïï yök. Them ëtënë.
 key_saved|Kɛ̈ŋ acï tɔ̈ɔ̈u
@@ -107,8 +107,11 @@ pin_on|Aye luui
 pin_off_state|Acïï luui
 pin_setup_title|Tɔ̈u PIN de kënë
 pin_change_title|Waar PIN de kënë
-unlock_title|Ŋäär Entity
-pin_intro|Aye Entity ŋäär ë kënë yic. Na cï PIN cïï yic 5 thök, ke kënë abï fayil de kɛ̈ŋdu kɔɔr ëtënë.
+unlock_title|Ŋäär %s
+pin_intro|Aye %s ŋäär ë kënë yic.
+pin_limit|Wrong PIN limit
+pin_limit_note|Na cï PIN cïï yic %s thök, ke kënë abï fayil de kɛ̈ŋdu kɔɔr ëtënë.
+error_pin_unlimited|PIN acïï yic.
 pin|PIN
 pin_confirm|Gɛ̈t PIN
 pin_current|PIN de ëmën

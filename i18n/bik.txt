@@ -62,7 +62,7 @@ hide_password|Itago an password
 need_key_title|Darahon an saimong private key
 need_key_message|Inako an password. I-import an saimong key tanganing mabukas an saimong data sa device na ini.
 back_to_sign_in|Magbalik sa pag-sign in
-import_choose|Pilion an saimong Entity key file.
+import_choose|Pilion an saimong %s key file.
 import_file|Piniling file
 import_confirm|Gamiton an key na ini
 key_file_password|Password kan file
@@ -91,7 +91,7 @@ error_password_exists|An account na ini igwa na nin password sa server na ini. M
 error_no_password|An account na ini mayo pang password sa server na ini. Maggibo muna nin saro.
 error_wrong_key|An key na ini sa ibang account.
 error_expired|Haloy na marhay an pag-sign in. Ilaag giraray an saimong password.
-error_format|An file na ini bakong Entity key.
+error_format|An file na ini bakong %s key.
 error_file_read|Dai nabasa an file.
 error_node|Dai maabot an server. Probaran giraray.
 key_saved|Na-save an key
@@ -107,8 +107,11 @@ pin_on|Bukas
 pin_off_state|Sarado
 pin_setup_title|Ilaag an PIN kan device
 pin_change_title|Ribayan an PIN kan device
-unlock_title|I-unlock an Entity
-pin_intro|Ina-unlock an Entity sa device na ini. Pagkatapos kan 5 salang PIN, kaipuhan giraray kan device na ini an saimong key file.
+unlock_title|I-unlock an %s
+pin_intro|Ina-unlock an %s sa device na ini.
+pin_limit|Wrong PIN limit
+pin_limit_note|Pagkatapos kan %s salang PIN, kaipuhan giraray kan device na ini an saimong key file.
+error_pin_unlimited|Salang PIN.
 pin|PIN
 pin_confirm|Kumpirmaron an PIN
 pin_current|Presenteng PIN

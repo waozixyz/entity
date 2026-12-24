@@ -62,7 +62,7 @@ hide_password|비밀번호 숨기기
 need_key_title|개인 키가 필요합니다
 need_key_message|비밀번호가 확인되었습니다. 이 기기에서 데이터를 열려면 키를 가져오세요.
 back_to_sign_in|로그인으로 돌아가기
-import_choose|Entity 키 파일을 선택하세요.
+import_choose|%s 키 파일을 선택하세요.
 import_file|선택한 파일
 import_confirm|이 키 사용
 key_file_password|파일 비밀번호
@@ -91,7 +91,7 @@ error_password_exists|이 계정은 이 서버에 이미 비밀번호가 있습�
 error_no_password|이 계정은 이 서버에 아직 비밀번호가 없습니다. 먼저 만드세요.
 error_wrong_key|이 키는 다른 계정의 키입니다.
 error_expired|로그인 시간이 너무 오래 걸렸습니다. 비밀번호를 다시 입력하세요.
-error_format|이 파일은 Entity 키가 아닙니다.
+error_format|이 파일은 %s 키가 아닙니다.
 error_file_read|파일을 읽을 수 없습니다.
 error_node|서버에 연결할 수 없습니다. 다시 시도하세요.
 key_saved|키 저장됨
@@ -107,8 +107,11 @@ pin_on|켬
 pin_off_state|끔
 pin_setup_title|기기 PIN 설정
 pin_change_title|기기 PIN 변경
-unlock_title|Entity 잠금 해제
-pin_intro|이 기기에서 Entity의 잠금을 해제합니다. PIN을 5번 틀리면 이 기기에 키 파일이 다시 필요합니다.
+unlock_title|%s 잠금 해제
+pin_intro|이 기기에서 %s의 잠금을 해제합니다.
+pin_limit|PIN 입력 오류 허용 횟수
+pin_limit_note|PIN을 %s번 틀리면 이 기기에 키 파일이 다시 필요합니다.
+error_pin_unlimited|PIN이 틀렸습니다.
 pin|PIN
 pin_confirm|PIN 확인
 pin_current|현재 PIN

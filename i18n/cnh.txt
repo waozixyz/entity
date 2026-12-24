@@ -62,7 +62,7 @@ hide_password|Password thup
 need_key_title|Na mah key thup kha rak put
 need_key_message|Password cohlan a si cang. Hi device ah na data on awkah na key kha luhter.
 back_to_sign_in|Luhnak ah kir
-import_choose|Na Entity key file kha thim.
+import_choose|Na %s key file kha thim.
 import_file|Thimmi file
 import_confirm|Hi key hi hmang
 key_file_password|File onnak password
@@ -91,7 +91,7 @@ error_password_exists|Hi account nih hi server ah password a ngei cang. Cu nak a
 error_no_password|Hi account nih hi server ah password a ngei rih lo. A hmasa bik ah pakhat ser.
 error_wrong_key|Hi key hi account dang ta a si.
 error_expired|Luhnak nih caan a sau tuk. Na password tial tthan.
-error_format|Hi file hi Entity key a si lo.
+error_format|Hi file hi %s key a si lo.
 error_file_read|File rel khawh a si lo.
 error_node|Server phan khawh a si lo. Zuam tthan.
 key_saved|Key khumh a si cang
@@ -107,8 +107,11 @@ pin_on|On
 pin_off_state|Off
 pin_setup_title|Device PIN ser
 pin_change_title|Device PIN thlen
-unlock_title|Entity on
-pin_intro|Hi device ah Entity a on. PIN a dik lomi 5 hnu ah, hi device nih na key file a herh tthan lai.
+unlock_title|%s on
+pin_intro|Hi device ah %s a on.
+pin_limit|Wrong PIN limit
+pin_limit_note|PIN a dik lomi %s hnu ah, hi device nih na key file a herh tthan lai.
+error_pin_unlimited|PIN a dik lo.
 pin|PIN
 pin_confirm|PIN fehter
 pin_current|Atu PIN

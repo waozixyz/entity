@@ -62,7 +62,7 @@ hide_password|Kaŝi pasvorton
 need_key_title|Alportu vian privatan ŝlosilon
 need_key_message|Pasvorto akceptita. Importu vian ŝlosilon por malfermi viajn datumojn en ĉi tiu aparato.
 back_to_sign_in|Reen al ensaluto
-import_choose|Elektu vian Entity-ŝlosilan dosieron.
+import_choose|Elektu vian %s-ŝlosilan dosieron.
 import_file|Elektita dosiero
 import_confirm|Uzi ĉi tiun ŝlosilon
 key_file_password|Pasvorto de la dosiero
@@ -91,7 +91,7 @@ error_password_exists|Ĉi tiu konto jam havas pasvorton en ĉi tiu servilo. Anst
 error_no_password|Ĉi tiu konto ankoraŭ ne havas pasvorton en ĉi tiu servilo. Unue kreu ĝin.
 error_wrong_key|Ĉi tiu ŝlosilo apartenas al alia konto.
 error_expired|La ensaluto daŭris tro longe. Enigu vian pasvorton denove.
-error_format|Ĉi tiu dosiero ne estas Entity-ŝlosilo.
+error_format|Ĉi tiu dosiero ne estas %s-ŝlosilo.
 error_file_read|Ne eblis legi la dosieron.
 error_node|Ne eblis atingi la servilon. Reprovu.
 key_saved|Ŝlosilo konservita
@@ -107,8 +107,11 @@ pin_on|Ŝaltita
 pin_off_state|Malŝaltita
 pin_setup_title|Agordi aparatan PIN
 pin_change_title|Ŝanĝi aparatan PIN
-unlock_title|Malŝlosi Entity
-pin_intro|Malŝlosas Entity en ĉi tiu aparato. Post 5 malĝustaj PIN-oj, ĉi tiu aparato denove bezonos vian ŝlosilan dosieron.
+unlock_title|Malŝlosi %s
+pin_intro|Malŝlosas %s en ĉi tiu aparato.
+pin_limit|Limo de malĝustaj PIN-oj
+pin_limit_note|Post %s malĝustaj PIN-oj, ĉi tiu aparato denove bezonos vian ŝlosilan dosieron.
+error_pin_unlimited|Malĝusta PIN.
 pin|PIN
 pin_confirm|Konfirmi PIN
 pin_current|Nuna PIN
