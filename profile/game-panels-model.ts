@@ -91,6 +91,11 @@ export function balanceText(balance: Balance): string {
     : "—";
 }
 
+export function storageUsageText(usedBytes: number, limitBytes: number): string {
+  const bytesPerMB = 1000000;
+  return `${Math.ceil(usedBytes / bytesPerMB)} / ${Math.ceil(limitBytes / bytesPerMB)} MB`;
+}
+
 export type StorageOffer = {
   size: string;
   limitBytes: number;

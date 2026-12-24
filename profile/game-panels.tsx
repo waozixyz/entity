@@ -22,6 +22,7 @@ import type { PlanPurchase } from "./game-plan-purchase";
 import {
   DewNode,
   DewFormat,
+  storageUsageText,
   Piconero,
   Satoshi,
   PackSizes,
@@ -602,8 +603,7 @@ export function GamePanels(props: {
             {props.storage && plan !== undefined && (
               <p>
                 {plan.planSize === "" ? word("profile_dew_plan_free") : plan.planSize} ·{" "}
-                {DewFormat(plan.usedBytes, 1000000)} /{" "}
-                {DewFormat(plan.limitBytes, 1000000)} MB
+                {storageUsageText(plan.usedBytes, plan.limitBytes)}
               </p>
             )}
             {props.storage &&

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Signed-in profiles keep the server address in Nodes and hide sign-in and key import.
+- Dew rounds storage usage and plan limits up to whole MB.
 - Keep independent name, intention and server edits when devices sync.
 - "Delete account" removes the account from the server and its key from the device; the ID of an account without a name shows in the profile.
 - After a deletion nothing new is uploaded until you sign in or create an account; what the app saved on the device stays.

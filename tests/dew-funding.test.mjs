@@ -7,6 +7,7 @@ import {
   packAtomic,
   parseBitcoinFunding,
   parseFunding,
+  storageUsageText,
   topupIntent
 } from "../profile/game-panels-model.ts";
 
@@ -27,6 +28,13 @@ const response = {
 const maximum = 9007199254740991n;
 const ceiling = (value, by) => (value + by - 1n) / by;
 const safe = (value) => (value > maximum ? -1 : Number(value));
+
+test("Dew storage rounds partial decimal megabytes up for display", () => {
+  assert.equal(storageUsageText(0, 50000000), "0 / 50 MB");
+  assert.equal(storageUsageText(1, 50000000), "1 / 50 MB");
+  assert.equal(storageUsageText(12000000, 1000000000), "12 / 1000 MB");
+  assert.equal(storageUsageText(12000001, 50000001), "13 / 51 MB");
+});
 
 test("funding stays bound to its account, mainnet and currency", () => {
   assert.ok(parseBitcoinFunding(response, owner));

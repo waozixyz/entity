@@ -1654,7 +1654,7 @@ function saveKey(provider: ServerServices, picker: Picker, mode = "export") {
   }
 }
 
-// Key import: the same picker from account entry, sign-in, settings and
+// Key import: the same picker from account entry, sign-in and
 // "Bring your private key". The public ID is confirmed before switching.
 
 export function importKey(picker: Picker) {

@@ -8,7 +8,7 @@ import {
   accountWriting
 } from "./state";
 import { accountLocal, accountTemporary, signedInAccount } from "./temporary";
-import { profile, profileWriting } from "../profile/state";
+import { profileWriting } from "../profile/state";
 import { Snackbar } from "ziran/mui/snackbar";
 import { accountNotice } from "./known";
 import {
@@ -81,13 +81,6 @@ const signOutIcon = "M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M9 12h12M16 7l5 5-5
 const deviceIcon = "M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1M11 18h2";
 const pinIcon = "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M9 16h.01M12 16h.01M15 16h.01";
 
-function serverName(): string {
-  const value = profile.value;
-  const origin = value.nodes[value.preferred] ?? "";
-  const at = origin.indexOf("://");
-  return at >= 0 ? origin.slice(at + 3) : origin;
-}
-
 export function AccountSection(props: {
   locale: () => number;
   heading?: boolean;
@@ -116,7 +109,7 @@ export function AccountSection(props: {
       <p when={props.heading !== false && signed()}>
         {t(props.locale(), "account_local")}
       </p>
-      <div when={ready() && sharedAccountOwner.value !== ""}>
+      <div when={guest() && !accountLocked.value && sharedAccountOwner.value !== ""}>
         <p>account.waozi.xyz</p>
         <p>{sharedAccountName.value}</p>
         <p className="entity-account-id">{sharedAccountOwner.value}</p>
@@ -209,8 +202,7 @@ export function AccountSection(props: {
         </button>
       </div>
       <div className="entity-account-group" when={signed() && serverAvailable.value}>
-        <h3>{t(props.locale(), "server")}</h3>
-        <p className="entity-server-origin">{serverName()}</p>
+        <h3>{t(props.locale(), "account")}</h3>
         <div className="entity-account-actions">
           <button
             className="entity-account-action"
@@ -231,16 +223,6 @@ export function AccountSection(props: {
           >
             <ActionIcon path={passwordIcon} />
             <span>{t(props.locale(), "set_password")}</span>
-          </button>
-          <button
-            className="entity-account-action"
-            id="entity-other-sign-in"
-            when={!enrolledHere.value}
-            disabled={busy()}
-            onClick={openSignIn}
-          >
-            <ActionIcon path={signInIcon} />
-            <span>{t(props.locale(), "sign_in")}</span>
           </button>
           <button
             className="entity-account-action"
@@ -287,15 +269,6 @@ export function AccountSection(props: {
           >
             <ActionIcon path={deviceIcon} />
             <span>{t(props.locale(), "add_device")}</span>
-          </button>
-          <button
-            className="entity-account-action"
-            id="entity-settings-import-key"
-            disabled={busy()}
-            onClick={() => importKey(keyPicker(props.locale(), false))}
-          >
-            <ActionIcon path={keyIcon} />
-            <span>{t(props.locale(), "key_import")}</span>
           </button>
           <button
             className="entity-account-action"
