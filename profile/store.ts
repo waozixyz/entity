@@ -1,3 +1,4 @@
+import { fieldTimes } from "./field-times";
 import type {
   DocumentStorage,
   DocumentVersion,
@@ -24,7 +25,7 @@ export type ProfileWrite =
 export interface ProfileStore {
   read: () => ProfileRead;
   write: (profile: Profile, version: DocumentVersion) => ProfileWrite;
-  update: (edit: (profile: Profile) => boolean) => ProfileWrite;
+  update: (edit: (profile: Profile) => boolean, remote?: boolean) => ProfileWrite;
   choose: (choice: PictureChoice, now: number) => ProfileWrite;
 }
 
@@ -48,6 +49,7 @@ function readSnapshot(text: string, owner: string): Profile | undefined {
   return {
     ...value,
     nodes: value.nodes.slice(),
+    field_times: value.field_times ? fieldTimes(value) : undefined,
     extensions: value.extensions.map((item) => ({ ...item }))
   };
 }
@@ -92,7 +94,7 @@ export function profileStore(storage: DocumentStorage, owner = ""): ProfileStore
       ? { ok: false, error: "write-error" }
       : { ok: true, write: change };
   }
-  function update(edit: (value: Profile) => boolean): ProfileWrite {
+  function update(edit: (value: Profile) => boolean, remote = false): ProfileWrite {
     const current = read();
     if (!current.ok) {
       return { ok: false, error: "read-error" };
@@ -101,7 +103,7 @@ export function profileStore(storage: DocumentStorage, owner = ""): ProfileStore
     if (!edit(current.value)) {
       return { ok: false, error: "invalid" };
     }
-    stampProfile(before, current.value, Date.now());
+    if (!remote) stampProfile(before, current.value, Date.now());
     return write(current.value, current.version);
   }
   function choose(choice: PictureChoice, now: number): ProfileWrite {

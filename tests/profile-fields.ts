@@ -1,0 +1,60 @@
+import { print } from "ziran";
+import { defaultProfile, copyProfile, stampProfile, profileRecordClock, writeProfile, readProfile } from "../profile/model";
+import { mergeProfileRecord, writeProfileRecord } from "../profile/records";
+
+function check(value: boolean, label: string) {
+  if (!value) throw new Error(label);
+}
+export function main() {
+  const base = defaultProfile();
+  base.nodes = ["https://a.example.org"];
+  base.nodes_changed = base.identity_changed = 10;
+  base.name = "River";
+  base.intention = "Early walks";
+  const left = copyProfile(base), right = copyProfile(base);
+  left.name = "Moss";
+  left.nodes.push("https://b.example.org");
+  left.preferred = 1;
+  stampProfile(base, left, 20);
+  right.intention = "Read more";
+  right.nodes.push("https://c.example.org");
+  stampProfile(base, right, 30);
+  const a = writeProfileRecord(left), b = writeProfileRecord(right);
+  check(mergeProfileRecord(left, b) && mergeProfileRecord(right, a), "both join");
+  check(left.name === "Moss" && left.intention === "Read more", "separate edits");
+  check(left.nodes.length === 3 && left.nodes[left.preferred] === "https://b.example.org", "both nodes and preferred");
+  check(writeProfileRecord(left) === writeProfileRecord(right), "both directions converge");
+  check(profileRecordClock(left) > 30, "publish combined record");
+  check(!mergeProfileRecord(left, b) && !mergeProfileRecord(right, a), "late uploads do not repeat changes");
+  const unconfigured = defaultProfile();
+  const local = copyProfile(unconfigured);
+  local.name = "New device";
+  stampProfile(unconfigured, local, 34);
+  const existing = copyProfile(left);
+  mergeProfileRecord(existing, writeProfileRecord(local));
+  check(existing.name === local.name && existing.nodes.length === 3, "do not add a preset server");
+  const saved = readProfile(writeProfile(left) ?? "");
+  if (!saved) throw new Error("read after restart");
+  const removed = copyProfile(saved);
+  removed.nodes.splice(2, 1);
+  stampProfile(saved, removed, 40);
+  const offline = copyProfile(saved);
+  offline.name = "Ridge";
+  stampProfile(saved, offline, 45);
+  mergeProfileRecord(offline, writeProfileRecord(removed));
+  check(offline.nodes.length === 2 && offline.name === "Ridge", "delete and unrelated edit");
+  check(!mergeProfileRecord(offline, b), "late node stays removed");
+  const added = copyProfile(offline);
+  added.nodes.push("https://c.example.org");
+  stampProfile(offline, added, 50);
+  mergeProfileRecord(removed, writeProfileRecord(added));
+  check(removed.nodes.length === 3 && removed.name === "Ridge", "explicit re-add");
+  const malformed = JSON.parse(writeProfileRecord(added));
+  malformed.field_times.name = 900;
+  check(!mergeProfileRecord(removed, JSON.stringify(malformed)), "reject out-of-range field clock");
+  const old = copyProfile(base);
+  old.name = "Legacy";
+  old.identity_changed = 80;
+  check(mergeProfileRecord(removed, writeProfileRecord(old)) && removed.name === "Legacy", "old reader");
+  print("PASS concurrent profile fields, nodes, restart, late uploads and old records");
+}

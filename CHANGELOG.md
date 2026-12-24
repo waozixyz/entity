@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Keep independent name, intention and server edits when devices sync.
 - "Delete account" removes the account from the server and its key from the device; the ID of an account without a name shows in the profile.
 - After a deletion nothing new is uploaded until you sign in or create an account; what the app saved on the device stays.
 - A deleted account comes back within 30 days only when you choose "Restore".

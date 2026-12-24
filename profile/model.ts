@@ -1,3 +1,4 @@
+import { stampFields, validTimes, type FieldTimes } from "./field-times";
 import { parseJson } from "ziran";
 import { objectMembers, memberText } from "ziran/json/members";
 import { byteLength } from "ziran/text/utf8";
@@ -23,6 +24,8 @@ export interface Profile extends Appearance {
   intention: string;
   language: string;
   identity_changed: number;
+  field_times?: FieldTimes;
+  profile_changed?: number;
   nodes_changed: number;
   language_changed: number;
   pictures: number;
@@ -273,6 +276,14 @@ export function readProfile(document: string): Profile | undefined {
     }
     result.nodes.push(origin);
   }
+  const fields = field("field_times");
+  if (fields !== undefined) {
+    if (!validTimes(fields, result.identity_changed, result.nodes, result.nodes_changed)) return undefined;
+    result.field_times = fields;
+  }
+  const revision = number("profile_changed", 0, 9007199254740991, 0);
+  if (revision < 0) return undefined;
+  if (revision) result.profile_changed = revision;
   for (let i = 0; i < extensions.length; i++) {
     const value = extensions[i];
     if (typeof value !== "object" || value === null || Array.isArray(value)) {
@@ -345,11 +356,14 @@ function later(previous: number, now: number): number {
 // These fields merge independently but share one record on the node. Every
 // local edit must advance the record, even after a clock correction.
 export function profileRecordClock(value: Profile): number {
-  return Math.max(value.identity_changed, value.nodes_changed, value.language_changed);
+  return Math.max(value.identity_changed, value.nodes_changed, value.language_changed, value.profile_changed ?? 0);
 }
 
 export function stampProfile(previous: Profile, next: Profile, now: number) {
   const changed = later(profileRecordClock(previous), now);
+  if (next.name !== previous.name || next.intention !== previous.intention || !sameNodes(previous, next)) {
+    stampFields(previous, next, changed);
+  }
   if (
     next.identity_changed === previous.identity_changed &&
     (next.name !== previous.name || next.intention !== previous.intention)
@@ -410,6 +424,8 @@ export function writeProfile(value: Profile): string | undefined {
     ',"appearance_changed":' +
     value.appearance_changed +
     clock("identity_changed", value.identity_changed) +
+    clock("profile_changed", value.profile_changed ?? 0) +
+    (value.field_times ? ',"field_times":' + JSON.stringify(value.field_times) : "") +
     clock("nodes_changed", value.nodes_changed) +
     clock("language_changed", value.language_changed) +
     clock("theme_changed", value.theme_changed) +

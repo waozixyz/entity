@@ -2,7 +2,8 @@ import { parseJson } from "ziran";
 import { objectMembers, memberText } from "ziran/json/members";
 import { byteLength } from "ziran/text/utf8";
 import { nodeOrigin } from "ziran/mesh/origin";
-import { knownLanguage, nodeLimit } from "./model";
+import { fieldTimes, joinNodes, validTimes } from "./field-times";
+import { knownLanguage, nodeLimit, profileRecordClock as recordClock } from "./model";
 import type { Profile } from "./model";
 import { readAppearance, refreshAppearance, writeAppearance } from "../appearance";
 
@@ -42,7 +43,9 @@ export function writeProfileRecord(value: Profile): string {
     preferred: value.preferred,
     nodes_changed: value.nodes_changed,
     language: value.language,
-    language_changed: value.language_changed
+    language_changed: value.language_changed,
+    field_times: value.field_times,
+    profile_changed: value.profile_changed
   });
 }
 
@@ -65,52 +68,49 @@ export function mergeProfileRecord(current: Profile, document: string): boolean 
   if (field("version") !== 1) {
     return false;
   }
-  let changed = false;
-  const identity = clock(field("identity_changed")),
-    name = field("name"),
-    intention = field("intention");
-  if (
-    identity >= 0 &&
-    text(name, 64) &&
-    text(intention, 128) &&
-    better(current.identity_changed, identity)
-  ) {
-    current.name = name as string;
-    current.intention = intention as string;
-    current.identity_changed = identity;
-    changed = true;
-  }
-  // Older peers may include display settings. Those belong to this host only.
-  const nodesClock = clock(field("nodes_changed")),
-    nodes = field("nodes"),
-    preferred = clock(field("preferred"));
-  if (
-    nodesClock >= 0 &&
-    better(current.nodes_changed, nodesClock) &&
-    Array.isArray(nodes) &&
-    nodes.length >= 1 &&
-    nodes.length <= nodeLimit &&
-    preferred >= 0 &&
-    preferred < nodes.length
-  ) {
-    const origins: string[] = [];
-    for (let i = 0; i < nodes.length; i++) {
-      const origin = typeof nodes[i] === "string" ? nodeOrigin(nodes[i]) : undefined;
-      if (!origin) {
-        return changed;
-      }
-      for (let j = 0; j < origins.length; j++) {
-        if (origins[j] === origin) {
-          return changed;
-        }
-      }
+  const before = writeProfileRecord(current);
+  const identity = clock(field("identity_changed"));
+  const name = field("name"), intention = field("intention");
+  const nodesClock = clock(field("nodes_changed"));
+  const nodes = field("nodes"), preferred = clock(field("preferred"));
+  const origins: string[] = [];
+  if (Array.isArray(nodes) && nodes.length <= nodeLimit) {
+    for (const value of nodes) {
+      const origin = typeof value === "string" && byteLength(value) < 256 ? nodeOrigin(value) : undefined;
+      if (!origin || origins.includes(origin)) return false;
       origins.push(origin);
     }
-    current.nodes = origins;
-    current.preferred = preferred;
-    current.nodes_changed = nodesClock;
-    changed = true;
   }
+  const incoming = field("field_times");
+  if (incoming !== undefined && !validTimes(incoming, identity, origins, nodesClock)) return false;
+  const local = fieldTimes(current);
+  if ((incoming || identity > current.identity_changed) && text(name, 64) && text(intention, 128)) {
+    const nameTime = incoming?.name ?? identity;
+    const intentionTime = incoming?.intention ?? identity;
+    if (nameTime > local.name) {
+      current.name = name as string;
+      local.name = nameTime;
+    }
+    if (intentionTime > local.intention) {
+      current.intention = intention as string;
+      local.intention = intentionTime;
+    }
+    current.identity_changed = Math.max(current.identity_changed, identity);
+  }
+  if (nodesClock >= 0 && preferred >= 0 && preferred < origins.length) {
+    if (incoming && nodesClock > 0 && current.nodes_changed > 0) {
+      joinNodes(current, local, origins, preferred, incoming, nodeLimit);
+    } else if (nodesClock > current.nodes_changed) {
+      // A v1 snapshot has no per-server deletion history. Keep its group semantics.
+      current.nodes = origins;
+      current.preferred = preferred;
+      local.added = incoming?.added ?? origins.map(() => nodesClock);
+      local.preferred = incoming?.preferred ?? nodesClock;
+      local.removed = incoming?.removed ?? [];
+    }
+    current.nodes_changed = Math.max(current.nodes_changed, nodesClock);
+  }
+  if (current.field_times || incoming) current.field_times = local;
   const languageClock = clock(field("language_changed")),
     language = field("language");
   if (
@@ -121,9 +121,18 @@ export function mergeProfileRecord(current: Profile, document: string): boolean 
   ) {
     current.language = language;
     current.language_changed = languageClock;
-    changed = true;
   }
-  return changed;
+  const revision = clock(field("profile_changed"));
+  const peer = Math.max(identity, nodesClock, languageClock, revision);
+  if (revision > (current.profile_changed ?? 0)) current.profile_changed = revision;
+  // A combined record must outrank both snapshots. Otherwise acknowledging the
+  // previous upload may conceal the other device's independent change forever.
+  const merged = writeProfileRecord(current);
+  const newest = Math.max(peer, recordClock(current));
+  if (merged !== before && merged !== document && newest < clockLimit) {
+    current.profile_changed = newest + 1;
+  }
+  return before !== writeProfileRecord(current);
 }
 
 export function writeAppearanceRecord(value: Profile): string | undefined {

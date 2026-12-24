@@ -772,7 +772,7 @@ function merge(
       changed = merged || changed;
     }
     return changed;
-  });
+  }, true); // Remote fields already carry the times of their original edits.
   const pending = gameMerges;
   if (changed) {
     if (!write.ok) {
