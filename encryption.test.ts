@@ -1,3 +1,4 @@
+import { main as batches } from "./tests/inbe-batches";
 import { main as recordVersions } from "./tests/encryption-record";
 import { main as record } from "./tests/record-wire";
 import { main as entity } from "./tests/encryption-entity";
@@ -11,6 +12,7 @@ export function main() {
   collections();
   registry();
   record();
+  batches();
   entity();
   seed();
   fixtures();

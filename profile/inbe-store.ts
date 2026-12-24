@@ -26,5 +26,5 @@ export interface Exchange {
 
 export interface AccountSyncStore {
   uploads: (limit: number) => { status: Status; writes: Upload[] };
-  startSync: (upload?: boolean) => { status: Status; exchange: Exchange | undefined };
+  startSync: (upload?: boolean, limit?: number) => { status: Status; exchange: Exchange | undefined };
 }

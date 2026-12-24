@@ -227,6 +227,16 @@ done:
   return result;
 }
 
+/* Keep the smaller limit on this account's exchange only. The store must
+ * select a fresh prefix so finish() can never acknowledge an unsent record. */
+static void reduce_upload(ZxRuntime *r, ZxValue state) {
+  ZxValue count = get(r, state, "writeCount");
+  if (count.type == ZX_NUMBER && count.number > 1 &&
+      count.number <= get(r, state, "uploadLimit").number) {
+    set(r, state, "uploadLimit", zx_number(floor(count.number / 2)));
+  }
+}
+
 static void send_page(ZxRuntime *r, ZxValue state, double at) {
   if (!defined(r, state, "exchange") || !defined(r, state, "client") ||
       !defined(r, state, "session") || !defined(r, state, "device") ||
@@ -238,6 +248,7 @@ static void send_page(ZxRuntime *r, ZxValue state, double at) {
                      zx_void()};
   ZxRoots root = {r->roots, held, 2};
   r->roots = &root;
+  set(r, state, "writeCount", get(r, get(r, held[0], "writes"), "length"));
   ZxValue args[] = {held[0],
                     get(r, state, "accountId"),
                     get(r, state, "client"),
@@ -247,6 +258,7 @@ static void send_page(ZxRuntime *r, ZxValue state, double at) {
   held[1] =
       zx_entity_inbe_seal_request(r, args, get(r, get(r, state, "deps"), "formatUtc"));
   if (held[1].type == ZX_VOID) {
+    reduce_upload(r, state);
     r->roots = root.parent;
     retry(r, state, at);
     return;
@@ -331,8 +343,8 @@ static void start(ZxRuntime *r, ZxValue state, double at) {
     send_page(r, state, at);
     return;
   }
-  ZxValue upload = get(r, state, "uploading");
-  ZxValue pending = invoke(r, get(r, state, "store"), "startSync", &upload, 1);
+  ZxValue args[] = {get(r, state, "uploading"), get(r, state, "uploadLimit")};
+  ZxValue pending = invoke(r, get(r, state, "store"), "startSync", args, 2);
   set(r, state, "exchange", get(r, pending, "exchange"));
   set(r, state, "requested", zx_boolean(0));
   send_page(r, state, at);
@@ -392,6 +404,12 @@ static void poll_page(ZxRuntime *r, ZxValue state, double at) {
       set(r, state, "operation", zx_void());
       set(r, state, "nextRun", zx_number(at + delay));
       return;
+    }
+    /* Mesh marks non-transient refusals with an empty transport. Keep the
+     * existing backoff and refresh before preparing any further writes. */
+    if (text_is(phase, "error") && number_is(get(r, reply, "code"), 6) &&
+        text_is(transport, "")) {
+      reduce_upload(r, state);
     }
     if (text_is(phase, "error") && number_is(get(r, reply, "code"), 7)) {
       set(r, state, "session", zx_void());
@@ -657,6 +675,7 @@ static ZxValue account_sync(ZxRuntime *r, ZxValue self, const ZxValue *a, size_t
   ZxValue state = zx_mesh_object(r, names, values, sizeof values / sizeof *values);
   ZxRoots root = {r->roots, &state, 1};
   r->roots = &root;
+  set(r, state, "uploadLimit", zx_number(INBE_UPLOAD_RECORDS));
   set(r, state, "blobOperations", zx_array(r, NULL, 0));
   set(r, state, "key", encryption_key(r, keys));
   ZxValue signer_args[] = {keys, get(r, deps, "accountKeys")};

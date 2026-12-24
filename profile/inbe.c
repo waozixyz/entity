@@ -10,7 +10,7 @@ static const char key_context[] = "breathing-private-record-key-v1";
 static const double safe_maximum = 9007199254740991.0;
 static const double stamp_maximum = 253402300799999.0;
 
-enum { PLAIN_MAXIMUM = 131056, CIPHER_HEX_MAXIMUM = 262144, UPLOAD_RECORDS = 16, PAGE_RECORDS = 128 };
+enum { PLAIN_MAXIMUM = 131056, CIPHER_HEX_MAXIMUM = 262144, PAGE_RECORDS = 128 };
 
 static ZxValue member(ZxRuntime *r, ZxValue object, const char *name) {
   return zx_get(r, object, zx_utf8(r, name));
@@ -360,7 +360,7 @@ ZxValue zx_entity_inbe_seal_request(ZxRuntime *r, const ZxValue *a,
   if (zx_truth(member(r, request, "complete")) || !integer(since) ||
       !account_id(owner) || !valid_id(client) || client.heap->length > 63 ||
       !valid_cursor(r, cursor, since) ||
-      zx_truth(zx_binary(r, 10, count, zx_number(UPLOAD_RECORDS))) ||
+      zx_truth(zx_binary(r, 10, count, zx_number(INBE_UPLOAD_RECORDS))) ||
       (resumed && !same(r, count, zx_number(0)))) {
     return zx_void();
   }

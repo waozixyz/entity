@@ -3,6 +3,8 @@
 
 #include "ziran_mesh.h"
 
+enum { INBE_UPLOAD_RECORDS = 200 };
+
 void zx_entity_register_inbe(ZxRuntime *);
 ZxValue zx_entity_inbe_record_key(ZxRuntime *, ZxValue, const ZxValue *, size_t);
 ZxValue zx_entity_inbe_seal_request(ZxRuntime *, const ZxValue *, ZxValue);
