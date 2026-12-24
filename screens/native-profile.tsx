@@ -79,6 +79,7 @@ export function NativeProfileScreen(props: {
   unlocked?: (app: string) => boolean;
   achievements?: AchievementRegistry;
   actions?: Element;
+  footer?: Element;
   appearanceOptions?: Element;
   customAccent?: { active: () => boolean; clear: () => void };
   onAppearanceReset?: () => void;
@@ -135,6 +136,7 @@ export function NativeProfileScreen(props: {
         }
       />
     ),
+    footer: props.footer,
     display: hasProfileTheme() ? (
       <DisplaySettings
         active={props.active}
@@ -270,6 +272,7 @@ export function ProfileScreen(props: {
   unlocked?: (app: string) => boolean;
   achievements?: AchievementRegistry;
   actions?: Element;
+  footer?: Element;
   dew?: ProfileDewOptions;
   appearanceOptions?: Element;
   customAccent?: { active: () => boolean; clear: () => void };
@@ -283,6 +286,7 @@ export function ProfileScreen(props: {
       onBack={props.onBack}
       unlocked={props.unlocked}
       actions={actions}
+      footer={props.footer}
       appearanceOptions={props.appearanceOptions}
       customAccent={props.customAccent}
       onAppearanceReset={props.onAppearanceReset}

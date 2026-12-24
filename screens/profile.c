@@ -81,6 +81,7 @@ static ZxValue identity(ZxRuntime *r, ZxValue state) {
       field(r, state, "language"),
       field(r, state, "display"),
       field(r, state, "account"),
+      field(r, state, "footer"),
   };
   ZxUiProperty form[] = {{"className", zx_utf8(r, "entity-profile-form")}};
   ZxValue children[] = {
