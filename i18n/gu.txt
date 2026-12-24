@@ -135,8 +135,8 @@ pair_show_message|નવા ઉપકરણ પર "બીજા ઉપકરણ
 pair_scan_message|તમારા સાઇન ઇન થયેલા ઉપકરણ પર "ઉપકરણ ઉમેરો" પસંદ કરો. તેનો કોડ સ્કેન કરો અથવા અહીં પેસ્ટ કરો.
 pair_code|જોડાણ કોડ
 pair_continue|ચાલુ રાખો
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|આ ડિવાઇસનું જોડાણ અટકાવશો?
+pair_stop|अटकावो
 pair_compare|ખાતરી કરો કે બંને ઉપકરણો આ નંબર બતાવે છે.
 pair_waiting|બીજા ઉપકરણની રાહ જોવાય છે…
 pair_received|એકાઉન્ટ મળ્યું. આ ઉપકરણ પર વાપરવા માટે પુષ્ટિ કરો.

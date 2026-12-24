@@ -135,8 +135,8 @@ pair_show_message|E kaɓirgol kesol, suɓo "Jokkondir e kaɓirgol goɗngol" ngol
 pair_scan_message|E kaɓirgol maa naatngol, suɓo "Ɓeydu kaɓirgol". Ƴeewto kod mayre walla wattu ɗoo.
 pair_code|Kod jokkondiral
 pair_continue|Jokku
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Aɗa yiɗi dartina jokkude feŋtaare nden?
+pair_stop|Dartina
 pair_compare|Ƴeewto so kaɓirɗe ɗiɗi ɗee ina holla ngal limoore.
 pair_waiting|Ina sabboo kaɓirgol goɗngol…
 pair_received|Konte heɓaama. Teeŋtin ngam huutoraade e ndee kaɓirgol.

@@ -135,8 +135,8 @@ pair_show_message|Yañı cihazda "Başqa cihaz ile bağla" saylañız ve bu kodn
 pair_scan_message|Kirgen cihazıñızda "Cihaz qoş" saylañız. Onıñ kodunı skanerleñiz ya da mında yapıştırıñız.
 pair_code|Bağlav kodu
 pair_continue|Devam et
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Bu cihaznıñ bağlanuvını toqtatmaq istey siñiz mi?
+pair_stop|Toqtat
 pair_compare|Eki cihaz da bu sayını köstergenini teşkeriñiz.
 pair_waiting|Diger cihaz beklene…
 pair_received|Esap alındı. Onı bu cihazda qullanmaq içün tasdıqlañız.

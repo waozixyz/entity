@@ -135,8 +135,8 @@ pair_show_message|I jamtic manyen, yer "Rib ku jamtic mukune" man inen kod maeni
 pair_scan_message|I jamtic peri ma idonjo i iye, yer "Med jamtic". Nen kod pare kunoke ket kaeni.
 pair_code|Kod pa ribo
 pair_continue|Medri
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Imito wekamo kic ma en?
+pair_stop|Wekamo
 pair_compare|Nen nia jamtic ario je nyutho nambe maeni.
 pair_waiting|Nikuro jamtic mukune…
 pair_received|Junwang'o akaunti. Yik kara itii kude i jamtic maeni.

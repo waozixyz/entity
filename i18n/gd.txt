@@ -135,8 +135,8 @@ pair_show_message|Air an uidheam ùr, tagh "Paidhrich ri uidheam eile" agus sgan
 pair_scan_message|Air an uidheam agad a tha clàraichte a-steach, tagh "Cuir uidheam ris". Sganaich an còd aige no cuir a-steach an seo e.
 pair_code|Còd paidhreachaidh
 pair_continue|Lean air adhart
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|A bheil thu airson sgur de cheangal a dhèanamh ris an uidheam seo?
+pair_stop|Sgur
 pair_compare|Dèan cinnteach gu bheil an aon àireamh air an dà uidheam.
 pair_waiting|A' feitheamh ris an uidheam eile…
 pair_received|Fhuaras an cunntas. Dearbhaich gus a chleachdadh air an uidheam seo.

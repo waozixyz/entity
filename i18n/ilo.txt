@@ -135,8 +135,8 @@ pair_show_message|Iti baro a device, pilien ti "Ipares iti sabali a device" ket 
 pair_scan_message|Iti device-mo a nakastrek, pilien ti "Agnayon iti device". I-scan ti kodigona wenno i-paste ditoy.
 pair_code|Kodigo ti panagpares
 pair_continue|Ituloy
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Patinggaen ti panangikabet kadaytoy a kagamitan?
+pair_stop|Patingga
 pair_compare|Siguraduen nga ipakita ti dua a device daytoy a numero.
 pair_waiting|Ur-urayen ti sabali a device…
 pair_received|Naawat ti account. Patalgedem tapno mausar iti daytoy a device.

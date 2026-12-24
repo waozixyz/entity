@@ -135,8 +135,8 @@ pair_show_message|Ҫӗнӗ хатӗрте «Урӑх хатӗрпе ҫых» т�
 pair_scan_message|Кӗнӗ хатӗрте «Хатӗр хуш» тесе суйлӑр. Унӑн кодне сканерлӑр е кунта лартӑр.
 pair_code|Ҫыхӑну кочӗ
 pair_continue|Малалла
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Ку хатĕре çыхăнтарни чаратăр-и?
+pair_stop|Чар
 pair_compare|Икӗ хатӗрте те ҫак хисеп курӑннине тӗрӗслӗр.
 pair_waiting|Тепӗр хатӗре кӗтетпӗр…
 pair_received|Шут илнӗ. Ӑна ҫак хатӗрте усӑ курма ҫирӗплетӗр.

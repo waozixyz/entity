@@ -135,8 +135,8 @@ pair_show_message|Naujame įrenginyje pasirinkite „Susieti su kitu įrenginiu�
 pair_scan_message|Įrenginyje, kuriame esate prisijungę, pasirinkite „Pridėti įrenginį“. Nuskaitykite jo kodą arba įklijuokite jį čia.
 pair_code|Susiejimo kodas
 pair_continue|Tęsti
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Ar sustabdysi šio įrenginio prijungimą?
+pair_stop|Sustabdyti
 pair_compare|Patikrinkite, ar abiejuose įrenginiuose rodomas šis skaičius.
 pair_waiting|Laukiama kito įrenginio…
 pair_received|Paskyra gauta. Patvirtinkite, kad galėtumėte ją naudoti šiame įrenginyje.

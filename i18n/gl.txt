@@ -135,8 +135,8 @@ pair_show_message|No dispositivo novo, escolle «Vincular con outro dispositivo�
 pair_scan_message|No dispositivo coa sesión iniciada, escolle «Engadir un dispositivo». Escanea o seu código ou pégao aquí.
 pair_code|Código de vinculación
 pair_continue|Continuar
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Queres parar a conexión deste dispositivo?
+pair_stop|Parar
 pair_compare|Comproba que os dous dispositivos mostran este número.
 pair_waiting|Á espera do outro dispositivo…
 pair_received|Conta recibida. Confirma para usala neste dispositivo.

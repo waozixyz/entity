@@ -135,8 +135,8 @@ pair_show_message|Minɛn kura kan, "A ni minɛn wɛrɛ ɲɔgɔn sɔrɔ" sugandi 
 pair_scan_message|I ka minɛn min donna, "Minɛn fara a kan" sugandi. A ka kode lajɛ walima a don yan.
 pair_code|Ɲɔgɔn sɔrɔli kode
 pair_continue|Taa ɲɛ
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|I bɛ fɛɛ ka bɛnli bɔ yen?
+pair_stop|Bɔ
 pair_compare|A lajɛ ko minɛn fila bɛɛ bɛ nin jateden jira.
 pair_waiting|Minɛn wɛrɛ makɔnɔni…
 pair_received|Jatebɔsɛbɛn sɔrɔla. A sɛgɛsɛgɛ walasa ka a baara nin minɛn kan.

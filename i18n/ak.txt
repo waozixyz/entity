@@ -135,8 +135,8 @@ pair_show_message|Wɔ afiri foforo no so, paw "Fa afiri foforo bɔ ho" na hwɛ k
 pair_scan_message|Wɔ wo afiri a woawura mu so, paw "Fa afiri ka ho". Hwɛ ne koodu anaa fa hyɛ ha.
 pair_code|Koodu a wɔde bɔ ho
 pair_continue|Toa so
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Wopɛ sɛ yɛgyae sɛ yɛde mfidie yi bɛkɔ so?
+pair_stop|Gyae
 pair_compare|Hwɛ sɛ afiri abien no nyinaa kyerɛ saa nɔma yi.
 pair_waiting|Retwɛn afiri foforo no…
 pair_received|Wɔanya akontaabu no. Si so dua na wode adi dwuma wɔ afiri yi so.

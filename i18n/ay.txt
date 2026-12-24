@@ -135,8 +135,8 @@ pair_show_message|Machaq aparatona, "Yaqha aparatomp mayachaña" ajllim, ukat ak
 pair_scan_message|Mantat aparatomana, "Aparato yapxataña" ajllim. Códigop escaneam jan ukax akar uchant'am.
 pair_code|Mayachañ código
 pair_continue|Sarantaña
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Aka lup'iwa jani ukhapt'aña munta?
+pair_stop|Sayrura
 pair_compare|Pä aparatonakax aka jakhu uñacht'ayatap uñakipam.
 pair_waiting|Yaqha aparato suyaskiwa…
 pair_received|Cuentax katuqatawa. Aka aparaton apnaqañatakix chiqancham.

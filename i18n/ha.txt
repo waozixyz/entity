@@ -135,8 +135,8 @@ pair_show_message|A sabuwar na'ura, zaɓi "Haɗa da wata na'ura" sannan ka duba 
 pair_scan_message|A na'urarka da ka shiga, zaɓi "Ƙara na'ura". Duba lambarta ko liƙa ta a nan.
 pair_code|Lambar haɗawa
 pair_continue|Ci gaba
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Kana son dakatawa da haɗa wannan na'urar?
+pair_stop|Tsayar
 pair_compare|Tabbatar duka na'urori biyu suna nuna wannan lambar.
 pair_waiting|Ana jiran ɗayan na'urar…
 pair_received|An karɓi asusu. Tabbatar don amfani da shi a wannan na'urar.

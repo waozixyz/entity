@@ -135,8 +135,8 @@ pair_show_message|Wähl uf dem neie Gerät „Mit en annre Gerät koppele“ un 
 pair_scan_message|Wähl uf dayn aangemellte Gerät „Gerät dezu tun“. Scann sein Code orrer klebb ne doo ein.
 pair_code|Koppelcode
 pair_continue|Weiter
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Willst de die Verbindung mit dem Gerät stoppe?
+pair_stop|Stoppe
 pair_compare|Guck, dass beide Geräte die Zahl zeiche.
 pair_waiting|Waart uf das annre Gerät…
 pair_received|Konto kriet. Bestätich, fer’s uf dem Gerät zu benutze.

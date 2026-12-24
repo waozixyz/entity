@@ -135,8 +135,8 @@ pair_show_message|Ring piranti anyar, pilih "Sambungang sareng piranti lianan" r
 pair_scan_message|Ring piranti sané sampun mlebu, pilih "Imbuhin piranti". Pindai kodenipun utawi tempel iriki.
 pair_code|Kode sambungan
 pair_continue|Lanturang
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Kayun nguntar penyambungan piranti puniki?
+pair_stop|Nguntar
 pair_compare|Cingakin mangda piranti kalih-kalihnyané ngedengang angka puniki.
 pair_waiting|Nyantosang piranti lianan…
 pair_received|Akun sampun katampi. Konfirmasi anggén nganggén ring piranti puniki.

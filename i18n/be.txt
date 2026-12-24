@@ -135,8 +135,8 @@ pair_show_message|На новай прыладзе выберыце «Звяза
 pair_scan_message|На прыладзе, дзе выкананы ўваход, выберыце «Дадаць прыладу». Адскануйце яе код або ўстаўце сюды.
 pair_code|Код сувязі
 pair_continue|Працягнуць
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Ці спыніць злучэнне з гэтай прыладай?
+pair_stop|Спыніць
 pair_compare|Пераканайцеся, што на абедзвюх прыладах гэты лік.
 pair_waiting|Чаканне іншай прылады…
 pair_received|Уліковы запіс атрыманы. Пацвердзіце, каб выкарыстоўваць яго на гэтай прыладзе.

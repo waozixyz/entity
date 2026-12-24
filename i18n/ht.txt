@@ -135,8 +135,8 @@ pair_show_message|Sou nouvo aparèy la, chwazi "Konekte ak yon lòt aparèy" epi
 pair_scan_message|Sou aparèy kote ou konekte a, chwazi "Ajoute yon aparèy". Eskane kòd li a oswa kole l isit la.
 pair_code|Kòd koneksyon
 pair_continue|Kontinye
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Èske w vle kanpe konekte aparèy sa a?
+pair_stop|Kanpe
 pair_compare|Verifye ke tou de aparèy yo montre nimewo sa a.
 pair_waiting|N ap tann lòt aparèy la…
 pair_received|Kont la resevwa. Konfime pou sèvi ak li sou aparèy sa a.

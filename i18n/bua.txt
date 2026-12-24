@@ -135,8 +135,8 @@ pair_show_message|Шэнэ түхеөрэмжэ дээрэ «Ондоо түхе
 pair_scan_message|Нэбтэрһэн түхеөрэмжэ дээрээ «Түхеөрэмжэ нэмэхэ» гэжэ шэлэгты. Тэрэнэй кодые уншуулагты, али энээндэ оруулагты.
 pair_code|Холбохо код
 pair_continue|Үргэлжэлүүлхэ
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Энэ хэрэгсэлтай холбоолгые зогсоогош гү?
+pair_stop|Зогсоо
 pair_compare|Хоёр түхеөрэмжэ дээрэ энэ тоо харагдажа байһые шалгагты.
 pair_waiting|Нүгөө түхеөрэмжые хүлеэжэ байна…
 pair_received|Данса абтаба. Энэ түхеөрэмжэ дээрэ хэрэглэхын тула баталагты.

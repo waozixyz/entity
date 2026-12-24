@@ -135,8 +135,8 @@ pair_show_message|Lo nouvo aparey, swazir "Konekte avek en lot aparey" e eskann 
 pair_scan_message|Lo ou aparey ki'n konekte, swazir "Azout en aparey". Eskann son kod oubyen kol li isi.
 pair_code|Kod koneksyon
 pair_continue|Kontinyen
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Ou ti anvi aret layison avek sa ladizo?
+pair_stop|Aret
 pair_compare|Verifye ki toulede aparey i montre sa nimero.
 pair_waiting|Pe esper lot aparey…
 pair_received|Kont in ganny resevwar. Konfirmen pour servi li lo sa aparey.

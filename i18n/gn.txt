@@ -135,8 +135,8 @@ pair_show_message|Mba’e’oka pyahúpe, eiporavo "Embojoaju ambue mba’e’ok
 pair_scan_message|Mba’e’oka reikehápe, eiporavo "Embojoapy mba’e’oka". Ehecha ichódigo térã emboja ko’ápe.
 pair_code|Ñembojoaju código
 pair_continue|Eho tenonde
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Epa'ãpa pe mba'e'oka joiporu?
+pair_stop|Pa'ã
 pair_compare|Ehechajey mokõivéva mba’e’oka ohechaukaha ko papapy.
 pair_waiting|Oñeha’arõ ambue mba’e’oka…
 pair_received|Cuenta oñerresivíma. Emoneĩ eipuru hag̃ua ko mba’e’okápe.

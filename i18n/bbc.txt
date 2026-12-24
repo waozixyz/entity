@@ -135,8 +135,8 @@ pair_show_message|Di perangkat na imbaru, pillit ma "Sambungkon tu perangkat na 
 pair_scan_message|Di perangkat na nunga masuk, pillit ma "Tambai perangkat". Pindai kodena manang tempel di son.
 pair_code|Kode sambungan
 pair_continue|Lanjuthon
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Naeng marhenti parhubungan tu peralatan on?
+pair_stop|Marhenti
 pair_compare|Pastihon dua perangkat i patudoshon angka on.
 pair_waiting|Paima perangkat na asing…
 pair_received|Nunga dijalo akun. Konfirmasi asa dipangke di perangkat on.

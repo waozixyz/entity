@@ -135,8 +135,8 @@ pair_show_message|Device thar ah "Device dang he pehtlaih" thim law hi code hi s
 pair_scan_message|Na luhnak device ah "Device pakhat chap" thim. A code kha scan asiloah hika ah chiah.
 pair_code|Pehtlaihnak code
 pair_continue|Peh
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Device hi na khüm duh miah?
+pair_stop|Khüm
 pair_compare|Device pahnih in hi nambar hi an langhter ti fehter.
 pair_waiting|Device dang hngah lio…
 pair_received|Account hmuh a si cang. Hi device ah hmang awkah fehter.

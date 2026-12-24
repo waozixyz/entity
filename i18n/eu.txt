@@ -135,8 +135,8 @@ pair_show_message|Gailu berrian, aukeratu "Parekatu beste gailu batekin" eta esk
 pair_scan_message|Saioa hasita duen gailuan, aukeratu "Gehitu gailu bat". Eskaneatu haren kodea edo itsatsi hemen.
 pair_code|Parekatze-kodea
 pair_continue|Jarraitu
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Gailu hau konektatzea geldiarazi nahi?
+pair_stop|Geldiarazi
 pair_compare|Egiaztatu bi gailuek zenbaki hau erakusten dutela.
 pair_waiting|Beste gailuaren zain…
 pair_received|Kontua jaso da. Berretsi gailu honetan erabiltzeko.

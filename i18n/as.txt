@@ -135,8 +135,8 @@ pair_show_message|নতুন ডিভাইচত "আন ডিভাইচ�
 pair_scan_message|ছাইন ইন কৰা ডিভাইচত "ডিভাইচ যোগ কৰক" বাছক। তাৰ ক'ড স্কেন কৰক বা ইয়াত পেষ্ট কৰক।
 pair_code|সংযোগৰ ক'ড
 pair_continue|অব্যাহত ৰাখক
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|এই ডিভাইচটো সংযোগ বন্ধ কৰিবনে?
+pair_stop|বন্ধ কৰক
 pair_compare|দুয়োটা ডিভাইচত এই সংখ্যা দেখুওৱা হৈছে নে নাই চাওক।
 pair_waiting|আনটো ডিভাইচৰ বাবে অপেক্ষা কৰি আছে…
 pair_received|একাউণ্ট পোৱা গ'ল। এই ডিভাইচত ব্যৱহাৰ কৰিবলৈ নিশ্চিত কৰক।

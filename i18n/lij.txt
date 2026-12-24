@@ -135,8 +135,8 @@ pair_show_message|In sciô neuvo dispoxitivo, çerni «Collega a 'n atro dispoxi
 pair_scan_message|In sciô teu dispoxitivo conesso, çerni «Azonzi un dispoxitivo». Scansciona o seu còdice ò incòllilo chi.
 pair_code|Còdice de colegamento
 pair_continue|Continoa
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Vuè itâ arestâ a conlessiun de ste dispuzitivo?
+pair_stop|Arestâ
 pair_compare|Contròlla che tutti doî i dispoxitivi mostran questo numero.
 pair_waiting|In atesa de l'atro dispoxitivo…
 pair_received|Conto riçevuo. Conferma pe adeuviâlo in sce questo dispoxitivo.

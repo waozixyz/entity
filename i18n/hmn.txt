@@ -135,8 +135,8 @@ pair_show_message|Ntawm lub cuab yeej tshiab, xaiv "Txuas nrog lwm lub cuab yeej
 pair_scan_message|Ntawm koj lub cuab yeej uas nkag lawm, xaiv "Ntxiv ib lub cuab yeej". Luam theej nws tus lej los yog muab tso rau ntawm no.
 pair_code|Tus lej txuas
 pair_continue|Mus ntxiv
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Koj puas xav nres sib txuas lub cuab yeej no?
+pair_stop|Nres
 pair_compare|Saib kom ob lub cuab yeej qhia tib tus lej no.
 pair_waiting|Tos lwm lub cuab yeej…
 pair_received|Tau txais tus account lawm. Lees paub kom siv tau hauv lub cuab yeej no.

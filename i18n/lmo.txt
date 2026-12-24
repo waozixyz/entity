@@ -135,8 +135,8 @@ pair_show_message|Sul dispositiv noeuv, sielg «Colega cont un alter dispositiv�
 pair_scan_message|Sul tò dispositiv conettuu, sielg «Giunta un dispositiv». Scansiona el sò codes o incolel chì.
 pair_code|Codes de colegament
 pair_continue|Va inanz
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Te vödet fermà la conession de chil dispusitiv chi?
+pair_stop|Fermà
 pair_compare|Varda che tucc i duu dispositiv fann vedè quell numer chì.
 pair_waiting|Speciand l'alter dispositiv…
 pair_received|Cunt ricevuu. Conferma per doperàll su quell dispositiv chì.

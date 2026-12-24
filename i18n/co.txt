@@ -135,8 +135,8 @@ pair_show_message|Nant'à u novu apparechju, sceglite «Accuppià cù un altru a
 pair_scan_message|Nant'à u vostru apparechju cunnessu, sceglite «Aghjunghje un apparechju». Scannate u so codice o incullatelu quì.
 pair_code|Codice d'accuppiamentu
 pair_continue|Cuntinuà
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Vulete firmà a cunnessione di stu dispusitivu?
+pair_stop|Fermà
 pair_compare|Verificate chì i dui apparechji mostranu stu numeru.
 pair_waiting|In attesa di l'altru apparechju…
 pair_received|Contu ricevutu. Cunfirmate per impiegallu nant'à stu apparechju.

@@ -135,7 +135,7 @@ pair_show_message|Ar an ngléas nua, roghnaigh "Péireáil le gléas eile" agus 
 pair_scan_message|Ar do ghléas atá sínithe isteach, roghnaigh "Cuir gléas leis". Scan a chód nó greamaigh anseo é.
 pair_code|Cód péireála
 pair_continue|Lean ar aghaidh
-pair_stop_question|Stop connecting this device?
+pair_stop_question|An bhfuil fonn ort nasc an ghléis seo a stopadh?
 pair_stop|Stop
 pair_compare|Seiceáil go dtaispeánann an dá ghléas an uimhir seo.
 pair_waiting|Ag fanacht leis an ngléas eile…

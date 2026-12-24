@@ -135,8 +135,8 @@ pair_show_message|I jami manyen, yer "Rib ki jami mukene" ka i nen kod man.
 pair_scan_message|I jami ni ma idonyo iye, yer "Med jami". Nen kod ne onyo ket kany.
 pair_code|Kod me ribo
 pair_continue|Mede
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|Imito wek tumo cal ma eni?
+pair_stop|Wek
 pair_compare|Nen ni jami ariyo ducu nyuto namba man.
 pair_waiting|Tye ka kuro jami mukene…
 pair_received|Ki nongo akaunti. Moki wek iti kwede i jami man.

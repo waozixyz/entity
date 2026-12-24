@@ -135,8 +135,8 @@ pair_show_message|ໃນອຸປະກອນໃໝ່, ເລືອກ "ຈັ�
 pair_scan_message|ໃນອຸປະກອນທີ່ທ່ານເຂົ້າສູ່ລະບົບແລ້ວ, ເລືອກ "ເພີ່ມອຸປະກອນ". ສະແກນລະຫັດຂອງມັນ ຫຼື ວາງໃສ່ບ່ອນນີ້.
 pair_code|ລະຫັດຈັບຄູ່
 pair_continue|ສືບຕໍ່
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|ຢາກຢຸດການເຊື່ອມຕໍ່ອຸປະກອນນີ້ບໍ?
+pair_stop|ຢຸດ
 pair_compare|ກວດເບິ່ງວ່າອຸປະກອນທັງສອງສະແດງຕົວເລກນີ້.
 pair_waiting|ກຳລັງລໍຖ້າອຸປະກອນອີກເຄື່ອງ…
 pair_received|ໄດ້ຮັບບັນຊີແລ້ວ. ຢືນຢັນເພື່ອໃຊ້ມັນໃນອຸປະກອນນີ້.

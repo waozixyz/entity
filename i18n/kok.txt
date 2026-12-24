@@ -135,8 +135,8 @@ pair_show_message|नव्या डिव्हायसाचेर "दु�
 pair_scan_message|तुमच्या सायन इन जाल्ल्या डिव्हायसाचेर "डिव्हायस जोडात" वेंचात. ताचो कोड स्कॅन करात वा हांगा पेस्ट करात.
 pair_code|जोडपाचो कोड
 pair_continue|फुडें वचात
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|ह्या उपकरणाचो जोपडप थांबोवचो?
+pair_stop|थांबय
 pair_compare|दोनूय डिव्हायसांचेर हो आंकडो दिसता हें तपासात.
 pair_waiting|दुसऱ्या डिव्हायसाची वाट पळयतात…
 pair_received|खातें मेळ्ळें. ह्या डिव्हायसाचेर वापरपाक थारावात.

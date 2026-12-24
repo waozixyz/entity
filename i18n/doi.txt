@@ -135,8 +135,8 @@ pair_show_message|नमें डिवाइस उप्पर "दूए ड
 pair_scan_message|अपने साइन इन आह्ले डिवाइस उप्पर "डिवाइस जोड़ो" चुनो। उसदा कोड स्कैन करो जां इत्थें पेस्ट करो।
 pair_code|जोड़ने दा कोड
 pair_continue|अग्गें बधो
-pair_stop_question|Stop connecting this device?
-pair_stop|Stop
+pair_stop_question|इस डीवाइस दा जोड़ रोकना ए?
+pair_stop|रोको
 pair_compare|दिक्खो जे दौनें डिवाइसें उप्पर एह्यै संख्या दिक्खा करदी ऐ।
 pair_waiting|दूए डिवाइस दा इंतजार ऐ…
 pair_received|खाता मिली गेआ। इस डिवाइस उप्पर बरतने आस्तै पक्का करो।
