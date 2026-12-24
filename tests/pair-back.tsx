@@ -37,7 +37,8 @@ const probe = () => {
 };
 
 export default () => (
-  <window title={probe} w={390} h={700}>
+  // The title binding re-evaluates like any other, but its type is a string.
+  <window title={probe as unknown as string} w={390} h={700}>
     <ServerDialog locale={() => 0} appName="Entity" />
   </window>
 );
