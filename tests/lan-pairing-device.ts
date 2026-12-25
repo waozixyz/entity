@@ -1,6 +1,6 @@
-// One headless device of a direct LAN pairing: real document storage, account
-// store, key providers, listener and WebSocket. Started by lan-pairing.py in a
-// private network namespace. Synthetic accounts only.
+// One device of a direct LAN pairing: real document storage, account store, key
+// providers, listener and WebSocket. lan-pairing.py starts it in a private
+// network namespace, lan-pairing-phone.tsx on a phone. Synthetic accounts only.
 import { print } from "ziran";
 import { documents } from "ziran/storage/documents";
 import * as provider from "ziran/mldsa44/keys";
@@ -8,7 +8,7 @@ import * as server from "ziran/server/server";
 import * as socket from "ziran/websocket/websocket";
 import { now } from "ziran/time/time";
 import { accountStore } from "../account/store";
-import type { AccountOperation, AccountStore } from "../account/store";
+import type { AccountStore } from "../account/store";
 import {
   lanPairingAddresses,
   readLanPairingCode,
@@ -18,40 +18,44 @@ import {
 function check(value: boolean, label: string): void {
   if (!value) throw new Error(label);
 }
-function finish(operation: AccountOperation): void {
-  const deadline = Date.now() + 10000;
-  for (;;) {
-    const done = operation.poll();
-    if (done !== undefined) {
-      check(done.ok, "account saved");
-      return;
-    }
-    check(Date.now() < deadline, "account saved in time");
-  }
-}
 function selected(store: AccountStore): string {
   const read = store.read();
   check(read.ok, "account readable");
   return read.ok && read.keys !== undefined ? read.keys.accountId : "";
 }
-export function main(): void {
+/** Does what control.json asks for. Call the result until it returns true. */
+export function device(say: (line: string) => void): () => boolean {
   const storage = documents("lan-pairing-test");
-  const ready = Date.now() + 10000;
-  while (!storage.ready())
-    check(!storage.failed() && Date.now() < ready, "storage ready");
-  const file = storage.read("control.json");
-  check(file.ok && !file.missing, "control");
-  const control = JSON.parse(file.ok ? file.text : "{}");
-  const store = accountStore(storage, provider);
+  let step: (() => boolean) | undefined;
+  return () => {
+    if (step !== undefined) return step();
+    check(!storage.failed(), "storage");
+    if (!storage.ready()) return false;
+    const file = storage.read("control.json");
+    if (!file.ok || file.missing) throw new Error("control");
+    step = begin(JSON.parse(file.text), accountStore(storage, provider), say);
+    return false;
+  };
+}
+function begin(
+  control: any,
+  store: AccountStore,
+  say: (line: string) => void,
+): () => boolean {
   if (control.mode === "create") {
-    finish(store.create("", false));
-    print(JSON.stringify({ account: selected(store) }));
-    return;
+    const creating = store.create("", false);
+    return () => {
+      const done = creating.poll();
+      if (done === undefined) return false;
+      check(done.ok, "account saved");
+      say(JSON.stringify({ account: selected(store) }));
+      return true;
+    };
   }
   if (control.mode === "read") {
     const account = selected(store);
-    print(JSON.stringify({ account, local: account !== "" && store.local(account) }));
-    return;
+    say(JSON.stringify({ account, local: account !== "" && store.local(account) }));
+    return () => true;
   }
   const scanning = control.mode === "scan";
   if (scanning) check(readLanPairingCode(control.code) !== undefined, "LAN code");
@@ -73,8 +77,8 @@ export function main(): void {
     shown = "",
     next = 0;
   const end = Date.now() + control.seconds * 1000;
-  for (;;) {
-    if (Date.now() < next) continue;
+  return () => {
+    if (Date.now() < next) return false;
     next = Date.now() + 50;
     const view = pairing.poll();
     const text = JSON.stringify({
@@ -84,7 +88,7 @@ export function main(): void {
     });
     if (text !== shown) {
       shown = text;
-      print(text);
+      say(text);
     }
     if (view.state === "confirmation-ready" || view.state === "received") {
       if (acts === 0) acts = Date.now() + 1000;
@@ -99,6 +103,10 @@ export function main(): void {
       view.state === "completed" ||
       view.state === "cancelled" ||
       view.state === "error";
-    if ((final && !view.open) || Date.now() >= end) return;
-  }
+    return (final && !view.open) || Date.now() >= end;
+  };
+}
+export function main(): void {
+  const step = device(print);
+  while (!step());
 }

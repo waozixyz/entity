@@ -62,7 +62,7 @@ class Device:
             if not self.reader.is_alive():
                 break
             time.sleep(0.02)
-        raise AssertionError(f"not reached: {self.views[-3:]}")
+        raise AssertionError([(v.get("state"), v.get("error")) for _, v in self.views[-3:]])
 
     def finish(self, seconds=25):
         errors = self.process.stderr.read()
@@ -231,4 +231,5 @@ def main():
     print("PASS only the two devices talked to each other", flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()
