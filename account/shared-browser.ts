@@ -249,7 +249,14 @@ export function sharedBrowserAccounts(
           created: false,
           context: recovery.context
         }),
-      () => {}
+      (result) => {
+        if (!explicit || !result.ok) return;
+        // The hub supplied this selection. Record it at commit so a sibling
+        // change or a local sign-out before the next poll cannot be lost.
+        observed = recovery.keys.accountId;
+        seeded = observed;
+        localChange = undefined;
+      }
     );
   }
   function invalidateOffer(): boolean {

@@ -1074,20 +1074,57 @@ function sharedSignIn(owner: AccountKeys) {
   check(!sharedAccountOwner.value && !told.length, "no temporary offer or share");
 
   turns = start("", "key", defaultNode, true);
-  check(!selected() && !asked.length && !told.length, "guest makes no account request");
   acceptSharedAccount();
+  settle();
+  openSignOut();
+  confirmSignOut();
   turns();
-  check(accountOwner.value === owner.accountId && asked.join() === defaultNode, "explicit sign-in");
-  check(!sharedAccountOwner.value, "no offer after selection");
+  check(!selected() && !hub.key && !sharedAccountOwner.value, "immediate logout clears the accepted account");
+  check(told.length === 1 && told[0].owner === owner.accountId && told[0].key === "",
+    "immediate logout targets only the accepted account");
+
+  for (const event of ["logout", "withdraw"]) {
+    turns = start("", "key", defaultNode, true);
+    acceptSharedAccount();
+    settle();
+    hub.key = "";
+    hub.owner = "";
+    hub.profile = "";
+    hub.initialized = event === "logout";
+    hub.signed_out = event === "logout" ? owner.accountId : "";
+    turns();
+    check(!hub.key && !told.length, "never echo the key after sibling " + event);
+    check(accountOwner.value === (event === "logout" ? "" : owner.accountId),
+      "honor immediate sibling " + event);
+  }
+
   const other = createKeys(keys);
   if (!other.ok) throw new Error("second shared account");
-  hub.owner = other.keys.accountId;
-  hub.key = writeRecovery({ keys: other.keys, context: "" }) as string;
-  hub.profile = JSON.stringify({ owner_id: hub.owner, nodes: [defaultNode], preferred: 0 });
-  turns();
-  acceptSharedAccount();
-  turns();
-  check(!sharedAccountOwner.value && accountOwner.value === owner.accountId, "keep the current account");
+  const otherKey = writeRecovery({ keys: other.keys, context: "" }) as string;
+  // settle() completes local writes without advancing the hub clock. Run the
+  // delayed control first, then change the sibling before the first hub poll.
+  for (const timing of ["delayed", "immediate", "both-before-poll"]) {
+    turns = start("", "key", defaultNode, true);
+    check(!selected() && !asked.length && !told.length, "guest makes no account request");
+    acceptSharedAccount();
+    settle();
+    check(accountOwner.value === owner.accountId && asked.join() === defaultNode, "explicit sign-in");
+    check(!sharedAccountOwner.value, "no offer after selection");
+    if (timing === "delayed") turns();
+    hub.owner = other.keys.accountId;
+    hub.key = otherKey;
+    hub.profile = JSON.stringify({ owner_id: hub.owner, nodes: [defaultNode], preferred: 0 });
+    if (timing !== "both-before-poll") turns();
+    acceptSharedAccount();
+    check(!sharedAccountOwner.value && accountOwner.value === owner.accountId, "keep the current account");
+    check(hub.key === otherKey, timing + " sibling must not be overwritten");
+    openSignOut();
+    confirmSignOut();
+    turns();
+    check(!selected() && hub.key === otherKey && sharedAccountOwner.value === other.keys.accountId,
+      timing + " local logout offers the sibling account");
+    check(!told.some((request) => request.op === "share"), timing + " no outbound selection");
+  }
 
   // On another server it is offered with that server, never taken by itself.
   turns = start("", "key", elsewhere);

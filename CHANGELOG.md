@@ -15,7 +15,7 @@
 - Links and field hints keep their readable colours when only the text size or contrast is changed.
 - On a Linux desktop filled buttons, switches and sliders have the chosen accent colour, too.
 - An account without a chosen picture starts with the same one on every new device.
-- Apps can ask guests to choose “Continue as” before signing in with a shared browser account.
+- Apps can ask guests to choose “Continue as”. Switching accounts or signing out in another tab immediately afterward is respected.
 - Only accounts on api.waozi.xyz share their key with account.waozi.xyz. Other servers require confirmation.
 - Importing a key shows the server it will use; it can be changed, and nothing is sent before confirming.
 - A mistyped PIN keeps the page open and says how many attempts are left, also when exporting the key or changing the PIN.
