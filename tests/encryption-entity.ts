@@ -58,6 +58,33 @@ function sealsFiles() {
   ) {
     throw new Error("only the named picture is sealed");
   }
+  const part = m.sealEntityFile(
+    key,
+    "photos",
+    sha256("longer content"),
+    files.root() + "/picture",
+    files.root() + "/part",
+    3
+  );
+  let chunk = part?.();
+  while (chunk?.state === "pending") {
+    chunk = part?.();
+  }
+  const partReader = files.open("part", 65536);
+  const partBytes = partReader.read(0, 65536);
+  partReader.close();
+  const expected = m.sealEntityChunk(key, "photos", sha256("longer content"), 3, plain);
+  if (
+    chunk?.state !== "sealed" ||
+    expected === undefined ||
+    encodeHex(partBytes) !== encodeHex(expected) ||
+    encodeHex(digestSha256(partBytes) ?? []) !== chunk.address ||
+    m.sealEntityFile(key, "photos", hash, "a", "b", 1000000) !== undefined ||
+    m.sealEntityFile(key, "photos", hash, "a", "b", 0.5) !== undefined
+  ) {
+    throw new Error("a file is sealed as one chunk of longer content");
+  }
+  files.remove("part");
   files.remove("picture");
   files.remove("sealed");
   files.close();

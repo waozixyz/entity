@@ -22,7 +22,8 @@ whole-content hash; the codec cannot verify that hash from one chunk.
 
 `sealEntityFile` seals a file of one chunk into another file on a thread of its own,
 so a picture never passes through the program. It answers with a poll, then the
-sealed bytes' SHA-256 and size.
+sealed bytes' SHA-256 and size. With a last argument, the file is the chunk with that
+index of longer content; only the caller can then check the content's whole hash.
 
 `sealEntityRecord` returns the exact unpadded Base64url encoding of the released
 v1 JSON envelope. Records use app `entity`, collection `private.entity.v1.<kind>`,

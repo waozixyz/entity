@@ -61,13 +61,15 @@ export type FileSealing =
 
 /** Seals a file of at most one chunk into another file, away from the program's own
  * thread. Call the answer until it is no longer pending. It fails when a file can't be
- * read or written or its content doesn't have this hash. */
+ * read or written or its content doesn't have this hash. With an index the file is that
+ * chunk of longer content with this hash, and the caller checks the whole content. */
 export const sealEntityFile: (
   privateKey: number[],
   kind: string,
   hash: string,
   source: string,
-  target: string
+  target: string,
+  index?: number
 ) => (() => FileSealing) | undefined = native("entity.sealEntityFile");
 
 export const openEntityChunk: (

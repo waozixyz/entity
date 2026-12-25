@@ -64,8 +64,10 @@ static int seal(Sealing *s) {
   char hash[HASH_TEXT];
   int ok = 0;
   if (plain) {
-    hash_text(plain, size, hash);
-    sealed = strcmp(hash, s->expected) ? NULL : malloc(size + TAG_SIZE);
+    if (s->expected[0]) {
+      hash_text(plain, size, hash);
+    }
+    sealed = s->expected[0] && strcmp(hash, s->expected) ? NULL : malloc(size + TAG_SIZE);
   }
   if (sealed) {
     zx_crypto_seal(s->key, (ZxCryptoBytes){nonce, sizeof nonce},
@@ -152,7 +154,7 @@ ZxValue zx_entity_seal_file(ZxRuntime *r, const uint8_t key[32], ZxValue aad,
   }
 #endif
   memcpy(s->key, key, sizeof s->key);
-  snprintf(s->expected, sizeof s->expected, "%s", hash);
+  snprintf(s->expected, sizeof s->expected, "%s", hash ? hash : "");
   s->aad = zx_to_utf8_bytes(r, aad, &s->aad_length);
   s->source = zx_to_utf8(r, source);
   s->target = zx_to_utf8(r, target);

@@ -135,9 +135,11 @@ static ZxValue crypt_chunk(ZxRuntime *r, const ZxValue *a, int opening) {
                      4);
 }
 
-/* Seals a file that is one chunk on a thread of its own. */
-static ZxValue seal_file(ZxRuntime *r, const ZxValue *a) {
-  ZxValue parts[] = {a[0], a[1], a[2], zx_number(0)};
+/* Seals a file that is one chunk on a thread of its own. An index makes the file that
+ * chunk of longer content, whose hash only its reader can check. */
+static ZxValue seal_file(ZxRuntime *r, const ZxValue *a, ZxValue index) {
+  int part = index.type != ZX_VOID;
+  ZxValue parts[] = {a[0], a[1], a[2], part ? index : zx_number(0)};
   ZxValue key = a[3].type == ZX_STRING && a[4].type == ZX_STRING ? chunk_key(r, parts)
                                                                  : zx_void();
   if (array_size(key) != 32) {
@@ -148,10 +150,10 @@ static ZxValue seal_file(ZxRuntime *r, const ZxValue *a) {
     secret[i] = (uint8_t)key.heap->items[i].number;
     key.heap->items[i] = zx_number(0);
   }
-  char *hash = zx_to_utf8(r, a[2]);
-  ZxValue result =
-      zx_entity_seal_file(r, secret, kind_label(r, "daochi-entity-v1/blob/", a[1], 0),
-                          hash, a[3], a[4]);
+  char *hash = part ? NULL : zx_to_utf8(r, a[2]);
+  ZxValue result = zx_entity_seal_file(
+      r, secret, kind_label(r, "daochi-entity-v1/blob/", a[1], (int)parts[3].number),
+      hash, a[3], a[4]);
   zx_crypto_clear(secret, sizeof secret);
   free(hash);
   return result;
@@ -295,7 +297,7 @@ BINDING(key_for_blob, 3, blob_key(r, a[0], a[1], a[2]))
 BINDING(key_for_chunk, 4, chunk_key(r, a))
 BINDING(chunk_seal, 5, crypt_chunk(r, a, 0))
 BINDING(chunk_open, 5, crypt_chunk(r, a, 1))
-BINDING(chunk_seal_file, 5, seal_file(r, a))
+BINDING(chunk_seal_file, 5, seal_file(r, a, n > 5 ? a[5] : zx_void()))
 BINDING(record_collection, 1,
         valid_kind(a[0]) ? kind_label(r, entity_collection, a[0], -1) : zx_void())
 BINDING(record_nonce_text, 1,
