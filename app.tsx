@@ -7,12 +7,20 @@ import {
   systemLanguage
 } from "ziran/i18n/languages";
 import { startStandaloneAccounts } from "./account/standalone";
-import { connectPairingScanner, offerPairing } from "./account/server";
+import {
+  connectPairingScanner,
+  offerDirectPairing,
+  offerPairing
+} from "./account/server";
 import { startPairing } from "./account/pairing/api";
+import { readLanPairingCode, startLanPairing } from "./account/pairing/lan";
 import { boundTransport } from "./account/pairing/bound";
 import { parseCode } from "./account/pairing/protocol";
 import type { ScanStatus } from "./account/server";
+import { Platform } from "react-native";
 import * as camera from "ziran/camera/camera";
+import * as server from "ziran/server/server";
+import * as socket from "ziran/websocket/websocket";
 import { decodeImage } from "ziran/qr/frame";
 import type { Resource } from "ziran";
 import { NativeProfileScreen } from "./screens/native-profile";
@@ -21,8 +29,16 @@ import { copyPicture } from "./pictures/choice";
 
 const appearance = profileTheme();
 const frameAccounts = startStandaloneAccounts();
-// Only the Entity app offers pairing; hosts that embed Entity leave it off.
+// The standalone app offers relay pairing independently of local pairing.
 offerPairing({ start: startPairing, bound: boundTransport, parse: parseCode });
+// Without a node, both devices only need the same local network. A browser
+// cannot listen on it, and ziran/server does not run on Windows.
+if (Platform.OS !== "web" && Platform.OS !== "windows") {
+  offerDirectPairing({
+    start: (options) => startLanPairing(options, { server, socket }),
+    parse: readLanPairingCode
+  });
+}
 // Only the Entity app ships the camera; hosts that embed Entity pair by
 // pasting the code.
 function scanStatus(status: camera.Status): ScanStatus {
