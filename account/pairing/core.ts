@@ -184,3 +184,81 @@ export function coreFrames(
     },
   };
 }
+
+// A temporary LAN capability for devices with independent local identities.
+// Only use it to exchange the PIN and a fresh persistent link over coreFrames.
+export const deviceInvitePrefix = "entity-device:1:";
+export function deviceInvitation(
+  ctx: CoreContext,
+  endpoint: string,
+  now: number,
+) {
+  const link = newCoreLink(ctx, endpoint, now);
+  const code = deviceInvitePrefix + ctx.app + ":" + JSON.stringify(link);
+  let pin = "";
+  while (pin.length < 6) {
+    const bytes = randomBytes(8);
+    if (!bytes) throw new Error("Random source unavailable");
+    for (const b of bytes) {
+      if (b < 250 && pin.length < 6) pin += String(b % 10);
+    }
+  }
+  let remaining = 5;
+  return {
+    link,
+    code,
+    pin,
+    accept(candidate: string, time: number) {
+      if (
+        remaining <= 0 ||
+        !Number.isFinite(time) ||
+        time < now ||
+        time >= link.expires
+      )
+        return false;
+      remaining--;
+      if (candidate !== pin) return false;
+      remaining = 0;
+      return true;
+    },
+    exhausted: () => remaining === 0,
+  };
+}
+export function readDeviceInvitation(
+  app: string,
+  device: string,
+  code: string,
+  now: number,
+): CoreLink | undefined {
+  const prefix = deviceInvitePrefix + app + ":";
+  if (
+    !app ||
+    app.includes(":") ||
+    !code.startsWith(prefix) ||
+    code.length > 512 ||
+    !Number.isFinite(now) ||
+    now <= 0
+  )
+    return undefined;
+  try {
+    const { endpoint, id, secret, expires } = JSON.parse(
+      code.slice(prefix.length),
+    ) as CoreLink;
+    if (
+      typeof endpoint !== "string" ||
+      !lanOrigin("http://" + endpoint) ||
+      typeof id !== "string" ||
+      !hex(id, 64) ||
+      id === device ||
+      typeof secret !== "string" ||
+      !hex(secret, 64) ||
+      !Number.isFinite(expires) ||
+      expires <= now ||
+      expires > now + 590
+    )
+      return undefined;
+    return { endpoint, id, secret, expires };
+  } catch (_) {
+    return undefined;
+  }
+}

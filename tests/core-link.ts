@@ -1,5 +1,7 @@
 import { print } from "ziran";
 import {
+  deviceInvitation,
+  readDeviceInvitation,
   coreChallenge,
   coreFrames,
   newCoreLink,
@@ -17,6 +19,30 @@ export function main(): void {
   };
   const phone = { ...core, device: "c".repeat(64) };
   const link = newCoreLink(core, "192.168.1.2:23456", 100);
+  const invite = deviceInvitation(core, link.endpoint, 100);
+  const peer = readDeviceInvitation("photos", phone.device, invite.code, 101);
+  if (
+    !peer ||
+    peer.secret !== invite.link.secret ||
+    invite.pin.length !== 6 ||
+    readDeviceInvitation("other", phone.device, invite.code, 101) ||
+    readDeviceInvitation("photos", core.device, invite.code, 101) ||
+    readDeviceInvitation("photos", phone.device, invite.code, 690) ||
+    readDeviceInvitation(
+      "photos",
+      phone.device,
+      invite.code.replace(link.endpoint, "8.8.8.8:23456"),
+      101,
+    ) ||
+    invite.accept("wrong", 101) ||
+    !invite.accept(invite.pin, 101) ||
+    invite.accept(invite.pin, 102)
+  )
+    throw new Error("device link");
+  const limited = deviceInvitation(core, link.endpoint, 100);
+  for (let i = 0; i < 5; i++) limited.accept("wrong", 101);
+  if (!limited.exhausted() || limited.accept(limited.pin, 102))
+    throw new Error("attempt limit");
   const invitation = coreInvitation(core, link);
   const scanned = readCoreInvitation(phone, invitation, 101);
   if (

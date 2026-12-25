@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pair independent devices on the LAN with a QR invitation and a single-use six-digit code.
 - A device that received its account by pairing no longer offers "Set a password": it cannot know whether the account has one, and the node refused the attempt anyway. A sign-in there proves the password and opens "Change password".
 - After key import, show the synced username and offer Change password when the account already has one.
 - Device PIN setup names the app and uses an eye icon. Key export stays in Profile. Requiring the key file after wrong attempts is optional and off by default.
@@ -44,7 +45,6 @@
 - Let an idle app sleep: accounts check their files only after storage reports a change.
 - Account, pairing, node, Dew and wallet statuses are toasts at the top right, without loading text.
 - Create an account or sign in with a server password. A new device also needs the account's key file, and 2FA still applies.
-- Add a device by scanning or pasting a pairing code and comparing six digits.
 - Optional device PIN, kept by the Android Keystore or Linux Secret Service.
 - Export the private key through the save picker and import every released key format.
 - Signing out stops sync and ends the server session; the key stays on the device.
@@ -52,7 +52,6 @@
 - Opening the account page shows a toast to save the key file, once per start, until this device has saved or imported it.
 - An account without a server password offers "Set a password", which keeps its key. The page shows the result at once.
 - The restore form says where to find the full account ID.
-- Only the Entity app offers pairing. Apps that embed Entity show no pairing buttons and leave out its key exchange.
 - Appearance and picture dialogs stay open in the standalone app.
 - Optional Walt Pay checkout with exact BTC quotes and recovery after an interruption.
 - Lumi chat and voice requests go through the connected account server.
