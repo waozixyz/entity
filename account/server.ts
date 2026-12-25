@@ -195,6 +195,8 @@ export const pairPreview = signal<Resource | undefined>(undefined);
 
 const enrollmentFile = "account-enrollment.json";
 const operationLimit = 600;
+const passwordStatusRetry = 30000;
+const passwordStatusAttempts = 10;
 let services: ServerServices | undefined;
 let operation: Operation | undefined,
   step = "";
@@ -422,6 +424,115 @@ function markEnrolled(owner: string, origin: string) {
 
 function keySavedFile(owner: string): string {
   return "account-key-saved." + owner + ".json";
+}
+
+// ---- Password status of an imported key -------------------------------------
+// A key file proves the account, never its password. The node knows whether
+// the account has one; once the synced session is live, ask it, so the
+// account screen offers Change password instead of Set a password. A device
+// that received the account by pairing keeps asking nothing, because there
+// the answer changes nothing about what the screen offers (2026-12-23).
+let passwordStatus: {
+  owner: string;
+  origin: string;
+  operation: number | undefined;
+  attempts: number;
+} | undefined;
+let passwordStatusAt = 0;
+
+/** The account arrived by import or restore; learn its password status. */
+export function queuePasswordStatus(owner: string) {
+  const provider = services;
+  if (provider === undefined || !isHex(owner, 64)) {
+    return;
+  }
+  const origin = preferredNode();
+  if (origin === "" || enrolledOrigins(owner).indexOf(origin) >= 0) {
+    return;
+  }
+  // A fresh check asks at once; an older check's cooldown says nothing now.
+  passwordStatusAt = 0;
+  passwordStatus = { owner, origin, operation: undefined, attempts: 0 };
+}
+
+/** Cancels a still-running status request and forgets the check. */
+function dropPasswordStatus(provider: ServerServices): void {
+  const pending = passwordStatus;
+  if (pending === undefined) {
+    return;
+  }
+  if (pending.operation !== undefined) {
+    provider.transport.cancel(pending.operation);
+  }
+  passwordStatus = undefined;
+}
+
+/** Retries a few times while the synced session is live; a 200 answers it
+ * for good, whatever the account's password status turns out to be. */
+function pollPasswordStatus(provider: ServerServices): boolean {
+  const pending = passwordStatus;
+  if (pending === undefined) {
+    return false;
+  }
+  if (
+    accountOwner.value !== pending.owner ||
+    preferredNode() !== pending.origin ||
+    enrolledOrigins(pending.owner).indexOf(pending.origin) >= 0
+  ) {
+    // Signed out, moved to another account or node, or the status arrived
+    // another way: a stale answer would only confuse the screen.
+    dropPasswordStatus(provider);
+    return false;
+  }
+  if (pending.operation !== undefined) {
+    const result = provider.transport.poll(pending.operation);
+    if (result.state === "pending") {
+      return true;
+    }
+    pending.operation = undefined;
+    if (result.state === "done" && result.status === 200) {
+      // Either answer is final on this node: with or without a password.
+      const parsed = parseJson(result.body);
+      if (parsed.ok && isObject(parsed.value) && parsed.value.enrolled === true) {
+        markEnrolled(pending.owner, pending.origin);
+        followServer(pending.owner);
+      }
+      dropPasswordStatus(provider);
+      return false;
+    }
+  }
+  if (
+    pending.attempts >= passwordStatusAttempts ||
+    provider.now() - passwordStatusAt < passwordStatusRetry
+  ) {
+    // Offline, or between logins: wait without traffic until the session
+    // returns; give up after a few tries while the session stays live.
+    return false;
+  }
+  const bound = provider.session.value;
+  if (
+    bound === undefined ||
+    bound.accountId !== pending.owner ||
+    bound.origin !== pending.origin
+  ) {
+    return false;
+  }
+  passwordStatusAt = provider.now();
+  pending.attempts++;
+  const started = provider.transport.start({
+    url: pending.origin + "/api/v1/account/password",
+    headers: [{ name: "Authorization", value: "Bearer " + bound.value.token }],
+    timeout: 20000,
+    maxBytes: 4096,
+    method: "GET",
+    body: ""
+  });
+  if (started.state !== "started") {
+    // The transport refused to start; retry under the same cooldown.
+    return false;
+  }
+  pending.operation = started.id;
+  return true;
 }
 
 let reminderOffered = false;
@@ -1920,6 +2031,11 @@ function useKey(key: Recovery, node: string, chose: boolean) {
         markKeySaved(key.keys.accountId);
       }
       signedInNotice(key.keys.accountId, typedName);
+      // The import or restore chose a node; learn whether the account has a
+      // password there so the screen stops offering Set a password.
+      if (chose) {
+        queuePasswordStatus(key.keys.accountId);
+      }
       finished();
     }
   );
@@ -2397,6 +2513,9 @@ export function pollServer(): boolean {
     if (++closingSteps > operationLimit) {
       pairingClosing = undefined;
     }
+  }
+  if (pollPasswordStatus(provider)) {
+    return true;
   }
   const owner = accountOwner.value,
     origin = preferredNode();
