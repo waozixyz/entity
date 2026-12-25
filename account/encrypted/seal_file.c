@@ -67,7 +67,8 @@ static int seal(Sealing *s) {
     if (s->expected[0]) {
       hash_text(plain, size, hash);
     }
-    sealed = s->expected[0] && strcmp(hash, s->expected) ? NULL : malloc(size + TAG_SIZE);
+    sealed =
+        s->expected[0] && strcmp(hash, s->expected) ? NULL : malloc(size + TAG_SIZE);
   }
   if (sealed) {
     zx_crypto_seal(s->key, (ZxCryptoBytes){nonce, sizeof nonce},
