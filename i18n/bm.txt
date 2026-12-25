@@ -133,6 +133,7 @@ pin_set|PIN sigira
 pin_changed|PIN yɛlɛmana
 pin_off|PIN fagara
 add_device|Minɛn fara a kan
+pair_lan|Sigida rezow
 pair_device|A ni minɛn wɛrɛ ɲɔgɔn sɔrɔ
 pair_show_message|Minɛn kura kan, "A ni minɛn wɛrɛ ɲɔgɔn sɔrɔ" sugandi ka nin kode lajɛ.
 pair_scan_message|I ka minɛn min donna, "Minɛn fara a kan" sugandi. A ka kode lajɛ walima a don yan.

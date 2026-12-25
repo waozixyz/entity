@@ -133,6 +133,7 @@ pin_set|Nabutang ang PIN
 pin_changed|Nausab ang PIN
 pin_off|Napalong ang PIN
 add_device|Pagdugang og device
+pair_lan|Lokal nga network
 pair_device|Ipares sa laing device
 pair_show_message|Sa bag-ong device, pilia ang "Ipares sa laing device" ug i-scan kini nga code.
 pair_scan_message|Sa imong device nga naka-sign in, pilia ang "Pagdugang og device". I-scan ang code niini o i-paste dinhi.

@@ -133,6 +133,7 @@ pin_set|PIN hate sazkirin
 pin_changed|PIN hate guhertin
 pin_off|PIN hate girtin
 add_device|Cîhazekê zêde bike
+pair_lan|Tora herêmî
 pair_device|Bi cîhazeke din re girê bide
 pair_show_message|Li ser cîhaza nû "Bi cîhazeke din re girê bide" hilbijêre û vê kodê bişopîne.
 pair_scan_message|Li ser cîhaza xwe ya têketî "Cîhazekê zêde bike" hilbijêre. Koda wê bişopîne an li vir bipêçe.

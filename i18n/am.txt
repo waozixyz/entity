@@ -133,6 +133,7 @@ pin_set|ፒን ተዘጋጅቷል
 pin_changed|ፒን ተቀይሯል
 pin_off|ፒን ጠፍቷል
 add_device|መሣሪያ አክል
+pair_lan|የአካባቢ አውታረ መረብ
 pair_device|ከሌላ መሣሪያ ጋር አጣምር
 pair_show_message|በአዲሱ መሣሪያ ላይ "ከሌላ መሣሪያ ጋር አጣምር"ን ይምረጡ እና ይህን ኮድ ይቃኙ።
 pair_scan_message|በገቡበት መሣሪያ ላይ "መሣሪያ አክል"ን ይምረጡ። ኮዱን ይቃኙ ወይም እዚህ ይለጥፉ።

@@ -133,6 +133,7 @@ pin_set|PIN wedi'i osod
 pin_changed|PIN wedi'i newid
 pin_off|PIN wedi'i ddiffodd
 add_device|Ychwanegu dyfais
+pair_lan|Rhwydwaith lleol
 pair_device|Paru â dyfais arall
 pair_show_message|Ar y ddyfais newydd, dewiswch "Paru â dyfais arall" a sganiwch y cod hwn.
 pair_scan_message|Ar eich dyfais sydd wedi mewngofnodi, dewiswch "Ychwanegu dyfais". Sganiwch ei god neu ei ludo yma.

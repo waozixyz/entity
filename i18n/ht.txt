@@ -133,6 +133,7 @@ pin_set|PIN nan mete
 pin_changed|PIN nan chanje
 pin_off|PIN nan dezaktive
 add_device|Ajoute yon aparèy
+pair_lan|Rezo lokal
 pair_device|Konekte ak yon lòt aparèy
 pair_show_message|Sou nouvo aparèy la, chwazi "Konekte ak yon lòt aparèy" epi eskane kòd sa a.
 pair_scan_message|Sou aparèy kote ou konekte a, chwazi "Ajoute yon aparèy". Eskane kòd li a oswa kole l isit la.

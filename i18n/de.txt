@@ -133,6 +133,7 @@ pin_set|PIN festgelegt
 pin_changed|PIN geändert
 pin_off|PIN ausgeschaltet
 add_device|Gerät hinzufügen
+pair_lan|Verbinde beide Geräte mit demselben lokalen Netzwerk.
 pair_device|Mit einem anderen Gerät koppeln
 pair_show_message|Wähle auf dem neuen Gerät „Mit einem anderen Gerät koppeln“ und scanne diesen Code.
 pair_scan_message|Wähle auf deinem angemeldeten Gerät „Gerät hinzufügen“. Scanne den Code dort oder füge ihn hier ein.

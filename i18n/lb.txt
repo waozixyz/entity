@@ -133,6 +133,7 @@ pin_set|PIN festgeluecht
 pin_changed|PIN geännert
 pin_off|PIN ausgeschalt
 add_device|Apparat derbäisetzen
+pair_lan|Lokaalt Netzwierk
 pair_device|Mat engem aneren Apparat koppelen
 pair_show_message|Wiel um neien Apparat „Mat engem aneren Apparat koppelen“ a scann dëse Code.
 pair_scan_message|Wiel op dengem ageloggten Apparat „Apparat derbäisetzen“. Scann säi Code oder fëg en hei an.

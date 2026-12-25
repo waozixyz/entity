@@ -133,6 +133,7 @@ pin_set|PIN-kod belgilendi
 pin_changed|PIN-kod deñiştirildi
 pin_off|PIN-kod söndürildi
 add_device|Cihaz qoş
+pair_lan|Yerli şebeke
 pair_device|Başqa cihaz ile bağla
 pair_show_message|Yañı cihazda "Başqa cihaz ile bağla" saylañız ve bu kodnı skanerleñiz.
 pair_scan_message|Kirgen cihazıñızda "Cihaz qoş" saylañız. Onıñ kodunı skanerleñiz ya da mında yapıştırıñız.

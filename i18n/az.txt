@@ -133,6 +133,7 @@ pin_set|PIN təyin edildi
 pin_changed|PIN dəyişdirildi
 pin_off|PIN söndürüldü
 add_device|Cihaz əlavə et
+pair_lan|Yerli şəbəkə
 pair_device|Başqa cihazla qoşalaşdır
 pair_show_message|Yeni cihazda "Başqa cihazla qoşalaşdır" seçin və bu kodu skan edin.
 pair_scan_message|Daxil olduğunuz cihazda "Cihaz əlavə et" seçin. Onun kodunu skan edin və ya bura yapışdırın.

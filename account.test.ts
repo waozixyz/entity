@@ -25,6 +25,7 @@ import { startPairing } from "./account/pairing/api";
 import { boundTransport } from "./account/pairing/bound";
 import { parseCode } from "./account/pairing/protocol";
 import type { PairingOperation } from "./account/pairing/api";
+import type { DirectPairingSnapshot } from "./account/server";
 import { keyFileKind, openKeyFile } from "./account/key-file";
 import { keyFormats } from "./tests/key-formats";
 import type { AccountChange, AccountStore } from "./account/store";
@@ -102,6 +103,11 @@ import {
   submitSignIn,
   submitSignUp,
   usernameLocked,
+  offerDirectPairing,
+  openAddDirectDevice,
+  openPairDirectDevice,
+  directPairingOffered,
+  pairDirect,
   offerPairing,
   pairingOffered
 } from "./account/server";
@@ -1338,6 +1344,16 @@ function pinFlows(owner: AccountKeys) {
   check(sealedKey.startsWith("entity-account-locked-v1\n"), "key sealed");
   check(sealedKey.indexOf(owner.privateKey) < 0, "no plain key on disk");
   check(pinEnabled.value && !accountLocked.value, "unlocked after setting");
+  openAddDirectDevice();
+  check(serverScreen.value === "unlock" && directStarts === 0, "no LAN listener before PIN");
+  pinInput.value = "4826";
+  submitUnlock();
+  settle();
+  check(pairDirect.value && pairCode.value === "fixture" && directStarts === 1, "PIN resumes LAN");
+  confirmPairing();
+  check(pairState.value === "completed" && pairComparison.value === "381024", "digits stay visible");
+  leaveServer();
+  check(!pairDirect.value && !pairLeaving.value, "finished LAN pairing closes");
   // Lock: nothing can sign or sync until the PIN is entered.
   store.lock();
   refreshAccount();
@@ -1937,6 +1953,60 @@ function pairWithCamera(owner: AccountKeys) {
   check(off() && pairCamera.value === "", "the camera is off after leaving");
 }
 
+// Exercise the controller independently of the socket provider. This fixture
+// hands over a synthetic recovery only on the receiving device's confirmation.
+let directStarts = 0;
+function offerTestPairing(owner: AccountKeys) {
+  offerDirectPairing({
+    parse: (text) => text === "fixture" ? { sends: true } : undefined,
+    start: (options) => {
+      directStarts++;
+      const sending = options.mode === "show";
+      const result: DirectPairingSnapshot = {
+        open: true,
+        role: sending ? "sender" : "receiver",
+        state: sending ? "confirmation-ready" : "received",
+        comparison: "381024", code: sending ? "fixture" : "", error: ""
+      };
+      return {
+        snapshot: () => result,
+        poll: () => {
+          if (result.state === "completed" || result.state === "cancelled") result.open = false;
+          return result;
+        },
+        confirm: () => {
+          if (!sending) check(options.deliver?.({ keys: owner, context: "" }) === true, "delivery");
+          result.state = "completed";
+          return result;
+        },
+        cancel: () => {
+          result.state = "cancelled";
+          return result;
+        }
+      };
+    }
+  });
+}
+
+function directGuest(owner: AccountKeys) {
+  device();
+  const nodes = JSON.stringify(profile.value.nodes);
+  openPairDirectDevice();
+  pairInput.value = pairWith(otherDevice(owner), "show", "").snapshot().code;
+  submitPairCode();
+  check(serverError.value === "pair" && directStarts === 1, "LAN rejects relay codes");
+  pairInput.value = "fixture";
+  submitPairCode();
+  check(pairState.value === "received" && accountOwner.value !== owner.accountId, "approval required");
+  confirmPairing();
+  settle();
+  check(accountOwner.value === owner.accountId, "approved LAN import");
+  check(session.value === undefined && syncScope() === undefined, "no sync grant");
+  check(JSON.stringify(profile.value.nodes) === nodes, "no LAN node added");
+  restart();
+  check(accountLocal.value && asked.length === 0 && syncScope() === undefined, "LAN stays local after restart");
+}
+
 export function main(): void {
   keyFiles();
   followOutsideChanges();
@@ -1948,12 +2018,16 @@ export function main(): void {
   sharedSignIn(owner);
   signInNewDevice(owner);
   exportRoundTrip(owner);
-  // Hosts that embed Entity offer no pairing; only the Entity app turns it on.
+  check(!directPairingOffered.value, "direct pairing off by default");
+  openAddDirectDevice();
+  openPairDirectDevice();
   check(!pairingOffered.value, "pairing off by default");
   const before = serverScreen.value;
   openAddDevice();
   openPairDevice();
   check(serverScreen.value === before, "no pairing screen unless offered");
+  offerTestPairing(owner);
+  check(!pairingOffered.value, "offering LAN leaves relay off");
   offerPairing({ start: startPairing, bound: boundTransport, parse: parseCode });
   addDevice(owner);
   changePassword(owner);
@@ -1975,6 +2049,7 @@ export function main(): void {
   offlineSignOut(owner);
   pairDuringSignIn(owner);
   pairFromGuest(owner);
+  directGuest(owner);
   pairWithCamera(owner);
   oldServer();
   deletesAccount();

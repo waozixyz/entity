@@ -133,6 +133,7 @@ pin_set|PIN-kood määratud
 pin_changed|PIN-kood muudetud
 pin_off|PIN-kood välja lülitatud
 add_device|Lisa seade
+pair_lan|Kohtvõrk
 pair_device|Seo teise seadmega
 pair_show_message|Vali uues seadmes „Seo teise seadmega“ ja skanni see kood.
 pair_scan_message|Vali sisselogitud seadmes „Lisa seade“. Skanni selle kood või kleebi see siia.

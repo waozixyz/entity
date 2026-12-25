@@ -133,6 +133,7 @@ pin_set|PIN ser a si cang
 pin_changed|PIN thlen a si cang
 pin_off|PIN thlak a si cang
 add_device|Device pakhat chap
+pair_lan|Hmun chung network
 pair_device|Device dang he pehtlaih
 pair_show_message|Device thar ah "Device dang he pehtlaih" thim law hi code hi scan.
 pair_scan_message|Na luhnak device ah "Device pakhat chap" thim. A code kha scan asiloah hika ah chiah.

@@ -133,6 +133,7 @@ pin_set|Naikabil ti PIN
 pin_changed|Nabaliwan ti PIN
 pin_off|Naiddep ti PIN
 add_device|Agnayon iti device
+pair_lan|Lokal a network
 pair_device|Ipares iti sabali a device
 pair_show_message|Iti baro a device, pilien ti "Ipares iti sabali a device" ket i-scan daytoy a kodigo.
 pair_scan_message|Iti device-mo a nakastrek, pilien ti "Agnayon iti device". I-scan ti kodigona wenno i-paste ditoy.

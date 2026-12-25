@@ -97,6 +97,8 @@ export interface Selection {
   keepProfile: boolean;
   created: boolean;
   recoveryNode?: string;
+  /** A direct key transfer does not authorize contacting a node. */
+  localOnly?: boolean;
   /** The node that the account was opened on: written with it, so no other is asked. */
   node?: string;
   context?: string;
@@ -127,7 +129,7 @@ export interface AccountStore {
     documents: string[],
     replace: boolean
   ) => AccountOperation;
-  /** The selected account was made after a deletion and stays on this device. */
+  /** This device has no permission to sync the selected account. */
   local: (owner: string) => boolean;
   origin: (owner: string) => string;
   temporary: (owner: string) => boolean | undefined;
@@ -149,6 +151,8 @@ export interface AccountStore {
   /** Forgets the unlocked key in this process. */
   lock: () => void;
 }
+
+const localOrigin = '{"version":1,"created":false,"localOnly":true}';
 
 function originName(owner: string): string {
   return "account-origin." + owner + ".json";
@@ -300,7 +304,7 @@ export function accountStore(
   function version(owner: string): string | undefined {
     return storage.version === undefined
       ? undefined
-      : storage.version(["account.key", temporaryFile, profileFile(owner)]);
+      : storage.version(["account.key", temporaryFile, profileFile(owner), originName(owner)]);
   }
 
   function changes(): number | undefined {
@@ -394,9 +398,11 @@ export function accountStore(
     if (!originRead.ok) {
       return rejectedAccount("write");
     }
-    const originText = choice.created
-      ? '{"version":1,"created":true}'
-      : '{"version":1,"created":false}';
+    const originText = choice.localOnly
+      ? localOrigin
+      : choice.created
+        ? '{"version":1,"created":true}'
+        : '{"version":1,"created":false}';
     let originWrite: DocumentWrite | undefined =
       !originRead.missing && originRead.text === originText
         ? undefined
@@ -649,7 +655,9 @@ export function accountStore(
 
   function local(owner: string): boolean {
     const marks = readTemporary(storage);
-    return marks !== undefined && marks.local && isTemporary(marks, owner);
+    if (marks === undefined || (marks.local && isTemporary(marks, owner))) return true;
+    const origin = storage.read(originName(owner));
+    return !origin.ok || (!origin.missing && origin.text === localOrigin);
   }
 
   function forget(

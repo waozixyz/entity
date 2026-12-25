@@ -133,6 +133,7 @@ pin_set|PIN yabikkwa
 pin_changed|PIN yacincwa
 pin_off|PIN yazimwa
 add_device|Yungizya cibelesyo
+pair_lan|Netiweki yamunzvimbo
 pair_device|Swaanganya acibelesyo cimbi
 pair_show_message|Mucibelesyo cipya, sala "Swaanganya acibelesyo cimbi" mpoonya ulingaule khodhi eeyi.
 pair_scan_message|Mucibelesyo cako cinjidwe, sala "Yungizya cibelesyo". Lingaula khodhi yaco naa uibikke awa.

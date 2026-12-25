@@ -133,6 +133,7 @@ pin_set|NIP défini
 pin_changed|NIP modifié
 pin_off|NIP désactivé
 add_device|Ajouter un appareil
+pair_lan|Connectez les deux appareils au même réseau local.
 pair_device|Jumeler avec un autre appareil
 pair_show_message|Sur le nouvel appareil, choisissez « Jumeler avec un autre appareil » et balayez ce code.
 pair_scan_message|Sur votre appareil connecté, choisissez « Ajouter un appareil ». Balayez son code ou collez-le ici.

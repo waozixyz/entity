@@ -133,6 +133,7 @@ pin_set|Afɔ PIN shi
 pin_changed|Atsake PIN
 pin_off|Agbe PIN
 add_device|Fa nɔ ko he
+pair_lan|He lɛ nɛtwɛk
 pair_device|Kɛ nɔ kroko atsa
 pair_show_message|Yɛ nɔ hee lɛ nɔ, hala "Kɛ nɔ kroko atsa" ni okwɛ kood nɛɛ.
 pair_scan_message|Yɛ o-nɔ ni obote mli lɛ nɔ, hala "Fa nɔ ko he". Kwɛ ekood lɛ loo owo biɛ.

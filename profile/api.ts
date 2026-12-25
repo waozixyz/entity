@@ -1,3 +1,4 @@
+import { offerDirectPairing as registerDirectPairing } from "../account/server";
 import { AccountSection as Account } from "../account/section";
 import { accountOrigin as origin } from "../account/origin";
 import { accountUsername as username } from "../account/known";
@@ -5,7 +6,7 @@ import {
   standaloneAccountsDue as startedDue,
   startStandaloneAccounts as start
 } from "../account/standalone";
-import { signedInAccount as signedIn } from "../account/temporary";
+import { accountLocal as local, signedInAccount as signedIn } from "../account/temporary";
 import {
   accountOwner as owner,
   accountSession as session,
@@ -52,9 +53,11 @@ export type { ProfileDewOptions } from "../screens/native-profile";
 
 // One compiled library keeps account and profile signals shared by all consumers.
 export const AccountSection = Account;
+export const offerDirectPairing = registerDirectPairing;
 export const startStandaloneAccounts = start;
 export const standaloneAccountsDue = startedDue;
 export const accountOwner = owner;
+export const accountLocal: { readonly value: boolean } = local;
 export const signedInAccount: { readonly value: string } = signedIn;
 export const accountUsername: { readonly value: string } = username;
 export const accountOrigin = origin;

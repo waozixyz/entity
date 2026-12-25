@@ -133,6 +133,7 @@ pin_set|Chaidh am PIN a shuidheachadh
 pin_changed|Chaidh am PIN atharrachadh
 pin_off|Chaidh am PIN a chur dheth
 add_device|Cuir uidheam ris
+pair_lan|Lìonra ionadail
 pair_device|Paidhrich ri uidheam eile
 pair_show_message|Air an uidheam ùr, tagh "Paidhrich ri uidheam eile" agus sganaich an còd seo.
 pair_scan_message|Air an uidheam agad a tha clàraichte a-steach, tagh "Cuir uidheam ris". Sganaich an còd aige no cuir a-steach an seo e.

@@ -133,6 +133,7 @@ pin_set|PIN sampun kaatur
 pin_changed|PIN sampun kauwah
 pin_off|PIN sampun kamatiang
 add_device|Imbuhin piranti
+pair_lan|Jaringan lokal
 pair_device|Sambungang sareng piranti lianan
 pair_show_message|Ring piranti anyar, pilih "Sambungang sareng piranti lianan" raris pindai kode puniki.
 pair_scan_message|Ring piranti sané sampun mlebu, pilih "Imbuhin piranti". Pindai kodenipun utawi tempel iriki.

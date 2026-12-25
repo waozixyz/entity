@@ -133,6 +133,7 @@ pin_set|PIN kodas nustatytas
 pin_changed|PIN kodas pakeistas
 pin_off|PIN kodas išjungtas
 add_device|Pridėti įrenginį
+pair_lan|Vietinis tinklas
 pair_device|Susieti su kitu įrenginiu
 pair_show_message|Naujame įrenginyje pasirinkite „Susieti su kitu įrenginiu“ ir nuskaitykite šį kodą.
 pair_scan_message|Įrenginyje, kuriame esate prisijungę, pasirinkite „Pridėti įrenginį“. Nuskaitykite jo kodą arba įklijuokite jį čia.

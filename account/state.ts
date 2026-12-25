@@ -164,7 +164,7 @@ export function refreshAccount(): boolean {
   if (temporary === undefined) {
     return unreadable("read");
   }
-  const local = temporary && store.local(owner);
+  const local = owner !== "" && store.local(owner);
   const changed =
     owner !== accountOwner.value ||
     local !== accountLocal.value ||

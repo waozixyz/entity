@@ -133,6 +133,7 @@ pin_set|PIN enggo iatur
 pin_changed|PIN enggo iganti
 pin_off|PIN enggo ipemate
 add_device|Tambahi perangkat
+pair_lan|Jaringan lokal
 pair_device|Sambungken ras perangkat si deban
 pair_show_message|I perangkat mbaru, pilih "Sambungken ras perangkat si deban" kenca e pindai kode enda.
 pair_scan_message|I perangkat si enggo masuk, pilih "Tambahi perangkat". Pindai kodena ntah pe tempel i jenda.

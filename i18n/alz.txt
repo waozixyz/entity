@@ -133,6 +133,7 @@ pin_set|Juketo PIN
 pin_changed|Julokho PIN
 pin_off|Jung'olo PIN
 add_device|Med jamtic
+pair_lan|Netiwok pa pacu
 pair_device|Rib ku jamtic mukune
 pair_show_message|I jamtic manyen, yer "Rib ku jamtic mukune" man inen kod maeni.
 pair_scan_message|I jamtic peri ma idonjo i iye, yer "Med jamtic". Nen kod pare kunoke ket kaeni.

@@ -133,6 +133,7 @@ pin_set|PIN agordita
 pin_changed|PIN ŝanĝita
 pin_off|PIN malŝaltita
 add_device|Aldoni aparaton
+pair_lan|Loka reto
 pair_device|Parigi kun alia aparato
 pair_show_message|En la nova aparato elektu „Parigi kun alia aparato“ kaj skanu ĉi tiun kodon.
 pair_scan_message|En via ensalutinta aparato elektu „Aldoni aparaton“. Skanu ĝian kodon aŭ algluu ĝin ĉi tie.

@@ -19,6 +19,7 @@ import {
   pairCamera,
   pairCameraReason,
   pairCode,
+  pairDirect,
   pairComparison,
   pairInput,
   pairServer,
@@ -726,10 +727,14 @@ export function ServerDialog(props: { locale: () => number; appName?: string }) 
             />
           </form>
           <p when={screen("pin-recovery")()}>{t(props.locale(), "pin_recovery_message")}</p>
+          <p when={pairDirect.value && pairComparison.value === ""}>
+            {t(props.locale(), "pair_lan")}
+          </p>
           <div className="entity-pair" when={screen("pair-show")()}>
             <p when={pairState.value === "pending" && pairComparison.value === ""}>
               {t(props.locale(), "pair_show_message")}
             </p>
+            <p when={pairState.value === "completed"}>{t(props.locale(), "pair_sent")}</p>
             <PairingCode locale={props.locale} />
             <div
               className="entity-server-form"
@@ -794,7 +799,7 @@ export function ServerDialog(props: { locale: () => number; appName?: string }) 
             }
             onClick={closeServer}
           >
-            {t(props.locale(), "cancel")}
+            {t(props.locale(), pairState.value === "completed" ? "close" : "cancel")}
           </button>
           <button
             id="entity-key-again"

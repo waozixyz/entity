@@ -133,6 +133,7 @@ pin_set|Woɖo PIN
 pin_changed|Wotrɔ PIN
 pin_off|Wotsi PIN
 add_device|Tsɔ mɔ̃ kpe ɖe eŋu
+pair_lan|Nutome ƒe kadodoɖoƒe
 pair_device|Tsɔ mɔ̃ bubu kpe ɖe eŋu
 pair_show_message|Le mɔ̃ yeye la dzi, tia "Tsɔ mɔ̃ bubu kpe ɖe eŋu" eye nàkpɔ kɔd sia.
 pair_scan_message|Le wò mɔ̃ si nège ɖe eme la dzi, tia "Tsɔ mɔ̃ kpe ɖe eŋu". Kpɔ eƒe kɔd alo tsɔe de afi sia.

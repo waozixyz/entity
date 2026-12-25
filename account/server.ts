@@ -131,8 +131,30 @@ export const keyReminder = signal(false);
 /** The reminder toast: offered once per app start, when the account screen
  * opens, and open until dismissed. */
 export const keyReminderOpen = signal(false);
-/** The pairing protocol. Only an app that hands it in (the Entity app) offers
- * pairing; hosts that embed Entity leave it, and its key exchange, out. */
+/** Hosts opt into each transport independently. Registration does no I/O. */
+export interface DirectPairingSnapshot extends PairingSnapshot {
+  open: boolean;
+}
+
+export interface DirectPairingProtocol {
+  start: (options: Omit<PairingOptions, "origin" | "lan">) => {
+    snapshot: () => DirectPairingSnapshot;
+    poll: () => DirectPairingSnapshot;
+    confirm: () => DirectPairingSnapshot;
+    cancel: () => DirectPairingSnapshot;
+  };
+  parse: (text: string) => { sends: boolean } | undefined;
+}
+
+let directProtocol: DirectPairingProtocol | undefined;
+export const directPairingOffered = signal(false);
+export const pairDirect = signal(false);
+
+export function offerDirectPairing(value: DirectPairingProtocol) {
+  directProtocol = value;
+  directPairingOffered.value = true;
+}
+
 export interface PairingProtocol {
   start: (options: PairingOptions, transport: Transport) => PairingOperation;
   bound: (origin: string, transport: Transport) => Transport | undefined;
@@ -232,6 +254,13 @@ let afterUnlock = "",
   exportPicker: Picker | undefined;
 let signInSubmitted: (() => void) | undefined;
 // One pairing exchange at a time; a cancelled one keeps closing its mailbox.
+// A terminal LAN exchange may still need to flush its last reply and close
+// the listener. A new attempt must not displace an earlier one during cleanup.
+const draining: PairingOperation[] = [];
+function drainDirect(active: PairingOperation, snapshot: PairingSnapshot) {
+  if ((snapshot as DirectPairingSnapshot).open) draining.push(active);
+}
+
 let scanner: PairingScanner | undefined;
 let pairing: PairingOperation | undefined,
   pairingClosing: PairingOperation | undefined,
@@ -264,13 +293,16 @@ function stopPairing() {
   paired = undefined;
   pairRefused = false;
   if (active !== undefined) {
-    const state = active.cancel().state;
-    if (state === "cancelled") {
+    const last = active.cancel();
+    if (pairDirect.value) {
+      drainDirect(active, last);
+    } else if (last.state === "cancelled") {
       pairingClosing = active;
       closingSteps = 0;
     }
   }
   stopScan();
+  pairDirect.value = false;
   pairLeaving.value = false;
   pairCode.value = "";
   pairComparison.value = "";
@@ -727,7 +759,7 @@ export function wantDeviceKey(): boolean {
 
 /** Escape, Back or the X: once two devices have found each other, it asks first. */
 export function leaveServer() {
-  if (pairComparison.value !== "") {
+  if (pairComparison.value !== "" && pairState.value !== "completed") {
     pairLeaving.value = true;
     return;
   }
@@ -1993,7 +2025,7 @@ export function confirmImport() {
 // A confirmed key from a file or another device: it continues a password
 // sign-in, or becomes this device's account. It syncs first with `node`, which
 // a known account only moves to when the person `chose` it.
-function useKey(key: Recovery, node: string, chose: boolean) {
+function useKey(key: Recovery, node: string, chose: boolean, localOnly = false) {
   const selected = session;
   if (selected === undefined) {
     return;
@@ -2015,6 +2047,7 @@ function useKey(key: Recovery, node: string, chose: boolean) {
         expectedOwner: selected.owner,
         keepProfile: false,
         created: false,
+        localOnly,
         recoveryNode: node === "" ? undefined : node,
         node: chose ? node : undefined,
         context: key.context
@@ -2051,33 +2084,60 @@ function useKey(key: Recovery, node: string, chose: boolean) {
 
 /** "Add a device" on a signed-in, unlocked device. */
 export function openAddDevice() {
-  if (!pairingOffered.value || services === undefined || pairing !== undefined || fileId) {
+  addDevice(false);
+}
+
+export function openAddDirectDevice() {
+  addDevice(true);
+}
+
+function addDevice(direct: boolean) {
+  if (
+    !(direct ? directPairingOffered.value : pairingOffered.value) ||
+    services === undefined ||
+    pairing !== undefined ||
+    fileId ||
+    serverBusy.value
+  ) {
     return;
   }
   // As for export, a set PIN is asked again before the key leaves the device.
   if (pinEnabled.value) {
     if (open("unlock")) {
-      afterUnlock = "pair";
+      afterUnlock = direct ? "pair-direct" : "pair";
     }
     return;
   }
   if (open("pair-show")) {
-    startShow();
+    startShow(direct);
   }
 }
 
-function startShow() {
+function startShow(direct: boolean) {
   const provider = services,
     selected = session,
     pairs = protocol;
-  if (provider === undefined || selected === undefined || pairs === undefined) {
-    return;
-  }
+  if (provider === undefined || selected === undefined) return;
   serverScreen.value = "pair-show";
   serverError.value = "";
+  pairDirect.value = direct;
+  if (selected.owner === "") {
+    serverError.value = "pair";
+    return;
+  }
+  if (direct) {
+    if (directProtocol === undefined) return;
+    pairing = directProtocol.start({
+      mode: "show", store: selected.store, keys: provider.keys,
+      now: provider.now, current: selected.current
+    });
+    showPairing(pairing.snapshot());
+    return;
+  }
+  if (pairs === undefined) return;
   const origin = preferredNode();
   const bound = pairs.bound(origin, provider.transport);
-  if (selected.owner === "" || bound === undefined) {
+  if (bound === undefined) {
     serverError.value = "pair";
     return;
   }
@@ -2097,8 +2157,16 @@ function startShow() {
 
 /** "Pair with another device" from the need-key screen or account entry. */
 export function openPairDevice() {
+  receiveDevice(false);
+}
+
+export function openPairDirectDevice() {
+  receiveDevice(true);
+}
+
+function receiveDevice(direct: boolean) {
   if (
-    !pairingOffered.value ||
+    !(direct ? directPairingOffered.value : pairingOffered.value) ||
     services === undefined ||
     pairing !== undefined ||
     fileId ||
@@ -2106,8 +2174,9 @@ export function openPairDevice() {
   ) {
     return;
   }
+  if (direct && accountOwner.value !== "") return;
   if (serverScreen.value === "need-key" && grant !== undefined) {
-    if (!current()) {
+    if (direct || !current()) {
       return;
     }
     importFor = grant.accountId;
@@ -2117,6 +2186,7 @@ export function openPairDevice() {
     }
     importFor = "";
   }
+  pairDirect.value = direct;
   serverScreen.value = "pair-scan";
   serverError.value = "";
   pairInput.value = "";
@@ -2163,9 +2233,31 @@ function beginReceive(text: string) {
   const provider = services,
     selected = session,
     pairs = protocol;
-  if (provider === undefined || selected === undefined || pairs === undefined) {
+  if (provider === undefined || selected === undefined) return;
+  if (pairDirect.value) {
+    const lan = directProtocol;
+    if (lan === undefined || !lan.parse(text)?.sends) {
+      serverError.value = "pair";
+      return;
+    }
+    stopScan();
+    pairInput.value = "";
+    serverError.value = "";
+    // A LAN endpoint is neither a recovery node nor a sync permission.
+    pairedNode = "";
+    paired = undefined;
+    pairing = lan.start({
+      mode: "scan", code: text, store: selected.store, keys: provider.keys,
+      now: provider.now, current: selected.current,
+      deliver: (key) => {
+        paired = key;
+        return true;
+      }
+    });
+    showPairing(pairing.snapshot());
     return;
   }
+  if (pairs === undefined) return;
   const code = pairs.parse(text);
   // A sign-in pairs through its node. Account entry accepts any node this
   // device already uses; one that only the code names is shown first.
@@ -2260,13 +2352,19 @@ function showPairing(snapshot: PairingSnapshot): boolean {
   pairState.value = snapshot.state;
   if (snapshot.state === "error" || snapshot.state === "completed") {
     pairLeaving.value = false;
+    if (pairDirect.value && pairing !== undefined) {
+      drainDirect(pairing, snapshot);
+      pairing = undefined;
+    }
   }
   if (snapshot.state === "error") {
-    const refused = pairRefused,
+    const direct = pairDirect.value,
+      refused = pairRefused,
       receiving = serverScreen.value === "pair-scan";
     pairing = undefined;
-    fail(refused ? "wrong-key" : snapshot.error === "invalid-code" ? "pair-code" : "pair");
+    fail(refused ? "wrong-key" : !direct && snapshot.error === "invalid-code" ? "pair-code" : "pair");
     if (receiving) {
+      pairDirect.value = direct;
       if (importFor !== "" && grant !== undefined) {
         serverScreen.value = "need-key";
       } else {
@@ -2276,6 +2374,11 @@ function showPairing(snapshot: PairingSnapshot): boolean {
     return true;
   }
   if (snapshot.state !== "completed") {
+    return changed;
+  }
+  if (pairDirect.value && snapshot.role === "sender") {
+    // Keep the digits visible until the other device has compared them.
+    pairCode.value = "";
     return changed;
   }
   pairing = undefined;
@@ -2291,7 +2394,7 @@ function showPairing(snapshot: PairingSnapshot): boolean {
   paired = undefined;
   if (key !== undefined) {
     opened = key;
-    useKey(key, pairedNode, false);
+    useKey(key, pairedNode, false, pairDirect.value);
   }
   return true;
 }
@@ -2323,7 +2426,7 @@ function pollScan(): boolean {
   }
   const lines = scanner.decode(status.luma).split("\n");
   for (let i = 0; i < lines.length; i++) {
-    if (lines[i].startsWith("inbe-link:2:")) {
+    if (pairDirect.value ? directProtocol?.parse(lines[i])?.sends : lines[i].startsWith("inbe-link:2:")) {
       beginReceive(lines[i]);
       break;
     }
@@ -2487,6 +2590,7 @@ function handle(result: Result) {
 export function serverPumping(): boolean {
   return (
     revoking !== undefined ||
+    draining.length > 0 ||
     pairingClosing !== undefined ||
     accountAction.value === "server"
   );
@@ -2507,6 +2611,9 @@ export function pollServer(): boolean {
       serverNotice.value = result.state === "done" ? "signed_out" : "signed_out_offline";
       return true;
     }
+  }
+  for (let i = draining.length - 1; i >= 0; i--) {
+    if (!(draining[i].poll() as DirectPairingSnapshot).open) draining.splice(i, 1);
   }
   if (pairingClosing !== undefined) {
     pairingClosing.poll();
@@ -2749,9 +2856,9 @@ export function submitUnlock() {
         return;
       }
       // Unlocking a locked account closed the page: open the next one afresh.
-      if (next === "pair" && open("pair-show")) {
+      if ((next === "pair" || next === "pair-direct") && open("pair-show")) {
         afterUnlock = "";
-        startShow();
+        startShow(next === "pair-direct");
         return;
       }
       if (next === "delete") {

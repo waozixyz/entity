@@ -133,6 +133,7 @@ pin_set|PIN set
 pin_changed|PIN changed
 pin_off|PIN turned off
 add_device|Add a device
+pair_lan|Connect both devices to the same local network.
 pair_device|Pair with another device
 pair_show_message|On the new device, choose Pair with another device and scan this code.
 pair_scan_message|On your signed-in device, choose Add a device. Scan its code or paste it here.

@@ -133,6 +133,7 @@ pin_set|Ki keto PIN
 pin_changed|Ki loko PIN
 pin_off|Ki juko PIN
 add_device|Med jami
+pair_lan|Netwak me gang
 pair_device|Rib ki jami mukene
 pair_show_message|I jami manyen, yer "Rib ki jami mukene" ka i nen kod man.
 pair_scan_message|I jami ni ma idonyo iye, yer "Med jami". Nen kod ne onyo ket kany.

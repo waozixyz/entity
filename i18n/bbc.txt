@@ -133,6 +133,7 @@ pin_set|Nunga diatur PIN
 pin_changed|Nunga diganti PIN
 pin_off|Nunga dipamate PIN
 add_device|Tambai perangkat
+pair_lan|Jaringan lokal
 pair_device|Sambungkon tu perangkat na asing
 pair_show_message|Di perangkat na imbaru, pillit ma "Sambungkon tu perangkat na asing" jala pindai kode on.
 pair_scan_message|Di perangkat na nunga masuk, pillit ma "Tambai perangkat". Pindai kodena manang tempel di son.

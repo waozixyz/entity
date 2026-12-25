@@ -133,6 +133,7 @@ pin_set|PIN domma iatur
 pin_changed|PIN domma igantih
 pin_off|PIN domma ipamatei
 add_device|Tambahi perangkat
+pair_lan|Jaringan lokal
 pair_device|Sambungkon pakon perangkat na legan
 pair_show_message|I perangkat na baru, pilih ma "Sambungkon pakon perangkat na legan" anjaha pindai kode on.
 pair_scan_message|I perangkat na domma masuk, pilih ma "Tambahi perangkat". Pindai kodeni atap tempel i son.

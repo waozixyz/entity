@@ -3,6 +3,7 @@ import type { Element } from "ziran";
 import {
   accountsAvailable,
   accountStatus,
+  accountOwner,
   accountError,
   accountLocked,
   accountWriting
@@ -18,6 +19,9 @@ import {
   exportKey,
   importKey,
   keyReminderOpen,
+  directPairingOffered,
+  openAddDirectDevice,
+  openPairDirectDevice,
   openAddDevice,
   openChangePassword,
   openPairDevice,
@@ -193,6 +197,16 @@ export function AccountSection(props: {
         </button>
         <button
           className="entity-account-action entity-account-text"
+          id="entity-direct-pair-device"
+          when={directPairingOffered.value && accountOwner.value === ""}
+          disabled={busy()}
+          onClick={openPairDirectDevice}
+        >
+          <ActionIcon path={deviceIcon} />
+          <span>{t(props.locale(), "pair_device")} · LAN</span>
+        </button>
+        <button
+          className="entity-account-action entity-account-text"
           id="entity-delete-unnamed"
           when={accountTemporary.value && !accountLocal.value}
           disabled={busy()}
@@ -270,6 +284,16 @@ export function AccountSection(props: {
           >
             <ActionIcon path={deviceIcon} />
             <span>{t(props.locale(), "add_device")}</span>
+          </button>
+          <button
+            className="entity-account-action"
+            id="entity-direct-add-device"
+            when={directPairingOffered.value}
+            disabled={busy()}
+            onClick={openAddDirectDevice}
+          >
+            <ActionIcon path={deviceIcon} />
+            <span>{t(props.locale(), "add_device")} · LAN</span>
           </button>
           <button
             className="entity-account-action"

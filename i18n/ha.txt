@@ -133,6 +133,7 @@ pin_set|An saita PIN
 pin_changed|An canza PIN
 pin_off|An kashe PIN
 add_device|Ƙara na'ura
+pair_lan|Cibiyar sadarwa ta gida
 pair_device|Haɗa da wata na'ura
 pair_show_message|A sabuwar na'ura, zaɓi "Haɗa da wata na'ura" sannan ka duba wannan lambar.
 pair_scan_message|A na'urarka da ka shiga, zaɓi "Ƙara na'ura". Duba lambarta ko liƙa ta a nan.

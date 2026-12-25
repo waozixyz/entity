@@ -133,6 +133,7 @@ pin_set|Pinkode angivet
 pin_changed|Pinkode ændret
 pin_off|Pinkode slået fra
 add_device|Tilføj en enhed
+pair_lan|Lokalt netværk
 pair_device|Par med en anden enhed
 pair_show_message|Vælg "Par med en anden enhed" på den nye enhed, og scan denne kode.
 pair_scan_message|Vælg "Tilføj en enhed" på din enhed, der er logget ind. Scan dens kode, eller indsæt den her.

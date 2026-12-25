@@ -133,6 +133,7 @@ pin_set|PIN-kód beállítva
 pin_changed|PIN-kód módosítva
 pin_off|PIN-kód kikapcsolva
 add_device|Eszköz hozzáadása
+pair_lan|Helyi hálózat
 pair_device|Párosítás másik eszközzel
 pair_show_message|Az új eszközön válaszd a „Párosítás másik eszközzel” lehetőséget, és olvasd be ezt a kódot.
 pair_scan_message|A bejelentkezett eszközön válaszd az „Eszköz hozzáadása” lehetőséget. Olvasd be a kódját, vagy illeszd be ide.

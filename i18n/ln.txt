@@ -133,6 +133,7 @@ pin_set|PIN etiami
 pin_changed|PIN ebongwani
 pin_off|PIN ekangami
 add_device|Bakisa appareil
+pair_lan|Réseau ya esika moko
 pair_device|Kangisa na appareil mosusu
 pair_show_message|Na appareil ya sika, pona "Kangisa na appareil mosusu" mpe tanga code oyo.
 pair_scan_message|Na appareil na yo oyo okoti, pona "Bakisa appareil". Tanga code na yango to tia yango awa.

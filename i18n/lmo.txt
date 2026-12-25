@@ -133,6 +133,7 @@ pin_set|PIN impostaa
 pin_changed|PIN cambiaa
 pin_off|PIN disativaa
 add_device|Giunta un dispositiv
+pair_lan|Red locala
 pair_device|Colega cont un alter dispositiv
 pair_show_message|Sul dispositiv noeuv, sielg «Colega cont un alter dispositiv» e scansiona quell codes chì.
 pair_scan_message|Sul tò dispositiv conettuu, sielg «Giunta un dispositiv». Scansiona el sò codes o incolel chì.

@@ -133,6 +133,7 @@ pin_set|PIN gestel
 pin_changed|PIN verander
 pin_off|PIN afgeskakel
 add_device|Voeg 'n toestel by
+pair_lan|Plaaslike netwerk
 pair_device|Koppel met 'n ander toestel
 pair_show_message|Kies "Koppel met 'n ander toestel" op die nuwe toestel en skandeer hierdie kode.
 pair_scan_message|Kies "Voeg 'n toestel by" op jou aangemelde toestel. Skandeer sy kode of plak dit hier.

@@ -133,6 +133,7 @@ pin_set|PIN inpostou
 pin_changed|PIN cangiou
 pin_off|PIN dizativou
 add_device|Azonzi un dispoxitivo
+pair_lan|Ræ locale
 pair_device|Collega a 'n atro dispoxitivo
 pair_show_message|In sciô neuvo dispoxitivo, çerni «Collega a 'n atro dispoxitivo» e scansciona questo còdice.
 pair_scan_message|In sciô teu dispoxitivo conesso, çerni «Azonzi un dispoxitivo». Scansciona o seu còdice ò incòllilo chi.

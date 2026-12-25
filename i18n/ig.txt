@@ -133,6 +133,7 @@ pin_set|Etọọla PIN
 pin_changed|Agbanwela PIN
 pin_off|Agbanyụla PIN
 add_device|Tinye ngwaọrụ
+pair_lan|Netwọkụ mpaghara
 pair_device|Jikọọ na ngwaọrụ ọzọ
 pair_show_message|Na ngwaọrụ ọhụrụ, họrọ "Jikọọ na ngwaọrụ ọzọ" ma nyochaa koodu a.
 pair_scan_message|Na ngwaọrụ gị ebanyere, họrọ "Tinye ngwaọrụ". Nyochaa koodu ya ma ọ bụ mado ya ebe a.

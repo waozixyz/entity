@@ -133,6 +133,7 @@ pin_set|PIN dɔn sɛt
 pin_changed|PIN dɔn chenj
 pin_off|PIN dɔn ɔf
 add_device|Ad divays
+pair_lan|Lokal netwɔk
 pair_device|Kɔnekt to ɔda divays
 pair_show_message|Na di nyu divays, pik "Kɔnekt to ɔda divays" ɛn skan dis kod.
 pair_scan_message|Na yu divays we dɔn sayn in, pik "Ad divays". Skan in kod ɔ pes am ya.

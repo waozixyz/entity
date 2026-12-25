@@ -133,6 +133,7 @@ pin_set|PIN 码已设置
 pin_changed|PIN 码已更改
 pin_off|PIN 码已关闭
 add_device|添加设备
+pair_lan|请将两台设备连接到同一局域网。
 pair_device|与其他设备配对
 pair_show_message|在新设备上选择“与其他设备配对”，然后扫描此代码。
 pair_scan_message|在已登录的设备上选择“添加设备”。扫描它的代码，或粘贴到这里。

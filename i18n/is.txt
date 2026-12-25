@@ -133,6 +133,7 @@ pin_set|PIN-númer stillt
 pin_changed|PIN-númeri breytt
 pin_off|Slökkt á PIN-númeri
 add_device|Bæta við tæki
+pair_lan|Staðarnet
 pair_device|Para við annað tæki
 pair_show_message|Veldu „Para við annað tæki“ í nýja tækinu og skannaðu þennan kóða.
 pair_scan_message|Veldu „Bæta við tæki“ í innskráða tækinu. Skannaðu kóðann þess eða límdu hann hér.

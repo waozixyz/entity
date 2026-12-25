@@ -133,6 +133,7 @@ pin_set|PIN constitutus
 pin_changed|PIN mutatus
 pin_off|PIN exstinctus
 add_device|Instrumentum adde
+pair_lan|Rete locale
 pair_device|Cum alio instrumento coniunge
 pair_show_message|In novo instrumento elige «Cum alio instrumento coniunge» et hunc codicem lege.
 pair_scan_message|In instrumento ubi iniisti elige «Instrumentum adde». Codicem eius lege aut hic insere.

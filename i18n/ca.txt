@@ -133,6 +133,7 @@ pin_set|PIN definit
 pin_changed|PIN canviat
 pin_off|PIN desactivat
 add_device|Afegeix un dispositiu
+pair_lan|Xarxa local
 pair_device|Vincula amb un altre dispositiu
 pair_show_message|Al dispositiu nou, tria «Vincula amb un altre dispositiu» i escaneja aquest codi.
 pair_scan_message|Al dispositiu amb la sessió iniciada, tria «Afegeix un dispositiu». Escaneja’n el codi o enganxa’l aquí.

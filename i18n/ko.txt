@@ -133,6 +133,7 @@ pin_set|PIN 설정됨
 pin_changed|PIN 변경됨
 pin_off|PIN 꺼짐
 add_device|기기 추가
+pair_lan|두 기기를 같은 로컬 네트워크에 연결하세요.
 pair_device|다른 기기와 페어링
 pair_show_message|새 기기에서 '다른 기기와 페어링'을 선택하고 이 코드를 스캔하세요.
 pair_scan_message|로그인된 기기에서 '기기 추가'를 선택하세요. 그 코드를 스캔하거나 여기에 붙여 넣으세요.

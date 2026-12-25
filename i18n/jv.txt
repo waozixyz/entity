@@ -133,6 +133,7 @@ pin_set|PIN wis diatur
 pin_changed|PIN wis diganti
 pin_off|PIN wis dipateni
 add_device|Tambah piranti
+pair_lan|Jaringan lokal
 pair_device|Sambungake karo piranti liya
 pair_show_message|Ing piranti anyar, pilih "Sambungake karo piranti liya" banjur pindai kode iki.
 pair_scan_message|Ing piranti sing wis mlebu, pilih "Tambah piranti". Pindai kodene utawa tempel ing kene.

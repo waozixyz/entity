@@ -133,6 +133,7 @@ pin_set|PIN je postavljen
 pin_changed|PIN je promijenjen
 pin_off|PIN je isključen
 add_device|Dodaj uređaj
+pair_lan|Lokalna mreža
 pair_device|Upari s drugim uređajem
 pair_show_message|Na novom uređaju odaberite „Upari s drugim uređajem” i skenirajte ovaj kod.
 pair_scan_message|Na uređaju na kojem ste prijavljeni odaberite „Dodaj uređaj”. Skenirajte njegov kod ili ga zalijepite ovdje.

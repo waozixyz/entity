@@ -133,6 +133,7 @@ pin_set|PIN acï tɔ̈u
 pin_changed|PIN acï waar
 pin_off|PIN acï thiɔ̈k
 add_device|Mat kënë
+pair_lan|Maktam thokic
 pair_device|Mat kek kënë dɛ̈t
 pair_show_message|Në kënë yam, kuany "Mat kek kënë dɛ̈t" ku tïŋ kod kënë.
 pair_scan_message|Në kënë cï yïn lɔ̈ thïn, kuany "Mat kënë". Tïŋ kodde ka tɔ̈u ë tɛn.

@@ -133,6 +133,7 @@ pin_set|UAP socraithe
 pin_changed|UAP athraithe
 pin_off|UAP múchta
 add_device|Cuir gléas leis
+pair_lan|Líonra áitiúil
 pair_device|Péireáil le gléas eile
 pair_show_message|Ar an ngléas nua, roghnaigh "Péireáil le gléas eile" agus scan an cód seo.
 pair_scan_message|Ar do ghléas atá sínithe isteach, roghnaigh "Cuir gléas leis". Scan a chód nó greamaigh anseo é.

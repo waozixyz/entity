@@ -133,6 +133,7 @@ pin_set|PIN ingesjteld
 pin_changed|PIN verangerd
 pin_off|PIN oetgezat
 add_device|Apparaat toevoege
+pair_lan|Lokaal netwèrk
 pair_device|Koppele mit e anger apparaat
 pair_show_message|Kees op 't nuuj apparaat "Koppele mit e anger apparaat" en scan deze code.
 pair_scan_message|Kees op dien aangemelde apparaat "Apparaat toevoege". Scan zien code of plak 'm hie.

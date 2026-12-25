@@ -133,6 +133,7 @@ pin_set|PIN ka geuatô
 pin_changed|PIN ka meugantoe
 pin_off|PIN ka geupeumaté
 add_device|Tamah perangkat
+pair_lan|Jaringan lokal
 pair_device|Sambông ngon perangkat laén
 pair_show_message|Bak perangkat barô, piléh "Sambông ngon perangkat laén" lheuh nyan pindai kode nyoe.
 pair_scan_message|Bak perangkat droeneuh nyang ka tamöng, piléh "Tamah perangkat". Pindai kode jih atawa tempel disinoe.

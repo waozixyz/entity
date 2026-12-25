@@ -133,6 +133,7 @@ pin_set|PIN nastaven
 pin_changed|PIN změněn
 pin_off|PIN vypnut
 add_device|Přidat zařízení
+pair_lan|Připojte obě zařízení ke stejné místní síti.
 pair_device|Spárovat s jiným zařízením
 pair_show_message|Na novém zařízení zvolte „Spárovat s jiným zařízením“ a naskenujte tento kód.
 pair_scan_message|Na přihlášeném zařízení zvolte „Přidat zařízení“. Naskenujte jeho kód nebo ho sem vložte.

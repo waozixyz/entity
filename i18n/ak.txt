@@ -133,6 +133,7 @@ pin_set|Wɔahyɛ PIN
 pin_changed|Wɔasesa PIN
 pin_off|Wɔadum PIN
 add_device|Fa afiri ka ho
+pair_lan|Mpɔtam hɔ nɛtwɛk
 pair_device|Fa afiri foforo bɔ ho
 pair_show_message|Wɔ afiri foforo no so, paw "Fa afiri foforo bɔ ho" na hwɛ koodu yi.
 pair_scan_message|Wɔ wo afiri a woawura mu so, paw "Fa afiri ka ho". Hwɛ ne koodu anaa fa hyɛ ha.

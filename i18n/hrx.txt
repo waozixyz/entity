@@ -133,6 +133,7 @@ pin_set|PIN festgeleht
 pin_changed|PIN geännert
 pin_off|PIN ausgeschalt
 add_device|Gerät dezu tun
+pair_lan|Lokales Netzwerk
 pair_device|Mit en annre Gerät koppele
 pair_show_message|Wähl uf dem neie Gerät „Mit en annre Gerät koppele“ un scann den Code.
 pair_scan_message|Wähl uf dayn aangemellte Gerät „Gerät dezu tun“. Scann sein Code orrer klebb ne doo ein.

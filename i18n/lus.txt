@@ -133,6 +133,7 @@ pin_set|PIN siam a ni ta
 pin_changed|PIN thlak a ni ta
 pin_off|PIN off a ni ta
 add_device|Device belh rawh
+pair_lan|Tualchhung network
 pair_device|Device dang nen zawm rawh
 pair_show_message|Device thar-ah "Device dang nen zawm rawh" thlang la, he code hi scan rawh.
 pair_scan_message|I lût tawhna device-ah "Device belh rawh" thlang rawh. A code kha scan rawh emaw hetah paste rawh.

@@ -133,6 +133,7 @@ pin_set|Naitakda ang PIN
 pin_changed|Napalitan ang PIN
 pin_off|Naka-off na ang PIN
 add_device|Magdagdag ng device
+pair_lan|Lokal na network
 pair_device|Ipares sa ibang device
 pair_show_message|Sa bagong device, piliin ang "Ipares sa ibang device" at i-scan ang code na ito.
 pair_scan_message|Sa device na naka-sign in, piliin ang "Magdagdag ng device". I-scan ang code nito o i-paste dito.

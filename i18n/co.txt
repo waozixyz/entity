@@ -133,6 +133,7 @@ pin_set|PIN definitu
 pin_changed|PIN cambiatu
 pin_off|PIN disattivatu
 add_device|Aghjunghje un apparechju
+pair_lan|Rete lucale
 pair_device|Accuppià cù un altru apparechju
 pair_show_message|Nant'à u novu apparechju, sceglite «Accuppià cù un altru apparechju» è scannate stu codice.
 pair_scan_message|Nant'à u vostru apparechju cunnessu, sceglite «Aghjunghje un apparechju». Scannate u so codice o incullatelu quì.

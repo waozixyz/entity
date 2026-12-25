@@ -133,6 +133,7 @@ pin_set|Tau teeb PIN
 pin_changed|Tau hloov PIN
 pin_off|Tau kaw PIN
 add_device|Ntxiv ib lub cuab yeej
+pair_lan|Kev sib txuas hauv zos
 pair_device|Txuas nrog lwm lub cuab yeej
 pair_show_message|Ntawm lub cuab yeej tshiab, xaiv "Txuas nrog lwm lub cuab yeej" thiab luam theej tus lej no.
 pair_scan_message|Ntawm koj lub cuab yeej uas nkag lawm, xaiv "Ntxiv ib lub cuab yeej". Luam theej nws tus lej los yog muab tso rau ntawm no.

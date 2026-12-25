@@ -9,8 +9,7 @@ import type {
 
 export const signedInAccount = signal(""),
   accountTemporary = signal(false),
-  /** The account made after a deletion: nothing of it reaches a server until the
-   * person signs in or creates an account. */
+  /** A LAN import or a temporary account made after deletion stays local. */
   accountLocal = signal(false);
 
 export interface TemporaryJoin {

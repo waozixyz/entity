@@ -133,6 +133,7 @@ pin_set|PIN eteekeddwawo
 pin_changed|PIN ekyusiddwa
 pin_off|PIN eggyiddwako
 add_device|Yongerako ekyuma
+pair_lan|Omukutu gw’omu kitundu
 pair_device|Gatta n'ekyuma ekirala
 pair_show_message|Ku kyuma ekipya, londa "Gatta n'ekyuma ekirala" olwo sikaana koodi eno.
 pair_scan_message|Ku kyuma kyo ekiyingidde, londa "Yongerako ekyuma". Sikaana koodi yaakyo oba giteeke wano.

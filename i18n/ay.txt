@@ -133,6 +133,7 @@ pin_set|PIN uchatawa
 pin_changed|PIN mayjt’ayatawa
 pin_off|PIN jiwt’ayatawa
 add_device|Aparato yapxataña
+pair_lan|Uka pachpa red local
 pair_device|Yaqha aparatomp mayachaña
 pair_show_message|Machaq aparatona, "Yaqha aparatomp mayachaña" ajllim, ukat aka código escaneam.
 pair_scan_message|Mantat aparatomana, "Aparato yapxataña" ajllim. Códigop escaneam jan ukax akar uchant'am.

@@ -133,6 +133,7 @@ pin_set|PIN configurado
 pin_changed|PIN cambiado
 pin_off|PIN desactivado
 add_device|Añadir un dispositivo
+pair_lan|Conecta ambos dispositivos a la misma red local.
 pair_device|Vincular con otro dispositivo
 pair_show_message|En el dispositivo nuevo, elige «Vincular con otro dispositivo» y escanea este código.
 pair_scan_message|En tu dispositivo con sesión iniciada, elige «Añadir un dispositivo». Escanea su código o pégalo aquí.

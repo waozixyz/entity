@@ -133,6 +133,7 @@ pin_set|PIN oñemoĩma
 pin_changed|PIN oñemoambuéma
 pin_off|PIN oñemboguéma
 add_device|Embojoapy mba’e’oka
+pair_lan|Ñanduti upepegua
 pair_device|Embojoaju ambue mba’e’oka ndive
 pair_show_message|Mba’e’oka pyahúpe, eiporavo "Embojoaju ambue mba’e’oka ndive" ha ehecha ko código.
 pair_scan_message|Mba’e’oka reikehápe, eiporavo "Embojoapy mba’e’oka". Ehecha ichódigo térã emboja ko’ápe.

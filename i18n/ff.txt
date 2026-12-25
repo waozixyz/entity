@@ -133,6 +133,7 @@ pin_set|PIN teeltinaama
 pin_changed|PIN waylaama
 pin_off|PIN ñifaama
 add_device|Ɓeydu kaɓirgol
+pair_lan|Laylaytol nokkuure
 pair_device|Jokkondir e kaɓirgol goɗngol
 pair_show_message|E kaɓirgol kesol, suɓo "Jokkondir e kaɓirgol goɗngol" ngol ƴeewto kod ngoo.
 pair_scan_message|E kaɓirgol maa naatngol, suɓo "Ɓeydu kaɓirgol". Ƴeewto kod mayre walla wattu ɗoo.

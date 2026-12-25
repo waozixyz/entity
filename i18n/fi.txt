@@ -133,6 +133,7 @@ pin_set|PIN-koodi asetettu
 pin_changed|PIN-koodi vaihdettu
 pin_off|PIN-koodi poistettu käytöstä
 add_device|Lisää laite
+pair_lan|Lähiverkko
 pair_device|Muodosta pari toisen laitteen kanssa
 pair_show_message|Valitse uudella laitteella ”Muodosta pari toisen laitteen kanssa” ja skannaa tämä koodi.
 pair_scan_message|Valitse kirjautuneella laitteellasi ”Lisää laite”. Skannaa sen koodi tai liitä se tähän.

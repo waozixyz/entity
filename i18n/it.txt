@@ -133,6 +133,7 @@ pin_set|PIN impostato
 pin_changed|PIN cambiato
 pin_off|PIN disattivato
 add_device|Aggiungi un dispositivo
+pair_lan|Rete locale
 pair_device|Associa a un altro dispositivo
 pair_show_message|Sul nuovo dispositivo, scegli «Associa a un altro dispositivo» e scansiona questo codice.
 pair_scan_message|Sul dispositivo con accesso effettuato, scegli «Aggiungi un dispositivo». Scansiona il suo codice o incollalo qui.

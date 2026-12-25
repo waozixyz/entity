@@ -133,6 +133,7 @@ pin_set|PIN udah diatur
 pin_changed|PIN udah diganti
 pin_off|PIN udah dimatiin
 add_device|Tambahin perangkat
+pair_lan|Jaringan lokal
 pair_device|Sambungin ama perangkat laen
 pair_show_message|Di perangkat baru, pilih "Sambungin ama perangkat laen" terus pindai kode ini.
 pair_scan_message|Di perangkat lu yang udah masuk, pilih "Tambahin perangkat". Pindai kodenya atawa tempel di sini.

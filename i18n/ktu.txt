@@ -133,6 +133,7 @@ pin_set|Bo me tula PIN
 pin_changed|Bo me soba PIN
 pin_off|Bo me zima PIN
 add_device|Yika aparele
+pair_lan|Réseau ya bwala
 pair_device|Kuwakanisa ti aparele yankaka
 pair_show_message|Na aparele ya mpa, pona "Kuwakanisa ti aparele yankaka" ebuna tala kode yai.
 pair_scan_message|Na aparele na nge yina me kota, pona "Yika aparele". Tala kode na yo to tula yo awa.

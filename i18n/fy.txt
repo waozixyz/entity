@@ -133,6 +133,7 @@ pin_set|PIN ynsteld
 pin_changed|PIN wizige
 pin_off|PIN útset
 add_device|Apparaat tafoegje
+pair_lan|Lokaal netwurk
 pair_device|Keppelje mei in oar apparaat
 pair_show_message|Kies op it nije apparaat "Keppelje mei in oar apparaat" en scan dizze koade.
 pair_scan_message|Kies op dyn oanmelde apparaat "Apparaat tafoegje". Scan de koade dêrfan of plak him hjir.

@@ -133,6 +133,7 @@ pin_set|Ua hoʻonoho ʻia ka PIN
 pin_changed|Ua hoʻololi ʻia ka PIN
 pin_off|Ua hoʻopio ʻia ka PIN
 add_device|Hoʻohui i hāmeʻa
+pair_lan|Pūnaewele kūloko
 pair_device|Hoʻopili me kekahi hāmeʻa ʻē aʻe
 pair_show_message|Ma ka hāmeʻa hou, e koho i "Hoʻopili me kekahi hāmeʻa ʻē aʻe" a e kāpana i kēia helu.
 pair_scan_message|Ma kāu hāmeʻa i komo ʻia, e koho i "Hoʻohui i hāmeʻa". E kāpana i kona helu a i ʻole e hoʻopili ma ʻaneʻi.

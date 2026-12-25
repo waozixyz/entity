@@ -133,6 +133,7 @@ pin_set|PIN termenet
 pin_changed|PIN kemmet
 pin_off|PIN lazhet
 add_device|Ouzhpennañ ur benveg
+pair_lan|Rouedad lec'hel
 pair_device|Koublañ gant ur benveg all
 pair_show_message|War ar benveg nevez, dibabit «Koublañ gant ur benveg all» ha skanit ar c'hod-mañ.
 pair_scan_message|War ho penveg kevreet, dibabit «Ouzhpennañ ur benveg». Skanit e god pe pegit anezhañ amañ.
