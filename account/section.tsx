@@ -27,6 +27,7 @@ import {
   openPairDevice,
   pairingOffered,
   openSignIn,
+  pairedUnknown,
   askDeleted,
   openDeleteAccount,
   openSignOut,
@@ -232,7 +233,7 @@ export function AccountSection(props: {
           <button
             className="entity-account-action"
             id="entity-connect-account"
-            when={!enrolledHere.value}
+            when={!enrolledHere.value && !pairedUnknown.value}
             disabled={busy()}
             onClick={openSignUp}
           >

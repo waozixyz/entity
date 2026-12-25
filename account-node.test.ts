@@ -38,6 +38,7 @@ import {
   pairCode,
   pairComparison,
   pairInput,
+  pairServer,
   pairState,
   submitPairCode,
   connectServer,
@@ -48,6 +49,7 @@ import {
   dismissKeyReminder,
   enrolledHere,
   offerPairing,
+  pairedUnknown,
   settingPassword,
   keyReminder,
   keyReminderOpen,
@@ -355,6 +357,51 @@ export function main(): void {
   exchange(toE, () => toE.snapshot().state === "completed", "E imports");
   const onE = e.store.read();
   check(onE.ok && onE.keys !== undefined && onE.keys.accountId === owner, "E has the account");
+  // A fresh device F pairs the same password-protected account through the
+  // app's own receiving path. The key proves the account, not its password,
+  // and pairing asks the node nothing, so F offers no password action until
+  // a sign-in proves one.
+  const toF = pairWith(d, "show", "");
+  check(toF.snapshot().code !== "" && toF.snapshot().state === "pending", "D shows a code to F");
+  const f = device();
+  use(f);
+  openPairDevice();
+  check(serverScreen.value === "pair-scan", "F scans");
+  pairInput.value = toF.snapshot().code;
+  submitPairCode();
+  check(pairServer.value === origin, "F sees which server first: " + pairServer.value);
+  submitPairCode();
+  check(errorText() === "" && pairComparison.value.length === 6, "F shows digits");
+  exchange(toF, () => toF.snapshot().state === "confirmation-ready", "D digits for F");
+  check(toF.snapshot().comparison === pairComparison.value, "same digits on D and F");
+  toF.confirm();
+  exchange(toF, () => pairState.value === "received", "F receives");
+  confirmPairing();
+  settle();
+  check(errorText() === "", "F pairing: " + errorText());
+  check(accountOwner.value === owner, "F holds the account");
+  // Pairing asks the node nothing, so F knows no password status and offers
+  // no password action: not Set a password (the node would refuse it, the
+  // account already has one) and not Change password (it might have none).
+  check(
+    !enrolledHere.value && pairedUnknown.value,
+    "a paired screen offers no password action"
+  );
+  openSignUp();
+  check(serverScreen.value === "", "Set a password stays closed");
+  // Signing in proves the password and opens the actions it backs. The
+  // account's password is "x" since A changed it.
+  form(openSignIn, origin, username, "x");
+  submitSignIn();
+  settle();
+  check(errorText() === "", "F signs in: " + errorText());
+  check(
+    enrolledHere.value && !pairedUnknown.value,
+    "a sign-in proves the password"
+  );
+  openChangePassword();
+  check(serverScreen.value === "change-password", "Change password follows");
+  serverScreen.value = "";
   // An old node keeps local state and offers no password.
   const c = device();
   use(c);

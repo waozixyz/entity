@@ -1,13 +1,20 @@
 ZIRAN ?= ../../ziran/ziran
 # Folders, session and network of its own: a test must not open the user's records.
 PRIVATE = ../../ziran/tools/private-app
+# The cache stays with the checkout; library paths come from the caller
+# environment, so nothing machine-specific is written here.
+RUN = $(PRIVATE) env XDG_CACHE_HOME=$(CURDIR)/build/test-cache \
+	PKG_CONFIG_PATH="$(PKG_CONFIG_PATH)" LD_LIBRARY_PATH="$(LD_LIBRARY_PATH)" \
+	SQLITE_HOME="$(SQLITE_HOME)" $(ZIRAN) run
 .PHONY: test
 test:
 	node --experimental-strip-types --test tests/*.test.mjs
-	$(PRIVATE) $(ZIRAN) run backup.test.ts
-	$(PRIVATE) $(ZIRAN) run encryption.test.ts
-	$(PRIVATE) $(ZIRAN) run theme.test.ts
-	$(PRIVATE) $(ZIRAN) run game-best.test.ts
+	$(RUN) backup.test.ts
+	$(RUN) password-status.test.ts
+	$(RUN) pairing-status.test.ts
+	$(RUN) encryption.test.ts
+	$(RUN) theme.test.ts
+	$(RUN) game-best.test.ts
 
 .PHONY: check
 check:

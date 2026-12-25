@@ -179,6 +179,9 @@ export const originText = signal(""),
   importServer = signal(false),
   usernameLocked = signal(false),
   enrolledHere = signal(false),
+  /** The account arrived by pairing and nothing has proved its password
+   * status: the screen offers no password action until something does. */
+  pairedUnknown = signal(false),
   /** The sign-up screen sets a password for the identity already here. */
   settingPassword = signal(false),
   exporting = signal(false),
@@ -367,6 +370,8 @@ export function connectServer(value: ServerServices) {
   // New storage: read this device's server state on the next poll.
   followedOrigin = "\n";
   enrolledNow.length = 0;
+  pairedNow.length = 0;
+  unenrolledNow.length = 0;
 }
 
 function preferredNode(): string {
@@ -449,12 +454,127 @@ function keySavedFile(owner: string): string {
   return "account-key-saved." + owner + ".json";
 }
 
+// ---- What this device knows about the account's password --------------------
+// The node stays the authority. These per-device records only choose which
+// actions the account screen offers: enrolled and unenrolled name nodes where
+// an answer arrived, paired marks an account received by pairing, whose
+// password status stays unknown here on purpose (2026-12-23): pairing asks
+// the node nothing, so until something proves one, the screen offers no
+// password action at all.
+
+/** Owners paired onto this device in this run, ahead of settled writes. */
+const pairedNow: string[] = [];
+
+function pairedFile(owner: string): string {
+  return "account-paired." + owner + ".json";
+}
+
+/** The account was received by pairing. */
+function markPaired(owner: string) {
+  const provider = services;
+  if (provider === undefined || !isHex(owner, 64)) {
+    return;
+  }
+  if (pairedNow.indexOf(owner) < 0) {
+    pairedNow.push(owner);
+  }
+  const saved = provider.storage.read(pairedFile(owner));
+  if (!saved.ok || !saved.missing) {
+    return;
+  }
+  provider.storage.writeIf(pairedFile(owner), '{"version":1}', { missing: true });
+}
+
+function arrivedByPairing(owner: string): boolean {
+  const provider = services;
+  if (provider === undefined || !isHex(owner, 64)) {
+    return false;
+  }
+  if (pairedNow.indexOf(owner) >= 0) {
+    return true;
+  }
+  const saved = provider.storage.read(pairedFile(owner));
+  return saved.ok && !saved.missing;
+}
+
+/** Nodes where a status answer said no password, in this run. */
+const unenrolledNow: string[] = [];
+
+function unenrolledFile(owner: string): string {
+  return "account-unenrolled." + owner + ".json";
+}
+
+/** The nodes recorded as password-less, from storage only. */
+function savedUnenrolled(owner: string): string[] {
+  const provider = services;
+  if (provider === undefined || !isHex(owner, 64)) {
+    return [];
+  }
+  const saved = provider.storage.read(unenrolledFile(owner));
+  if (!saved.ok || saved.missing) {
+    return [];
+  }
+  const parsed = parseJson(saved.text);
+  const list =
+    parsed.ok && isObject(parsed.value) && parsed.value.version === 1
+      ? parsed.value.origins
+      : undefined;
+  const origins: string[] = [];
+  if (Array.isArray(list)) {
+    for (let i = 0; i < list.length && origins.length < 16; i++) {
+      if (typeof list[i] === "string" && nodeOrigin(list[i] as string) !== "") {
+        origins.push(list[i] as string);
+      }
+    }
+  }
+  return origins;
+}
+
+function unenrolledOrigins(owner: string): string[] {
+  const origins = savedUnenrolled(owner);
+  // Storage settles writes later; until then a read misses them.
+  for (let i = 0; i < unenrolledNow.length; i++) {
+    const entry = unenrolledNow[i];
+    const origin = entry.slice(owner.length + 1);
+    if (entry.startsWith(owner + " ") && origins.indexOf(origin) < 0) {
+      origins.push(origin);
+    }
+  }
+  return origins;
+}
+
+/** A status answer arrived: this node has no password for the account. */
+function markUnenrolled(owner: string, origin: string) {
+  const provider = services;
+  if (provider === undefined || !isHex(owner, 64) || nodeOrigin(origin) === "") {
+    return;
+  }
+  if (unenrolledNow.indexOf(owner + " " + origin) < 0) {
+    unenrolledNow.push(owner + " " + origin);
+  }
+  const origins = savedUnenrolled(owner);
+  if (origins.indexOf(origin) >= 0) {
+    return;
+  }
+  const saved = provider.storage.read(unenrolledFile(owner));
+  if (!saved.ok) {
+    return;
+  }
+  origins.push(origin);
+  provider.storage.writeIf(
+    unenrolledFile(owner),
+    JSON.stringify({ version: 1, origins }),
+    saved.missing ? { missing: true } : { text: saved.text }
+  );
+}
+
 // ---- Password status of an imported key -------------------------------------
 // A key file proves the account, never its password. The node knows whether
 // the account has one; once the synced session is live, ask it, so the
 // account screen offers Change password instead of Set a password. A device
-// that received the account by pairing keeps asking nothing, because there
-// the answer changes nothing about what the screen offers (2026-12-23).
+// that received the account by pairing keeps asking nothing: its screen
+// offers no password action until a sign-in or an answer proves one
+// (2026-12-23).
 let passwordStatus: {
   owner: string;
   origin: string;
@@ -514,10 +634,19 @@ function pollPasswordStatus(provider: ServerServices): boolean {
     }
     pending.operation = undefined;
     if (result.state === "done" && result.status === 200) {
-      // Either answer is final on this node: with or without a password.
       const parsed = parseJson(result.body);
       if (parsed.ok && isObject(parsed.value) && parsed.value.enrolled === true) {
+        // Either answer is final on this node: with or without a password.
         markEnrolled(pending.owner, pending.origin);
+        followServer(pending.owner);
+      } else if (
+        parsed.ok &&
+        isObject(parsed.value) &&
+        parsed.value.enrolled === false
+      ) {
+        // Only an explicit answer records the node as password-less; a
+        // malformed reply proves nothing.
+        markUnenrolled(pending.owner, pending.origin);
         followServer(pending.owner);
       }
       dropPasswordStatus(provider);
@@ -607,6 +736,13 @@ export function followServer(owner: string) {
   const origin = preferredNode();
   enrolledHere.value =
     owner !== "" && origin !== "" && enrolledOrigins(owner).indexOf(origin) >= 0;
+  // A paired arrival proves nothing about the password; an answer or a
+  // sign-in does, and then the normal actions follow.
+  pairedUnknown.value =
+    owner !== "" &&
+    !enrolledHere.value &&
+    arrivedByPairing(owner) &&
+    unenrolledOrigins(owner).indexOf(origin) < 0;
   followPin(owner);
 }
 
@@ -714,11 +850,16 @@ export function openSignIn() {
 }
 
 export function openSignUp() {
+  if (accountOwner.value !== "" && pairedUnknown.value) {
+    // The account arrived by pairing and its password status is unknown
+    // here: the screen offers no password action until something proves one.
+    return;
+  }
   if (!open("sign-up")) {
     return;
   }
-  originText.value = preferredNode();
   const owner = session === undefined ? "" : session.owner;
+  originText.value = preferredNode();
   const alias = owner === "" ? "" : knownAlias(owner);
   nameText.value = alias;
   usernameLocked.value = alias !== "";
@@ -2016,7 +2157,13 @@ export function confirmImport() {
 // A confirmed key from a file or another device: it continues a password
 // sign-in, or becomes this device's account. It syncs first with `node`, which
 // a known account only moves to when the person `chose` it.
-function useKey(key: Recovery, node: string, chose: boolean, localOnly = false) {
+function useKey(
+  key: Recovery,
+  node: string,
+  chose: boolean,
+  localOnly = false,
+  arrived = false
+) {
   const selected = session;
   if (selected === undefined) {
     return;
@@ -2053,6 +2200,11 @@ function useKey(key: Recovery, node: string, chose: boolean, localOnly = false) 
       }
       if (fromFile) {
         markKeySaved(key.keys.accountId);
+      }
+      // A paired arrival proves nothing about the password; imports that
+      // chose a node ask it instead.
+      if (arrived) {
+        markPaired(key.keys.accountId);
       }
       signedInNotice(key.keys.accountId, typedName);
       // The import or restore chose a node; learn whether the account has a
@@ -2385,7 +2537,7 @@ function showPairing(snapshot: PairingSnapshot): boolean {
   paired = undefined;
   if (key !== undefined) {
     opened = key;
-    useKey(key, pairedNode, false, pairDirect.value);
+    useKey(key, pairedNode, false, pairDirect.value, true);
   }
   return true;
 }

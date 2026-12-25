@@ -36,12 +36,19 @@ unshare -rn sh -c '
       tries=$((tries + 1))
       if [ "$tries" -gt 100 ]; then
         echo "node on $port did not start" >&2
-        tail -20 "$work/current/log" "$work/old/log" >&2
+        tail -n 20 "$work/current/log" "$work/old/log" >&2
         exit 1
       fi
       sleep 0.1
     done
   done
   cd "$entity"
-  ../../ziran/tools/private-app --same-network "$ziran" run account-node.test.ts
+  # The cache stays with the checkout; local library paths come from the
+  # caller environment so nothing machine-specific is written here.
+  ../../ziran/tools/private-app --same-network env \
+    XDG_CACHE_HOME="$entity/build/test-cache" \
+    PKG_CONFIG_PATH="${PKG_CONFIG_PATH:-}" \
+    LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+    SQLITE_HOME="${SQLITE_HOME:-}" \
+    "$ziran" run account-node.test.ts
 ' sh "$mesh" "$entity" "$work" "$ziran"
