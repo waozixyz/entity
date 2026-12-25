@@ -12,10 +12,8 @@ import {
   offerDirectPairing,
   offerPairing
 } from "./account/server";
-import { startPairing } from "./account/pairing/api";
+import { relayPairing } from "./account/pairing/api";
 import { readLanPairingCode, startLanPairing } from "./account/pairing/lan";
-import { boundTransport } from "./account/pairing/bound";
-import { parseCode } from "./account/pairing/protocol";
 import type { ScanStatus } from "./account/server";
 import { Platform } from "react-native";
 import * as camera from "ziran/camera/camera";
@@ -30,7 +28,7 @@ import { copyPicture } from "./pictures/choice";
 const appearance = profileTheme();
 const frameAccounts = startStandaloneAccounts();
 // The standalone app offers relay pairing independently of local pairing.
-offerPairing({ start: startPairing, bound: boundTransport, parse: parseCode });
+offerPairing(relayPairing());
 // Without a node, both devices only need the same local network. A browser
 // cannot listen on it, and ziran/server does not run on Windows.
 if (Platform.OS !== "web" && Platform.OS !== "windows") {
@@ -39,8 +37,7 @@ if (Platform.OS !== "web" && Platform.OS !== "windows") {
     parse: readLanPairingCode
   });
 }
-// Only the Entity app ships the camera; hosts that embed Entity pair by
-// pasting the code.
+// The host owns camera access and QR decoding.
 function scanStatus(status: camera.Status): ScanStatus {
   return {
     state: status.state,

@@ -21,16 +21,22 @@ import {
   confirmPairing,
   enrolledHere,
   followServer,
-  offerPairing,
+  backFromPairing,
+  pairingOffered,
+  directPairingOffered,
   openPairDevice,
   openSignUp,
   pairedUnknown,
   pairInput,
+  pairServer,
+  pairState,
   pollServer,
   queuePasswordStatus,
   serverScreen,
   submitPairCode
 } from "./account/server";
+import { connectPairingScanner, observeAccounts, offerPairing } from "./profile/api";
+import { relayPairing } from "./account/pairing/api";
 import type { ServerServices } from "./account/server";
 
 // A device that received its account by pairing asks the node nothing about
@@ -133,14 +139,6 @@ function fakeProtocol(options: PairingOptions): PairingOperation {
     cancel: snap
   };
 }
-offerPairing({
-  start: (options: PairingOptions): PairingOperation => fakeProtocol(options),
-  bound: (): Transport => transport,
-  parse: (text: string) =>
-    text === "pair-code"
-      ? { id: "1", commitment: "c", sends: true, server: origin }
-      : undefined
-});
 
 const provider = {
   storage,
@@ -154,7 +152,6 @@ const provider = {
 } as unknown as ServerServices;
 connectAccounts(accountStore(storage, keys));
 connectServer(provider);
-profile.value = { ...profile.value, nodes: [origin], preferred: 0 };
 
 function pump(times = 3): void {
   for (let i = 0; i < times; i++) {
@@ -181,6 +178,69 @@ function settleWrite(write: { done: () => boolean; failed: () => boolean } | und
   }
 }
 
+// A simulated restart discards the in-memory status. Wait for its durable
+// record just as we wait for account selection and removal.
+function waitForRecord(name: string): void {
+  const deadline = Date.now() + 10000;
+  while (Date.now() < deadline) {
+    const saved = storage.read(name);
+    if (saved.ok && !saved.missing) return;
+    pump(1);
+  }
+  throw new Error("record did not settle: " + name);
+}
+
+// Registration must not open the host camera or start a relay request.
+let opens = 0;
+let closes = 0;
+let frame = 0;
+let observed = "";
+observeAccounts((owner, status) => {
+  if (status === "ok") observed = owner;
+});
+const otherNode = "http://127.0.0.1:8931";
+const invitation = "inbe-link:2:" + "a".repeat(32) + ":" + "b".repeat(64) + ":s:" + otherNode;
+const live = () => ({
+  state: "live",
+  reason: "",
+  frame: ++frame,
+  preview: undefined,
+  luma: { __ziranImage: 1 }
+});
+const initialRequests = requests.length;
+offerPairing(relayPairing());
+connectPairingScanner({
+  open: () => {
+    opens++;
+    return live();
+  },
+  poll: live,
+  close: () => {
+    closes++;
+  },
+  settings: live,
+  decode: () => invitation
+});
+check(flag(pairingOffered) && !flag(directPairingOffered), "relay opt-in is independent");
+check(!opens && !closes && requests.length === initialRequests, "registration is idle");
+openPairDevice();
+check(opens === 1, "the user opened the scanner");
+pump(3);
+check(text(pairServer) === otherNode && text(pairInput) === invitation, "ask before using a new relay");
+check(closes === 1 && requests.length === initialRequests, "scan stops before relay consent");
+backFromPairing();
+check(closes === 1 && requests.length === initialRequests, "cancel closes without relay I/O");
+check(text(accountOwner) === "", "no account selected without confirmation");
+offerPairing({
+  start: (options: PairingOptions): PairingOperation => fakeProtocol(options),
+  bound: (): Transport => transport,
+  parse: (text: string) =>
+    text === "pair-code"
+      ? { id: "1", commitment: "c", sends: true, server: origin }
+      : undefined
+});
+
+profile.value = { ...profile.value, nodes: [origin], preferred: 0 };
 // 1. A fresh device pairs a password-protected account. The arrival itself
 //    asks the node for nothing, and the screen offers no password action.
 openPairDevice();
@@ -189,10 +249,12 @@ const before = requests.length;
 check(flag(pairedUnknown) === false, "nothing is known about a guest");
 pairInput.value = "pair-code";
 submitPairCode();
+check(text(pairState) === "confirmation-ready", "pasted code reaches confirmation");
 pump(2);
 check(requests.length === before, "the exchange itself sends nothing");
 confirmPairing(); // The digits matched: the account arrives.
 settle();
+check(observed === one, "Profile observer received the confirmed account");
 check(text(accountOwner) === one, "the paired account is selected");
 check(text(signedInAccount) === one, "the paired screen is signed in, no Sign in");
 check(requests.length === before, "pairing asks the node nothing");
@@ -202,6 +264,7 @@ openSignUp();
 check(text(serverScreen) === "", "Set a password stays closed");
 
 // 2. The paired arrival survives an app restart.
+waitForRecord("account-paired." + one + ".json");
 connectServer(provider);
 pump(3);
 check(text(accountOwner) === one, "still selected");
@@ -228,6 +291,7 @@ check(flag(pairedUnknown) === false, "the answer ends the unknown");
 openSignUp();
 check(text(serverScreen) === "sign-up", "Set a password follows the answer");
 serverScreen.value = "";
+waitForRecord("account-unenrolled." + one + ".json");
 scripted = undefined;
 provider.session.value = undefined;
 connectServer(provider);

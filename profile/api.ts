@@ -1,4 +1,9 @@
-import { offerDirectPairing as registerDirectPairing } from "../account/server";
+import {
+  connectPairingScanner as registerScanner,
+  offerDirectPairing as registerDirectPairing,
+  offerPairing as registerPairing
+} from "../account/server";
+export type { PairingProtocol, PairingScanner, ScanStatus } from "../account/server";
 import { AccountSection as Account } from "../account/section";
 import { accountOrigin as origin } from "../account/origin";
 import { accountUsername as username } from "../account/known";
@@ -53,6 +58,8 @@ export type { ProfileDewOptions } from "../screens/native-profile";
 
 // One compiled library keeps account and profile signals shared by all consumers.
 export const AccountSection = Account;
+export const offerPairing = registerPairing;
+export const connectPairingScanner = registerScanner;
 export const offerDirectPairing = registerDirectPairing;
 export const startStandaloneAccounts = start;
 export const standaloneAccountsDue = startedDue;

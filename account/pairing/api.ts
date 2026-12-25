@@ -21,6 +21,12 @@ import {
   lanOrigin,
 } from "./protocol";
 import type { LinkKeys } from "./protocol";
+import { boundTransport } from "./bound";
+
+/** Pass to Profile's offerPairing at startup. Registration does no I/O. */
+export function relayPairing() {
+  return { start: startPairing, bound: boundTransport, parse: parseCode };
+}
 
 export interface PairingOptions {
   mode: "show" | "scan";
