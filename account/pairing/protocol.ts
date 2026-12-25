@@ -40,6 +40,34 @@ export function hex(value: string, size: number): boolean {
 export function serverValid(server: string): boolean {
   return server.length > 0 && server.length <= 511 && nodeOrigin(server) !== "";
 }
+/** Whether TEXT is the address in a code of a direct pairing: a private IPv4
+ * address and a port, spelled in one way only. `serverValid` never accepts it. */
+export function lanOrigin(text: string): boolean {
+  if (text.length > 28 || text.slice(0, 7) !== "http://") return false;
+  const parts: number[] = [];
+  let value = -1;
+  for (let i = 7; i <= text.length; i++) {
+    const digit = i < text.length ? text.charCodeAt(i) - 48 : -1;
+    if (digit >= 0 && digit <= 9) {
+      if (value === 0) return false;
+      value = value < 0 ? digit : value * 10 + digit;
+      continue;
+    }
+    const end =
+      parts.length === 4 ? "" : parts.length === 3 ? ":" : ".";
+    if (value < 0 || parts.length > 4 || text.slice(i, i + 1) !== end)
+      return false;
+    parts.push(value);
+    value = -1;
+  }
+  if (parts.length !== 5 || parts[4] < 1 || parts[4] > 65535) return false;
+  for (let i = 0; i < 4; i++) if (parts[i] > 255) return false;
+  return (
+    parts[0] === 10 ||
+    (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) ||
+    (parts[0] === 192 && parts[1] === 168)
+  );
+}
 function bytes(value: string): number[] {
   const result = decodeHex(value);
   if (result === undefined) throw new Error("invalid-bytes");
@@ -86,7 +114,8 @@ export function codeText(
   sends: boolean,
   server: string,
 ): string {
-  if (!hex(id, 32) || !serverValid(server)) throw new Error("invalid-code");
+  if (!hex(id, 32) || (!serverValid(server) && !lanOrigin(server)))
+    throw new Error("invalid-code");
   return (
     "inbe-link:2:" +
     id +
@@ -98,7 +127,7 @@ export function codeText(
     server
   );
 }
-export function parseCode(text: string): LinkCode | undefined {
+function readCode(text: string): LinkCode | undefined {
   if (text.length > 640 || text.slice(0, 12) !== "inbe-link:2:")
     return undefined;
   if (text[44] !== ":" || text[109] !== ":" || text[111] !== ":")
@@ -110,11 +139,20 @@ export function parseCode(text: string): LinkCode | undefined {
   if (
     !hex(id, 32) ||
     !hex(key, 64) ||
-    (mode !== "s" && mode !== "r") ||
-    !serverValid(server)
+    (mode !== "s" && mode !== "r")
   )
     return undefined;
   return { id, commitment: key, sends: mode === "s", server };
+}
+/** A code that a node relays. */
+export function parseCode(text: string): LinkCode | undefined {
+  const code = readCode(text);
+  return code !== undefined && serverValid(code.server) ? code : undefined;
+}
+/** A code of a device that is paired directly; its `server` is that device. */
+export function parseLanCode(text: string): LinkCode | undefined {
+  const code = readCode(text);
+  return code !== undefined && lanOrigin(code.server) ? code : undefined;
 }
 export function readBundle(value: string, expected?: string): boolean {
   return (
@@ -160,7 +198,7 @@ export function sealAccount(
   receiver: string,
   shows: boolean,
 ): string {
-  if (!readBundle(receiver) || !serverValid(server))
+  if (!readBundle(receiver) || (server !== "" && !serverValid(server)))
     throw new Error("invalid-peer");
   const context = encodeUtf8(recovery.context),
     address = encodeUtf8(server);

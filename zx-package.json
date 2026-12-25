@@ -11,6 +11,14 @@
       "source": "account/pairing/api.ts",
       "kind": "library"
     },
+    "lan-pairing": {
+      "source": "account/pairing/lan.ts",
+      "kind": "library"
+    },
+    "core-link": {
+      "source": "account/pairing/core.ts",
+      "kind": "library"
+    },
     "wallet-funding": {
       "source": "profile/walt-funding.tsx",
       "file": "build/wallet-funding.zx",

@@ -1,5 +1,5 @@
 // Importing this entry performs no discovery, HTTP, account selection or sync.
-import type { AccountStore, AccountOperation } from "../store";
+import type { AccountStore, AccountOperation, Selection } from "../store";
 import type { KeyProvider, AccountKeys } from "ziran/mesh/keys";
 import type { Recovery } from "ziran/mesh/recovery";
 import type { Transport } from "ziran/mesh/login";
@@ -12,11 +12,13 @@ import {
   commitment,
   codeText,
   parseCode,
+  parseLanCode,
   readBundle,
   confirmation,
   sealAccount,
   openAccount,
   serverValid,
+  lanOrigin,
 } from "./protocol";
 import type { LinkKeys } from "./protocol";
 
@@ -32,6 +34,9 @@ export interface PairingOptions {
   // then selects it itself, as after a key file, so the receiving device may
   // already have another account selected. Returning false fails the exchange.
   deliver?: (recovery: Recovery) => boolean;
+  // Set by startLanPairing only: origin is the showing device, not a node. The
+  // sealed account then names no node, and both directions compare digits.
+  lan?: boolean;
 }
 export interface PairingSnapshot {
   state:
@@ -81,12 +86,17 @@ export function startPairing(
   let transferId = 0;
   let pending: Recovery | undefined, importing: AccountOperation | undefined;
   let fetchPeer = false;
+  const lan = options.lan === true;
   function clock(): number {
     const value = options.now();
     if (!Number.isFinite(value) || (lastNow !== undefined && value < lastNow))
       throw new Error("invalid-clock");
     lastNow = value;
     return value;
+  }
+  // A selected account whose device PIN was not entered reads like no account.
+  function locked(read: { locked?: string }): boolean {
+    return read.locked !== undefined && read.locked !== "";
   }
   function snapshot(): PairingSnapshot {
     return { state, role, code, comparison, error };
@@ -119,6 +129,7 @@ export function startPairing(
     const read = options.store.read();
     return (
       read.ok &&
+      !(lan && locked(read)) &&
       (read.keys === undefined ? "" : read.keys.accountId) === owner &&
       read.context === initialContext
     );
@@ -163,7 +174,7 @@ export function startPairing(
       "seal",
       sealAccount(
         { keys: read.keys, context: read.context },
-        options.origin,
+        lan ? "" : options.origin,
         id,
         keys,
         peer,
@@ -221,6 +232,11 @@ export function startPairing(
       options.keys,
       expected,
     ).recovery;
+    if (lan && shows)
+      comparison = confirmation(
+        commitment(bundle(keys)),
+        response.data.slice(0, 64),
+      );
     forget(keys);
     keys = undefined;
     state = "received";
@@ -240,18 +256,20 @@ export function startPairing(
       !options.current() ||
       !options.store.ready() ||
       options.store.failed() ||
-      !serverValid(options.origin)
+      !(lan ? lanOrigin(options.origin) : serverValid(options.origin))
     )
       throw new Error("unavailable");
     const read = options.store.read();
     if (!read.ok) throw new Error("account");
+    if (lan && locked(read)) throw new Error("account-locked");
     owner = read.keys === undefined ? "" : read.keys.accountId;
     initialContext = read.context;
     if (shows) {
       sends = owner !== "";
       id = newId();
     } else {
-      const scanned = parseCode(options.code === undefined ? "" : options.code);
+      const text = options.code === undefined ? "" : options.code;
+      const scanned = lan ? parseLanCode(text) : parseCode(text);
       if (scanned === undefined || scanned.server !== options.origin)
         throw new Error("invalid-code");
       id = scanned.id;
@@ -260,7 +278,9 @@ export function startPairing(
     }
     role = shows === sends ? "sender" : "receiver";
     if (
-      (role === "receiver" && owner !== "" && options.deliver === undefined) ||
+      (role === "receiver" &&
+        owner !== "" &&
+        (lan || options.deliver === undefined)) ||
       (role === "sender" && owner === "")
     )
       throw new Error("account-state");
@@ -272,6 +292,8 @@ export function startPairing(
       comparison = confirmation(expected as string, bundle(keys));
       send("put", bundle(keys));
     } else {
+      if (lan)
+        comparison = confirmation(expected as string, keys.publicKey);
       state = "confirmation-ready";
     }
   });
@@ -341,12 +363,15 @@ export function startPairing(
             state = "completed";
             return;
           }
-          importing = options.store.select(pending.keys, {
+          const choice: Selection = {
             expectedOwner: "",
             keepProfile: true,
             created: false,
             context: pending.context,
-          });
+          };
+          // Without a node there is no permission to sync with one either.
+          if (lan) choice.localOnly = true;
+          importing = options.store.select(pending.keys, choice);
           pending = undefined;
           state = "pending";
         } else if (state === "confirmation-ready" && role === "sender") {

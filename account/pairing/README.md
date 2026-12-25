@@ -40,12 +40,68 @@ After explicit receiver confirmation starts storage selection, that transaction
 must finish; cancellation cannot undo it. Keys held in byte arrays are cleansed;
 JavaScript/native binding strings have no guaranteed in-place erasure.
 
-Verification is offline and synthetic:
+## Directly on a local network
+
+`waozi/entity/lan-pairing` (`lan.ts`) pairs two devices on one Wi-Fi or Ethernet
+network without a node. The device that shows the code keeps the mailbox in its
+own memory (`mailbox.ts`) and listens with `ziran/server`; the other one connects
+with `ziran/websocket`. The app hands in both modules, so an app without LAN
+pairing ships neither:
+
+```ts
+import * as server from "ziran/server/server";
+import * as socket from "ziran/websocket/websocket";
+import { startLanPairing } from "waozi/entity/lan-pairing";
+
+const pairing = startLanPairing(
+  { mode: "show", store, keys, now, current },
+  { server, socket },
+);
+```
+
+Call `poll()` every 100-250 ms until `state` is final and `open` is false. The
+showing device answers only there. `dispose()` closes everything at once.
+
+The code, the sealed account and the put/get/close messages are those of
+`inbe-link:2`, with these differences:
+
+- The address in the code is a private IPv4 address and a port. `startPairing`
+  refuses such a code, and `startLanPairing` refuses the code of a node.
+- Both directions show six digits on both devices. When the empty device shows
+  the code, its digits come from its own keys in the code and the sender's key,
+  through the same hash, and appear with `received`.
+- The sealed account names no node, and the import sets `localOnly`: the account
+  does not sync until the person allows a node. With `deliver`, the host has to do
+  that itself.
+- A receiver that has an account selected is refused, also with `deliver`, and so
+  is a device whose PIN was not entered.
+- `completed` of a sender that shows the code means that the other device
+  collected the account. Until then it can still be withdrawn.
+
+The listener takes connections only from its own subnet and closes with the
+pairing: after the end, after 590 seconds, or when the account, the clock or the
+network changes. It closes only while `poll()` is called. A connection has to
+send the ID of the code within 10 seconds, the first one that does is the only
+one served, and requests from web pages are refused.
+
+The connection itself is not encrypted. Others on the network can see that two
+devices pair, and the ID of the link, but neither the account nor its number.
+The digits protect against a device that changes messages on the way, as long as
+it has not seen the code: with a photo of the code it could look for keys that
+give the same digits. So the code belongs on the screen only while pairing.
+
+## Verification
+
+All tests are synthetic and offline:
 
 ```
-node --test tests/pairing.test.mjs
+node --test tests/pairing.test.mjs tests/lan-pairing.test.mjs
 ../../ziran/tools/private-app ../../ziran/ziran run tests/pairing-native.ts
+make check-lan-pairing
 ```
+
+`check-lan-pairing` pairs two processes with real storage, keys and sockets in
+two private network namespaces, and reads what went over the cable between them.
 
 The Node suite injects the SDK's installed Noble implementations and an in-memory
 mailbox, tests both confirmation directions and decodes the wire with an

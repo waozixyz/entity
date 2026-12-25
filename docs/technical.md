@@ -205,6 +205,10 @@ device vault every entry there is sealed under the device key.
   At account entry it may name any node: one this device doesn't use yet is shown
   first and contacted only after a second Continue. `account/pairing/bound.ts` limits
   the relay transport to that origin.
+- **Pair without a node.** `account/pairing/lan.ts` pairs two devices directly on one
+  local network, with the same digits and confirmations. A host offers it with
+  `offerDirectPairing`; the account it brings stays on the device until the person
+  allows a node. See [local device pairing](../account/pairing/README.md).
 - **Key import and export.** Export opens the native save picker directly
   with the released unencrypted `account-key-v1` recovery document. Import reads
   every format `account/key-file.ts` knows: plain `account-key-v1` and
