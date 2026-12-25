@@ -25,7 +25,7 @@ import { startPairing } from "./account/pairing/api";
 import { boundTransport } from "./account/pairing/bound";
 import { parseCode } from "./account/pairing/protocol";
 import type { PairingOperation } from "./account/pairing/api";
-import type { DirectPairingSnapshot } from "./account/server";
+import type { LanPairingSnapshot } from "./account/pairing/lan";
 import { keyFileKind, openKeyFile } from "./account/key-file";
 import { keyFormats } from "./tests/key-formats";
 import type { AccountChange, AccountStore } from "./account/store";
@@ -1955,21 +1955,22 @@ function pairWithCamera(owner: AccountKeys) {
 
 // Exercise the controller independently of the socket provider. This fixture
 // hands over a synthetic recovery only on the receiving device's confirmation.
-let directStarts = 0;
+let directStarts = 0, directDisposed = false;
 function offerTestPairing(owner: AccountKeys) {
   offerDirectPairing({
     parse: (text) => text === "fixture" ? { sends: true } : undefined,
     start: (options) => {
       directStarts++;
       const sending = options.mode === "show";
-      const result: DirectPairingSnapshot = {
-        open: true,
+      const result: LanPairingSnapshot = {
+        address: "", expiresAt: node.time + 590, open: true,
         role: sending ? "sender" : "receiver",
         state: sending ? "confirmation-ready" : "received",
         comparison: "381024", code: sending ? "fixture" : "", error: ""
       };
       return {
         snapshot: () => result,
+        dispose: () => { result.open = false; directDisposed = true; },
         poll: () => {
           if (result.state === "completed" || result.state === "cancelled") result.open = false;
           return result;
@@ -1998,6 +1999,11 @@ function directGuest(owner: AccountKeys) {
   pairInput.value = "fixture";
   submitPairCode();
   check(pairState.value === "received" && accountOwner.value !== owner.accountId, "approval required");
+  closeServer();
+  check(directDisposed && accountOwner.value === "", "closing releases LAN without importing");
+  openPairDirectDevice();
+  pairInput.value = "fixture";
+  submitPairCode();
   confirmPairing();
   settle();
   check(accountOwner.value === owner.accountId, "approved LAN import");

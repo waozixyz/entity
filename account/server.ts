@@ -30,6 +30,7 @@ import type { BackupOperation, Derivation } from "./encrypted/backup-operation";
 import { startOnlineBackupOpen } from "./encrypted/backup-online";
 import { keyFileKind, keyFileNeedsPassword, openKeyFile } from "./key-file";
 import type { PairingOperation, PairingOptions, PairingSnapshot } from "./pairing/api";
+import type { LanPairingOperation, LanPairingOptions, LanPairingSnapshot } from "./pairing/lan";
 import type { LinkCode } from "./pairing/protocol";
 import { accountUsername, forgetKnownAccount, rememberAccount, signedInNotice } from "./known";
 import { validPin } from "./pin";
@@ -132,17 +133,8 @@ export const keyReminder = signal(false);
  * opens, and open until dismissed. */
 export const keyReminderOpen = signal(false);
 /** Hosts opt into each transport independently. Registration does no I/O. */
-export interface DirectPairingSnapshot extends PairingSnapshot {
-  open: boolean;
-}
-
 export interface DirectPairingProtocol {
-  start: (options: Omit<PairingOptions, "origin" | "lan">) => {
-    snapshot: () => DirectPairingSnapshot;
-    poll: () => DirectPairingSnapshot;
-    confirm: () => DirectPairingSnapshot;
-    cancel: () => DirectPairingSnapshot;
-  };
+  start: (options: LanPairingOptions) => LanPairingOperation;
   parse: (text: string) => { sends: boolean } | undefined;
 }
 
@@ -258,7 +250,7 @@ let signInSubmitted: (() => void) | undefined;
 // the listener. A new attempt must not displace an earlier one during cleanup.
 const draining: PairingOperation[] = [];
 function drainDirect(active: PairingOperation, snapshot: PairingSnapshot) {
-  if ((snapshot as DirectPairingSnapshot).open) draining.push(active);
+  if ((snapshot as LanPairingSnapshot).open) draining.push(active);
 }
 
 let scanner: PairingScanner | undefined;
@@ -293,10 +285,9 @@ function stopPairing() {
   paired = undefined;
   pairRefused = false;
   if (active !== undefined) {
-    const last = active.cancel();
     if (pairDirect.value) {
-      drainDirect(active, last);
-    } else if (last.state === "cancelled") {
+      (active as LanPairingOperation).dispose();
+    } else if (active.cancel().state === "cancelled") {
       pairingClosing = active;
       closingSteps = 0;
     }
@@ -2613,7 +2604,7 @@ export function pollServer(): boolean {
     }
   }
   for (let i = draining.length - 1; i >= 0; i--) {
-    if (!(draining[i].poll() as DirectPairingSnapshot).open) draining.splice(i, 1);
+    if (!(draining[i].poll() as LanPairingSnapshot).open) draining.splice(i, 1);
   }
   if (pairingClosing !== undefined) {
     pairingClosing.poll();
