@@ -40,6 +40,7 @@ restore_name_help|Koj lub npe siv los yog tus account ID tag nrho. Ntawm lub cua
 set_password|Teeb tus password
 key_reminder|Khaws koj cov ntaub ntawv yuam sij. Lub xov tooj tshiab yuav tsum siv nws thiaj nkag tau rau tus as-qhauj no.
 close|Kaw
+continue_as|Txuas ntxiv ua %s
 signed_in_as|Nkag mus ua %s
 copied|Luam lawm
 copy_id|Luam tus ID pej xeem

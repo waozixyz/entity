@@ -40,6 +40,7 @@ restore_name_help|Jeneng panganggo utawa ID akun lengkap. Ing piranti sing isih 
 set_password|Setel tembung sandhi
 key_reminder|Simpen file kunci sampeyan. Telpon anyar butuh iku kanggo mlebu menyang akun iki.
 close|Tutup
+continue_as|Terusake minangka %s
 signed_in_as|Mlebu minangka %s
 copied|Wis disalin
 copy_id|Salin ID umum

@@ -40,6 +40,7 @@ restore_name_help|Ang iyong username o ang buong account ID. Sa device na naka-s
 set_password|Magtakda ng password
 key_reminder|I-save ang iyong key file. Kailangan ito ng bagong telepono para makapag-sign in sa account na ito.
 close|Isara
+continue_as|Magpatuloy bilang %s
 signed_in_as|Naka-sign in bilang %s
 copied|Nakopya
 copy_id|Kopyahin ang pampublikong ID

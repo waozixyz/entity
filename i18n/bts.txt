@@ -40,6 +40,7 @@ restore_name_help|Goran pangguna atap ID akun na lengkap. I piranti na lape masu
 set_password|Patugah sandi
 key_reminder|Simpan file kunci-mu. Telepon na baru porlu ai ase boi masuk hu akun on.
 close|Tutup
+continue_as|Udutkon songon %s
 signed_in_as|Domma masuk songon %s
 copied|Domma isalin
 copy_id|Salin ID publik

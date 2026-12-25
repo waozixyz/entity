@@ -40,6 +40,7 @@ restore_name_help|ユーザー名、または完全なアカウント ID。ま�
 set_password|パスワードを設定
 key_reminder|鍵ファイルを保存してください。新しい端末でこのアカウントにサインインするには、このファイルが必要です。
 close|閉じる
+continue_as|%s として続行
 signed_in_as|%s としてサインインしました
 copied|コピーしました
 copy_id|公開IDをコピー

@@ -40,6 +40,7 @@ restore_name_help|Zina na nge ya musadi to ID ya konti ya mvimba. Na kima ya nge
 set_password|Tula mot de passe
 key_reminder|Bumbisa fisye ya nsapi na nge. Telefone ya mpa ke zola yo sambu na kukota na kompte yai.
 close|Kanga
+continue_as|Landa lokola %s
 signed_in_as|Nge me kota bonso %s
 copied|Bame sala kopi
 copy_id|Sala kopi ya ID ya bantu nyonso

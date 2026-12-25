@@ -40,6 +40,7 @@ restore_name_help|Nkombo na yo ya mosaleli to ID mobimba ya compte. Na esaleli o
 set_password|Tia mot ya nzela
 key_reminder|Bomba fisyé ya fungola na yo. Telefone ya sika esengeli yango mpo na kokɔta na compte oyo.
 close|Kanga
+continue_as|Koba lokola %s
 signed_in_as|Okoti lokola %s
 copied|Esalemi kopi
 copy_id|Sala kopi ya ID ya bato nyonso

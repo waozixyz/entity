@@ -40,6 +40,7 @@ restore_name_help|Erinnya lyo ery'omukozesa oba ID ya akawunti yonna. Ku kyuma k
 set_password|Teekawo ekigambo ky’okuyita
 key_reminder|Tereka fayiro y'ekisumuluzo kyo. Essimu empya egyetaaga okuyingira mu akawunti eno.
 close|Ggalawo
+continue_as|Weeyongere nga %s
 signed_in_as|Oyingidde nga %s
 copied|Kikoppeddwa
 copy_id|Koppa ID ey'olukale

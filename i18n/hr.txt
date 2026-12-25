@@ -40,6 +40,7 @@ restore_name_help|Vaše korisničko ime ili cijeli ID računa. Na uređaju na ko
 set_password|Postavi lozinku
 key_reminder|Spremite datoteku ključa. Novi telefon je treba za prijavu na ovaj račun.
 close|Zatvori
+continue_as|Nastavi kao %s
 signed_in_as|Prijavljeni ste kao %s
 copied|Kopirano
 copy_id|Kopiraj javni ID

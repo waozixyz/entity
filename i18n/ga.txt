@@ -40,6 +40,7 @@ restore_name_help|D'ainm úsáideora nó aitheantas iomlán an chuntais. Ar ghl�
 set_password|Socraigh pasfhocal
 key_reminder|Sábháil do chomhad eochrach. Teastaíonn sé ó fhón nua chun síniú isteach sa chuntas seo.
 close|Dún
+continue_as|Lean ar aghaidh mar %s
 signed_in_as|Sínithe isteach mar %s
 copied|Cóipeáilte
 copy_id|Cóipeáil an t-aitheantas poiblí

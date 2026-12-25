@@ -40,6 +40,7 @@ restore_name_help|Rin de raan ka ID de akɔɔn ëbën. Në kä ë yïn ke ɣɔ̈
 set_password|Tɔ̈ wɛ̈t ë gël
 key_reminder|Muk file de kiir du. Telepon yam e kɔɔr ke bɛ lɔ akaunt kän.
 close|Thiök
+continue_as|Dhiɔ̈l ë %s
 signed_in_as|Ca lɔ̈ thïn cit %s
 copied|Acï kɔpi
 copy_id|Kɔpi ID de kɔc ëbën

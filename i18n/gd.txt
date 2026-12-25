@@ -40,6 +40,7 @@ restore_name_help|D' ainm-cleachdaiche no ID slàn a' chunntais. Air uidheam far
 set_password|Suidhich facal-faire
 key_reminder|Sàbhail am faidhle iuchrach agad. Feumaidh fòn ùr e gus clàradh a-steach dhan chunntas seo.
 close|Dùin
+continue_as|Lean air adhart mar %s
 signed_in_as|Air clàradh a-steach mar %s
 copied|Air a chopaigeadh
 copy_id|Dèan lethbhreac dhen ID phoblach

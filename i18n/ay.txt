@@ -40,6 +40,7 @@ restore_name_help|Apnaqiri sutima jan ukax taqpach cuenta ID. Mantataki disposit
 set_password|Contraseña uñstayaña
 key_reminder|Llave archivomaxa imaña. Machaq telefonox aka cuentar mantañatakix munarakiwa.
 close|Jist'antaña
+continue_as|%s ukham sarantaña
 signed_in_as|%s ukham mantawayxta
 copied|Copiatäxiwa
 copy_id|Taqinitak ID copiaña

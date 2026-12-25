@@ -40,6 +40,7 @@ restore_name_help|Votre nom d’utilisateur ou l’identifiant complet du compte
 set_password|Définir un mot de passe
 key_reminder|Enregistrez votre fichier de clé. Un nouveau téléphone en a besoin pour se connecter à ce compte.
 close|Fermer
+continue_as|Continuer en tant que %s
 signed_in_as|Connecté en tant que %s
 copied|Copié
 copy_id|Copier l’identifiant public

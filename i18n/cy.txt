@@ -40,6 +40,7 @@ restore_name_help|Eich enw defnyddiwr neu ID llawn y cyfrif. Ar ddyfais lle rydy
 set_password|Gosod cyfrinair
 key_reminder|Cadwch eich ffeil allwedd. Mae ffôn newydd ei hangen i fewngofnodi i'r cyfrif hwn.
 close|Cau
+continue_as|Parhau fel %s
 signed_in_as|Wedi mewngofnodi fel %s
 copied|Wedi copïo
 copy_id|Copïo'r ID cyhoeddus

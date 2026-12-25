@@ -40,6 +40,7 @@ restore_name_help|Nama pengguna lu atawa ID akun lengkap. Di perangkat yang masi
 set_password|Pasang kata sandi
 key_reminder|Simpen file kunci lu. Hape baru butuh itu buat masuk ke akun ini.
 close|Tutup
+continue_as|Lanjutin jadi %s
 signed_in_as|Udeh masuk sebagai %s
 copied|Udah disalin
 copy_id|Salin ID publik

@@ -40,6 +40,7 @@ restore_name_help|你的用户名或完整的账户 ID。在仍已登录的设�
 set_password|设置密码
 key_reminder|请保存你的密钥文件。新手机需要它才能登录此账户。
 close|关闭
+continue_as|以 %s 的身份继续
 signed_in_as|已以 %s 身份登录
 copied|已复制
 copy_id|复制公开 ID

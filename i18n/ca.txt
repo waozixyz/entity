@@ -40,6 +40,7 @@ restore_name_help|El teu nom d'usuari o l'ID complet del compte. En un dispositi
 set_password|Defineix una contrasenya
 key_reminder|Desa el teu fitxer de clau. Un telèfon nou el necessita per iniciar sessió en aquest compte.
 close|Tanca
+continue_as|Continua com a %s
 signed_in_as|Has iniciat la sessió com a %s
 copied|Copiat
 copy_id|Copia l'ID públic

@@ -40,6 +40,7 @@ restore_name_help|Aha njirimara gị ma ọ bụ ID akaụntụ zuru oke. Na ngw
 set_password|Debe okwuntughe
 key_reminder|Chekwaa faịlụ igodo gị. Ekwentị ọhụrụ chọrọ ya iji banye n'akaụntụ a.
 close|Mechie
+continue_as|Gaa n’ihu dị ka %s
 signed_in_as|Abanyela dị ka %s
 copied|Edepụtala
 copy_id|Detuo ID ọha

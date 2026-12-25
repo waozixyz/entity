@@ -40,6 +40,7 @@ restore_name_help|Käyttäjänimesi tai tilin koko tunnus. Laitteella, jolla ole
 set_password|Aseta salasana
 key_reminder|Tallenna avaintiedostosi. Uusi puhelin tarvitsee sen kirjautuakseen tälle tilille.
 close|Sulje
+continue_as|Jatka käyttäjänä %s
 signed_in_as|Kirjauduttu käyttäjänä %s
 copied|Kopioitu
 copy_id|Kopioi julkinen tunniste

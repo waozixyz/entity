@@ -40,6 +40,7 @@ restore_name_help|Dei Benutzernoome orrer die ganze Konto-ID. Uff me Gereet, wo 
 set_password|Passwort festleche
 key_reminder|Speicher tein Schlüsseldatei. En neies Telefon praucht se for in tem Konto inzuloge.
 close|Zumache
+continue_as|Als %s weidermache
 signed_in_as|Ingeloggt als %s
 copied|Kopiert
 copy_id|Effentlicha ID kopiere

@@ -40,6 +40,7 @@ restore_name_help|O teu nome de usuario ou o ID completo da conta. Nun dispositi
 set_password|Definir un contrasinal
 key_reminder|Garda o teu ficheiro de chave. Un teléfono novo precísao para iniciar sesión nesta conta.
 close|Pechar
+continue_as|Continuar como %s
 signed_in_as|Sesión iniciada como %s
 copied|Copiado
 copy_id|Copiar o ID público

@@ -40,6 +40,7 @@ restore_name_help|İstifadəçi adınız və ya tam hesab ID-si. Hələ daxil ol
 set_password|Şifrə təyin et
 key_reminder|Açar faylınızı saxlayın. Yeni telefonun bu hesaba daxil olmaq üçün ona ehtiyacı var.
 close|Bağla
+continue_as|%s kimi davam et
 signed_in_as|%s kimi daxil olundu
 copied|Kopyalandı
 copy_id|İctimai ID-ni kopyala

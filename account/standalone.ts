@@ -47,12 +47,15 @@ export function standaloneAccountsDue(): number {
   return due();
 }
 
-// Drive the returned function on each host frame until standaloneAccountsDue().
+/** Drive the returned function on each host frame until standaloneAccountsDue().
+ * Use "explicit" to offer the browser hub's default-node account only after
+ * its profile arrives. The guest must confirm before the app selects it. */
 export function startStandaloneAccounts(
   storage: RemovableDocuments = documents("entity"),
   pictureApp?: string,
   events?: ProfileEvents,
-  styleHost = pictureApp ?? "entity"
+  styleHost = pictureApp ?? "entity",
+  sharedSignIn: "automatic" | "explicit" = "automatic"
 ): () => boolean {
   setStyleHost(styleHost);
   const keys = { generate, publicKey, sign, verify };
@@ -66,7 +69,7 @@ export function startStandaloneAccounts(
   // A set PIN needs the device key to unlock; otherwise wait until it is used.
   let pinChecked = false;
   connectAccounts(accounts);
-  const pumpSharedAccounts = sharedBrowserAccounts(accounts, keys);
+  const pumpSharedAccounts = sharedBrowserAccounts(accounts, keys, undefined, undefined, sharedSignIn);
   observeAccounts((owner, status) => {
     if (status !== "ok" || session.value?.accountId !== owner) {
       session.value = undefined;

@@ -40,6 +40,7 @@ restore_name_help|Jou gebruikersnaam of die volle rekening-ID. Tik op 'n toestel
 set_password|Stel 'n wagwoord
 key_reminder|Stoor jou sleutellêer. 'n Nuwe foon het dit nodig om by hierdie rekening aan te meld.
 close|Maak toe
+continue_as|Gaan voort as %s
 signed_in_as|Aangemeld as %s
 copied|Gekopieer
 copy_id|Kopieer openbare ID

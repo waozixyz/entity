@@ -40,6 +40,7 @@ restore_name_help|Hoc'h anv implijer pe naoudi klok ar gont. War un trevnad kevr
 set_password|Termeniñ ur ger-tremen
 key_reminder|Enrollit ho restr alc'hwez. Ezhomm he deus ur pellgomzer nevez anezhañ evit kevreañ ouzh ar gont-mañ.
 close|Serriñ
+continue_as|Kenderc’hel evel %s
 signed_in_as|Kevreet evel %s
 copied|Eilet
 copy_id|Eilañ an ID foran

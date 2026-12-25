@@ -40,6 +40,7 @@ restore_name_help|Diene gebroekersnaam of 't volledig rekening-ID. Tik op e toes
 set_password|Wachtwoord instèlle
 key_reminder|Bewaar dien sleutelbestandj. 'n Nuuj telefoon heet 't nuujig um aan te melle bie dit account.
 close|Sjloete
+continue_as|Gaon wieter es %s
 signed_in_as|Aangemeld es %s
 copied|Gekopieerd
 copy_id|Kopieer ópenbaar ID

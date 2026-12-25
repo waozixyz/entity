@@ -40,6 +40,7 @@ restore_name_help|O teu nomme d'utente ò l'ID intrego do conto. Into 'n dispoxi
 set_password|Imposta 'na password
 key_reminder|Sarva o teu file da ciave. Un telefono nêuvo o n'à de bezeugno pe intrâ in sto conto.
 close|Særa
+continue_as|Continoa comme %s
 signed_in_as|Intræ comme %s
 copied|Còpiòu
 copy_id|Còpia l'ID pùblico

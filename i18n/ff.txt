@@ -40,6 +40,7 @@ restore_name_help|Innde maa kuutoroowo walla ID konte timmuɗo. E kaɓirgol ngol
 set_password|Waɗ konngol
 key_reminder|Danndu fiilde coktirgal maa. Telefon kesol ina sokli nde ngam naatde e konte ndee.
 close|Uddu
+continue_as|Jokku no %s
 signed_in_as|A naatii ko %s
 copied|Nataama
 copy_id|Natu ID peñcuɗo

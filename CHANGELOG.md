@@ -15,8 +15,8 @@
 - Links and field hints keep their readable colours when only the text size or contrast is changed.
 - On a Linux desktop filled buttons, switches and sliders have the chosen accent colour, too.
 - An account without a chosen picture starts with the same one on every new device.
-- The key of an account on a server of your own is never handed to account.waozi.xyz; only accounts on api.waozi.xyz take part in the shared sign-in.
-- A shared account that uses a server other than api.waozi.xyz is offered, with its server, instead of being taken over by itself.
+- Apps can ask guests to choose “Continue as” before signing in with a shared browser account.
+- Only accounts on api.waozi.xyz share their key with account.waozi.xyz. Other servers require confirmation.
 - Importing a key shows the server it will use; it can be changed, and nothing is sent before confirming.
 - A mistyped PIN keeps the page open and says how many attempts are left, also when exporting the key or changing the PIN.
 - Pairing a new device works with an own server too: the page shows the server from the code and contacts it only after "Continue". Enter works there.

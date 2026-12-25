@@ -40,6 +40,7 @@ restore_name_help|Nying ma itiyo kude kunoke ID pa akaunti ceke. I jamtic ma pod
 set_password|Ket lanyuth
 key_reminder|Gwok fayl mi kii peri. Simu manyen mito ie pi donjo i akaunt maeni.
 close|Ceg
+continue_as|Dhi anyim ka %s
 signed_in_as|Idonjo calu %s
 copied|Okopi
 copy_id|Kopi ID pa lwak

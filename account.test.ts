@@ -114,6 +114,8 @@ import {
 
 import {
   acceptSharedAccount,
+  dismissSharedAccount,
+  sharedAccountName,
   sharedAccountError,
   sharedAccountOwner,
   sharedBrowserAccounts
@@ -919,7 +921,7 @@ function sharedSignIn(owner: AccountKeys) {
     result: null
   };
   let clock = 1000;
-  function start(chosen: string, held: string, node = "") {
+  function start(chosen: string, held: string, node = "", explicit = false) {
     device();
     told = [];
     hub = {
@@ -958,7 +960,7 @@ function sharedSignIn(owner: AccountKeys) {
         };
       }
       return hub;
-    }, () => clock);
+    }, () => clock, explicit ? "explicit" : "automatic");
     const turns = () => {
       for (let i = 0; i < 12; i++) {
         settle();
@@ -1016,6 +1018,76 @@ function sharedSignIn(owner: AccountKeys) {
   turns();
   check(accountOwner.value === owner.accountId, "signed in when the profile arrives");
   check(sharedAccountOwner.value === "", "and the offer is gone");
+
+  // An embedded host can require consent even for the default server.
+  const publicProfile = (name: string, server = defaultNode) => JSON.stringify({
+    version: 1, owner_id: owner.accountId, name, nodes: [server], preferred: 0
+  });
+  turns = start("", "key", "", true);
+  check(!sharedAccountOwner.value && !selected(), "wait for the node before preview");
+  hub.profile = publicProfile("Mira");
+  turns();
+  check(sharedAccountName.value === "Mira" && !selected(), "only preview the guest offer");
+  dismissSharedAccount();
+  hub.profile = publicProfile("Mira updated");
+  turns();
+  acceptSharedAccount();
+  turns();
+  check(!sharedAccountOwner.value && !selected() && !asked.length, "dismissal survives a late profile");
+
+  for (const change of ["name", "node", "owner", "key", "pending", "withdraw", "logout"]) {
+    turns = start("", "key", defaultNode, true);
+    check(sharedAccountOwner.value === owner.accountId, "preview before " + change);
+    if (change === "name") hub.profile = publicProfile("Changed");
+    if (change === "node") hub.profile = publicProfile("Mira", elsewhere);
+    if (change === "owner") hub.owner = "";
+    if (change === "key") hub.key = writeRecovery({ keys: owner, context: "changed" }) as string;
+    if (change === "pending") hub.pending = true;
+    if (change === "withdraw") hub.initialized = false;
+    if (change === "logout") hub.signed_out = owner.accountId;
+    acceptSharedAccount();
+    check(!sharedAccountOwner.value, "clear stale offer on " + change);
+    turns();
+    check(!selected() && !asked.length && !told.length, "no stale confirmation on " + change);
+  }
+
+  turns = start("", "key", defaultNode, true);
+  hub.key = "";
+  hub.owner = "";
+  hub.initialized = false;
+  turns();
+  check(!sharedAccountOwner.value, "withdrawal removes the preview");
+  hub.key = key;
+  hub.owner = owner.accountId;
+  hub.initialized = true;
+  acceptSharedAccount();
+  turns();
+  check(!selected() && sharedAccountOwner.value === owner.accountId, "returning key needs a fresh click");
+  allowTemporaryAccounts(true);
+  nextTemporaryAccount();
+  allowTemporaryAccounts(false);
+  const temporary = accountOwner.value;
+  acceptSharedAccount();
+  turns();
+  check(temporary !== "" && accountTemporary.value && accountOwner.value === temporary,
+    "never replace a temporary selection");
+  check(!sharedAccountOwner.value && !told.length, "no temporary offer or share");
+
+  turns = start("", "key", defaultNode, true);
+  check(!selected() && !asked.length && !told.length, "guest makes no account request");
+  acceptSharedAccount();
+  turns();
+  check(accountOwner.value === owner.accountId && asked.join() === defaultNode, "explicit sign-in");
+  check(!sharedAccountOwner.value, "no offer after selection");
+  const other = createKeys(keys);
+  if (!other.ok) throw new Error("second shared account");
+  hub.owner = other.keys.accountId;
+  hub.key = writeRecovery({ keys: other.keys, context: "" }) as string;
+  hub.profile = JSON.stringify({ owner_id: hub.owner, nodes: [defaultNode], preferred: 0 });
+  turns();
+  acceptSharedAccount();
+  turns();
+  check(!sharedAccountOwner.value && accountOwner.value === owner.accountId, "keep the current account");
 
   // On another server it is offered with that server, never taken by itself.
   turns = start("", "key", elsewhere);
@@ -1205,9 +1277,7 @@ function deletesUnnamed() {
   device();
   allowTemporaryAccounts(true);
   settle();
-  for (let i = 0; i < 100 && accountOwner.value === ""; i++) {
-    pollAccounts();
-  }
+  nextTemporaryAccount();
   allowTemporaryAccounts(false);
   const id = accountOwner.value;
   check(id !== "" && accountTemporary.value, "account without a name");

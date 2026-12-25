@@ -40,6 +40,7 @@ restore_name_help|Nomen usoris tuum aut ID rationis integrum. In instrumento ubi
 set_password|Password constituere
 key_reminder|Serva plicam clavis tuae. Novum telephonum ea eget ut in hanc rationem intret.
 close|Claude
+continue_as|Perge ut %s
 signed_in_as|Inisti ut %s
 copied|Exscriptum
 copy_id|Identificatorium publicum exscribere

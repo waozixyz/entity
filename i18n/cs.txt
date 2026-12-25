@@ -40,6 +40,7 @@ restore_name_help|Vaše uživatelské jméno nebo celé ID účtu. Na zařízen�
 set_password|Nastavit heslo
 key_reminder|Uložte si soubor s klíčem. Nový telefon ho potřebuje k přihlášení do tohoto účtu.
 close|Zavřít
+continue_as|Pokračovat jako %s
 signed_in_as|Přihlášeno jako %s
 copied|Zkopírováno
 copy_id|Kopírovat veřejné ID

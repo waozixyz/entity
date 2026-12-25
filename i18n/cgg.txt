@@ -40,6 +40,7 @@ restore_name_help|Eiziina ryawe ry'okukozesa nari ID ya akawunti yoona. Aha kyum
 set_password|Teraho ekigambo ky'okukingaho
 key_reminder|Bika faire y'ekisumuruzo kyawe. Esimu nsya neegyetenga kutaaha omu akawunti egi.
 close|Kinga
+continue_as|Gumizamu nka %s
 signed_in_as|Waataahamu nka %s
 copied|Yaakopwa
 copy_id|Kopa ID y'abantu boona

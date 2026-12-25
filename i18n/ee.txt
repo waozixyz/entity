@@ -40,6 +40,7 @@ restore_name_help|Wò zãla ƒe ŋkɔ alo akɔntabubu ƒe ID blibo. Le mɔ̃ si 
 set_password|Ɖo nyagbe ɣaɣla
 key_reminder|Dzra wò safui faɛl la ɖo. Fon yeye hiãe be wòage ɖe akɔnta sia me.
 close|Tu
+continue_as|Yi edzi abe %s ene
 signed_in_as|Ège ɖe eme abe %s ene
 copied|Wokɔ eƒe tata
 copy_id|Kɔ amewo katã ƒe ID ƒe tata

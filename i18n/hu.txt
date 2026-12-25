@@ -40,6 +40,7 @@ restore_name_help|A felhasználóneved vagy a teljes fiókazonosító. Egy még 
 set_password|Jelszó beállítása
 key_reminder|Mentsd el a kulcsfájlodat. Egy új telefonnak szüksége van rá, hogy bejelentkezzen ebbe a fiókba.
 close|Bezárás
+continue_as|Folytatás %s néven
 signed_in_as|Bejelentkezve mint %s
 copied|Másolva
 copy_id|Nyilvános azonosító másolása

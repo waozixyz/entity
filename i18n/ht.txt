@@ -40,6 +40,7 @@ restore_name_help|Non itilizatè ou oswa ID kont lan an antye. Sou yon aparèy k
 set_password|Mete yon modpas
 key_reminder|Sove fichye kle ou a. Yon nouvo telefòn bezwen l pou konekte nan kont sa a.
 close|Fèmen
+continue_as|Kontinye kòm %s
 signed_in_as|Konekte kòm %s
 copied|Kopye
 copy_id|Kopye ID piblik la

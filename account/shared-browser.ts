@@ -11,7 +11,8 @@ import { offerKey } from "./server";
 
 const sharedNative: (request: string) => string | undefined =
   native("entity.sharedAccount");
-export const sharedAccountOwner = signal(""),
+export const sharedAccountExplicit = signal(false),
+  sharedAccountOwner = signal(""),
   sharedAccountName = signal(""),
   sharedAccountError = signal(false);
 let accept: (() => void) | undefined,
@@ -136,8 +137,13 @@ export function sharedBrowserAccounts(
   accounts: AccountStore,
   keys: KeyProvider,
   transport: SharedTransport = browser,
-  clock: () => number = Date.now
+  clock: () => number = Date.now,
+  mode: "automatic" | "explicit" = "automatic"
 ): { frame: () => boolean; due: () => number } {
+  const explicit = mode === "explicit";
+  sharedAccountExplicit.value = explicit;
+  sharedAccountOwner.value = "";
+  sharedAccountName.value = "";
   // Only a browser page has the shared account hub.
   let hub: boolean | undefined;
   let observed: string | undefined,
@@ -148,7 +154,8 @@ export function sharedBrowserAccounts(
     seeded = "";
   let incoming: Recovery | undefined,
     incomingText = "",
-    offerToken = "";
+    offerToken = "",
+    offerProfile = "";
   let profileWrite: DocumentWrite | undefined,
     profileOwner = "",
     importedProfile = "",
@@ -168,6 +175,7 @@ export function sharedBrowserAccounts(
     incoming = undefined;
     incomingText = "";
     offerToken = "";
+    offerProfile = "";
     sharedAccountOwner.value = "";
     sharedAccountName.value = "";
   }
@@ -244,6 +252,17 @@ export function sharedBrowserAccounts(
       () => {}
     );
   }
+  function invalidateOffer(): boolean {
+    if (!explicit || incoming === undefined) return false;
+    clearOffer();
+    seen = "";
+    return true;
+  }
+  function eligible(snapshot: SharedSnapshot): boolean {
+    return snapshot.available && snapshot.initialized && !snapshot.pending &&
+      snapshot.signed_out === "" && snapshot.key !== "" &&
+      sharedNode(snapshot.profile, snapshot.owner) === defaultNode;
+  }
   accept = () => {
     const session = accountSession(),
       offered = incoming;
@@ -251,6 +270,22 @@ export function sharedBrowserAccounts(
       return;
     }
     const current = transport({ op: "snapshot" });
+    if (explicit) {
+      // The page may still show the previous frame. Never replace a selection,
+      // including a temporary or locked one, or accept a changed hub offer.
+      const local = accounts.read();
+      if (
+        current === undefined || !eligible(current) ||
+        current.owner !== offered.keys.accountId || current.key !== incomingText ||
+        current.profile !== offerProfile || !session.current() || session.owner !== "" ||
+        !local.ok || local.keys !== undefined || local.locked !== ""
+      ) {
+        invalidateOffer();
+        return;
+      }
+      if (adopt(offered, "")) clearOffer();
+      return;
+    }
     if (
       current === undefined ||
       !current.available ||
@@ -271,7 +306,7 @@ export function sharedBrowserAccounts(
     next = now + 250;
     const session = accountSession();
     if (session === undefined || session.store !== accounts) {
-      return false;
+      return invalidateOffer();
     }
     if (hub === undefined) {
       hub = transport({ op: "snapshot" }) !== undefined;
@@ -280,18 +315,19 @@ export function sharedBrowserAccounts(
       }
     }
     const local = accounts.read();
-    if (!local.ok || !session.current()) {
-      return false;
+    if (!local.ok || !session.current() || (explicit && local.locked !== "")) {
+      return invalidateOffer();
     }
     const owner = local.keys === undefined ? "" : local.keys.accountId;
     if (owner !== session.owner) {
-      return false;
+      return invalidateOffer();
     }
     const temporary = accounts.temporary(owner);
     if (temporary === undefined) {
       return false;
     }
     const user = temporary ? "" : owner;
+    if (owner !== "") invalidateOffer();
     let changed = offerCleared;
     offerCleared = false;
     if (observed === undefined) {
@@ -322,6 +358,12 @@ export function sharedBrowserAccounts(
       changed = true;
     }
     const snapshot = transport({ op: "snapshot" });
+    const preview = explicit && owner === "";
+    const canOffer = !preview || (snapshot !== undefined && eligible(snapshot));
+    if (!canOffer) {
+      changed = invalidateOffer() || changed;
+      if (snapshot !== undefined && !snapshot.pending && !snapshot.key) skipped = "";
+    }
     if (snapshot === undefined || !snapshot.available) {
       return changed;
     }
@@ -441,7 +483,8 @@ export function sharedBrowserAccounts(
       }
       return changed;
     }
-    if (token !== seen) {
+    if (!canOffer) return changed;
+    if (token !== seen || (explicit && incoming !== undefined && offerProfile !== snapshot.profile)) {
       const decoded = readRecovery(snapshot.key, keys);
       if (!decoded.ok || decoded.recovery.keys.accountId !== snapshot.owner) {
         clearOffer();
@@ -452,7 +495,7 @@ export function sharedBrowserAccounts(
       incoming = decoded.recovery;
       incomingText = snapshot.key;
       offerToken = token;
-      if (user === "" && node === defaultNode && token !== skipped) {
+      if (!explicit && user === "" && node === defaultNode && token !== skipped) {
         // An account on the Waozi server signs in on all Waozi sites by itself. Any
         // other server is shown first.
         clearOffer();
@@ -462,7 +505,8 @@ export function sharedBrowserAccounts(
         }
         return changed;
       }
-      if (owner !== snapshot.owner && token !== skipped) {
+      if ((!explicit || owner === "") && owner !== snapshot.owner && token !== skipped) {
+        offerProfile = snapshot.profile;
         sharedAccountOwner.value = snapshot.owner;
         const info = preferences(snapshot.profile, snapshot.owner);
         const name = info === undefined ? undefined : JSON.parse(info).name;

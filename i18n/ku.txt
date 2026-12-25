@@ -40,6 +40,7 @@ restore_name_help|Navê te yê bikarhêner an nasnameya hesabê ya tevahî. Li s
 set_password|Şîfreyekê saz bike
 key_reminder|Pelê xwe yê mifteyê tomar bike. Telefoneke nû hewceyî wê ye da ku têkeve vê hesabê.
 close|Bigire
+continue_as|Wek %s bidomîne
 signed_in_as|Wekî %s ketî hundir
 copied|Hat kopîkirin
 copy_id|Nasnameya giştî kopî bike

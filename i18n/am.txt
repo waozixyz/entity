@@ -40,6 +40,7 @@ restore_name_help|የተጠቃሚ ስምዎ ወይም ሙሉው የመለያ መ
 set_password|የይለፍ ቃል ያዘጋጁ
 key_reminder|የቁልፍ ፋይልዎን ያስቀምጡ። አዲስ ስልክ ወደዚህ መለያ ለመግባት ይፈልገዋል።
 close|ዝጋ
+continue_as|እንደ %s ይቀጥሉ
 signed_in_as|እንደ %s ገብተዋል
 copied|ተቀድቷል
 copy_id|ይፋዊ መለያን ቅዳ

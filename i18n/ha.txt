@@ -40,6 +40,7 @@ restore_name_help|Sunan mai amfani naka ko cikakken ID na asusu. A na'urar da ka
 set_password|Saita kalmar sirri
 key_reminder|Ajiye fayil ɗin makullinku. Sabuwar waya na buƙatarsa don shiga wannan asusu.
 close|Rufe
+continue_as|Ci gaba a matsayin %s
 signed_in_as|An shiga a matsayin %s
 copied|An kwafa
 copy_id|Kwafa ID na jama'a

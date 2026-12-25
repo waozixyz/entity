@@ -40,6 +40,7 @@ restore_name_help|Il tuo nome utente o l'ID completo dell'account. Su un disposi
 set_password|Imposta una parola d'ordine
 key_reminder|Salva il tuo file chiave. Un nuovo telefono ne ha bisogno per accedere a questo account.
 close|Chiudi
+continue_as|Continua come %s
 signed_in_as|Accesso effettuato come %s
 copied|Copiato
 copy_id|Copia ID pubblico

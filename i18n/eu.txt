@@ -40,6 +40,7 @@ restore_name_help|Zure erabiltzaile-izena edo kontuaren ID osoa. Oraindik saioa 
 set_password|Ezarri pasahitza
 key_reminder|Gorde zure gako-fitxategia. Telefono berri batek behar du kontu honetan saioa hasteko.
 close|Itxi
+continue_as|Jarraitu %s gisa
 signed_in_as|%s gisa saioa hasita
 copied|Kopiatuta
 copy_id|Kopiatu ID publikoa

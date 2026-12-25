@@ -40,6 +40,7 @@ restore_name_help|Din a wode di dwuma anaa akontaabu ID no nyinaa. Wɔ afiri a w
 set_password|Hyɛ asɛmfua a wɔde hyɛ mu
 key_reminder|Kora wo safe fael no. Fon foforo hia no na ɛde akɔ akawnt yi mu.
 close|To mu
+continue_as|Toa so sɛ %s
 signed_in_as|Wo akɔ mu sɛ %s
 copied|Wɔayɛ bi
 copy_id|Yɛ ID a obiara hu no bi

@@ -40,6 +40,7 @@ restore_name_help|Ang imo username ukon ang bug-os nga account ID. Sa device nga
 set_password|Magbutang sang password
 key_reminder|I-save ang imo key file. Kinahanglan ini sang bag-o nga telepono agod makasulod sa sini nga account.
 close|Siraduhan
+continue_as|Magpadayon bilang %s
 signed_in_as|Naka-sign in subong nga %s
 copied|Nakopya na
 copy_id|Kopyaha ang pampubliko nga ID

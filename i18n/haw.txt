@@ -40,6 +40,7 @@ restore_name_help|Kou inoa mea hoʻohana a i ʻole ka ID moʻokāki piha. Ma ka 
 set_password|Hoʻonoho i ʻōlelo huna
 key_reminder|Mālama i kāu faila kī. Pono ke kelepona hou iā ia e komo ai i kēia moʻokāki.
 close|Pani
+continue_as|E hoʻomau ma ke ʻano he %s
 signed_in_as|Ua komo ʻia ma ke ʻano ʻo %s
 copied|Ua kope ʻia
 copy_id|Kope i ka ID lehulehu

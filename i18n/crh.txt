@@ -40,6 +40,7 @@ restore_name_help|Qullanıcı adıñız ya da tam esap ID-si. Ale de kirilgen ci
 set_password|Parol qoy
 key_reminder|Anahtar faylıñıznı saqlañız. Yañı telefonğa bu hesapqa kirmek içün o kerek.
 close|Qapat
+continue_as|%s olaraq devam et
 signed_in_as|%s olaraq kirdiñiz
 copied|Kopiyalandı
 copy_id|Açıq ID-ni kopiyala

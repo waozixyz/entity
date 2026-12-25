@@ -40,6 +40,7 @@ restore_name_help|Your username, or the full account ID. On a device that is sti
 set_password|Set a password
 key_reminder|Save your key file. A new phone needs it to sign in to this account.
 close|Close
+continue_as|Continue as %s
 signed_in_as|Signed in as %s
 copied|Copied
 copy_id|Copy public ID

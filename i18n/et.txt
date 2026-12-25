@@ -40,6 +40,7 @@ restore_name_help|Sinu kasutajanimi või konto täielik ID. Seadmes, kuhu oled v
 set_password|Määra parool
 key_reminder|Salvesta oma võtmefail. Uus telefon vajab seda sellesse kontosse sisselogimiseks.
 close|Sulge
+continue_as|Jätka kasutajana %s
 signed_in_as|Sisse logitud kui %s
 copied|Kopeeritud
 copy_id|Kopeeri avalik ID

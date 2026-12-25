@@ -40,6 +40,7 @@ restore_name_help|Dein Benutzername oder die vollständige Konto-ID. Auf einem G
 set_password|Passwort festlegen
 key_reminder|Speichere deine Schlüsseldatei. Ein neues Telefon braucht sie, um sich bei diesem Konto anzumelden.
 close|Schließen
+continue_as|Als %s fortfahren
 signed_in_as|Angemeldet als %s
 copied|Kopiert
 copy_id|Öffentliche ID kopieren

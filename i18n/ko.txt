@@ -40,6 +40,7 @@ restore_name_help|사용자 이름 또는 전체 계정 ID입니다. 아직 로�
 set_password|비밀번호 설정
 key_reminder|키 파일을 저장하세요. 새 휴대폰에서 이 계정에 로그인하려면 이 파일이 필요합니다.
 close|닫기
+continue_as|%s(으)로 계속
 signed_in_as|%s(으)로 로그인됨
 copied|복사됨
 copy_id|공개 ID 복사

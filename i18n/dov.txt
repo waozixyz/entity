@@ -40,6 +40,7 @@ restore_name_help|Zina lyako lyakubelesya naa ID ya akaunti yoonse. Pa cibelesyo
 set_password|Bika pasiwedi
 key_reminder|Bamba fayilo ya kiyi yako. Foni mpya ilaiyanda kuti unjile mu akaunti eyi.
 close|Jala
+continue_as|Amba akuya kunembo mbuli %s
 signed_in_as|Mwanjila kali %s
 copied|Kopiwa
 copy_id|Kopi ID ya vanu vontsani

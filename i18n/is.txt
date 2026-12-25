@@ -40,6 +40,7 @@ restore_name_help|Notandanafnið þitt eða allt auðkenni reikningsins. Á tæk
 set_password|Stilla lykilorð
 key_reminder|Vistaðu lykilskrána þína. Nýr sími þarf hana til að skrá sig inn á þennan reikning.
 close|Loka
+continue_as|Halda áfram sem %s
 signed_in_as|Skráð(ur) inn sem %s
 copied|Afritað
 copy_id|Afrita opinbert auðkenni

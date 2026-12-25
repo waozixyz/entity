@@ -40,6 +40,7 @@ restore_name_help|Jūsų naudotojo vardas arba visas paskyros ID. Įrenginyje, k
 set_password|Nustatyti slaptažodį
 key_reminder|Išsaugokite rakto failą. Naujam telefonui jo reikia norint prisijungti prie šios paskyros.
 close|Uždaryti
+continue_as|Tęsti kaip %s
 signed_in_as|Prisijungta kaip %s
 copied|Nukopijuota
 copy_id|Kopijuoti viešąjį ID

@@ -40,6 +40,7 @@ restore_name_help|Ti naganmo ti agus-usar wenno ti naan-anay nga account ID. Iti
 set_password|Mangikabil iti kontrasenias
 key_reminder|Idulin ti key file-mo. Kasapulan daytoy ti baro a telepono tapno makastrek iti daytoy nga account.
 close|Iserra
+continue_as|Agtultuloy kas %s
 signed_in_as|Nakastrek kas %s
 copied|Nakopia
 copy_id|Kopiaen ti publiko nga ID

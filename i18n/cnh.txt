@@ -40,6 +40,7 @@ restore_name_help|Na hmangtu min asiloah account ID kim. A lut rih mi device ah,
 set_password|Password tuah
 key_reminder|Na key file kha khon. Phone thar nih hi account ah luh awkah a herh.
 close|Khar
+continue_as|%s vekin pehzulh
 signed_in_as|%s in na lut cang
 copied|Kawpi a si cang
 copy_id|Mipi ID kawpi tuah

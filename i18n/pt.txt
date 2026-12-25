@@ -40,6 +40,7 @@ restore_name_help|Seu nome de usuário ou o ID completo da conta. Em um disposit
 set_password|Definir uma senha
 key_reminder|Guarde o seu ficheiro de chave. Um telemóvel novo precisa dele para entrar nesta conta.
 close|Fechar
+continue_as|Continuar como %s
 signed_in_as|Sessão iniciada como %s
 copied|Copiado
 copy_id|Copiar ID público

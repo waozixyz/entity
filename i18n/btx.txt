@@ -40,6 +40,7 @@ restore_name_help|Gelar pengguna ntah pe ID akun si lengkap. I perangkat si deng
 set_password|Tetapken kata sandi
 key_reminder|Simpan file kunci-ndu. Telepon si mbaru perlu e gelah banci masuk ku akun enda.
 close|Tutup
+continue_as|Terusken jadi %s
 signed_in_as|Enggo masuk bagi %s
 copied|Enggo isalin
 copy_id|Salin ID publik

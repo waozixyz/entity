@@ -40,6 +40,7 @@ restore_name_help|Nde puruhára réra térã cuenta ID tuichakue. Pe mba’e’o
 set_password|Emoĩ ñe’ẽñemi
 key_reminder|Eñongatu ne llave archivo. Pumbyry pyahu oikotevẽ chupe oike hag̃ua ko cuenta-pe.
 close|Mboty
+continue_as|Eku’e %s ramo
 signed_in_as|Ne'ẽmba ne rérape %s
 copied|Oñekopia
 copy_id|Ekopia ID opavavépe g̃uarã

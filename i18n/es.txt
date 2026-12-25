@@ -40,6 +40,7 @@ restore_name_help|Tu nombre de usuario o el ID completo de la cuenta. En un disp
 set_password|Establecer una contraseña
 key_reminder|Guarda tu archivo de clave. Un teléfono nuevo lo necesita para iniciar sesión en esta cuenta.
 close|Cerrar
+continue_as|Continuar como %s
 signed_in_as|Sesión iniciada como %s
 copied|Copiado
 copy_id|Copiar ID público

@@ -40,6 +40,7 @@ restore_name_help|Dyn brûkersnamme of de folsleine account-ID. Tik op in appara
 set_password|Wachtwurd ynstelle
 key_reminder|Bewarje dyn kaaibestân. In nije telefoan hat it nedich om oan te melden by dit akkount.
 close|Slute
+continue_as|Trochgean as %s
 signed_in_as|Oanmeld as %s
 copied|Kopiearre
 copy_id|Iepenbiere ID kopiearje

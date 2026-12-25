@@ -40,6 +40,7 @@ restore_name_help|El tò nom d'utent o l'ID cumplet del cunt. Sù un dispusitiv 
 set_password|Imposta una password
 key_reminder|Salva el tò file de la ciav. Un telefon noeuv el gh'ha bisogn per vegnì dent in quest cunt.
 close|Sara
+continue_as|Continova come %s
 signed_in_as|Intraa 'me %s
 copied|Copiad
 copy_id|Copia l'ID publich

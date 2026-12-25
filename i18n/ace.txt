@@ -40,6 +40,7 @@ restore_name_help|Nan pengguna atawa ID akun lengkap. Bak perangkat nyang manton
 set_password|Peuteuntèe kata sandi
 key_reminder|Keubah fail kunci droeneuh. Telepon barô peureulee fail nyan keu tamöng u akun nyoe.
 close|Tutôp
+continue_as|Peulanjut sibagoe %s
 signed_in_as|Ka tamöng sibagoe %s
 copied|Ka jipeusalèn
 copy_id|Peusalèn ID publik

@@ -40,6 +40,7 @@ restore_name_help|Ang imong username o ang tibuok account ID. Sa device nga naka
 set_password|Pagbutang og password
 key_reminder|I-save ang imong key file. Kinahanglan kini sa bag-ong telepono aron maka-sign in niining account.
 close|Isira
+continue_as|Padayon isip %s
 signed_in_as|Naka-sign in isip %s
 copied|Nakopya
 copy_id|Kopyaha ang publikong ID

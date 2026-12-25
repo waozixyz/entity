@@ -40,6 +40,7 @@ restore_name_help|Yu yuz nem ɔ di ful akɔn ID. Na di divays we yu stil sayn in
 set_password|Put paswɔd
 key_reminder|Sev yu ki fayl. Nyu fon nid am fɔ sayn insay dis akawnt.
 close|Klos
+continue_as|Kɔntinyu as %s
 signed_in_as|Yu dɔn sayn in as %s
 copied|Dɔn kopi
 copy_id|Kopi di pɔblik ID

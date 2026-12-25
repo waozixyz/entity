@@ -42,6 +42,7 @@ import {
 } from "./server";
 import { keyPicker, ServerDialog } from "./server-view";
 import {
+  sharedAccountExplicit,
   sharedAccountOwner,
   sharedAccountName,
   sharedAccountError,
@@ -115,15 +116,17 @@ export function AccountSection(props: {
       <p when={props.heading !== false && signed()}>
         {t(props.locale(), "account_local")}
       </p>
-      <div when={guest() && !accountLocked.value && sharedAccountOwner.value !== ""}>
+      <div when={guest() && !accountLocked.value && (!sharedAccountExplicit.value || accountOwner.value === "") && sharedAccountOwner.value !== ""}>
         <p>account.waozi.xyz</p>
         <p>{sharedAccountName.value}</p>
         <p className="entity-account-id">{sharedAccountOwner.value}</p>
         <div className="entity-account-actions">
-          <button disabled={busy()} onClick={acceptSharedAccount}>
-            {t(props.locale(), "sign_in")}
+          <button id="entity-shared-accept" disabled={busy()} onClick={acceptSharedAccount}>
+            {sharedAccountExplicit.value
+              ? signedInText(t(props.locale(), "continue_as"), sharedAccountName.value || sharedAccountOwner.value)
+              : t(props.locale(), "sign_in")}
           </button>
-          <button disabled={busy()} onClick={dismissSharedAccount}>
+          <button id="entity-shared-dismiss" disabled={busy()} onClick={dismissSharedAccount}>
             {t(props.locale(), "cancel")}
           </button>
         </div>

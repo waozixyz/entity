@@ -40,6 +40,7 @@ restore_name_help|Nomu yaca ni vakayagataki se na ID taucoko ni akaude. Ena misi
 set_password|Tuvanaka e dua na vosanicuru
 key_reminder|Maroroya na nomu key file. E gadreva na talevoni vou me curu kina akaunti oqo.
 close|Sogota
+continue_as|Tomana me vaka na %s
 signed_in_as|O curu me vaka %s
 copied|Sa lavetaki
 copy_id|Lavetaka na ID raraba

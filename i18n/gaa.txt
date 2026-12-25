@@ -40,6 +40,7 @@ restore_name_help|Mɔ ni kɛtsuɔ nii lɛ gbɛi loo akɔntaabuu ID lɛ fɛɛ. Y�
 set_password|Fɔ paswɛd
 key_reminder|Toɔ okii fael lɛ. Fon hee hiaa ni ebote akaunt nɛɛ mli.
 close|Ŋa
+continue_as|Ya nɔ akɛ %s
 signed_in_as|Obote mli akɛ %s
 copied|Ekopi
 copy_id|Kopi ID ni amɛ fɛɛ naa

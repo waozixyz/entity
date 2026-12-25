@@ -40,6 +40,7 @@ restore_name_help|I hmangtu hming emaw account ID famkim. Device i la luh lai ah
 set_password|Password siam rawh
 key_reminder|I key file kha dah ṭha rawh. Phone thar chuan he account-a lut tur hian a mamawh.
 close|Khar rawh
+continue_as|%s angin chhunzawm rawh
 signed_in_as|%s angin i lut a
 copied|Copy a ni ta
 copy_id|Public ID copy rawh

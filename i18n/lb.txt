@@ -40,6 +40,7 @@ restore_name_help|Däi Benotzernumm oder déi komplett Kont-ID. Op engem Apparat
 set_password|Passwuert festleeën
 key_reminder|Späicher deng Schlësseldatei. En neien Telefon brauch se fir sech an dëse Kont anzeloggen.
 close|Zoumaachen
+continue_as|Als %s weiderfueren
 signed_in_as|Ageloggt als %s
 copied|Kopéiert
 copy_id|Ëffentlech ID kopéieren

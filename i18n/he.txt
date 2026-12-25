@@ -40,6 +40,7 @@ restore_name_help|שם המשתמש שלך או מזהה החשבון המלא. 
 set_password|הגדרת סיסמה
 key_reminder|שמור את קובץ המפתח שלך. טלפון חדש צריך אותו כדי להתחבר לחשבון הזה.
 close|סגירה
+continue_as|המשך בתור %s
 signed_in_as|מחובר בתור %s
 copied|הועתק
 copy_id|העתקת מזהה ציבורי

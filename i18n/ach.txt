@@ -40,6 +40,7 @@ restore_name_help|Nying latic onyo ID me akaunti weng. I cim ma pud tye iye, dii
 set_password|Ket nying me donyo
 key_reminder|Gwok fayil me kii ni. Cim manyen mito ne me donyo i akaunt man.
 close|Lor
+continue_as|Mede calo %s
 signed_in_as|Idonyo calo %s
 copied|Gikopo
 copy_id|Kop ID me lwak

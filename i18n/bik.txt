@@ -40,6 +40,7 @@ restore_name_help|An saimong username o an bilog na account ID. Sa device na nak
 set_password|Magtakda nin password
 key_reminder|Itagama an saimong key file. Kaipuhan ini kan bagong telepono tanganing makalaog sa account na ini.
 close|Isara
+continue_as|Magpadagos bilang %s
 signed_in_as|Nakalaog bilang %s
 copied|Nakopya na
 copy_id|Kopyahon an pampublikong ID
