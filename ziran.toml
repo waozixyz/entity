@@ -12,6 +12,9 @@ ui = true
 [capabilities]
 entity.profile = 1
 
+[imports]
+"react-native" = "ziran/react/native"
+
 [dependencies]
 "ziran/app" = "3bdeacced203c5457c2e40cb97b7bf3c39714ae7"
 "ziran/argon2id" = "032ed20c925e0836704fc2611726568c75d1378f"
@@ -32,21 +35,21 @@ entity.profile = 1
 "ziran/math" = "ab26586b3a0d455d3e22fcd79219b2863ce64a4a"
 "ziran/mesh" = "dbc5c25ed5cace7ec5c6721d2200a707118b83b1"
 "ziran/mldsa44" = "be7b4002f85901f4d4bd545508b84ff19c422ace"
-"ziran/mui" = "d45c50882ff1c5e6969866c24ce1c810fa721b28"
+"ziran/mui" = "a04f9915c015d8b90dfd712096f4be290df5c414"
 "ziran/namespace" = "8269803a23e85b162dabe7dfff7dea3d3bac7dda"
 "ziran/oqs" = "7f473b8b3b75c5d7315b74f699d7d4992050e393"
 "ziran/qr" = "3266eabc953eb2be20ff8df2e81ab137aa2fc84d"
-"ziran/react" = "72d1ff7a3c9f8ee97f2ddd2e96f524f120ea31de"
+"ziran/react" = "aa82542d2a72433278d19bac9d0ba3aea8e4fc0a"
 "ziran/rpc" = "702accb86dd0ec11960c12aae62f45045f30798b"
 "ziran/scroll" = "ed2af4bb7795a9df5a56346ae8e4b252a360a166"
-"ziran/server" = "2a514f211d9a0b32c843fe3c6f658af025f2b1e9"
+"ziran/server" = "552b334ebbd2c12f8f8e929b89f0a35efc0d2d25"
 "ziran/storage" = "337b9ac3c40c2861db0054fa734e9c0c8f73eaf0"
 "ziran/sync" = "5ebc9eb4b0a0104247c7970a18095eb230d36cce"
 "ziran/text" = "c9e4dc846f76b61e54428ab8efa39a501cc40df9"
 "ziran/theme" = "6d3923452ec812c5b8caaa585cc568693a7d2ddd"
 "ziran/time" = "3c3536df907e8d25736bb3f279f9fdc40c7947c9"
 "ziran/ui" = "ab9f7899f483906842684d819998a825c6c3aba4"
-"ziran/websocket" = "e8155f1bdb64426c599faaa372f09328a5a1257c"
+"ziran/websocket" = "545d042fe364aecf798221792b034a557ef53cfa"
 "ziran/x25519" = "9b96cfdfa25c9a499bac390b85b1a841986bf947"
 
 [sources]
