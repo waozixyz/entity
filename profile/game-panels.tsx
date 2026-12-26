@@ -107,15 +107,17 @@ export function GamePanels(props: {
   social?: boolean;
   profileScreen: (active: () => boolean, actions: Element) => Element;
 }) {
+  const purchaseEntry = props.app === "shovey" && props.section === "buy-dew";
   const section = signal(
-    props.section === "dew" ||
+    purchaseEntry ? "dew" : props.section === "dew" ||
       props.section === "leaderboard" ||
       props.section === "referrals"
       ? props.section
       : "profile"
   );
   let directDew = props.app === "shovey" && section.value === "dew";
-  const dewPage = signal("overview");
+  const initialDewPage = () => directDew && purchaseEntry ? "buy" : "overview";
+  const dewPage = signal(initialDewPage());
   const paymentMethod = signal("monero");
   const buying = () => section.value === "dew" && dewPage.value === "buy";
   const revision = signal(0),
@@ -171,7 +173,7 @@ export function GamePanels(props: {
     addressError = false;
     refreshed = false;
     ranksReady = false;
-    dewPage.value = "overview";
+    dewPage.value = initialDewPage();
     paymentMethod.value = "monero";
     selected.value = "500";
     confirming.value = "";
@@ -248,7 +250,7 @@ export function GamePanels(props: {
     }
   };
   props.registerBack(() => {
-    if (section.value === "profile") {
+    if (section.value === "profile" || (directDew && purchaseEntry)) {
       return false;
     }
     if (section.value === "dew" && dewPage.value !== "overview") {
