@@ -89,7 +89,6 @@ export function startStandaloneAccounts(
     now
   });
   connectServer({
-    keyReminderOnCreationOnly: styleHost === "breeze",
     storage,
     transport,
     derivation,

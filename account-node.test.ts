@@ -191,10 +191,9 @@ function device(lagging = ""): Device {
   return { storage, store: accountStore(storage, keys), session: {} };
 }
 
-function use(target: Device, keyReminderOnCreationOnly = false) {
+function use(target: Device) {
   connectAccounts(target.store);
   connectServer({
-    keyReminderOnCreationOnly,
     storage: target.storage,
     transport,
     derivation: { start, poll, cancel },
@@ -258,7 +257,7 @@ export function main(): void {
   const a = device(),
     b = device();
   // Device A creates the account; the password has spaces and Unicode.
-  use(a, true);
+  use(a);
   form(openSignUp, origin, username, " Grüße 🌱 ");
   submitSignUp();
   settle();
@@ -267,10 +266,13 @@ export function main(): void {
   check(owner.length === 64, "account selected");
   check(a.session.value !== undefined && a.session.value.value.alias === username, "alias");
   check(keyReminder.value && keyReminderOpen.value, "creation offers key export");
+  dismissKeyReminder();
+  wantDeviceKey();
+  check(!keyReminderOpen.value, "dismissal survives another frame");
   clearCreationReminder();
   wantDeviceKey();
   check(!keyReminderOpen.value && keyReminder.value, "reopening preserves only the backup requirement");
-  use(a, true);
+  use(a);
   wantDeviceKey();
   check(!keyReminderOpen.value && keyReminder.value, "existing account on restart");
   // Retrying the same name from another identity collides.
@@ -281,7 +283,7 @@ export function main(): void {
   check(errorText() === "username-taken", "collision: " + errorText());
   check(accountOwner.value === "", "collision keeps device B empty");
   // A changes the password; export the key for device B.
-  use(a, true);
+  use(a);
   wantDeviceKey();
   check(!keyReminderOpen.value && keyReminder.value, "switching back does not prompt");
   openChangePassword();
@@ -314,7 +316,7 @@ export function main(): void {
   check(accountOwner.value === owner, "device B signed in");
   check(b.session.value !== undefined, "device B session");
   check(!keyReminder.value, "a key file sign-in needs no reminder");
-  use(b, true);
+  use(b);
   // The public ID also works as a sign-in name.
   form(openSignIn, origin, owner.toUpperCase(), "x");
   submitSignIn();
@@ -378,7 +380,7 @@ export function main(): void {
   const toF = pairWith(d, "show", "");
   check(toF.snapshot().code !== "" && toF.snapshot().state === "pending", "D shows a code to F");
   const f = device();
-  use(f, true);
+  use(f);
   openPairDevice();
   check(serverScreen.value === "pair-scan", "F scans");
   pairInput.value = toF.snapshot().code;
@@ -770,14 +772,12 @@ function serverCopies() {
     restored.keys.privateKey === original.keys.privateKey && restored.context === original.context,
     "same key and context"
   );
-  // A copy restored from the server leaves the reminder to save a key file:
-  // a toast when the account screen opens, once per app start.
-  check(keyReminder.value && !keyReminderOpen.value, "reminder waits for the account screen");
+  // Restoring the key is not a new signup, even without a local backup.
   wantDeviceKey();
-  check(keyReminderOpen.value, "reminder toast on the account screen");
-  dismissKeyReminder();
+  check(keyReminder.value && !keyReminderOpen.value, "restored account stays quiet");
+  use(fresh);
   wantDeviceKey();
-  check(!keyReminderOpen.value && keyReminder.value, "dismissed until the next start");
+  check(!keyReminderOpen.value && keyReminder.value, "no reminder after restart");
   exportKey(picker);
   settle();
   check(notice() === "key_saved" && !keyReminder.value, "saving the file ends the reminder");
@@ -823,7 +823,7 @@ function passwordForKeyOnly() {
     change = created.poll();
   }
   check(change !== undefined && change.ok, "key-only identity");
-  use(k, true);
+  use(k);
   const owner = accountOwner.value;
   check(owner.length === 64 && !enrolledHere.value, "signed in without a password");
   // As in 2.2.0, the node is already the preferred one.

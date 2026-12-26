@@ -349,7 +349,7 @@ export function AccountSection(props: {
         action={() => t(props.locale(), "save")}
         onAction={() => exportKey(keyPicker(props.locale(), true))}
         onClose={dismissKeyReminder}
-        autoHideDuration={0}
+        autoHideDuration={8000}
       />
       <Snackbar
         id="entity-shared-account-error"

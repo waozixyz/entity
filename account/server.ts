@@ -58,7 +58,6 @@ import type { KeyVault } from "./retained";
 // device. A password grant alone never selects a key or starts sync.
 
 export interface ServerServices {
-  keyReminderOnCreationOnly?: boolean;
   storage: DocumentStorage;
   transport: Transport;
   derivation: PasswordDerivation;
@@ -688,8 +687,6 @@ function pollPasswordStatus(provider: ServerServices): boolean {
   return true;
 }
 
-let reminderOffered = false;
-
 function followKeyReminder(owner: string) {
   const provider = services;
   if (provider === undefined || !isHex(owner, 64)) {
@@ -728,9 +725,7 @@ function markKeySaved(owner: string) {
 
 /** A host can replace the profile when switching tabs without sending Back. */
 export function clearCreationReminder() {
-  if (services?.keyReminderOnCreationOnly) {
-    dismissKeyReminder();
-  }
+  dismissKeyReminder();
 }
 
 /** Dismissal never marks the key file as saved. */
@@ -884,15 +879,10 @@ export function openSignOut() {
   open("sign-out");
 }
 
-/** The account screen for an identity is open: PIN choices need the
- * keystore even when this host does not offer startup reminders. */
+/** PIN choices need the keystore when the account screen opens. */
 export function wantDeviceKey(): boolean {
   if (services !== undefined && services.vault !== undefined) {
     services.vault.want();
-  }
-  if (!services?.keyReminderOnCreationOnly && !reminderOffered && keyReminder.value) {
-    reminderOffered = true;
-    keyReminderOpen.value = true;
   }
   return false;
 }
@@ -1451,7 +1441,7 @@ function enrolled(bound: BoundSession) {
     finished();
     // Only a successful new identity or guest conversion is a creation.
     // Setting a password on an existing identity also uses this enrollment.
-    if (provider.keyReminderOnCreationOnly && (created !== undefined || keepingGuest) &&
+    if ((created !== undefined || keepingGuest) &&
         accountOwner.value === pending.accountId && keyReminder.value) {
       keyReminderOpen.value = true;
     }
