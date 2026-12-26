@@ -1,3 +1,7 @@
+import type { LevelRecord } from "./level-records";
+import type { GameBest } from "./game-best";
+import type { GameProgress } from "./game-progress";
+import { acceptSyncResponse } from "ziran/mesh/sync";
 import { profileEvents } from "./live";
 import type { ProfileEvents } from "./live";
 import { deletedAccount } from "../account/deleted";
@@ -6,6 +10,7 @@ import {
   levelRecordEntries,
   readLevelRecord,
   mergeLevelRecord,
+  validLevelRecord,
   levelRecordId,
   levelRecordKind,
   levelRecordSchema
@@ -135,6 +140,8 @@ let state: SyncState | undefined;
 let device: DeviceIdentity | undefined;
 let login: { poll: () => LoginResult; cancel: () => LoginResult } | undefined;
 let request: { poll: () => SyncResult; cancel: () => SyncResult } | undefined;
+let requestBody = "";
+let checkpoint: DocumentWrite | undefined;
 let uploads = { appearance: -1, profile: -1, unlocks: 0 };
 let received = { appearance: -1, profile: "", unlocks: 0, legacyChanged: false };
 let merging: { write: DocumentWrite; response: Record<string, unknown> } | undefined;
@@ -297,14 +304,14 @@ function readState(storage: DocumentStorage, owner: string, origin: string): Syn
   return result;
 }
 
-function saveState(storage: DocumentStorage, owner: string, value: SyncState): boolean {
+function saveState(storage: DocumentStorage, owner: string, value: SyncState) {
   const name = stateName(owner);
   const current = storage.read(name);
   if (!current.ok) {
-    return false;
+    return undefined;
   }
   const version = current.missing ? { missing: true } : { text: current.text };
-  return storage.writeIf(name, JSON.stringify(value), version) !== undefined;
+  return storage.writeIf(name, JSON.stringify(value), version);
 }
 
 function deviceIdentity(storage: DocumentStorage, provider: DeviceProvider) {
@@ -406,7 +413,7 @@ function body(
   uploadedLevels = {};
   let records = "";
   let recordCount = 0;
-  if (current.pulled) {
+  if (current.pulled && current.cursor === "") {
     if (value.appearance_changed > current.appearance) {
       const document = writeAppearanceRecord(value);
       const record =
@@ -468,7 +475,7 @@ function body(
       }
     }
   }
-  if (current.pulled) {
+  if (current.pulled && current.cursor === "") {
     const names = gameProgressNames();
 
     for (let index = 0; index < names.length && recordCount < 16; index++) {
@@ -523,7 +530,7 @@ function body(
       }
     }
   }
-  if (current.pulled) {
+  if (current.pulled && current.cursor === "") {
     const entries = levelRecordEntries(scope.owner);
     for (let i = 0; i < entries.length && recordCount < 16; i++) {
       const entry = entries[i];
@@ -655,95 +662,106 @@ function incoming(scope: ProfileSyncScope, response: Record<string, unknown>) {
   gameMerges = [];
   const changes = response.changes;
   const list = isObject(changes) ? changes.encrypted_records : undefined;
-  if (!Array.isArray(list) || list.length === 0) {
-    return found;
-  }
+  if (list === undefined) return found;
+  if (!Array.isArray(list)) return undefined;
+  if (list.length === 0) return found;
   const privateKey = decodeHex(scope.keys.privateKey);
-  if (privateKey === undefined) {
-    return found;
-  }
+  if (privateKey === undefined) return undefined;
+  // Validate the whole page before scheduling any game or catalog writes.
+  const levels: LevelRecord[] = [];
+  const games: GameProgress[] = [];
+  const scores: GameBest[] = [];
   for (let i = 0; i < list.length; i++) {
     const item = list[i];
-    if (isObject(item)) {
-      if (
-        typeof item.collection === "string" &&
-        entityRecordKind(item.collection) === levelRecordKind &&
-        levelRecordId(item.id) &&
-        item.key_id === "entity-v1"
-      ) {
-        const changed =
-          typeof item.updated_at === "string" ? parseRfc3339(item.updated_at) : 0;
-        if (!(
-          changed > 0 &&
-          changed <= 9007199254740991 &&
-          Math.floor(changed) === changed
-        )) {
-          continue;
-        }
-        const deleted = typeof item.deleted_at === "number" && item.deleted_at > 0;
-        const opened = deleted
-          ? undefined
-          : openRecord(scope, privateKey, item as Record<string, unknown>);
-        if (!deleted && (opened === undefined || opened.schema !== levelRecordSchema)) {
-          continue;
-        }
-        const change = mergeLevelRecord(scope.owner, {
-          id: item.id,
-          schema: levelRecordSchema,
-          changed,
-          deleted,
-          document: deleted ? "{}" : (opened as ProfileRecord).document
-        });
-        if (change !== undefined) {
-          gameMerges.push(change);
-          receivedLevels[item.id] = changed;
-        }
-        continue;
+    if (!isObject(item) || typeof item.collection !== "string") {
+      privateKey.fill(0);
+      return undefined;
+    }
+    const kind = entityRecordKind(item.collection);
+    if (kind === levelRecordKind) {
+      const changed =
+        typeof item.updated_at === "string" ? parseRfc3339(item.updated_at) : 0;
+      const deleted = typeof item.deleted_at === "number" && item.deleted_at > 0;
+      const opened = deleted ? undefined : openRecord(scope, privateKey, item);
+      const level = {
+        id: item.id,
+        schema: levelRecordSchema,
+        changed,
+        deleted,
+        document: deleted ? "{}" : opened?.document
+      };
+      if (item.key_id !== "entity-v1" || !validLevelRecord(level)) {
+        privateKey.fill(0);
+        return undefined;
       }
-      const opened = openRecord(scope, privateKey, item as Record<string, unknown>);
-      if (opened === undefined) {
-        continue;
+      levels.push(level);
+      continue;
+    }
+    const opened = openRecord(scope, privateKey, item);
+    if (opened === undefined) {
+      const knownProfile =
+        kind === profileKind &&
+        typeof item.id === "string" &&
+        (item.id === appearanceId ||
+          item.id === profileRecordId ||
+          pictureUnlockSet(item.id) >= 0);
+      if (kind === gameProgressKind || knownProfile) {
+        privateKey.fill(0);
+        return undefined;
       }
-      if (opened.schema === gameProgressSchema) {
-        const game = readGameDocument(opened.document);
-        if (game === undefined || gameProgressId(game.game) !== opened.id) {
-          continue;
-        }
-        const change = mergeGameProgress(scope.owner, game);
-        if (change !== undefined) {
-          gameMerges.push(change);
-          receivedGames[game.game] = gameDocument(game);
-        }
-        continue;
+      continue;
+    }
+    if (opened.schema === gameProgressSchema) {
+      const game = readGameDocument(opened.document);
+      if (game === undefined || gameProgressId(game.game) !== opened.id) {
+        privateKey.fill(0);
+        return undefined;
       }
-      if (opened.schema === gameBestSchema) {
-        const best = readBestDocument(opened.document);
-        if (best === undefined || bestRecordId(best.game) !== opened.id) {
-          continue;
-        }
-        const change = mergeGameBest(scope.owner, best);
-        if (change !== undefined) {
-          gameMerges.push(change);
-          receivedBest[best.game] = best.updated_at;
-        }
-        continue;
+      games.push(game);
+      continue;
+    }
+    if (opened.schema === gameBestSchema) {
+      const best = readBestDocument(opened.document);
+      if (best === undefined || bestRecordId(best.game) !== opened.id) {
+        privateKey.fill(0);
+        return undefined;
       }
-      if (opened.schema === pictureUnlockSchema) {
-        received.unlocks |= readPictureUnlock(opened.id, opened.document);
-        continue;
-      }
-      found.push(opened);
-      if (opened.id === appearanceId) {
-        received.appearance = Math.max(
-          received.appearance,
-          receivedAppearanceClock(opened.document)
-        );
-      } else if (opened.id === profileRecordId) {
-        received.profile = opened.document;
-      }
+      scores.push(best);
+      continue;
+    }
+    if (opened.schema === pictureUnlockSchema) {
+      received.unlocks |= readPictureUnlock(opened.id, opened.document);
+      continue;
+    }
+    found.push(opened);
+    if (opened.id === appearanceId) {
+      received.appearance = Math.max(
+        received.appearance,
+        receivedAppearanceClock(opened.document)
+      );
+    } else if (opened.id === profileRecordId) {
+      received.profile = opened.document;
     }
   }
   privateKey.fill(0);
+  for (const level of levels) {
+    const write = mergeLevelRecord(scope.owner, level);
+    if (write === undefined) return undefined;
+    gameMerges.push(write);
+    receivedLevels[level.id] = level.changed;
+  }
+  for (const game of games) {
+    const write = mergeGameProgress(scope.owner, game);
+    if (write === undefined) return undefined;
+    gameMerges.push(write);
+    receivedGames[game.game] = gameDocument(game);
+  }
+  for (const best of scores) {
+    const write = mergeGameBest(scope.owner, best);
+    if (write === undefined) return undefined;
+    gameMerges.push(write);
+    receivedBest[best.game] = best.updated_at;
+  }
   return found;
 }
 
@@ -752,6 +770,7 @@ function merge(
   response: Record<string, unknown>
 ): ProfileWrite | undefined {
   const records = incoming(scope, response);
+  if (records === undefined) return { ok: false, error: "unreadable-record" };
   if (records.length === 0 && received.unlocks === 0 && gameMerges.length === 0) {
     return undefined;
   }
@@ -813,11 +832,7 @@ function merge(
   };
 }
 
-function finish(
-  scope: ProfileSyncScope,
-  response: Record<string, unknown>,
-  time: number
-): boolean {
+function finish(scope: ProfileSyncScope, response: Record<string, unknown>): boolean {
   const current = state as SyncState;
   const storage = (deps as ProfileSyncDeps).storage;
   const version = number(response.server_version);
@@ -895,14 +910,22 @@ function finish(
     current.pulled = true;
     current.previouslyPulled = undefined;
   }
-  if (!saveState(storage, scope.owner, current)) {
+  checkpoint = saveState(storage, scope.owner, current);
+  if (checkpoint === undefined) {
+    state = readState(storage, scope.owner, scope.origin);
     return false;
   }
+  return true;
+}
+
+function acknowledge(scope: ProfileSyncScope, time: number) {
+  const current = state as SyncState;
   if (current.pulled) {
     profileSynced.value = scope.owner + "\n" + scope.origin;
   }
   // Schedule both read-only responses and completed local merges here. The
   // stored profile already includes the merge, even before the UI refreshes.
+  const read = scope.store.read();
   const pending = current.cursor !== "" || dirty(read.ok ? read.value : scope.value());
   profileSyncStatus.value = pending ? "syncing" : "synced";
   nextRound = pending && rounds < 32 ? 0 : time + interval;
@@ -966,6 +989,8 @@ function stop() {
   login = undefined;
   request = undefined;
   merging = undefined;
+  checkpoint = undefined;
+  requestBody = "";
 }
 
 // The game and level documents can only differ after a document changed.
@@ -980,7 +1005,13 @@ export function profileSyncDue(): number {
   if (d === undefined || state === undefined) {
     return Infinity;
   }
-  if (live !== undefined || login !== undefined || request !== undefined || merging) {
+  if (
+    live !== undefined ||
+    login !== undefined ||
+    request !== undefined ||
+    merging ||
+    checkpoint
+  ) {
     return 0;
   }
   const inspects = state.pulled && profileSyncStatus.value !== "failed";
@@ -1075,6 +1106,7 @@ function begin(scope: ProfileSyncScope, time: number): void {
   if (current.registered !== undefined) {
     options.registered = current.registered;
   }
+  requestBody = text;
   request = d.sync(options);
   rounds++;
   profileSyncStatus.value = "syncing";
@@ -1127,12 +1159,25 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
   if (connected) {
     nextRound = 0;
   }
+  if (checkpoint !== undefined) {
+    if (checkpoint.done()) {
+      checkpoint = undefined;
+      return acknowledge(scope, time);
+    }
+    if (checkpoint.failed() || checkpoint.conflict()) {
+      checkpoint = undefined;
+      state = readState(d.storage, scope.owner, scope.origin);
+      profileSyncStatus.value = "failed";
+      nextRound = time + retryDelay;
+    }
+    return false;
+  }
   if (merging !== undefined) {
     const write = merging.write;
     if (write.done()) {
       const response = merging.response;
       merging = undefined;
-      if (!finish(scope, response, time)) {
+      if (!finish(scope, response)) {
         nextRound = time + retryDelay;
         profileSyncStatus.value = "failed";
       }
@@ -1140,6 +1185,7 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
     }
     if (write.conflict() || write.failed()) {
       merging = undefined;
+      profileSyncStatus.value = "failed";
       nextRound = time + delay;
     }
     return false;
@@ -1183,8 +1229,19 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
     if (result.registration !== null) {
       (state as SyncState).registered = result.registration;
     }
+    const page = acceptSyncResponse(
+      requestBody,
+      result.body,
+      {
+        enabled: true,
+        pending: state.cursor !== "",
+        cursor: state.cursor
+      },
+      16
+    );
+    requestBody = "";
     const parsed = parseJson(result.body);
-    if (!parsed.ok || !isObject(parsed.value)) {
+    if (page === undefined || !parsed.ok || !isObject(parsed.value)) {
       profileSyncStatus.value = "failed";
       nextRound = time + retryDelay;
       return false;
@@ -1200,7 +1257,7 @@ export function pumpProfileSync(scope: ProfileSyncScope | undefined): boolean {
       nextRound = time + retryDelay;
       return false;
     }
-    if (!finish(scope, response, time)) {
+    if (!finish(scope, response)) {
       profileSyncStatus.value = "failed";
       nextRound = time + retryDelay;
       return false;

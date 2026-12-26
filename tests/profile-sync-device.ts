@@ -74,8 +74,15 @@ export function main(): void {
   const kept = storage.read("session.json");
   if (kept.ok && !kept.missing) session.value = JSON.parse(kept.text) as BoundSession;
   let requests = 0, firstUploads = -1, merges = 0;
+  // Force a real compare-and-write conflict only at the final checkpoint.
+  const syncStorage = control.mode === "conflict" ? {
+    ...storage,
+    writeIf: (name: string, text: string, expected: { missing?: boolean; text?: string }) =>
+      storage.writeIf(name, text, name === "profile-sync." + keys.accountId + ".json"
+        ? { missing: true } : expected)
+  } : storage;
   connectProfileSync({
-    storage, client: client.poll, session, keys: provider, device: provider, now,
+    storage: syncStorage, client: client.poll, session, keys: provider, device: provider, now,
     login: (options) => {
       const attempt = login(options);
       return { cancel: attempt.cancel, poll: () => {
@@ -95,6 +102,17 @@ export function main(): void {
       const request = sync(options, null);
       return { cancel: request.cancel, poll: () => {
         const result = request.poll();
+        if (result.state === "ready" && result.status === 200 && control.damage) {
+          // Damage only the isolated receiver's copy of a real signed sync reply.
+          const page = JSON.parse(result.body);
+          const levels = page.changes.encrypted_records.filter((item: { collection: string }) =>
+            item.collection === "private.entity.v1.levels");
+          check(levels.length === 2, "expected two levels in the same response");
+          if (control.damage === "key") levels[1].key_id = "unknown";
+          if (control.damage === "cipher") levels[1].ciphertext = "00";
+          if (control.damage === "cursor") page.changes_complete = false;
+          return { ...result, body: JSON.stringify(page) };
+        }
         if (result.state === "error") last = "error " + result.code;
         if (result.state === "ready") last = "status " + result.status + (result.status === 200 ? "" : " " + result.body);
         return result;
@@ -159,7 +177,8 @@ export function main(): void {
   }
   check(selectProfile(store), "select edited profile");
   const readyBefore = profileLanguageReady();
-  if (control.mode === "sync" || control.mode === "refused") {
+  const expectFailure = control.mode === "refused" || control.mode === "damaged" || control.mode === "conflict";
+  if (control.mode === "sync" || expectFailure) {
     const value = store.read();
     check(value.ok, "sync profile");
     if (!value.ok) return;
@@ -171,10 +190,10 @@ export function main(): void {
     while (Date.now() < deadline) {
       if (pumpProfileSync(scope)) { merges++; followProfile(); }
       if (requests > 0 && profileSyncStatus.value === "synced") break;
-      if (control.mode === "refused" && requests > 0 && profileSyncStatus.value === "failed") break;
+      if (expectFailure && requests > 0 && profileSyncStatus.value === "failed") break;
       check(profileSyncStatus.value !== "failed", "private node sync failed: " + last);
     }
-    check(control.mode === "refused" ? profileSyncStatus.value === "failed" : requests > 0 && profileSyncStatus.value === "synced", "sync completed");
+    check(expectFailure ? profileSyncStatus.value === "failed" : requests > 0 && profileSyncStatus.value === "synced", "sync completed");
   }
   if (session.value !== undefined) wait(storage.write("session.json", JSON.stringify(session.value)));
   check(selectProfile(store), "refresh result");

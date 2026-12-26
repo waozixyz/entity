@@ -162,9 +162,20 @@ def late_games(devices, run):
     first, second, third, fourth = ("%032x" % number for number in range(1, 5))
     run(old, "sync", level={"id": first, "name": "shared"})
     run(old, "sync", level={"id": second, "name": "to delete"})
+    folder = new / "ziran/profile-sync-test"
+    checkpoint = next(folder.glob("profile-sync.*.json"))
+    before = checkpoint.read_bytes()
+    for damage in ("key", "cipher", "cursor"):
+        interrupted = run(new, "damaged", damage=damage)
+        assert interrupted["levels"] == {} and checkpoint.read_bytes() == before, damage
+        assert run(new, "inspect")["levels"] == {}, damage
+    print("PASS unreadable second level and incomplete pages preserve the catalog and checkpoint across restart")
+    merged = run(new, "conflict")
+    assert set(merged["levels"]) == {first, second} and checkpoint.read_bytes() == before
     for _ in range(2):
         shared = run(new, "sync")
-    assert set(shared["levels"]) == {first, second}, shared
+    assert shared["levels"] == merged["levels"] and checkpoint.read_bytes() != before
+    print("PASS checkpoint conflict after durable level writes replays the same page on restart")
     # Offline on the old device: an edit of each shared level, a new one, and progress.
     run(old, "inspect", level={"id": first, "name": "old edit"})
     run(old, "inspect", level={"id": second, "name": "old edit"})

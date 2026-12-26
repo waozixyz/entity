@@ -68,7 +68,7 @@ function entry(value: unknown): value is LevelEntry {
     typeof value.deleted === "boolean"
   );
 }
-function record(value: unknown): value is LevelRecord {
+export function validLevelRecord(value: unknown): value is LevelRecord {
   if (
     !entry(value) ||
     !isObject(value) ||
@@ -88,7 +88,7 @@ function catalog(text: string): Catalog | undefined {
     typeof v.revision !== "number" ||
     !Array.isArray(v.entries) ||
     v.entries.length > 4096 ||
-    (v.pending !== undefined && !record(v.pending))
+    (v.pending !== undefined && !validLevelRecord(v.pending))
   )
     return undefined;
   const ids: { [id: string]: boolean } = {};
@@ -241,7 +241,7 @@ export function readLevelRecord(owner: string, id: string): LevelRecord | undefi
     parsed = value.ok && !value.missing ? parseJson(value.text) : undefined;
   return parsed !== undefined &&
     parsed.ok &&
-    record(parsed.value) &&
+    validLevelRecord(parsed.value) &&
     parsed.value.id === id &&
     parsed.value.changed === index.entries[at].changed
     ? parsed.value
@@ -251,7 +251,8 @@ export function mergeLevelRecord(
   owner: string,
   value: LevelRecord
 ): DocumentWrite | undefined {
-  if (storage === undefined || !ownerValid(owner) || !record(value)) return undefined;
+  if (storage === undefined || !ownerValid(owner) || !validLevelRecord(value))
+    return undefined;
   const job = enqueue(owner, value);
   return {
     done: () => {
