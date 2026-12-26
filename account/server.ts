@@ -58,6 +58,7 @@ import type { KeyVault } from "./retained";
 // device. A password grant alone never selects a key or starts sync.
 
 export interface ServerServices {
+  keyReminderOnCreationOnly?: boolean;
   storage: DocumentStorage;
   transport: Transport;
   derivation: PasswordDerivation;
@@ -129,8 +130,7 @@ export const serverAvailable = signal(false);
 /** True while signed in until a key file was saved or imported on this
  * device: a new device needs that file even with a server password. */
 export const keyReminder = signal(false);
-/** The reminder toast: offered once per app start, when the account screen
- * opens, and open until dismissed. */
+/** Toast visibility is independent of the backup requirement for PIN limits. */
 export const keyReminderOpen = signal(false);
 /** Hosts opt into each transport independently. Registration does no I/O. */
 export interface DirectPairingProtocol {
@@ -332,6 +332,7 @@ function stopOperation() {
 }
 
 function reset() {
+  clearCreationReminder();
   if (deleting !== undefined && !deleting.gone) {
     resumeSync();
   }
@@ -725,7 +726,14 @@ function markKeySaved(owner: string) {
   followKeyReminder(owner);
 }
 
-/** Closes the key file reminder until the app starts again. */
+/** A host can replace the profile when switching tabs without sending Back. */
+export function clearCreationReminder() {
+  if (services?.keyReminderOnCreationOnly) {
+    dismissKeyReminder();
+  }
+}
+
+/** Dismissal never marks the key file as saved. */
 export function dismissKeyReminder() {
   keyReminderOpen.value = false;
 }
@@ -877,12 +885,12 @@ export function openSignOut() {
 }
 
 /** The account screen for an identity is open: PIN choices need the
- * keystore, and the key file reminder is offered once per app start. */
+ * keystore even when this host does not offer startup reminders. */
 export function wantDeviceKey(): boolean {
   if (services !== undefined && services.vault !== undefined) {
     services.vault.want();
   }
-  if (!reminderOffered && keyReminder.value) {
+  if (!services?.keyReminderOnCreationOnly && !reminderOffered && keyReminder.value) {
     reminderOffered = true;
     keyReminderOpen.value = true;
   }
@@ -1425,6 +1433,7 @@ function enrolled(bound: BoundSession) {
     return;
   }
   const created = pending.recovery;
+  const keepingGuest = created === undefined && selected.store.temporary(selected.owner) === true;
   const finish = (changed: AccountChange) => {
     if (!changed.ok) {
       fail(changed.error === "changed" ? "changed" : "write");
@@ -1440,6 +1449,12 @@ function enrolled(bound: BoundSession) {
     markEnrolled(pending.accountId, pending.origin);
     forgetEnrollment(provider);
     finished();
+    // Only a successful new identity or guest conversion is a creation.
+    // Setting a password on an existing identity also uses this enrollment.
+    if (provider.keyReminderOnCreationOnly && (created !== undefined || keepingGuest) &&
+        accountOwner.value === pending.accountId && keyReminder.value) {
+      keyReminderOpen.value = true;
+    }
   };
   stopOperation();
   serverBusy.value = true;
@@ -1457,7 +1472,7 @@ function enrolled(bound: BoundSession) {
         }),
       finish
     );
-  } else if (store.temporary(owner) === true) {
+  } else if (keepingGuest) {
     // A temporary identity becomes this account and keeps its data.
     started = beginAccountChange(() => store.keep(owner), finish);
   } else {

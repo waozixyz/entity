@@ -13,6 +13,7 @@ import { profileWriting } from "../profile/state";
 import { Snackbar } from "ziran/mui/snackbar";
 import { accountNotice } from "./known";
 import {
+  clearCreationReminder,
   dismissKeyReminder,
   enrolledHere,
   exporting,
@@ -93,6 +94,7 @@ export function AccountSection(props: {
   appName?: string;
   actions?: Element;
 }) {
+  clearCreationReminder();
   const ready = () => accountStatus.value === "ok";
   const busy = () => accountWriting.value || profileWriting.value || exporting.value;
   const locked = () => ready() && accountLocked.value;

@@ -46,6 +46,7 @@ import {
   importKey,
   importedId,
   keyPasswordInput,
+  clearCreationReminder,
   dismissKeyReminder,
   enrolledHere,
   offerPairing,
@@ -190,9 +191,10 @@ function device(lagging = ""): Device {
   return { storage, store: accountStore(storage, keys), session: {} };
 }
 
-function use(target: Device) {
+function use(target: Device, keyReminderOnCreationOnly = false) {
   connectAccounts(target.store);
   connectServer({
+    keyReminderOnCreationOnly,
     storage: target.storage,
     transport,
     derivation: { start, poll, cancel },
@@ -256,7 +258,7 @@ export function main(): void {
   const a = device(),
     b = device();
   // Device A creates the account; the password has spaces and Unicode.
-  use(a);
+  use(a, true);
   form(openSignUp, origin, username, " Grüße 🌱 ");
   submitSignUp();
   settle();
@@ -264,6 +266,13 @@ export function main(): void {
   const owner = accountOwner.value;
   check(owner.length === 64, "account selected");
   check(a.session.value !== undefined && a.session.value.value.alias === username, "alias");
+  check(keyReminder.value && keyReminderOpen.value, "creation offers key export");
+  clearCreationReminder();
+  wantDeviceKey();
+  check(!keyReminderOpen.value && keyReminder.value, "reopening preserves only the backup requirement");
+  use(a, true);
+  wantDeviceKey();
+  check(!keyReminderOpen.value && keyReminder.value, "existing account on restart");
   // Retrying the same name from another identity collides.
   use(b);
   form(openSignUp, origin, username, "other");
@@ -272,7 +281,9 @@ export function main(): void {
   check(errorText() === "username-taken", "collision: " + errorText());
   check(accountOwner.value === "", "collision keeps device B empty");
   // A changes the password; export the key for device B.
-  use(a);
+  use(a, true);
+  wantDeviceKey();
+  check(!keyReminderOpen.value && keyReminder.value, "switching back does not prompt");
   openChangePassword();
   passwordInput.value = " Grüße 🌱 ";
   newPasswordInput.value = "x";
@@ -303,11 +314,14 @@ export function main(): void {
   check(accountOwner.value === owner, "device B signed in");
   check(b.session.value !== undefined, "device B session");
   check(!keyReminder.value, "a key file sign-in needs no reminder");
+  use(b, true);
   // The public ID also works as a sign-in name.
   form(openSignIn, origin, owner.toUpperCase(), "x");
   submitSignIn();
   settle();
   check(errorText() === "", "ID sign-in: " + errorText());
+  wantDeviceKey();
+  check(!keyReminderOpen.value, "sign-in does not prompt");
   // Sign out on B: its session is revoked, the key stays.
   const token = (b.session.value as BoundSession).value.token;
   openSignOut();
@@ -364,7 +378,7 @@ export function main(): void {
   const toF = pairWith(d, "show", "");
   check(toF.snapshot().code !== "" && toF.snapshot().state === "pending", "D shows a code to F");
   const f = device();
-  use(f);
+  use(f, true);
   openPairDevice();
   check(serverScreen.value === "pair-scan", "F scans");
   pairInput.value = toF.snapshot().code;
@@ -399,6 +413,8 @@ export function main(): void {
     enrolledHere.value && !pairedUnknown.value,
     "a sign-in proves the password"
   );
+  wantDeviceKey();
+  check(keyReminder.value && !keyReminderOpen.value, "paired sign-in without a saved file stays quiet");
   openChangePassword();
   check(serverScreen.value === "change-password", "Change password follows");
   serverScreen.value = "";
@@ -807,7 +823,7 @@ function passwordForKeyOnly() {
     change = created.poll();
   }
   check(change !== undefined && change.ok, "key-only identity");
-  use(k);
+  use(k, true);
   const owner = accountOwner.value;
   check(owner.length === 64 && !enrolledHere.value, "signed in without a password");
   // As in 2.2.0, the node is already the preferred one.
@@ -827,6 +843,8 @@ function passwordForKeyOnly() {
   settle();
   check(errorText() === "", "set password: " + errorText());
   check(accountOwner.value === owner, "same account");
+  wantDeviceKey();
+  check(keyReminder.value && !keyReminderOpen.value, "setting a password is not creation");
   const after = stored(k);
   check(
     after.keys.accountId === before.keys.accountId &&

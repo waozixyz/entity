@@ -5,7 +5,8 @@
 - Pair devices on the LAN with a QR invitation and a single-use six-digit code. Embedded Profile hosts can offer relay pairing with their own QR scanner.
 - A device that received its account by pairing no longer offers "Set a password": it cannot know whether the account has one, and the node refused the attempt anyway. A sign-in there proves the password and opens "Change password".
 - After key import, show the synced username and offer Change password when the account already has one.
-- Device PIN setup names the app and uses an eye icon. Key export stays in Profile. Requiring the key file after wrong attempts is optional and off by default.
+- Inner Breeze offers key export once at account creation. Manual export remains available in Profile.
+- Device PIN setup names the app and uses an eye icon. Requiring the key file after wrong attempts is optional and off by default.
 - Signed-in profiles keep the server address in Nodes and hide sign-in and key import.
 - Dew rounds storage usage and plan limits up to whole MB.
 - Keep independent name, intention and server edits when devices sync.
