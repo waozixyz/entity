@@ -73,3 +73,6 @@ dew_deposit_below_minimum|最低額未満
 dew_deposit_held|保留中：取引を確認しています
 dew_deposit_reversed|加算取り消し
 dew_deposit_missing|ウォレットが取引を報告していません
+dew_show_qr|QRコードを表示
+dew_hide_qr|QRコードを非表示
+dew_custom_amount|数量を指定

@@ -73,3 +73,6 @@ dew_deposit_below_minimum|Unter dem Mindestbetrag
 dew_deposit_held|Zurückgehalten — Transaktion wird geprüft
 dew_deposit_reversed|Gutschrift zurückgenommen
 dew_deposit_missing|Wallet meldet die Transaktion nicht mehr
+dew_show_qr|QR-Code anzeigen
+dew_hide_qr|QR-Code ausblenden
+dew_custom_amount|Eigener Betrag

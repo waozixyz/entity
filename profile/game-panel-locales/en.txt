@@ -73,3 +73,6 @@ dew_deposit_below_minimum|Below minimum
 dew_deposit_held|On hold — checking the transaction
 dew_deposit_reversed|Credit reversed
 dew_deposit_missing|Transaction no longer reported by wallet
+dew_show_qr|Show QR code
+dew_hide_qr|Hide QR code
+dew_custom_amount|Custom amount

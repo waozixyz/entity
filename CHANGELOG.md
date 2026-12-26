@@ -7,7 +7,7 @@
 - Entity offers key export once when you create an account. You can still export your key from Profile.
 - Device PIN setup names the app and uses an eye icon. Requiring the key file after wrong attempts is optional and off by default.
 - Signed-in profiles keep the server address in Nodes and hide sign-in and key import.
-- Shovey opens Dew purchases directly and returns to the screen you came from.
+- Shovey lets you open your wallet, copy the address or reveal a QR code on demand when buying Dew.
 - Dew rounds storage usage and plan limits up to whole MB.
 - Keep independent name, intention and server edits when devices sync.
 - "Delete account" removes the account from the server and its key from the device; the ID of an account without a name shows in the profile.

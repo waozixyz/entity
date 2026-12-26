@@ -214,3 +214,110 @@
   min-height: 48px;
   border-radius: 12px;
 }
+.entity-dew-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px;
+  background: #43205c;
+  border: 2px solid #cc9034;
+  border-radius: 12px;
+}
+.entity-host-back .entity-dew-heading h2 {
+  color: #fff3cd;
+  font-size: 23px;
+  font-weight: 700;
+}
+.entity-dew-small {
+  display: flex;
+  flex-shrink: 0;
+}
+.entity-host-back .entity-game-packs {
+  margin: 0 0 12px;
+  gap: 6px;
+}
+.entity-host-back .entity-game-packs button {
+  min-width: 92px;
+  min-height: 48px;
+  background: #fff9e8;
+  color: #482158;
+  border: 2px solid #cb9658;
+  border-radius: 10px;
+  padding: 10px 6px;
+  font-weight: 700;
+}
+.entity-host-back .entity-game-packs button.entity-game-selected {
+  background: #672d81;
+  color: #fff7dc;
+  border-color: #47205a;
+}
+.entity-host-back .entity-dew-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.entity-host-back .entity-dew-custom label {
+  flex: 1;
+  min-width: 0;
+}
+.entity-host-back .entity-dew-custom input {
+  width: 96px;
+  text-align: center;
+  background: #fff9e8;
+  box-sizing: border-box;
+  font-size: 16px;
+  padding: 0 4px;
+}
+.entity-host-back .entity-game-payment {
+  padding-top: 12px;
+  gap: 10px;
+}
+.entity-host-back .entity-game-payment h3 {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+}
+.entity-host-back .entity-dew-quote {
+  color: #49205a;
+  text-align: center;
+  font-size: 18px;
+}
+.entity-host-back .entity-dew-wallet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  background: #287633;
+  color: #fff8df;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.entity-host-back .entity-dew-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+.entity-host-back .entity-dew-tools button {
+  flex: 1;
+  min-width: 108px;
+  min-height: 44px;
+  padding: 8px;
+  background: #fff8e4;
+  color: #59256c;
+  border: 1px solid #ac7739;
+  border-radius: 10px;
+  white-space: normal;
+}
+.entity-dew-scan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}

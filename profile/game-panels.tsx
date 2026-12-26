@@ -74,10 +74,10 @@ export function GameIcon(props: { path: string }) {
   );
 }
 
-function DewGem() {
+function DewGem(props: { compact?: boolean }) {
   return (
-    <div className="entity-dew-gem">
-      <svg width={84} height={90} viewBox="0 0 84 90" aria-hidden={true}>
+    <div className={props.compact ? "entity-dew-small" : "entity-dew-gem"}>
+      <svg width={props.compact ? 38 : 84} height={props.compact ? 41 : 90} viewBox="0 0 84 90" aria-hidden={true}>
         <path d="M42 2L69 38L76 59L66 77L43 87L19 78L8 59L14 39Z" fill="#112970" />
         <path d="M42 7L66 39L72 58L62 74L43 82L21 74L12 58L18 40Z" fill="#087be7" />
         <path d="M42 7L34 38L12 58L18 40Z" fill="#8af6ff" />
@@ -119,6 +119,8 @@ export function GamePanels(props: {
   const initialDewPage = () => directDew && purchaseEntry ? "buy" : "overview";
   const dewPage = signal(initialDewPage());
   const paymentMethod = signal("monero");
+  const shovey = props.app === "shovey";
+  const showCode = signal(false);
   const buying = () => section.value === "dew" && dewPage.value === "buy";
   const revision = signal(0),
     selected = signal("500"),
@@ -174,6 +176,7 @@ export function GamePanels(props: {
     refreshed = false;
     ranksReady = false;
     dewPage.value = initialDewPage();
+    showCode.value = false;
     paymentMethod.value = "monero";
     selected.value = "500";
     confirming.value = "";
@@ -243,6 +246,7 @@ export function GamePanels(props: {
     />
   );
   const openDew = (page: string) => {
+    showCode.value = false;
     dewPage.value = page;
     confirming.value = "";
     if (page === "buy") {
@@ -601,7 +605,8 @@ export function GamePanels(props: {
       </p>
     );
     // Drawn together with the amount and address it carries, never a step later.
-    if (paymentMethod.value !== "other" && payable) {
+    const expanded = !shovey || showCode.value;
+    if (expanded && paymentMethod.value !== "other" && payable) {
       updateQr(uri);
     }
     const state = fields(playState),
@@ -653,7 +658,14 @@ export function GamePanels(props: {
         )}
         {buying() && (
           <div className="entity-game-card">
-            <h2>{word("profile_dew_buy")}</h2>
+            {shovey ? (
+              <div className="entity-dew-heading">
+                <DewGem compact={true} />
+                <h2>{word("profile_dew_buy")}</h2>
+              </div>
+            ) : (
+              <h2>{word("profile_dew_buy")}</h2>
+            )}
             {props.edition === "gplay" ? (
               <div>
                 <div className="entity-game-packs">
@@ -688,6 +700,35 @@ export function GamePanels(props: {
               </div>
             ) : direct() ? (
               <div>
+                <div className="entity-game-packs">
+                  {PackSizes.map((size) => (
+                    <button
+                      key={String(size)}
+                      className={
+                        selected.value === String(size) ? "entity-game-selected" : ""
+                      }
+                      onClick={() => {
+                        selected.value = String(size);
+                      }}
+                    >
+                      {size} Dew
+                    </button>
+                  ))}
+                </div>
+                <div className="entity-dew-custom">
+                  <label htmlFor="entity-dew-amount">
+                    {shovey ? word("dew_custom_amount") : "Dew"}
+                  </label>
+                  <input
+                    id="entity-dew-amount"
+                    inputMode="numeric"
+                    value={selected.value}
+                    onInput={(value) => {
+                      selected.value = value;
+                    }}
+                  />
+                  {shovey && <strong>Dew</strong>}
+                </div>
                 <Tabs
                   id="entity-dew-method"
                   label={() => word("dew_payment_method")}
@@ -710,31 +751,8 @@ export function GamePanels(props: {
                     copyPending = false;
                     qrValue = "";
                     qrPath = "";
+                    showCode.value = false;
                     paymentMethod.value = value;
-                  }}
-                />
-                <div className="entity-game-packs">
-                  {PackSizes.map((size) => (
-                    <button
-                      key={String(size)}
-                      className={
-                        selected.value === String(size) ? "entity-game-selected" : ""
-                      }
-                      onClick={() => {
-                        selected.value = String(size);
-                      }}
-                    >
-                      {size} Dew
-                    </button>
-                  ))}
-                </div>
-                <label htmlFor="entity-dew-amount">Dew</label>
-                <input
-                  id="entity-dew-amount"
-                  inputMode="numeric"
-                  value={selected.value}
-                  onInput={(value) => {
-                    selected.value = value;
                   }}
                 />
                 <TabPanel
@@ -787,39 +805,54 @@ export function GamePanels(props: {
                             : "dew_monero_only"
                         )}
                       </h3>
-                      <strong>
+                      <strong className="entity-dew-quote">
                         {DewFormat(atomic, divisor)} {ticker} · {selected.value} Dew
                       </strong>
+                      <a className="entity-dew-wallet" href={uri}>{word("dew_open_wallet")}</a>
+                      <div className="entity-dew-tools">
+                        <button onClick={copyAddress}>
+                          {copied
+                            ? t(props.locale(), "copied")
+                            : word("profile_copy_address")}
+                        </button>
+                        {shovey && (
+                          <button
+                            id="entity-dew-toggle-qr"
+                            aria-expanded={showCode.value}
+                            onClick={() => { showCode.value = !showCode.value; }}
+                          >
+                            {word(showCode.value ? "dew_hide_qr" : "dew_show_qr")}
+                          </button>
+                        )}
+                      </div>
+                      {expanded && (
+                        <div className="entity-dew-scan">
+                          <svg
+                            className="entity-game-qr"
+                            width={224}
+                            height={224}
+                            viewBox={"-4 -4 " + (qrSize + 8) + " " + (qrSize + 8)}
+                            shape-rendering="crispEdges"
+                            role="img"
+                            aria-label={uri}
+                          >
+                            <rect
+                              x={-4}
+                              y={-4}
+                              width={qrSize + 8}
+                              height={qrSize + 8}
+                              fill="#ffffff"
+                            />
+                            <path d={qrPath} fill="#000000" />
+                          </svg>
+                          <p className="entity-game-address" dir="ltr">
+                            {address.address}
+                          </p>
+                        </div>
+                      )}
                       <p>
                         {word("dew_direct_topup_help", String(address.confirmations))}
                       </p>
-                      <svg
-                        className="entity-game-qr"
-                        width={224}
-                        height={224}
-                        viewBox={"-4 -4 " + (qrSize + 8) + " " + (qrSize + 8)}
-                        shape-rendering="crispEdges"
-                        role="img"
-                        aria-label={uri}
-                      >
-                        <rect
-                          x={-4}
-                          y={-4}
-                          width={qrSize + 8}
-                          height={qrSize + 8}
-                          fill="#ffffff"
-                        />
-                        <path d={qrPath} fill="#000000" />
-                      </svg>
-                      <p className="entity-game-address" dir="ltr">
-                        {address.address}
-                      </p>
-                      <button onClick={copyAddress}>
-                        {copied
-                          ? t(props.locale(), "copied")
-                          : word("profile_copy_address")}
-                      </button>
-                      <a href={uri}>{word("dew_open_wallet")}</a>
                       {minimum}
                     </div>
                   ) : (

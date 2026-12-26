@@ -73,3 +73,6 @@ dew_deposit_below_minimum|Sous le minimum
 dew_deposit_held|En attente : vérification de la transaction
 dew_deposit_reversed|Crédit annulé
 dew_deposit_missing|La transaction n’est plus signalée par le portefeuille
+dew_show_qr|Afficher le QR code
+dew_hide_qr|Masquer le QR code
+dew_custom_amount|Autre montant

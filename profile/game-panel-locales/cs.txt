@@ -73,3 +73,6 @@ dew_deposit_below_minimum|Pod minimem
 dew_deposit_held|Pozastaveno — kontrola transakce
 dew_deposit_reversed|Připsání zrušeno
 dew_deposit_missing|Peněženka již transakci nehlásí
+dew_show_qr|Zobrazit QR kód
+dew_hide_qr|Skrýt QR kód
+dew_custom_amount|Jiná částka

@@ -73,3 +73,6 @@ dew_deposit_below_minimum|Di bawah minimum
 dew_deposit_held|Ditahan — memeriksa transaksi
 dew_deposit_reversed|Kredit dibatalkan
 dew_deposit_missing|Dompet tidak lagi melaporkan transaksi
+dew_show_qr|Tampilkan kode QR
+dew_hide_qr|Sembunyikan kode QR
+dew_custom_amount|Jumlah lain

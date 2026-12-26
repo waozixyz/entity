@@ -73,3 +73,6 @@ dew_deposit_below_minimum|Ниже минимума
 dew_deposit_held|Приостановлено — проверка транзакции
 dew_deposit_reversed|Зачисление отменено
 dew_deposit_missing|Кошелёк больше не сообщает о транзакции
+dew_show_qr|Показать QR-код
+dew_hide_qr|Скрыть QR-код
+dew_custom_amount|Другая сумма

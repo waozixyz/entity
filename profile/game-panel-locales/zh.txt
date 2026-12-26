@@ -73,3 +73,6 @@ dew_deposit_below_minimum|低于最低限额
 dew_deposit_held|已暂停，正在核查交易
 dew_deposit_reversed|入账已撤销
 dew_deposit_missing|钱包已不再报告此交易
+dew_show_qr|显示二维码
+dew_hide_qr|隐藏二维码
+dew_custom_amount|自定义数量

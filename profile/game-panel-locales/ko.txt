@@ -73,3 +73,6 @@ dew_deposit_below_minimum|최소 금액 미만
 dew_deposit_held|보류 중: 거래 확인 중
 dew_deposit_reversed|적립 취소됨
 dew_deposit_missing|지갑에서 더 이상 거래를 보고하지 않음
+dew_show_qr|QR 코드 표시
+dew_hide_qr|QR 코드 숨기기
+dew_custom_amount|직접 입력

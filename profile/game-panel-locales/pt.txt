@@ -73,3 +73,6 @@ dew_deposit_below_minimum|Abaixo do mínimo
 dew_deposit_held|Em espera: verificando a transação
 dew_deposit_reversed|Crédito revertido
 dew_deposit_missing|A carteira não informa mais a transação
+dew_show_qr|Mostrar código QR
+dew_hide_qr|Ocultar código QR
+dew_custom_amount|Outro valor
