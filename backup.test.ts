@@ -102,6 +102,17 @@ export function main() {
   )
     throw new Error("pre-removal Mesh v3 restore");
   const password = "test password 42";
+  const renewed = finish(startSealBackup(legacy.recovery, password, kdf, randomId));
+  if (renewed.state !== "sealed") throw new Error("re-save legacy backup");
+  const rejected = finish(startOpenBackup(renewed.text, "mesh fixture 42", kdf, provider));
+  if (rejected.state !== "error") throw new Error("old backup password accepted");
+  const reopened = finish(startOpenBackup(renewed.text, password, kdf, provider));
+  if (
+    reopened.state !== "opened" ||
+    reopened.recovery.keys.accountId !== legacy.recovery.keys.accountId ||
+    reopened.recovery.context !== legacy.recovery.context
+  )
+    throw new Error("legacy identity changed after backup password change");
   const sealed = finish(startSealBackup(recovery, password, kdf, randomId, true));
   if (sealed.state !== "sealed" || !sealed.verifier) throw new Error("seal operation");
   const restored = finish(startOpenBackup(sealed.text, password, kdf, provider));
