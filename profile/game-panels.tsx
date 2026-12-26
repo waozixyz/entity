@@ -805,10 +805,13 @@ export function GamePanels(props: {
                             : "dew_monero_only"
                         )}
                       </h3>
-                      <strong className="entity-dew-quote">
-                        {DewFormat(atomic, divisor)} {ticker} · {selected.value} Dew
-                      </strong>
-                      <a className="entity-dew-wallet" href={uri}>{word("dew_open_wallet")}</a>
+                      <div className="entity-dew-quote">
+                        <span>{DewFormat(atomic, divisor)} {ticker}</span>
+                        <span>· {selected.value} Dew</span>
+                      </div>
+                      <a className="entity-dew-wallet" href={uri}>
+                        {word("dew_open_wallet")}
+                      </a>
                       <div className="entity-dew-tools">
                         <button onClick={copyAddress}>
                           {copied
@@ -819,7 +822,9 @@ export function GamePanels(props: {
                           <button
                             id="entity-dew-toggle-qr"
                             aria-expanded={showCode.value}
-                            onClick={() => { showCode.value = !showCode.value; }}
+                            onClick={() => {
+                              showCode.value = !showCode.value;
+                            }}
                           >
                             {word(showCode.value ? "dew_hide_qr" : "dew_show_qr")}
                           </button>
@@ -860,11 +865,13 @@ export function GamePanels(props: {
                   )}
                   {deposits !== undefined &&
                     deposits.map((deposit, index) => (
-                      <p key={String(index)}>
-                        {deposit.day} · {DewFormat(deposit.atomic, divisor)} {ticker} ·{" "}
-                        {DewFormat(deposit.units)} Dew · {depositStatus(deposit.status)}{" "}
-                        · {word("profile_dew_confirmations")} {deposit.confirmations}
-                      </p>
+                      <div className="entity-dew-receipt" key={String(index)}>
+                        <div>{deposit.day} · {depositStatus(deposit.status)}</div>
+                        <div>
+                          {DewFormat(deposit.atomic, divisor)} {ticker} · {DewFormat(deposit.units)} Dew
+                        </div>
+                        <div>{word("profile_dew_confirmations")} {deposit.confirmations}</div>
+                      </div>
                     ))}
                 </TabPanel>
               </div>

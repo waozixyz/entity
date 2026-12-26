@@ -245,7 +245,8 @@
   border: 2px solid #cb9658;
   border-radius: 10px;
   padding: 10px 6px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 500;
 }
 .entity-host-back .entity-game-packs button.entity-game-selected {
   background: #672d81;
@@ -280,9 +281,14 @@
   font-size: 14px;
 }
 .entity-host-back .entity-dew-quote {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
   color: #49205a;
   text-align: center;
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: 500;
 }
 .entity-host-back .entity-dew-wallet {
   display: flex;
@@ -320,4 +326,17 @@
   align-items: center;
   gap: 10px;
   width: 100%;
+}
+
+.entity-host-back .entity-dew-receipt {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #fff8e4;
+  border: 1px solid #d0a36a;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 21px;
+}
+.entity-host-back .entity-dew-custom strong {
+  font-weight: 500;
 }
