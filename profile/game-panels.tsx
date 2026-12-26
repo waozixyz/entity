@@ -74,6 +74,23 @@ export function GameIcon(props: { path: string }) {
   );
 }
 
+function DewGem() {
+  return (
+    <div className="entity-dew-gem">
+      <svg width={84} height={90} viewBox="0 0 84 90" aria-hidden={true}>
+        <path d="M42 2L69 38L76 59L66 77L43 87L19 78L8 59L14 39Z" fill="#112970" />
+        <path d="M42 7L66 39L72 58L62 74L43 82L21 74L12 58L18 40Z" fill="#087be7" />
+        <path d="M42 7L34 38L12 58L18 40Z" fill="#8af6ff" />
+        <path d="M42 7L66 39L34 38Z" fill="#25cafb" />
+        <path d="M34 38L66 39L49 65L20 62Z" fill="#00a6ff" />
+        <path d="M66 39L72 58L62 74L43 82L49 65Z" fill="#1342b6" />
+        <path d="M12 58L49 65L43 82L21 74Z" fill="#005dc9" />
+        <path d="M25 33L28 44L39 47L28 50L25 61L22 50L11 47L22 44Z" fill="#ffffff" />
+      </svg>
+    </div>
+  );
+}
+
 export function GamePanels(props: {
   registerBack: (back: () => boolean) => void;
   section: string;
@@ -97,6 +114,7 @@ export function GamePanels(props: {
       ? props.section
       : "profile"
   );
+  let directDew = props.app === "shovey" && section.value === "dew";
   const dewPage = signal("overview");
   const paymentMethod = signal("monero");
   const buying = () => section.value === "dew" && dewPage.value === "buy";
@@ -202,6 +220,7 @@ export function GamePanels(props: {
     refreshed = true;
   };
   const choose = (next: string) => {
+    directDew = false;
     section.value = next;
     ranksReady = false;
     dewPage.value = "overview";
@@ -234,6 +253,8 @@ export function GamePanels(props: {
     }
     if (section.value === "dew" && dewPage.value !== "overview") {
       openDew("overview");
+    } else if (directDew) {
+      return false;
     } else {
       choose("profile");
     }
@@ -589,6 +610,7 @@ export function GamePanels(props: {
       <section className="entity-game-dew">
         {dewPage.value === "overview" && (
           <div className="entity-game-card">
+            {props.app === "shovey" && <DewGem />}
             <h2>{word("profile_dew_title")}</h2>
             <strong className="entity-game-balance">
               {plan === undefined ? "—" : DewFormat(plan.balance.units)} Dew
@@ -955,6 +977,7 @@ export function GamePanels(props: {
           {props.panelHeader}
           {!connected() || (section.value === "dew" && currentOrigin() !== DewNode) ? (
             <div className="entity-game-card">
+              {props.app === "shovey" && section.value === "dew" && <DewGem />}
               <h2>
                 {section.value === "dew" ? "Dew" : word("profile_leaderboard_title")}
               </h2>

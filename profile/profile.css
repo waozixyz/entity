@@ -412,3 +412,36 @@
     margin-top: 16px;
   }
 }
+
+.entity-host-back .entity-profile-top {
+  background: #54246c;
+  color: #fff2cf;
+  border-bottom: 3px solid #e9ac54;
+}
+.entity-host-back .entity-profile-top .entity-profile-title,
+.entity-host-back .entity-profile-top button.mui-icon-button {
+  color: #fff2cf;
+}
+.entity-host-back .entity-profile-body {
+  background: #ffedc6;
+  border: 3px solid #b87b39;
+  border-radius: 16px;
+  width: 95%;
+  margin: 12px 0;
+  padding: 16px;
+}
+.entity-host-back .entity-profile-avatar {
+  background: #f6d69a;
+  border-radius: 14px;
+  padding: 12px;
+  flex-shrink: 0;
+}
+.entity-host-back .entity-profile-form {
+  border: 0;
+}
+.entity-host-back .entity-profile button.mui-setting-row,
+.entity-host-back .entity-account-actions button.entity-account-action {
+  background: #fff8e4;
+  border: 1px solid #c08c52;
+  color: #432317;
+}

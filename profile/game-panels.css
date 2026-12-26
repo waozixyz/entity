@@ -171,3 +171,46 @@
 .entity-game-storage button {
   margin: 4px;
 }
+
+/* Shovey provides its own back control and surrounds the panels with twilight. */
+.entity-host-back {
+  background: #20162e;
+}
+.entity-host-back .entity-game-content {
+  width: 100%;
+  max-width: 600px;
+  align-self: center;
+  box-sizing: border-box;
+  padding: 0 14px 20px;
+}
+.entity-host-back .entity-game-card {
+  background: #ffedc6;
+  border: 3px solid #b87b39;
+  border-radius: 16px;
+  padding: 18px;
+  gap: 16px;
+}
+.entity-host-back .entity-game-card h2 {
+  color: #632d79;
+  text-align: center;
+  font-size: 26px;
+}
+.entity-dew-gem {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  background: #382154;
+  border: 2px solid #cf953d;
+  border-radius: 12px;
+}
+.entity-host-back .entity-game-balance {
+  text-align: center;
+  color: #084d92;
+  font-weight: 700;
+}
+.entity-host-back .entity-game-card > button.mui-filled {
+  background: #287633;
+  color: #fff8df;
+  min-height: 48px;
+  border-radius: 12px;
+}
