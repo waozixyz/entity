@@ -104,5 +104,5 @@ export function main() {
     throw new Error('m.entityRecordKind("private.entity.v1.notes")');
   }
   sealsFiles();
-  print("PASS mesh/entity -> modules/mesh/entity.ts");
+  print("PASS legacy Mesh vectors in account/encrypted/entity");
 }

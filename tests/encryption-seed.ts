@@ -30,5 +30,5 @@ export function main() {
   if (!((deriveDeviceSeed as any)[31] == 246)) {
     throw new Error("deriveDeviceSeed[31]");
   }
-  print("PASS mesh/seed -> modules/mesh/seed.ts");
+  print("PASS legacy Mesh vectors in account/encrypted/seed");
 }
