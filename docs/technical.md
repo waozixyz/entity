@@ -92,7 +92,7 @@ following commands from the Ziran checkout.
     ../../ziran/ziran/ziran link "ziran/$module" "../../ziran/ziran/modules/$module" || exit 1
   done
 )
-npm run check:entity
+make -C ../../waozi/entity typecheck
 ./ziran run ../../waozi/entity/app.tsx
 ./ziran build ../../waozi/entity/app.tsx --target native -o ../../waozi/entity/build/entity
 sh tools/native-env tools/install-app ../../waozi/entity

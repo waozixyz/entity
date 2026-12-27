@@ -17,9 +17,13 @@ test:
 	$(RUN) game-best.test.ts
 
 .PHONY: check
-check:
-	cd ../../ziran/ziran && npm run check:entity
+check: typecheck
 	$(MAKE) test
+
+.PHONY: typecheck
+typecheck:
+	python3 ../../ziran/ziran/tools/check-installed-types.py tsconfig.json
+	$(ZIRAN) check entity.tsx
 
 .PHONY: check-profile-sync
 check-profile-sync:
