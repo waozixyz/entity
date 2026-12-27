@@ -3,7 +3,7 @@
 From Entity, build a disposable debug APK and run this script under python3.
 ZIRAN_ANDROID_PACKAGE=xyz.waozi.entity.pintest ZIRAN_ANDROID_ABIS=armeabi-v7a \
 ZIRAN_ANDROID_APK=$PWD/build/pin-keyboard.apk \
-../../ziran/ziran/android/build.sh build $PWD/tests/pin-keyboard.tsx
+../../ziran/ziran/android/build.sh build $PWD/pin-keyboard.test.tsx
 """
 import fcntl
 from hashlib import sha256

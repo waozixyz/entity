@@ -1,8 +1,8 @@
 // Synthetic navigation only. Use the real PIN fields and dialog cancellation.
-import { ServerDialog } from "../account/server-view";
-import { serverScreen } from "../account/server";
-import { accountAction } from "../account/state";
-import "../account/account.css";
+import { ServerDialog } from "./account/server-view";
+import { serverScreen } from "./account/server";
+import { accountAction } from "./account/state";
+import "./account/account.css";
 
 function openPin(screen: string): void {
   accountAction.value = "server";
