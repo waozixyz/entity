@@ -15,7 +15,7 @@ import time
 
 PROJECT = Path(__file__).resolve().parents[1]
 BINARY = PROJECT / "build/lan-pairing-device"
-REFUSE = PROJECT.parents[1] / "ziran/tools/refuse-user-data"
+REFUSE = PROJECT.parents[1] / "ziran/ziran/tools/refuse-user-data"
 SHOWS, SCANS = "192.168.50.5", "192.168.50.9"
 # A connection through a proxy cannot work here, so any use of these fails.
 PROXY = "http://192.168.50.77:3128"

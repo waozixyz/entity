@@ -3,10 +3,10 @@
 # network namespace: 127.0.0.1:8930 with passwords on, :8931 with them off.
 # Only loopback exists, so no live node is reachable. Synthetic data only.
 # Usage (from waozi/entity): tests/account-node.sh /path/to/mesh
-# ZIRAN names the ziran command (default ../../ziran/ziran).
+# ZIRAN names the ziran command (default ../../ziran/ziran/ziran).
 set -eu
 mesh=$(realpath "$1")
-ziran=${ZIRAN:-../../ziran/ziran}
+ziran=${ZIRAN:-../../ziran/ziran/ziran}
 entity=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d "${TMPDIR:-/tmp}/entity-account-node.XXXXXX")
 trap 'rm -rf "$work"' EXIT INT TERM
@@ -45,7 +45,7 @@ unshare -rn sh -c '
   cd "$entity"
   # The cache stays with the checkout; local library paths come from the
   # caller environment so nothing machine-specific is written here.
-  ../../ziran/tools/private-app --same-network env \
+  ../../ziran/ziran/tools/private-app --same-network env \
     XDG_CACHE_HOME="$entity/build/test-cache" \
     PKG_CONFIG_PATH="${PKG_CONFIG_PATH:-}" \
     LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \

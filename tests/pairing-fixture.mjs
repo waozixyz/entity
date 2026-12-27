@@ -2,11 +2,11 @@ import { readFile } from "node:fs/promises";
 import { stripTypeScriptTypes } from "node:module";
 import assert from "node:assert/strict";
 import { randomBytes, createHash } from "node:crypto";
-import { x25519 } from "../../../ziran/node_modules/@noble/curves/ed25519.js";
-import { blake2b } from "../../../ziran/node_modules/@noble/hashes/blake2.js";
-import { xchacha20poly1305 } from "../../../ziran/node_modules/@noble/ciphers/chacha.js";
-import { ml_kem768 } from "../../../ziran/node_modules/@noble/post-quantum/ml-kem.js";
-import { ml_dsa44 } from "../../../ziran/node_modules/@noble/post-quantum/ml-dsa.js";
+import { x25519 } from "../../../ziran/ziran/node_modules/@noble/curves/ed25519.js";
+import { blake2b } from "../../../ziran/ziran/node_modules/@noble/hashes/blake2.js";
+import { xchacha20poly1305 } from "../../../ziran/ziran/node_modules/@noble/ciphers/chacha.js";
+import { ml_kem768 } from "../../../ziran/ziran/node_modules/@noble/post-quantum/ml-kem.js";
+import { ml_dsa44 } from "../../../ziran/ziran/node_modules/@noble/post-quantum/ml-dsa.js";
 
 // Offline provider conformance: actual supported Noble algorithms, no HTTP,
 // accounts, keys or storage outside this freshly generated synthetic fixture.

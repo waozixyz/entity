@@ -96,7 +96,7 @@ All tests are synthetic and offline:
 
 ```
 node --test tests/pairing.test.mjs tests/lan-pairing.test.mjs
-../../ziran/tools/private-app ../../ziran/ziran run tests/pairing-native.ts
+../../ziran/ziran/tools/private-app ../../ziran/ziran/ziran run tests/pairing-native.ts
 make check-lan-pairing
 ```
 

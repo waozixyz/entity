@@ -14,7 +14,7 @@ import time
 PROJECT = Path(__file__).resolve().parents[1]
 MESH = PROJECT.parent / "mesh-server"
 BINARY = PROJECT / "build/profile-sync-device"
-REFUSE = PROJECT.parents[1] / "ziran/tools/refuse-user-data"
+REFUSE = PROJECT.parents[1] / "ziran/ziran/tools/refuse-user-data"
 
 
 # A program built from the version before best moves, to test beside the new one.

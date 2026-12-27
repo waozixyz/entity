@@ -1,5 +1,5 @@
 // The picture of someone who hasn't chosen one. Run:
-//   ../../ziran/tools/private-app ../../ziran/ziran run pictures.test.ts
+//   ../../ziran/ziran/tools/private-app ../../ziran/ziran/ziran run pictures.test.ts
 import { print } from "ziran";
 import { encodeHex } from "ziran/bytes/hex";
 import { digestSha256 } from "ziran/crypto/sha256";

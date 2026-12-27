@@ -87,15 +87,15 @@ following commands from the Ziran checkout.
 
 ```sh
 (
-  cd ../waozi/entity || exit 1
+  cd ../../waozi/entity || exit 1
   for module in mesh mui ui; do
-    ../../ziran/ziran link "ziran/$module" "../../ziran/modules/$module" || exit 1
+    ../../ziran/ziran/ziran link "ziran/$module" "../../ziran/ziran/modules/$module" || exit 1
   done
 )
 npm run check:entity
-./ziran run ../waozi/entity/app.tsx
-./ziran build ../waozi/entity/app.tsx --target native -o ../waozi/entity/build/entity
-sh tools/native-env tools/install-app ../waozi/entity
+./ziran run ../../waozi/entity/app.tsx
+./ziran build ../../waozi/entity/app.tsx --target native -o ../../waozi/entity/build/entity
+sh tools/native-env tools/install-app ../../waozi/entity
 tools/open-app entity
 ```
 
@@ -265,7 +265,7 @@ Classic and Abstract use 128-pixel cells. The 28 Classic subjects retain public
 IDs 41–65 and 124–126. Abstract's original eight
 cells retain their pixels and indices; eight new sculptures are appended.
 The preserved PNG masters live in `pictures/assets/source/`. Run
-`python3 ../waozi/entity/tools/package-pictures.py` from the Ziran root to
+`python3 ../../waozi/entity/tools/package-pictures.py` from the Ziran root to
 reproduce both atlases with Pillow. Classic subjects keep their aspect ratio,
 fit inside circular portraits, and use transparent gutters rather than cutting
 through subjects that cross the master's nominal row boundaries.

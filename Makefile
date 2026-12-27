@@ -1,6 +1,6 @@
-ZIRAN ?= ../../ziran/ziran
+ZIRAN ?= ../../ziran/ziran/ziran
 # Folders, session and network of its own: a test must not open the user's records.
-PRIVATE = ../../ziran/tools/private-app
+PRIVATE = ../../ziran/ziran/tools/private-app
 # The cache stays with the checkout; library paths come from the caller
 # environment, so nothing machine-specific is written here.
 RUN = $(PRIVATE) env XDG_CACHE_HOME=$(CURDIR)/build/test-cache \
@@ -18,7 +18,7 @@ test:
 
 .PHONY: check
 check:
-	cd ../../ziran && npm run check:entity
+	cd ../../ziran/ziran && npm run check:entity
 	$(MAKE) test
 
 .PHONY: check-profile-sync

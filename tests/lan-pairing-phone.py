@@ -4,10 +4,10 @@ r"""A phone and this computer pair over the real Wi-Fi, without a node.
 Build and run from Entity with synthetic accounts only. The driver passes the
 QR payload through private files and removes its debug package afterwards.
 
-../../ziran/ziran build tests/lan-pairing-device.ts --sdk-from . --target native -o build/lan-pairing-device
+../../ziran/ziran/ziran build tests/lan-pairing-device.ts --sdk-from . --target native -o build/lan-pairing-device
 ZIRAN_ANDROID_PACKAGE=xyz.waozi.entity.lantest ZIRAN_ANDROID_ABIS=armeabi-v7a \
   ZIRAN_ANDROID_APK=$PWD/build/lan-pairing-phone.apk \
-  ../../ziran/android/build.sh build $PWD/tests/lan-pairing-phone.tsx
+  ../../ziran/ziran/android/build.sh build $PWD/tests/lan-pairing-phone.tsx
 flock -w 600 ~/.cache/harmony/moto.lock python3 -B tests/lan-pairing-phone.py \
   ZE2223BQZT build/lan-pairing-phone.apk
 """
