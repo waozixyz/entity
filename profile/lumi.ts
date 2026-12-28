@@ -114,3 +114,30 @@ export function askLumi(messages: { role: string; content: string }[]) {
     60000,
   );
 }
+
+// Keep tool continuations on the account connection. Only the app knows which
+// tools were approved and how to interpret their arguments.
+export function lumiTurn(messages: unknown[], tools: unknown[], context: object) {
+  return requestText(
+    "/api/v1/chat/completions",
+    JSON.stringify({ messages, tools, context }),
+    (value) => isObject(value) && isObject(value.message)
+      ? JSON.stringify(value.message) : undefined,
+    60000,
+  );
+}
+
+export function sendFeedback(report: {
+  id: string;
+  app_id: string;
+  title: string;
+  message: string;
+  context: string;
+}) {
+  return requestText(
+    "/api/v1/feedback",
+    JSON.stringify(report),
+    (value) => value === report.id ? value : undefined,
+    30000,
+  );
+}

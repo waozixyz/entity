@@ -90,12 +90,16 @@ export const migrateProfileStyle = migrateStyle;
 export const profileStore = store;
 import {
   askLumi as ask,
+  lumiTurn as turn,
+  sendFeedback as feedback,
   canUseLumi as chatReady,
   canTranscribeVoice as voiceReady,
   transcribeVoice as voiceText,
 } from "./lumi";
 
 export const askLumi = ask;
+export const lumiTurn = turn;
+export const sendFeedback = feedback;
 export const canUseLumi = chatReady;
 export const canTranscribeVoice = voiceReady;
 export const transcribeVoice = voiceText;

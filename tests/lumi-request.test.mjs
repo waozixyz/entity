@@ -55,7 +55,7 @@ function fixture() {
   };
   const api = new Function(
     ...Object.keys(hosts),
-    source + "; return { askLumi, transcribeVoice, canUseLumi };",
+    source + "; return { askLumi, lumiTurn, sendFeedback, transcribeVoice, canUseLumi };",
   )(...Object.values(hosts));
   return {
     api,
@@ -130,3 +130,19 @@ for (const [method, input, path, result] of [
     },
   );
 }
+
+test("account tools retain the call and feedback needs the matching receipt", () => {
+  const f = fixture();
+  const call = { role: "assistant", tool_calls: [{ id: "call" }] };
+  const turn = f.api.lumiTurn([], [{ type: "function" }], { app: "inbe" });
+  f.respond({ state: "done", status: 200, body: JSON.stringify({ message: call }) });
+  assert.deepEqual(JSON.parse(turn.poll().text), call);
+  const report = { id: "a".repeat(64), message: "test" };
+  for (const receipt of ["wrong", report.id]) {
+    const send = f.api.sendFeedback(report);
+    assert.equal(f.requests.at(-1).url, "https://api.waozi.xyz/api/v1/feedback");
+    assert.deepEqual(JSON.parse(f.requests.at(-1).body), report);
+    f.respond({ state: "done", status: 200, body: JSON.stringify(receipt) });
+    assert.equal(send.poll().state, receipt === report.id ? "done" : "failed");
+  }
+});
