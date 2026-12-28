@@ -87,7 +87,7 @@
     "ziran/i18n": "d81278271c3243d7baece39c8cc832f77e8ac48f",
     "ziran/icons": "9af2428d196217ca02374080cfa02449cd81a360",
     "ziran/json": "e08032c50a003dc8671d9569d7e96a2fa93c32f9",
-    "ziran/mesh": "16287a052a9a4b9197b9d336e84dfafb24174c77",
+    "ziran/mesh": "267493bd0a9d98d6f2a07173ce96e325b18967ca",
     "ziran/mldsa44": "be7b4002f85901f4d4bd545508b84ff19c422ace",
     "ziran/mui": "ab366d37f7698625c9b2cc70839a5b5b0342e8ff",
     "ziran/namespace": "50f2ef7ac10b7c21c55c33e0b56ccbbd8731e552",
@@ -97,14 +97,14 @@
     "ziran/rpc": "702accb86dd0ec11960c12aae62f45045f30798b",
     "ziran/scroll": "36c4bacd101c204886595cb78b4072397a47fa92",
     "ziran/server": "c30bb89019f9e726f21dcca41061be6de16640eb",
-    "ziran/storage": "63b2bd84c3120a5c51bf11c24b4df999d9cc6b30",
+    "ziran/storage": "3c4270973320a0b335cd1487889ca5c0760191e1",
     "ziran/sync": "5ebc9eb4b0a0104247c7970a18095eb230d36cce",
     "ziran/text": "22cd27196261afe2d3bc5515da2979d1e23b197e",
     "ziran/theme": "d2ad1e013ad19e1af8734220e270b6898f05ebfd",
     "ziran/time": "e693153b6c90eba7c059a03d75d999e2f26265d8",
     "ziran/ui": "0f961c3a246eb0f034e4c870d5a12f2de9986ca9",
     "ziran/websocket": "c92f3bbb32b1bccd8eb908fccb80127e2478d3bd",
-    "ziran/x25519": "f59f7f382cf3b17b6f56818f5ee7e5e1a0b84a93"
+    "ziran/x25519": "39d968c917fbe6f62722db737a9de229e76b452f"
   },
   "hosts": {
     "native": "native.json",
