@@ -194,8 +194,12 @@ export function mergeDocument<T>(
       return false;
     }
     const previous = read.missing ? document.empty : document.read(read.text);
-    const merged = previous === undefined ? undefined : document.merge(previous);
-    if (previous === undefined || merged === undefined) {
+    if (previous === undefined) {
+      failed = true;
+      return false;
+    }
+    const merged = document.merge(previous);
+    if (merged === undefined) {
       failed = true;
       return false;
     }
