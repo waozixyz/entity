@@ -18,6 +18,9 @@ import { copyProfile, stampProfile } from "../profile/model";
 import { gameBestService, mergeGameBest, readGameBest } from "../profile/game-best";
 import { mergeGameProgress, readGameProgress } from "../profile/game-progress";
 import { levelRecordEntries, mergeLevelRecord, readLevelRecord } from "../profile/level-records";
+import {
+  acknowledgeCompletion, pumpCompletionQueues, queuedCompletions, submitCompletion
+} from "../profile/game-completions";
 import type { DocumentWrite } from "ziran/storage/documents";
 
 function check(value: boolean, label: string): void {
@@ -66,6 +69,39 @@ export function main(): void {
   const keyRead = storage.read("fixture-keys.json");
   check(keyRead.ok && !keyRead.missing, "synthetic keys");
   const keys = JSON.parse(keyRead.text) as AccountKeys;
+  if (control.mode === "offline-wins") {
+    const owner = keys.accountId, file = "game-completions." + owner + ".json";
+    const wins = () => queuedCompletions(storage, owner);
+    check(queuedCompletions(storage, "").length === 0, "guest isolation");
+    if (control.step === 1) {
+      check(wins().length === 0, "new queue");
+      for (let i = 0; i < 120; i++) pumpCompletionQueues(storage);
+      check(storage.read(file).missing, "idle queue wrote a file");
+      for (const level of [1, 2]) {
+        const reply = JSON.parse(submitCompletion(storage, owner, JSON.stringify({
+          operation: "put", expected_owner: owner, game, level, moves: 2,
+          map_hash: "a".repeat(64), actions: "22", trace: "0001", evidence_complete: true
+        })));
+        check(reply.status === "pending", "proof staged");
+      }
+      while (wins().length !== 2) {
+        check(Date.now() < deadline, "proofs durable");
+        pumpCompletionQueues(storage);
+      }
+    } else if (control.step === 2) {
+      const pending = wins();
+      check(pending.length === 2, "restart recovered both wins");
+      for (const entry of pending) acknowledgeCompletion(storage, owner, entry.id);
+      while (storage.read(file).text !== "{}") {
+        check(Date.now() < deadline, "acknowledgements durable");
+        pumpCompletionQueues(storage);
+      }
+    } else {
+      check(wins().length === 0 && storage.read(file).text === "{}", "restart after acknowledgement");
+    }
+    check(storage.read("game-completions.guest.json").missing, "idle guest wrote a file");
+    return;
+  }
   const store = profileStore(storage, keys.accountId);
   const client = clientIdentity(storage, randomId);
   let last = "no answer";

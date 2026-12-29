@@ -54,10 +54,13 @@ def main():
             output = subprocess.run([str(REFUSE), str(binary)], env=dict(env, XDG_DATA_HOME=str(device)),
                                     text=True, capture_output=True, timeout=35)
             assert output.returncode == 0, output.stdout[-2000:] + output.stderr[-2000:]
-            if mode != "init":
+            if mode not in ("init", "offline-wins"):
                 return json.loads(document(device, "result.json").read_text())
 
         run(devices[0], "init")
+        for step in (1, 2, 3):
+            run(devices[0], "offline-wins", step=step)
+        print("PASS offline wins survive restart, drain durably and leave idle guest storage empty")
         document(devices[1], "fixture-keys.json").parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(document(devices[0], "fixture-keys.json"), document(devices[1], "fixture-keys.json"))
         base = int(time.time() * 1000) - 100000
