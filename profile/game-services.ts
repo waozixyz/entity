@@ -494,13 +494,17 @@ export function pumpGameServices(
   }
   if (d !== undefined && s !== undefined && s.current()) {
     const pending = queuedCompletions(d.storage, s.owner);
-    for (let i = 0; i < pending.length && i < 8; i++) {
+    // Count outstanding requests across the whole queue before filling slots.
+    // A refused proof keeps its retry deadline without blocking later wins.
+    let available = 8;
+    for (let i = 0; i < pending.length; i++) {
       const entry = pending[i],
         current = completionJobs[entry.id];
-      if (current === undefined && d.now() >= (completionRetry[entry.id] ?? 0)) {
-        completionJobs[entry.id] = job("POST", "/api/v1/game-completions", entry.body);
+      if (current === undefined) {
+        continue;
+      } else if (current.state === "pending") {
+        available--;
       } else if (
-        current !== undefined &&
         current.state === "done" &&
         current.status === 200 &&
         isObject(current.answer) &&
@@ -508,9 +512,16 @@ export function pumpGameServices(
         typeof current.answer.created === "boolean"
       ) {
         acknowledgeCompletion(d.storage, s.owner, entry.id);
-      } else if (current !== undefined && current.state !== "pending") {
+      } else {
         completionJobs[entry.id] = undefined;
         completionRetry[entry.id] = d.now() + 30;
+      }
+    }
+    for (let i = 0; i < pending.length && available > 0; i++) {
+      const entry = pending[i];
+      if (completionJobs[entry.id] === undefined && d.now() >= (completionRetry[entry.id] ?? 0)) {
+        completionJobs[entry.id] = job("POST", "/api/v1/game-completions", entry.body);
+        available--;
       }
     }
     const client = d.client(),

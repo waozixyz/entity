@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Later game wins can sync while earlier submissions wait to retry.
 - Pair devices on the LAN with a QR invitation and a single-use six-digit code. Embedded Profile hosts can offer relay pairing with their own QR scanner.
 - A device that received its account by pairing no longer offers "Set a password": it cannot know whether the account has one, and the node refused the attempt anyway. A sign-in there proves the password and opens "Change password".
 - After key import, show the synced username and offer Change password when the account already has one.

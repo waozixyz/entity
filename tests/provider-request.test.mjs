@@ -17,6 +17,7 @@ const path = "/api/v1/tokens/purchases/walt/intents";
 const body = JSON.stringify({ app_id: "inbe", product_id: "dew_500" });
 
 function fixture(device = { id: "device" }) {
+  const completions = [];
   const calls = [];
   const requests = [];
   let cancelled = 0;
@@ -24,7 +25,7 @@ function fixture(device = { id: "device" }) {
   const unexpected = () => assert.fail("unexpected host operation");
   const hosts = {
     pumpCompletionQueues: () => {},
-    queuedCompletions: () => [],
+    queuedCompletions: () => completions,
     acknowledgeCompletion: unexpected,
     submitCompletion: unexpected,
     start: unexpected,
@@ -81,6 +82,7 @@ function fixture(device = { id: "device" }) {
   api.pumpGameServices(scope, false);
   return {
     api,
+    completions,
     deps,
     scope,
     calls,
@@ -167,4 +169,23 @@ test("status reads stay authenticated GETs and malformed intent routes cannot se
   assert.equal(bad.status, "failed");
   f.pump();
   assert.equal(f.requests.length, 1);
+});
+
+test("eight refused proofs leave room for later wins during retry backoff", () => {
+  const f = fixture();
+  for (let i = 0; i < 17; i++) f.completions.push({ id: String(i), body: String(i) });
+  f.wire.start = request => {
+    f.requests.push(request.body);
+    return { state: "ready", status: 400, body: "{}" };
+  };
+  f.pump();
+  assert.equal(f.requests.length, 8);
+  f.pump();
+  f.pump();
+  f.pump();
+  assert.deepEqual(f.requests, f.completions.map(entry => entry.body));
+  const now = f.deps.now();
+  f.deps.now = () => now + 30;
+  f.pump();
+  assert.deepEqual(f.requests.slice(17), f.requests.slice(0, 8));
 });
