@@ -356,10 +356,7 @@ export function temporaryStatus(owner: string): { temporary: boolean; join: stri
   if (selected === undefined || owner === "") {
     return { temporary: false, join: "" };
   }
-  return {
-    temporary: selected.temporary(owner) === true,
-    join: selected.join(owner)
-  };
+  return selected.standing(owner);
 }
 
 export function joinedTemporary(owner: string, account: string): boolean {

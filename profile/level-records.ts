@@ -42,13 +42,17 @@ export function levelRecordId(value: unknown): value is string {
     if ("0123456789abcdef".indexOf(value[i]) < 0) return false;
   return true;
 }
+let validOwner = "";
 function ownerValid(value: string): boolean {
-  return (
-    value === "" ||
-    (value.length === 64 &&
-      levelRecordId(value.slice(0, 32)) &&
-      levelRecordId(value.slice(32)))
-  );
+  if (value === validOwner || value === "") return true;
+  if (
+    value.length !== 64 ||
+    !levelRecordId(value.slice(0, 32)) ||
+    !levelRecordId(value.slice(32))
+  )
+    return false;
+  validOwner = value;
+  return true;
 }
 function name(owner: string): string {
   return "level-records." + (owner === "" ? "local" : owner) + ".json";
@@ -396,6 +400,9 @@ interface Adoption {
 }
 let adoptionWrite: DocumentWrite | undefined, adoptionCopy: DocumentWrite | undefined;
 const adoptionName = "level-records-adoption.json";
+// The last batch that belongs to another account.
+let othersText = "",
+  othersOwner = "";
 // Reserve a guest batch for the first connected owner before copying it.
 // Retrying a partial batch cannot adopt those records into a different account.
 export function pumpLevelAdoption(owner: string): boolean {
@@ -414,6 +421,7 @@ export function pumpLevelAdoption(owner: string): boolean {
   }
   const saved = source.read(adoptionName);
   if (!saved.ok) return true;
+  if (!saved.missing && saved.text === othersText && owner !== othersOwner) return false;
   let batch: Adoption;
   if (saved.missing) {
     const entries = levelRecordEntries("");
@@ -438,7 +446,11 @@ export function pumpLevelAdoption(owner: string): boolean {
   )
     return true;
   batch = parsed.value as unknown as Adoption;
-  if (batch.owner !== owner) return false;
+  if (batch.owner !== owner) {
+    othersText = saved.text;
+    othersOwner = batch.owner;
+    return false;
+  }
   for (let i = 0; i < batch.records.length; i++) {
     const item = batch.records[i];
     if (!levelRecordId(item.id) || typeof item.changed !== "number") return true;

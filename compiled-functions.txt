@@ -12,6 +12,13 @@ account/state.ts	pollAccounts
 account/state.ts	startTemporaryAccount
 account/state.ts	syncScope
 account/state.ts	temporaryStatus
+account/store.ts	read
+account/store.ts	readSelection
+account/store.ts	standing
+account/store.ts	temporary
+account/temporary.ts	isTemporary
+account/temporary.ts	pendingJoin
+account/temporary.ts	readTemporary
 hosted.tsx	pumpAccounts
 hosted.tsx	records
 profile/game-completions.ts	pumpCompletionQueues

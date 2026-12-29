@@ -133,7 +133,8 @@ export interface AccountStore {
   local: (owner: string) => boolean;
   origin: (owner: string) => string;
   temporary: (owner: string) => boolean | undefined;
-  join: (owner: string) => string;
+  /** Whether the account is temporary, and the deleted one it takes over. */
+  standing: (owner: string) => { temporary: boolean; join: string };
   createTemporary: (expectedOwner: string) => AccountOperation;
   keep: (expectedOwner: string) => AccountOperation;
   joined: (owner: string, account: string) => boolean;
@@ -551,9 +552,11 @@ export function accountStore(
     return marks === undefined ? undefined : isTemporary(marks, owner);
   }
 
-  function join(owner: string): string {
+  function standing(owner: string): { temporary: boolean; join: string } {
     const marks = readTemporary(storage);
-    return marks === undefined ? "" : pendingJoin(marks, owner);
+    return marks === undefined
+      ? { temporary: false, join: "" }
+      : { temporary: isTemporary(marks, owner), join: pendingJoin(marks, owner) };
   }
 
   function keep(expectedOwner: string): AccountOperation {
@@ -981,7 +984,7 @@ export function accountStore(
     local,
     origin,
     temporary,
-    join,
+    standing,
     createTemporary,
     keep,
     joined,

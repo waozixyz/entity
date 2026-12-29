@@ -29,7 +29,10 @@ export interface TemporaryAccounts {
 
 export const temporaryFile = "account-temporary.json";
 const limit = 8;
+let last: { text: string; value: TemporaryAccounts } | undefined;
 
+// Asked several times a second. The same text always gives the same accounts,
+// and nobody changes the value itself.
 export function readTemporary(storage: DocumentStorage): TemporaryAccounts | undefined {
   const saved = storage.read(temporaryFile);
   if (!saved.ok) {
@@ -44,6 +47,9 @@ export function readTemporary(storage: DocumentStorage): TemporaryAccounts | und
   };
   if (saved.missing) {
     return value;
+  }
+  if (last !== undefined && last.text === saved.text) {
+    return last.value;
   }
   const parsed = parseJson(saved.text);
   if (
@@ -80,6 +86,7 @@ export function readTemporary(storage: DocumentStorage): TemporaryAccounts | und
       value.joins.push({ account: item.account, into: item.into });
     }
   }
+  last = { text: saved.text, value };
   return value;
 }
 
