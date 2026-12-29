@@ -10,6 +10,8 @@ interface Queue {
   removed: Record<string, boolean>;
   text: string;
   missing: boolean;
+  dirty: boolean;
+  pending?: { id: string; body: string }[];
   writing?: DocumentWrite;
   snapshot: string;
 }
@@ -64,6 +66,7 @@ export function completionQueue(
     removed: {},
     text: read.text,
     missing: read.missing,
+    dirty: false,
     snapshot: ""
   };
   queues[owner] = queue;
@@ -73,6 +76,7 @@ export function completionQueue(
 function save(storage: DocumentStorage, queue: Queue) {
   if (queue.writing !== undefined) {
     if (queue.writing.failed()) {
+      queue.dirty = true;
       queue.writing = undefined;
       return;
     }
@@ -80,6 +84,7 @@ function save(storage: DocumentStorage, queue: Queue) {
       return;
     }
     if (queue.writing.conflict()) {
+      queue.dirty = true;
       queue.writing = undefined;
       const read = storage.read(name(queue.owner));
       if (!read.ok) {
@@ -104,9 +109,14 @@ function save(storage: DocumentStorage, queue: Queue) {
       queue.durable = readEntries(queue.snapshot) as Record<string, string>;
       queue.writing = undefined;
     }
+    queue.pending = undefined;
+  }
+  if (!queue.dirty) {
+    return;
   }
   const text = JSON.stringify(queue.entries);
   if (!queue.missing && text === queue.text) {
+    queue.dirty = false;
     return;
   }
   queue.snapshot = text;
@@ -115,13 +125,14 @@ function save(storage: DocumentStorage, queue: Queue) {
     text,
     queue.missing ? { missing: true } : { text: queue.text }
   );
+  queue.dirty = queue.writing === undefined;
 }
 
 export function pumpCompletionQueues(storage: DocumentStorage) {
   const owners = Object.keys(queues);
   for (let i = 0; i < owners.length; i++) {
     const queue = queues[owners[i]];
-    if (queue !== undefined) {
+    if (queue !== undefined && (queue.dirty || queue.writing !== undefined)) {
       save(storage, queue);
     }
   }
@@ -131,17 +142,22 @@ export function queuedCompletions(
   storage: DocumentStorage,
   owner: string
 ): { id: string; body: string }[] {
-  const queue = completionQueue(storage, owner),
-    result: { id: string; body: string }[] = [];
+  const queue = completionQueue(storage, owner);
   if (queue === undefined) {
-    return result;
+    return [];
   }
-  const ids = Object.keys(queue.durable);
+  // The dispatcher reads this snapshot until a durable write or an ack.
+  if (queue.pending !== undefined) {
+    return queue.pending;
+  }
+  const result: { id: string; body: string }[] = [],
+    ids = Object.keys(queue.durable);
   for (let i = 0; i < ids.length; i++) {
     if (!queue.removed[ids[i]]) {
       result.push({ id: ids[i], body: queue.durable[ids[i]] });
     }
   }
+  queue.pending = result;
   return result;
 }
 
@@ -163,6 +179,8 @@ export function acknowledgeCompletion(
     }
   }
   queue.entries = kept;
+  queue.pending = undefined;
+  queue.dirty = true;
   save(storage, queue);
 }
 
@@ -233,8 +251,9 @@ export function submitCompletion(
     return '{"status":"unavailable"}';
   }
   const id = sha256(body);
-  if (!queue.removed[id]) {
+  if (!queue.removed[id] && queue.entries[id] !== body) {
     queue.entries[id] = body;
+    queue.dirty = true;
   }
   save(storage, queue);
   return JSON.stringify({
