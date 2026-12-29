@@ -13,7 +13,7 @@ import time
 
 PROJECT = Path(__file__).resolve().parents[1]
 MESH = PROJECT.parent / "mesh-server"
-BINARY = PROJECT / "build/profile-sync-device"
+BINARY = Path(os.environ.get("ENTITY_CURRENT_DEVICE", PROJECT / "build/profile-sync-device"))
 REFUSE = PROJECT.parents[1] / "ziran/ziran/tools/refuse-user-data"
 
 
@@ -261,14 +261,26 @@ def best_moves(root, origin, devices, document, run):
     print("PASS a device updated from a version without best moves reads them once")
 
     if OLD:
-        before = document(b, "game-best.x").parent
-        document(b, state).unlink()
-        saved = {path: path.read_text() for path in before.glob("game-best.*")}
+        # Publish a better result while B is away. The old reader must skip
+        # it, then the upgraded reader must recover it from that same cursor.
+        def local_best():
+            return {path: path.read_bytes() for path in document(b, state).parent.glob("game-best.*")}
+
+        saved = local_best()
+        assert saved and run(b, "inspect")["best"]["1.7"] == 45
+        previous = rows()
+        run(a, "sync", best={"1.7": 42})
         node = rows()
-        run(b, "sync", binary=OLD)
-        assert rows() == node and {path: path.read_text() for path in saved} == saved, (node, rows())
-        assert settle() == {"1.7": 45, "2.7": 40, "3.7": 70, "4.7": 30, "5.7": 20}
-        print("PASS the version before best moves syncs without touching them")
+        assert node != previous
+        document(b, state).unlink()
+        legacy = run(b, "sync", binary=OLD)
+        checkpoint = json.loads(document(b, state).read_text())
+        assert legacy["requests"] > 0 and "best" not in legacy, "expected a client from before best moves"
+        assert checkpoint["since"] >= max(row[3] for row in node) and "best" not in checkpoint
+        assert rows() == node and local_best() == saved
+        assert run(b, "inspect")["best"]["1.7"] == 45
+        assert run(b, "sync")["best"] == settle() == {"1.7": 42, "2.7": 40, "3.7": 70, "4.7": 30, "5.7": 20}
+        print("PASS the old client leaves best moves untouched and the upgrade reads the skipped improvement")
 
     # A device that cannot reach the node, and one the node turns away, keep their results.
     offline = document(a, state).read_text()
