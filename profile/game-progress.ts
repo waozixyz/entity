@@ -245,21 +245,19 @@ export function mergeGameProgress(
 
 export function gameProgressService(
   owner: string | undefined,
-  synced: boolean,
-  request: string,
+  synced: () => boolean,
+  value: unknown,
   account?: () => { temporary: boolean; join: string }
 ): string {
   const source = storage;
   if (source === undefined || !source.ready() || owner === undefined) {
     return '{"status":"unavailable"}';
   }
-  const parsed = parseJson(request);
-  if (!parsed.ok || !isObject(parsed.value)) {
+  if (!isObject(value)) {
     return '{"status":"rejected"}';
   }
-  const value = parsed.value;
   if (value.operation === "status") {
-    const sync = owner === "" ? "local" : synced ? "synced" : "syncing",
+    const sync = owner === "" ? "local" : synced() ? "synced" : "syncing",
       selected = account === undefined ? { temporary: false, join: "" } : account();
     return JSON.stringify(
       selected.join === ""
@@ -290,14 +288,15 @@ export function gameProgressService(
     typeof value.game === "string" &&
     gameNameValid(value.game)
   ) {
-    const document = readGameProgress(owner, value.game);
-    if (document === undefined) {
-      return '{"status":"failed"}';
-    }
+    remember(value.game);
     const read = source.read(recordName(owner, value.game));
-    return JSON.stringify(
-      read.missing ? { status: "missing" } : { status: "done", document, revision }
-    );
+    if (read.ok && read.missing) {
+      return '{"status":"missing"}';
+    }
+    const document = read.ok ? readGameDocument(read.text) : undefined;
+    return document === undefined || document.game !== value.game
+      ? '{"status":"failed"}'
+      : JSON.stringify({ status: "done", document, revision });
   }
   if (value.operation !== "put" || value.schema !== gameProgressSchema) {
     return '{"status":"rejected"}';

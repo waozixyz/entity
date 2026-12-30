@@ -149,8 +149,8 @@ export function records(request: string): string {
   const origin = value.nodes[value.preferred];
   return gameProgressService(
     owner,
-    owner !== undefined && profileSyncReady(owner, origin),
-    request,
+    () => owner !== undefined && profileSyncReady(owner, origin),
+    parsed.ok ? parsed.value : undefined,
     () => temporaryStatus(owner ?? "")
   );
 }
