@@ -55,6 +55,8 @@ referral_enter|输入好友的邀请码
 referral_cycle|不能使用自己或受你邀请的人的邀请码。
 panel_loading|正在加载…
 profile_dew_account|要使用 Dew，请在应用中创建账户或登录已有账户。
+profile_dew_guest|现在购买的 Dew 属于此设备上的访客资料。请创建账户，以便在丢失或更换手机时保留它。
+profile_dew_guest_sign_in|访客资料有自己的 Dew。它会保留在此设备上，退出登录后会恢复。要在账户中使用它，请改为创建账户。
 dew_other_coin_title|通过Trocador使用其他币种
 dew_other_coin_button|使用其他币种付款
 dew_other_coin_help|打开Trocador，选择币种和网络，然后从钱包向其提供的付款地址发送准确金额。需支付兑换手续费。

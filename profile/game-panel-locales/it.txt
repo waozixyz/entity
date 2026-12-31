@@ -55,6 +55,8 @@ referral_enter|Codice di un amico
 referral_cycle|Non puoi usare il tuo codice o quello di chi hai invitato.
 panel_loading|Caricamento…
 profile_dew_account|Crea un account nell’app o accedi al tuo account esistente per usare Dew.
+profile_dew_guest|I Dew che compri ora appartengono al profilo ospite di questo dispositivo. Crea un account per conservarli se perdi o cambi il telefono.
+profile_dew_guest_sign_in|Il tuo profilo ospite ha i suoi Dew. Restano su questo dispositivo e tornano quando esci dall’account. Per averli in un account, scegli invece «Crea account».
 dew_other_coin_title|Altre monete tramite Trocador
 dew_other_coin_button|Paga con un’altra moneta
 dew_other_coin_help|Apri Trocador, scegli moneta e rete, poi invia l’importo esatto dal tuo portafoglio all’indirizzo di pagamento indicato. Si applicano commissioni di cambio.

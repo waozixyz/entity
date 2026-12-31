@@ -55,6 +55,8 @@ referral_enter|Code eines Freundes
 referral_cycle|Du kannst weder deinen eigenen Code noch den einer von dir eingeladenen Person verwenden.
 panel_loading|Wird geladen…
 profile_dew_account|Erstelle ein Konto direkt in der App oder melde dich mit deinem bestehenden Konto an, um Dew zu nutzen.
+profile_dew_guest|Dew, das du jetzt kaufst, gehört zum Gastprofil auf diesem Gerät. Erstelle ein Konto, damit es bei Verlust oder Wechsel des Handys erhalten bleibt.
+profile_dew_guest_sign_in|Dein Gastprofil hat eigenes Dew. Es bleibt auf diesem Gerät und ist nach dem Abmelden wieder da. Um es in ein Konto zu übernehmen, wähle stattdessen „Konto erstellen“.
 dew_other_coin_title|Andere Währungen über Trocador
 dew_other_coin_button|Mit anderer Währung bezahlen
 dew_other_coin_help|Öffne Trocador, wähle Währung und Netzwerk und sende den genauen Betrag aus deiner Wallet an die dort angegebene Zahlungsadresse. Wechselgebühren fallen an.

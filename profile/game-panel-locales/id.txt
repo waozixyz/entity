@@ -55,6 +55,8 @@ referral_enter|Kode teman
 referral_cycle|Kamu tidak bisa memakai kodemu sendiri atau kode orang yang kamu undang.
 panel_loading|Memuat…
 profile_dew_account|Buat akun di aplikasi atau masuk ke akun yang sudah ada untuk menggunakan Dew.
+profile_dew_guest|Dew yang kamu beli sekarang menjadi milik profil tamu di perangkat ini. Buat akun agar Dew tetap ada jika ponselmu hilang atau diganti.
+profile_dew_guest_sign_in|Profil tamumu punya Dew sendiri. Dew itu tetap di perangkat ini dan kembali saat kamu keluar. Untuk menyimpannya di akun, pilih “Buat akun”.
 dew_other_coin_title|Koin lain melalui Trocador
 dew_other_coin_button|Bayar dengan koin lain
 dew_other_coin_help|Buka Trocador, pilih koin dan jaringan, lalu kirim jumlah yang tepat dari dompetmu ke alamat pembayaran yang diberikan. Biaya penukaran berlaku.

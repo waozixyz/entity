@@ -7,7 +7,7 @@ import {
 } from "ziran/i18n/languages";
 import { Dialog, DialogBody } from "ziran/ui/dialog";
 import { cancelAccount, syncScope } from "../account/state";
-import { signedInAccount } from "../account/temporary";
+import { dewAccount, signedInAccount } from "../account/temporary";
 import { GamePanels } from "../profile/game-panels";
 import { pumpGameServices } from "../profile/game-services";
 import { profileSyncStatus } from "../profile/sync";
@@ -263,6 +263,8 @@ export interface ProfileDewOptions {
   waltPay?: boolean;
   purchaseApp?: string;
   storage?: boolean;
+  // Opens on the page that sells Dew, and Back returns to the host from there.
+  purchase?: boolean;
   registerBack: (back: () => boolean) => void;
 }
 
@@ -306,7 +308,7 @@ export function ProfileScreen(props: {
     <div
       onFrame={() =>
         pumpGameServices(
-          signedInAccount.value === "" ? undefined : syncScope(),
+          dewAccount.value === "" ? undefined : syncScope(),
           profileSyncStatus.value === "failed"
         )
       }
@@ -316,7 +318,8 @@ export function ProfileScreen(props: {
           panelBack = back;
           dew.registerBack(() => props.active() && back());
         }}
-        section="profile"
+        section={dew.purchase === true ? "buy-dew" : "profile"}
+        appName={props.appName}
         edition={dew.edition}
         waltPay={dew.waltPay === true}
         purchaseApp={dew.purchaseApp}
@@ -327,9 +330,13 @@ export function ProfileScreen(props: {
         language={() => languageCodes[props.locale()]}
         locale={props.locale}
         panelHeader={buildHeader({
-          title: () => t(props.locale(), "profile"),
+          title: () => (dew.purchase === true ? "Dew" : t(props.locale(), "profile")),
           hasBack: true,
-          back: () => panelBack(),
+          back: () => {
+            if (!panelBack()) {
+              props.onBack?.();
+            }
+          },
           backLabel: () => t(props.locale(), "back"),
           backIcon: <BackArrow />
         })}

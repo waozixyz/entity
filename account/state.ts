@@ -15,7 +15,13 @@ import type { ProfileStore } from "../profile/store";
 import { profileSyncDue, profileSyncStatus, pumpProfileSync } from "../profile/sync";
 import type { ProfileSyncScope } from "../profile/sync";
 import type { AccountChange, AccountOperation, AccountStore } from "./store";
-import { accountLocal, accountTemporary, signedInAccount } from "./temporary";
+import {
+  accountLocal,
+  accountTemporary,
+  dewAccount,
+  hostAccount,
+  signedInAccount
+} from "./temporary";
 
 let syncAccount: { owner: string; keys: AccountKeys; store: ProfileStore } | undefined;
 
@@ -47,6 +53,7 @@ export function syncScope(): ProfileSyncScope | undefined {
     session === undefined ||
     accountLocked.value ||
     accountLocal.value ||
+    (hiddenGuest() && !guestConnected) ||
     (pausedOwner !== "" && session.owner === pausedOwner)
   ) {
     syncAccount = undefined;
@@ -86,6 +93,9 @@ let nextRefresh = 0;
 const refreshInterval = 250;
 let seen: string | undefined;
 let seenChanges: number | undefined;
+// A Dew guest is made without a server and connects when the person opens Dew.
+let guestDew = false,
+  guestConnected = false;
 let temporaryAllowed = false,
   nextTemporary = 0;
 let pending:
@@ -116,7 +126,42 @@ export function accountSession() {
   };
 }
 
+let hostStore: { base: AccountStore; guest: string; store: AccountStore } | undefined;
+
+/** The selected account is a guest that only carries Dew in this app. */
+function hiddenGuest(): boolean {
+  return guestDew && accountTemporary.value;
+}
+
+/** The session as host apps see it: a Dew guest is no account of theirs. */
+export function hostSession() {
+  const session = accountSession();
+  if (session === undefined || !hiddenGuest()) {
+    return session;
+  }
+  const base = session.store,
+    guest = session.owner;
+  if (hostStore === undefined || hostStore.base !== base || hostStore.guest !== guest) {
+    hostStore = {
+      base,
+      guest,
+      // The guest's profile is the one that is shown and edited without an account.
+      store: { ...base, profile: (owner) => base.profile(owner === "" ? guest : owner) }
+    };
+  }
+  return { ...session, owner: "", store: hostStore.store };
+}
+
+function publishAccounts(owner: string) {
+  const temporary = accountTemporary.value;
+  signedInAccount.value = temporary ? "" : owner;
+  hostAccount.value = hiddenGuest() ? "" : owner;
+  dewAccount.value =
+    !temporary || (guestDew && !accountLocal.value) ? owner : "";
+}
+
 const listeners: ((owner: string, status: string) => void)[] = [];
+const hostListeners: ((owner: string, status: string) => void)[] = [];
 export const accountsAvailable = signal(false);
 export const accountOwner = signal(""),
   accountStatus = signal("pending"),
@@ -129,6 +174,9 @@ export const accountLocked = signal(false);
 function notify() {
   for (let i = 0; i < listeners.length; i++) {
     listeners[i](accountOwner.value, accountStatus.value);
+  }
+  for (let i = 0; i < hostListeners.length; i++) {
+    hostListeners[i](hostAccount.value, accountStatus.value);
   }
 }
 
@@ -143,6 +191,7 @@ function unreadable(status: string): boolean {
   accountTemporary.value = false;
   accountLocal.value = false;
   signedInAccount.value = "";
+  dewAccount.value = "";
   notify();
   return true;
 }
@@ -188,7 +237,7 @@ export function refreshAccount(): boolean {
   accountOwner.value = owner;
   accountTemporary.value = temporary;
   accountLocal.value = local;
-  signedInAccount.value = temporary ? "" : owner;
+  publishAccounts(owner);
   profileEditable.value = true;
   if (changed || needsProfile) {
     notify();
@@ -332,6 +381,56 @@ export function allowTemporaryAccounts(allowed: boolean) {
   temporaryAllowed = allowed;
 }
 
+/**
+ * Lets this app use Dew without an account: a guest is made on the device and
+ * holds only Dew. The host keeps seeing no account, so its records stay local.
+ */
+export function allowGuestDew(allowed: boolean) {
+  if (guestDew === allowed) {
+    return;
+  }
+  guestDew = allowed;
+  temporaryAllowed = allowed;
+  if (accountStatus.value === "ok") {
+    publishAccounts(accountOwner.value);
+  }
+}
+
+export function guestDewAllowed(): boolean {
+  return guestDew;
+}
+
+/** The person opened something that shows or spends Dew. */
+export function openGuestDew() {
+  guestConnected = true;
+}
+
+export function guestDewOpened(): boolean {
+  return hiddenGuest() && guestConnected;
+}
+
+/** Called before a guest pays, so that its key survives a later sign-in. */
+export function carryGuestDew(owner: string): boolean {
+  return (
+    !accountTemporary.value ||
+    owner !== accountOwner.value ||
+    (store !== undefined && store.carryDew(owner))
+  );
+}
+
+let guestNote: () => string = () => "";
+
+/** What a guest that carries Dew has to know before it signs in elsewhere. */
+export function explainGuestDew(note: () => string) {
+  guestNote = note;
+}
+
+export function guestDewNote(): string {
+  return hiddenGuest() && store !== undefined && store.carriesDew(accountOwner.value)
+    ? guestNote()
+    : "";
+}
+
 function startTemporaryAccount(time: number): boolean {
   const selected = store;
   if (
@@ -399,6 +498,8 @@ export function connectAccounts(value: AccountStore) {
   accountTemporary.value = false;
   accountLocal.value = false;
   signedInAccount.value = "";
+  hostAccount.value = "";
+  dewAccount.value = "";
   accountStatus.value = "pending";
   accountError.value = "";
   nextRefresh = 0;
@@ -412,4 +513,11 @@ export function connectAccounts(value: AccountStore) {
 export function observeAccounts(listener: (owner: string, status: string) => void) {
   listeners.push(listener);
   listener(accountOwner.value, accountStatus.value);
+}
+
+export function observeHostAccounts(
+  listener: (owner: string, status: string) => void
+) {
+  hostListeners.push(listener);
+  listener(hostAccount.value, accountStatus.value);
 }

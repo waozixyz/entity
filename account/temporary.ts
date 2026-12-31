@@ -10,7 +10,12 @@ import type {
 export const signedInAccount = signal(""),
   accountTemporary = signal(false),
   /** A LAN import or a temporary account made after deletion stays local. */
-  accountLocal = signal(false);
+  accountLocal = signal(false),
+  /** The account a host's own records belong to. A guest that only carries Dew
+      is not one: the host keeps its records on the device, as without it. */
+  hostAccount = signal(""),
+  /** The account whose Dew this app shows and spends: signed in or a guest. */
+  dewAccount = signal("");
 
 export interface TemporaryJoin {
   account: string;
@@ -24,6 +29,8 @@ export interface TemporaryAccounts {
   local: boolean;
   /** The deleted account whose records the next local account takes over. */
   deleted: string;
+  /** Guests that went to buy Dew. Their keys must survive a sign-in. */
+  dew: string[];
   version: DocumentVersion;
 }
 
@@ -43,6 +50,7 @@ export function readTemporary(storage: DocumentStorage): TemporaryAccounts | und
     joins: [],
     local: false,
     deleted: "",
+    dew: [],
     version: saved.missing ? { missing: true } : { text: saved.text }
   };
   if (saved.missing) {
@@ -86,6 +94,13 @@ export function readTemporary(storage: DocumentStorage): TemporaryAccounts | und
       value.joins.push({ account: item.account, into: item.into });
     }
   }
+  const dew = Array.isArray(parsed.value.dew) ? parsed.value.dew : [];
+  for (let i = 0; i < dew.length && value.dew.length < limit; i++) {
+    const id = dew[i];
+    if (typeof id === "string" && isHex(id, 64)) {
+      value.dew.push(id);
+    }
+  }
   last = { text: saved.text, value };
   return value;
 }
@@ -111,22 +126,45 @@ export function pendingJoin(saved: TemporaryAccounts, owner: string): string {
   return "";
 }
 
+export function carriesDew(saved: TemporaryAccounts, owner: string): boolean {
+  for (let i = 0; i < saved.dew.length; i++) {
+    if (saved.dew[i] === owner) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function without(ids: string[], owner: string): string[] {
+  const kept: string[] = [];
+  for (let i = 0; i < ids.length; i++) {
+    if (ids[i] !== owner) {
+      kept.push(ids[i]);
+    }
+  }
+  return kept;
+}
+
 function write(
   storage: DocumentStorage,
+  saved: TemporaryAccounts,
   accounts: string[],
   joins: TemporaryJoin[],
-  version: DocumentVersion,
   local = false,
-  deleted = ""
+  deleted = "",
+  dew = saved.dew
 ): DocumentWrite | undefined {
   const value: { [key: string]: unknown } = { version: 1, accounts, joins };
+  if (dew.length > 0) {
+    value.dew = dew;
+  }
   if (local) {
     value.local = true;
   }
   if (deleted !== "") {
     value.deleted = deleted;
   }
-  return storage.writeIf(temporaryFile, JSON.stringify(value), version);
+  return storage.writeIf(temporaryFile, JSON.stringify(value), saved.version);
 }
 
 export function addTemporary(
@@ -148,7 +186,29 @@ export function addTemporary(
   if (saved.deleted !== "") {
     joins.push({ account: saved.deleted, into: owner });
   }
-  return write(storage, accounts, joins, saved.version, saved.local);
+  return write(storage, saved, accounts, joins, saved.local);
+}
+
+/** Before a guest pays: its key is the only way back to that Dew. */
+export function markDew(
+  storage: DocumentStorage,
+  saved: TemporaryAccounts,
+  owner: string
+): DocumentWrite | undefined {
+  const dew = without(saved.dew, owner);
+  while (dew.length >= limit) {
+    dew.shift();
+  }
+  dew.push(owner);
+  return write(
+    storage,
+    saved,
+    saved.accounts,
+    saved.joins,
+    saved.local,
+    saved.deleted,
+    dew
+  );
 }
 
 /** The person signed in: accounts made here may use the server again. */
@@ -156,7 +216,7 @@ export function endLocal(
   storage: DocumentStorage,
   saved: TemporaryAccounts
 ): DocumentWrite | undefined {
-  return write(storage, saved.accounts, saved.joins, saved.version);
+  return write(storage, saved, saved.accounts, saved.joins);
 }
 
 export function addJoin(
@@ -176,7 +236,7 @@ export function addJoin(
     joins.shift();
   }
   joins.push({ account, into });
-  return write(storage, saved.accounts, joins, saved.version);
+  return write(storage, saved, saved.accounts, joins);
 }
 
 export function keepTemporary(
@@ -196,7 +256,7 @@ export function keepTemporary(
       joins.push(saved.joins[i]);
     }
   }
-  return write(storage, accounts, joins, saved.version);
+  return write(storage, saved, accounts, joins, false, "", without(saved.dew, owner));
 }
 
 export function hasMarks(saved: TemporaryAccounts, owner: string): boolean {
@@ -229,7 +289,15 @@ export function forgetTemporary(
       joins.push(item);
     }
   }
-  return write(storage, accounts, joins, saved.version, replace, replace ? owner : "");
+  return write(
+    storage,
+    saved,
+    accounts,
+    joins,
+    replace,
+    replace ? owner : "",
+    without(saved.dew, owner)
+  );
 }
 
 export function forgetJoin(
@@ -245,12 +313,5 @@ export function forgetJoin(
       joins.push(item);
     }
   }
-  return write(
-    storage,
-    saved.accounts,
-    joins,
-    saved.version,
-    saved.local,
-    saved.deleted
-  );
+  return write(storage, saved, saved.accounts, joins, saved.local, saved.deleted);
 }

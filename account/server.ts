@@ -183,6 +183,7 @@ export const originText = signal(""),
   pairedUnknown = signal(false),
   /** The sign-up screen sets a password for the identity already here. */
   settingPassword = signal(false),
+  knownServer = signal(false),
   exporting = signal(false),
   /** The one password field shown in clear text; cleared on every screen. */
   revealedField = signal("");
@@ -818,6 +819,7 @@ function open(screen: string): boolean {
   serverScreen.value = screen;
   serverError.value = "";
   revealedField.value = "";
+  knownServer.value = false;
   return true;
 }
 
@@ -866,7 +868,14 @@ export function openSignUp() {
   const alias = owner === "" ? "" : knownAlias(owner);
   nameText.value = alias;
   usernameLocked.value = alias !== "";
-  settingPassword.value = owner !== "";
+  // A temporary account becomes a full one: to the person this makes an account.
+  settingPassword.value = owner !== "" && !accountTemporary.value;
+}
+
+/** From the Dew page, whose guest already belongs to the server that holds its Dew. */
+export function openDewSignUp() {
+  openSignUp();
+  knownServer.value = accountTemporary.value;
 }
 
 export function openChangePassword() {

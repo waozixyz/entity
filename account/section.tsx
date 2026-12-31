@@ -100,8 +100,6 @@ export function AccountSection(props: {
   const locked = () => ready() && accountLocked.value;
   const signed = () => ready() && signedInAccount.value !== "" && !accountLocked.value;
   const guest = () => ready() && signedInAccount.value === "";
-  const error = () =>
-    accountError.value !== "" ? accountError.value : accountStatus.value;
   return (
     <section
       when={accountsAvailable.value}
@@ -314,6 +312,19 @@ export function AccountSection(props: {
         </div>
       </div>
       <ServerDialog locale={props.locale} appName={props.appName} />
+      <AccountNotices locale={props.locale} />
+    </section>
+  );
+}
+
+/** What an account action reports, on every page that offers one. */
+export function AccountNotices(props: { locale: () => number }) {
+  const ready = () => accountStatus.value === "ok";
+  const signed = () => ready() && signedInAccount.value !== "" && !accountLocked.value;
+  const error = () =>
+    accountError.value !== "" ? accountError.value : accountStatus.value;
+  return (
+    <div>
       <Snackbar
         id="entity-account-notice"
         open={() => accountNotice.value !== ""}
@@ -360,6 +371,6 @@ export function AccountSection(props: {
         onAction={retrySharedAccount}
         autoHideDuration={0}
       />
-    </section>
+    </div>
   );
 }

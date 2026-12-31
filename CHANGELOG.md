@@ -1,5 +1,7 @@
 # Changelog
 ## Unreleased
+- Apps can offer Dew without an account. A guest on the device holds it, "Create account" takes it along, and it comes back when you sign out of another account.
+- On Google Play the Dew page shows the balance and the packs together. You can create an account or sign in right there.
 - Later wins sync while earlier submissions wait to retry. Unchanged wins skip repeated save work.
 - Pair devices on the LAN with a QR invitation and a single-use six-digit code. Embedded Profile hosts can offer relay pairing with their own QR scanner.
 - A device that received its account by pairing no longer offers "Set a password": it cannot know whether the account has one, and the node refused the attempt anyway. A sign-in there proves the password and opens "Change password".

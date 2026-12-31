@@ -11,13 +11,19 @@ import {
   standaloneAccountsDue as startedDue,
   startStandaloneAccounts as start
 } from "../account/standalone";
-import { accountLocal as local, signedInAccount as signedIn } from "../account/temporary";
 import {
-  accountOwner as owner,
-  accountSession as session,
+  accountLocal as local,
+  dewAccount as dew,
+  hostAccount as owner,
+  signedInAccount as signedIn
+} from "../account/temporary";
+import {
+  allowGuestDew as allowDew,
+  openGuestDew as openDew,
+  hostSession as session,
   accountStatus as status,
   cancelAccount as cancel,
-  observeAccounts as observe,
+  observeHostAccounts as observe,
   refreshAccount as refresh,
 } from "../account/state";
 import { pictureFromHost as decodePicture } from "../pictures/host";
@@ -33,6 +39,11 @@ import {
   profilePicture as picture,
 } from "./state";
 import { profileStore as store } from "./store";
+import {
+  guestDewConnected as guestConnected,
+  guestDewScope as guestScope,
+  guestDewSession as guestSession
+} from "./guest-dew";
 import { knownAward } from "./award-ledger";
 
 export type {
@@ -66,6 +77,13 @@ export const standaloneAccountsDue = startedDue;
 export const accountOwner = owner;
 export const accountLocal: { readonly value: boolean } = local;
 export const signedInAccount: { readonly value: string } = signedIn;
+/** The account whose Dew is shown and spent here: signed in, or a guest. */
+export const dewAccount: { readonly value: string } = dew;
+export const allowGuestDew = allowDew;
+export const openGuestDew = openDew;
+export const guestDewConnected = guestConnected;
+export const guestDewScope = guestScope;
+export const guestDewSession = guestSession;
 export const accountUsername: { readonly value: string } = username;
 export const accountOrigin = origin;
 export const accountSession = session;

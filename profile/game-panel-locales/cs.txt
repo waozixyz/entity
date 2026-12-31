@@ -55,6 +55,8 @@ referral_enter|Kód od přítele
 referral_cycle|Nemůžeš použít vlastní kód ani kód někoho, koho jsi pozval.
 panel_loading|Načítání…
 profile_dew_account|Chceš-li používat Dew, vytvoř si účet přímo v aplikaci nebo se přihlas ke svému stávajícímu účtu.
+profile_dew_guest|Dew, které teď koupíš, patří profilu hosta v tomto zařízení. Vytvoř si účet, abys o něj při ztrátě nebo výměně telefonu nepřišel.
+profile_dew_guest_sign_in|Tvůj profil hosta má vlastní Dew. Zůstane v tomto zařízení a vrátí se po odhlášení. Chceš-li ho mít v účtu, zvol místo toho „Vytvořit účet“.
 dew_other_coin_title|Ostatní měny přes Trocador
 dew_other_coin_button|Zaplatit jinou měnou
 dew_other_coin_help|Otevři Trocador, vyber měnu a síť a pak ze své peněženky odešli přesnou částku na uvedenou platební adresu. Platí směnné poplatky.

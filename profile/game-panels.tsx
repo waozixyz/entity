@@ -6,9 +6,18 @@ import { encode } from "ziran/qr/encode";
 import { sha256 } from "ziran/crypto/sha256";
 import { Snackbar } from "ziran/mui/snackbar";
 import { Tabs, TabPanel } from "ziran/mui/tabs";
-import { signedInAccount } from "../account/temporary";
-import { accountStatus, accountWriting } from "../account/state";
-import { openSignUp } from "../account/server";
+import { accountLocal, dewAccount, signedInAccount } from "../account/temporary";
+import {
+  accountStatus,
+  accountWriting,
+  carryGuestDew,
+  explainGuestDew,
+  openGuestDew,
+  guestDewAllowed
+} from "../account/state";
+import { openDewSignUp, openSignIn } from "../account/server";
+import { AccountNotices } from "../account/section";
+import { ServerDialog } from "../account/server-view";
 import { accountUsername } from "../account/known";
 import { profile, profileWriting } from "./state";
 import { publicIcon, defaultPicture, withSetPicture } from "../pictures/choice";
@@ -104,10 +113,12 @@ export function GamePanels(props: {
   language: string | (() => string);
   locale: () => number;
   panelHeader?: Element;
+  appName?: string;
   social?: boolean;
   profileScreen: (active: () => boolean, actions: Element) => Element;
 }) {
-  const purchaseEntry = props.app === "shovey" && props.section === "buy-dew";
+  // Opened to buy Dew: Back leaves for the page that sent the person here.
+  const purchaseEntry = props.section === "buy-dew";
   const section = signal(
     purchaseEntry ? "dew" : props.section === "dew" ||
       props.section === "leaderboard" ||
@@ -115,13 +126,18 @@ export function GamePanels(props: {
       ? props.section
       : "profile"
   );
-  let directDew = props.app === "shovey" && section.value === "dew";
+  let directDew =
+    purchaseEntry || (props.app === "shovey" && section.value === "dew");
   const initialDewPage = () => directDew && purchaseEntry ? "buy" : "overview";
   const dewPage = signal(initialDewPage());
   const paymentMethod = signal("monero");
   const shovey = props.app === "shovey";
   const showCode = signal(false);
-  const buying = () => section.value === "dew" && dewPage.value === "buy";
+  // Google Play sells fixed packs, so they stand right below the balance.
+  const gplay = props.edition === "gplay";
+  const buying = () =>
+    section.value === "dew" &&
+    (dewPage.value === "buy" || (gplay && dewPage.value === "overview"));
   const revision = signal(0),
     selected = signal("500"),
     confirming = signal("");
@@ -157,13 +173,21 @@ export function GamePanels(props: {
     typeof props.language === "function" ? props.language() : props.language;
   const word = (key: string, first = "", second = "") =>
     panelText(language(), key, first, second);
-  const connected = () => signedInAccount.value !== "";
+  // The guest of a fresh start is made within a few frames.
+  const awaitingGuest = () =>
+    guestDewAllowed() && dewAccount.value === "" && !accountLocal.value;
+  const connected = () =>
+    section.value === "dew"
+      ? dewAccount.value !== "" || awaitingGuest()
+      : signedInAccount.value !== "";
+  const busyAccount = () =>
+    accountStatus.value !== "ok" || accountWriting.value || profileWriting.value;
   const currentOrigin = () => profile.value.nodes[profile.value.preferred];
   const direct = () => props.edition === "direct" || props.edition === "fdroid";
   const current = () =>
-    owner !== "" && owner === signedInAccount.value && origin === currentOrigin();
+    owner !== "" && owner === dewAccount.value && origin === currentOrigin();
   const reset = () => {
-    owner = signedInAccount.value;
+    owner = dewAccount.value;
     origin = currentOrigin();
     account = undefined;
     funding = undefined;
@@ -254,10 +278,14 @@ export function GamePanels(props: {
     }
   };
   props.registerBack(() => {
-    if (section.value === "profile" || (directDew && purchaseEntry)) {
+    if (section.value === "profile") {
       return false;
     }
-    if (section.value === "dew" && dewPage.value !== "overview") {
+    if (section.value === "dew" && dewPage.value === "plans") {
+      openDew(initialDewPage());
+    } else if (directDew && purchaseEntry) {
+      return false;
+    } else if (section.value === "dew" && dewPage.value !== "overview") {
       openDew("overview");
     } else if (directDew) {
       return false;
@@ -359,7 +387,10 @@ export function GamePanels(props: {
       previousPlay = playStatus,
       previousProducts = playState;
     const now = Date.now();
-    if (owner !== signedInAccount.value || origin !== currentOrigin()) {
+    if (section.value === "dew" && dewAccount.value !== signedInAccount.value) {
+      openGuestDew();
+    }
+    if (owner !== dewAccount.value || origin !== currentOrigin()) {
       reset();
       changed = true;
     }
@@ -382,6 +413,7 @@ export function GamePanels(props: {
     }
     if (
       (section.value === "dew" || (section.value === "leaderboard" && !ranksReady)) &&
+      connected() &&
       current() &&
       (!refreshed || now - lastPoll >= 250)
     ) {
@@ -486,7 +518,12 @@ export function GamePanels(props: {
     return false;
   };
   const buy = (product: string) => {
-    if (props.edition !== "gplay" || !current() || playPackSize(product) === 0) {
+    if (!gplay || !current() || playPackSize(product) === 0) {
+      return;
+    }
+    if (!carryGuestDew(owner)) {
+      playStatus = "unavailable";
+      revision.value++;
       return;
     }
     playState = object(billing("buy:" + product + "|" + owner));
@@ -580,6 +617,31 @@ export function GamePanels(props: {
       </section>
     );
   };
+  // Only an account uploads data that needs storage.
+  const stored = () => props.storage && signedInAccount.value !== "";
+  explainGuestDew(() => word("profile_dew_guest_sign_in"));
+  const accountDialog = (
+    <div>
+      <ServerDialog locale={props.locale} appName={props.appName} />
+      <AccountNotices locale={props.locale} />
+    </div>
+  );
+  // The person stays on the Dew page, which shows the account once it is there.
+  const accountButtons = () => (
+    <div className="entity-dew-account">
+      <button
+        id="entity-dew-create-account"
+        className="mui-filled"
+        disabled={busyAccount()}
+        onClick={openDewSignUp}
+      >
+        {t(props.locale(), "account_create")}
+      </button>
+      <button id="entity-dew-sign-in" disabled={busyAccount()} onClick={openSignIn}>
+        {t(props.locale(), "sign_in")}
+      </button>
+    </div>
+  );
   const showDew = () => {
     revision.value;
     const plan = account,
@@ -615,7 +677,7 @@ export function GamePanels(props: {
     const busy = purchase !== undefined && purchase.busy();
     return (
       <section className="entity-game-dew">
-        {dewPage.value === "overview" && (
+        {(dewPage.value === "overview" || (gplay && buying())) && (
           <div className="entity-game-card">
             {props.app === "shovey" && <DewGem />}
             <h2>{word("profile_dew_title")}</h2>
@@ -629,23 +691,25 @@ export function GamePanels(props: {
               closeLabel={() => t(props.locale(), "close")}
               autoHideDuration={8000}
             />
-            {props.storage && plan !== undefined && (
+            {stored() && plan !== undefined && (
               <p>
                 {plan.planSize === "" ? word("profile_dew_plan_free") : plan.planSize} ·{" "}
                 {storageUsageText(plan.usedBytes, plan.limitBytes)}
               </p>
             )}
-            {props.storage &&
+            {stored() &&
               plan !== undefined &&
               plan.usedBytes >= plan.limitBytes && <p>{word("profile_dew_full")}</p>}
-            <button
-              id="entity-buy-dew"
-              className="mui-filled"
-              onClick={() => openDew("buy")}
-            >
-              {word("profile_dew_buy")}
-            </button>
-            {props.storage && (
+            {!gplay && (
+              <button
+                id="entity-buy-dew"
+                className="mui-filled"
+                onClick={() => openDew("buy")}
+              >
+                {word("profile_dew_buy")}
+              </button>
+            )}
+            {stored() && (
               <button
                 id="entity-dew-plans"
                 disabled={plan === undefined}
@@ -666,7 +730,7 @@ export function GamePanels(props: {
             ) : (
               <h2>{word("profile_dew_buy")}</h2>
             )}
-            {props.edition === "gplay" ? (
+            {gplay ? (
               <div>
                 <div className="entity-game-packs">
                   {products.map((product) => {
@@ -879,7 +943,13 @@ export function GamePanels(props: {
           </div>
         )}
         {dewPage.value === "buy" && walletFunding}
-        {props.storage && dewPage.value === "plans" && plan !== undefined && (
+        {buying() && signedInAccount.value === "" && (
+          <div className="entity-game-card">
+            <p>{word("profile_dew_guest")}</p>
+            {accountButtons()}
+          </div>
+        )}
+        {stored() && dewPage.value === "plans" && plan !== undefined && (
           <div className="entity-game-card">
             <h2>{word("profile_dew_plans")}</h2>
             <p>{word("profile_dew_rates")}</p>
@@ -1033,32 +1103,20 @@ export function GamePanels(props: {
                   )}
                 </p>
               )}
-              {!connected() && (
-                <button
-                  id="entity-dew-create-account"
-                  className="mui-filled"
-                  disabled={
-                    accountStatus.value !== "ok" ||
-                    accountWriting.value ||
-                    profileWriting.value
-                  }
-                  onClick={() => {
-                    choose("profile");
-                    openSignUp();
-                  }}
-                >
-                  {t(props.locale(), "account_create")}
+              {connected() ? (
+                <button onClick={() => choose("profile")}>
+                  {t(props.locale(), "profile")}
                 </button>
+              ) : (
+                accountButtons()
               )}
-              <button onClick={() => choose("profile")}>
-                {t(props.locale(), connected() ? "profile" : "sign_in")}
-              </button>
             </div>
           ) : section.value === "dew" ? (
             showDew()
           ) : (
             showRanks()
           )}
+          {accountDialog}
         </div>
       )}
     </div>

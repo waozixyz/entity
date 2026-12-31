@@ -18,7 +18,13 @@ import { readRecovery, writeRecovery } from "ziran/mesh/recovery";
 import { generate, publicKey, sign, verify } from "ziran/mldsa44/keys";
 import type { RemovableDocuments } from "ziran/storage/documents";
 import { accountStore } from "./account/store";
-import { accountLocal, accountTemporary } from "./account/temporary";
+import {
+  accountLocal,
+  accountTemporary,
+  dewAccount,
+  hostAccount,
+  signedInAccount
+} from "./account/temporary";
 import { defaultNode } from "./profile/model";
 import { editNodes, profile } from "./profile/state";
 import { startPairing } from "./account/pairing/api";
@@ -34,7 +40,13 @@ import {
   accountLocked,
   accountOwner,
   accountStatus,
+  allowGuestDew,
   allowTemporaryAccounts,
+  carryGuestDew,
+  explainGuestDew,
+  guestDewNote,
+  hostSession,
+  openGuestDew,
   joinedTemporary,
   temporaryStatus,
   connectAccounts,
@@ -1368,6 +1380,69 @@ function staysLocalAfterDeletion() {
   serverNotice.value = "";
 }
 
+function importOwner(owner: AccountKeys) {
+  nextOpen = writeRecovery({ keys: owner, context: "" }) as string;
+  nextName = "entity-mira.key";
+  importKey(picker);
+  settle();
+  confirmImport();
+  settle();
+  check(accountOwner.value === owner.accountId, "imported account: " + serverError.value);
+}
+
+// A host that offers Dew without an account: the guest carries only Dew, and
+// what was bought survives both ways out of the guest.
+function guestCarriesDew(owner: AccountKeys) {
+  device();
+  explainGuestDew(() => "note");
+  allowGuestDew(true);
+  const asks = node.log.length;
+  nextTemporaryAccount();
+  const guest = accountOwner.value;
+  check(guest !== "" && accountTemporary.value, "a guest is made by itself");
+  check(dewAccount.value === guest, "it holds the Dew");
+  check(hostAccount.value === "" && signedInAccount.value === "", "the host sees no account");
+  check(hostSession()?.owner === "", "nor a session of one");
+  const shown = hostSession()?.store.profile("").read();
+  check(shown?.ok === true && shown.value.owner_id === guest, "the guest's profile is shown");
+  settle();
+  check(syncScope() === undefined && node.log.length === asks, "no server before Dew is opened");
+  openGuestDew();
+  check(syncScope()?.owner === guest, "connects for Dew");
+  check(guestDewNote() === "", "nothing to explain yet");
+  check(carryGuestDew(guest), "kept before paying");
+  settle();
+  check(guestDewNote() === "note", "a sign-in explains where the Dew stays");
+  signUp("keeper", "pw");
+  check(accountOwner.value === guest && hostAccount.value === guest, "becomes the account");
+  check(dewAccount.value === guest && signedInAccount.value === guest, "with its Dew");
+  check(!store.carriesDew(guest) && guestDewNote() === "", "no guest left");
+
+  // Signing in to another account keeps the guest's key, and it comes back.
+  device();
+  nextTemporaryAccount();
+  const second = accountOwner.value;
+  check(carryGuestDew(second), "second guest kept");
+  settle();
+  importOwner(owner);
+  check(store.retained(second) !== undefined, "the key that spends the Dew is kept");
+  check(hostAccount.value === owner.accountId, "the host has its account");
+  openSignOut();
+  confirmSignOut();
+  settle();
+  nextTemporaryAccount();
+  check(accountOwner.value === second && hostAccount.value === "", "the guest is back");
+  check(store.carriesDew(second), "and still carries its Dew");
+
+  // A guest that never bought leaves nothing behind.
+  device();
+  nextTemporaryAccount();
+  const empty = accountOwner.value;
+  importOwner(owner);
+  check(store.retained(empty) === undefined, "an empty guest's key is dropped");
+  allowGuestDew(false);
+}
+
 // The next account made by itself waits two seconds after the last one.
 function nextTemporaryAccount() {
   const until = Date.now() + 5000;
@@ -2168,6 +2243,7 @@ export function main(): void {
   deletesAccount();
   deletesUnnamed();
   staysLocalAfterDeletion();
+  guestCarriesDew(owner);
   deletesWithPin();
   upgradeFrom220(owner, signedIn220);
   print("PASS Entity account management flows");

@@ -28,12 +28,14 @@ import type { ProfileStore } from "../profile/store";
 import {
   addJoin,
   addTemporary,
+  carriesDew,
   endLocal,
   forgetJoin,
   forgetTemporary,
   hasMarks,
   isTemporary,
   keepTemporary,
+  markDew,
   pendingJoin,
   readTemporary,
   temporaryFile
@@ -135,7 +137,12 @@ export interface AccountStore {
   temporary: (owner: string) => boolean | undefined;
   /** Whether the account is temporary, and the deleted one it takes over. */
   standing: (owner: string) => { temporary: boolean; join: string };
+  /** Makes a guest, or takes back the one on this device that carries Dew. */
   createTemporary: (expectedOwner: string) => AccountOperation;
+  /** Keeps this guest's key through a later sign-in. False when it cannot. */
+  carryDew: (owner: string) => boolean;
+  /** Whether this guest went to buy Dew. */
+  carriesDew: (owner: string) => boolean;
   keep: (expectedOwner: string) => AccountOperation;
   joined: (owner: string, account: string) => boolean;
   /** A signed-out or switched-away key kept on this device, if any. */
@@ -425,7 +432,8 @@ export function accountStore(
     const joining =
       previous !== "" && previous !== owner && isTemporary(marks, previous);
     // Keep a switched-away key in the inactive slot, and take the selected
-    // key out of it. Temporary keys join the new account instead.
+    // key out of it. Temporary keys join the new account instead, unless they
+    // carry Dew: only that key can spend it.
     const kept = readRetained(storage, provider, vault);
     if (kept === undefined) {
       return rejectedAccount("read");
@@ -433,7 +441,10 @@ export function accountStore(
     const retaining = writeRetained(
       storage,
       kept,
-      previous !== "" && previous !== owner && !joining && current.keys !== undefined
+      previous !== "" &&
+        previous !== owner &&
+        (!joining || carriesDew(marks, previous)) &&
+        current.keys !== undefined
         ? { keys: current.keys, context: current.context }
         : undefined,
       owner,
@@ -541,7 +552,32 @@ export function accountStore(
   }
 
   function createTemporary(expectedOwner: string): AccountOperation {
+    const marks = readTemporary(storage);
+    const kept = readRetained(storage, provider, vault);
+    if (marks !== undefined && kept !== undefined && !marks.local) {
+      for (let i = marks.dew.length - 1; i >= 0; i--) {
+        const guest = retainedKey(kept, marks.dew[i]);
+        if (guest !== undefined) {
+          return select(guest.keys, {
+            expectedOwner,
+            keepProfile: false,
+            created: true,
+            context: guest.context,
+            temporary: true
+          });
+        }
+      }
+    }
     return create(expectedOwner, true, true);
+  }
+
+  function carryDew(owner: string): boolean {
+    const marks = readTemporary(storage);
+    return (
+      marks !== undefined &&
+      isTemporary(marks, owner) &&
+      (carriesDew(marks, owner) || markDew(storage, marks, owner) !== undefined)
+    );
   }
 
   function temporary(owner: string): boolean | undefined {
@@ -986,6 +1022,11 @@ export function accountStore(
     temporary,
     standing,
     createTemporary,
+    carryDew,
+    carriesDew: (owner) => {
+      const marks = owner === "" ? undefined : readTemporary(storage);
+      return marks !== undefined && carriesDew(marks, owner);
+    },
     keep,
     joined,
     retained,

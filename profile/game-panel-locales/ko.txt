@@ -55,6 +55,8 @@ referral_enter|친구 코드 입력
 referral_cycle|본인이나 내가 초대한 사람의 코드는 사용할 수 없습니다.
 panel_loading|불러오는 중…
 profile_dew_account|Dew를 사용하려면 앱에서 계정을 만들거나 기존 계정으로 로그인하세요.
+profile_dew_guest|지금 구매하는 Dew는 이 기기의 게스트 프로필에 속합니다. 휴대폰을 잃어버리거나 바꿔도 유지하려면 계정을 만드세요.
+profile_dew_guest_sign_in|게스트 프로필에는 별도의 Dew가 있습니다. 이 기기에 남아 있으며 로그아웃하면 다시 나타납니다. 계정에서 쓰려면 대신 계정을 만드세요.
 dew_other_coin_title|Trocador로 다른 코인 사용
 dew_other_coin_button|다른 코인으로 결제
 dew_other_coin_help|Trocador에서 코인과 네트워크를 선택한 뒤, 안내된 결제 주소로 지갑에서 정확한 금액을 보내세요. 환전 수수료가 적용됩니다.

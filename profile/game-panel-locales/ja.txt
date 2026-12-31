@@ -55,6 +55,8 @@ referral_enter|友達のコード
 referral_cycle|自分のコードや、自分が招待した人のコードは使えません。
 panel_loading|読み込み中…
 profile_dew_account|Dewを使うには、アプリでアカウントを作成するか、既存のアカウントにログインしてください。
+profile_dew_guest|今購入するDewは、この端末のゲストプロフィールに属します。スマートフォンの紛失や機種変更に備えて、アカウントを作成してください。
+profile_dew_guest_sign_in|ゲストプロフィールには独自のDewがあります。この端末に残り、ログアウトすると戻ります。アカウントで使うには、代わりにアカウントを作成してください。
 dew_other_coin_title|Trocadorで他の通貨を使う
 dew_other_coin_button|他の通貨で支払う
 dew_other_coin_help|Trocadorを開いて通貨とネットワークを選び、表示された支払い先アドレスにウォレットから指定額を送金してください。両替手数料がかかります。

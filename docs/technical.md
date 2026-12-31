@@ -117,7 +117,20 @@ and picture unlocks signed out. `records({"operation":"status"})` reports
 `join` with that account's ID until the host answers
 `{"operation":"joined","account":"<id>"}`. Create account keeps the temporary
 account's keys. Other hosts never get one, and `signedInAccount` and Entity's
-screens treat one made by another app as signed out. The desktop screen and Habits use the same profile
+screens treat one made by another app as signed out.
+
+A host that calls `allowGuestDew(true)` offers Dew without an account, as Breeze
+does on Google Play. Entity makes a temporary account that holds only Dew.
+`accountOwner`, `accountSession` and `observeAccounts` of `waozi/entity/profile`
+keep reporting no account, so the host's records stay on the device.
+`dewAccount` is the account whose Dew is shown. The guest contacts its node only
+after `openGuestDew()`, which the Dew page calls by itself. A host that spends
+Dew takes the owner and node from `guestDewScope()` and the signed session from
+`guestDewSession()`. `carryGuestDew(owner)` runs before a purchase: from then on
+a sign-in to another account keeps the guest's key on the device, and signing
+out selects that guest again. The two balances are never merged.
+
+The desktop screen and Habits use the same profile
 documents, account state and picture catalog. Entity and Habits share the same
 language registry and 109 complete app catalogs.
 The target inventory has 194 languages and variants; the remaining 85 catalogs

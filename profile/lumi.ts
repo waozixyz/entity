@@ -2,7 +2,7 @@ import { parseJson } from "ziran";
 import { start, poll, cancel } from "ziran/http/text";
 import { isObject } from "ziran/json/json";
 import { sessionValid } from "ziran/mesh/session";
-import { accountSession } from "../account/state";
+import { hostSession as accountSession } from "../account/state";
 import { profile, profileStatus } from "./state";
 import { profileSyncConnection, profileSyncStatus } from "./sync";
 

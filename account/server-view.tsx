@@ -5,7 +5,7 @@ import { Dialog, DialogActions, DialogBody } from "ziran/ui/dialog";
 import { t } from "../locale";
 import { pinLimits } from "./pin";
 import { qrDrawing } from "./qr";
-import { accountAction, accountWriting, cancelAccount } from "./state";
+import { accountAction, accountWriting, cancelAccount, guestDewNote } from "./state";
 import { signedInAccount } from "./temporary";
 import {
   backFromPairing,
@@ -34,6 +34,7 @@ import {
   codeInput,
   disablePin,
   keyReminder,
+  knownServer,
   downloadKeyAgain,
   forgotPin,
   openPinRecovery,
@@ -373,6 +374,9 @@ export function ServerDialog(props: { locale: () => number; appName?: string }) 
           {origin()}
         </p>
         <DialogBody>
+          <p id="entity-guest-dew" when={screen("sign-in")() && guestDewNote() !== ""}>
+            {guestDewNote()}
+          </p>
           <form
             id="entity-password-sign-in"
             className="entity-server-form"
@@ -476,16 +480,18 @@ export function ServerDialog(props: { locale: () => number; appName?: string }) 
             when={screen("sign-up")()}
             onSubmit={() => submitSignUp()}
           >
-            <TextField
-              id="entity-server-origin-new"
-              label={() => t(props.locale(), "server")}
-              value={() => originText.value}
-              onInput={(value) => {
-                originText.value = value;
-              }}
-              autocomplete="url"
-              maxlength={256}
-            />
+            <div when={!knownServer.value}>
+              <TextField
+                id="entity-server-origin-new"
+                label={() => t(props.locale(), "server")}
+                value={() => originText.value}
+                onInput={(value) => {
+                  originText.value = value;
+                }}
+                autocomplete="url"
+                maxlength={256}
+              />
+            </div>
             <TextField
               id="entity-server-username"
               label={() => t(props.locale(), "username")}
