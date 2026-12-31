@@ -102,7 +102,10 @@ import {
   openSignIn,
   openDeleteAccount,
   openSignOut,
+  openDewSignUp,
   openSignUp,
+  settingPassword,
+  knownServer,
   originText,
   passwordInput,
   pollServer,
@@ -1413,6 +1416,9 @@ function guestCarriesDew(owner: AccountKeys) {
   check(carryGuestDew(guest), "kept before paying");
   settle();
   check(guestDewNote() === "note", "a sign-in explains where the Dew stays");
+  openDewSignUp();
+  check(!settingPassword.value && knownServer.value, "asks for an account on its server");
+  closeServer();
   signUp("keeper", "pw");
   check(accountOwner.value === guest && hostAccount.value === guest, "becomes the account");
   check(dewAccount.value === guest && signedInAccount.value === guest, "with its Dew");

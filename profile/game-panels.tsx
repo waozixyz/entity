@@ -100,6 +100,9 @@ function DewGem(props: { compact?: boolean }) {
   );
 }
 
+/** How long the page waits for Google Play's prices, in milliseconds. */
+const playLoading = 8000;
+
 export function GamePanels(props: {
   registerBack: (back: () => boolean) => void;
   section: string;
@@ -162,7 +165,10 @@ export function GamePanels(props: {
     playStatus = "",
     playToken = "",
     playAt = 0,
-    playRetryAt = 0;
+    playRetryAt = 0,
+    // When the packs were first missing, and whether Play has none to sell.
+    playEmptyAt = 0,
+    playClosed = false;
   let qrPath = "",
     qrSize = 1,
     qrValue = "",
@@ -213,6 +219,8 @@ export function GamePanels(props: {
     playToken = "";
     playAt = 0;
     playRetryAt = 0;
+    playEmptyAt = 0;
+    playClosed = false;
     purchase =
       owner !== ""
         ? planPurchase(storage, owner, origin, randomId, panelRequest)
@@ -323,8 +331,17 @@ export function GamePanels(props: {
       playState = object(billing("products:dew_10,dew_100,dew_500,dew_1000,dew_5000"));
     }
     const state = fields(playState);
-    if (playState === undefined || state.error) {
-      playStatus = "unavailable";
+    if (playOffers(playState).length > 0) {
+      playEmptyAt = 0;
+      playClosed = false;
+      if (state.error) {
+        playStatus = "unavailable";
+      }
+    } else {
+      // Play answers without packs where it does not sell this app.
+      playEmptyAt = playEmptyAt || now;
+      playClosed =
+        playState === undefined || Boolean(state.error) || now - playEmptyAt >= playLoading;
     }
     // Tokens stay with Play across restarts until the signed-in account's node
     // confirms credit. A different account's purchase is left untouched.
@@ -385,7 +402,8 @@ export function GamePanels(props: {
     let changed = referrals.frame();
     const previousPurchase = purchaseState,
       previousPlay = playStatus,
-      previousProducts = playState;
+      previousProducts = playState,
+      previousClosed = playClosed;
     const now = Date.now();
     if (section.value === "dew" && dewAccount.value !== signedInAccount.value) {
       openGuestDew();
@@ -510,6 +528,7 @@ export function GamePanels(props: {
       changed ||
       previousPurchase !== purchaseState ||
       previousPlay !== playStatus ||
+      previousClosed !== playClosed ||
       (buying() && previousProducts !== playState)
     ) {
       revision.value++;
@@ -753,7 +772,15 @@ export function GamePanels(props: {
                     );
                   })}
                 </div>
-                {products.length > 0 && <p>{word("profile_dew_play_comparison")}</p>}
+                <p>
+                  {word(
+                    products.length > 0
+                      ? "profile_dew_play_comparison"
+                      : playClosed
+                        ? "profile_dew_play_unavailable"
+                        : "profile_dew_play_loading"
+                  )}
+                </p>
                 <Snackbar
                   id="entity-dew-play-status"
                   open={() => playStatus !== ""}

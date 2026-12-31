@@ -27,7 +27,16 @@ import type { PairingOperation } from "./account/pairing/api";
 import { boundTransport } from "./account/pairing/bound";
 import { parseCode } from "./account/pairing/protocol";
 import type { AccountStore } from "./account/store";
-import { accountOwner, accountStatus, connectAccounts, pollAccounts, syncScope } from "./account/state";
+import {
+  accountOwner,
+  accountStatus,
+  allowGuestDew,
+  connectAccounts,
+  openGuestDew,
+  pollAccounts,
+  syncScope
+} from "./account/state";
+import { accountTemporary } from "./account/temporary";
 import {
   confirmImport,
   confirmPairing,
@@ -64,6 +73,7 @@ import {
   keepDeleted,
   openDeleteAccount,
   openSignOut,
+  openDewSignUp,
   openSignUp,
   originText,
   passwordInput,
@@ -433,6 +443,8 @@ export function main(): void {
   print("PASS Entity server copy restore on a private node");
   passwordForKeyOnly();
   print("PASS Entity password for a key-only account on a private node");
+  guestBecomesAccount();
+  print("PASS Entity guest with Dew becomes an account on a private node");
   deleteAccounts();
   print("PASS Entity account deletion on a private node");
 }
@@ -857,4 +869,35 @@ function passwordForKeyOnly() {
   use(guest);
   openSignUp();
   check(!settingPassword.value, "guest creates an account");
+}
+
+// The guest that holds Dew becomes the account, with the same ID and key.
+function guestBecomesAccount() {
+  const d = device();
+  allowGuestDew(true);
+  use(d);
+  const until = Date.now() + 5000;
+  while (accountOwner.value === "" && Date.now() < until) {
+    pollAccounts();
+  }
+  const guest = accountOwner.value;
+  check(guest !== "" && accountTemporary.value, "a guest is made by itself");
+  editNodes((value) => {
+    value.nodes = [origin];
+    value.preferred = 0;
+    return true;
+  });
+  settle();
+  const key = stored(d).keys.publicKey;
+  openGuestDew();
+  openDewSignUp();
+  check(!settingPassword.value && originText.value === origin, "on the server that has its Dew");
+  nameText.value = "dew_" + randomId().slice(0, 8);
+  passwordInput.value = "pw for the guest";
+  submitSignUp();
+  settle();
+  check(errorText() === "", "create account: " + errorText());
+  check(accountOwner.value === guest && !accountTemporary.value, "the guest is the account now");
+  check(stored(d).keys.publicKey === key && enrolledHere.value, "with the key that has the Dew");
+  allowGuestDew(false);
 }
