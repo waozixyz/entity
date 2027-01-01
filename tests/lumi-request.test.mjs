@@ -59,6 +59,7 @@ function fixture() {
   )(...Object.values(hosts));
   return {
     api,
+    sync: hosts.profileSyncStatus,
     requests,
     connection,
     profile,
@@ -145,4 +146,20 @@ test("account tools retain the call and feedback needs the matching receipt", ()
     f.respond({ state: "done", status: 200, body: JSON.stringify(receipt) });
     assert.equal(send.poll().state, receipt === report.id ? "done" : "failed");
   }
+});
+
+test("profile sync failures do not block or interrupt authenticated Lumi turns", () => {
+  const f = fixture();
+  const history = [{ role: "user", content: "Hello" }];
+  const turn = f.api.lumiTurn(history, [], {});
+  f.sync.value = "failed";
+  assert.equal(f.api.canUseLumi(), true);
+  f.respond({ state: "done", status: 200, body: JSON.stringify({ message: { role: "assistant", content: "Hi" } }) });
+  assert.equal(JSON.parse(turn.poll().text).content, "Hi");
+  assert.deepEqual(f.api.askLumi(history).poll(), { state: "done", text: "Hi" });
+  const pending = f.api.askLumi(history);
+  f.connection.session.value = undefined;
+  assert.equal(f.api.canUseLumi(), false);
+  assert.deepEqual(pending.poll(), { state: "failed" });
+  assert.equal(f.cancelled(), 1);
 });

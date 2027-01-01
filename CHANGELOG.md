@@ -7,7 +7,7 @@
 - A device that received its account by pairing no longer offers "Set a password": it cannot know whether the account has one, and the node refused the attempt anyway. A sign-in there proves the password and opens "Change password".
 - After key import, show the synced username and offer Change password when the account already has one.
 - Entity offers key export once when you create an account. You can still export your key from Profile.
-- Device PIN setup names the app and uses an eye icon. Requiring the key file after wrong attempts is optional and off by default.
+- Device PIN setup names the app and uses an eye icon. Requiring the key file after wrong attempts is optional and off by default. Device PIN support uses the Android Keystore or Linux Secret Service.
 - Signed-in profiles keep the server address in Nodes and hide sign-in and key import.
 - Shovey lets you open your wallet, copy the address or reveal a QR code on demand when buying Dew.
 - Dew rounds storage usage and plan limits up to whole MB.
@@ -47,8 +47,7 @@
 - A PIN entry is counted before it is checked, so quitting never gives an attempt back.
 - Let an idle app sleep: accounts check their files only after storage reports a change.
 - Account, pairing, node, Dew and wallet statuses are toasts at the top right, without loading text.
-- Create an account or sign in with a server password. A new device also needs the account's key file, and 2FA still applies.
-- Optional device PIN, kept by the Android Keystore or Linux Secret Service.
+- Create an account or sign in with a server password. A new device also needs the account's key file, and 2FA still applies. Password managers can save the password at sign-in.
 - Export the private key through the save picker and import every released key format.
 - Signing out stops sync and ends the server session; the key stays on the device.
 - Online backups can no longer be created or managed in the app. "Restore online backup" still opens an existing one with the account name and its password.
@@ -56,6 +55,5 @@
 - The restore form says where to find the full account ID.
 - Appearance and picture dialogs stay open in the standalone app.
 - Optional Walt Pay checkout with exact BTC quotes and recovery after an interruption.
-- Lumi chat and voice requests go through the connected account server.
+- Lumi chat and voice keep working when background profile sync fails while the account session is valid.
 - Shovey downloads Island from the node that issued its grant.
-- Password managers can save the password after signing in.

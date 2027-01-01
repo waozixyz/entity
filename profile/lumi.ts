@@ -4,10 +4,11 @@ import { isObject } from "ziran/json/json";
 import { sessionValid } from "ziran/mesh/session";
 import { hostSession as accountSession } from "../account/state";
 import { profile, profileStatus } from "./state";
-import { profileSyncConnection, profileSyncStatus } from "./sync";
+import { profileSyncConnection } from "./sync";
 
 // Only send to the already connected account node. A change of owner, node
 // or client invalidates the response even if it arrives in the same frame.
+// A profile write can fail while the account session remains usable.
 function connected() {
   const connection = profileSyncConnection();
   const account = accountSession();
@@ -19,7 +20,6 @@ function connected() {
     !account.owner ||
     !session ||
     profileStatus.value !== "ok" ||
-    profileSyncStatus.value === "failed" ||
     current.owner_id !== account.owner ||
     session.accountId !== account.owner ||
     session.origin !== current.nodes[current.preferred] ||
