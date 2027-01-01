@@ -5,7 +5,7 @@
 ## Lumi requests
 
 `askLumi(messages)` and `transcribeVoice(audio)` use the connected account node
-and its existing session. `canUseLumi()` reports whether that connection is
+and its existing session. Signed-out users get a separate device-local guest identity on their first request to the default node. It never selects a profile or enables sync. `canUseLumi()` reports whether that connection is
 ready. Requests expose cancellable `poll()` results and discard responses after
 an owner, node or client change. Chat posts to `/api/v1/chat/completions`; voice
 posts to `/api/v1/lumi/transcribe`. Both share the same request controller.

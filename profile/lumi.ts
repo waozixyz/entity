@@ -3,6 +3,8 @@ import { start, poll, cancel } from "ziran/http/text";
 import { isObject } from "ziran/json/json";
 import { sessionValid } from "ziran/mesh/session";
 import { hostSession as accountSession } from "../account/state";
+import { accountLocal } from "../account/temporary";
+import { guestLogin, forgetGuest } from "./lumi-guest";
 import { profile, profileStatus } from "./state";
 import { profileSyncConnection } from "./sync";
 
@@ -33,8 +35,12 @@ function connected() {
     : undefined;
 }
 
+function guestAvailable() {
+  return accountSession()?.owner === "" && !accountLocal.value && !!profileSyncConnection();
+}
+
 export function canUseLumi() {
-  return connected() !== undefined;
+  return guestAvailable() || connected() !== undefined;
 }
 
 export const canTranscribeVoice = canUseLumi;
@@ -49,38 +55,56 @@ function requestText(
   timeout: number,
 ) {
   const account = accountSession();
-  const session = connected();
-  const request =
-    session && body
-      ? start({
-          method: "POST",
-          url: session.origin + path,
-          headers: [
-            { name: "Authorization", value: "Bearer " + session.value.token },
-            { name: "Content-Type", value: "application/json" },
-          ],
-          body,
-          timeout,
-          maxBytes: 65536,
-        })
-      : undefined;
-  let id = request?.state === "started" ? request.id : -1;
+  const connection = profileSyncConnection();
+  let session = connected();
+  const guest = connection && guestAvailable() && body.length > 0 ? guestLogin(connection) : undefined;
+  let id = -1;
+  let stopped = false;
+  function send() {
+    if (!session || !body) return;
+    const request = start({
+      method: "POST",
+      url: session.origin + path,
+      headers: [
+        { name: "Authorization", value: "Bearer " + session.value.token },
+        { name: "Content-Type", value: "application/json" },
+      ],
+      body, timeout, maxBytes: 65536,
+    });
+    if (request.state === "started") id = request.id;
+  }
+  if (!guest) send();
   function stop() {
-    if (id >= 0) {
-      cancel(id);
-    }
+    if (stopped) return;
+    stopped = true;
+    if (!session) guest?.cancel();
+    if (id >= 0) cancel(id);
     id = -1;
   }
   function read(): Transcript {
-    if (id < 0 || !account?.current() || connected() !== session) {
+    if (stopped || !account?.current() || (guest
+      ? !guestAvailable() || connection !== profileSyncConnection()
+      : connected() !== session)) {
       stop();
       return { state: "failed" };
     }
+    if (guest && !session) {
+      const result = guest.poll();
+      if (result === "pending") return { state: "pending" };
+      if (result === "failed") {
+        stop();
+        return { state: "failed" };
+      }
+      session = result;
+      send();
+    }
+    if (id < 0 || !session) return { state: "failed" };
     const response = poll(id);
     if (response.state === "pending") {
       return { state: "pending" };
     }
     id = -1;
+    if (guest && response.state === "done" && response.status === 401) forgetGuest(session);
     if (response.state === "done" && response.status === 200) {
       const text = decode(parseJson(response.body).value);
       if (typeof text === "string" && text.length > 0) {

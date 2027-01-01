@@ -4,12 +4,15 @@ import { readFile } from "node:fs/promises";
 import { stripTypeScriptTypes } from "node:module";
 
 const source = stripTypeScriptTypes(
-  await readFile(new URL("../profile/lumi.ts", import.meta.url), "utf8"),
+  (await Promise.all(["lumi-guest", "lumi"].map(name =>
+    readFile(new URL(`../profile/${name}.ts`, import.meta.url), "utf8")))).join("\n"),
 )
   .replace(/^import[\s\S]*?from "[^"]+";\s*/gm, "")
   .replace(/\bexport /g, "");
 
-function fixture() {
+function fixture(owner = "owner") {
+  const logins = [];
+  let stored, loginCancelled = false;
   const requests = [];
   let response = { state: "pending" },
     cancelled = 0,
@@ -21,7 +24,24 @@ function fixture() {
     value: { token: "test-token" },
   };
   const connection = {
-    session: { value: session },
+    session: { value: owner ? session : undefined },
+    storage: {
+      ready: () => true, failed: () => false,
+      read: () => ({ ok: true, missing: !stored, text: stored }),
+      writeIf: (file, value, expected) => {
+        assert.equal(file, "lumi-guest.json");
+        assert.deepEqual(expected, { missing: true });
+        stored = value;
+        return { done: () => true, failed: () => false };
+      },
+    },
+    login: (options) => {
+      logins.push(options.identity);
+      return {
+        poll: () => ({ state: "ready", session: { ...session, accountId: options.identity.accountId } }),
+        cancel: () => { loginCancelled = true; },
+      };
+    },
     now: () => 1,
     client: () => ({ state: "ready", id: "client" }),
   };
@@ -46,8 +66,14 @@ function fixture() {
     cancel: () => {
       cancelled++;
     },
+    createKeys: () => ({ ok: true, keys: { accountId: "guest", publicKey: "public" } }),
+    readKeys: (text) => ({ ok: true, keys: JSON.parse(text) }),
+    writeKeys: JSON.stringify,
+    accountSigner: () => () => "signed",
+    accountLocal: { value: false },
+    defaultNode: session.origin,
     sessionValid: () => true,
-    accountSession: () => ({ owner: "owner", current: () => current }),
+    accountSession: () => ({ owner, current: () => current }),
     profile,
     profileStatus: { value: "ok" },
     profileSyncConnection: () => connection,
@@ -59,6 +85,7 @@ function fixture() {
   )(...Object.values(hosts));
   return {
     api,
+    logins, loginCancelled: () => loginCancelled,
     sync: hosts.profileSyncStatus,
     requests,
     connection,
@@ -162,4 +189,32 @@ test("profile sync failures do not block or interrupt authenticated Lumi turns",
   assert.equal(f.api.canUseLumi(), false);
   assert.deepEqual(pending.poll(), { state: "failed" });
   assert.equal(f.cancelled(), 1);
+});
+
+test("guest chat logs in on first request, retains the allowance and never selects an account", () => {
+  const f = fixture("");
+  assert.equal(f.api.canUseLumi(), true);
+  assert.equal(f.logins.length, 0);
+  for (let i = 0; i < 2; i++) {
+    const turn = f.api.lumiTurn([{ role: "user", content: "Hello" }], [], {});
+    f.respond({ state: "done", status: 200, body: JSON.stringify({ message: { content: "OK" } }) });
+    let result = turn.poll();
+    for (let n = 0; n < 4 && result.state === "pending"; n++) result = turn.poll();
+    assert.equal(JSON.parse(result.text).content, "OK");
+    assert.equal(f.connection.session.value, undefined);
+  }
+  assert.equal(f.logins.length, 1);
+  assert.equal(f.logins[0].accountId, "guest");
+  assert.equal(f.requests.length, 2);
+});
+
+test("leaving the guest cancels login before sending chat", () => {
+  const f = fixture("");
+  const turn = f.api.askLumi([{ role: "user", content: "Hello" }]);
+  turn.poll();
+  turn.poll();
+  f.leave();
+  assert.equal(turn.poll().state, "failed");
+  assert.equal(f.loginCancelled(), true);
+  assert.equal(f.requests.length, 0);
 });

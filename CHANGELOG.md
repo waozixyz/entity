@@ -55,5 +55,5 @@
 - The restore form says where to find the full account ID.
 - Appearance and picture dialogs stay open in the standalone app.
 - Optional Walt Pay checkout with exact BTC quotes and recovery after an interruption.
-- Lumi chat and voice keep working when background profile sync fails while the account session is valid.
+- Lumi works as a guest without signing in. A profile sync failure no longer interrupts a valid chat session.
 - Shovey downloads Island from the node that issued its grant.
